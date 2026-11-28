@@ -75,6 +75,16 @@ listed in its Part 8. It consolidates the earlier dated material in
 [docs/01-technical-seo-aeo/](docs/01-technical-seo-aeo/PLAN-international-and-tool-audit.md) and
 [docs/02-content/2026-11-06-international-planner-proposal-review.md](docs/02-content/2026-11-06-international-planner-proposal-review.md).
 
+## UK-led homepage refinement — review only (26 November 2026)
+
+The owner explicitly does **not** want a massive homepage change. See the
+[minimal refinement review record](docs/handoff/2026-11-26-uk-homepage-minimal-refinement-review.md)
+for the narrowed proposal: remove duplicated hero elements, repurpose the existing
+post-hero strip into useful guide links, and review international empty-field airport
+suggestions. Preserve layout, section order, brand, URLs and Bangladesh usefulness.
+Broader editorial reordering, UK-hub redesign and promotion execution are deferred.
+This is an independent-review entry point, **not implementation or deployment approval**.
+
 ## Read order and authority
 
 1. The current owner task defines the permitted scope.
