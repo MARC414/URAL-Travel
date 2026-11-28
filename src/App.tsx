@@ -90,6 +90,13 @@ import {
 const EvisaHomeSection = React.lazy(() =>
   import("./components/EvisaPanels").then((m) => ({ default: m.EvisaHomeSection }))
 );
+// Below the fold, like the eVisa block: keep the card copy and photography out
+// of the guarded homepage entry chunk.
+const HomeEditorialCardsSection = React.lazy(() =>
+  import("./components/HomeEditorialCardsSection").then((m) => ({
+    default: m.HomeEditorialCardsSection,
+  }))
+);
 const ConsentBanner = React.lazy(() => import("./components/ConsentBanner"));
 import {
   useSeoMeta,
@@ -3173,43 +3180,13 @@ export default function App() {
               </div>
             </section>
 
-            {/* 🟦 SECTION 3: “PLAN YOUR TRIP” PATHWAY */}
-            <div className="ural-panel bg-slate-50 p-6 sm:p-8 border border-border-subtle shadow-sm flex flex-col lg:flex-row items-center justify-between gap-6 sm:gap-8">
-              <div className="max-w-2xl space-y-3">
-                <span className="text-[10px] font-mono font-bold text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full uppercase tracking-wider inline-block">
-                  {isBn ? "ঢাকা থেকে আপনার পরবর্তী সফর সাজান" : "Plan your next trip from Dhaka"}
-                </span>
-                <h2 className="ural-section-title font-serif text-2xl sm:text-3xl font-black text-brand-navy tracking-tight">
-                  {isBn ? "বুকিং করার আগে যা যা জানা প্রয়োজন" : "Everything You Need Before You Book"}
-                </h2>
-                <p className="text-xs text-slate-600 leading-relaxed font-sans">
-                  {isBn
-                    ? "কোথা থেকে শুরু করবেন ভাবছেন? প্রথমে ফ্লাইটের ভাড়া যাচাই করুন, এরপর পছন্দের এলাকায় হোটেল তুলনা করুন এবং আমাদের ভিসা গাইড দেখে প্রয়োজনীয় ডকুমেন্টগুলো গুছিয়ে নিন।"
-                    : "Not sure where to start? Check flight prices first, then compare hotels in the area you want to stay, and use our visa guide to know exactly what documents to prepare. No travel agent needed."}
-                </p>
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-3 shrink-0 w-full lg:w-auto">
-                <button 
-                  onClick={() => navigateTo("/flights")}
-                  className="bg-brand-navy text-white hover:bg-slate-800 font-bold text-xs py-3.5 px-6 rounded-xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
-                >
-                  {isBn ? "সাশ্রয়ী Flight খুঁজুন →" : "Find Cheap Flights →"}
-                </button>
-                <button 
-                  onClick={() => navigateTo("/hotels")}
-                  className="bg-brand-navy text-white hover:bg-slate-800 font-bold text-xs py-3.5 px-6 rounded-xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
-                >
-                  {isBn ? "হোটেল তালিকা দেখুন →" : "Browse Hotel Listings →"}
-                </button>
-                <button 
-                  onClick={() => navigateTo("/blog")}
-                  className="bg-[#F6B73C] text-brand-navy hover:bg-[#ffc654] font-black text-xs py-3.5 px-6 rounded-xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
-                >
-                  {isBn ? "সব ট্রাভেল ব্লগ পড়ুন →" : "Browse Travel Guides →"}
-                </button>
-              </div>
-            </div>
+            {/* 🟦 SECTION 3: "PLAN YOUR TRIP" PATHWAY — photographic cards */}
+            <React.Suspense fallback={null}>
+              <HomeEditorialCardsSection
+                lang={isBn ? "bn" : "en"}
+                onNavigate={navigateTo}
+              />
+            </React.Suspense>
 
             {/* 🟦 SECTION 4: HOTEL SEARCH ENTRY */}
             <div id="global-hotel-search" className="ural-panel relative overflow-hidden bg-white text-brand-navy p-6 sm:p-8 shadow-sm border border-border-subtle">
