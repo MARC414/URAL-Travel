@@ -67,7 +67,10 @@
     "test:promo-cards": "tsx scripts/test-promo-cards.ts",
     "test:hotel-routing": "node scripts/test-hotel-routing.mjs",
     "test:visa-routing": "node scripts/test-visa-routing.mjs",
-    "test:flight-routes": "node scripts/test-flight-routes.mjs"
+    "test:flight-routes": "node scripts/test-flight-routes.mjs",
+    "test:editorial-card": "tsx scripts/test-editorial-card.tsx",
+    "test:home-editorial-section": "tsx scripts/test-home-editorial-section.tsx --built",
+    "test:home-card-reveal": "tsx scripts/test-home-card-reveal.tsx"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.14",
