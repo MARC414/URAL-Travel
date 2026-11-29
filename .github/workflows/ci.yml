@@ -190,6 +190,15 @@ jobs:
       - name: Verify scoped locale profiles and reciprocal alternate sets
         run: npm run test:page-locale
 
+      - name: Verify editorial card component
+        run: npm run test:editorial-card
+
+      - name: Verify photographic homepage cards and saved locales
+        run: npm run test:home-editorial-section
+
+      - name: Verify card reveal and reduced-motion behaviour
+        run: npm run test:home-card-reveal
+
       - name: Verify hub discoverability across nav, footer, home and search
         run: npm run test:discoverability
 

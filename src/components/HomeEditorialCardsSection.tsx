@@ -1,4 +1,5 @@
 import React from "react";
+import { useCardReveal } from "./useCardReveal";
 import { EditorialCard, type EditorialCardProps } from "./EditorialCard";
 
 type Lang = "en" | "bn";
@@ -13,11 +14,11 @@ const enCards: CardRecord[] = [
     eyebrow: "Visa & entry rules",
     title: "Check the visa before you book",
     description:
-      "Country-by-country checklists with the official source and the date each rule was last checked. Bangladesh-specific guidance stays clearly labelled.",
+      "Find official sources for your destination and guidance for Bangladeshi passport holders.",
     ctaLabel: "Open visa guides",
     href: "/visa",
     image: {
-      src: "/assets/images/about_mid_desk_20261117-1200.webp",
+      src: "/assets/images/home_visa_checklist-1200.webp",
       alt: "A ticked travel checklist, pen, notebook and cup of tea on a desk.",
     },
   },
@@ -25,29 +26,31 @@ const enCards: CardRecord[] = [
     eyebrow: "Application help",
     title: "Get help with the application",
     description:
-      "eVisas is a private, paid service that reviews and submits visa applications. See what it does, what it costs on top of the government fee, and where URAL's role ends.",
+      "eVisas is a private, paid service. Its help is optional and its fee is separate from any government fee.",
     ctaLabel: "How visa assistance works",
     href: "/visa-assistance",
     image: {
-      src: "/assets/images/visas_hero_20261117-1200.webp",
+      src: "/assets/images/home_application_help-1200.webp",
       alt: "Hands opening an envelope of visa application documents on a desk.",
     },
   },
   {
     eyebrow: "Trip budget",
-    title: "Know the cost before you commit",
+    title: "Build your trip budget",
     description:
-      "Dated cost guides and a worksheet that keep flights, hotels, food and transport as separate lines.",
+      "Use your own quotes to plan for flights, hotels, food and transport.",
     ctaLabel: "See trip costs",
     href: "/costs",
+    image: { src: "/assets/images/home_trip_budget-1200.webp", alt: "A calculator, notebook and coins on a wooden desk." },
   },
   {
     eyebrow: "Flights",
     title: "Compare flights from your city",
     description:
-      "Search any route from your city, then check the airline's own fare, baggage and change rules before paying.",
+      "Before you pay, check the airline’s baggage allowance and ticket change rules.",
     ctaLabel: "Search flights",
     href: "/flights",
+    image: { src: "/assets/images/home_flights_gate-1200.webp", alt: "A passenger aircraft at a gate seen through an airport window." },
   },
 ];
 
@@ -56,11 +59,11 @@ const bnCards: CardRecord[] = [
     eyebrow: "ভিসা ও প্রবেশ নিয়ম",
     title: "টিকিট কেনার আগে ভিসা যাচাই করুন",
     description:
-      "দেশভিত্তিক চেকলিস্ট—প্রতিটি নিয়মের সরকারি সূত্র ও সর্বশেষ যাচাইয়ের তারিখসহ। বাংলাদেশ-সংক্রান্ত নির্দেশনা আলাদাভাবে চিহ্নিত।",
+      "গন্তব্যে প্রবেশের নিয়ম সরকারি সূত্রে মিলিয়ে নিন। বাংলাদেশি পাসপোর্টের নির্দেশনাও দেখুন।",
     ctaLabel: "ভিসা গাইড দেখুন",
     href: "/bn/visa",
     image: {
-      src: "/assets/images/about_mid_desk_20261117-1200.webp",
+      src: "/assets/images/home_visa_checklist-1200.webp",
       alt: "টেবিলে টিক দেওয়া ভ্রমণ চেকলিস্ট, কলম, নোটবুক ও এক কাপ চা।",
     },
   },
@@ -68,29 +71,31 @@ const bnCards: CardRecord[] = [
     eyebrow: "আবেদন সহায়তা",
     title: "আবেদনের কাগজপত্রে সহায়তা নিন",
     description:
-      "eVisas একটি বেসরকারি, পেইড সেবা—আবেদন যাচাই করে জমা দেয়। এটি কী করে, সরকারি ফির বাইরে কী খরচ হয় এবং URAL-এর দায়িত্ব কোথায় শেষ, তা দেখে নিন।",
+      "চাইলে বেসরকারি সেবা eVisas-এর সাহায্য নিতে পারেন। তাদের সেবার ফি সরকারি ফি থেকে আলাদা।",
     ctaLabel: "ভিসা সহায়তা বুঝে নিন",
     href: "/bn/visa-assistance",
     image: {
-      src: "/assets/images/visas_hero_20261117-1200.webp",
+      src: "/assets/images/home_application_help-1200.webp",
       alt: "টেবিলে ভিসা আবেদনের নথির খাম খুলছেন দুই হাত।",
     },
   },
   {
     eyebrow: "ভ্রমণ বাজেট",
-    title: "খরচ জেনে তারপর বুক করুন",
+    title: "ভ্রমণের বাজেট সাজান",
     description:
-      "ফ্লাইট, হোটেল, খাবার ও যাতায়াত আলাদা লাইনে রেখে হিসাব করার তারিখযুক্ত খরচের গাইড ও ওয়ার্কশিট।",
+      "আপনার পাওয়া দাম দিয়ে ফ্লাইট, হোটেল, খাবার ও যাতায়াতের খরচ আলাদা করে হিসাব করুন।",
     ctaLabel: "খরচের গাইড দেখুন",
     href: "/bn/costs",
+    image: { src: "/assets/images/home_trip_budget-1200.webp", alt: "কাঠের টেবিলে ক্যালকুলেটর, নোটবুক ও কয়েন।" },
   },
   {
     eyebrow: "ফ্লাইট",
     title: "আপনার শহর থেকে ফ্লাইট তুলনা করুন",
     description:
-      "আপনার শহর থেকে যেকোনো রুট খুঁজুন, তারপর পেমেন্টের আগে এয়ারলাইনের নিজস্ব ভাড়া, ব্যাগেজ ও পরিবর্তনের নিয়ম দেখুন।",
+      "বুক করার আগে এয়ারলাইনের ব্যাগেজের সীমা আর টিকিট বদলানোর শর্ত জেনে নিন।",
     ctaLabel: "ফ্লাইট খুঁজুন",
     href: "/bn/flights",
+    image: { src: "/assets/images/home_flights_gate-1200.webp", alt: "বিমানবন্দরের জানালা দিয়ে দেখা গেটে দাঁড়ানো যাত্রীবাহী বিমান।" },
   },
 ];
 
@@ -98,13 +103,13 @@ const copy = {
   en: {
     eyebrow: "Start here",
     title: "Before you book: visa, costs and flights",
-    intro: "Not sure where to start? These four checks decide the rest of the trip.",
+    intro: "Choose the guide or tool you need.",
     cards: enCards,
   },
   bn: {
     eyebrow: "এখান থেকে শুরু করুন",
     title: "বুকিংয়ের আগে: ভিসা, খরচ ও ফ্লাইট",
-    intro: "কোথা থেকে শুরু করবেন বুঝতে পারছেন না? এই চারটি ধাপই ঠিক করে দেয় বাকি সফর।",
+    intro: "আপনার দরকারি গাইড বা টুলটি বেছে নিন।",
     cards: bnCards,
   },
 } as const;
@@ -118,14 +123,16 @@ export function HomeEditorialCardsSection({
   onNavigate?: (href: string) => void;
 }) {
   const t = copy[lang];
+  const revealRef = useCardReveal();
   return (
     <section
+      ref={revealRef}
       aria-labelledby="home-start-here"
       data-home-editorial-cards=""
-      className="ural-section mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8"
+      className="ural-section w-full py-6 sm:py-8"
     >
       <div className="space-y-3">
-        <p className="text-xs font-semibold text-amber-800">{t.eyebrow}</p>
+        <p className="border-l-[3px] border-brand-gold pl-3 text-xs font-semibold text-amber-800">{t.eyebrow}</p>
         <h2 id="home-start-here" className="ural-section-title font-serif text-2xl font-black text-brand-navy sm:text-3xl">
           {t.title}
         </h2>

@@ -9,6 +9,10 @@
  * missing, so the next photo cannot ship without one.
  */
 export const RESPONSIVE_IMAGE_HEIGHTS: Readonly<Record<string, number>> = {
+  home_visa_checklist: 900,
+  home_application_help: 675,
+  home_trip_budget: 789,
+  home_flights_gate: 800,
   "about_hero_concourse_20261117": 670,
   "about_mid_desk_20261117": 896,
   "airport_departure_board_delay_claim_1790520824658": 670,

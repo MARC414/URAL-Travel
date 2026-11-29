@@ -4,6 +4,10 @@ This register records the source and attribution obligations for the site's loca
 
 | Asset | Placement | Source and credit | License |
 | --- | --- | --- | --- |
+| `home_visa_checklist` | Homepage editorial rules card, EN/BN | Owner-supplied `Card 1.png`; resized from 1448×1086 to 1200×900 | Supplied by owner for this use; external source/licence not independently verified. |
+| `home_application_help` | Homepage editorial assistance card, EN/BN | Owner-supplied `card 2.png`; resized to 1200×675 | Supplied by owner for this use; external source/licence not independently verified. |
+| `home_trip_budget` | Homepage editorial budget card, EN/BN | Owner-supplied `Cards All.png`; lower-left scene cropped at 760×500+0+520, resized to 1200×789 | Supplied by owner for this use; external source/licence not independently verified. Extracted source is lower resolution; no claim of restored detail. |
+| `home_flights_gate` | Homepage editorial flight card, EN/BN | Owner-supplied `Flights – Airport aircraft.png`; resized to 1200×800 | Supplied by owner for this use; external source/licence not independently verified. |
 | `flights_heathrow_b747_takeoff_20261101` | Flights index and route pages | [Thai Airways Boeing 747 taking off at Heathrow](https://commons.wikimedia.org/wiki/File:Thai_b747-400_hs-tgp_takeoff_london_heathrow_arp.jpg) — Adrian Pingstone (Arpingstone) | Public domain, released by the author. |
 | `hotels_london_marylebone_exterior_20261101` | Hotel-guide index | Pexels, image-search result/photo ID `3494638`; [Pexels London hotel search](https://www.pexels.com/search/hotel%20in%20london/) | [Pexels License](https://www.pexels.com/license/). |
 | `hotel_directory_hero_20261112` | Hotel-guide index | AI-generated illustrative hotel room for URAL Travel; not an identifiable property | No third-party photo attribution required. |
