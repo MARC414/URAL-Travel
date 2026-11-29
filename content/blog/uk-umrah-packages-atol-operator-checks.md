@@ -13,7 +13,7 @@ author: Farhan Momen (Founder & Travel Editor)
 authorBn: ফারহান মোমেন (ফাউন্ডার ও ট্রাভেল এডিটর)
 readTime: 9 min read
 readTimeBn: ৯ মিনিট পঠন
-updatedAt: "2026-11-12"
+updatedAt: "2026-11-26"
 coverImage: uk_umrah_packages_atol_20261112
 coverAltEn: A traveller hands a passport and booking documents to an airline agent at an airport check-in desk in daylight.
 coverAltBn: আলোকিত এয়ারপোর্ট চেক-ইন ডেস্কে এয়ারলাইন এজেন্টের হাতে পাসপোর্ট ও বুকিং কাগজ তুলে দিচ্ছেন এক ভ্রমণকারী।
@@ -198,6 +198,8 @@ Useful to have written down: the British Consulate General in Jeddah is **+966 1
 
 If the package's inclusions do not match what you actually want, the alternative is worth pricing honestly: our [UK pillar guide](/blog/umrah-hajj-guide-united-kingdom-2026) covers the visa routes and Nusuk step, [where to stay](/blog/hajj-umrah-accommodation-guide-makkah-madinah) covers hotel zones, and the [BRN and Rawdah walkthrough](/blog/nusuk-hotel-brn-rawdah-gate-guide) covers the permit chain. DIY is not automatically cheaper — it is simply a different set of risks, and the one you carry yourself. Two of those steps now have their own walkthroughs: [the UK–Saudi flights guide](/blog/uk-to-saudi-flights-umrah-direct-or-connecting) for what is nonstop and what it costs, and [the passport and visa step-by-step](/blog/uk-passport-umrah-visa-eta-evisa-waiver-step-by-step) for which entry route a British passport should use.
 
+For suspected deception or missing payments, use our [UK Hajj and Umrah fraud and financial-recovery guide](/blog/uk-hajj-umrah-fraud-guide) for historical cases, evidence checks and payment-specific claims.
+
 9. Frequently Asked Questions
 
 Is ATOL the same as travel insurance?
@@ -214,6 +216,8 @@ That is a decision about your own risk, and the FCDO advises against all but ess
 
 How do I know a package quote is reasonable?
 There is no official retail price, so compare the flight component first: KAYAK's route pages on 12 November 2026 showed Heathrow to Jeddah from £347 return with one stop and £669 direct, Manchester from £326 and £515. Then ask what the difference buys — hotel tier, nights, transfers and visa handling (checked 12 November 2026).
+
+
 
 <!-- lang:bn -->
 
@@ -293,6 +297,8 @@ There is no official retail price, so compare the flight component first: KAYAK'
 লিখে রাখার মতো তথ্য: জেদ্দায় ব্রিটিশ কনস্যুলেট জেনারেল **+৯৬৬ ১১ ৪৮১ ৯১০০**, আর পাসপোর্ট হারালে জরুরি ট্রাভেল ডকুমেন্টের খরচ **£১২৫** — তাই সময় হাতে রাখুন।
 
 প্যাকেজের অন্তর্ভুক্তি আপনার চাওয়ার সঙ্গে না মিললে বিকল্পটাও সৎভাবে দাম দেখুন: আমাদের [যুক্তরাজ্যের পিলার গাইডে](/blog/umrah-hajj-guide-united-kingdom-2026) আছে ভিসার রুট ও নুসুকের ধাপ, [আবাসন গাইডে](/blog/hajj-umrah-accommodation-guide-makkah-madinah) আছে হোটেল জোন, আর [BRN ও রওদা পারমিটের ধাপে](/blog/nusuk-hotel-brn-rawdah-gate-guide) আছে পারমিটের শৃঙ্খল। নিজে করলে খরচ স্বয়ংক্রিয়ভাবে কমে না — বদলে যায় ঝুঁকির বণ্টন, আর সেটি নিজেকেই বহন করতে হয়। এর দুটি ধাপের আলাদা গাইড আছে: কোনটা নন-স্টপ ও দাম কত, তা [যুক্তরাজ্য থেকে সৌদি ফ্লাইট গাইডে](/blog/uk-to-saudi-flights-umrah-direct-or-connecting); ব্রিটিশ পাসপোর্টে কোন প্রবেশ রুট, তা [পাসপোর্ট ও ভিসা গাইডে](/blog/uk-passport-umrah-visa-eta-evisa-waiver-step-by-step)।
+
+প্রতারণা বা পেমেন্ট খোয়া যাওয়ার সন্দেহে [যুক্তরাজ্যের হজ্জ-ওমরাহ প্রতারণা ও টাকা ফেরতের গাইডে](/blog/uk-hajj-umrah-fraud-guide) পুরোনো মামলা, প্রমাণ সংরক্ষণ ও পেমেন্টভেদে দাবির পথ দেখুন।
 
 ৯. সচরাচর জিজ্ঞাসা
 
