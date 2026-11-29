@@ -107,6 +107,16 @@ async function click(element: Element) {
   });
 }
 
+async function press(input: HTMLInputElement, key: string) {
+  await React.act(async () => {
+    input.dispatchEvent(new win.KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }) as unknown as Event);
+  });
+}
+
+function optionCodes(host: HTMLElement, selector = '[role="option"]') {
+  return [...host.querySelectorAll(selector)].map(option => option.lastElementChild?.textContent?.trim());
+}
+
 async function submitForm(host: HTMLElement) {
   const form = host.querySelector("form");
   assert.ok(form, "the widget renders a search form");
@@ -382,6 +392,105 @@ await test("manual_currency_survives_origin_change_and_swap", async () => {
       await unmount();
     }
   }
+});
+
+const homeAirports = { defaultOrigin: null, defaultDestination: null, internationalAirportSuggestions: true };
+const shortlist = ["LHR", "MAN", "DAC", "KTM", "JED", "MED", "DXB"];
+
+await test("empty_home_fields_offer_the_ordered_shortlist_without_selecting_an_airport", async () => {
+  for (const lang of ["en", "bn"] as const) {
+    const { host, unmount } = await mount({ lang, ...homeAirports });
+    try {
+      for (const field of [originInput(host), destInput(host)]) {
+        await React.act(async () => field.focus());
+        assert.deepEqual(optionCodes(host), shortlist, `${lang}: ${field.id} suggestions, in order`);
+        assert.match(host.querySelector('[role="listbox"]')?.textContent ?? "", lang === "bn" ? /প্রস্তাবিত বিমানবন্দর/ : /Suggested airports/);
+        assert.equal(field.value, "", "focus never commits the highlighted suggestion");
+        assert.equal(new URL(submitLink(host).href).searchParams.has("flightSearch"), false);
+      }
+    } finally { await unmount(); }
+  }
+});
+
+await test("home_destination_excludes_departure_from_empty_and_typed_suggestions", async () => {
+  const { host, unmount } = await mount({ lang: "en", ...homeAirports });
+  try {
+    const from = originInput(host);
+    await React.act(async () => from.focus());
+    await press(from, "ArrowDown");
+    assert.deepEqual(optionCodes(host, '[role="option"][aria-selected="true"]'), ["MAN"]);
+    await press(from, "Enter");
+    assert.match(from.value, /\(MAN\)/);
+    const to = destInput(host);
+    await React.act(async () => to.focus());
+    assert.deepEqual(optionCodes(host), ["LHR", "DAC", "KTM", "JED", "MED", "DXB"]);
+    await type(to, "MAN");
+    assert.ok(!optionCodes(host).includes("MAN"), "typed results cannot offer the same airport");
+    await type(to, "JFK");
+    assert.ok(optionCodes(host).includes("JFK"), "worldwide typing is not restricted to the shortlist");
+    await press(to, "Enter");
+    const provider = new URL(submitLink(host).href);
+    assert.equal(provider.origin, "https://flights.uraltravel.co.uk");
+    assert.equal(provider.searchParams.get("currency"), "GBP");
+    assert.match(provider.searchParams.get("flightSearch") ?? "", /^MAN\d{4}JFK\d{4}1$/);
+  } finally { await unmount(); }
+});
+
+await test("typing_the_departure_iata_does_not_substitute_another_destination", async () => {
+  const { host, unmount } = await mount({ lang: "en", ...homeAirports });
+  try {
+    const from = originInput(host);
+    await React.act(async () => from.focus());
+    await type(from, "DEL");
+    const delhi = [...host.querySelectorAll('[role="option"]')]
+      .find(option => option.lastElementChild?.textContent === "DEL");
+    assert.ok(delhi, "Delhi is a searchable airport");
+    await click(delhi);
+    assert.match(from.value, /\(DEL\)/);
+
+    const to = destInput(host);
+    await React.act(async () => to.focus());
+    await type(to, " dEl ");
+    const hasRoute = () => new URL(submitLink(host).href).searchParams.has("flightSearch");
+    assert.equal(hasRoute(), false, "the duplicate code must not prepare a route to a partial match");
+    assert.deepEqual(optionCodes(host), [], "the duplicate code must not offer unrelated airports instead");
+    await press(to, "Enter");
+    assert.equal(to.value, "", "keyboard confirmation must not commit a different airport");
+    assert.equal(hasRoute(), false);
+  } finally { await unmount(); }
+});
+
+await test("Sylhet_and_Chattogram_can_still_be_typed_and_swapped_on_Bengali_home", async () => {
+  const { host, unmount } = await mount({ lang: "bn", ...homeAirports });
+  try {
+    for (const [field, code] of [[originInput(host), "ZYL"], [destInput(host), "CGP"]] as const) {
+      await React.act(async () => field.focus());
+      await type(field, code);
+      assert.ok(optionCodes(host).includes(code));
+      await press(field, "Enter");
+    }
+    let params = new URL(submitLink(host).href).searchParams;
+    assert.equal(params.get("locale"), "bn");
+    assert.equal(params.get("currency"), "BDT");
+    assert.match(params.get("flightSearch") ?? "", /^ZYL\d{4}CGP\d{4}1$/);
+    await click(currencyButton(host, "EUR")!);
+    const swap = host.querySelector<HTMLButtonElement>('button[aria-label="যাত্রার স্থান এবং গন্তব্য অদলবদল করুন"]');
+    assert.ok(swap, "Bengali swap action is available");
+    await click(swap);
+    params = new URL(submitLink(host).href).searchParams;
+    assert.equal(params.get("currency"), "EUR");
+    assert.match(params.get("flightSearch") ?? "", /^CGP\d{4}ZYL\d{4}1$/);
+  } finally { await unmount(); }
+});
+
+await test("specialist_widget_keeps_Dhaka_first_suggestions_without_home_policy", async () => {
+  const { host, unmount } = await mount({ lang: "en", defaultOrigin: "DAC", defaultDestination: "DXB" });
+  try {
+    assert.match(destInput(host).value, /\(DXB\)/);
+    await React.act(async () => originInput(host).focus());
+    assert.deepEqual(optionCodes(host).slice(0, 3), ["DAC", "CGP", "ZYL"]);
+    assert.doesNotMatch(host.querySelector('[role="listbox"]')?.textContent ?? "", /Suggested airports/);
+  } finally { await unmount(); }
 });
 
 await test("global_inquiry_does_not_assume_dhaka_or_passport", async () => {

@@ -351,13 +351,6 @@ html {
   animation: heroEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* === STATS BAR === */
-.stats-bar {
-  background: rgba(11, 20, 38, 0.92);
-  backdrop-filter: blur(8px);
-  border-top: 1px solid rgba(246, 183, 60, 0.2);
-}
-
 /* ==========================================================================
    BROWSER SURFACES
    ==========================================================================
@@ -478,7 +471,6 @@ body > :not(#root):not(script):not(style):not([data-ural-overlay]) {
   .lg\:sticky,
   #mobile-intent-drawer,
   [data-ural-overlay],
-  .stats-bar,
   .consent-banner,
   .affiliate-toast,
   .back-to-top,

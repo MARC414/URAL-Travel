@@ -77,6 +77,7 @@ import { AscentMark } from "./components/AscentMark";
 import { RouteErrorBoundary } from "./components/RouteErrorBoundary";
 import { focusSitewideSignup } from "./utils/signupCta";
 import { SiteHeader } from "./components/SiteHeader";
+import { HomeGuideNavigation } from "./components/HomeGuideNavigation";
 import { NAVIGATION_RECORDS } from "./data/navigation";
 import { buildNavigation, navigationHref, navigationLocationPath, restoreNavigationFragment, selectNavigationSearchOpener } from "./utils/navigation";
 import {
@@ -2728,60 +2729,10 @@ export default function App() {
                 </a>
               </div>
 
-              {/* Pill List of Expert Features */}
-              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 sm:gap-4 pt-4">
-                <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/10 bg-white/5 text-white/95 text-xs sm:text-sm font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#F6B73C]" />
-                  {homePositioning.features[0]}
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/10 bg-white/5 text-white/95 text-xs sm:text-sm font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#F6B73C]" />
-                  {homePositioning.features[1]}
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/10 bg-white/5 text-white/95 text-xs sm:text-sm font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#F6B73C]" />
-                  {homePositioning.features[2]}
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/10 bg-white/5 text-white/95 text-xs sm:text-sm font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#F6B73C]" />
-                  {homePositioning.features[3]}
-                </span>
-              </div>
-              <a href={getLocalizedRouteHref("/bangladesh")} onClick={(event) => handleNavigationAnchorClick(event, "/bangladesh")} className="text-white underline underline-offset-4">
-                {homePositioning.bangladeshLinkLabel}
-              </a>
             </div>
           </div>
 
-          {/* Stats Bar Container (Full Width) */}
-          <div id="hero-stats-bar" className="stats-bar bg-brand-navy py-7 px-4 shadow-lg border-t border-b border-[#F6B73C]/20">
-            <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row items-center justify-around gap-6 md:gap-4 md:divide-x md:divide-white/10 text-center select-none">
-              <div className="flex-1 w-full space-y-1">
-                <div className="text-[#F6B73C] text-3xl font-extrabold leading-none">{isBn ? "সূত্রভিত্তিক" : "Source-backed"}</div>
-                <div className="text-white/75 text-[12px] uppercase tracking-widest font-semibold font-sans">
-                  {isBn ? "ট্রাভেল ও Umrah গাইড" : "Travel Guides"}
-                </div>
-              </div>
-              <div className="flex-1 w-full space-y-1 md:pl-4">
-                <div className="text-[#F6B73C] text-3xl font-extrabold leading-none">{isBn ? "বিশ্বজুড়ে" : "Global"}</div>
-                <div className="text-white/75 text-[12px] uppercase tracking-widest font-semibold font-sans">
-                  {isBn ? "ফ্লাইট খোঁজা" : "Flight Search"}
-                </div>
-              </div>
-              <div className="flex-1 w-full space-y-1 md:pl-4">
-                <div className="text-[#F6B73C] text-3xl font-extrabold leading-none">{isBn ? "আপনার পছন্দ" : "Your choice"}</div>
-                <div className="text-white/75 text-[12px] uppercase tracking-widest font-semibold font-sans">
-                  {isBn ? "দাম দেখার মুদ্রা" : "Display Currency"}
-                </div>
-              </div>
-              <div className="flex-1 w-full space-y-1 md:pl-4">
-                <div className="text-[#F6B73C] text-3xl font-extrabold leading-none">{isBn ? "বাংলাদেশ" : "Bangladesh"}</div>
-                <div className="text-white/75 text-[12px] uppercase tracking-widest font-semibold font-sans">
-                  {isBn ? "যাত্রার বিশেষ গাইড" : "Departure Expertise"}
-                </div>
-              </div>
-            </div>
-          </div>
+          <HomeGuideNavigation lang={lang} />
 
           {/* 🟦 SECTION 1.2: OFFICIAL BOOKING & TRAVEL INVENTORY PARTNERS MARQUEE (PALED STRIP DIRECTLY UNDER HERO) */}
           <div className="w-full bg-slate-50/85 border-b border-slate-200/80">
@@ -2872,6 +2823,7 @@ export default function App() {
                         defaultOrigin={null}
                         defaultDestination={null}
                         showQuickRoutes={false}
+                        internationalAirportSuggestions
                         compactSubmit
                         onOpenPriceAlert={openPriceAlert}
                       />

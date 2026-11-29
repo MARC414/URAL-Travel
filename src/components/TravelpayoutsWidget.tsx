@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useMemo, useId } from 'react';
+import React, { useCallback, useEffect, useRef, useState, useMemo, useId } from 'react';
 import {
   Plane,
   Globe,
@@ -134,6 +134,11 @@ const AIRPORTS_DIRECTORY = [
   { code: 'SYD', city: 'Sydney', name: 'Kingsford Smith Airport', country: 'Australia', flag: '🇦🇺' },
   { code: 'MEL', city: 'Melbourne', name: 'Melbourne Airport', country: 'Australia', flag: '🇦🇺' },
 ];
+
+const HOME_SUGGESTED_AIRPORTS = ['LHR', 'MAN', 'DAC', 'KTM', 'JED', 'MED', 'DXB'].flatMap((code) => {
+  const airport = AIRPORTS_DIRECTORY.find((entry) => entry.code === code);
+  return airport ? [airport] : [];
+});
 
 const ROUTE_DATABASE = {
   KTM: {
@@ -1040,12 +1045,23 @@ function findAirportInfo(codeOrQuery: string | null | undefined): AirportSelecti
   return null;
 }
 
+/** Keep the active option inside the popup without moving the page. */
+function keepAirportOptionVisible(option: HTMLButtonElement | null) {
+  const list = option?.parentElement;
+  if (!option || !list) return;
+  const top = option.offsetTop;
+  const bottom = top + option.offsetHeight;
+  if (top < list.scrollTop) list.scrollTop = top;
+  else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
+}
+
 export default function TravelpayoutsWidget({
   defaultOrigin,
   defaultDestination,
   showQuickRoutes = true,
   showInlineResults = false,
   compactSubmit = false,
+  internationalAirportSuggestions = false,
   lang = 'en',
   onOpenPriceAlert,
 }: {
@@ -1057,6 +1073,8 @@ export default function TravelpayoutsWidget({
   showInlineResults?: boolean;
   /** When true, the submit button shows only "Search Flights" (no arrow, no route/currency summary). Used on the homepage. */
   compactSubmit?: boolean;
+  /** Use the international homepage shortlist instead of the legacy empty-field defaults. */
+  internationalAirportSuggestions?: boolean;
   lang?: 'en' | 'bn';
   onOpenPriceAlert?: (dest?: string) => void;
 }) {
@@ -1079,6 +1097,11 @@ export default function TravelpayoutsWidget({
   const [globalQuickQuery, setGlobalQuickQuery] = useState('');
   const [activeDropdown, setActiveDropdown] = useState<'origin' | 'dest' | 'global' | null>(null);
   const [highlightIndex, setHighlightIndex] = useState(0);
+  const highlightedAirport = useRef<HTMLButtonElement | null>(null);
+  const registerHighlightedAirport = useCallback((option: HTMLButtonElement | null) => {
+    highlightedAirport.current = option;
+    keepAirportOptionVisible(option);
+  }, []);
   const [swapRotation, setSwapRotation] = useState(0);
   const [listeningField, setListeningField] = useState(null); // 'origin' | 'dest' | null
   const [voiceFeedback, setVoiceFeedback] = useState<{ type: 'listening' | 'success' | 'error'; text: string } | null>(null);
@@ -1415,8 +1438,20 @@ export default function TravelpayoutsWidget({
     };
   }, [originQuery, destQuery, globalQuickQuery, activeDropdown]);
 
+  const excludedDestinationCode = internationalAirportSuggestions ? originInfo?.code : undefined;
+  const isDepartureAirportCode = (query: string) => query.trim().toUpperCase() === excludedDestinationCode;
+  const suggestedAirportsLabel = isBn ? 'প্রস্তাবিত বিমানবন্দর' : 'Suggested airports';
+  const showOriginShortlist = internationalAirportSuggestions && !originQuery.trim();
+  const showDestShortlist = internationalAirportSuggestions && !destQuery.trim();
+
   const getFilteredAirports = (queryStr, field = 'dest') => {
     const q = (queryStr || '').trim().toLowerCase();
+    const excludedCode = field === 'dest' ? excludedDestinationCode : undefined;
+    // An explicitly repeated IATA code must not turn into a partial name match.
+    if (field === 'dest' && isDepartureAirportCode(q)) return [];
+    if (!q && internationalAirportSuggestions && field !== 'global') {
+      return HOME_SUGGESTED_AIRPORTS.filter((airport) => airport.code !== excludedCode);
+    }
     const compactUpper = q.toUpperCase().replace(/[^A-Z]/g, '');
     const aliasCode = TYPO_AND_ALIAS_MAP[compactUpper];
 
@@ -1450,14 +1485,14 @@ export default function TravelpayoutsWidget({
         merged.push(rem);
       }
     }
-    return merged.slice(0, 10);
+    return merged.filter((airport) => airport.code !== excludedCode).slice(0, 10);
   };
 
   const resolveTypedPlaceIfAny = (currentInfo, typedText, field = 'dest') => {
     if (!typedText || !typedText.trim()) return currentInfo;
-    const matches = getFilteredAirports(typedText, field);
-    if (matches.length > 0) return matches[0];
-    return findAirportInfo(typedText);
+    if (field === 'dest' && isDepartureAirportCode(typedText)) return null;
+    const match = getFilteredAirports(typedText, field)[0] ?? findAirportInfo(typedText);
+    return field === 'dest' && match?.code === excludedDestinationCode ? null : match;
   };
 
   const executeSearch = ({
@@ -1545,21 +1580,29 @@ export default function TravelpayoutsWidget({
   const handleInputKeyDown = (e, field) => {
     const queryStr = field === 'origin' ? originQuery : destQuery;
     const suggestions = getFilteredAirports(queryStr, field);
-    if (e.key === 'ArrowDown') {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
       setActiveDropdown(field);
-      setHighlightIndex((prev) => (suggestions.length ? (prev + 1) % suggestions.length : 0));
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      setActiveDropdown(field);
+      const step = e.key === 'ArrowDown' ? 1 : -1;
       setHighlightIndex((prev) =>
-        suggestions.length ? (prev - 1 + suggestions.length) % suggestions.length : 0
+        suggestions.length ? (prev + step + suggestions.length) % suggestions.length : 0
       );
+      if (internationalAirportSuggestions && suggestions.length) {
+        const input = e.currentTarget;
+        // The popup itself may extend below a small screen. Only arrow keys
+        // should move the page to reveal a row; don't jump on focus or typing.
+        window.requestAnimationFrame(() => {
+          if (document.activeElement === input) {
+            highlightedAirport.current?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+          }
+        });
+      }
     } else if (e.key === 'Escape') {
       setActiveDropdown(null);
-    } else if (e.key === 'Enter' && activeDropdown === field && suggestions.length > 0) {
+    } else if (e.key === 'Enter' && activeDropdown === field) {
+      if (!suggestions.length && !(field === 'dest' && isDepartureAirportCode(queryStr))) return;
       e.preventDefault();
-      const picked = suggestions[highlightIndex] || suggestions[0];
+      const picked = suggestions[highlightIndex] ?? suggestions[0] ?? null;
       if (field === 'origin') {
         setOriginInfo(picked);
         setOriginQuery('');
@@ -1631,11 +1674,10 @@ export default function TravelpayoutsWidget({
 
   const effectiveDest = useMemo(() => {
     if (activeDropdown === 'dest' && destQuery.trim()) {
-      const matches = getFilteredAirports(destQuery, 'dest');
-      return matches.length > 0 ? matches[0] : findAirportInfo(destQuery);
+      return resolveTypedPlaceIfAny(destInfo, destQuery, 'dest');
     }
     return destInfo;
-  }, [activeDropdown, destQuery, destInfo, destRemoteSuggestions]);
+  }, [activeDropdown, destQuery, destInfo, destRemoteSuggestions, excludedDestinationCode]);
 
   // A null selection renders an empty field with localized guidance. It must
   // never fabricate an airport, reuse the first directory entry, or crash.
@@ -1644,9 +1686,9 @@ export default function TravelpayoutsWidget({
   const originFieldHint = isBn
     ? 'যাত্রা শুরু করতে ছাড়ার বিমানবন্দর বেছে নিন'
     : 'Select a departure airport';
-  const destFieldHint = isBn
-    ? 'গন্তব্য বিমানবন্দর বেছে নিন'
-    : 'Select a destination airport';
+  const destFieldHint = activeDropdown === 'dest' && isDepartureAirportCode(destQuery)
+    ? (isBn ? 'গন্তব্যের জন্য আলাদা বিমানবন্দর বেছে নিন।' : 'Choose a different destination airport.')
+    : (isBn ? 'গন্তব্য বিমানবন্দর বেছে নিন' : 'Select a destination airport');
   const destCityLabel = effectiveDest?.city || (isBn ? 'গন্তব্য' : 'your destination');
 
   const liveFormSearchCode = useMemo(() => {
@@ -1963,14 +2005,15 @@ export default function TravelpayoutsWidget({
                   role="listbox"
                   className="absolute left-0 right-0 top-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-2xl z-50 max-h-72 overflow-y-auto py-1.5"
                 >
-                  <div className="px-3.5 py-2 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 bg-slate-50/70">
-                    {isBn
+                  <div className={`px-3.5 py-2 text-[10px] font-mono font-bold uppercase tracking-wider border-b border-slate-100 bg-slate-50/70 ${showOriginShortlist ? 'text-slate-600' : 'text-slate-400'}`}>
+                    {showOriginShortlist ? suggestedAirportsLabel : isBn
                       ? 'যাত্রার বিমানবন্দর নির্বাচন করুন (যেকোনো শহর টাইপ করুন)'
                       : 'Select Departure Airport · Typo-Tolerant Global Search'}
                   </div>
                   {getFilteredAirports(originQuery, 'origin').map((airport, idx) => (
                     <button
                       key={`orig-${airport.code}-${airport.city}`}
+                      ref={internationalAirportSuggestions && idx === highlightIndex ? registerHighlightedAirport : undefined}
                       type="button"
                       role="option"
                       aria-selected={idx === highlightIndex}
@@ -2128,14 +2171,15 @@ export default function TravelpayoutsWidget({
                   role="listbox"
                   className="absolute left-0 right-0 top-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-2xl z-50 max-h-72 overflow-y-auto py-1.5"
                 >
-                  <div className="px-3.5 py-2 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 bg-slate-50/70">
-                    {isBn
+                  <div className={`px-3.5 py-2 text-[10px] font-mono font-bold uppercase tracking-wider border-b border-slate-100 bg-slate-50/70 ${showDestShortlist ? 'text-slate-600' : 'text-slate-400'}`}>
+                    {showDestShortlist ? suggestedAirportsLabel : isBn
                       ? 'গন্তব্য শহর বা বিমানবন্দর নির্বাচন করুন'
                       : 'Select Global Destination · City, Country, or IATA'}
                   </div>
                   {getFilteredAirports(destQuery, 'dest').map((airport, idx) => (
                     <button
                       key={`dest-${airport.code}-${airport.city}`}
+                      ref={internationalAirportSuggestions && idx === highlightIndex ? registerHighlightedAirport : undefined}
                       type="button"
                       role="option"
                       aria-selected={idx === highlightIndex}

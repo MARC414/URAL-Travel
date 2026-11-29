@@ -152,6 +152,7 @@ import {
   KLOOK_HOTEL_COMMISSION_NOTE,
 } from "../src/components/KlookHotelOffers";
 import { KlookHotelSpotlight } from "../src/components/KlookHotelSpotlight";
+import { HomeGuideNavigation } from "../src/components/HomeGuideNavigation";
 import {
   HAJJ_UMRAH_FAQS,
   generateFAQSchema,
@@ -415,9 +416,7 @@ function localizeHomeHero(html: string, lang: "en" | "bn"): string {
     .replace(/(<p class="pre-hydration-hero__description">)[\s\S]*?(<\/p>)/, `$1${escapeHtml(copy.subtitle)}$2`)
     .replace('aria-label="Travel planning from anywhere"', `aria-label="${lang === "bn" ? "যেকোনো স্থান থেকে ভ্রমণ পরিকল্পনা" : "Travel planning from anywhere"}"`)
     .replace('href="/flights">Search Global Flights', `href="${lang === "bn" ? "/bn/flights" : "/flights"}">${lang === "bn" ? "গ্লোবাল ফ্লাইট খুঁজুন" : "Search Global Flights"}`)
-    .replace('href="/hotels">Explore Global Hotels', `href="${lang === "bn" ? "/bn/hotels" : "/hotels"}">${lang === "bn" ? "হোটেল ও আবাসন খুঁজুন" : "Explore Global Hotels"}`)
-    .replace('href="/bangladesh">Travelling from Bangladesh? Start here', `href="${lang === "bn" ? "/bn/bangladesh" : "/bangladesh"}">${escapeHtml(copy.bangladeshLinkLabel)}`)
-    .replace("<!-- HOME_POSITIONING_FEATURES -->", `<ul>${copy.features.map(feature => `<li>${escapeHtml(feature)}</li>`).join("")}</ul>`);
+    .replace('href="/hotels">Explore Global Hotels', `href="${lang === "bn" ? "/bn/hotels" : "/hotels"}">${lang === "bn" ? "হোটেল ও আবাসন খুঁজুন" : "Explore Global Hotels"}`);
 }
 
 function renderVisibleFaqHtml(
@@ -3573,7 +3572,7 @@ function buildBengaliBody(
     const source = fs.readFileSync(path.join(ROOT_DIR, "index.html"), "utf8");
     const hero = source.match(/<section class="hero-bg pre-hydration-hero"[\s\S]*?<\/section>/)?.[0];
     if (!hero) throw new Error("The source homepage is missing the first-paint hero");
-    return `${localizeHomeHero(hero, "bn")}<article><h2>ভ্রমণ পরিকল্পনার গাইড ও পরবর্তী ধাপ</h2>
+    return `${localizeHomeHero(hero, "bn")}${renderToStaticMarkup(React.createElement(HomeGuideNavigation, { lang: "bn" }))}<article><h2>ভ্রমণ পরিকল্পনার গাইড ও পরবর্তী ধাপ</h2>
       <p>বিশ্বজুড়ে ফ্লাইট খুঁজুন, হোটেল সেবাদাতার লিংক দেখুন এবং আপনার পাসপোর্ট ও যাত্রার স্থান অনুযায়ী শর্ত যাচাই করতে সংশ্লিষ্ট গাইড ব্যবহার করুন। বাংলাদেশভিত্তিক গাইডে ঢাকা থেকে রুট, পাসপোর্টের চেকলিস্ট ও BDT বাজেট ইনপুট বজায় রয়েছে।</p>
       ${renderToStaticMarkup(React.createElement(EvisaHomeSection, { lang: "bn" }))}
       ${bnLinkList("মূল ভ্রমণ পরিকল্পনা", [
@@ -5650,6 +5649,9 @@ function staticAffiliateDisclosure(isBn: boolean): string {
 
     if (r.routePath === "/") {
       pageHtml = localizeHomeHero(pageHtml, "en");
+      const guideNavMarker = "<!-- HOME_GUIDE_NAVIGATION -->";
+      if (!pageHtml.includes(guideNavMarker)) throw new Error("The source homepage is missing the guide navigation marker.");
+      pageHtml = pageHtml.replace(guideNavMarker, renderToStaticMarkup(React.createElement(HomeGuideNavigation, { lang: "en" })));
       pageHtml = injectScheduledBlogDirectory(pageHtml);
       const evisaHomeMarker = "<!-- HOME_EVISAS -->";
       if (!pageHtml.includes(evisaHomeMarker)) throw new Error("The source homepage is missing the eVisas marker.");
