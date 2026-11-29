@@ -1,5 +1,7 @@
 # URAL Photographic Card Sections — Execution Plan (smallest units)
 
+> **29 November 2026 review note:** The [revised homepage-only plan](2026-11-29-homepage-photo-cards.md) and [owner’s four-photo brief](../specs/2026-11-29-homepage-photo-brief.md) replace this broader proposal for the current review. The earlier image assignments and Phase 5 dependencies below are supporting history, not current work orders.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: `executing-plans`, or `subagent-driven-development` when the owner selects delegation. This is a **plan-only** document. No application edits, image generation, build, merge or deployment until the owner signs off at **U0.3**.
 
 **Goal:** Replace the homepage's button-only “Everything You Need Before You Book” panel with one photographic card section, then carry the same card anatomy onto four editorial index pages — without changing the hero, navigation, palette, URLs, article bodies or affiliate integrations.
