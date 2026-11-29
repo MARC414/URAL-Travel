@@ -22,13 +22,14 @@ const { UK_HUB_UPDATED, CONTENT_UPDATED } = await import("../src/data/contentMet
 const built = process.argv.includes("--built");
 const distDir = "dist";
 
-// The seven UK-reader pillar posts. The Bangladesh outbound "Europe, UK & USA"
+// The UK-reader guides, including the owner-requested fraud publication. The Bangladesh outbound "Europe, UK & USA"
 // guide is deliberately absent: it serves a reader leaving Bangladesh.
 const UK_HUB_SLUGS = [
   "hajj-2027-uk-dates-nusuk-registration-cost",
   "madinah-first-uk-umrah-routings-open-jaw-stopover",
   "ramadan-umrah-2027-uk-dates-fares-last-ten-nights",
   "uk-passport-umrah-visa-eta-evisa-waiver-step-by-step",
+  "uk-hajj-umrah-fraud-guide",
   "uk-to-saudi-flights-umrah-direct-or-connecting",
   "uk-umrah-packages-atol-operator-checks",
   "umrah-hajj-guide-united-kingdom-2026",
@@ -49,7 +50,7 @@ function test(name: string, fn: () => void) {
 const hubHtml = renderToStaticMarkup(React.createElement(UkHubView as React.ComponentType<Record<string, unknown>>, {}));
 const linkedSlugs = [...hubHtml.matchAll(/href="\/blog\/([^"?#]+)"/g)].map((match) => match[1]).sort();
 
-test("uk_hub_lists_its_seven_uk_posts_and_no_nusuk_article", () => {
+test("uk_hub_lists_its_uk_posts_and_no_nusuk_article", () => {
   assert.deepStrictEqual(
     linkedSlugs,
     UK_HUB_SLUGS,

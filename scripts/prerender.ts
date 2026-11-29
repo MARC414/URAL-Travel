@@ -5771,13 +5771,13 @@ function generateSiteSearchIndex(enRoutes: PrerenderRoute[], bnRoutes: Prerender
     const bn = bnByEnglishPath.get(englishPath);
     const aliases = SITE_SEARCH_ALIASES[englishPath];
     const bnPath = bn?.routePath;
+    // Titles and descriptions already travel as their own fields and are
+    // added to the corpus by prepareSiteSearchIndex; do not transmit twice.
     const searchText = [
-      en.title,
-      en.description,
       stripHtmlForSearch(en.bodyHtml),
       ...(aliases?.en ?? []),
       ...(aliases?.bn ?? []),
-      ...(bn ? [bn.title, bn.description, stripHtmlForSearch(bn.bodyHtml)] : []),
+      ...(bn ? [stripHtmlForSearch(bn.bodyHtml)] : []),
     ].filter(Boolean).join(" ");
     return {
       id: englishPath,
