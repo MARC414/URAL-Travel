@@ -32,9 +32,19 @@ function test(name: string, run: () => void) { run(); checks++; console.log(`PAS
 const en = buildNavigation(NAVIGATION_RECORDS, "en");
 const bn = buildNavigation(NAVIGATION_RECORDS, "bn");
 test("Readers scan the seven approved tasks, not suppliers", () => {
-  assert.deepEqual(en.primary.map(item => item.label), ["Destinations", "Things to Do", "Flights", "Hotels", "Visa Guides", "Umrah & Hajj", "Guides & Tools"]);
+  assert.deepEqual(en.primary.map(item => item.label), ["Destinations", "Flights", "Hotels", "Visa Guides", "Umrah & Hajj", "Guides & Tools", "Things to Do"]);
   assert.deepEqual(en.utility.map(item => item.path), ["/", "/about", "/partners", "/contact"]);
   assert.deepEqual(en.menus.destinations.groups.map(group => group.label), ["Middle East", "Europe & UK", "Asia", "Americas"]);
+});
+test("Guides & Tools opens the blog while the mega panel routes to the tools hub", () => {
+  for (const model of [en, bn]) {
+    const tools = model.primary.find(item => item.id === "tools");
+    assert.ok(tools, "Guides & Tools stays in the primary row");
+    assert.equal(tools?.path, "/blog", "the primary click opens the blog");
+    assert.equal(model.menus.tools.parent.path, "/tools", "All planning tools still points at the tools hub");
+    const activities = model.primary.findIndex(item => item.id === "activities");
+    assert.equal(activities, model.primary.length - 1, "Things to Do is the last primary item");
+  }
 });
 for (const id of ["destinations", "activities", "visas", "tools"] as const) {
   test(`${id}: approved group destinations survive in both locales`, () => {

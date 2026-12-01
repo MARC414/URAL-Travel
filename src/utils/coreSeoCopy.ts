@@ -327,9 +327,9 @@ export const CORE_PRIORITY_SEO_COPY: Record<string, SeoCopy> = {
       "Understand how URAL Travel Intelligence collects, processes, and protects your data, our Google Consent Mode v2 implementation, and affiliate partner disclosures.",
   },
   "/blog": {
-    title: "Bangladesh Travel Blog: Visa, Umrah & BDT Guides | URAL",
+    title: "URAL Travel Blog: Visa Checklists, Umrah & Trip Budget Guides",
     description:
-      "Read practical travel guides for Bangladeshi travelers, covering visas, flights from Dhaka, Umrah planning, BDT budgets and destination itineraries.",
+      "Practical travel guides for global travelers: visa checklists, DIY Umrah planning, destination itineraries and smart trip budgets — sourced, dated and updated by URAL editors.",
   },
   "/about": {
     title: "About URAL Travel Intelligence | Farhan Momen, Founder & Travel Editor",
@@ -372,9 +372,9 @@ export const CORE_BENGALI_SEO_COPY: Record<string, SeoCopy> = {
   },
   "/": getHomePositioning("bn"),
   "/blog": {
-    title: "বাংলাদেশ ভ্রমণ ব্লগ: ভিসা, ওমরাহ ও টাকায় গাইড | URAL",
+    title: "URAL ট্রাভেল ব্লগ: ভিসা চেকলিস্ট, ওমরাহ ও ট্রিপ বাজেট গাইড",
     description:
-      "বাংলাদেশি ভ্রমণকারীদের জন্য ব্যবহারিক ভ্রমণ গাইড পড়ুন — ভিসা, ঢাকা থেকে ফ্লাইট, ওমরাহ পরিকল্পনা, টাকায় বাজেট ও গন্তব্যভিত্তিক দিকনির্দেশনা।",
+      "বিশ্বজুড়ে ভ্রমণকারীদের জন্য ব্যবহারিক গাইড পড়ুন — ভিসা চেকলিস্ট, DIY Umrah পরিকল্পনা, গন্তব্যভিত্তিক ইটিনারারি ও স্মার্ট ট্রিপ বাজেট, URAL এডিটরদের যাচাইকৃত।",
   },
   "/contact": {
     title: "ঢাকায় URAL ট্রাভেল ইনফরমেশন ডেস্কে যোগাযোগ | URAL",

@@ -46,10 +46,10 @@ test("published_hub_is_in_the_guides_tools_prepare_group_in_both_locales", () =>
   assert.match(record?.label.bn ?? "", /[\u0980-\u09FF]/, "the BN label is naturally Bengali");
 });
 
-test("approved_primary_row_and_geographic_order_are_unchanged", () => {
+test("approved_primary_row_with_things_to_do_last", () => {
   assert.deepStrictEqual(
     en.primary.map((item) => item.label),
-    ["Destinations", "Things to Do", "Flights", "Hotels", "Visa Guides", "Umrah & Hajj", "Guides & Tools"],
+    ["Destinations", "Flights", "Hotels", "Visa Guides", "Umrah & Hajj", "Guides & Tools", "Things to Do"],
   );
   assert.deepStrictEqual(
     en.menus.destinations.groups.map((group) => group.label),

@@ -112,9 +112,9 @@ export default function BlogIndexRouteView({ context }: RouteViewProps) {
 
                     {isBn
 
-                      ? "বাংলাদেশি ভ্রমণকারীদের জন্য Travel Guide, Hajj ও Umrah প্রস্তুতি এবং BDT বাজেট প্ল্যান"
+                      ? "URAL ট্রাভেল ব্লগ: ভিসা চেকলিস্ট, ওমরাহ ও ট্রিপ বাজেট গাইড"
 
-                      : "Bangladesh Outbound Travel Blog: Visa Checklists, DIY Umrah & BDT Trip Guides"}
+                      : "URAL Travel Blog: Visa Checklists, Umrah & Trip Budget Guides"}
 
                   </h1>
 
@@ -124,9 +124,9 @@ export default function BlogIndexRouteView({ context }: RouteViewProps) {
 
                     {isBn
 
-                      ? "বাংলাদেশি পাসপোর্টধারীদের জন্য সহজ বাংলায় তৈরি ধাপে ধাপে গাইড—সরকারি নিয়মে Hajj রেজিস্ট্রেশন, Nusuk App দিয়ে DIY Umrah, Dual-Currency Card Endorsement, Dhaka Airport Immigration চেকলিস্ট এবং কম খরচে ফ্যামিলি ট্যুর পরিকল্পনা।"
+                      ? "আন্তর্জাতিক ভ্রমণকারীদের জন্য সহজবোধ্য ধাপে ধাপে গাইড—ভিসা চেকলিস্ট, Nusuk App দিয়ে DIY Umrah, ফ্লাইট ও হোটেল তুলনা এবং গন্তব্যভিত্তিক স্মার্ট বাজেট পরিকল্পনা। সবগুলোই URAL এডিটরদের যাচাইকৃত ও তারিখসহ।"
 
-                      : "Step-by-step editorial playbooks researched for Bangladeshi passport holders—covering DIY Umrah with the Nusuk app, dual-currency card endorsement, Dhaka Airport immigration checklists, and BDT destination budgets."}
+                      : "Step-by-step editorial playbooks for international travelers—visa checklists, DIY Umrah with the Nusuk app, flight and hotel comparisons, and destination budgets, all researched and dated by URAL editors."}
 
                   </p>
 
@@ -283,7 +283,7 @@ export default function BlogIndexRouteView({ context }: RouteViewProps) {
 
                         ? "অনুগ্রহ করে অন্য শব্দ দিয়ে খুঁজুন অথবা সব গাইড দেখতে নিচের বাটনে ক্লিক করুন।"
 
-                        : "Try clearing your search filter or switching back to All Guides to browse our complete library of Bangladeshi travel guides."}
+                        : "Try clearing your search filter or switching back to All Guides to browse our complete library of travel guides."}
 
                     </p>
 

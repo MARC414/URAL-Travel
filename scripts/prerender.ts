@@ -3114,9 +3114,9 @@ function buildAllRoutes(): PrerenderRoute[] {
 
   // 13. Blog Hub (/blog) + individual Blog Guides (/blog/:slug)
   const blogHubTitle =
-    "Travel Guides, Umrah Preparation & Outbound Intelligence for Bangladesh (2026) | URAL Blog";
+    "URAL Travel Blog: Visa Checklists, Umrah & Trip Budget Guides";
   const blogHubDesc =
-    "Explore verified travel guides built for Bangladeshi travelers: DIY Umrah & Hajj preparation, dual-currency card endorsement, visa checklists, and family trip budgets in BDT.";
+    "Practical travel guides for global travelers: visa checklists, DIY Umrah planning, destination itineraries and smart trip budgets — sourced, dated and updated by URAL editors.";
   routes.push({
     routePath: "/blog",
     canonicalUrl: `${BASE_URL}/blog`,
