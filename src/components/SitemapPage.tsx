@@ -1278,7 +1278,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
         </div>
 
         <nav
-          aria-label="All Bangladesh Travel Blog Guides"
+          aria-label="All URAL Travel Blog Guides"
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"
         >
           {localizedBlogs.map((post, idx) => {
