@@ -1,7 +1,7 @@
 # Stage 2 — Expansion: the earning plan
 
 **Lifecycle: CURRENT PLAN. Created 2 December 2026. Supersedes `KLOOK-PARTNER-ASSETS-PLAN.md`.**
-**Status: awaiting owner approval on the tier order. No site change has been made.**
+**Status: E0 is on GitHub `main` with no page changes. E1 and release are not approved.**
 
 Read with:
 - [`KLOOK-PARTNER-ASSETS.md`](KLOOK-PARTNER-ASSETS.md) — what the raw files are and what may not be done with them
@@ -15,13 +15,16 @@ Read with:
 
 The first plan was built on the **14 promo codes**. That was the wrong centre of gravity, for three reasons:
 
-1. The codes expire on **31 December 2026** — 29 days from today.
+1. **13 of 14** codes expire on **31 December 2026**.
 2. The codes are **not confirmed** as cleared for affiliate republication. Still open.
-3. The commission is earned on the **tracked click**, not on the code. The code is a 5% reader discount, not our revenue.
+3. Tracked clicks measure referrals; **confirmed qualifying bookings** earn commission. Reader discounts are optional.
 
-What the full inventory actually contains is far more valuable: **2,720 distinct live products across 19 destinations**, plus **831 hotels**, plus hotel deal sheets, transport passes and convenience products. Most of that does not expire in December.
+E0 records **2,720 distinct activity placements across 19 destinations** and **831 hotel records**.
+These are snapshot counts, not proof of bookability. **2,633 of 2,720** activity placements end on
+**31 December 2026**, and **25** had not started on the 2 December snapshot date.
 
-**So the plan is rewired:** from *"publish some promo codes before they die"* to **"open more destinations, on pages we already have, from inventory that lives longer."**
+Start with a few verified placements on existing pages. Refresh short-lived inventory before each
+unit instead of planning to fill quotas from the December export.
 
 The codes become a small optional layer on top, if and when permission arrives.
 
@@ -33,13 +36,13 @@ The codes become a small optional layer on top, if and when permission arrives.
 which `python scripts/klook/parse-workbook.py` derives from the two partner workbooks, and which
 `npm run verify:klook` re-checks. Snapshot **2026-12-02**.
 
-One row here is **one bookable product**, not one spreadsheet row. The workbook stacks overlapping
+One row here is **one recorded product ID**, not one spreadsheet row. The workbook stacks overlapping
 campaigns, so the same activity id appears several times with different discounts and windows. The
-generator collapses each id to its currently-running placement. A count of sheet rows therefore
+generator keeps one ranked placement per ID after excluding expired rows. A count of sheet rows therefore
 overstates the inventory — which is why the first version of this table did not survive contact
 with the data.
 
-| Destination | Offers | Attr | Tours | Hotels | Deal hotels | Latest live end | Page |
+| Destination | Offers | Attr | Tours | Hotels | Deal hotels | Latest recorded activity end | Page |
 |---|---:|---:|---:|---:|---:|---|---|
 | **Japan** | **914** | 29 | 884 | **168** | 101 | **2028-03-31** | new |
 | **Mainland China** | **336** | 29 | 307 | **125** | 36 | 2026-12-31 | new |
@@ -67,11 +70,11 @@ with the data.
 | Measure | Value |
 |---|---:|
 | Rows carrying an activity id | 4,721 |
-| Live on the snapshot date | 2,895 (61%) |
+| Named rows retained before deduplication | 2,895 (61%) |
 | **Already expired** | **1,604 (34%)** |
 | No end date given (unknown, not evergreen) | 10 |
 | **No product name at all** | **212** |
-| Distinct live products after collapsing campaigns | **2,720** |
+| Distinct placements after collapsing campaigns | **2,720** |
 | Hotels | 831 |
 | Promo codes | 14, from 47 code × product rows |
 
@@ -89,18 +92,17 @@ Two data faults are recorded rather than smoothed over:
   and not the 17 the raw sheet suggested — the other 9 were Istanbul and Cappadocia tours.
 
 
-### The three facts that drive every decision below
+### The evidence and earnings hypothesis
 
-**Fact 1 — Japan is the deepest market by a wide margin.** 914 live products, 168 hotels and the
-longest-lived deal in the entire pack (**31 March 2028**). It is 2.7× China, the next destination.
-Its hotel deal is also the only one that survives the new year in useful form: *stay a minimum of
-3 nights, up to 50% off, stays 1 December 2026 – 31 March 2027*, across 64 properties.
+**Fact 1 — Japan has the most records.** 914 activities and 168 hotels in the snapshot. The
+latest dated activity ends on **31 March 2028**. The separate 64-property hotel campaign lists
+stays through **31 March 2027**; its booking eligibility still needs checking.
 
 **Fact 2 — Only five destinations already have a page on uraltravel.co.uk.**
 
 | Existing destination page | Klook inventory available | Gap |
 |---|---|---|
-| `/destinations/thailand-guide` | 217 offers, 100 hotels | Only 8 are attractions; hotel picks unused |
+| `/destinations/thailand-guide` | 217 activity records, 100 hotels | Only 8 activity records are attractions. Start by reviewing the existing Bangkok hotel guide, not by assuming every E0 record is new |
 | `/destinations/malaysia-guide` | 28 offers, 101 hotels | Thin on tours; hotel picks unused |
 | `/destinations/singapore-guide` | 32 offers, 4 hotels | **Zero** Klook content wired; few hotels |
 | `/destinations/dubai-guide` | 4 offers, 0 hotels | **Zero** Klook content wired; inventory is thin |
@@ -112,21 +114,16 @@ pages but very little usable inventory. That does not change the order — a pag
 still costs less to improve than a new one — but it caps what E2–E5 can achieve, and it means
 **E1 Thailand is the only primary unit with enough inventory to build a rich page**.
 
-**Fact 3 — The commission is asymmetric.** Hotels pay 8%; tours and attractions pay 12%. But the basket sizes invert it:
-
-| Booking | Typical value | Rate | You earn |
-|---|---:|---:|---:|
-| Bangkok hotel, 4 nights | ~$280 | 8% | **~$22** |
-| Day tour | ~$60 | 12% | ~$7 |
-| Attraction ticket | ~$25 | 12% | ~$3 |
-
-**Hotels are the revenue engine. Attractions and tours are the click magnet that gets someone onto the page.** A destination page needs both: attractions to earn the search visit, hotels to earn the money.
+**Hypothesis — Hotels are the first commission test.** A multi-night booking can have a higher
+order value than an attraction ticket. Use relevant activities to help readers plan, then compare
+tracked clicks, qualifying bookings and confirmed commission by placement. The December commission
+boost is time-limited; do not assume it applies to later stages.
 
 ---
 
 ## 3. The two-sided opportunity — eVisas
 
-URAL already earns from visa referrals through `src/data/evisaProgram.ts`. Only three commercial campaigns exist: **`uae`, `morocco`, `thailand`**.
+URAL has tracked visa referral links in `src/data/evisaProgram.ts`. Three campaigns exist: **`uae`, `morocco`, `thailand`**.
 
 Cross that against Klook inventory:
 
@@ -141,7 +138,8 @@ Cross that against Klook inventory:
 | Malaysia | ✗ | 28 offers, 101 hotels | Klook only |
 | Vietnam | ✗ | 76 offers, 0 hotels | Klook only |
 
-**Thailand is the single best-earning destination on this list** — it is the only one where a reader can be monetised twice on the same visit: visa service, then attraction tickets, then hotel. That is why it is work unit E1, not a later tier.
+**Thailand is the first earnings test** because it has an existing guide, a visa referral option,
+and hotel and activity inventory. It has not been shown to earn more than the other destinations.
 
 ---
 
@@ -153,8 +151,8 @@ Ranked by **time-to-first-commission**, not by inventory size. The user asked fo
 
 | # | Destination | Why it is first | Build cost |
 |---|---|---|---|
-| **E1** | **Thailand** | Only two-sided destination, and the only Primary unit with enough inventory to build a rich page: 217 offers (8 attractions, 206 tours) + 100 hotels, all unused | Lowest |
-| **E2** | **Singapore** | 14 attractions and 18 tours with deals running to **31 July 2027** — the longest accessible window. Page exists with **zero** Klook content, but only 4 hotels | Low |
+| **E1** | **Thailand** | Start with a small Bangkok pilot on existing pages. Review the hotel picks already on the guide and verify availability before adding to them | Lowest |
+| **E2** | **Singapore** | 32 activity records and 4 hotels. Only four activity records end after December or are ongoing; the latest dated activity ends **31 July 2027** | Low |
 | **E3** | **Malaysia** | 101 hotels + 28 offers. Page exists. Second-largest Bangladeshi leisure market | Low |
 | **E4** | **UAE / Dubai** | eVisas campaign exists. 4 Abu Dhabi attractions fill the product gap on the Dubai page; **no Klook hotels at all** | Low |
 | **E5** | **UK / London** | 26 tours, 0 attractions, 0 hotels. Page exists. Small but free | Trivial |
@@ -175,7 +173,7 @@ China is the answer to "which new page earns soonest." It has the volume, the ho
 
 | # | Destination | Why it waits | Build cost |
 |---|---|---|---|
-| **E7** | **Japan** | Biggest inventory in the pack (914 offers, 168 hotels, 101 with live deals) and the longest-lived deals (to 2028). But the lowest Bangladeshi visitor volume and the hardest visa. **Start the content in parallel — it needs the most lead time — but launch after China** | High |
+| **E7** | **Japan** | Biggest inventory in the pack (914 activity records and 168 hotels). A few activity records have long end dates; the hotel-stay window is separate. Drafting in parallel requires owner approval; launch after China | High |
 | **E8** | **Vietnam** | 76 offers (9 attractions), 0 hotels. Deals to Jan 2027. Cheap destination, growing Bangladeshi interest | Medium |
 | **E9** | **Indonesia / Bali** | 83 offers, 0 hotels. Note: Indonesian eVisa for Bangladeshi passports requires a sponsor/guarantor, which adds friction | Medium |
 
@@ -205,8 +203,9 @@ spreadsheet in `public/`.
 | `scripts/verify-klook-offers.ts` | 36 structural checks (below) |
 
 **One record per product, not per row.** The workbook stacks overlapping campaigns, so an activity
-id appears several times with different discounts and windows. The generator keeps the currently
-running placement by the ranking rule: latest `endsOn` → latest `startsOn` → higher parsed discount.
+id appears several times with different discounts and windows. The generator keeps the top-ranked
+eligible row at the snapshot: latest `endsOn` → latest `startsOn` → higher parsed discount. The
+snapshot excludes past end dates but can retain future starts.
 A destination module therefore holds products, never campaigns.
 
 **The verifier fails on:** a stale snapshot (over 60 days), the `KlookDestinationId` union drifting
@@ -221,13 +220,15 @@ were byte-identical. E0 adds data, not UI.
 ### E1–E5 — Existing-page deepening
 
 For each destination:
-1. Select 12–15 hotels, prioritising the 🔥 Hot selling tag
-2. Select 8–12 attractions/tours, prioritising live windows
+1. Review the existing placements, then shortlist a few relevant, bookable hotels and activities.
+2. Confirm market eligibility, product availability, and campaign or booking dates separately. No quotas.
 3. Add to the existing page via `KlookHotelOffers` / `KlookHotelSpotlight`
 4. Each card carries its own `sub_id`: `klook_<surface>_<destination>_<id>`
 5. EN and BN copy for every card
 
-**Gate per destination:** `npm run build` + `npm run verify:build` exit 0; no layout shift; every link resolves through `buildKlookDeepLink`; expired rows render nothing.
+**Gate per destination:** `npm run build` + `npm run verify:build` exit 0; no layout shift; every link
+uses `buildKlookDeepLink`; future and expired promotions do not render in either saved HTML or the
+running page. Check both locales, including the Asia/Dhaka date boundary.
 
 ### E6–E9 — New destination pages
 
@@ -259,22 +260,26 @@ Search index, related-content cards, hub links, nav. Only after the destination 
 
 ## 6. Dates, handled as data
 
-No date is typed into prose. Every window lives in the registry and is evaluated by `isPromoActive()` in Bangladesh time (UTC+06:00), then stripped from rendered text by `sanitizeExpiredPromoText()`.
+Keep windows in data, not hardcoded in copy. The unused E0 `isOfferLive` helper checks the end date
+only and defaults to UTC. Before integration, check inclusive starts/ends in Asia/Dhaka, verify
+actual bookability, and plan a rebuild at expiry for any dated claim in static HTML. A hotel stay
+window does not establish booking eligibility.
 
 | Asset | Window | Note |
 |---|---|---|
 | Japan hotel deals (64 hotels, stay 3 nights, up to 50% off) | 2026-12-01 → **2027-03-31** | Longest-lived hotel asset |
 | Japan transport passes and selected tours | to **2028-03-31** | Longest-lived anything |
-| Singapore attractions | to **2027-07-31** | Longest accessible window |
-| Thailand | to **2027-01-31** | |
-| China, Malaysia, Taiwan, HK, UAE, UK | to **2026-12-31** | Re-check in January |
-| `TNA2026JPKRWINTER15OFF` | to **2027-02-28** | Only code outliving December |
+| Selected Singapore activities | latest **2027-07-31** | Most end in December |
+| Selected Thailand activities | latest **2027-01-31** | Only two end after December or are ongoing |
+| Most activity placements across all markets | to **2026-12-31** | Re-check the remaining rows, including the UAE ongoing records |
+| Japan / South Korea winter code | to **2027-02-28** | Only code outliving December; not cleared |
 | 13 of 14 promo codes | to **2026-12-31** | Permission still unconfirmed |
 | `🛒 11.11 Deals` sheet | 704 rows, **all expired** | Nothing to salvage — 0 live |
 | `🖤 BFCM` sheet | 624 rows, 42 still live | Already folded into the product counts |
 | `🎿 Winter & Ski` sheet | 360 rows, 165 still live | Already folded into the product counts; the March date belongs to the hotel-stay deal, not these activities |
 
-**Consequence:** 1 January 2027 requires no code change. Pages that lose all their inventory simply render fewer cards.
+**Consequence:** Revalidate before the January units. A runtime filter alone cannot update HTML that
+has already been built and deployed.
 
 ---
 
@@ -283,7 +288,7 @@ No date is typed into prose. Every window lives in the registry and is evaluated
 - **No `/deals` page.** It would be a thin page that empties itself in 29 days.
 - **No promo codes published** until permission is confirmed in writing.
 - **No hotlinked Klook images.** `klook.com` returns 403 and the photography is licensed to Klook.
-- **No Japan page before China.** Japan has more inventory but less audience; starting it in parallel is allowed, launching it first is not.
+- **No Japan page before China.** Parallel drafting is a separate owner decision.
 - **No new navigation** until at least one destination page is proven.
 - **No figures from the KKday workbook** anywhere public. Internal prioritisation only.
 
@@ -291,15 +296,14 @@ No date is typed into prose. Every window lives in the registry and is evaluated
 
 ## 8. What the owner must approve
 
-1. **Takedown of the leaked workbooks — urgent, and not a code change.** They were deleted from git
-   in `c3b4d6f`, but on 2 December 2026 all three still answered HTTP 200 on the live site. The
-   removal has never reached production. Someone must open Cloudflare → Pages → *URAL* →
-   Deployments, find the deployment for `c3b4d6f` ("fix(security): remove the partner workbooks…"),
-   and confirm what happened to it: failed, skipped, or never created. Retry it. Then delete the
-   older deployment URLs that still hold the files. See the incident block in
+1. **Workbook containment first.** The `c3b4d6f` Pages deployment succeeded and returns `404` for
+   all three files. The custom domain and the older Pages deployment still returned spreadsheet
+   headers on 2 December 2026. Confirm the production routing in the dashboard and approve a
+   narrow takedown on both hosts. Public Git history needs its own decision. See
    [`KLOOK-PARTNER-ASSETS.md`](KLOOK-PARTNER-ASSETS.md).
 2. **Tier order** — Primary (E1–E5, existing pages) before Secondary (E6, China) before Tertiary (E7–E9, Japan/Vietnam/Bali). Confirm or reorder.
-3. **E0** — the data spine touches no page and unblocks everything else. Delivered and pushed as
-   `56bdc8b`; it needs only a read of the register's §0.3, not a deploy.
-4. **Japan parallel start** — content drafting may begin before China ships, because it has the longest lead time.
+3. **E0 and CI** — `56bdc8b` is already on `main` and changes no page. Verify the brand check on
+   an approved GitHub pull request for the local test repair. Start the Bangkok pilot only after
+   workbook containment, green CI and the owner's explicit **Start E1**.
+4. **Japan parallel start** — decide separately whether drafting may begin before China ships.
 5. **Deployment** — remains separately gated. Nothing ships to Cloudflare without explicit owner approval per change.

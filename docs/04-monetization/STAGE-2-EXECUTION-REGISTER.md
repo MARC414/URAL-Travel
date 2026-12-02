@@ -55,6 +55,12 @@ inventory assumptions were wrong, and it changed the data model before any page 
 **E0 ships no visible change: no page imports it, no route exists, nothing renders.** It is a spine
 other units will hang off.
 
+`56bdc8b` is already on GitHub `main`. The later red **Brand mark integrity** check misread the word
+`Stars` in product copy as an icon identifier; it did not block a merge and is separate from the
+[workbook takedown](KLOOK-PARTNER-ASSETS.md). See the
+[local CI and Claude Desktop handoff](../handoff/2026-12-02-stage-2-claude-desktop.md) for the fix,
+checks and approvals still needed.
+
 **The pack is a stack of overlapping campaigns, not a product catalogue.** An activity id appears
 several times with different discounts and windows. Counting rows therefore overstates inventory by
 six per cent — and counting only one sheet understates it badly: the first draft said "854 Japan
@@ -68,14 +74,18 @@ different questions. That is why every figure in these documents is now generate
 | **Already expired** | **1,604 (34%)** |
 | **No product name at all** | **212** |
 | No end date given — unknown, **not** evergreen | 10 |
-| Live and named | 2,895 (61%) |
+| Named rows retained by the snapshot filter | 2,895 (61%) |
 | … of which repeat a product already placed | 175 |
-| **Distinct live products** | **2,720** |
+| **Distinct activity placements** | **2,720** |
 | Hotels | 831 |
 | Destinations | 19 |
 | Promo codes | 14, from 47 code × product rows |
 | Offers closed to a Bangladesh reader (`isOpenToMarket`) | **1 of 2,720** |
 | Hotels closed to a Bangladesh reader | **0 of 831** |
+
+**Snapshot is not availability.** Of the 2,720 activity placements, 2,633 end on 31 December 2026
+and 25 start after the 2 December snapshot. `isOfferLive` checks the end only and defaults to UTC;
+no offer from this snapshot may be wired until the start/end and Asia/Dhaka boundary are verified.
 
 **The 11.11 sheet is entirely dead** — 704 rows, 0 live. BFCM retains 42 live rows and Winter & Ski
 165; both are already folded into the product counts, so neither needs separate treatment.
@@ -155,9 +165,9 @@ each unit still needs its gate.
 | Week | Unit | Deliverable | Gate |
 |---|---|---|---|
 | **1** (2–8 Dec) | **E0** ✅ | Data spine delivered: `parse-workbook.py`, `types.ts`, `registry.ts`, 19 `inventory/*.ts`, `promo-codes.ts`, `verify-klook-offers.ts` | `lint` + `verify:klook` + `verify:build` exit 0; **no page output changes** — proven |
-| **2** (9–15 Dec) | **E1** | Thailand: 12–15 hotels, 8–12 attractions/tours, EN+BN | `verify:build` 0; owner reviews built page |
-| **3** (16–22 Dec) | **E2** | Singapore: 14 attractions, 18 tours, 4 hotels | `verify:build` 0 |
-| **3** (16–22 Dec) | **E3** | Malaysia: 12–15 hotels from 101, tours | `verify:build` 0 |
+| **2** (9–15 Dec) | **E1** | Small Bangkok pilot on existing pages, EN + BN; review current hotel picks first | Workbook exposure contained, GitHub CI green, owner says **Start E1**; later `verify:build` exits 0 and owner reviews both locales |
+| **3** (16–22 Dec) | **E2** | Singapore: shortlist from revalidated activity and hotel records | `verify:build` 0 |
+| **3** (16–22 Dec) | **E3** | Malaysia: review existing hotel picks and shortlist eligible additions | `verify:build` 0 |
 | **4** (23–29 Dec) | **E4** | UAE: 4 Abu Dhabi attractions on the Dubai page (no Klook hotels) | `verify:build` 0 |
 | **4** (23–29 Dec) | **E5** | London: 26 tours top-up (no hotels, no attractions) | `verify:build` 0 |
 | **5** (30 Dec–5 Jan) | **Re-check** | Re-parse the pack. Most deal rows expire 31 Dec | `verify:klook` 0 after refresh |
@@ -165,21 +175,20 @@ each unit still needs its gate.
 | **8–9** (20 Jan–2 Feb) | **E7** | Japan destination page — *ski season, and the 64-hotel deal runs to 31 Mar* | full destination gate |
 | **10+** | **E8 / E9** | Vietnam, Indonesia — only if E1–E7 produced clicks | data decision |
 
-**Why Japan lands in late January and not December:** its strongest asset is the hotel deal sheet —
-*stay a minimum of 3 nights, up to 50% off, stays 1 Dec 2026 – 31 Mar 2027*. That is a **ski-season
-offer**. Launching it into a January window is a better fit than launching it into the Christmas
-week, when nobody is planning a Japanese ski trip.
+**Why Japan is proposed after China:** the hotel sheet records a stay window through 31 March 2027,
+separate from the December Winter & Ski activity campaign. The January target depends on checked
+booking eligibility, fresh inventory and owner approval.
 
-**Do not run two units in the same week** unless they are genuinely independent and the owner has
-time to review both built pages.
+Run one named unit at a time. Calendar targets do not authorise parallel work or publication.
 
 ---
 
 ## 2. Tracking specification
 
-Every placement carries a distinct `sub_id`, passed as the third argument to
+Every placement carries a distinct `sub_id`, passed as the second argument to
 `buildKlookDeepLink(targetUrl, subId, "klook")`. Without it, a click cannot be attributed to the
-surface that produced it, and the kill rule in §3 cannot operate.
+surface that produced it, and the kill rule in §3 cannot operate. Tracked clicks are not revenue;
+report confirmed qualifying bookings and commission separately.
 
 **Format:** `klook_<surface>_<place>_<id>`
 
@@ -231,8 +240,8 @@ reader did not trust the page enough to book.
 | # | Risk | Likelihood | Impact | Mitigation | Owner of the mitigation |
 |---|---|---|---|---|---|
 | R1 | Klook programme paused or terminated | Low | High | `AFFILIATE_OFFER_REGISTRY.klook.status = "paused"` already falls back to KKday; `KlookHotelBlogCallout` hides itself when paused | Reviewer |
-| R2 | Promo-code permission refused | Medium | Low | Codes are optional. Links carry the commission. Drop codes, keep placements | Owner decision |
-| R3 | Most inventory expires 31 Dec 2026 | **Certain** | Medium | Dates live in the registry; expired rows render nothing. Re-parse in week 5 | Reviewer |
+| R2 | Promo-code permission refused | Medium | Low | Keep uncleared codes out of content and rendered output. Eligible bookings through tracked links can still earn commission | Owner decision |
+| R3 | Most activity placements end 31 Dec 2026 | **Certain** | Medium | Refresh dated inventory. Test future/expired visibility in saved HTML and running pages; plan a rebuild for dated static claims | Reviewer |
 | R4 | A link is pasted untracked | Medium | **High** — silent zero revenue | Only `buildKlookDeepLink`; `verify:klook` asserts every URL host and AID; `verify:klook:live` smoke-tests forwarding | Reviewer |
 | R5 | New blog category has no filter | Medium | Medium | `verify:build` fails on an ungrouped category; add to `src/utils/blogCategories.ts` in the same change | Reviewer |
 | R6 | Claude invents a price, ID or visa rule | **High** | High | Six-gate review; no number without a dated source; no code without `codeCleared: true` | Reviewer |
@@ -343,22 +352,22 @@ procedure:
 
 1. Re-parse the source workbooks (a new pack is likely; if not, use what exists).
 2. Regenerate `src/data/klook/*`.
-3. Run `npm run verify:klook`. It must fail on anything already expired — fix by removing, not by
-   extending a date.
-4. Run `npm run verify:build`.
-5. Inspect every destination page in `dist/`: cards that lost their window must have disappeared,
-   not rendered with a stale date.
+3. Run `npm run verify:klook`. Its structural date checks are relative to the snapshot; review the
+   actual dates for the release and remove expired rows rather than extending them.
+4. Run `npm run build` and `npm run verify:build`.
+5. Inspect the saved HTML and running page, in both languages, at the Asia/Dhaka date boundary.
+   Future and expired promotions must not render. Plan an approved rebuild for already-published
+   static HTML, or use evergreen copy when a timely rebuild is not guaranteed.
 6. Record what survived, in this file.
 
-**Still live in January 2027:** Japan hotel deals (to 31 Mar 2027), Japan transport passes (to
-2028), Singapore attractions (to 31 Jul 2027), `TNA2026JPKRWINTER15OFF` (to 28 Feb 2027),
-Thailand (to 31 Jan 2027).
+**Candidates to revalidate in January 2027:** selected Japan transport, Singapore and Thailand
+activities, and any records labelled ongoing. The Japan hotel deal's stay window ends 31 March
+2027; confirm the booking window separately. The Japan/South Korea winter code is still uncleared.
 
-**Gone:** everything dated 2026-12-31 — China, Malaysia, Taiwan, HK, UAE, UK, and 13 of the 14
-promo codes.
+**Exclude:** all records that end on or before 31 December 2026, including 13 of the 14 codes.
+Check each market's remaining records instead of treating a whole destination as eligible or expired.
 
-That is precisely why E6 (China) starts in January: its content is written against a fresh pack,
-not against rows that expire the week it launches.
+E6 (China) remains a January target only if the owner approves and fresh inventory is verified.
 
 ---
 
@@ -369,8 +378,8 @@ not against rows that expire the week it launches.
 | 2026-12-02 | Partner files move to `data/partners/klook/`, gitignored | `public/` is served; one file holds another partner's financials | Reviewer, owner-approved |
 | 2026-12-02 | No `/deals` page | Would be empty 29 days after launch | Reviewer |
 | 2026-12-02 | Plan rebased from promo codes onto destination inventory | Codes expire, are unconfirmed, and do not carry the commission | Reviewer |
-| 2026-12-02 | Primary tier = 5 existing pages before any new page | Zero build cost, immediate revenue | Reviewer |
-| 2026-12-02 | China before Japan | Larger Bangladeshi audience at equal build cost; Japan has the longer lead time so its drafting starts in parallel | Reviewer |
+| 2026-12-02 | Primary tier = 5 existing pages before any new page | Less implementation work; test earnings before adding routes | Reviewer |
+| 2026-12-02 | China proposed before Japan | Audience and lead-time assumptions; parallel Japan drafting needs a separate decision | Reviewer |
 | 2026-12-02 | No attraction detail pages for new markets yet | Thin-content risk; existing 59 are Europe/US only | Reviewer |
 | 2026-12-02 | Writer produces files, never commits | A writer that commits is unreviewed | Reviewer |
 | 2026-12-02 | One record per **product (activity id)**, not per spreadsheet row | The workbook stacks overlapping campaigns; row counts overstate inventory | Reviewer |
