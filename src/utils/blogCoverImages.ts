@@ -48,6 +48,7 @@ const BLOG_COVER_IMAGES: Record<string, string> = {
   "chefchaouen-morocco-travel-guide-bangladesh": "chefchaouen_blue_fountain_alley_1791427400000",
   "dhaka-kolkata-train-bus-benapole-border-bdt-cost-guide": "dhaka_kolkata_benapole_border_train_1791500000000",
   "travelpayouts-promo-offers-gigsky-yesim-airhelp-travel-guide": "blog_editorial_hero_banner_1790429994056",
+  "bangkok-day-trips-attractions-bangladesh-guide": "bangkok_destination_1781544149435",
 };
 
 export function getBlogCoverImage(slug: string): string {
