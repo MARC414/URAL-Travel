@@ -162,17 +162,20 @@ Remove the seven `uk` entries from `EVISAS_BLOG_PLACEMENTS` (lines 339–345). N
 - **Do not** substitute `campaign: "pakistan"`. Out of scope twice: promo-code restriction, and
   these are Umrah-to-Saudi pages.
 - **Do not** modify `EVISAS_BLOG_PLACEMENTS` itself, `EvisaPanels.tsx`, or `EVISAS.md`.
-- **Flag, do not solve:** the same map also drives the `/bn/` twins, where the CTA *is* useful to a
-  Bangladeshi reader. Removing the entries removes it there too. **State this in the PR body as a
-  known consequence**, and do not attempt a locale-aware map — that is a larger unit and the owner
-  has not approved it.
+- **Both locales is the intended outcome — decided 2 December 2026.** The same map drives the
+  `/bn/` twins, so removing the entries removes the CTA there too. That is correct, not a side
+  effect: the twins are translations of the same UK-resident article (`"যুক্তরাজ্য থেকে ওমরাহ"` =
+  *"Umrah **from** the UK"*; ATOL is a UK regulator's scheme), so both locales address a British
+  resident who needs no UK visa. **State the removal in the PR body as intended.** Do **not** build
+  a locale-aware placement map.
 
 ### Acceptance
 
 - [ ] `npm run verify:build` → 0
 - [ ] `grep -rc 'sid=uk' dist/ --include=*.html` returns **1**, and it is `dist/destinations/london-guide.html`. Paste the command and the count.
 - [ ] No `/blog/` page contains `data-evisa-context="uk"`. Paste the count (0).
-- [ ] The PR body lists the seven slugs, states the `/bn/` side effect in one line, and states that `london-guide` was deliberately preserved.
+- [ ] `/bn/blog/<slug>` for all seven also has no `sid=uk`. Paste the count (0).
+- [ ] The PR body lists the seven slugs, states that removing it on `/bn/` is **intended** (one line, with the reason), and states that `london-guide` was deliberately preserved.
 
 ---
 

@@ -338,13 +338,20 @@ working placement on the Bengali half.
    titled *"বাংলাদেশ থেকে লন্ডন ভ্রমণ গাইড"*. `sid=uk` is correct there.
 4. **Verify** in `dist/`: `sid=uk` count drops from 8 to 1 (only `london-guide`), and **no**
    `/blog/` page contains `data-evisa-context="uk"`.
-5. **Note the Bengali side effect.** `EVISAS_BLOG_PLACEMENTS` has no locale dimension — the same
-   entry feeds `/blog/x` and `/bn/blog/x`. Step 1 therefore removes the CTA on the Bengali twins
-   too. For a Bangladeshi reader planning a UK trip that CTA is genuinely useful, so this is a
-   real behaviour change, not a neutral cleanup. Deciding whether to keep it needs a
-   language-aware placement map — a larger change, and its own unit.
+5. **Remove it on the Bengali twins too — decided, not deferred.** `EVISAS_BLOG_PLACEMENTS` has no
+   locale dimension, so step 1 also removes the CTA from `/bn/blog/x`. That is the *correct*
+   outcome, not a side effect, because the Bengali twins are translations of the same UK-resident
+   article: `"যুক্তরাজ্য থেকে ওমরাহ"` means *"Umrah **from** the UK"*, and one twin is
+   `"যুক্তরাজ্যের ওমরাহ প্যাকেজ"` — UK Umrah packages, with ATOL operator vetting. ATOL is a UK
+   regulator's scheme. **The reader of both locales is a British resident**, who needs no UK visa.
+   A British Bengali reader gains nothing from this link either.
+   No language-aware map is needed. Do not build one.
 
-**Open decision for the owner (Q8):** remove on both locales, or keep it on `/bn/` only.
+**Q8 — decided 2 December 2026 (delegated by the owner): remove on both locales.**
+The twins are not a separate audience; they are the same article in Bengali, addressed to the same
+British resident. Keeping a UK-visa CTA there preserves the exact bug for a smaller readership.
+If a genuine Bangladesh→UK page is ever wanted, it gets its own placement on its own page — it does
+not reuse these seven.
 
 ### TIER 3 — deferred, with the reason written down
 
@@ -473,8 +480,9 @@ Carried forward from v1 unchanged, because the audience pivot does not touch the
 4. **The eVisas direction in §3A** — a UK-reader visa line is the right use of an existing asset,
    but it cannot reuse the five campaigns and it cannot be built before a GB catalogue snapshot
    exists. Approve the research step (U5) or park the direction.
-5. **Q8 — the Bengali side of U4.** Removing the seven `sid=uk` placements also removes them from
-   the `/bn/` twins, where they are genuinely useful. Keep both, or English only?
+5. *(decided)* **Q8 — the Bengali side of U4** was resolved on the owner's behalf on 2 December
+   2026: remove on **both** locales, because both locales address a British resident. No open
+   decision remains here.
 6. **Deployment** — per change, as before.
 
 ### Reminders that stay live
