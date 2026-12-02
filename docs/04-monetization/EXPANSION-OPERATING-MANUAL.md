@@ -190,7 +190,16 @@ and expired promos left in prerendered HTML.
 **Verify in `dist/`, not in source.** An audit that greps only `src/data/blogContent.ts` will
 report a fully linked post as unlinked.
 
----
+**Every date-window unit must be verified in both saved HTML and the running page.**
+A build that compiles is not proof the live page is correct — stale cache or an older
+deployment URL can serve inventory whose window has already closed. For every unit whose
+page depends on time-limited offers, the ship gate requires:
+1. `npm run verify:build` exits 0 (structural assertions).
+2. The built page's `dist/` HTML contains no card whose `endsOn` has passed as of today.
+3. The mounted React page on the live domain renders no expired card — checked in a browser
+   after deployment, not just by visiting `dist/`.
+The register records what happened at each gate per unit. If a unit introduces a date-block
+that can go dead, all three checks must pass before it ships.
 
 ## 7. The handoff format
 
@@ -211,6 +220,9 @@ A handoff without evidence is a claim, not a delivery.
 - Never put partner files in `public/`.
 - Never commit `data/partners/`.
 - Never publish a promo code before permission is recorded in `KLOOK-PARTNER-ASSETS.md`.
+  Even then, remember: deleting the promo-codes file from git does not erase the 14 strings
+  from history. They remain reachable until GitHub expires the object (~90 days post
+  force-push rewrite). Clearance with Travelpayouts/Klook is still open (Q1 target).
 - Never publish a number from the KKday workbook.
 - Never hotlink a Klook CDN image.
 - Never type an expiry date into prose.

@@ -274,7 +274,17 @@ No date is typed into prose. Every window lives in the registry and is evaluated
 | `🖤 BFCM` sheet | 624 rows, 42 still live | Already folded into the product counts |
 | `🎿 Winter & Ski` sheet | 360 rows, 165 still live | Already folded into the product counts; the March date belongs to the hotel-stay deal, not these activities |
 
-**Consequence:** 1 January 2027 requires no code change. Pages that lose all their inventory simply render fewer cards.
+**What these dates mean in practice.** ~34% of the pack was already expired when imported
+(1,604 of 4,721 rows). The rollout schedule starts from a partially-dead pool, not a full
+one. The calendar dates below are planning targets; gates from
+[`EXPANSION-OPERATING-MANUAL.md`](EXPANSION-OPERATING-MANUAL.md) still apply. Blank `endsOn`
+cells are treated as unknown — those rows are dropped and counted, never published as
+evergreen. See the register's §12 for the full expiry breakdown and the Jan-1 re-check
+rule.
+
+**Consequence:** 1 January 2027 requires no code change. Pages that lose all their inventory
+simply render fewer cards. But a build that compiled is not proof the deployed page is right
+— verify both the saved HTML in `dist/` *and* the running browser once a window closes.
 
 ---
 
@@ -303,3 +313,22 @@ No date is typed into prose. Every window lives in the registry and is evaluated
    `56bdc8b`; it needs only a read of the register's §0.3, not a deploy.
 4. **Japan parallel start** — content drafting may begin before China ships, because it has the longest lead time.
 5. **Deployment** — remains separately gated. Nothing ships to Cloudflare without explicit owner approval per change.
+
+### Approval reminders baked into the process (not new approvals, just clarity)
+
+- **Start state is one-third expired.** ~34% of rows were already dead when imported (see §2).
+  The calendar reflects that; do not treat a January re-check as a rescue rather than a refresh.
+- **Blank end-date ≠ evergreen.** Rows with no `endsOn` cell are dropped and counted. Never
+  publish them by filling in a guessed date.
+- **Date-checks are two-condition, not one.** Before marking any unit done after its promo
+  window closes, verify both that `dist/` contains no stale card *and* that the deployed
+  browser page renders nothing. A passing build does not guarantee the live page is right.
+- **Promo-code strings persist in Git history even after deletion.** `src/data/klook/promo-codes.ts`
+  carries fourteen codes added at E0. Even if you later `git rm` the file, the strings remain
+  reachable from `origin/main` until GitHub expires the blob (~90 days post-force-push rewrite).
+  Code clearance stays open with Travelpayouts/Klook until written confirmation arrives.
+  Until then `KLOOK_PROMO_CODES_CLEARED = false` and every public import path blocks uncleared
+  codes via `verify:klook`. Never paste a code into an article, screenshot, or social post.
+- **Per-deployment URLs need their own takedown.** After the production retry closes the
+  incident, delete the earlier deployment URLs in the dashboard so old preview links cannot
+  re-expose the files while the production build is pending.
