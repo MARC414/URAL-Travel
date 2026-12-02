@@ -98,7 +98,14 @@ as an advert, it is not an article.
 
 ### 5. Bengali — the rule that is most often failed
 
-Every article exists in **both** languages, and Bengali is **not a translation of the English**.
+> **Scope change, 2 December 2026.** This section applies to **Bangladesh-audience articles only**.
+> Articles written for a **UK reader** ship in **English only** — no Bengali body, no `titleBn`, no
+> `categoryBn`. They are listed in `ENGLISH_ONLY_BLOG_SLUGS` (`src/utils/localeRoutes.ts`) once
+> U0 exists. See the plan's §0 and §1. Everything below still applies, in full, to every
+> Bangladesh-audience article and to all 70 existing posts.
+
+Every Bangladesh-audience article exists in **both** languages, and Bengali is **not** a
+translation of the English.
 
 | Requirement | Detail |
 |---|---|
