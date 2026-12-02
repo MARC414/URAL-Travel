@@ -3279,5 +3279,40 @@ export const BLOG_DATA: BlogPost[] = [
       { text: "DIY Umrah Planning Portal & BDT Calculator", path: "/umrah" },
     ],
   },
+  {
+    id: "blog-23",
+    slug: "bangkok-day-trips-attractions-bangladesh-guide",
+    title: "Bangkok Day Trips & Attractions for Bangladeshis (Dec 2026)",
+    summary: "First-time Bangkok itinerary: Cabaret Show, SkyWalk, river temples, floating markets — live Klook deals checked Dec 2026.",
+    category: "Travel Tips",
+    date: "December 5, 2026",
+    author: "Farhan Momen (Founder & Travel Editor)",
+    readTime: "5 min read",
+    references: [
+      {
+        name: "Royal Thai Embassy Dhaka — e-Visa portal (thaievisa.go.th)",
+        nameBn: "রয়েল থাই এম্বেসি ঢাকা — ই-ভিসা পোর্টাল (thaievisa.go.th)",
+        url: "https://www.thaievisa.go.th",
+      },
+      {
+        name: "Klook Thailand activity catalogue (snapshot 2026-12-02)",
+        nameBn: "Klook থাইল্যান্ড অ্যাক্টিভিটি ক্যাটালগ (স্ন্যাপশট ২০২৬-১২-০২)",
+        url: "https://www.klook.com/en-GB/activity/thailand/",
+      },
+      {
+        name: "SuperRich Thailand — currency exchange rates (Pratunam/Ratchadamri branches)",
+        nameBn: "SuperRich থাইল্যান্ড — মুদ্রা বিনিময় রেট (প্রাতুনাম/রাচাদামরি শাখা)",
+        url: "https://www.superrich.co.th/",
+      },
+    ],
+    internalLinks: [
+      { text: "Thailand e-Visa document guide", path: "/blog/thailand-evisa-bangladesh-thaievisa-document-bank-balance-guide" },
+      { text: "Bangkok hotel area guide", path: "/hotels/bangkok-hotels" },
+      { text: "Dhaka → Bangkok flight search", path: "/flights/dhaka-bangkok" },
+      { text: "Thailand cost planner tool", path: "/costs/thailand-costs" },
+      { text: "Nepal vs Thailand — first-trip comparison", path: "/blog/nepal-vs-thailand-first-trip" },
+    ],
+    affiliateCTA: { provider: "klook", headline: "Check live Bangkok activity prices", body: "Compare current rates for Mahanakhon SkyWalk, Calypso Cabaret, Riverside temple loop and Amphawa floating market." }
+  },
   ...SCHEDULED_BLOG_DATA,
 ];
