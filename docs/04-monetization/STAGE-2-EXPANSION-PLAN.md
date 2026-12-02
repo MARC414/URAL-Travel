@@ -1,6 +1,8 @@
-# Stage 2 — Expansion: the earning plan
+# Stage 2 — Expansion: the earning plan (v2 — UK-first)
 
-**Lifecycle: CURRENT PLAN. Created 2 December 2026. Supersedes `KLOOK-PARTNER-ASSETS-PLAN.md`.**
+**Lifecycle: CURRENT PLAN. v2 created 2 December 2026. Supersedes v1 of the same date.**
+**v1 (Bangladesh-audience order) is archived at
+[`docs/history/2026-12-02-stage-2-bd-audience/STAGE-2-EXPANSION-PLAN-v1.md`](../history/2026-12-02-stage-2-bd-audience/STAGE-2-EXPANSION-PLAN-v1.md).**
 **Status: awaiting owner approval on the tier order. No site change has been made.**
 
 Read with:
@@ -11,324 +13,344 @@ Read with:
 
 ---
 
-## 1. What changed since the first plan
+## 0. What changed in v2, and the two corrections that caused it
 
-The first plan was built on the **14 promo codes**. That was the wrong centre of gravity, for three reasons:
+On 2 December 2026 the owner made a decision of scope, not of tactics:
 
-1. The codes expire on **31 December 2026** — 29 days from today.
-2. The codes are **not confirmed** as cleared for affiliate republication. Still open.
-3. The commission is earned on the **tracked click**, not on the code. The code is a 5% reader discount, not our revenue.
+> **New content is written for a UK reader, in English only. The existing 70 posts and their
+> Bengali twins are not touched.**
 
-What the full inventory actually contains is far more valuable: **2,720 distinct live products across 19 destinations**, plus **831 hotels**, plus hotel deal sheets, transport passes and convenience products. Most of that does not expire in December.
+That is the **hybrid** option: new content UK-only, existing content left bilingual. It is a real
+change to who the site writes for. It is **not** a change to what is already published.
 
-**So the plan is rewired:** from *"publish some promo codes before they die"* to **"open more destinations, on pages we already have, from inventory that lives longer."**
+While checking the evidence for that decision, two things I had stated earlier turned out to be
+wrong. Both are corrected here rather than quietly dropped, because both change the plan.
 
-The codes become a small optional layer on top, if and when permission arrives.
+### Correction 1 — the eVisas campaigns are *inbound*, not outbound
+
+An earlier reading treated `sid=uk` as a UK-passport lever. It is the opposite. `sid=uk` is the
+**UK visa** campaign: it sells assistance to people who need permission to *enter* Britain. The
+copy proves it — `src/data/evisaProgram.ts:391` reads *"For your UK visa, check eVisas' UK visa
+assistance"*.
+
+Every campaign in `EVISAS_CAMPAIGNS` is the same shape: a visa to enter `uae`, `morocco`,
+`thailand`, `pakistan` or `uk`. Cross that against what a **British passport** actually needs:
+
+| Campaign | Does a British passport need this visa? | So the campaign earns from a UK reader? |
+|---|---|---|
+| `uae` | No — visa-free entry | **No** |
+| `morocco` | No — visa-free 90 days | **No** |
+| `thailand` | No — visa-free 60 days | **No** |
+| `pakistan` | Yes — visa required | **Yes, narrowly** |
+| `uk` | No — it is their own country | **No** |
+
+**Consequence: eVisas is close to a zero-revenue channel for a UK-passport audience.** It was a
+Bangladesh-passport asset. Do not build the UK pivot's revenue case on it.
+
+Worse, there is a live placement mismatch today. All seven UK placements are on British-Muslim
+Umrah articles — `src/data/evisaProgram.ts:339–345` — and on `/destinations/london-guide`. A
+British reader on those pages is being offered help buying a visa to enter their own country. The
+link renders (verified in `dist/blog/uk-umrah-packages-atol-operator-checks.html`) and it will not
+convert. This is a **content-taxonomy bug**, not a tracking bug, and it belongs on the queue.
+
+### Correction 2 — the Bengali argument was right for the wrong reason
+
+I said Bengali twins are wrong for UK articles because they carry `bn-BD` hreflang. Checked
+against the built output, the locale signal is not that tidy:
+
+| Page | Declared `hreflang` | `og:locale` |
+|---|---|---|
+| `/blog/uk-passport-umrah-…` | `en`, `bn`, `x-default` | `en_US` |
+| `/uk` | `en-gb` only | `en_GB` |
+| `/` | `en` | `en_GB` |
+| `/bangladesh` | `en-bd` | `en_BD` |
+
+So English blog pages already declare plain `en` with `en_US`, not `en-GB`. The locale story is
+inconsistent before Bengali enters the picture (`src/utils/pageLocale.ts:26–45`).
+
+The **real** reasons to stop writing Bengali for UK articles still hold, and they are enough:
+
+1. **Six build gates hard-assert parity.** Bengali blog count must equal English blog count. Adding
+   one English-only post turns `npm run verify:build` red in six places (§5 lists them).
+2. **Cost with no reader.** `src/data/bengaliContent.ts` is 4,749 lines / 992 KB for 70 posts.
+   A UK reader never opens it.
+3. **Thin duplicated signal on a young domain.** Two URLs, one article, half the internal links on
+   each. For a site with no ranking history in these markets, one strong English page beats two
+   half-linked ones.
+
+The mechanism is still needed either way — but the justification is gates and cost, not hreflang.
+
+### What this means overall
+
+The pivot is **sound but narrower than first stated**. It is worth doing because of inventory and
+audience depth, not because of eVisas. See §2.
 
 ---
 
-## 2. The inventory, measured
+## 1. The decision, stated plainly
 
-**These figures are generated, not hand-counted.** They come from `src/data/klook/registry.ts`,
-which `python scripts/klook/parse-workbook.py` derives from the two partner workbooks, and which
-`npm run verify:klook` re-checks. Snapshot **2026-12-02**.
+| Question | v1 answer | v2 answer |
+|---|---|---|
+| Who is new content written for? | Bangladeshi traveller | **UK traveller** |
+| What language does new content ship in? | EN + BN | **EN only** |
+| What happens to the 70 existing posts? | Unchanged | **Unchanged — still EN + BN** |
+| Does Bengali stop everywhere? | n/a | **No. It stops for new UK content only** |
+| Does the Klook inventory change? | No | No |
+| Does the SubID plumbing still come first? | Yes | **Yes, unchanged** |
 
-One row here is **one bookable product**, not one spreadsheet row. The workbook stacks overlapping
-campaigns, so the same activity id appears several times with different discounts and windows. The
-generator collapses each id to its currently-running placement. A count of sheet rows therefore
-overstates the inventory — which is why the first version of this table did not survive contact
-with the data.
+**Why not "stop Bengali everywhere":** 41 of the 70 slugs name Bangladesh, and 30 of 70 sit in the
+`Hajj & Umrah` category. 70 Bengali pages with 70 Article-schema twins is the only asset on this
+site that a competitor cannot copy in a weekend. It also already ranks. Amputating it to fund a
+market with zero ranking history trades a working engine for a hypothesis.
 
-| Destination | Offers | Attr | Tours | Hotels | Deal hotels | Latest live end | Page |
-|---|---:|---:|---:|---:|---:|---|---|
-| **Japan** | **914** | 29 | 884 | **168** | 101 | **2028-03-31** | new |
-| **Mainland China** | **336** | 29 | 307 | **125** | 36 | 2026-12-31 | new |
-| **Thailand** | **217** | 8 | 206 | **100** | 0 | 2027-01-31 | yes |
-| Europe | 201 | 5 | 196 | 0 | 0 | 2026-12-31 | new |
-| South Korea | 161 | 6 | 142 | 0 | 0 | 2026-12-31 | new |
-| **Taiwan** | 129 | 11 | 116 | 111 | 17 | 2026-12-31 | new |
-| Oceania | 125 | 3 | 122 | 0 | 0 | 2026-12-31 | new |
-| India & South Asia | 120 | 0 | 120 | 0 | 0 | 2026-12-31 | new |
-| Rest of world | 120 | 0 | 120 | 0 | 0 | 2026-12-31 | new |
-| Americas | 114 | 8 | 106 | 20 | 0 | 2027-05-17 | new |
-| **Indonesia (Bali)** | 83 | 1 | 82 | 0 | 0 | 2026-12-31 | new |
-| **Vietnam** | 76 | 9 | 67 | 0 | 0 | 2027-01-03 | new |
-| **Singapore** | 32 | 14 | 18 | **4** | 4 | 2027-07-31 | yes |
-| **Malaysia** | 28 | 1 | 27 | **101** | 2 | 2026-12-31 | yes |
-| United Kingdom | 26 | 0 | 26 | 0 | 0 | 2026-12-31 | yes |
-| Hong Kong & Macau | 24 | 6 | 17 | 100 | 0 | 2026-12-31 | new |
-| Türkiye | 9 | 0 | 9 | 0 | 0 | 2026-12-31 | new |
-| United Arab Emirates | **4** | 4 | 0 | 0 | 0 | ongoing | yes |
-| Philippines | 1 | 0 | 1 | 102 | 2 | 2026-12-31 | new |
+**Why not "keep writing Bengali for new UK content":** the reader is not there. It doubles the
+per-article cost and halves the internal linking on each copy.
+
+---
+
+## 2. What the passport test actually licenses
+
+The test is: *whose passport is this page for?* Applied to Klook's inventory against verified
+entry rules (checked 2 December 2026):
+
+| Destination | UK passport | Confirmed on | Klook offers | Klook hotels | Hotels with a city | Verdict |
+|---|---|---|---:|---:|---:|---|
+| **Japan** | No visa, 90 days | GOV.UK Japan entry requirements | 914 | **168** | **101** | **Best UK-depth market in the pack** |
+| **China** | No visa, 30 days, to **31 Dec 2028** | GOV.UK China + MFA/FMCO 1 Dec 2026 | 336 | **125** | 36 | **Second, and now long-dated** |
+| Thailand | No visa, 60 days | — | 217 | 100 | **0** | Inventory yes, city pages no |
+| Taiwan | Visa-free 90 days | — | 129 | 111 | (not counted) | Hold |
+| Hong Kong & Macau | Visa-free | — | 24 | 100 | (not counted) | Hold |
+| Europe | Free movement | — | 201 | **0** | 0 | **No hotel inventory at all** |
+| UK domestic | n/a | — | 26 | **0** | 0 | **No hotel inventory at all** |
+| Singapore | Visa-free | — | 32 | 4 | — | Too thin |
+| Malaysia | Visa-free | — | 28 | 101 | — | Inventory without audience pull |
+| UAE | Visa-free | — | 4 | 0 | 0 | Nothing to build |
+| Americas | ESTA / visa | — | 114 | 20 | — | Not now |
+
+Three findings that set the order:
+
+**Finding A — the old reason to defer Japan and China has evaporated.** v1 put China at E6 and
+Japan at E7 *because* the visa was hard for a Bangladeshi passport. For a British passport there
+is no visa at all, and China's waiver now runs to **31 December 2028** — longer than any deal in
+the Klook pack. The constraint that ordered v1 no longer exists.
+
+**Finding B — Thailand cannot support a city hotel page.** All 100 Thailand hotels have an empty
+`city` field. Japan has 101 city-keyed hotels (Tokyo 28, Osaka 13, Kyoto 11, Fukuoka 7, Sapporo 5).
+So the `KlookHotelSpotlight` surface — the one already mounted at
+`src/routes/HotelsRouteView.tsx:206` — can only be driven properly by Japan. This is a stronger
+argument for Japan-first than anything in v1.
+
+**Finding C — there is no hotel inventory for the UK or Europe.** A UK-reader page about London,
+Paris, Rome or Edinburgh has **zero** Klook hotels to attach. Hotels pay 8% on the largest basket,
+so a UK/Europe page is an attraction-ticket page (12%) with no hotel back end. Japan and China are
+the only markets where both halves exist. **Do not write a UK or Europe hotel page until Klook
+supplies that pack.**
+
+---
+
+## 3. Inventory, measured
+
+Figures generated from `src/data/klook/registry.ts`, snapshot **2026-12-02**, re-checked by
+`npm run verify:klook`. One row = one bookable product, not one spreadsheet row.
+
+| Destination | Offers | Attr | Tours | Hotels | Hot-selling | Deal hotels | Latest live end |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **Japan** | **914** | 29 | 884 | **168** | 42 | 101 | **2028-03-31** |
+| **Mainland China** | **336** | 29 | 307 | **125** | 41 | 36 | 2026-12-31 |
+| Thailand | 217 | 8 | 206 | 100 | 41 | 0 | 2027-01-31 |
+| Europe | 201 | 5 | 196 | 0 | — | 0 | 2026-12-31 |
+| South Korea | 161 | 6 | 142 | 0 | — | 0 | 2026-12-31 |
+| Taiwan | 129 | 11 | 116 | 111 | — | 17 | 2026-12-31 |
+| Oceania | 125 | 3 | 122 | 0 | — | 0 | 2026-12-31 |
+| India & South Asia | 120 | 0 | 120 | 0 | — | 0 | 2026-12-31 |
+| Rest of world | 120 | 0 | 120 | 0 | — | 0 | 2026-12-31 |
+| Americas | 114 | 8 | 106 | 20 | — | 0 | 2027-05-17 |
+| Indonesia (Bali) | 83 | 1 | 82 | 0 | — | 0 | 2026-12-31 |
+| Vietnam | 76 | 9 | 67 | 0 | — | 0 | 2027-01-03 |
+| Singapore | 32 | 14 | 18 | 4 | — | 4 | 2027-07-31 |
+| Malaysia | 28 | 1 | 27 | 101 | — | 2 | 2026-12-31 |
+| United Kingdom | 26 | 0 | 26 | 0 | — | 0 | 2026-12-31 |
+| Hong Kong & Macau | 24 | 6 | 17 | 100 | — | 0 | 2026-12-31 |
+| Türkiye | 9 | 0 | 9 | 0 | — | 0 | 2026-12-31 |
+| United Arab Emirates | 4 | 4 | 0 | 0 | — | 0 | ongoing |
+| Philippines | 1 | 0 | 1 | 102 | — | 2 | 2026-12-31 |
 | **Total** | **2,720** | | | **831** | | | |
 
-### What the pack actually contains
-
-| Measure | Value |
-|---|---:|
-| Rows carrying an activity id | 4,721 |
-| Live on the snapshot date | 2,895 (61%) |
-| **Already expired** | **1,604 (34%)** |
-| No end date given (unknown, not evergreen) | 10 |
-| **No product name at all** | **212** |
-| Distinct live products after collapsing campaigns | **2,720** |
-| Hotels | 831 |
-| Promo codes | 14, from 47 code × product rows |
-
-**A third of the pack was already dead on arrival.** Everything dated 2026-12-31 — which is most
-of it — will be dead again by 1 January 2027. That is why the register schedules a re-parse rather
-than treating this as a one-time import.
-
-Two data faults are recorded rather than smoothed over:
-
-- **212 of the 277 Car & Transfers rows carry an activity id and a discount but no product name.**
-  A page cannot honestly list a product it cannot name, so they are dropped and counted. Ask the
-  partner for a named version if transfers matter.
-- **The pack labels both the UAE and Türkiye as "Middle East".** The UAE rows name the country in
-  the City column; the Turkish rows do not. They are now split, which is why the UAE holds 4 offers
-  and not the 17 the raw sheet suggested — the other 9 were Istanbul and Cappadocia tours.
-
-
-### The three facts that drive every decision below
-
-**Fact 1 — Japan is the deepest market by a wide margin.** 914 live products, 168 hotels and the
-longest-lived deal in the entire pack (**31 March 2028**). It is 2.7× China, the next destination.
-Its hotel deal is also the only one that survives the new year in useful form: *stay a minimum of
-3 nights, up to 50% off, stays 1 December 2026 – 31 March 2027*, across 64 properties.
-
-**Fact 2 — Only five destinations already have a page on uraltravel.co.uk.**
-
-| Existing destination page | Klook inventory available | Gap |
-|---|---|---|
-| `/destinations/thailand-guide` | 217 offers, 100 hotels | Only 8 are attractions; hotel picks unused |
-| `/destinations/malaysia-guide` | 28 offers, 101 hotels | Thin on tours; hotel picks unused |
-| `/destinations/singapore-guide` | 32 offers, 4 hotels | **Zero** Klook content wired; few hotels |
-| `/destinations/dubai-guide` | 4 offers, 0 hotels | **Zero** Klook content wired; inventory is thin |
-| `/destinations/london-guide` | 26 offers, 0 hotels | **Zero** Klook content wired; no hotel guide exists |
-| `/destinations/nepal-guide`, `maldives-guide`, `kashmir-guide` | none | Nothing to add |
-
-**The primary tier is thinner than it first looked.** Singapore, Malaysia, Dubai and London have
-pages but very little usable inventory. That does not change the order — a page that already exists
-still costs less to improve than a new one — but it caps what E2–E5 can achieve, and it means
-**E1 Thailand is the only primary unit with enough inventory to build a rich page**.
-
-**Fact 3 — The commission is asymmetric.** Hotels pay 8%; tours and attractions pay 12%. But the basket sizes invert it:
+**The commission is asymmetric.** Hotels pay 8%; tours and attractions pay 12%. Basket size
+inverts that:
 
 | Booking | Typical value | Rate | You earn |
 |---|---:|---:|---:|
-| Bangkok hotel, 4 nights | ~$280 | 8% | **~$22** |
+| 4-night Japan hotel | ~$560 | 8% | **~$45** |
 | Day tour | ~$60 | 12% | ~$7 |
 | Attraction ticket | ~$25 | 12% | ~$3 |
 
-**Hotels are the revenue engine. Attractions and tours are the click magnet that gets someone onto the page.** A destination page needs both: attractions to earn the search visit, hotels to earn the money.
+A UK traveller's Japan trip is longer and more expensive than the average inbound Asia trip, so the
+hotel half of a Japan page is worth roughly double a Thailand one on the same click count. That is
+the revenue case for the reorder — not volume.
 
 ---
 
-## 3. The two-sided opportunity — eVisas
+## 4. Priority tiers — the v2 order
 
-URAL already earns from visa referrals through `src/data/evisaProgram.ts`. Only three commercial campaigns exist: **`uae`, `morocco`, `thailand`**.
+Ranked by **expected revenue per unit of build**, on a UK-passport audience, using inventory that
+outlives December.
 
-Cross that against Klook inventory:
+### U0 — the unblocker (must complete first)
 
-| Destination | eVisas campaign | Klook inventory | Two-sided? |
+| # | Unit | Why it is first | Cost |
 |---|---|---|---|
-| **Thailand** | ✅ `thailand` | 217 offers (8 attractions), 100 hotels | **YES — full chain** |
-| **UAE** | ✅ `uae` | 4 offers (all Abu Dhabi attractions), 0 hotels | **YES — partial** |
-| Morocco | ✅ `morocco` | none | Visa only |
-| China | ✗ | 336 offers, 125 hotels | Klook only |
-| Japan | ✗ | 914 offers, 168 hotels | Klook only |
-| Singapore | ✗ | 32 offers, 4 hotels | Klook only |
-| Malaysia | ✗ | 28 offers, 101 hotels | Klook only |
-| Vietnam | ✗ | 76 offers, 0 hotels | Klook only |
+| **U0** | **English-only article mechanism** | Nothing in Tier 1 can be published until a post may exist in EN without a BN twin. Six gates currently forbid it. | One unit |
 
-**Thailand is the single best-earning destination on this list** — it is the only one where a reader can be monetised twice on the same visit: visa service, then attraction tickets, then hotel. That is why it is work unit E1, not a later tier.
+### TIER 1 — existing surfaces, real inventory
 
----
-
-## 4. Priority tiers
-
-Ranked by **time-to-first-commission**, not by inventory size. The user asked for China and Japan specifically — they are in Tier 2 and Tier 3, and the reasoning for the order is stated rather than assumed.
-
-### PRIMARY — no new page required. Fix what is already earning.
-
-| # | Destination | Why it is first | Build cost |
+| # | Destination | Why | Build |
 |---|---|---|---|
-| **E1** | **Thailand** | Only two-sided destination, and the only Primary unit with enough inventory to build a rich page: 217 offers (8 attractions, 206 tours) + 100 hotels, all unused | Lowest |
-| **E2** | **Singapore** | 14 attractions and 18 tours with deals running to **31 July 2027** — the longest accessible window. Page exists with **zero** Klook content, but only 4 hotels | Low |
-| **E3** | **Malaysia** | 101 hotels + 28 offers. Page exists. Second-largest Bangladeshi leisure market | Low |
-| **E4** | **UAE / Dubai** | eVisas campaign exists. 4 Abu Dhabi attractions fill the product gap on the Dubai page; **no Klook hotels at all** | Low |
-| **E5** | **UK / London** | 26 tours, 0 attractions, 0 hotels. Page exists. Small but free | Trivial |
+| **U1** | **Japan — Tokyo / Osaka / Kyoto** | 914 offers, 168 hotels, **101 city-keyed**, deals to **2028-03-31**, no visa for a UK passport. Only market where attractions *and* hotels both exist at depth. | High |
+| **U2** | **China — Shanghai / Beijing** | 336 offers, 125 hotels, 36 city-keyed, visa waiver to **31 Dec 2028**. Second-deepest, and its deals refresh in January. | Medium |
 
-**Deliverable at the end of Primary:** five existing pages carrying real, tracked, dated inventory. No new routes, no new navigation, no new sitemap entries. Every click attributable.
+### TIER 2 — cross-surface wiring, no new market
 
-**Ceiling warning.** E2, E4 and E5 cannot become rich pages — Singapore has 4 hotels, Dubai has 4 attractions and no hotels, London has 26 tours and nothing else. They are worth wiring because the page already exists and the cost is near zero, not because they will earn much. E1 Thailand is the only Primary unit where the full hotels-plus-attractions structure is possible.
-
-### SECONDARY — one new destination page. Highest inventory-to-effort ratio.
-
-| # | Destination | Why | Build cost |
+| # | Unit | Why | Build |
 |---|---|---|---|
-| **E6** | **China** | 336 offers (29 attractions, 307 tours) + 125 hotels, 36 with live deals. Fast-growing Bangladeshi business and student travel. Largest inventory of any market that is not Japan | Medium |
+| **U3** | **UK Muslim → Asia bridge** | The only place all three existing assets overlap: a UK audience you already rank for, a halal/prayer angle, and Klook's Asia inventory. Japan halal guides, prayer rooms, family hotels. | Medium |
+| **U4** | **Fix the eVisas UK placement** | Seven UK Umrah articles and `london-guide` currently sell a UK visa to UK residents. Either re-point at `pakistan` where it fits, or remove. §0.1. | Trivial |
 
-China is the answer to "which new page earns soonest." It has the volume, the hotels, and an audience that is already travelling there.
+### TIER 3 — deferred, with the reason written down
 
-### TERTIARY — new pages with a longer payback
-
-| # | Destination | Why it waits | Build cost |
-|---|---|---|---|
-| **E7** | **Japan** | Biggest inventory in the pack (914 offers, 168 hotels, 101 with live deals) and the longest-lived deals (to 2028). But the lowest Bangladeshi visitor volume and the hardest visa. **Start the content in parallel — it needs the most lead time — but launch after China** | High |
-| **E8** | **Vietnam** | 76 offers (9 attractions), 0 hotels. Deals to Jan 2027. Cheap destination, growing Bangladeshi interest | Medium |
-| **E9** | **Indonesia / Bali** | 83 offers, 0 hotels. Note: Indonesian eVisa for Bangladeshi passports requires a sponsor/guarantor, which adds friction | Medium |
-
-### QUATERNARY — not now
-
-Taiwan, Hong Kong & Macau, South Korea, Philippines, Europe, Oceania, Americas, India & South Asia. Inventory exists; audience or visa friction does not justify the build. Revisit only with four weeks of Tier 1–2 data.
-
----
-
-## 5. Work units and gates
-
-Every unit follows the same shape: **data → content → wire → verify → owner approves → ship.**
-No unit may skip a gate. The operating manual defines the handoff between roles.
-
-### E0 — The spine (must complete before anything else)
-
-Parse both workbooks once, offline, into committed typed modules. No runtime xlsx dependency, no
-spreadsheet in `public/`.
-
-| Output | Contents |
+| Destination | Why it waits |
 |---|---|
-| `scripts/klook/parse-workbook.py` | Stdlib-only generator. Reads the gitignored `data/partners/klook/*.xlsx` and writes every module below |
-| `src/data/klook/types.ts` | Hand-written: destination union, record interfaces, and the `isOpenToMarket` / `isOfferLive` / `isHotelStayLive` helpers |
-| `src/data/klook/registry.ts` | 19 destination records, the campaign census, and `KLOOK_DATA_CHECKED_ON` |
-| `src/data/klook/inventory/<destination>.ts` | One module per destination — offers and hotels, collapsed to one record per product |
-| `src/data/klook/promo-codes.ts` | The 14 codes, gated by `KLOOK_PROMO_CODES_CLEARED = false` |
-| `scripts/verify-klook-offers.ts` | 36 structural checks (below) |
+| Thailand | Inventory is real but **0 hotels have a city**, so no city hotel page. Revisit only alongside a BD-audience post, which is a different plan. |
+| Taiwan, Hong Kong & Macau | 111 and 100 hotels, but no gap in UK reader demand that Japan and China do not already cover. |
+| Malaysia, Singapore, UAE | Inventory too thin, or audience pull absent. |
+| Europe, UK domestic | **Zero Klook hotels.** Attraction-only. Do not build a hotel page. |
+| Americas, Oceania, India, Korea, Vietnam, Bali | Hold until Tier 1 produces four weeks of click data. |
 
-**One record per product, not per row.** The workbook stacks overlapping campaigns, so an activity
-id appears several times with different discounts and windows. The generator keeps the currently
-running placement by the ranking rule: latest `endsOn` → latest `startsOn` → higher parsed discount.
-A destination module therefore holds products, never campaigns.
-
-**The verifier fails on:** a stale snapshot (over 60 days), the `KlookDestinationId` union drifting
-from the registry, an orphan or missing inventory module, a module over 600 KB, an uncleared promo
-code being imported, and — the important one — any file that imports inventory without also
-importing `buildKlookDeepLink`, so no page can ever render a raw `klook.com` link that earns nothing.
-
-**Gate:** `npm run lint` exits 0; `npm run verify:klook` exits 0; **no page output changes**.
-That last gate was proven by deleting `src/data/klook` entirely and rebuilding: the HTML and JS
-were byte-identical. E0 adds data, not UI.
-
-### E1–E5 — Existing-page deepening
-
-For each destination:
-1. Select 12–15 hotels, prioritising the 🔥 Hot selling tag
-2. Select 8–12 attractions/tours, prioritising live windows
-3. Add to the existing page via `KlookHotelOffers` / `KlookHotelSpotlight`
-4. Each card carries its own `sub_id`: `klook_<surface>_<destination>_<id>`
-5. EN and BN copy for every card
-
-**Gate per destination:** `npm run build` + `npm run verify:build` exit 0; no layout shift; every link resolves through `buildKlookDeepLink`; expired rows render nothing.
-
-### E6–E9 — New destination pages
-
-Each new page needs, at minimum:
-- A route and a nav/footer entry
-- EN + BN content in the three-file contract (`blogContent.ts` / `constants.ts` / `bengaliContent.ts` or the destination equivalent)
-- The eVisas panel if a campaign exists, otherwise the official visa portal link
-- A hotel block and an attractions block, both registry-driven
-- A blog category filter if a new category string is introduced
-- Sitemap and prerender inclusion
-
-**Gate per destination:** `npm run verify:build` exits 0; the page appears in `dist/` with correct canonical, schema, and both locales; no category is unreachable from `/blog`.
-
-### E10 — Cross-surface wiring
-
-Search index, related-content cards, hub links, nav. Only after the destination pages exist.
-
-**Gate:** `verify:build` plus a manual click-through of every new internal link in `dist/`.
-
-### E11 — Measurement
-
-- `sub_id` convention: `klook_<surface>_<destination>_<id>`
-- Weekly review against `docs/03-social/WEEKLY-SCORECARD.csv`
-- **Kill rule:** a placement with zero clicks across two consecutive weeks is removed, not defended
-
-**Gate:** four weeks of data before any Quaternary destination is opened.
+**What changed from v1, explicitly:** Japan moves from E7 (last) to U1 (first). China moves from
+E6 to U2. Thailand moves from E1 (first) to Tier 3. The reorder is caused by the audience change,
+not by preference — see §2 Finding A.
 
 ---
 
-## 6. Dates, handled as data
+## 5. U0 — the English-only article mechanism
 
-No date is typed into prose. Every window lives in the registry and is evaluated by `isPromoActive()` in Bangladesh time (UTC+06:00), then stripped from rendered text by `sanitizeExpiredPromoText()`.
+**This is the only unit in the plan that touches the build system.** It must ship before any Tier
+1 article.
 
-| Asset | Window | Note |
-|---|---|---|
-| Japan hotel deals (64 hotels, stay 3 nights, up to 50% off) | 2026-12-01 → **2027-03-31** | Longest-lived hotel asset |
-| Japan transport passes and selected tours | to **2028-03-31** | Longest-lived anything |
-| Singapore attractions | to **2027-07-31** | Longest accessible window |
-| Thailand | to **2027-01-31** | |
-| China, Malaysia, Taiwan, HK, UAE, UK | to **2026-12-31** | Re-check in January |
-| `TNA2026JPKRWINTER15OFF` | to **2027-02-28** | Only code outliving December |
-| 13 of 14 promo codes | to **2026-12-31** | Permission still unconfirmed |
-| `🛒 11.11 Deals` sheet | 704 rows, **all expired** | Nothing to salvage — 0 live |
-| `🖤 BFCM` sheet | 624 rows, 42 still live | Already folded into the product counts |
-| `🎿 Winter & Ski` sheet | 360 rows, 165 still live | Already folded into the product counts; the March date belongs to the hotel-stay deal, not these activities |
+### The problem
 
-**What these dates mean in practice.** ~34% of the pack was already expired when imported
-(1,604 of 4,721 rows). The rollout schedule starts from a partially-dead pool, not a full
-one. The calendar dates below are planning targets; gates from
-[`EXPANSION-OPERATING-MANUAL.md`](EXPANSION-OPERATING-MANUAL.md) still apply. Blank `endsOn`
-cells are treated as unknown — those rows are dropped and counted, never published as
-evergreen. See the register's §12 for the full expiry breakdown and the Jan-1 re-check
-rule.
+`src/data/bengaliContent.ts` currently carries overrides for all 70 posts, and
+`src/utils/localeRoutes.ts` gates Bengali at **route-group** level, not per slug:
 
-**Consequence:** 1 January 2027 requires no code change. Pages that lose all their inventory
-simply render fewer cards. But a build that compiled is not proof the deployed page is right
-— verify both the saved HTML in `dist/` *and* the running browser once a window closes.
+```ts
+export const DEFERRED_BN_GROUPS: readonly string[] = ["/uk"];
+```
+
+There is no per-article opt-out anywhere in the codebase. Adding one English-only post today turns
+`npm run verify:build` red in at least these six places:
+
+| File:line | Assertion |
+|---|---|
+| `scripts/verify-build.ts:5088` | `bengaliBlogHtmlFiles.length === BLOG_DATA.length` |
+| `scripts/verify-build.ts:5487–5489` | every slug has a `/bn/blog/<slug>` link in the Bengali hub |
+| `scripts/verify-build.ts:3618` | every post renders both `/blog/x` and `/bn/blog/x` anchors |
+| `scripts/verify-build.ts:4595` | both `blog/<slug>.html` and `bn/blog/<slug>.html` exist |
+| `scripts/verify-build.ts:874`, `:999` | `BLOG_DATA.length * 2` bilingual cover alt texts |
+| `scripts/verify-build.ts:5449–5468` | Bengali visible-newest-first list equals the English one |
+
+`npm run verify:build` is the oracle. That list is where to start, not where to stop.
+
+### The design
+
+Add one exported allowlist beside the existing route-level gate:
+
+```ts
+// src/utils/localeRoutes.ts
+/** Blog slugs published in English only. Their readers are not Bengali speakers. */
+export const ENGLISH_ONLY_BLOG_SLUGS: readonly string[] = [];
+```
+
+Then, in each gate above: a post in the allowlist is exempt from the Bengali assertion, and is not
+counted in the expected Bengali totals. The rules:
+
+1. A slug may only enter the allowlist **at the moment it is published**, never retroactively.
+2. A slug in the allowlist **must not** have an entry in `BENGALI_BLOG_OVERRIDES` — the verifier
+   should assert this, so the two lists can never disagree.
+3. The allowlist is append-only. Removing a slug would unpublish a live `/bn/` URL and create a
+   soft 404.
+4. English-only posts keep everything else: RSS, the `/blog` hub, categories, related links,
+   sitemap, Article schema. Only the `/bn/` twin is absent.
+
+### Gates
+
+- `npm run lint` → 0
+- `npm run build` → 0, and **byte-identical output** for all existing pages (the mechanism must
+  change no rendered page). Prove it the way E0 was proved: build before, build after, `diff` the
+  two `dist/` trees.
+- `npm run verify:build` → 0, all 657+ checks
+- One throwaway English-only post on a branch: build green, `/blog/<slug>` present, `/bn/blog/<slug>`
+  absent, no `bn` hreflang, no sitemap `xhtml:link` for it. Delete the branch afterwards.
+
+### What U0 explicitly does not do
+
+It does not remove, translate, redirect or edit any existing Bengali page. It adds a gate, nothing
+more.
 
 ---
 
-## 7. What this plan deliberately does not do
+## 6. What does not change
 
-- **No `/deals` page.** It would be a thin page that empties itself in 29 days.
-- **No promo codes published** until permission is confirmed in writing.
+Carried forward from v1 unchanged, because the audience pivot does not touch them:
+
+- **SubID plumbing is still the first code unit after U0.** Ten articles still render a bare
+  `klook.tpo.li/IYOU76Bn` in the CTA box, and no page anywhere links to a Klook hotel detail page.
+  The fix shape is unchanged: route CTA boxes through `buildKlookDeepLink`, SubIDs
+  `klook_blog_<slug>_cta` / `_hotel`, add Bangkok to `KLOOK_HOTEL_BLOG_PLACEMENTS`, mark
+  `*.tpo.li` as `sponsored`, and assert in `verify:build` that no bare short link survives.
+- **No promo code is published** until written clearance is recorded in
+  [`KLOOK-PARTNER-ASSETS.md`](KLOOK-PARTNER-ASSETS.md). `KLOOK_PROMO_CODES_CLEARED` stays `false`.
 - **No hotlinked Klook images.** `klook.com` returns 403 and the photography is licensed to Klook.
-- **No Japan page before China.** Japan has more inventory but less audience; starting it in parallel is allowed, launching it first is not.
-- **No new navigation** until at least one destination page is proven.
-- **No figures from the KKday workbook** anywhere public. Internal prioritisation only.
+- **No prices.** Curated hotel tabs carry a tag and no rate; a page may not invent one.
+- **No Klook tag republished as a URAL verdict.** "Hot selling" is Klook's label, attributed or
+  dropped — never rewritten as "best hotel" or "will sell out".
+- **Deployment stays separately gated.** Nothing reaches Cloudflare without explicit approval.
+- **The 11.11 / BFCM / Winter sheet archive** is unchanged: ~34% of the pack was expired at import.
+- **1 January 2027** still requires a re-parse, not a code change.
+
+---
+
+## 7. Risks the pivot creates
+
+| # | Risk | Size | Mitigation |
+|---|---|---|---|
+| R1 | **Cold start.** No page on this domain ranks for UK leisure queries. Japan and China pages start at zero. | High | Publish through the existing `/blog` hub, not a new silo. Feed every new page from the 8 UK Umrah posts you already rank for. |
+| R2 | **No hotel inventory for UK or Europe**, so the highest-value pages cannot be built for the home market. | High | Concentrate on Japan and China, where hotels exist. Do not promise a UK hotel page. |
+| R3 | **eVisas earns nothing from a UK passport** (§0.1). A revenue model weighted on eVisas silently empties. | High | Re-baseline the revenue case on Klook only. Treat eVisas as a Bangladeshi-audience asset kept alive by the existing corpus. |
+| R4 | **Two audiences, one site.** 41 Bangladesh-branded slugs, 30 Hajj/Umrah posts, and now Japan city guides. Diluted topical authority. | Medium | Keep them in separate categories and separate `/blog` sections. Never mix a Japan page into the Umrah internal-link cluster. |
+| R5 | **The Bengali corpus decays while nobody writes it.** 70 posts, no new entries, dates drift. | Medium | It is frozen, not abandoned. Its links keep working; no maintenance expected beyond the existing date refresh. |
+| R6 | **Japan content is expensive.** 168 hotels and 29 attractions is the largest single editorial job in the pack. | Medium | Ship Tokyo first as one vertical slice, then Osaka, then Kyoto. Do not attempt 914 offers at once. |
+| R7 | **The Chinese waiver is policy, not law.** An executive waiver can change with little notice. | Medium | State the date it was confirmed (2 Dec 2026) and the expiry (31 Dec 2028) on every page. Never write "visa free" without the end date. |
 
 ---
 
 ## 8. What the owner must approve
 
-1. **Takedown of the leaked workbooks — urgent, and not a code change.** They were deleted from git
-   in `c3b4d6f`, but on 2 December 2026 all three still answered HTTP 200 on the live site. The
-   removal has never reached production. Someone must open Cloudflare → Pages → *URAL* →
-   Deployments, find the deployment for `c3b4d6f` ("fix(security): remove the partner workbooks…"),
-   and confirm what happened to it: failed, skipped, or never created. Retry it. Then delete the
-   older deployment URLs that still hold the files. See the incident block in
-   [`KLOOK-PARTNER-ASSETS.md`](KLOOK-PARTNER-ASSETS.md).
-2. **Tier order** — Primary (E1–E5, existing pages) before Secondary (E6, China) before Tertiary (E7–E9, Japan/Vietnam/Bali). Confirm or reorder.
-3. **E0** — the data spine touches no page and unblocks everything else. Delivered and pushed as
-   `56bdc8b`; it needs only a read of the register's §0.3, not a deploy.
-4. **Japan parallel start** — content drafting may begin before China ships, because it has the longest lead time.
-5. **Deployment** — remains separately gated. Nothing ships to Cloudflare without explicit owner approval per change.
+1. **The tier order in §4** — Japan first, China second, UK/Europe explicitly deferred for
+   lack of hotel inventory.
+2. **U0** — the English-only mechanism. It is the only gate that stands between this plan and its
+   first article.
+3. **The scope boundary** — 70 existing posts and their Bengali stay untouched, permanently.
+4. **The eVisas decision in §0.1** — either re-point the seven UK placements at `pakistan` where it
+   genuinely fits, or remove them. Leaving them as-is advertises a product the reader cannot use.
+5. **Deployment** — per change, as before.
 
-### Approval reminders baked into the process (not new approvals, just clarity)
+### Reminders that stay live
 
-- **Start state is one-third expired.** ~34% of rows were already dead when imported (see §2).
-  The calendar reflects that; do not treat a January re-check as a rescue rather than a refresh.
-- **Blank end-date ≠ evergreen.** Rows with no `endsOn` cell are dropped and counted. Never
-  publish them by filling in a guessed date.
-- **Date-checks are two-condition, not one.** Before marking any unit done after its promo
-  window closes, verify both that `dist/` contains no stale card *and* that the deployed
-  browser page renders nothing. A passing build does not guarantee the live page is right.
-- **Promo-code strings persist in Git history even after deletion.** `src/data/klook/promo-codes.ts`
-  carries fourteen codes added at E0. Even if you later `git rm` the file, the strings remain
-  reachable from `origin/main` until GitHub expires the blob (~90 days post-force-push rewrite).
-  Code clearance stays open with Travelpayouts/Klook until written confirmation arrives.
-  Until then `KLOOK_PROMO_CODES_CLEARED = false` and every public import path blocks uncleared
-  codes via `verify:klook`. Never paste a code into an article, screenshot, or social post.
-- **Per-deployment URLs need their own takedown.** After the production retry closes the
-  incident, delete the earlier deployment URLs in the dashboard so old preview links cannot
-  re-expose the files while the production build is pending.
+- **Start state is one-third expired.** ~34% of pack rows were dead at import. Do not read a
+  January re-check as a rescue.
+- **Blank end-date ≠ evergreen.** Dropped and counted, never filled in with a guess.
+- **Date checks are two-condition.** A green build is not proof the deployed page is right; check
+  `dist/` *and* the running browser once a window closes.
+- **China's waiver end date is content, not decoration.** Every China page states it.
+- **Promo codes persist in Git history.** Clearing them publicly needs the written permission
+  recorded first.

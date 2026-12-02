@@ -118,6 +118,10 @@ These come from `AGENTS.md` and the repo's own guards. They are not preferences.
 - An article is "done" only when it passes **six gates**: body, ≥3 primary references,
   ≥4 internal links (≥2 blog→blog, ≥1 hub/money), one relevant affiliate CTA, **full Bengali
   parity**, and build proof.
+  **Exception (2 December 2026):** a **UK-audience** article replaces the Bengali-parity gate with
+  an **English-only registration** gate — the slug must be added to `ENGLISH_ONLY_BLOG_SLUGS`
+  (`src/utils/localeRoutes.ts`) in the same change. Five gates plus registration, not five gates
+  plus nothing.
 - Bengali is not a translation of the English. Same structure, same features, same destinations,
   same commercial actions, natural Bengali prose. Technical and industry terms stay in English
   where that is the accurate word. Bengali links have **no fallback** — author them explicitly.
