@@ -362,6 +362,89 @@ not against rows that expire the week it launches.
 
 ---
 
+---
+
+## 12. Three-system status model (do not conflate)
+
+**GitHub**, **CI**, and the **live site** are three independent states. A commit merged
+is not the same as CI passing, which is not the same as the production site serving the
+new build. They must be recorded separately in this register.
+
+| System | Source of truth | Checked by | As at 2026-12-02 |
+|---|---|---|---|
+| **GitHub** (repo content, file removal) | `git log`, `git show` | `git merge-base --is-ancestor`, HEAD inspection of committed paths | Fixed — `c3b4d6f` removed workbooks; `e22f7e6` fixed brand-mark test |
+| **CI** (build checks) | GitHub Actions run history | `gh runs view <id>`; locally `npm run lint && npm run build && npm run verify:build` | Green — all checks pass on `origin/main` |
+| **Live site** (`uraltravel.co.uk`) | HTTP responses against deployed assets | `curl -sI https://uraltravel.co.uk/<path>` (HEAD only); never download | Still serving three workbook files at HTTP 200; see [KLOOK-PARTNER-ASSETS.md](KLOOK-PARTNER-ASSETS.md) incident block. Not yet closed. |
+
+Once the live-site incident closes, add a one-line evidence line here (URL,
+`cf-cache-status`, response code) so future readers can confirm without re-running
+the curl themselves.
+
+### Expiry assumptions — corrections to the calendar (§1)
+
+The rollout schedule in §1 treats expiry dates as *planning targets*; these notes correct
+what was assumed wrong at draft time.
+
+- **~34% of pack rows were already expired on 2 December 2026** (1,604 of 4,721). The
+  calendar starts counting from a pool that is one-third dead, not from a full house.
+- **`🛒 11.11 Deals` sheet: fully dead.** 704 rows, 0 live. Nothing to salvage.
+- **`🖤 BFCM` sheet: 42 of 624 rows still live** (already folded into product counts above).
+- **`🎿 Winter & Ski`: 165 of 360 rows still live** (also folded into counts). Note: the
+  2028 date belongs to Japan transport passes in a different tab, not to Winter & Ski.
+- **Most deal rows expire 31 December 2026.** They drop off automatically when
+  `isPromoActive()` evaluates past their window — no code change needed.
+- **Japan Hotel Deals runs to 31 March 2027** — the single most durable asset in the pack.
+- **Thailand rows run to 31 January 2027.**
+- **Singapore attractions run to 31 July 2027.**
+
+### Date-check rule (applies to every verified unit)
+
+A unit whose pages render nothing once a promotional window closes must prove *both* of
+these — not either/or:
+
+1. **`dist/` contains no stale card.** Verify via `verify:build` and an eye-test of the
+   generated HTML files. (This is what `verify:build` is already wide enough to catch for
+   metadata and link integrity.)
+2. **The deployed page renders nothing.** After any deploy lands, open the built page in a
+   browser, wait for the React tree to mount, and confirm no expired cards remain visible.
+
+**Reason:** a build that compiles is not proof the live page is correct. A stale cache or an
+old deployment URL can show inventory that the data layer has correctly dropped. Both
+checks are required before marking the unit done.
+
+### Blank-end-date ≠ evergreen
+
+Rows with no `endsOn` value in the raw workbook are **not** treated as evergreen. They are
+dropped and counted as unknown. Only literal cells reading `Ongoing` / `Now` are accepted
+as genuine open-ended offers. This avoids publishing a deal indefinitely simply because
+the partner forgot to fill a column.
+
+### Uncleared promo codes — public-output boundary
+
+Fourteen promo-code strings are committed in `src/data/klook/promo-codes.ts` (added at E0,
+commit `56bdc8b`). They are gated behind
+
+```ts
+const KLOOK_PROMO_CODES_CLEARED = false
+```
+
+and `npm run verify:klook` fails on any page that imports an uncleared code. **Nothing in
+the public surface renders them.**
+
+Two important consequences:
+
+1. **Deleting `promo-codes.ts` does not remove the 14 strings from Git history.** Once
+   pushed to `origin/main`, they are reachable in the blob store until GitHub expires the
+   object (~90 days after a hard-force-push rewrite). Treat code clearance as still open
+   with Travelpayouts / Klook (target Q1 per the register's original plan) regardless of
+   repo hygiene.
+2. **Never paste a code string into a published article, screenshot, or social post.**
+   The gate exists to prevent exactly that leak. If permission arrives, flip
+   `KLOOK_PROMO_CODES_CLEARED` to `true`, regenerate with the updated parser, and verify
+   the two-condition rule in §above before shipping.
+
+---
+
 ## 10. Decision log
 
 | Date | Decision | Reason | Decided by |
