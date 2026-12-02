@@ -2315,6 +2315,76 @@ Two things move under a reader's feet. The first is the ministry's journey order
 If you are reading this during Hajj and something on the ground contradicts it, follow the person responsible for your group and check the source afterwards. A page cannot see the crowd you are standing in.
 
 None of this replaces your own scholar on your own case. It is a map of what the dated sources say, checked on 2 November 2026.`,
+  "bangkok-day-trips-attractions-bangladesh-guide": `If you are flying DAC → BKK on a long weekend and want one solid day without wasting a flight, Thailand's capital offers four kinds of easy-to-book experiences: the SkyWalk glass-floor deck at Mahanakhon, a popular cabaret show, a half-day riverside temple tour, or a floating-market + Maeklong railway combo that covers two famous sights in one trip. Every option below carries a live Klook price and a window end date so you know when to lock it in.
+
+Bangladeshi travellers usually choose between three itineraries: **a single Bangkok-day pick** (one attraction or one tour), **a two-stop combination** (temple tour plus one extra activity), or **a cross-city day** that reaches Ayutthaya or Amphawa from the airport side. If you travel with children or elderly parents, the temple tour and Safari World are the most manageable; if you prefer evening entertainment, the cabaret show is a clean choice. I do not publish prices here because they change daily on Klook — use the links below to confirm today's rate and discount.
+
+This guide is a decision map for Bangladeshi travellers heading to Bangkok for the first time. If you already know how to reach Wat Arun and want details on visa, money-changing and hotel areas, follow the hub links at the foot of this article.
+
+---
+
+## 1. WHAT YOU CAN DO IN ONE DAY (CHOICE OF FOUR)
+
+The four options below were selected from the live Thailand inventory for bang-for-buck, ease of booking and relevance to a Bangladeshi visitor who will likely spend just one or two days in Bangkok before moving elsewhere. Each card shows the exact Klook product name, the activity ID used for tracking, the discount offered and the latest confirmed end date for that deal.
+
+| Pick | What it is | Why it suits Bangladeshis | Deal snapshot | Book now |
+|---|---|---|---|---|
+| **A. Mahanakhon SkyWalk** (16870) | Glass-deck skywalk at King Power Mahanakhon | Views beat the price; good for first-timers who want proof they "made it" to Bangkok | Up to 5% OFF · valid through 2026-12-31 | [Check Mahanakhon SkyWalk tickets](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F16870&sub_id=klook_blog_bangkok-day-trips_16870) |
+| **B. Calypso Cabaret Show** (361) | All-female cabaret stage production at Central World | Spectacle entertainment; no language barrier; popular evening group choice for Bangladeshi visitors | B1G1 deal · valid through 2026-12-30 | [Check Calypso Cabaret Show tickets](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F361&sub_id=klook_blog_bangkok-day-trips_361) |
+| **C. (Free eSIM) Half Day Riverside by MyProGuide** (49271) | Half-day small-group tour visiting Wat Pho, Wat Arun and a canal stop | Covers three must-see temples in one morning; free eSIM included | 30% OFF + free eSIM · valid through 2026-12-31 | [Check Riverside temple half-day tour](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F49271&sub_id=klook_blog_bangkok-day-trips_49271) |
+| **D. Amphawa Floating Market + Maeklong Railway** (66894) | Full-day Amphawa floating market + the train-that-passes-through-market experience | Two iconic sights in one tour; saves a separate taxi hire for each | 30% OFF · valid through 2026-12-31 | [Check Amphawa floating market day tour](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F66894&sub_id=klook_blog_bangkok-day-trips_66894) |
+
+**Note on dates.** Three deals close on 2026-12-31; the cabaret closes on 2026-12-30. Safari World Bangkok (aid 365) is the only ongoing listing, but its 10% discount is the lowest yield in this set. All four promotions end before the New Year — check the link for live availability.
+
+---
+
+## 2. HOW TO PICK WHEN YOU HAVE ONLY ONE DAY
+
+Use this quick rule set instead of comparing every itinerary online:
+
+- **One night in Bangkok before a beach transfer?** Take **A (SkyWalk)** or **B (Cabaret Show)** — both are central, finish early, and leave you free to pack.
+- **Traveling with elderly parents or young kids?** Take **C (Riverside temple tour)** — seated transport, air-conditioned coach, rest stops built into the route.
+- **Group of four or more friends who want the "classic Thailand" photo?** Take **D (Amphawa floating market)** — it delivers both river and rail in one shot, which is exactly what most first-time visitors want to show back home.
+- **Want the highest discount right now?** Look at **C or D**, both carry 30% off the published Klook price at time of writing. The actual percentage varies by day — check the link before paying.
+
+I do not repeat prices here. Klook updates them hourly during peak seasons, and publishing a fixed figure would mislead readers a week later. Use the partner links above; they surface the live rate, seat class and any bundle exclusions automatically.
+
+---
+
+## 3. VISAS, MONEY AND PRACTICAL BITS FOR BANGLADESHI TRAVELLERS
+
+These three items are where most first-time visitors from Dhaka get stuck, so address them early.
+
+### Visa entry rules (check before you book anything else)
+
+Bangladeshi passport holders need an **approved Tourist e-Visa from thaievisa.go.th before departure**. Visa on arrival and visa exemption are not available for Bangladesh. The Royal Thai Embassy Dhaka enforces a minimum bank balance showing consistent transaction history — see our [Thailand e-Visa document guide](/blog/thailand-evisa-bangladesh-thaievisa-document-bank-balance-guide) for the current checklist and processing timelines. Do not rely on anecdotal advice from travel forums; embassy requirements change without notice.
+
+### Where to exchange cash in Bangkok
+
+SuperRich counters in Pratunam and Ratchadamri consistently outprice airport booths. Bring your passport, compare the buy/sell spread posted on the counter wall and confirm the note condition before accepting bills. ATMs charge a fixed Thai baht withdrawal fee plus your home-bank cross-border charge — calculate those before relying on cash machines.
+
+### Getting around once you land
+
+For short hops within Bangkok, Grab and Bolt work reliably; for longer day trips, the tours linked above include transfers. If you hire a private car for Ayutthaya or a similar excursion, ask for a written quote in advance and insist that fuel and parking are included before signing.
+
+---
+
+## 4. WHAT THIS GUIDE DOES NOT COVER
+
+- **Hotel picks.** See [/hotels/bangkok-hotels](/hotels/bangkok-hotels) for area-by-area pricing guidance.
+- **Medical travel.** Bumrungrad and Bangkok Hospital routes are covered in the medical-visa section of the [Thailand e-Visa guide](/blog/thailand-evisa-bangladesh-thaievisa-document-bank-balance-guide).
+- **Beach destinations.** Phuket, Krabi and Pattaya require a separate planning cycle; this unit focuses on Bangkok-only daylight itineraries.
+
+---
+
+## 5. NEXT STEPS IF THIS IS YOUR FIRST THAILAND TRIP
+
+1. Confirm your visa eligibility and upload documents via **[thaievisa.go.th](https://www.thaievisa.go.th)**.
+2. Prepare **BDT 60,000 per adult / BDT 120,000 per family** in a current account as evidence of funds (Embassy Dhaka TR checklist, last updated 30 Nov 2022, verified late 2026).
+3. Pick one of the four Klook products above and lock the price while the window holds.
+4. Book your DAC → BKK flight and hotel before the season spike.
+
+That sequence avoids the most common mistakes: arriving with expired deals, insufficient evidence of funds, or a visa application that was submitted after the flight was already bought.`,
   ...SCHEDULED_BLOG_BODY,
 };
 

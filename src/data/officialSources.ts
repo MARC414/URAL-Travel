@@ -348,6 +348,7 @@ export const NON_OFFICIAL_HOSTS: readonly string[] = [
   "green-delta.com", "hilton.com", "hiradistrict.com", "kayak.co.uk", "loveumrah.com",
   "packageumrah.co.uk", "reserval.com", "roaming.grameenphone.com", "siblbd.com",
   "webook.com", "yesim.app", "gigsky.com", "ziyarago.com", "thefabryk.com", "toptravelsights.com",
+  "klook.com", "superrich.co.th",
   // encyclopaedias and app-store listings
   "en.wikipedia.org", "saudipedia.com", "play.google.com",
   // private prayer-time and calendar sites
