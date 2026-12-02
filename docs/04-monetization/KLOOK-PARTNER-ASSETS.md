@@ -19,17 +19,41 @@ The earlier `KLOOK-PARTNER-ASSETS-PLAN.md` is **superseded** and kept only as a 
 
 ## Files received
 
-> **Incident, 2 December 2026 — resolved in the same change.** These three workbooks were committed
-> to `public/KLOOK/`, which is Vite's static root. They were **publicly downloadable** at
-> `https://uraltravel.co.uk/KLOOK/<filename>` until the removal commit. That included the KKday
-> catalogue with the hidden Q4 2025 / Q4 2024 sales-performance sheets. They are now deleted from
-> the repository and a `.gitignore` tripwire blocks `/public/**/*.xlsx|*.xls|*.csv|*.zip` from being
-> committed to the static root again. No page, route or component referenced them, so no rendered
-> output changed.
+> **Incident, 2 December 2026 — still open on the live site.**
+>
+> These three workbooks were committed to `public/KLOOK/`, which is Vite's static root. They were
+> **publicly downloadable** at `https://uraltravel.co.uk/KLOOK/<filename>`. That included the KKday
+> catalogue with the hidden Q4 2025 / Q4 2024 sales-performance sheets.
+>
+> **Fixed in the repository (commit `c3b4d6f`, 2 December 2026):** deleted from the tree, now stored
+> only in the gitignored `data/partners/klook/`, and a `.gitignore` tripwire blocks
+> `/public/**/*.xlsx|*.xls|*.csv|*.zip` from ever being committed to the static root again. No page,
+> route or component referenced them, so no rendered output changed.
+>
+> **Not yet fixed on the live site.** As at 2 December 2026, after `c3b4d6f` was pushed, all three
+> still answer **HTTP 200** — the KKday file returning its exact 2,038,172 bytes, with
+> `cf-cache-status: REVALIDATED`, so Cloudflare is revalidating against an origin that still has it.
+> The live bundle hash also does not match the current `dist/`. The only conclusion the evidence
+> supports: **production is running a deployment built before `c3b4d6f`, and that removal has never
+> been promoted.** Deleting a file from the default branch does not unpublish it.
+>
+> Two further exposures remain even once production catches up:
+>
+> 1. **Git history.** The blobs were added in `bfeb1b2` ("Add files via upload") and are still
+>    reachable from `origin/main`, so anyone with repository access can recover them. Only a history
+>    rewrite (`git filter-repo`) plus a force-push, and GitHub support to expire the old objects,
+>    removes them. Offered, not approved — it rewrites public history and invalidates every clone.
+> 2. **Old deployment URLs.** Cloudflare Pages keeps per-deployment URLs, so an earlier build's URL
+>    may still serve these files after production is corrected. Old preview/deployment URLs should
+>    be deleted in the dashboard.
+>
+> Closing this needs a Cloudflare action, not a commit: check that the `c3b4d6f` deployment actually
+> built and succeeded, and if it is stuck, retry it.
 >
 > **What this means going forward:** a partner file is never a website asset. It is an input. It
 > lives in `data/partners/` (gitignored), and only verified, typed values derived from it are
-> committed, under `src/data/klook/`.
+> committed, under `src/data/klook/`. And "removed from git" must never be written as "taken down" —
+> those are two different systems, and this incident is the proof.
 
 | File | Received | Issuer | Public-safe | Contents |
 |---|---|---|---|---|

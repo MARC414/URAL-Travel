@@ -291,7 +291,15 @@ No date is typed into prose. Every window lives in the registry and is evaluated
 
 ## 8. What the owner must approve
 
-1. **Tier order** — Primary (E1–E5, existing pages) before Secondary (E6, China) before Tertiary (E7–E9, Japan/Vietnam/Bali). Confirm or reorder.
-2. **E0 now** — the data spine touches no page and unblocks everything else.
-3. **Japan parallel start** — content drafting may begin before China ships, because it has the longest lead time.
-4. **Deployment** — remains separately gated. Nothing ships to Cloudflare without explicit owner approval per change.
+1. **Takedown of the leaked workbooks — urgent, and not a code change.** They were deleted from git
+   in `c3b4d6f`, but on 2 December 2026 all three still answered HTTP 200 on the live site. The
+   removal has never reached production. Someone must open Cloudflare → Pages → *URAL* →
+   Deployments, find the deployment for `c3b4d6f` ("fix(security): remove the partner workbooks…"),
+   and confirm what happened to it: failed, skipped, or never created. Retry it. Then delete the
+   older deployment URLs that still hold the files. See the incident block in
+   [`KLOOK-PARTNER-ASSETS.md`](KLOOK-PARTNER-ASSETS.md).
+2. **Tier order** — Primary (E1–E5, existing pages) before Secondary (E6, China) before Tertiary (E7–E9, Japan/Vietnam/Bali). Confirm or reorder.
+3. **E0** — the data spine touches no page and unblocks everything else. Delivered and pushed as
+   `56bdc8b`; it needs only a read of the register's §0.3, not a deploy.
+4. **Japan parallel start** — content drafting may begin before China ships, because it has the longest lead time.
+5. **Deployment** — remains separately gated. Nothing ships to Cloudflare without explicit owner approval per change.
