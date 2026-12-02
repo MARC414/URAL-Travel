@@ -286,6 +286,9 @@ export const OFFICIAL_ORGANISATIONS: readonly OfficialOrganisation[] = [
   org("in-railways", "Indian Railways", "ভারতীয় রেলওয়ে", "government", "IN", "transport", ["indianrailways.gov.in"]),
   org("in-land-ports", "Land Ports Authority of India (LPAI)", "ল্যান্ড পোর্টস অথরিটি অব ইন্ডিয়া (LPAI)", "government", "IN", "transport", ["lpai.gov.in"]),
   // United Kingdom
+  org("gb-moneyhelper", "MoneyHelper (Money and Pensions Service)", "MoneyHelper (মানি অ্যান্ড পেনশনস সার্ভিস)", "government", "GB", "money", ["moneyhelper.org.uk"]),
+  org("gb-psr", "Payment Systems Regulator", "পেমেন্ট সিস্টেমস রেগুলেটর", "government", "GB", "money", ["psr.org.uk"]),
+  org("gb-report-fraud", "Report Fraud (police reporting service)", "Report Fraud (পুলিশ রিপোর্টিং সেবা)", "government", "GB", "consumer", ["reportfraud.police.uk"]),
   org("gb-gov-uk", "GOV.UK (UK Government)", "GOV.UK (যুক্তরাজ্য সরকার)", "government", "GB", "government", ["gov.uk", "assets.publishing.service.gov.uk"], true),
   org("gb-caa", "UK Civil Aviation Authority (CAA)", "যুক্তরাজ্য সিভিল এভিয়েশন অথরিটি (CAA)", "government", "GB", "consumer", ["caa.co.uk"]),
   org("gb-atol", "ATOL (UK package-holiday protection scheme)", "এটিওএল (যুক্তরাজ্যের প্যাকেজ-হলিডে সুরক্ষা স্কিম)", "portal", "GB", "consumer", ["atol.org"]),
@@ -333,6 +336,9 @@ export const OFFICIAL_HOSTS: Readonly<Record<string, OfficialOrganisation>> = ((
  * They remain valid article references; they are simply not "official sources".
  */
 export const NON_OFFICIAL_HOSTS: readonly string[] = [
+  "asianimage.co.uk", "manchestereveningnews.co.uk", "news.bbc.co.uk", "thebusinessdesk.com",
+  // Independent consumer charity, not a government regulator.
+  "citizensadvice.org.uk",
   // news and trade press (a state-owned news agency reporting a rule is still a news report)
   "bangladeshmonitor.com.bd", "bdnews24.com", "bssnews.net", "dhakatribune.com", "tbsnews.net",
   "thedailystar.net", "tob.news", "viewsbangladesh.com", "saudigazette.com.sa",

@@ -46,10 +46,10 @@ test("published_hub_is_in_the_guides_tools_prepare_group_in_both_locales", () =>
   assert.match(record?.label.bn ?? "", /[\u0980-\u09FF]/, "the BN label is naturally Bengali");
 });
 
-test("approved_primary_row_and_geographic_order_are_unchanged", () => {
+test("approved_primary_row_with_things_to_do_last", () => {
   assert.deepStrictEqual(
     en.primary.map((item) => item.label),
-    ["Destinations", "Things to Do", "Flights", "Hotels", "Visa Guides", "Umrah & Hajj", "Guides & Tools"],
+    ["Destinations", "Flights", "Hotels", "Visa Guides", "Umrah & Hajj", "Guides & Tools", "Things to Do"],
   );
   assert.deepStrictEqual(
     en.menus.destinations.groups.map((group) => group.label),
@@ -113,6 +113,30 @@ if (process.argv.includes("--built")) {
     const uk = entries.find((entry: { pathEn?: string }) => entry.pathEn === "/uk");
     assert.ok(uk, "the live UK hub remains in local search");
     assert.equal(uk.pathBn, undefined, "no fabricated Bengali route for the English-only hub");
+  });
+
+  test("uk_fraud_guide_is_published_bilingual_and_discoverable", () => {
+    const slug = "uk-hajj-umrah-fraud-guide";
+    for (const locale of ["en", "bn"] as const) {
+      const prefix = locale === "bn" ? "bn/" : "";
+      const html = readFileSync(`dist/${prefix}blog/${slug}.html`, "utf8");
+      assert.match(html, /FAQPage/);
+      assert.match(html, /<table/);
+      assert.doesNotMatch(html, /\]\(/);
+      assert.match(html, /moneyhelper.org.uk/);
+      assert.match(html, /psr.org.uk/);
+      const doc = parse(html);
+      assert.equal(doc.querySelectorAll("table").length, 2);
+      assert.ok(doc.querySelectorAll('a[href*="reportfraud.police.uk"]').length);
+      const inbound = readFileSync(`dist/${prefix}blog/uk-umrah-packages-atol-operator-checks.html`, "utf8");
+      assert.ok(inbound.includes(`/blog/${slug}`));
+      const hits = searchSite(prepared, locale === "bn" ? "ওমরাহ প্রতারণা" : "UK Hajj fraud", locale, 5);
+      assert.ok(hits.some(hit => hit.path.endsWith(`/blog/${slug}`)));
+    }
+    assert.ok(readFileSync("dist/uk.html", "utf8").includes(`/blog/${slug}`));
+    assert.ok(readFileSync("dist/blog.html", "utf8").includes(`/blog/${slug}`));
+    assert.ok(readFileSync("dist/sitemap.xml", "utf8").includes(`/bn/blog/${slug}`));
+    assert.ok(readFileSync("dist/rss.xml", "utf8").includes(`/blog/${slug}`));
   });
 
   test("directory_intros_state_their_scope_without_rewriting_articles", () => {

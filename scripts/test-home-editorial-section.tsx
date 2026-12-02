@@ -1,10 +1,9 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-// RED test for the homepage editorial card section. It must fail until the
-// section exists and the old button-only panel is removed from App.tsx.
+// Source, SSR and built-locale regression checks for the bounded homepage slice.
 
 async function main() {
   const { HomeEditorialCardsSection } = await import("../src/components/HomeEditorialCardsSection");
@@ -20,7 +19,7 @@ async function main() {
     assert.equal((markup.match(/data-editorial-card=""/g) ?? []).length, 4, `${label}: four cards`);
     assert.equal((markup.match(/<a\b/g) ?? []).length, 4, `${label}: four anchors`);
     assert.doesNotMatch(markup, /<button\b/, `${label}: no buttons`);
-    assert.doesNotMatch(markup, /https?:\/\//, `${label}: no third-party hrefs`);
+    assert.doesNotMatch(markup, /href="https?:\/\//, `${label}: no third-party hrefs`);
     assert.doesNotMatch(markup, /transition-all|100vw/, `${label}: no layout-thrash classes`);
   }
 
@@ -36,6 +35,21 @@ async function main() {
     assert.ok(bn.includes(`href="${href}"`), `BN link ${href}`);
   }
 
+  for (const markup of [en, bn]) {
+    assert.equal((markup.match(/<picture/g) ?? []).length, 4, "four photographic cards");
+    assert.doesNotMatch(markup, /data-editorial-card-placeholder/);
+
+  }
+
+  for (const base of ["home_visa_checklist", "home_application_help", "home_trip_budget", "home_flights_gate"]) {
+    for (const width of [640, 960, 1200]) for (const format of ["avif", "webp"]) {
+      const asset = new URL(`../public/assets/images/${base}-${width}.${format}`, import.meta.url);
+      const bytes = statSync(asset).size;
+      assert.ok(bytes > 0, `${base}: nonempty ${width} ${format}`);
+      if (format === "avif" && width !== 960) assert.ok(bytes <= (width === 640 ? 30000 : 150000), `${base}: AVIF budget`);
+    }
+  }
+
   // No placeholder is allowed to ship as a broken image.
   assert.doesNotMatch(en, /src=""/, "no empty src");
   assert.doesNotMatch(bn, /src=""/, "no empty src");
@@ -46,6 +60,22 @@ async function main() {
   assert.doesNotMatch(app, /Everything You Need Before You Book/, "old EN panel heading removed");
   assert.doesNotMatch(app, /বুকিং করার আগে যা যা জানা প্রয়োজন/, "old BN panel heading removed");
 
+  if (process.argv.includes("--built")) {
+    for (const file of ["index.html", "bn/index.html"]) {
+      const html = readFileSync(new URL(`../dist/${file}`, import.meta.url), "utf8");
+      const section = html.match(/<section[^>]*data-home-editorial-cards[\s\S]*?<\/section>/)?.[0];
+      assert.ok(section, `${file}: saved section`);
+      assert.equal((section.match(/<picture/g) ?? []).length, 4);
+      assert.equal((section.match(/<a\b/g) ?? []).length, 4);
+      assert.doesNotMatch(section, /data-editorial-card-placeholder/);
+      assert.equal((section.match(/loading="lazy"/g) ?? []).length, 4);
+      assert.equal((section.match(/<h3\b/g) ?? []).length, 4);
+      const prefix = file.startsWith("bn/") ? "/bn" : "";
+      for (const path of ["/visa", "/visa-assistance", "/costs", "/flights"]) {
+        assert.ok(section.includes(`href="${prefix}${path}"`));
+      }
+    }
+  }
   console.log("test-home-editorial-section: all assertions passed");
 }
 

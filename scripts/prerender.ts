@@ -1,3 +1,4 @@
+import { HomeEditorialCardsSection } from "../src/components/HomeEditorialCardsSection";
 import { TravellerCheckNote } from "../src/components/TravellerCheckNote";
 import { resolveBookingCtaUrl } from "../src/utils/bookingCta";
 import JourneyHelpPanel from "../src/components/JourneyHelpPanel";
@@ -3113,9 +3114,9 @@ function buildAllRoutes(): PrerenderRoute[] {
 
   // 13. Blog Hub (/blog) + individual Blog Guides (/blog/:slug)
   const blogHubTitle =
-    "Travel Guides, Umrah Preparation & Outbound Intelligence for Bangladesh (2026) | URAL Blog";
+    "URAL Travel Blog: Visa Checklists, Umrah & Trip Budget Guides";
   const blogHubDesc =
-    "Explore verified travel guides built for Bangladeshi travelers: DIY Umrah & Hajj preparation, dual-currency card endorsement, visa checklists, and family trip budgets in BDT.";
+    "Practical travel guides for global travelers: visa checklists, DIY Umrah planning, destination itineraries and smart trip budgets — sourced, dated and updated by URAL editors.";
   routes.push({
     routePath: "/blog",
     canonicalUrl: `${BASE_URL}/blog`,
@@ -3575,6 +3576,7 @@ function buildBengaliBody(
     return `${localizeHomeHero(hero, "bn")}${renderToStaticMarkup(React.createElement(HomeGuideNavigation, { lang: "bn" }))}<article><h2>ভ্রমণ পরিকল্পনার গাইড ও পরবর্তী ধাপ</h2>
       <p>বিশ্বজুড়ে ফ্লাইট খুঁজুন, হোটেল সেবাদাতার লিংক দেখুন এবং আপনার পাসপোর্ট ও যাত্রার স্থান অনুযায়ী শর্ত যাচাই করতে সংশ্লিষ্ট গাইড ব্যবহার করুন। বাংলাদেশভিত্তিক গাইডে ঢাকা থেকে রুট, পাসপোর্টের চেকলিস্ট ও BDT বাজেট ইনপুট বজায় রয়েছে।</p>
       ${renderToStaticMarkup(React.createElement(EvisaHomeSection, { lang: "bn" }))}
+      ${renderToStaticMarkup(React.createElement(HomeEditorialCardsSection, { lang: "bn" }))}
       ${bnLinkList("মূল ভ্রমণ পরিকল্পনা", [
         { label: "ঢাকা থেকে ফ্লাইট রুটের গাইড", path: "/flights" },
         { label: "হোটেল ও আবাসনের গাইড", path: "/hotels" },
@@ -5653,6 +5655,9 @@ function staticAffiliateDisclosure(isBn: boolean): string {
       if (!pageHtml.includes(guideNavMarker)) throw new Error("The source homepage is missing the guide navigation marker.");
       pageHtml = pageHtml.replace(guideNavMarker, renderToStaticMarkup(React.createElement(HomeGuideNavigation, { lang: "en" })));
       pageHtml = injectScheduledBlogDirectory(pageHtml);
+      const cardMarker = "<!-- HOME_EDITORIAL_CARDS -->";
+      if (!pageHtml.includes(cardMarker)) throw new Error("Missing homepage editorial-card marker");
+      pageHtml = pageHtml.replace(cardMarker, renderToStaticMarkup(React.createElement(HomeEditorialCardsSection, { lang: "en" })));
       const evisaHomeMarker = "<!-- HOME_EVISAS -->";
       if (!pageHtml.includes(evisaHomeMarker)) throw new Error("The source homepage is missing the eVisas marker.");
       const evisaHomeHtml = renderToStaticMarkup(React.createElement(EvisaHomeSection, { lang: "en" }));
@@ -5766,13 +5771,13 @@ function generateSiteSearchIndex(enRoutes: PrerenderRoute[], bnRoutes: Prerender
     const bn = bnByEnglishPath.get(englishPath);
     const aliases = SITE_SEARCH_ALIASES[englishPath];
     const bnPath = bn?.routePath;
+    // Titles and descriptions already travel as their own fields and are
+    // added to the corpus by prepareSiteSearchIndex; do not transmit twice.
     const searchText = [
-      en.title,
-      en.description,
       stripHtmlForSearch(en.bodyHtml),
       ...(aliases?.en ?? []),
       ...(aliases?.bn ?? []),
-      ...(bn ? [bn.title, bn.description, stripHtmlForSearch(bn.bodyHtml)] : []),
+      ...(bn ? [stripHtmlForSearch(bn.bodyHtml)] : []),
     ].filter(Boolean).join(" ");
     return {
       id: englishPath,

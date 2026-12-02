@@ -50,7 +50,7 @@ async function main() {
   // 5. Placeholder branch: no <img>, role="img", data attribute.
   const placeholder = renderToStaticMarkup(React.createElement(EditorialCard, { ...base }));
   assert.doesNotMatch(placeholder, /<img\b/, "no img in placeholder");
-  assert.match(placeholder, /role="img"/, "placeholder role img");
+  assert.match(placeholder, /aria-hidden="true"/, "decorative placeholder");
   assert.match(placeholder, /data-editorial-card-placeholder/, "placeholder marker");
 
   // 6. Bengali eyebrow must not be uppercased or widely tracked.

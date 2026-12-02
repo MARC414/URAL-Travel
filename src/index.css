@@ -805,3 +805,17 @@ html[lang^="bn"] .ural-navigation-title { line-height: 1.7; }
 @media (prefers-reduced-motion: reduce) {
   .ural-site-header *, .ural-drawer * { transition: none !important; }
 }
+
+/* Homepage cards are always visible by default. Reveal is enhancement only. */
+@keyframes home-card-reveal {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-home-editorial-cards] [data-card-revealed="true"] {
+    animation: home-card-reveal 400ms ease-out both;
+  }
+  [data-home-editorial-cards] [data-editorial-card]:focus-within {
+    animation: none;
+  }
+}

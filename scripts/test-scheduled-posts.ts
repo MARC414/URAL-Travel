@@ -394,3 +394,22 @@ console.log("Scheduled blog live-sitemap self-heal (check once, publish only the
   }
 }
 console.log("Scheduled eVisas campaign frontmatter & generated-module .gitignore guards pass.");
+
+// Owner-authorised UK fraud publication: retain the source's five cases while
+// correcting the payment qualifications in both locales.
+const fraudPost = repoPosts.find(post => post.slug === "uk-hajj-umrah-fraud-guide");
+assert.ok(fraudPost);
+assert.equal(fraudPost.status, "scheduled");
+assert.equal(fraudPost.publishDate, "2026-11-26");
+assert.equal(fraudPost.category, "Hajj & Umrah");
+assert.equal(fraudPost.journeyStage, "prepare");
+assert.equal(fraudPost.coverImage, "home_application_help");
+assert.ok(fraudPost.references.length >= 10);
+assert.deepEqual(fraudPost.internalLinksEn.map(x => x.path), fraudPost.internalLinksBn.map(x => x.path));
+assert.equal((fraudPost.englishBody.match(/^### /gm) ?? []).length, 8);
+assert.equal((fraudPost.bengaliBody.match(/^### /gm) ?? []).length, 8);
+assert.match(fraudPost.englishBody, /not the size of the deposit/);
+assert.match(fraudPost.bengaliBody, /ডিপোজিটের অঙ্ক এই সীমা নির্ধারণ করে না/);
+assert.match(fraudPost.englishBody, /civil dispute/);
+assert.doesNotMatch(fraudPost.englishBody, /\[\d+\]|H1:|Newly Imported Sources|£988,743/);
+console.log("UK fraud guide publication and bilingual recovery qualifications pass.");

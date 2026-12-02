@@ -1841,8 +1841,8 @@ export default function App() {
     const canonicalPost = BLOG_DATA.find(p => p.slug === activePost.slug) || activePost;
     const hubUrl = siteUrl("/blog", lang);
     if (isLanding) {
-      seoTitle = "Travel Guides, Umrah Preparation & Outbound Intelligence for Bangladesh (2026) | URAL Blog";
-      seoDescription = "Explore verified travel guides built for Bangladeshi travelers: DIY Umrah & Hajj preparation, dual-currency card endorsement, visa checklists, and family trip budgets in BDT.";
+      seoTitle = "URAL Travel Blog: Visa Checklists, Umrah & Trip Budget Guides";
+      seoDescription = "Practical travel guides for global travelers: visa checklists, DIY Umrah planning, destination itineraries and smart trip budgets — sourced, dated and updated by URAL editors.";
       seoSchema = collectionPageSchema({
         url: hubUrl,
         name: seoTitle,

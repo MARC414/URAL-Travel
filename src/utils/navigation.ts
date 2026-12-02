@@ -26,8 +26,12 @@ export function buildNavigation(records: readonly NavigationRecord[], lang: Lang
     const layout = NAVIGATION_LAYOUT.menus[id];
     const parent = byId.get(id);
     if (!parent) throw new Error(`Missing published navigation parent: ${id} (${lang})`);
+    // A menu's "see everything" link may deliberately diverge from the parent
+    // record's click target (Guides & Tools opens the blog, while the mega
+    // panel still routes to the tools hub).
+    const allPath = "allPath" in layout && typeof layout.allPath === "string" ? layout.allPath : parent.path;
     menus[id] = {
-      id, parent: localize(parent), title: layout.title[lang], description: layout.description[lang], allLabel: layout.all[lang],
+      id, parent: { ...localize(parent), path: allPath }, title: layout.title[lang], description: layout.description[lang], allLabel: layout.all[lang],
       groups: layout.groups.map(([groupId, label]) => ({
         id: groupId, label: label[lang],
         items: published.flatMap(record => record.memberships.filter(member => member.menu === id && member.group === groupId).map(member => ({ record, order: member.order })))
