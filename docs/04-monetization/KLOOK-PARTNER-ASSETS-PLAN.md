@@ -10,6 +10,11 @@
 
 **Source folder:** `public/KLOOK/` (3 files, ~2.7 MB, currently **untracked** in git).
 
+> **Resolution, 2 December 2026:** that path was wrong and unsafe. The files were **tracked**, and
+> `public/` is served, so all three were publicly downloadable. They have been removed from the repo
+> and from disk and now live only in the gitignored `data/partners/klook/`. See the incident record
+> in [`KLOOK-PARTNER-ASSETS.md`](KLOOK-PARTNER-ASSETS.md). Do not restore anything to `public/`.
+
 ---
 
 ## 0. The finding that comes before everything else

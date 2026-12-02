@@ -8,7 +8,7 @@ Read with [`EXPANSION-OPERATING-MANUAL.md`](EXPANSION-OPERATING-MANUAL.md) (role
 
 ---
 
-## 0. Two findings that change how this runs
+## 0. Three findings that change how this runs
 
 ### 0.1 The content queue is empty
 
@@ -48,6 +48,103 @@ So: **do not extend it into Asia yet.** Two reasons.
 Recorded as a **deferred opportunity**, not a rejected one: once a destination hub exists with real
 editorial depth (E6 China, E7 Japan), the same template can carry product-level pages. Not before.
 
+### 0.3 E0 delivered — what the data actually turned out to be
+
+E0 was scoped as "parse the partner workbooks into typed modules." The work revealed that the plan's
+inventory assumptions were wrong, and it changed the data model before any page was touched.
+**E0 ships no visible change: no page imports it, no route exists, nothing renders.** It is a spine
+other units will hang off.
+
+**The pack is a stack of overlapping campaigns, not a product catalogue.** An activity id appears
+several times with different discounts and windows. Counting rows therefore overstates inventory by
+six per cent — and counting only one sheet understates it badly: the first draft said "854 Japan
+tours", hand-tallied from `Tours & Activities`. Collapsing the whole pack by activity id gives 884
+Japan tours, 29 attractions, 1 other — **914 distinct products**. Both numbers were answers to
+different questions. That is why every figure in these documents is now generated.
+
+| Measure | Value |
+|---|---:|
+| Rows carrying an activity id | 4,721 |
+| **Already expired** | **1,604 (34%)** |
+| **No product name at all** | **212** |
+| No end date given — unknown, **not** evergreen | 10 |
+| Live and named | 2,895 (61%) |
+| … of which repeat a product already placed | 175 |
+| **Distinct live products** | **2,720** |
+| Hotels | 831 |
+| Destinations | 19 |
+| Promo codes | 14, from 47 code × product rows |
+| Offers closed to a Bangladesh reader (`isOpenToMarket`) | **1 of 2,720** |
+| Hotels closed to a Bangladesh reader | **0 of 831** |
+
+**The 11.11 sheet is entirely dead** — 704 rows, 0 live. BFCM retains 42 live rows and Winter & Ski
+165; both are already folded into the product counts, so neither needs separate treatment.
+
+**Four data faults, recorded rather than smoothed over:**
+
+1. **212 of the 277 Car & Transfers rows carry an activity id and a discount but no product name.**
+   A page cannot honestly list a product it cannot name. They are dropped and counted. If transfers
+   matter, ask the partner for a named export.
+2. **The pack labels both the UAE and Türkiye as "Middle East".** The UAE rows name the country in
+   the City column; the Turkish rows do not. Split by title, they become 4 UAE offers (all Abu
+   Dhabi) and 9 Türkiye offers — not the 17 the raw sheet implied.
+3. **A blank end date is not evergreen.** Ten rows give no end date. Treating those as "runs
+   forever" would publish a dead deal indefinitely, so they are dropped and counted. Literal
+   `Ongoing` / `Now` in the cell *is* a real evergreen value and is kept.
+4. **The hotel-cover email's headline does not match its own attachment.** It promises "~890
+   hotels" across "9 destination tabs". The file has **8 curated destination tabs — 720 rows, 20 of
+   them the United States** — plus three deal tabs; the ninth tab in the previous pack was the deals
+   tab, which is presumably where the count came from. Treat the covering email as a description of
+   intent, never as a source of record.
+
+**The hotel pack, reconciled to 831**
+
+| Source | Rows | Distinct ids |
+|---|---:|---:|
+| 8 curated destination tabs (Thailand, Malaysia, Japan, Mainland China, Hong Kong, Taiwan, Philippines 100 each; United States 20) | 720 | 720 |
+| 3 hotel-deal tabs (`Japan Hotel Deals` 64, `Taiwan Hotel Deals` 18, `China Hotel Deals` 36) | 118 | 117 |
+| `Hotels` sheet in the Year-End workbook (Japan 37, Singapore 4, Malaysia 2, Philippines 2) | 45 | 45 |
+| **Total** | **883** | **831** |
+
+Rows do not sum to distinct ids: **51 curated hotels also carry a hotel-deal record**, and the deal
+record supersedes the curated one (it carries the actual stay window, so winning that tie is correct).
+One id repeats *inside* `Taiwan Hotel Deals`. No id repeats across the curated tabs themselves, which
+is why destination assignment for curated picks — the "last tab wins" behaviour of the dictionary —
+is safe today and must not be relied on if the pack is regenerated.
+
+Note the third source. The Year-End workbook's own `Hotels` sheet is where Singapore's 4, Malaysia's
+2 and the Philippines' 2 come from; without it those destinations would hold no Klook hotels at all.
+
+**Delivered files**
+
+| File | Purpose |
+|---|---|
+| `scripts/klook/parse-workbook.py` | Stdlib-only generator; reads gitignored `data/partners/klook/*.xlsx` |
+| `src/data/klook/types.ts` | Hand-written union, interfaces, `isOpenToMarket` / `isOfferLive` / `isHotelStayLive` |
+| `src/data/klook/registry.ts` | 19 destination records + campaign census + `KLOOK_DATA_CHECKED_ON` |
+| `src/data/klook/inventory/*.ts` | 19 modules, one record per product; largest is Japan at 412 KB |
+| `src/data/klook/promo-codes.ts` | 14 codes, gated by `KLOOK_PROMO_CODES_CLEARED = false` |
+| `scripts/verify-klook-offers.ts` | 36 structural checks; `npm run verify:klook` |
+
+**Verification, with exit codes**
+
+| Command | Result |
+|---|---|
+| `npm run lint` | exit 0 |
+| `npm run verify:klook` | exit 0 — 36 checks |
+| `npm run build` | exit 0 — 159 EN + 158 BN routes |
+| `npm run verify:build` | exit 0 — 657 checks |
+| **No page output change** | Proven by deleting `src/data/klook` entirely and rebuilding: HTML and JS byte-identical |
+
+The verifier fails if the snapshot is more than 60 days old, if the `KlookDestinationId` union drifts
+from the registry, if an inventory module is orphaned or missing, if a module exceeds 600 KB, if an
+uncleared promo code is imported, and if any file imports inventory without also importing
+`buildKlookDeepLink` — so no page can render a raw `klook.com` link that earns nothing.
+
+**What E0 did not settle, and cannot:** the workbook contains **no image URLs**. Every row has only a
+`klook.com` detail link, which returns 403 to automated requests and must not be hotlinked. Page
+imagery therefore has to be URAL-designed or come from the owner's Drive `.ai` files (Q3).
+
 ---
 
 ## 1. Rollout calendar
@@ -57,12 +154,12 @@ each unit still needs its gate.
 
 | Week | Unit | Deliverable | Gate |
 |---|---|---|---|
-| **1** (2–8 Dec) | **E0** | Data spine: `src/data/klook/offers.ts`, `hotels.ts`, `destinations.ts`, `scripts/verify-klook-offers.ts` | `lint` + `verify:klook` exit 0; **no page output changes** |
+| **1** (2–8 Dec) | **E0** ✅ | Data spine delivered: `parse-workbook.py`, `types.ts`, `registry.ts`, 19 `inventory/*.ts`, `promo-codes.ts`, `verify-klook-offers.ts` | `lint` + `verify:klook` + `verify:build` exit 0; **no page output changes** — proven |
 | **2** (9–15 Dec) | **E1** | Thailand: 12–15 hotels, 8–12 attractions/tours, EN+BN | `verify:build` 0; owner reviews built page |
-| **3** (16–22 Dec) | **E2** | Singapore: 15 live attractions, 6 hotels | `verify:build` 0 |
-| **3** (16–22 Dec) | **E3** | Malaysia: 12–15 hotels, tours | `verify:build` 0 |
-| **4** (23–29 Dec) | **E4** | UAE: 8 Abu Dhabi attractions on the Dubai page | `verify:build` 0 |
-| **4** (23–29 Dec) | **E5** | London: 26 tours top-up | `verify:build` 0 |
+| **3** (16–22 Dec) | **E2** | Singapore: 14 attractions, 18 tours, 4 hotels | `verify:build` 0 |
+| **3** (16–22 Dec) | **E3** | Malaysia: 12–15 hotels from 101, tours | `verify:build` 0 |
+| **4** (23–29 Dec) | **E4** | UAE: 4 Abu Dhabi attractions on the Dubai page (no Klook hotels) | `verify:build` 0 |
+| **4** (23–29 Dec) | **E5** | London: 26 tours top-up (no hotels, no attractions) | `verify:build` 0 |
 | **5** (30 Dec–5 Jan) | **Re-check** | Re-parse the pack. Most deal rows expire 31 Dec | `verify:klook` 0 after refresh |
 | **6–7** (6–19 Jan) | **E6** | China destination page, EN+BN | full destination gate |
 | **8–9** (20 Jan–2 Feb) | **E7** | Japan destination page — *ski season, and the 64-hotel deal runs to 31 Mar* | full destination gate |
@@ -276,6 +373,14 @@ not against rows that expire the week it launches.
 | 2026-12-02 | China before Japan | Larger Bangladeshi audience at equal build cost; Japan has the longer lead time so its drafting starts in parallel | Reviewer |
 | 2026-12-02 | No attraction detail pages for new markets yet | Thin-content risk; existing 59 are Europe/US only | Reviewer |
 | 2026-12-02 | Writer produces files, never commits | A writer that commits is unreviewed | Reviewer |
+| 2026-12-02 | One record per **product (activity id)**, not per spreadsheet row | The workbook stacks overlapping campaigns; row counts overstate inventory | Reviewer |
+| 2026-12-02 | Placement ranking: latest `endsOn` → latest `startsOn` → higher parsed discount | Deterministic tie-break, documented as a rule rather than a claim | Reviewer |
+| 2026-12-02 | `discountPercent` parsed only when the cell is exactly `N% OFF` | "Up to 50%" and "50% OFF 3rd/4th Guest" are not flat discounts; stored `null` and used for ordering only, never rendered as a claim | Reviewer |
+| 2026-12-02 | Blank end date = unknown, row dropped and counted | Publishing an undated row as evergreen would keep a dead deal live forever | Reviewer |
+| 2026-12-02 | Market restriction modelled as `all` / `exclude` / `only`, not a Bangladesh boolean | The site is read worldwide; a boolean would misrepresent every other reader | Reviewer |
+| 2026-12-02 | UAE and Türkiye split out of "Middle East" | The raw label conflates two markets; unmatched rows warn rather than default | Reviewer |
+| 2026-12-02 | 212 nameless Car & Transfers rows dropped, not invented | A page cannot name a product it has no name for | Reviewer |
+| 2026-12-02 | `verify:klook` requires `buildKlookDeepLink` wherever inventory is imported | A raw `klook.com` link earns zero commission, silently | Reviewer |
 
 ---
 

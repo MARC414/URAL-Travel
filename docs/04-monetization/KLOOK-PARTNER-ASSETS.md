@@ -34,8 +34,8 @@ The earlier `KLOOK-PARTNER-ASSETS-PLAN.md` is **superseded** and kept only as a 
 | File | Received | Issuer | Public-safe | Contents |
 |---|---|---|---|---|
 | `[Ext] Klook Year-End Sales Deals 2026.xlsx` | 2 Dec 2026 | Klook affiliate marketing | **Yes**, subject to the code question below | 12 sheets: promo codes, campaign creatives, flash deals, attractions, tours, hotels, transport, transfers, convenience |
-| `Klook_Hotel_Picks_Nov 3 .xlsx` | 2 Dec 2026 | Klook affiliate marketing | **Yes** — addressed to "Hello Affiliate Partners!" | 774 hotels across 9 destinations. **Superseded** by the Dec 2026 file below |
-| `[Ext] Klook Hotel Picks for Affiliates (Dec 2026).xlsx` | 2 Dec 2026 | Klook affiliate marketing, via Travelpayouts | **Yes** — addressed to "Hello Affiliate Partners!" | ~890 hotels. Same 9 destination tabs, **plus three new deal sheets**: Japan (64), Taiwan (18), China (36) |
+| `Klook_Hotel_Picks_Nov 3 .xlsx` | 2 Dec 2026 | Klook affiliate marketing | **Yes** — addressed to "Hello Affiliate Partners!" | 774 rows → **756 distinct hotels**: 8 curated destination tabs (100 each except United States 20) plus one `Hotel Deals` tab (54). **Superseded** by the Dec 2026 file below |
+| `[Ext] Klook Hotel Picks for Affiliates (Dec 2026).xlsx` | 2 Dec 2026 | Klook affiliate marketing, via Travelpayouts | **Yes** — addressed to "Hello Affiliate Partners!" | **8** curated destination tabs (720 rows, 720 distinct ids: Thailand, Malaysia, Japan, Mainland China, Hong Kong, Taiwan, Philippines 100 each; United States 20) **plus three hotel-deal tabs** (Japan 64, Taiwan 18, China 36). 838 rows in total, **831 distinct hotels** after de-duplication across all sources |
 | `[EXT] 2026 New Year Product List.xlsx` | 2 Dec 2026 | **KKday**, not Klook | **NO** | ~1,000 products across 10 country tabs, plus two hidden sales-performance sheets |
 
 ### Delivery channel — confirmed 2 December 2026
@@ -132,13 +132,13 @@ photography is licensed to Klook for its own listings.
 | Ongoing attraction / tour / hotel rows | mostly → 2026-12-31 | 29 days left |
 | Taiwan Hotel Deals — 18 hotels | "Now" → 2026-12-30 | 28 days left |
 | China Hotel Deals — 36 hotels | "Now" → 2026-12-31 | 29 days left |
-| `🛒 11.11 Deals` sheet | 2026-11-08 → 2026-11-11 | **expired** |
-| `🖤 BFCM` sheet | 2026-11-26 → 2026-11-30 | **expired** |
-| `🎿 Winter & Ski` sheet | mostly → 2026-11-11 | **mostly expired** |
+| `🛒 11.11 Deals` sheet | 2026-11-08 → 2026-11-11 | **expired** — 704 rows, 0 live |
+| `🖤 BFCM` sheet | 2026-11-26 → 2026-11-30 | **expired** — 42 of 624 rows still live |
+| `🎿 Winter & Ski` sheet | mostly → 2026-11-11 | **mostly expired** — 165 of 360 rows still live |
 
-Roughly 1,700 of the pack's ~3,200 product rows are already past their window. Anything built
-from this pack reads its window from data and renders nothing once expired — see
-`isPromoActive` / `sanitizeExpiredPromoText` in `src/components/AffiliatePartners.tsx`.
+**1,604 of the 4,721 identified product rows (34%) were already past their window on 2 December
+2026.** Anything built from this pack reads its window from data and renders nothing once expired —
+see `isPromoActive` / `sanitizeExpiredPromoText` in `src/components/AffiliatePartners.tsx`.
 
 **The single most durable asset in the whole collection is the Japan Hotel Deals sheet**: it runs
 to 31 March 2027, four months past everything else. It is also the hardest market to sell to a
