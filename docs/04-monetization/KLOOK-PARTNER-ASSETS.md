@@ -19,6 +19,18 @@ The earlier `KLOOK-PARTNER-ASSETS-PLAN.md` is **superseded** and kept only as a 
 
 ## Files received
 
+> **Incident, 2 December 2026 — resolved in the same change.** These three workbooks were committed
+> to `public/KLOOK/`, which is Vite's static root. They were **publicly downloadable** at
+> `https://uraltravel.co.uk/KLOOK/<filename>` until the removal commit. That included the KKday
+> catalogue with the hidden Q4 2025 / Q4 2024 sales-performance sheets. They are now deleted from
+> the repository and a `.gitignore` tripwire blocks `/public/**/*.xlsx|*.xls|*.csv|*.zip` from being
+> committed to the static root again. No page, route or component referenced them, so no rendered
+> output changed.
+>
+> **What this means going forward:** a partner file is never a website asset. It is an input. It
+> lives in `data/partners/` (gitignored), and only verified, typed values derived from it are
+> committed, under `src/data/klook/`.
+
 | File | Received | Issuer | Public-safe | Contents |
 |---|---|---|---|---|
 | `[Ext] Klook Year-End Sales Deals 2026.xlsx` | 2 Dec 2026 | Klook affiliate marketing | **Yes**, subject to the code question below | 12 sheets: promo codes, campaign creatives, flash deals, attractions, tours, hotels, transport, transfers, convenience |
