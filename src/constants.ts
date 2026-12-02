@@ -3280,7 +3280,7 @@ export const BLOG_DATA: BlogPost[] = [
     ],
   },
   {
-    id: "blog-23",
+    id: "blog-51",
     slug: "bangkok-day-trips-attractions-bangladesh-guide",
     title: "Bangkok Day Trips & Attractions for Bangladeshis (Dec 2026)",
     summary: "First-time Bangkok itinerary: Cabaret Show, SkyWalk, river temples, floating markets — live Klook deals checked Dec 2026.",

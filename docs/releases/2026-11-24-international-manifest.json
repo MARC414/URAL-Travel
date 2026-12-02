@@ -9,7 +9,9 @@
     "/blog/travelpayouts-promo-offers-gigsky-yesim-airhelp-travel-guide",
     "/bn/blog/travelpayouts-promo-offers-gigsky-yesim-airhelp-travel-guide",
     "/blog/uk-hajj-umrah-fraud-guide",
-    "/bn/blog/uk-hajj-umrah-fraud-guide"
+    "/bn/blog/uk-hajj-umrah-fraud-guide",
+    "/blog/bangkok-day-trips-attractions-bangladesh-guide",
+    "/bn/blog/bangkok-day-trips-attractions-bangladesh-guide"
   ],
   "allowedChangedPaths": [
     "/",
@@ -51,6 +53,8 @@
     "/bn/sitemap": "Matching Bengali hub list additions.",
     "uk-articles": "PR #150 eVisas UK context injected into the seven UK pillar articles in EN and BN; separately authorised work that postdates the baseline revision, not an article rewrite by F01-F09.",
     "/blog/uk-hajj-umrah-fraud-guide": "Owner requested publication of the supplied UK Hajj/Umrah fraud guide, bilingual with reviewed recovery qualifications.",
-    "/bn/blog/uk-hajj-umrah-fraud-guide": "Owner requested publication of the supplied UK Hajj/Umrah fraud guide, bilingual with reviewed recovery qualifications."
+    "/bn/blog/uk-hajj-umrah-fraud-guide": "Owner requested publication of the supplied UK Hajj/Umrah fraud guide, bilingual with reviewed recovery qualifications.",
+    "/blog/bangkok-day-trips-attractions-bangladesh-guide": "Owner-approved E1 publication of the Bangkok day-trips guide, bilingual.",
+    "/bn/blog/bangkok-day-trips-attractions-bangladesh-guide": "Owner-approved E1 publication of the Bangkok day-trips guide, bilingual."
   }
 }
