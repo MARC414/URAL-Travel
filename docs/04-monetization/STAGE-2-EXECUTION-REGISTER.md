@@ -494,7 +494,10 @@ supersede the v1 rows above; nothing here is a change to already-published pages
 | 2026-12-02 | **U0: English-only blog mechanism precedes all content** | No per-slug Bengali opt-out exists; six `verify:build` gates assert count parity and would fail | Reviewer |
 | 2026-12-02 | **No UK or Europe hotel page until Klook supplies hotels** | UK pack: 0 hotels. Europe pack: 0 hotels. A hotel page there would have nothing to show | Reviewer |
 | 2026-12-02 | **eVisas re-baselined as a Bangladeshi-audience asset** | All five campaigns sell a visa to *enter* the named country. A British passport needs none of them except Pakistan. `sid=uk` sells a UK visa and cannot convert on a UK reader | Reviewer |
-| 2026-12-02 | **The seven UK eVisas placements are flagged, not yet fixed** | They currently offer a UK visa to UK-resident readers on Umrah articles and `london-guide`. Content-taxonomy bug, separate unit (U4) | Reviewer |
+| 2026-12-02 | **The seven UK eVisas placements are flagged, not yet fixed** | They are outbound Umrah articles written for British readers, yet they render an inbound UK-visa CTA. Separate unit (U4) | Reviewer |
+| 2026-12-02 | **`london-guide` is NOT part of the eVisas bug** | Its title is "London Destination Guide from Bangladesh" and it has a `/bn/` twin; its reader is a Bangladeshi planning a UK trip, for whom `sid=uk` is correct. An earlier register entry wrongly grouped it — corrected here | Reviewer |
+| 2026-12-02 | **eVisas for UK readers is a research direction, not a campaign swap** | None of the five campaigns fits a British passport after the 14-code restriction. The GB catalogue snapshot does not exist in the repo; U5 captures it | Reviewer |
+| 2026-12-02 | *(supersedes "eVisas is a zero-revenue channel for UK")* **eVisas is complementary, not dead** | The destinations where a British passport needs a visa (Egypt 47, India 56, Cambodia 14, Kenya 11 Klook offers) all have **0 hotels**; the destinations with hotels (Japan, China) need no visa. The two models stack by market, not on one page | Reviewer |
 | 2026-12-02 | **Rollout calendar left at v1 dates until U0 ships** | A dated calendar built on an unbuilt mechanism is a guess; relative order is what survives | Reviewer |
 
 ---
@@ -510,4 +513,6 @@ supersede the v1 rows above; nothing here is a change to already-published pages
 | Q5 | Will a new Klook pack arrive before January? | U2 (China) timing | Travelpayouts |
 | Q6 | Does eVisas offer any campaign a **British passport** actually needs, beyond Pakistan? | Whether eVisas belongs in the UK revenue model at all | Travelpayouts / eVisas |
 | Q7 | Will Klook supply a **UK / Europe hotel** pack? | Whether a home-market hotel page is ever buildable | Travelpayouts / Klook |
-| Q8 | Does the owner want the seven UK eVisas placements re-pointed at `pakistan`, or removed? | U4 scope | Owner |
+| Q8 | Does the owner want the seven UK eVisas placements removed on the English surface only, or on `/bn/` too? | U4 scope — the `/bn/` reader is a different person with a real need for `sid=uk` | Owner |
+| Q9 | What does eVisas' `/app/destinations` list for nationality **GB**, as at a stated date? | **Every** UK-reader visa page — no page may claim eligibility without it (U5) | Reviewer / owner |
+| Q10 | In which of those GB destinations does eVisas actually beat the official portal (Egypt's $30 kiosk; India's own eVisa)? | Whether an eVisas-for-UK page can honestly recommend it | Owner + provider |

@@ -10,6 +10,7 @@ Read with:
 - [`EXPANSION-OPERATING-MANUAL.md`](EXPANSION-OPERATING-MANUAL.md) — how any tool or person works on this stage
 - [`STAGE-2-EXECUTION-REGISTER.md`](STAGE-2-EXECUTION-REGISTER.md) — calendar, tracking spec, risks, rollback, decision log
 - [`CLAUDE-CONTENT-BRIEF.md`](CLAUDE-CONTENT-BRIEF.md) — the writing brief handed to Claude
+- [`CLAUDE-STAGE-2-V2-WORK-ORDER.md`](CLAUDE-STAGE-2-V2-WORK-ORDER.md) — the numbered task order handed to Claude for this plan
 
 ---
 
@@ -26,32 +27,29 @@ change to who the site writes for. It is **not** a change to what is already pub
 While checking the evidence for that decision, two things I had stated earlier turned out to be
 wrong. Both are corrected here rather than quietly dropped, because both change the plan.
 
-### Correction 1 — the eVisas campaigns are *inbound*, not outbound
+### Correction 1 — eVisas is an *inbound* channel, and that is an opportunity, not a write-off
 
-An earlier reading treated `sid=uk` as a UK-passport lever. It is the opposite. `sid=uk` is the
-**UK visa** campaign: it sells assistance to people who need permission to *enter* Britain. The
-copy proves it — `src/data/evisaProgram.ts:391` reads *"For your UK visa, check eVisas' UK visa
-assistance"*.
+**First, the mechanics.** Every campaign in `EVISAS_CAMPAIGNS` sells a visa to *enter* the named
+country: `uae`, `morocco`, `thailand`, `pakistan`, `uk`. The copy proves it — `src/data/evisaProgram.ts:391`
+reads *"For your UK visa, check eVisas' UK visa assistance"*.
 
-Every campaign in `EVISAS_CAMPAIGNS` is the same shape: a visa to enter `uae`, `morocco`,
-`thailand`, `pakistan` or `uk`. Cross that against what a **British passport** actually needs:
+**Second, the correction.** An earlier draft of this section concluded that eVisas is therefore a
+zero-revenue channel for a UK audience. **That was wrong. It was the right mechanism with the wrong
+audience attached.** A UK-reader site is not stuck with the outbound campaigns; it can point at the
+whole eVisas catalogue for destinations that require a visa of a British passport. See §3A for the
+full analysis, the inventory match, and what still has to be confirmed.
 
-| Campaign | Does a British passport need this visa? | So the campaign earns from a UK reader? |
-|---|---|---|
-| `uae` | No — visa-free entry | **No** |
-| `morocco` | No — visa-free 90 days | **No** |
-| `thailand` | No — visa-free 60 days | **No** |
-| `pakistan` | Yes — visa required | **Yes, narrowly** |
-| `uk` | No — it is their own country | **No** |
+**Third, the placement bug — narrower than first reported.** The seven UK Umrah placements are
+outbound pages written for British readers (`"UK Umrah Packages (2026): ATOL Checks…"`,
+`"UK to Saudi Flights for Umrah (2026)…"`) yet they render a UK-visa CTA. That mismatch is real.
 
-**Consequence: eVisas is close to a zero-revenue channel for a UK-passport audience.** It was a
-Bangladesh-passport asset. Do not build the UK pivot's revenue case on it.
+`/destinations/london-guide` is **not** part of the bug, contrary to an earlier statement here.
+Its title is *"London Destination Guide **from Bangladesh**"*, it has a `/bn/` twin titled
+*"বাংলাদেশ থেকে লন্ডন ভ্রমণ গাইড"*, and its reader is a Bangladeshi planning a UK trip. For that
+reader `sid=uk` is exactly correct. **Do not remove it.**
 
-Worse, there is a live placement mismatch today. All seven UK placements are on British-Muslim
-Umrah articles — `src/data/evisaProgram.ts:339–345` — and on `/destinations/london-guide`. A
-British reader on those pages is being offered help buying a visa to enter their own country. The
-link renders (verified in `dist/blog/uk-umrah-packages-atol-operator-checks.html`) and it will not
-convert. This is a **content-taxonomy bug**, not a tracking bug, and it belongs on the queue.
+So the flagged surface is **7 articles, not 8**, and the fix is a **removal on the English surface**
+— not a re-point, and not a deletion of the whole entry (§4, U4).
 
 ### Correction 2 — the Bengali argument was right for the wrong reason
 
@@ -191,6 +189,91 @@ the revenue case for the reorder — not volume.
 
 ---
 
+## 3A. eVisas for UK readers — the second revenue model
+
+**The owner's question: can eVisas be used for UK readers, or is that a wrong turn?**
+
+**Answer: it is the right direction, but it is a different product line, not a campaign swap.**
+
+### Why the five existing campaigns cannot be reassigned
+
+Each campaign is bound to a destination that a British passport already enters freely:
+
+| Campaign | British passport | Usable for UK readers? |
+|---|---|---|
+| `uae` | visa-free | No |
+| `morocco` | visa-free 90 days | No |
+| `thailand` | visa-free 60 days | No |
+| `uk` | own country | No — this is the *inbound* line |
+| `pakistan` | **visa required** (eVisas is restricted to the 14 cleared codes) | Unproven |
+
+Once the code restriction is applied, **zero of the five campaigns is a proven fit for a UK
+reader.** So the answer is not "point the UK pages at the Thailand campaign."
+
+### What a UK-reader eVisas line actually looks like
+
+The eVisas catalogue is not five destinations. `src/data/evisaProgram.ts:276–294` records **16
+destinations listed for a Bangladeshi passport** — UAE, Sri Lanka, Morocco, Kenya, Cambodia,
+Botswana, Ethiopia, Madagascar, Nigeria, Pakistan, Seychelles, Tajikistan, Bahrain, Japan, Turkey,
+Taiwan. A British passport needs a visa for several of those too.
+
+Cross that against Klook inventory, because a page needs both halves to earn:
+
+| Market | eVisas-type visa needed by a British passport? | Klook offers | Klook hotels | Two-sided? |
+|---|---|---:|---:|---|
+| **Egypt** | **Yes** — eVisa or $30 visa on arrival | **47** | 0 | **Yes — partial** |
+| **Kenya** | **Yes** — eTA, $32.50, 90 days | **11** | 0 | **Yes — partial** |
+| **Cambodia** | **Yes** — eVisa / VOA | **14** | 0 | **Yes — partial** |
+| **India** | **Yes** — eVisa | **56** | 0 | **Yes — partial** |
+| **Tanzania (Zanzibar)** | **Yes** — eVisa | **4** | 0 | Thin |
+| Sri Lanka | Yes, but **free** since 25 May 2026 | 1 | 0 | No — free kills the need |
+| Türkiye | No — visa-free for tourism | 8 | 0 | No |
+| Pakistan | Yes | 0 | 0 | No inventory |
+| Japan, China | No (visa-free) | yes | yes | Klook only, no visa half |
+
+**The pattern is unmissable.** The markets where a British passport needs a visa are exactly the
+markets where Klook has **tours but no hotels** — Egypt 47/0, India 56/0, Kenya 11/0, Cambodia
+14/0. And the markets where Klook has hotels (Japan 168, China 125) need no visa at all.
+
+**So the two revenue models are complementary, not stacked:**
+
+- **Visa-free markets** (Japan, China) → **Klook hotels**, the 8% basket.
+- **Visa-required markets** (Egypt, India, Kenya, Cambodia) → **eVisas**, the visa fee, plus a
+  day-tour click (12%) from the inventory Klook does have.
+
+Neither market gives you both halves. That is a property of the data, not a limitation of the plan.
+
+### The physical constraint nobody has mentioned
+
+A visa application is tied to **nationality and residence**. A page cannot honestly render one
+"apply here" link for a mixed readership, and `pages.dev` visitors include both British and
+Bangladeshi readers.
+
+Mapping this out produced the most important operational fact in this section:
+
+> **There is no British-passport catalogue snapshot anywhere in the repo.**
+> `EVISAS_BANGLADESH_DESTINATIONS` (lines 276–294) was captured deliberately, with the nationality and
+> the date recorded — *"from `/app/destinations` with nationality BD on 15 November 2026"*. No
+> equivalent exists for nationality GB.
+
+**Therefore §3A is a plan to research, not a plan to implement.** The first task is a repeat of the
+15 November exercise with nationality set to GB, recorded with its date. Until that snapshot exists,
+no eVisas-for-UK page can cite eligibility honestly. This is exactly the failure mode this repo has
+already been burned by once: `EVISAS_BANGLADESH_DESTINATIONS` includes Japan and Bahrain, yet both
+carry a "Residency" flag, and Morocco's eligibility had to be re-checked by hand.
+
+### Verdict
+
+| Question | Answer |
+|---|---|
+| Is a UK-reader eVisas line a wrong turn? | **No — it is the correct use of an asset you already own.** |
+| Can it use the five existing campaigns? | **No.** None is a proven fit after the code restriction. |
+| What must happen first? | A nationality = GB catalogue snapshot, dated, like the BD one. |
+| What is the best first market? | **Egypt** — largest inventory match (47 offers), the clearest visa requirement (GOV.UK: e-visa, or $30 cash on arrival), and a strong UK leisure market. |
+| What is the honest risk? | eVisas may not be *better* than the official portal or the $30 kiosk. The page must say so. |
+
+---
+
 ## 4. Priority tiers — the v2 order
 
 Ranked by **expected revenue per unit of build**, on a UK-passport audience, using inventory that
@@ -214,7 +297,54 @@ outlives December.
 | # | Unit | Why | Build |
 |---|---|---|---|
 | **U3** | **UK Muslim → Asia bridge** | The only place all three existing assets overlap: a UK audience you already rank for, a halal/prayer angle, and Klook's Asia inventory. Japan halal guides, prayer rooms, family hotels. | Medium |
-| **U4** | **Fix the eVisas UK placement** | Seven UK Umrah articles and `london-guide` currently sell a UK visa to UK residents. Either re-point at `pakistan` where it fits, or remove. §0.1. | Trivial |
+| **U4** | **Fix the 7 UK Umrah eVisas placements** | They are written for British readers but render a UK-visa CTA — help entering Britain, sold to people who live there. `london-guide` is **not** affected and must be left alone (§0.1). | Trivial |
+| **U5** | **Capture the nationality = GB eVisas catalogue** | There is a dated snapshot for BD (lines 276–294) and none for GB, so no UK-reader visa page can cite eligibility. Research, not code (§3A). | Low |
+
+#### U4 in detail — the one item flagged for the next action plan
+
+**What is wrong.** `src/data/evisaProgram.ts:339–345` maps seven articles to `campaign: "uk"`. Each
+article's title identifies a British reader:
+
+| # | Slug | Rendered title |
+|---|---|---|
+| 1 | `umrah-hajj-guide-united-kingdom-2026` | Umrah and Hajj from the UK (2026): Visas, Nusuk & ATOL |
+| 2 | `uk-umrah-packages-atol-operator-checks` | UK Umrah Packages (2026): ATOL Checks and Operator Vetting |
+| 3 | `uk-to-saudi-flights-umrah-direct-or-connecting` | UK to Saudi Flights for Umrah (2026): Direct Routes and Dated Fares |
+| 4 | `uk-passport-umrah-visa-eta-evisa-waiver-step-by-step` | Umrah Visa for UK Passports (2026): ETA vs e-Visa vs Waiver |
+| 5 | `hajj-2027-uk-dates-nusuk-registration-cost` | Hajj 2027 From the UK: Dates, Registration and Costs |
+| 6 | `ramadan-umrah-2027-uk-dates-fares-last-ten-nights` | Ramadan Umrah 2027 From the UK: Dates and Dated Fares |
+| 7 | `madinah-first-uk-umrah-routings-open-jaw-stopover` | Madinah First or Jeddah First? UK Umrah Routings Compared |
+
+Every one of them is an **outbound** page — a British Muslim travelling to Saudi — and every one
+renders *"For your UK visa, check eVisas' UK visa assistance"* with a `sid=uk` link
+(`https://evisas.com/?ref=uraltravel&sid=uk`). The product is permission to enter Britain. The
+reader does not need it.
+
+**Complication that makes the fix non-trivial.** All seven have `/bn/` twins. A Bengali reader on
+`/bn/blog/uk-umrah-packages-atol-operator-checks` (title: *"যুক্তরাজ্যের ওমরাহ প্যাকেজ"*) may well be
+a Bangladeshi planning a UK trip — for whom `sid=uk` is the correct, converting link. So the same
+placement serves two audiences with opposite needs, and a blanket removal would throw away a
+working placement on the Bengali half.
+
+**The fix, stated exactly:**
+
+1. **Remove** the `uk` campaign from the seven entries in `EVISAS_BLOG_PLACEMENTS` — English surface
+   only. `EvisaBlogContextLink` is driven by that map, so this is a one-file change.
+2. **Do not** use `campaign: "pakistan"`. It is out of scope twice over: eVisas is restricted to the
+   14 cleared codes, and these are Umrah-to-Saudi pages. Re-pointing would be a new activation, not
+   a fix.
+3. **Do not touch** `EVISAS_DESTINATION_CAMPAIGNS["london-guide"]`. That entry points at a
+   Bangladesh-audience page — *"London Destination Guide from Bangladesh"*, with a `/bn/` twin
+   titled *"বাংলাদেশ থেকে লন্ডন ভ্রমণ গাইড"*. `sid=uk` is correct there.
+4. **Verify** in `dist/`: `sid=uk` count drops from 8 to 1 (only `london-guide`), and **no**
+   `/blog/` page contains `data-evisa-context="uk"`.
+5. **Note the Bengali side effect.** `EVISAS_BLOG_PLACEMENTS` has no locale dimension — the same
+   entry feeds `/blog/x` and `/bn/blog/x`. Step 1 therefore removes the CTA on the Bengali twins
+   too. For a Bangladeshi reader planning a UK trip that CTA is genuinely useful, so this is a
+   real behaviour change, not a neutral cleanup. Deciding whether to keep it needs a
+   language-aware placement map — a larger change, and its own unit.
+
+**Open decision for the owner (Q8):** remove on both locales, or keep it on `/bn/` only.
 
 ### TIER 3 — deferred, with the reason written down
 
@@ -340,9 +470,12 @@ Carried forward from v1 unchanged, because the audience pivot does not touch the
 2. **U0** — the English-only mechanism. It is the only gate that stands between this plan and its
    first article.
 3. **The scope boundary** — 70 existing posts and their Bengali stay untouched, permanently.
-4. **The eVisas decision in §0.1** — either re-point the seven UK placements at `pakistan` where it
-   genuinely fits, or remove them. Leaving them as-is advertises a product the reader cannot use.
-5. **Deployment** — per change, as before.
+4. **The eVisas direction in §3A** — a UK-reader visa line is the right use of an existing asset,
+   but it cannot reuse the five campaigns and it cannot be built before a GB catalogue snapshot
+   exists. Approve the research step (U5) or park the direction.
+5. **Q8 — the Bengali side of U4.** Removing the seven `sid=uk` placements also removes them from
+   the `/bn/` twins, where they are genuinely useful. Keep both, or English only?
+6. **Deployment** — per change, as before.
 
 ### Reminders that stay live
 
