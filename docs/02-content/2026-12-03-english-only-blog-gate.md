@@ -185,7 +185,7 @@ Five were real defects; one was a decision. All six are now settled.
 `/bn/hotels`, `/bn/visa`, `/bn/contact`, `/bn/services`, `/bn/tools` and the Bengali landing pages,
 and no test reads prose, so nothing caught it.
 
-All 34 Bengali FAQ answers and questions are now written as Bengali prose. Facts were copied, not
+All 36 Bengali FAQ items are now written as Bengali prose. Facts were copied, not
 invented: the Thai TR checklist figures (BDT 60,000 / 120,000, 30 November 2022), the USD 18,000
 annual travel quota, 100 g of gold and 2 phones, 3.5–4 hours at DAC, 20,000 mAh / 100 Wh, the
 MDAC/SGAC/IMUGA/TDAC arrival cards, the helpline number and its 15–30 minute promise are all
@@ -209,7 +209,7 @@ with an expiry date in prose, which no build could notice going stale.
 - Resolved in all three render paths (prerender EN, prerender BN, React route) and in the
   paragraph-coverage guard, so a missed call site shows up as a raw token.
 
-`scripts/test-bangkok-offers.ts` (7 checks) proves the live case, the expired case with a simulated
+`scripts/test-bangkok-offers.ts` (8 checks) proves the live case, the expired case with a simulated
 clock, an unknown aid, the built pages, and that **no article anywhere ships a hand-written partner
 end date**.
 
@@ -225,7 +225,7 @@ eighteen partner links. Every other affiliate link (`klook.tpo.li`, `tiqets.tpo.
   asserts in the analytics harness.
 - The article CTA now carries `sub_id=<provider>_blog_<slug>`, attached without destroying an
   existing query string (`tp.media` keeps `marker` and `u`).
-- `scripts/test-affiliate-rel.ts` (8 checks) asserts every URL in `AFFILIATE_LINKS` is recognised,
+- `scripts/test-affiliate-rel.ts` (7 checks) asserts every URL in `AFFILIATE_LINKS` is recognised,
   lookalike domains are not, internal and government links stay unmarked, and that every affiliate
   anchor in every built page carries `sponsored`.
 
@@ -254,3 +254,24 @@ Removing a working translation to satisfy a rule about *new* articles would trad
 tidiness. The mechanism is ready if that changes: add the slug to `ENGLISH_ONLY_BLOG_SLUGS`, delete
 the override, add `/bn/blog/<slug>` → `/blog/<slug>` to `public/_redirects`, and the gate, sitemap,
 hub and search follow automatically — proven by simulation in the first pass.
+
+---
+
+# Pre-merge audit — what the sweep found after "done"
+
+A final pass over the branch for the defect *classes* rather than the reported instances found two
+more, both the same shape as item 2 (a claim that outlives its source of truth):
+
+- **The "Note on dates" paragraph** in both locales still said *"Three deals close on 2026-12-31; the
+  cabaret closes on 2026-12-30."* The table had been fixed; the sentence beside it had not. It now
+  points at the table instead of repeating it.
+- **The article summary** promised *"live Klook deals checked Dec 2026"*. A date-stamped claim about
+  liveness reads as a promise the page cannot keep after the windows close. Both locales now say the
+  windows are checked against partner data.
+
+`test:bangkok-offers` gained a further check for exactly this: any date-shaped token in either body
+fails, because the only legitimate carrier of a deal date is the rendered table.
+
+A heuristic sweep for Latin letters glued to Bengali (the shape of `আরামleben`, `touristদের`) found
+no new corruption: the remaining 673 matches are `\n` escape sequences, `৪x৪` / `২x২৩` numerals, and
+the site's deliberate `bankগুলো` / `certificateসহ` construction.

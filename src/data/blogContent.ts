@@ -2334,7 +2334,7 @@ The four options below were selected from the live Thailand inventory for bang-f
 | **C. (Free eSIM) Half Day Riverside by MyProGuide** (49271) | Half-day small-group riverside tour by MyProGuide | Free eSIM included; the operator's page lists the stops | {{klook-offer:49271}} | [Check Riverside temple half-day tour](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F49271&sub_id=klook_blog_bangkok-day-trips_49271) |
 | **D. Amphawa Floating Market + Maeklong Railway** (66894) | Full-day Amphawa floating market + the train-that-passes-through-market experience | Two iconic sights in one tour; saves a separate taxi hire for each | {{klook-offer:66894}} | [Check Amphawa floating market day tour](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F66894&sub_id=klook_blog_bangkok-day-trips_66894) |
 
-**Note on dates.** Three deals close on 2026-12-31; the cabaret closes on 2026-12-30. Safari World Bangkok (aid 365) is the only ongoing listing, but its 10% discount is the lowest yield in this set. All four promotions end before the New Year — check the link for live availability.
+**Note on dates.** Each row above shows the window the partner gave us at the last check, and a row whose window has closed says so instead of showing a date. Safari World Bangkok (aid 365) is the only listing with no end date, but its 10% discount is the lowest yield in this set. Prices and windows move — check the link for live availability.
 
 ---
 

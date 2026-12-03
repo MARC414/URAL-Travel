@@ -102,6 +102,13 @@ Both apply to every AI tool and contributor. Social tasks also use the current a
   rejects any letter in Bengali copy outside Bengali and Latin, and
   `npm run test:published-dates` rejects a published page whose date, JSON-LD or sitemap
   `lastmod` is in the future.
+- **Partner claims have one source.** A deal's end date comes from
+  `src/data/klook/inventory/*` (`isOfferLive`), never from prose: article copy writes
+  `{{klook-offer:<aid>}}`, and a closed window renders as "check the live price" instead of a
+  dead date. `npm run test:bangkok-offers` fails if copy restates a date or a table row is
+  missing from the workbook. Every outbound partner link must carry `rel="sponsored"`; the host
+  list is `src/utils/affiliateLinks.ts` and `npm run test:affiliate-rel` checks every built page
+  (an untracked link to a partner's own site stays editorial, which is deliberate).
 - **Bengali links have no fallback.** `getLocalizedBlogs("bn")` assigns `internalLinks` from the Bengali override
   only. Author the same canonical destinations explicitly with natural Bengali anchor text. This requirement
   concerns curated links; the React article view already supplies automatic related cards in both languages.

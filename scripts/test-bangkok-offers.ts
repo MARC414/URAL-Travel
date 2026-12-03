@@ -107,6 +107,23 @@ test("an aid the workbook does not carry never advertises a deal", () => {
   );
 });
 
+test("the article prose does not restate a deal window in words", () => {
+  // The table renders windows from data. A sentence beside it that repeats
+  // "three deals close on 2026-12-31" is the same stale claim in a different
+  // shape — this is the check that was missing the first time.
+  for (const [body, label] of [
+    [englishBody, "English"],
+    [bengaliBody, "Bengali"],
+  ] as const) {
+    const restated = body.match(/(20\d\d-\d\d-\d\d|[০-৯]{4}-[০-৯]{2}-[০-৯]{2})/);
+    assert.equal(
+      restated,
+      null,
+      `${label} body restates a deal date (${restated?.[0]}); render it from THAILAND_OFFERS instead`,
+    );
+  }
+});
+
 test("the built pages carry resolved copy and no raw token", () => {
   const en = read(path.join(DIST, "blog", `${SLUG}.html`));
   const bn = read(path.join(DIST, "bn", "blog", `${SLUG}.html`));
