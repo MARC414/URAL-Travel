@@ -178,6 +178,19 @@ jobs:
       - name: Verify prerendered output
         run: npm run verify:build
 
+      # The three gates below exist because of specific shipped regressions:
+      # a Bengali body corrupted with other scripts (#176), a future publish date
+      # on a live page (#176), and an English-only article whose Bengali twin was
+      # assumed to exist (#180). They read dist/, so they run after the build.
+      - name: Verify Bengali copy uses only Bengali and Latin scripts
+        run: npm run test:bengali-script
+
+      - name: Verify no page publishes or modifies in the future
+        run: npm run test:published-dates
+
+      - name: Verify the English-only article contract against the Bengali data
+        run: npm run test:blog-locale-gate
+
       - name: Verify real Bangladesh hub files, metadata and guide destinations
         run: npm run test:bangladesh-hub-build
 

@@ -223,3 +223,15 @@ Salvage the design, rebuild the execution:
 Pattern from #176 repeating: **it was opened without running `npm run verify:build`**, and the branch
 was not rebased on the code it is meant to merge into. Both are one command each — `npm run verify:build`
 and `git merge origin/main` (or a rebase) before pushing.
+
+---
+
+## Status update — 3 December 2026
+
+Superseded by the implementation in
+`docs/02-content/2026-12-03-english-only-blog-gate.md` (branch `arena/60ceab29-ural-travel`).
+It keeps this PR's only good idea — a first-class "English-only article" concept at
+`hasBengaliCounterpart()` — and drops everything that made this one unmergeable: the hand list is
+derived from `BENGALI_BLOG_OVERRIDES` and asserted by a test, the gate lives in the data layer, the
+search entry keeps its English path, and the branch is cut from current `main`. This PR can be
+closed.

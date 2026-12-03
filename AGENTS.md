@@ -92,6 +92,16 @@ Both apply to every AI tool and contributor. Social tasks also use the current a
   wording. Length and phrasing can differ. Shared automatic recommendations should use the same selection with
   localized titles and URLs. Passing a minimum link count does not establish parity. The
   [focused parity audit](docs/02-content/2026-11-05-en-bn-parity-audit.md) records the measured gaps.
+- **A Bengali page exists only where Bengali copy exists.** `ENGLISH_ONLY_BLOG_SLUGS`
+  (`src/data/englishOnlyBlogs.ts`) is the declared mirror of "this post has no
+  `BENGALI_BLOG_OVERRIDES` entry", and `npm run test:blog-locale-gate` fails when the two
+  disagree, when a `/bn/` page appears without Bengali copy, or when an English-only article
+  loses its `hreflang`, hub or site-search entry. Publish a one-language article by adding
+  Bengali copy (bilingual) or by listing the slug (English-only); never by letting the
+  renderer fall back to the English body on a `/bn/` URL. `npm run test:bengali-script`
+  rejects any letter in Bengali copy outside Bengali and Latin, and
+  `npm run test:published-dates` rejects a published page whose date, JSON-LD or sitemap
+  `lastmod` is in the future.
 - **Bengali links have no fallback.** `getLocalizedBlogs("bn")` assigns `internalLinks` from the Bengali override
   only. Author the same canonical destinations explicitly with natural Bengali anchor text. This requirement
   concerns curated links; the React article view already supplies automatic related cards in both languages.

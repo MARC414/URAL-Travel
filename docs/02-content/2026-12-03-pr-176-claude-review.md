@@ -33,7 +33,7 @@ Severity summary:
 | 6 | Raw `klook.tpo.li` links hardcoded in content; in-body anchors lack `rel="sponsored"` | Medium |
 | 7 | Future-dated post bypassed the `content/blog` scheduling pipeline → future `lastmod` in sitemap | Medium |
 | 8 | Writer artifact still claims "✅ REVIEWED" and still carries the wrong visa-exempt sentence | Medium |
-| 9 | Id collision `blog-23`, duplicate Bengali category label, missing alt text, homepage link, route manifest | Low (CI caught most) |
+| 9 | Id collision `blog-23`, missing alt text, homepage link, route manifest (the "duplicate category label" is not a defect — see correction) | Low (CI caught most) |
 | 10 | PR hygiene: empty body, no gate evidence, misleading title/branch | **Blocking (process)** |
 
 ---
@@ -195,10 +195,12 @@ than no document — it will be read again, and believed.
   ```
   "ট্রাভেল ডিল ও ইন্টেলিজেন্স",
   "ভ্রমণ টিপস",
-  "ট্রাভেল টিপস",     ← added by #176; duplicate intent, still in main
+  "ট্রাভেল টিপস",     ← added by #176
   ```
 
-  Harmless at runtime, but it is dead config that `verify:build` cannot see, and it survived the fix.
+  **Correction after re-checking (`content/blog/*.md` `categoryBn`):** this one is *not* a defect.
+  `ভ্রমণ টিপস` is used by two scheduled posts and `ট্রাভেল টিপস` by the new article, so both labels
+  are live and both must stay reachable from the Travel Tips tab. Withdrawn from the findings.
 - Missing `CURATED_BLOG_SCENES` alt text, missing homepage directory link, missing route-preservation
   manifest entry — all three are the same class: "a new post needs six touchpoints, and only four
   were remembered."
@@ -249,3 +251,13 @@ output"; #176 is the reason that rule exists.
 The pattern to name for next time: **Claude graded its own homework.** The writer stage produced a
 plausible draft and then marked its own gates green, and the implementation stage trusted those
 ticks instead of running the command. Everything bad in this PR is downstream of those two moments.
+
+---
+
+## Status update — 3 December 2026
+
+The English-only mechanism this PR needed was rebuilt from current `main` in
+`docs/02-content/2026-12-03-english-only-blog-gate.md` (branch `arena/60ceab29-ural-travel`):
+gate derived from `BENGALI_BLOG_OVERRIDES`, no English-body fallback on `/bn/`, three new CI
+suites (`test:blog-locale-gate`, `test:bengali-script`, `test:published-dates`), and the two data
+defects this review found (Devanagari inside a Bengali body, a future-dated `lastmod`) fixed.

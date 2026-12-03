@@ -3285,7 +3285,10 @@ export const BLOG_DATA: BlogPost[] = [
     title: "Bangkok Day Trips & Attractions for Bangladeshis (Dec 2026)",
     summary: "First-time Bangkok itinerary: Cabaret Show, SkyWalk, river temples, floating markets — live Klook deals checked Dec 2026.",
     category: "Travel Tips",
-    date: "December 5, 2026",
+    // Published 2 December 2026 (PR #176). The draft's planned 5 December date
+    // shipped three days early, which put a future lastmod and datePublished on a
+    // live URL; test:published-dates now fails on that, so the date is the real one.
+    date: "December 2, 2026",
     author: "Farhan Momen (Founder & Travel Editor)",
     readTime: "5 min read",
     references: [
