@@ -218,7 +218,11 @@ export const CURATED_BLOG_SCENES: Readonly<
     en: "Families with suitcases walking beside a green and yellow cross-border train at the Benapole–Petrapole land border station",
     bn: "বেনাপোল–পেট্রাপোল স্থলসীমান্ত স্টেশনে সবুজ-হলুদ আন্তঃসীমান্ত ট্রেনের পাশ দিয়ে ট্রলি হাতে হেঁটে যাওয়া পরিবারগুলো",
   },
-};
+
+  "bangkok-day-trips-attractions-bangladesh-guide": {
+    en: "Wat Arun and the Chao Phraya riverfront in Bangkok",
+    bn: "বাংককের চাঁো ফ্রায়া নদী ও ওয়াট অরুণ মন্দির",
+  },};
 
 /**
  * Destination & entity keywords mapped to descriptive scene anchors in English and Bengali.
@@ -374,8 +378,9 @@ const CATEGORY_THEMES: Record<string, CategoryTheme> = {
   "বাজেট ট্রাভেল": {
     en: "Scenic vacation landmarks and family holiday travel destinations",
     bn: "নয়নাভিরাম অবকাশ যাপন ও পারিবারিক ভ্রমণ গন্তব্য",
-  },
+  	},
 };
+
 
 /**
  * Clean and normalize a blog article title for accessibility & alt text generation.

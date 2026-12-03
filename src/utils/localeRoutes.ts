@@ -48,6 +48,21 @@ export const SITE_ORIGIN = "https://uraltravel.co.uk";
  */
 export const DEFERRED_BN_GROUPS: readonly string[] = ["/uk"];
 
+/**
+ * Individual blog slugs that are English-only (no Bengali counterpart).
+ *
+ * This is for new UK-market articles that do not get a Bengali version.
+ * The six verify-build assertions that assume every English blog post has a
+ * Bengali twin will skip these slugs. The list is empty at first; items are
+ * added when a new UK article is wired.
+ *
+ * Invariant: no slug may appear in both ENGLISH_ONLY_BLOG_SLUGS and
+ * BENGALI_BLOG_OVERRIDES. verify-build.ts asserts this.
+ */
+export const ENGLISH_ONLY_BLOG_SLUGS: readonly string[] = [
+  "bangkok-day-trips-attractions-bangladesh-guide",
+];
+
 /** Normalises a path (or full URL) to its English base ("/bn/blog/x?y=1" → "/blog/x"). */
 export function toEnglishBasePath(path: string): string {
   const withoutOrigin = String(path || "/").replace(/^https?:\/\/[^/]+/i, "") || "/";
@@ -60,9 +75,21 @@ export function toEnglishBasePath(path: string): string {
 /** True when a Bengali counterpart page can be generated for this English path. */
 export function hasBengaliCounterpart(path: string): boolean {
   const base = toEnglishBasePath(path);
-  return !DEFERRED_BN_GROUPS.some(
-    (group) => base === group || base.startsWith(`${group}/`)
-  );
+  if (
+    DEFERRED_BN_GROUPS.some(
+      (group) => base === group || base.startsWith(`${group}/`)
+    )
+  ) {
+    return false;
+  }
+  // Check if this is an English-only blog slug
+  if (base.startsWith("/blog/")) {
+    const slug = base.slice("/blog/".length);
+    if (ENGLISH_ONLY_BLOG_SLUGS.includes(slug)) {
+      return false;
+    }
+  }
+  return true;
 }
 
 /** Builds the Bengali URL for an English path ("/umrah" → "/bn/umrah"). */
