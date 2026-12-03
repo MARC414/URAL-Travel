@@ -191,6 +191,15 @@ jobs:
       - name: Verify the English-only article contract against the Bengali data
         run: npm run test:blog-locale-gate
 
+      # A deal table that hardcodes an end date goes stale the day after it, and
+      # an affiliate link that is not marked `sponsored` is an undisclosed paid
+      # placement. Both are checked against the built pages.
+      - name: Verify partner deal windows render from data, not prose
+        run: npm run test:bangkok-offers
+
+      - name: Verify every affiliate link is marked sponsored
+        run: npm run test:affiliate-rel
+
       - name: Verify real Bangladesh hub files, metadata and guide destinations
         run: npm run test:bangladesh-hub-build
 

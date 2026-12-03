@@ -1,4 +1,5 @@
 import { AFFILIATE_LINKS, resolvePartnerUrl } from "../components/AffiliatePartners";
+import { withSubId } from "./affiliateLinks";
 import { flightSubIdForSlug } from "./flightWhiteLabel";
 
 /**
@@ -34,5 +35,12 @@ export function resolveBookingCtaUrl(
     const path = lang === "bn" ? "/bn/flights" : "/flights";
     return subId ? `${path}?fsrc=${encodeURIComponent(subId)}#flight-search` : path;
   }
-  return resolvePartnerUrl(AFFILIATE_LINKS[provider as keyof typeof AFFILIATE_LINKS]);
+  // Every other provider keeps resolving through the tracked short link, and the
+  // link carries the placement id so the partner's report can name the article.
+  // Without it the whole site collapses into one untagged click count and no one
+  // can tell which guide earned the booking. `sub_id` is the field Travelpayouts
+  // reports on; `withSubId` leaves an existing query string intact.
+  const url = resolvePartnerUrl(AFFILIATE_LINKS[provider as keyof typeof AFFILIATE_LINKS]);
+  const placement = options.slug ? `${provider}_blog_${options.slug}` : "";
+  return withSubId(url, placement);
 }

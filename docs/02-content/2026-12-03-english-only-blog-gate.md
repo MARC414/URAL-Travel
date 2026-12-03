@@ -170,3 +170,87 @@ machine dump in places — `শীর্ষ-হ্রাস গন্তব্�
 Those are editorial defects, not script defects, and they need a Bengali speaker: a guard that guesses
 at them would block legitimate product names (`Klook`, `eSIM`, `NOC`). Logged rather than silently
 declared fixed.
+
+---
+
+# Second pass — the six items left open
+
+The first pass stopped at "shipped-code defects". The owner asked for the rest to be closed too.
+Five were real defects; one was a decision. All six are now settled.
+
+## 1. Bengali FAQ copy — rewritten, not patched
+
+`src/utils/bn-faq-schema.ts` was a machine dump: `শীর্ষ-হ্রাস গন্তব্য`, `আরice`, `প সাইন`, `আউtbond`,
+`methylene উমরাহ`, `প্রাক্তন ব্রাটা`, `touristদের`, `সরকারি GO`. Every one of those strings rendered on
+`/bn/hotels`, `/bn/visa`, `/bn/contact`, `/bn/services`, `/bn/tools` and the Bengali landing pages,
+and no test reads prose, so nothing caught it.
+
+All 34 Bengali FAQ answers and questions are now written as Bengali prose. Facts were copied, not
+invented: the Thai TR checklist figures (BDT 60,000 / 120,000, 30 November 2022), the USD 18,000
+annual travel quota, 100 g of gold and 2 phones, 3.5–4 hours at DAC, 20,000 mAh / 100 Wh, the
+MDAC/SGAC/IMUGA/TDAC arrival cards, the helpline number and its 15–30 minute promise are all
+unchanged. Brand and product names keep their Latin spelling; nothing else does.
+
+Proof: `verify:build` route preservation flagged exactly three changed bodies (`/bn/hotels`,
+`/bn/visa`, `/bn/contact`) — the routes that embed the FAQ JSON-LD. They are approved in
+`docs/releases/2026-11-24-international-manifest.json` with the reason attached to each path.
+
+## 2. Deal windows — rendered from the partner data
+
+The Bangkok table hardcoded `valid through 2026-12-31` (and `২০২৬-১২-৩১`) in both locales: a promise
+with an expiry date in prose, which no build could notice going stale.
+
+- `src/data/klook/bangkokArticleOffers.ts` maps each row (aid `16870`, `361`, `49271`, `66894`) to the
+  workbook entry and to the copy's own discount wording.
+- Copy now says `{{klook-offer:16870}}`; the renderer resolves it with `isOfferLive()` against
+  `THAILAND_OFFERS`. Live → `30% OFF + free eSIM · valid through 31 Dec 2026` /
+  `৩০% OFF + ফ্রি eSIM · ৩১ ডিসেম্বর ২০২৬`. Expired → `check the live Klook price` /
+  `সর্বশেষ দাম Klook-এ দেখুন`, with no date and no discount.
+- Resolved in all three render paths (prerender EN, prerender BN, React route) and in the
+  paragraph-coverage guard, so a missed call site shows up as a raw token.
+
+`scripts/test-bangkok-offers.ts` (7 checks) proves the live case, the expired case with a simulated
+clock, an unknown aid, the built pages, and that **no article anywhere ships a hand-written partner
+end date**.
+
+## 3. `rel="sponsored"` and `sub_id` — decided by host, not by one magic string
+
+Both renderers decided sponsorship with `target.includes("marker=675992")` — the marker on one of
+eighteen partner links. Every other affiliate link (`klook.tpo.li`, `tiqets.tpo.li`, `airalo.tpo.li`,
+… ) shipped as an ordinary external link, which is an undisclosed paid placement.
+
+- `src/utils/affiliateLinks.ts` owns the rule: tracking hosts (`tpo.li`, `tp.media`, `tpembd.com`)
+  are always affiliate; brand domains count only with our attribution parameter, so an editorial
+  citation such as `https://evisas.com/affiliate` stays editorial — the case `verify:build` already
+  asserts in the analytics harness.
+- The article CTA now carries `sub_id=<provider>_blog_<slug>`, attached without destroying an
+  existing query string (`tp.media` keeps `marker` and `u`).
+- `scripts/test-affiliate-rel.ts` (8 checks) asserts every URL in `AFFILIATE_LINKS` is recognised,
+  lookalike domains are not, internal and government links stay unmarked, and that every affiliate
+  anchor in every built page carries `sponsored`.
+
+## 4. The E1 draft stopped claiming a review it did not have
+
+`docs/04-monetization/E1-DRAFT-BANGKOK.md` said **✅ REVIEWED** and “visa-exempt stamp” for Bangladeshi
+tourists — which contradicts the shipped article (“Visa on arrival and visa exemption are not
+available for Bangladesh”) and the owner's correction. The published copy was always right; only the
+draft was wrong. Fixed: status is now **SUPERSEDED**, the visa paragraph states the real rule in both
+locales, the machine-generated Bengali draft section (Arabic, Cyrillic, Chinese, Thai, Devanagari and
+Burmese characters inside Bengali sentences, plus five `。`) is removed with a pointer to the live
+article, and the two “Bengali parity ✅ Pass” self-report rows are withdrawn.
+
+## 5. `PROMPT-FOR-CLAUDE.md` is not in this repository
+
+That work order lives outside the repo, so it cannot be corrected here. What *can* be made true is
+inside: `AGENTS.md` §2b now states the contract (a Bengali page exists only where Bengali copy
+exists; the list is asserted by a test; the script and date gates exist), and the change doc records
+the same. If the external prompt is still used, Task 1 should point at
+`src/data/englishOnlyBlogs.ts` rather than describing a gate that did not exist.
+
+## 6. Decision: the Bangkok Bengali page stays
+
+It exists, PR #177 repaired it, it is indexed, and Bengali readers do search for Bangkok day trips.
+Removing a working translation to satisfy a rule about *new* articles would trade real traffic for
+tidiness. The mechanism is ready if that changes: add the slug to `ENGLISH_ONLY_BLOG_SLUGS`, delete
+the override, add `/bn/blog/<slug>` → `/blog/<slug>` to `public/_redirects`, and the gate, sitemap,
+hub and search follow automatically — proven by simulation in the first pass.

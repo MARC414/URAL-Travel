@@ -8,6 +8,7 @@ import { prepareSiteSearchIndex, searchSite, type SiteSearchEntry } from "../src
 import { HOTEL_GUIDE_DESTINATIONS } from "../src/data/hotelGuideDestinations";
 import { DESTINATION_HERO_IMAGES } from "../src/data/destinationHeroImages";
 import { SITE_SEARCH_ALIASES } from "../src/data/siteSearchAliases";
+import { resolveOfferTokens } from "../src/data/klook/bangkokArticleOffers";
 import { NAVIGATION_RECORDS } from "../src/data/navigation";
 import { buildNavigation, navigationHref } from "../src/utils/navigation";
 import {
@@ -4521,7 +4522,11 @@ if (rss) {
   const umrahBudgetMarker = "[[UMRAH_BUDGET_TABLE]]";
   const hajjResourceSlug = "hajj-registration-bangladesh-government-vs-private-package-cost";
   const hajjResourceMarker = "[[HAJJ_RESOURCE_DOWNLOAD]]";
-  for (const [slug, body] of Object.entries(BLOG_BODY)) {
+  for (const [slug, rawBody] of Object.entries(BLOG_BODY)) {
+    // Offer tokens are resolved by the renderer at build time, so the source the
+    // guard compares against must be the resolved copy — otherwise a table cell
+    // that was legitimately rendered reads as missing text.
+    const body = resolveOfferTokens(rawBody, "en");
     const html = read(path.join(DIST_DIR, "blog", `${slug}.html`));
     if (!html) {
       emptyPrerenders.push(slug);
