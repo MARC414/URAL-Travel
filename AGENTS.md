@@ -70,6 +70,11 @@ the rules below are the required convention, not a claim that every existing cal
 
 ---
 
+- **This file outranks any external work order.** A pasted brief (`PROMPT-FOR-CLAUDE.md` or
+  similar) describes the repository as it was when it was written. Where it disagrees with
+  `AGENTS.md`, the code or the tests here, this repository wins: the gates below are executed on
+  every build, a brief is not. If a brief asks you to build a mechanism that already exists, read
+  the module before writing a second one.
 ## 2b. Content Authoring Contract (normative)
 
 **Before writing, upgrading, auditing or repurposing an article, read

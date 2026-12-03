@@ -226,5 +226,15 @@
     "/bn/blog/family-elderly-umrah-hotels-ground-access": "3 Dec 2026: renderer-wide link compliance and attribution — affiliate links now carry rel=sponsored (previously only the marker=675992 link did) and the article CTA carries sub_id=<provider>_blog_<slug>. Copy unchanged. Owner-approved.",
     "/bn/blog/makkah-hotel-walking-time-vs-map-distance": "3 Dec 2026: renderer-wide link compliance and attribution — affiliate links now carry rel=sponsored (previously only the marker=675992 link did) and the article CTA carries sub_id=<provider>_blog_<slug>. Copy unchanged. Owner-approved.",
     "/bn/blog/hajj-umrah-accommodation-guide-makkah-madinah": "3 Dec 2026: renderer-wide link compliance and attribution — affiliate links now carry rel=sponsored (previously only the marker=675992 link did) and the article CTA carries sub_id=<provider>_blog_<slug>. Copy unchanged. Owner-approved."
+  },
+  "batches": {
+    "2026-12-03-affiliate-disclosure-and-attribution": {
+      "approvedOn": "2026-12-03",
+      "ownerApproval": "Owner asked for the remaining review items to be closed before merge.",
+      "scope": "Every /blog/* and /bn/blog/* route whose body carries an affiliate link or an article CTA: 110 paths, all listed in allowedChangedPaths with the same reason.",
+      "whatChanged": "Partner anchors now render rel=\"sponsored noopener noreferrer\" instead of rel=\"noopener noreferrer\" (previously only the marker=675992 link was marked), and the article CTA carries sub_id=<provider>_blog_<slug>. Visible copy is unchanged except the Bangkok article.",
+      "whyOneBatch": "The change is renderer-wide by nature: it is one decision applied to every article, not 110 independent edits. The individual entries are kept so the guard still has an explicit record of each path.",
+      "reviewNote": "For this release those 110 pages no longer signal an unexpected body change. That is the accepted cost of a renderer-wide fix; the next body change to any of them is still caught."
+    }
   }
 }

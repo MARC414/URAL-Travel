@@ -278,6 +278,37 @@ the site's deliberate `bankগুলো` / `certificateসহ` construction.
 
 ## Dates, honestly
 
+The Bangkok article changed today, so it carries `updatedAt: "2026-12-04"`; `datePublished` stays
+2 December. The article and its Bengali twin are the only two sitemap entries dated today.
+
+`CONTENT_UPDATED` was bumped to 2026-12-04 in an earlier commit and has been **reverted** to
+2026-12-02. Bumping it moved the inherited `lastmod` of 164 URLs that had not changed, and
+`src/data/contentMeta.ts` already states the tie-break: *"an old `lastmod` only under-signals, while
+one that is too new is a lie that erodes the signal."* The constant's docstring now says what the
+rule actually is — bump it for structural or cross-page change, use an article's `updatedAt` for a
+single article — so the next editor does not repeat the churn.
+
+# Pre-merge audit — what the sweep found after "done"
+
+A final pass over the branch for the defect *classes* rather than the reported instances found two
+more, both the same shape as item 2 (a claim that outlives its source of truth):
+
+- **The "Note on dates" paragraph** in both locales still said *"Three deals close on 2026-12-31; the
+  cabaret closes on 2026-12-30."* The table had been fixed; the sentence beside it had not. It now
+  points at the table instead of repeating it.
+- **The article summary** promised *"live Klook deals checked Dec 2026"*. A date-stamped claim about
+  liveness reads as a promise the page cannot keep after the windows close. Both locales now say the
+  windows are checked against partner data.
+
+`test:bangkok-offers` gained a further check for exactly this: any date-shaped token in either body
+fails, because the only legitimate carrier of a deal date is the rendered table.
+
+A heuristic sweep for Latin letters glued to Bengali (the shape of `আরামleben`, `touristদের`) found
+no new corruption: the remaining 673 matches are `\n` escape sequences, `৪x৪` / `২x২৩` numerals, and
+the site's deliberate `bankগুলো` / `certificateসহ` construction.
+
+## Dates, honestly
+
 The Bangkok article changed today, so it now carries `updatedAt: "2026-12-04"` — `datePublished` stays
 2 December. `CONTENT_UPDATED` moved to 2026-12-04 as the repository's maintenance rule requires, which
 moved the `lastmod` of the 164 sitemap entries that inherit it (the other 113 carry their own date).

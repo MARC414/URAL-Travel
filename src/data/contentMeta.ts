@@ -30,9 +30,14 @@
  * ---------------------------------------------------------------------------
  * MAINTENANCE — the one thing you must remember
  * ---------------------------------------------------------------------------
- * Bump `CONTENT_UPDATED` whenever you materially change content in
- * `src/constants.ts` or `src/data/bengaliContent.ts` — prices, visa rules,
- * itineraries, hotel/route data, Bengali copy. Format: `YYYY-MM-DD`.
+ * Bump `CONTENT_UPDATED` when the change is structural or spans pages the
+ * sitemap dates from this constant — navigation, shared copy, hub pages,
+ * locale-wide wording. Format: `YYYY-MM-DD`.
+ *
+ * When you change *one article*, set that article's `updatedAt` instead. This
+ * constant moves the inherited `lastmod` of ~164 URLs at once, so using it for a
+ * single edit tells crawlers that 164 untouched pages changed today. article
+ * `updatedAt` is per-URL and precise; prefer it whenever it can carry the truth.
  *
  * The safe failure mode here is *staleness*, not freshness: a `lastmod` that is
  * too old only under-signals to crawlers, while one that is too new is a lie
@@ -44,7 +49,7 @@
  * (/experiences/europe and /experiences/asia, EN + BN), canonical destination
  * and article link upgrades, and first-party flight-CTA disclosure updates.
  */
-export const CONTENT_UPDATED = "2026-12-04";
+export const CONTENT_UPDATED = "2026-12-02";
 
 /**
  * Date the English-only /uk market hub last changed materially.
