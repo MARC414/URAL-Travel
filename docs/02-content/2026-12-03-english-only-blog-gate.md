@@ -275,3 +275,12 @@ fails, because the only legitimate carrier of a deal date is the rendered table.
 A heuristic sweep for Latin letters glued to Bengali (the shape of `আরামleben`, `touristদের`) found
 no new corruption: the remaining 673 matches are `\n` escape sequences, `৪x৪` / `২x২৩` numerals, and
 the site's deliberate `bankগুলো` / `certificateসহ` construction.
+
+## Dates, honestly
+
+The Bangkok article changed today, so it now carries `updatedAt: "2026-12-04"` — `datePublished` stays
+2 December. `CONTENT_UPDATED` moved to 2026-12-04 as the repository's maintenance rule requires, which
+moved the `lastmod` of the 164 sitemap entries that inherit it (the other 113 carry their own date).
+That is the documented convention, and it is a blunt instrument: those pages did not individually
+change. Per-page dates would be more precise and are a separate refactor; leaving the constant stale
+while its own README says to bump it would be the worse inconsistency.

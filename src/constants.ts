@@ -3289,6 +3289,9 @@ export const BLOG_DATA: BlogPost[] = [
     // shipped three days early, which put a future lastmod and datePublished on a
     // live URL; test:published-dates now fails on that, so the date is the real one.
     date: "December 2, 2026",
+    // Copy edited 4 December 2026 (deal windows now render from partner data,
+    // Bengali FAQ prose rewritten). dateModified/lastmod must say so.
+    updatedAt: "2026-12-04",
     author: "Farhan Momen (Founder & Travel Editor)",
     readTime: "5 min read",
     references: [
