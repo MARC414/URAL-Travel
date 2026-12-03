@@ -71,7 +71,12 @@
     "test:flight-routes": "node scripts/test-flight-routes.mjs",
     "test:editorial-card": "tsx scripts/test-editorial-card.tsx",
     "test:home-editorial-section": "tsx scripts/test-home-editorial-section.tsx --built",
-    "test:home-card-reveal": "tsx scripts/test-home-card-reveal.tsx"
+    "test:home-card-reveal": "tsx scripts/test-home-card-reveal.tsx",
+    "test:blog-locale-gate": "tsx scripts/test-blog-locale-gate.ts",
+    "test:bengali-script": "tsx scripts/test-bengali-script.ts",
+    "test:published-dates": "tsx scripts/test-published-dates.ts",
+    "test:bangkok-offers": "tsx scripts/test-bangkok-offers.ts",
+    "test:affiliate-rel": "tsx scripts/test-affiliate-rel.ts"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.14",

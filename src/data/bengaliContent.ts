@@ -213,9 +213,9 @@ export const BENGALI_BLOG_OVERRIDES: Record<
   },
   "bangkok-day-trips-attractions-bangladesh-guide": {
     title: "ব্যাংকক ডে ট্রিপস ও আকর্ষণীয় জায়গা — বাংলাদেশি ভ্রমণকারীদের গাইড (২০২৬)",
-    summary: "প্রথমবার থাইল্যান্ড? ব্যাংককে ক্যাবারে শো, স্কাইওয়াক, রিভারসাইড মন্দির ট্যুর এবং অ্যাম্পাওয়া ফ্লোটিং মার্কেট — Klook-এর লাইভ লিংকসহ।",
+    summary: "প্রথমবার থাইল্যান্ড? ব্যাংককে ক্যাবারে শো, স্কাইওয়াক, রিভারসাইড মন্দির ট্যুর এবং অ্যাম্পাওয়া ফ্লোটিং মার্কেট — Klook-এর ডিলের সময়সীমা পার্টনার ডেটা থেকে যাচাই করা।",
     category: "ট্রাভেল টিপস",
-    date: "৫ ডিসেম্বর, ২০২৬",
+    date: "২ ডিসেম্বর, ২০২৬",
     author: "Farhan Momen (Founder & Travel Editor)",
     readTime: "৫ মিনিট পড়া",
     references: [
@@ -257,12 +257,12 @@ export const BENGALI_BLOG_OVERRIDES: Record<
 
 | পিক | কী | কেন বাংলাদেশিদের জন্য উপযোগী | ডিল স্ন্যাপশট | এখনই বুক করুন |
 |---|---|---|---|---|
-| **A. মাহানাখন স্কাইওয়াক** (16870) | কিং পাওয়ার মাহানাখনে কাঁচের মেঝের স্কাইওয়াক | দামের তুলনায় দৃশ্য অনেক বেশি; প্রথমবার যিনি যাচ্ছেন তাঁর জন্য সহজ একটি সিদ্ধান্ত | ৫% OFF · শেষ ২০২৬-১২-৩১ | [মাহানাখন স্কাইওয়াক টিকিট দেখুন](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F16870&sub_id=klook_blog_bangkok-day-trips_16870) |
-| **B. ক্যালাইপসো ক্যাবারে শো** (361) | ক্যাবারে মঞ্চ প্রোডাকশন | চোখে দেখার মতো বিনোদন; ভাষার বাধা নেই; বাংলাদেশি ভিজিটরদের মধ্যে সন্ধ্যার গ্রুপ পছন্দ | B1G1 ডিল · শেষ ২০২৬-১২-৩০ | [ক্যালাইপসো ক্যাবারে টিকিট দেখুন](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F361&sub_id=klook_blog_bangkok-day-trips_361) |
-| **C. (Free eSIM) হাফ ডে রিভারসাইড বাই MyProGuide** (49271) | MyProGuide-এর অর্ধ-দিনের রিভারসাইড ট্যুর | ফ্রি eSIM অন্তর্ভুক্ত; কোন কোন জায়গায় যাবে তা অপারেটরের পেজে লেখা আছে | ৩০% OFF + ফ্রি eSIM · শেষ ২০২৬-১২-৩১ | [রিভারসাইড ট্যুর দেখুন](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F49271&sub_id=klook_blog_bangkok-day-trips_49271) |
-| **D. অ্যাম্পাওয়া ফ্লোটিং মার্কেট + মায়েকলং রেলওয়ে** (66894) | সারাদিনের অ্যাম্পাওয়া ফ্লোটিং মার্কেট এবং সেই ট্রেন যেটি বাজারের ভেতর দিয়ে যায় | দুটি বিখ্যাত জায়গা এক ট্যুরে; প্রতিটির জন্য আলাদা ট্যাক্সি ভাড়া করতে হয় না | ৩০% OFF · শেষ ২০২৬-১২-৩১ | [অ্যাম্পাওয়া ফ্লোটিং মার্কেট ট্যুর দেখুন](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F66894&sub_id=klook_blog_bangkok-day-trips_66894) |
+| **A. মাহানাখন স্কাইওয়াক** (16870) | কিং পাওয়ার মাহানাখনে কাঁচের মেঝের স্কাইওয়াক | দামের তুলনায় দৃশ্য অনেক বেশি; প্রথমবার যিনি যাচ্ছেন তাঁর জন্য সহজ একটি সিদ্ধান্ত | {{klook-offer:16870}} | [মাহানাখন স্কাইওয়াক টিকিট দেখুন](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F16870&sub_id=klook_blog_bangkok-day-trips_16870) |
+| **B. ক্যালাইপসো ক্যাবারে শো** (361) | ক্যাবারে মঞ্চ প্রোডাকশন | চোখে দেখার মতো বিনোদন; ভাষার বাধা নেই; বাংলাদেশি ভিজিটরদের মধ্যে সন্ধ্যার গ্রুপ পছন্দ | {{klook-offer:361}} | [ক্যালাইপসো ক্যাবারে টিকিট দেখুন](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F361&sub_id=klook_blog_bangkok-day-trips_361) |
+| **C. (Free eSIM) হাফ ডে রিভারসাইড বাই MyProGuide** (49271) | MyProGuide-এর অর্ধ-দিনের রিভারসাইড ট্যুর | ফ্রি eSIM অন্তর্ভুক্ত; কোন কোন জায়গায় যাবে তা অপারেটরের পেজে লেখা আছে | {{klook-offer:49271}} | [রিভারসাইড ট্যুর দেখুন](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F49271&sub_id=klook_blog_bangkok-day-trips_49271) |
+| **D. অ্যাম্পাওয়া ফ্লোটিং মার্কেট + মায়েকলং রেলওয়ে** (66894) | সারাদিনের অ্যাম্পাওয়া ফ্লোটিং মার্কেট এবং সেই ট্রেন যেটি বাজারের ভেতর দিয়ে যায় | দুটি বিখ্যাত জায়গা এক ট্যুরে; প্রতিটির জন্য আলাদা ট্যাক্সি ভাড়া করতে হয় না | {{klook-offer:66894}} | [অ্যাম্পাওয়া ফ্লোটিং মার্কেট ট্যুর দেখুন](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F66894&sub_id=klook_blog_bangkok-day-trips_66894) |
 
-**তারিখ নিয়ে নোট।** তিনটি ডিল ২০২৬-১২-৩১ তারিখে শেষ হয়, ক্যাবারে শোটি শেষ হয় ২০২৬-১২-৩০ তারিখে। Safari World Bangkok (aid 365) এই সেটের একমাত্র চলমান লিস্টিং, কিন্তু এর ১০% ডিসকাউন্ট সবচেয়ে কম। চারটি প্রোমোশনই নতুন বছরের আগে শেষ হয়ে যায় — বুক করার আগে লিংকে লাইভ অবস্থা দেখে নিন।
+**তারিখ নিয়ে নোট।** উপরের প্রতিটি সারিতে পার্টনারের দেওয়া সময়সীমা দেখানো আছে; যে ডিলের সময় শেষ, সেখানে তারিখের বদলে সেটাই লেখা থাকে। Safari World Bangkok (aid 365) এই সেটের একমাত্র লিস্টিং যার শেষ তারিখ নেই, তবে এর ১০% ডিসকাউন্টই সবচেয়ে কম। দাম ও সময়সীমা বদলায় — বুক করার আগে লিংকে লাইভ অবস্থা দেখে নিন।
 
 ---
 
@@ -4123,11 +4123,29 @@ IVAC স্টিকার ভিসা আবেদনের ধাপসমূ
   },
   };
 
+/**
+ * True when a blog slug has hand-written Bengali copy.
+ *
+ * This is the only definition of "has a Bengali page" for articles. The route
+ * builder (`getBengaliRouteSeo`), the hub listings, related-post selection and
+ * the sitemap all derive from `getLocalizedBlogs("bn")`, which filters on this
+ * predicate; `ENGLISH_ONLY_BLOG_SLUGS` only mirrors the result for callers that
+ * run before this module is loaded (see src/data/englishOnlyBlogs.ts).
+ */
+export function hasBengaliBlogPost(slug: string): boolean {
+  return Object.prototype.hasOwnProperty.call(BENGALI_BLOG_OVERRIDES, slug);
+}
+
 export function getLocalizedBlogs(lang: Language): BlogPost[] {
   if (lang === "en") return BLOG_DATA;
-  return BLOG_DATA.map((post) => {
+  // A Bengali page exists only where Bengali copy exists. Returning the English
+  // post here (the old fallback) would have shipped an English body under
+  // /bn/blog/<slug> and a `bn-BD` hreflang pointing at it, which is the exact
+  // failure ENGLISH_ONLY_BLOG_SLUGS documents. Everything Bengali — the hub
+  // listing, related-post selection, category tabs, route generation, sitemap
+  // and JSON-LD — reads this one function, so the exclusion needs no second list.
+  return BLOG_DATA.filter((post) => hasBengaliBlogPost(post.slug)).map((post) => {
     const bn = BENGALI_BLOG_OVERRIDES[post.slug];
-    if (!bn) return post;
     return {
       ...post,
       title: bn.title,

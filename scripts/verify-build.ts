@@ -8,6 +8,7 @@ import { prepareSiteSearchIndex, searchSite, type SiteSearchEntry } from "../src
 import { HOTEL_GUIDE_DESTINATIONS } from "../src/data/hotelGuideDestinations";
 import { DESTINATION_HERO_IMAGES } from "../src/data/destinationHeroImages";
 import { SITE_SEARCH_ALIASES } from "../src/data/siteSearchAliases";
+import { resolveOfferTokens } from "../src/data/klook/bangkokArticleOffers";
 import { NAVIGATION_RECORDS } from "../src/data/navigation";
 import { buildNavigation, navigationHref } from "../src/utils/navigation";
 import {
@@ -51,7 +52,7 @@ import { validateSitemapPair } from "./sitemapValidation";
 import { checkKlookHotelRedirect } from "./klookRedirectValidation";
 import { fileURLToPath } from "node:url";
 import { CONTENT_UPDATED, UK_HUB_UPDATED } from "../src/data/contentMeta";
-import { SITE_ORIGIN, localizePublicSiteUrl } from "../src/utils/localeRoutes";
+import { SITE_ORIGIN, hasBengaliCounterpart, localizePublicSiteUrl } from "../src/utils/localeRoutes";
 import { BLOG_DATA, DESTINATIONS_DATA, FLIGHTS_DATA, HOTELS_DATA, TRIP_COSTS_DATA, VISA_DATA } from "../src/constants";
 import { getBlogAeoPanel, getStaticBlogAeoSlugs } from "../src/utils/blogAeoPanel";
 import {
@@ -412,6 +413,16 @@ function extractGtmLoader(html: string): string {
   return extractInlineScriptContaining(html, "function loadGTM");
 }
 
+// --- Bengali blog set --------------------------------------------------------
+// A Bengali article page exists exactly where Bengali copy exists, so these are
+// the only numbers the checks below may use. A post published without Bengali
+// copy (see src/data/englishOnlyBlogs.ts) drops out here, not out of a `continue`
+// inside each individual check.
+const bengaliBlogPosts = getLocalizedBlogs("bn");
+const bengaliBlogSlugSet = new Set(bengaliBlogPosts.map((post) => post.slug));
+const bengaliBlogSlugs = BLOG_DATA.filter((post) => bengaliBlogSlugSet.has(post.slug)).map((post) => post.slug);
+const englishOnlyBlogSlugs = BLOG_DATA.filter((post) => !bengaliBlogSlugSet.has(post.slug)).map((post) => post.slug);
+
 // --- 1. Build output exists -------------------------------------------------
 
 check(fs.existsSync(path.join(DIST_DIR, "index.html")), "dist/index.html exists");
@@ -432,10 +443,16 @@ try {
 check(
   siteSearchEntries.length >= 120 &&
     new Set(siteSearchEntries.map((entry) => entry.pathEn)).size === siteSearchEntries.length &&
-    new Set(siteSearchEntries.map((entry) => entry.pathBn)).size === siteSearchEntries.length &&
-    siteSearchEntries.every((entry) => (Boolean(entry.pathBn) || entry.pathEn === "/uk") && !entry.pathEn.startsWith("/admin") && !entry.pathBn?.startsWith("/admin")) &&
+    new Set(siteSearchEntries.map((entry) => entry.pathBn).filter(Boolean)).size ===
+      siteSearchEntries.filter((entry) => Boolean(entry.pathBn)).length &&
+    // An entry is bilingual exactly when the router builds a Bengali page for it.
+    // Deleting the English entry (instead of dropping only `pathBn`) would make an
+    // English-only article unfindable in site search, which is what this asserts.
+    siteSearchEntries.every((entry) => Boolean(entry.pathBn) === hasBengaliCounterpart(entry.pathEn)) &&
+    siteSearchEntries.every((entry) => !entry.pathEn.startsWith("/admin") && !entry.pathBn?.startsWith("/admin")) &&
     siteSearchEntries.some((entry) => entry.pathBn === "/bn/hotels/dubai-hotels") &&
-    siteSearchEntries.some((entry) => entry.pathEn === "/hotels/dubai-hotels"),
+    siteSearchEntries.some((entry) => entry.pathEn === "/hotels/dubai-hotels") &&
+    englishOnlyBlogSlugs.every((slug) => siteSearchEntries.some((entry) => entry.pathEn === `/blog/${slug}`)),
   "the lazy site-search index contains bilingual public pages without private/admin routes"
 );
 const searchIndexGzipBytes = searchIndexRaw
@@ -4505,7 +4522,11 @@ if (rss) {
   const umrahBudgetMarker = "[[UMRAH_BUDGET_TABLE]]";
   const hajjResourceSlug = "hajj-registration-bangladesh-government-vs-private-package-cost";
   const hajjResourceMarker = "[[HAJJ_RESOURCE_DOWNLOAD]]";
-  for (const [slug, body] of Object.entries(BLOG_BODY)) {
+  for (const [slug, rawBody] of Object.entries(BLOG_BODY)) {
+    // Offer tokens are resolved by the renderer at build time, so the source the
+    // guard compares against must be the resolved copy — otherwise a table cell
+    // that was legitimately rendered reads as missing text.
+    const body = resolveOfferTokens(rawBody, "en");
     const html = read(path.join(DIST_DIR, "blog", `${slug}.html`));
     if (!html) {
       emptyPrerenders.push(slug);
@@ -5085,13 +5106,13 @@ const missingBengaliArticleSchema = bengaliBlogHtmlFiles.filter((file) => {
   return !article || requiredArticleFields.some((field) => !article[field]);
 });
 const bengaliArticleSchemasAreComplete =
-  bengaliBlogHtmlFiles.length === BLOG_DATA.length && missingBengaliArticleSchema.length === 0;
+  bengaliBlogHtmlFiles.length === bengaliBlogSlugs.length && missingBengaliArticleSchema.length === 0;
 check(
   bengaliArticleSchemasAreComplete,
   bengaliArticleSchemasAreComplete
-    ? `all ${BLOG_DATA.length} Bengali blog pages emit Article/BlogPosting JSON-LD with the required fields`
+    ? `all ${bengaliBlogSlugs.length} Bengali blog pages emit Article/BlogPosting JSON-LD with the required fields`
     : `Bengali blog Article JSON-LD coverage is incomplete ` +
-        `(${bengaliBlogHtmlFiles.length}/${BLOG_DATA.length} pages, ` +
+        `(${bengaliBlogHtmlFiles.length}/${bengaliBlogSlugs.length} pages, ` +
         `${missingBengaliArticleSchema.length} missing/incomplete)`
 );
 
@@ -5445,9 +5466,14 @@ const publishedDatesAreValidAndDescending = newestFirstBlogs.every((post, index,
     : Number.NEGATIVE_INFINITY;
   return Number.isFinite(timestamp) && timestamp >= nextTimestamp;
 });
+// Bengali lists every English article that has Bengali copy, in the same
+// relative order. Comparing index-for-index against the English list would fail
+// the moment one article is English-only, so compare the filtered sequences.
+const expectedBengaliOrder = expectedNewestFirstSlugs.filter((slug) => bengaliBlogSlugSet.has(slug));
 const localeBlogOrderingMatches =
   expectedNewestFirstSlugs.length === BLOG_DATA.length &&
-  expectedNewestFirstSlugs.every((slug, index) => expectedBengaliNewestFirstSlugs[index] === slug);
+  expectedBengaliNewestFirstSlugs.length === bengaliBlogSlugs.length &&
+  expectedBengaliOrder.join("|") === expectedBengaliNewestFirstSlugs.join("|");
 const schemaNewestFirstSlugs = Array.isArray(blogHubItems)
   ? (blogHubItems as Record<string, unknown>[]).map((item) =>
       typeof item.url === "string" ? item.url.split("/").filter(Boolean).at(-1) : ""
@@ -5466,7 +5492,7 @@ const newestFirstDirectoryIsCorrect =
   localeBlogOrderingMatches &&
   schemaNewestFirstSlugs.join("|") === expectedNewestFirstSlugs.join("|") &&
   englishVisibleNewestFirstSlugs.slice(0, BLOG_DATA.length).join("|") === expectedNewestFirstSlugs.join("|") &&
-  bengaliVisibleNewestFirstSlugs.slice(0, BLOG_DATA.length).join("|") === expectedNewestFirstSlugs.join("|");
+  bengaliVisibleNewestFirstSlugs.slice(0, expectedBengaliOrder.length).join("|") === expectedBengaliOrder.join("|");
 check(
   newestFirstDirectoryIsCorrect,
   newestFirstDirectoryIsCorrect
@@ -5485,8 +5511,8 @@ function hasCompleteBengaliBlogHubDirectory(html: string): boolean {
   const targets = bengaliBlogHubTargets(html);
   return (
     BLOG_POST_COUNT === BLOG_SLUGS.length &&
-    targets.size === BLOG_POST_COUNT &&
-    BLOG_SLUGS.every((slug) => targets.has(`/bn/blog/${slug}`))
+    targets.size === bengaliBlogSlugs.length &&
+    bengaliBlogSlugs.every((slug) => targets.has(`/bn/blog/${slug}`))
   );
 }
 const bnBlogHubTargets = bengaliBlogHubTargets(bnBlogHubHtml);
@@ -5494,10 +5520,10 @@ const bnBlogHubDirectoryIsComplete = hasCompleteBengaliBlogHubDirectory(bnBlogHu
 check(
   bnBlogHubDirectoryIsComplete,
   bnBlogHubDirectoryIsComplete
-    ? `/bn/blog links to every Bengali guide with crawlable anchors (${bnBlogHubTargets.size}/${BLOG_POST_COUNT})`
-    : `/bn/blog crawlable directory is incomplete (${bnBlogHubTargets.size}/${BLOG_POST_COUNT}); missing: ${BLOG_SLUGS.filter((slug) => !bnBlogHubTargets.has(`/bn/blog/${slug}`)).slice(0, 4).join(", ") || "unexpected/duplicate targets"}`
+    ? `/bn/blog links to every Bengali guide with crawlable anchors (${bnBlogHubTargets.size}/${bengaliBlogSlugs.length})`
+    : `/bn/blog crawlable directory is incomplete (${bnBlogHubTargets.size}/${bengaliBlogSlugs.length}); missing: ${bengaliBlogSlugs.filter((slug) => !bnBlogHubTargets.has(`/bn/blog/${slug}`)).slice(0, 4).join(", ") || "unexpected/duplicate targets"}`
 );
-const bnBlogHubNegativeTarget = `/bn/blog/${BLOG_SLUGS[0]}`;
+const bnBlogHubNegativeTarget = `/bn/blog/${bengaliBlogSlugs[0]}`;
 const bnBlogHubNegativeControlHtml = bnBlogHubHtml.replace(
   `href="${bnBlogHubNegativeTarget}"`,
   'href="/bn/blog/negative-control"'
@@ -8158,7 +8184,9 @@ check(
   };
 
   const bnBySlug = new Map(localizedBnBlogPosts.map((post) => [post.slug, post]));
-  const publishedPairs = BLOG_DATA.map((enPost) => ({
+  // Only posts with Bengali copy form a pair. A one-sided post has no parity to
+  // assert; offering both languages is checked by test:blog-locale-gate instead.
+  const publishedPairs = BLOG_DATA.filter((post) => bengaliBlogSlugSet.has(post.slug)).map((enPost) => ({
     id: enPost.id,
     slug: enPost.slug,
     enLinks: enPost.internalLinks ?? [],
@@ -8354,7 +8382,7 @@ check(
   };
 
   const bnPostMap = new Map(localizedBnBlogPosts.map((post) => [post.slug, post]));
-  const publishedCtaEntries: CtaAuditEntry[] = BLOG_DATA.map((post) => ({
+  const publishedCtaEntries: CtaAuditEntry[] = BLOG_DATA.filter((post) => bengaliBlogSlugSet.has(post.slug)).map((post) => ({
     id: post.id,
     slug: post.slug,
     enCta: post.affiliateCTA ?? undefined,
@@ -8891,7 +8919,7 @@ for (const post of BLOG_DATA) {
 }
 const orphaned = BLOG_DATA.filter((post) => (inboundLinks.get(post.slug) ?? 0) === 0).map((post) => post.id);
 const bnBare: string[] = [];
-for (const post of BLOG_DATA) {
+for (const post of bengaliBlogPosts) {
   const bnHtml = read(path.join(DIST_DIR, "bn", "blog", `${post.slug}.html`)) ?? "";
   const anchors = new Set([...bnHtml.matchAll(/href="(\/bn\/blog\/[^"]+)"/g)].map((match) => match[1]));
   if (anchors.size === 0) bnBare.push(post.id);

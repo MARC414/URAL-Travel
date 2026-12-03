@@ -24,6 +24,8 @@ import { TiqetsEmbedWidget } from "../components/TiqetsEmbedWidget";
 import { TravelIntelligence } from "../components/AeoInspector";
 
 import { SITE_ORIGIN } from "../utils/localeRoutes";
+import { outboundLinkRel } from "../utils/affiliateLinks";
+import { resolveOfferTokens } from "../data/klook/bangkokArticleOffers";
 import { toIsoDate } from "../utils/schema";
 
 import { getAuthorProfile } from "../data/authorProfiles";
@@ -237,7 +239,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
               const articleBlocks = articleBody
 
-                ? sanitizeExpiredPromoText(articleBody).split("\n\n")
+                ? resolveOfferTokens(sanitizeExpiredPromoText(articleBody), isBn ? "bn" : "en").split("\n\n")
 
                 : [];
 
@@ -781,7 +783,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
                       if (pathKey !== currentBlogPath) usedInternalPaths.add(pathKey);
                       nodes.push(<a key={`${keyPrefix}-link-${index}`} href={getLocalizedRouteHref(target)} onClick={(e) => { e.preventDefault(); navigateTo(target); }} className="text-brand-navy font-semibold underline decoration-[#D4941A] decoration-2 underline-offset-3 hover:text-brand-emerald transition-colors cursor-pointer">{match[1]}</a>);
                     } else {
-                      nodes.push(<a key={`${keyPrefix}-link-${index}`} href={target} target="_blank" rel={target.includes("marker=675992") ? "sponsored noopener noreferrer" : "noopener noreferrer"} className="text-brand-navy font-semibold underline decoration-[#D4941A] decoration-2 underline-offset-3 hover:text-brand-emerald transition-colors">{match[1]}</a>);
+                      nodes.push(<a key={`${keyPrefix}-link-${index}`} href={target} target="_blank" rel={outboundLinkRel(target)} className="text-brand-navy font-semibold underline decoration-[#D4941A] decoration-2 underline-offset-3 hover:text-brand-emerald transition-colors">{match[1]}</a>);
                     }
                     cursor = match.index + match[0].length;
                     index += 1;
