@@ -51,7 +51,7 @@ import { validateSitemapPair } from "./sitemapValidation";
 import { checkKlookHotelRedirect } from "./klookRedirectValidation";
 import { fileURLToPath } from "node:url";
 import { CONTENT_UPDATED, UK_HUB_UPDATED } from "../src/data/contentMeta";
-import { SITE_ORIGIN, localizePublicSiteUrl } from "../src/utils/localeRoutes";
+import { SITE_ORIGIN, localizePublicSiteUrl, ENGLISH_ONLY_BLOG_SLUGS } from "../src/utils/localeRoutes";
 import { BLOG_DATA, DESTINATIONS_DATA, FLIGHTS_DATA, HOTELS_DATA, TRIP_COSTS_DATA, VISA_DATA } from "../src/constants";
 import { getBlogAeoPanel, getStaticBlogAeoSlugs } from "../src/utils/blogAeoPanel";
 import {
@@ -5084,14 +5084,15 @@ const missingBengaliArticleSchema = bengaliBlogHtmlFiles.filter((file) => {
   );
   return !article || requiredArticleFields.some((field) => !article[field]);
 });
+const bengaliExpectedCount = BLOG_DATA.filter((post) => !ENGLISH_ONLY_BLOG_SLUGS.includes(post.slug)).length;
 const bengaliArticleSchemasAreComplete =
-  bengaliBlogHtmlFiles.length === BLOG_DATA.length && missingBengaliArticleSchema.length === 0;
+  bengaliBlogHtmlFiles.length === bengaliExpectedCount && missingBengaliArticleSchema.length === 0;
 check(
   bengaliArticleSchemasAreComplete,
   bengaliArticleSchemasAreComplete
-    ? `all ${BLOG_DATA.length} Bengali blog pages emit Article/BlogPosting JSON-LD with the required fields`
+    ? `all ${bengaliExpectedCount} Bengali blog pages emit Article/BlogPosting JSON-LD with the required fields`
     : `Bengali blog Article JSON-LD coverage is incomplete ` +
-        `(${bengaliBlogHtmlFiles.length}/${BLOG_DATA.length} pages, ` +
+        `(${bengaliBlogHtmlFiles.length}/${bengaliExpectedCount} pages, ` +
         `${missingBengaliArticleSchema.length} missing/incomplete)`
 );
 
@@ -5447,7 +5448,10 @@ const publishedDatesAreValidAndDescending = newestFirstBlogs.every((post, index,
 });
 const localeBlogOrderingMatches =
   expectedNewestFirstSlugs.length === BLOG_DATA.length &&
-  expectedNewestFirstSlugs.every((slug, index) => expectedBengaliNewestFirstSlugs[index] === slug);
+  expectedNewestFirstSlugs.every((slug, index) => expectedBengaliNewestFirstSlugs[index] === slug) &&
+  // English-only blogs are excluded from BN ordering but must stay aligned after removal
+  expectedNewestFirstSlugs.filter((s) => !ENGLISH_ONLY_BLOG_SLUGS.includes(s)).join("|") ===
+    expectedBengaliNewestFirstSlugs.join("|");
 const schemaNewestFirstSlugs = Array.isArray(blogHubItems)
   ? (blogHubItems as Record<string, unknown>[]).map((item) =>
       typeof item.url === "string" ? item.url.split("/").filter(Boolean).at(-1) : ""
@@ -5461,12 +5465,13 @@ const bengaliBlogDirectoryHtml = bnBlogHubHtml.match(/<article>[\s\S]*?<\/articl
 const bengaliVisibleNewestFirstSlugs = [
   ...bengaliBlogDirectoryHtml.matchAll(/<a\b[^>]*href="\/bn\/blog\/([^"/?#]+)"/g),
 ].map((match) => match[1]);
+const bengaliOnlyExpectedSlugs = expectedNewestFirstSlugs.filter((s) => !ENGLISH_ONLY_BLOG_SLUGS.includes(s));
 const newestFirstDirectoryIsCorrect =
   publishedDatesAreValidAndDescending &&
   localeBlogOrderingMatches &&
   schemaNewestFirstSlugs.join("|") === expectedNewestFirstSlugs.join("|") &&
   englishVisibleNewestFirstSlugs.slice(0, BLOG_DATA.length).join("|") === expectedNewestFirstSlugs.join("|") &&
-  bengaliVisibleNewestFirstSlugs.slice(0, BLOG_DATA.length).join("|") === expectedNewestFirstSlugs.join("|");
+  bengaliVisibleNewestFirstSlugs.slice(0, bengaliOnlyExpectedSlugs.length).join("|") === bengaliOnlyExpectedSlugs.join("|");
 check(
   newestFirstDirectoryIsCorrect,
   newestFirstDirectoryIsCorrect
@@ -5483,21 +5488,24 @@ function bengaliBlogHubTargets(html: string): Set<string> {
 }
 function hasCompleteBengaliBlogHubDirectory(html: string): boolean {
   const targets = bengaliBlogHubTargets(html);
+  // Filter out English-only blog slugs
+  const bengaliSlugs = BLOG_SLUGS.filter((slug) => !ENGLISH_ONLY_BLOG_SLUGS.includes(slug));
   return (
     BLOG_POST_COUNT === BLOG_SLUGS.length &&
-    targets.size === BLOG_POST_COUNT &&
-    BLOG_SLUGS.every((slug) => targets.has(`/bn/blog/${slug}`))
+    targets.size === bengaliSlugs.length &&
+    bengaliSlugs.every((slug) => targets.has(`/bn/blog/${slug}`))
   );
 }
 const bnBlogHubTargets = bengaliBlogHubTargets(bnBlogHubHtml);
 const bnBlogHubDirectoryIsComplete = hasCompleteBengaliBlogHubDirectory(bnBlogHubHtml);
+const bengaliSlugs = BLOG_SLUGS.filter((slug) => !ENGLISH_ONLY_BLOG_SLUGS.includes(slug));
 check(
   bnBlogHubDirectoryIsComplete,
   bnBlogHubDirectoryIsComplete
-    ? `/bn/blog links to every Bengali guide with crawlable anchors (${bnBlogHubTargets.size}/${BLOG_POST_COUNT})`
-    : `/bn/blog crawlable directory is incomplete (${bnBlogHubTargets.size}/${BLOG_POST_COUNT}); missing: ${BLOG_SLUGS.filter((slug) => !bnBlogHubTargets.has(`/bn/blog/${slug}`)).slice(0, 4).join(", ") || "unexpected/duplicate targets"}`
+    ? `/bn/blog links to every Bengali guide with crawlable anchors (${bnBlogHubTargets.size}/${bengaliSlugs.length})`
+    : `/bn/blog crawlable directory is incomplete (${bnBlogHubTargets.size}/${bengaliSlugs.length}); missing: ${bengaliSlugs.filter((slug) => !bnBlogHubTargets.has(`/bn/blog/${slug}`)).slice(0, 4).join(", ") || "unexpected/duplicate targets"}`
 );
-const bnBlogHubNegativeTarget = `/bn/blog/${BLOG_SLUGS[0]}`;
+const bnBlogHubNegativeTarget = `/bn/blog/${bengaliSlugs[0]}`;
 const bnBlogHubNegativeControlHtml = bnBlogHubHtml.replace(
   `href="${bnBlogHubNegativeTarget}"`,
   'href="/bn/blog/negative-control"'
@@ -5782,7 +5790,9 @@ if (entitySchemaMatch) {
 const homepageBlogSlugs = new Set(
   [...homepageHtml.matchAll(/href="\/blog\/([^"]+)"/g)].map((match) => match[1])
 );
-const missingHomepageBlogLinks = BLOG_DATA.filter((post) => !homepageBlogSlugs.has(post.slug)).map(
+const missingHomepageBlogLinks = BLOG_DATA.filter(
+  (post) => !ENGLISH_ONLY_BLOG_SLUGS.includes(post.slug) && !homepageBlogSlugs.has(post.slug),
+).map(
   (post) => post.slug
 );
 const homepageMentionsBlogCount =
@@ -5790,10 +5800,11 @@ const homepageMentionsBlogCount =
   /\bbrowse\s+\d+\s+(?:practical\s+)?travel guides\b/i.test(homepageHtml) ||
   /\bAll\s+\d+\s+Bangladesh Outbound Travel &amp; Umrah Blog Guides\b/i.test(homepageHtml) ||
   /<h2>\s*\d+\s+Bangladesh Outbound Travel &amp; Umrah Guides\s*<\/h2>/i.test(homepageHtml);
+const homepageBlogSlugsExpected = BLOG_DATA.filter((post) => !ENGLISH_ONLY_BLOG_SLUGS.includes(post.slug));
 const homepageBlogIndexIsCorrect =
   !homepageMentionsBlogCount &&
   missingHomepageBlogLinks.length === 0 &&
-  homepageBlogSlugs.size === BLOG_DATA.length;
+  homepageBlogSlugs.size === homepageBlogSlugsExpected.length;
 check(
   homepageBlogIndexIsCorrect,
   homepageBlogIndexIsCorrect
@@ -8450,6 +8461,8 @@ check(
 
 const flagshipRenderIssues: string[] = [];
 for (const post of flagshipPosts) {
+  // Skip English-only blog slugs for BN checks
+  if (ENGLISH_ONLY_BLOG_SLUGS.includes(post.slug)) continue;
   const enHtml = read(path.join(DIST_DIR, "blog", `${post.slug}.html`)) ?? "";
   const bnHtml = read(path.join(DIST_DIR, "bn", "blog", `${post.slug}.html`)) ?? "";
   if (!enHtml) {
@@ -8526,6 +8539,8 @@ const bnEffectiveCta = new Map(
   getLocalizedBlogs("bn").map((post) => [post.id, post.affiliateCTA])
 );
 for (const post of BLOG_DATA) {
+  // Skip English-only blog slugs - they don't have a Bengali page
+  if (ENGLISH_ONLY_BLOG_SLUGS.includes(post.slug)) continue;
   if (!post.affiliateCTA) continue;
   const enExpected = resolveBlogAffiliateUrl(post.affiliateCTA, {
     slug: post.slug,
@@ -8892,6 +8907,8 @@ for (const post of BLOG_DATA) {
 const orphaned = BLOG_DATA.filter((post) => (inboundLinks.get(post.slug) ?? 0) === 0).map((post) => post.id);
 const bnBare: string[] = [];
 for (const post of BLOG_DATA) {
+  // Skip English-only blog slugs
+  if (ENGLISH_ONLY_BLOG_SLUGS.includes(post.slug)) continue;
   const bnHtml = read(path.join(DIST_DIR, "bn", "blog", `${post.slug}.html`)) ?? "";
   const anchors = new Set([...bnHtml.matchAll(/href="(\/bn\/blog\/[^"]+)"/g)].map((match) => match[1]));
   if (anchors.size === 0) bnBare.push(post.id);
@@ -8908,6 +8925,8 @@ check(
 );
 const bnLocalizedById = new Map(getLocalizedBlogs("bn").map((post) => [post.id, post]));
 const bnParityShort = BLOG_DATA.filter((post) => {
+  // Skip English-only blog slugs
+  if (ENGLISH_ONLY_BLOG_SLUGS.includes(post.slug)) return false;
   const bn = bnLocalizedById.get(post.id);
   return bn && (bn.internalLinks?.length ?? 0) < (post.internalLinks?.length ?? 0);
 }).map((post) => {
@@ -9306,7 +9325,9 @@ const categoryCoverage = (posts: { slug: string; category: string }[]) =>
     .filter((post) => blogCategoryFilterIds(post.category).length === 0)
     .map((post) => `${post.slug}=${post.category}`);
 const enCategoryGaps = categoryCoverage(BLOG_DATA);
-const bnCategoryGaps = categoryCoverage(getLocalizedBlogs("bn"));
+const bnCategoryGaps = categoryCoverage(
+  getLocalizedBlogs("bn").filter((post) => !ENGLISH_ONLY_BLOG_SLUGS.includes(post.slug))
+);
 check(
   enCategoryGaps.length === 0,
   `blog listing: every English post category is reachable from a named filter tab [${enCategoryGaps.slice(0, 3).join("; ")}]`

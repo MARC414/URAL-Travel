@@ -136,6 +136,7 @@ import {
 } from "./utils/toolRoutes";
 import {
   BN_BREADCRUMB_LABELS,
+  ENGLISH_ONLY_BLOG_SLUGS,
   hasBengaliCounterpart,
   localizePublicSiteUrl,
   siteUrl,
@@ -1849,7 +1850,7 @@ export default function App() {
         description: seoDescription,
         inLanguage: pageLanguage,
         includeNumberOfItems: false,
-        items: localizedBlogs.map((p) => ({
+        items: (isBn ? localizedBlogs.filter((p) => !ENGLISH_ONLY_BLOG_SLUGS.includes(p.slug)) : localizedBlogs).map((p) => ({
           name: p.title,
           url: siteUrl(`/blog/${p.slug}`, lang),
           description: p.summary,

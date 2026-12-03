@@ -14,7 +14,7 @@ import { getBlogCoverImage } from "../src/utils/blogCoverImages";
 import { getBlogAeoSnippet50Words } from "../src/utils/blogSnippets";
 import { getRelatedBlogPosts } from "../src/utils/blogLinks";
 import { toIsoDate } from "../src/utils/schema";
-import { toBengaliPath } from "../src/utils/localeRoutes";
+import { toBengaliPath, ENGLISH_ONLY_BLOG_SLUGS } from "../src/utils/localeRoutes";
 import { AFFILIATE_LINKS, RADICAL_STORAGE_BLOG_PLACEMENTS, resolvePartnerUrl } from "../src/components/AffiliatePartners";
 import type { BlogPost } from "../src/types";
 
@@ -83,7 +83,10 @@ export function checkArticlePresentation(dist: string, check: Check): void {
     const localizedBlogs = getLocalizedBlogs(locale);
     for (const surface of ["static", "react"] as const) {
       const issues: string[] = [];
-      for (const canonical of BLOG_DATA) {
+      const slugsToCheck = locale === "bn"
+        ? BLOG_DATA.filter((p) => !ENGLISH_ONLY_BLOG_SLUGS.includes(p.slug))
+        : BLOG_DATA;
+      for (const canonical of slugsToCheck) {
         const post = localizedBlogs.find((entry) => entry.slug === canonical.slug)!;
         let html = "";
         try {
@@ -113,7 +116,8 @@ export function checkArticlePresentation(dist: string, check: Check): void {
         }
       }
       coverage[`${locale}:${surface}`] = issues;
-      check(issues.length === 0, `${locale} ${surface}: all ${BLOG_DATA.length} articles retain full headers, canonical dates, planning links, localized cards and unique section IDs [${issues.slice(0, 3).join("; ")}]`);
+      const postCount = locale === "bn" ? BLOG_DATA.length - ENGLISH_ONLY_BLOG_SLUGS.length : BLOG_DATA.length;
+      check(issues.length === 0, `${locale} ${surface}: all ${postCount} articles retain full headers, canonical dates, planning links, localized cards and unique section IDs [${issues.slice(0, 3).join("; ")}]`);
     }
   }
   check(luggageProblems.length === 0, `contextual luggage-storage actions render with localized copy and sponsored links on both surfaces [${luggageProblems.join(", ")}]`);

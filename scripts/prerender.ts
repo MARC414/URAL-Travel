@@ -176,6 +176,7 @@ import {
 } from "../src/data/bengaliContent";
 import {
   BN_BREADCRUMB_LABELS,
+  ENGLISH_ONLY_BLOG_SLUGS,
   hasBengaliCounterpart,
   localizePublicSiteUrl,
   siteUrl,
@@ -4821,11 +4822,13 @@ function buildBengaliRoutes(enRoutes: PrerenderRoute[]): PrerenderRoute[] {
           description: copy.description,
           inLanguage: "bn-BD",
           includeNumberOfItems: false,
-          items: sortBlogsNewestFirst(getLocalizedBlogs("bn"), BLOG_DATA).map((p) => ({
-            name: p.title,
-            url: siteUrl(`/blog/${p.slug}`, "bn"),
-            description: p.summary,
-          })),
+          items: sortBlogsNewestFirst(getLocalizedBlogs("bn"), BLOG_DATA)
+            .filter((p) => !ENGLISH_ONLY_BLOG_SLUGS.includes(p.slug))
+            .map((p) => ({
+              name: p.title,
+              url: siteUrl(`/blog/${p.slug}`, "bn"),
+              description: p.summary,
+            })),
         })
       );
     } else if (englishPath === "/tools") {
@@ -5766,7 +5769,12 @@ function generateSiteSearchIndex(enRoutes: PrerenderRoute[], bnRoutes: Prerender
   const bnByEnglishPath = new Map(
     bnRoutes.map((route) => [toEnglishBasePath(route.routePath), route])
   );
-  const entries: SiteSearchEntry[] = enRoutes.map((en) => {
+  const entries: SiteSearchEntry[] = enRoutes
+    .filter((en) => {
+      const p = toEnglishBasePath(en.routePath);
+      return !(p.startsWith("/blog/") && ENGLISH_ONLY_BLOG_SLUGS.includes(p.replace("/blog/", "")));
+    })
+    .map((en) => {
     const englishPath = toEnglishBasePath(en.routePath);
     const bn = bnByEnglishPath.get(englishPath);
     const aliases = SITE_SEARCH_ALIASES[englishPath];
