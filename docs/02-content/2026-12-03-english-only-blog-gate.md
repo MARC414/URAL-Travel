@@ -57,7 +57,7 @@ forgets the list, CI fails with the exact slug; the mirror can never drift silen
 
 | Suite | Catches | Would have caught |
 |---|---|---|
-| `test:bengali-script` | any letter in Bengali copy outside Bengali/Latin, in sources **and** built HTML; plus a Bengali article page carrying < 500 Bengali letters | #176's `Włączaئن arbetর;}`, `राजादامन्न` |
+| `test:bengali-script` | any letter in Bengali copy outside Bengali/Latin, across all of `src/`, all of `content/`, every built page **including JSON-LD**, and the string literals of every built JS chunk; plus a Bengali article page carrying < 500 Bengali letters | #176's `Włączaئن arbetর;}`, `राजादامन्न` |
 | `test:published-dates` | future `date`, JSON-LD `datePublished`/`dateModified`, sitemap `lastmod`, RSS `pubDate` | #176's live page dated 5 Dec while published 2 Dec |
 | `test:blog-locale-gate` | list/data drift, an English body on a `/bn/` URL, a page/hreflang/sitemap/hub/search state that disagrees with the data | #180's missing `pathBn` handling and 404 switcher risk |
 
@@ -66,8 +66,17 @@ are wired into `ci.yml` after `npm run build` (the CI-wiring check now reports 5
 
 ### 3. Two real defects fixed on the way
 
-- **Devanagari inside a Bengali article.** `content/blog/travelpayouts-…-travel-guide.md` had
+- **Devanagari inside a Bengali article.** `content/blog/travelpayouts-…-travel-guide.md` had It now reads `কিন্তু তবেই`.
   `কিন্তু तभी` twice; the shipped Bengali page carried it. Now `কিন্তু তবেই`.
+- **Twelve more corrupted Bengali strings, live in the client bundle.** Found by widening the guard
+  after the first version of it passed: `src/utils/bn-faq-schema.ts` (Cyrillic `т`/`е`, Hangul `어`/`여행`,
+  Japanese `オリジナル`, Urdu `ٹران্সফার`, Persian `نزدیک`, Spanish `localidad`) and
+  `src/components/AttractionDetailPage.tsx` (Kannada `ರ`, Devanagari `ल`, Hangul `립` inside
+  `স্ক립-দ্য-লাইন`). Every one renders on a Bengali page or in Bengali FAQ JSON-LD, and none appears in
+  prerendered HTML — they ship through lazily-loaded JS chunks, which is exactly why a guard reading
+  only `dist/**/*.html` with `<script>` stripped missed them. Repaired at word level (`স্ক립` → `স্কিপ`,
+  `গুপтур` → `গ্রুপ`, `পевyclueller- localidad` → `স্থানীয়`, `টু-ওও_return` → `রাউন্ড-ট্রিপ ফ্লাইট`,
+  `নزدیکের` → `নিকটস্থ`, `여행কারী` → `ভ্রমণকারী`, `ٹران্সফার` → `ট্রান্সফার`, and so on).
 - **A live page with a future date.** The Bangkok article was dated 5 December but published
   2 December, so its `<lastmod>` and `datePublished` were three days ahead of the crawl. Now dated
   2 December in both locales (`public/sitemap.xml`, `public/rss.xml` refreshed by the build).
@@ -110,6 +119,7 @@ still discoverable. Reverting the simulation returns the tree to 70 bilingual ar
 | Injected defect | Suite | Result |
 |---|---|---|
 | `तभी` back into a Bengali body | `test:bengali-script` | FAIL — `Bengali copy mixes scripts` |
+| `ٹران্সফার` back into the FAQ module, rebuilt | `test:bengali-script` | FAIL twice, independently — the `src/` pass and `built JS ships corrupted Bengali copy` |
 | A bilingual slug added to `ENGLISH_ONLY_BLOG_SLUGS` | `test:blog-locale-gate` | FAIL — `listed but has Bengali copy: uk-hajj-umrah-fraud-guide` |
 | `date: "December 20, 2026"` | `test:published-dates` | FAIL — `published articles carry future dates` |
 
@@ -150,3 +160,13 @@ AGENTS.md                                   one contract bullet in §2b
 content/blog/travelpayouts-….md             `कিন্তু तभी` → `কিন্তু তবেই`
 src/constants.ts, public/sitemap.xml, public/rss.xml   real publication date (2 Dec)
 ```
+
+## Known limit of the script guard
+
+It allows Latin by design, so it cannot see a *Latin* word spliced into a Bengali sentence
+(`আরামleben`, `touristদের`, `dual-currency`). Two such fragments were repaired by hand here
+(`আরামleben` → `আরামে`, `touristদের` → `পর্যটকদের`), but `src/utils/bn-faq-schema.ts` still reads like a
+machine dump in places — `শীর্ষ-হ্রাস গন্তব্য`, `USA ডলার`, `সরকারি GO`, `dual-currency Visa/Mastercard`.
+Those are editorial defects, not script defects, and they need a Bengali speaker: a guard that guesses
+at them would block legitimate product names (`Klook`, `eSIM`, `NOC`). Logged rather than silently
+declared fixed.
