@@ -247,7 +247,7 @@ const HOW_TO_CONFIGS: Record<string, BlogHowToConfig[]> = {
   "umrah-hajj-guide-bangladesh-nusuk-bdt-cost": [{
     idSuffix: "howto-diy-umrah-sequence",
     en: {
-      start: /^4\.\s*What should you do before paying/i,
+      start: /^4\.\s*Before paying, during application, after visa issue/i,
       end: /^5\.\s*How should you plan flights/i,
       name: "How to plan the visa application and permit sequence for DIY Umrah from Bangladesh",
       parseStep: englishNumberedStep,
@@ -396,6 +396,8 @@ function extractHowToSteps(
   for (const line of lines) {
     // These visible evidence/privacy notes are not an extra instruction or a continuation of the last step.
     if (getTravellerCheck(line)) continue;
+    // Skip the Umrah budget table marker placeholder - it renders as a semantic table component, not a HowTo step
+    if (line.trim() === "[[UMRAH_BUDGET_TABLE]]") continue;
     const parsed = parseStep(line);
     if (parsed) {
       finishStep();
