@@ -4824,10 +4824,10 @@ function buildBengaliRoutes(enRoutes: PrerenderRoute[]): PrerenderRoute[] {
           inLanguage: "bn-BD",
           includeNumberOfItems: false,
           items: sortBlogsNewestFirst(getLocalizedBlogs("bn"), BLOG_DATA).map((p) => ({
-            name: p.title,
-            url: siteUrl(`/blog/${p.slug}`, "bn"),
-            description: p.summary,
-          })),
+              name: p.title,
+              url: siteUrl(`/blog/${p.slug}`, "bn"),
+              description: p.summary,
+            })),
         })
       );
     } else if (englishPath === "/tools") {

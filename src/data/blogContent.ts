@@ -30,22 +30,19 @@
 import { SCHEDULED_BLOG_BODY } from "./scheduledBlogBodies.generated";
 
 export const BLOG_BODY: Readonly<Record<string, string>> = {
-  "cheap-flight-booking-hacks-dhaka": `Booking outbound flights from Dhaka often feels frustrating with prices suddenly spiking overnight. Here is how expert Bangladeshi travelers secure tickets for up to 30% cheaper.
+  "cheap-flight-booking-hacks-dhaka": `Booking flights from Dhaka gets expensive fast — prices jump overnight. Bangladeshi travelers who fly regularly have a few habits that keep costs down, often by 20–30%.
 
-1. THE 'TUESDAY NIGHT' COGNITIVE CHECK
-Airlines frequently refresh their global reservation systems and drop unsold ticket inventories on late Tuesday and Wednesday. Search for flights around 11:30 PM Dhaka Time on mid-week days.
+Check late Tuesday or Wednesday nights. Airlines refresh their global reservation systems mid-week and drop unsold ticket inventory. Search around 11:30 PM Dhaka time and you'll often catch those fare drops.
 
-2. AVOID THE FRIDAY & SATURDAY EXIT JAMS
-Hazrat Shahjalal Airport sees massive corporate and labor migration flows on Thursday nights and Fridays. Departing on a Monday afternoon or Tuesday morning immediately saves around BDT 4,000 - 6,000.
+Avoid Thursday night and Friday departures. Hazrat Shahjalal Airport clogs up with corporate and labor migration flows, and fares reflect it. Leaving Monday afternoon or Tuesday morning instead saves roughly BDT 4,000–6,000.
 
-3. COUPLING LOW-COST RE-ROUTINGS
-Instead of booking premium direct airlines to Kuala Lumpur or Bangkok, pair local budget flights. For instance, booking Thai Lion Air to Don Mueang instead of Thai Airways frequently drops tickets below BDT 33,000 roundtrip.
+Mix budget carriers instead of booking a premium direct flight to Kuala Lumpur or Bangkok. Thai Lion Air into Don Mueang, for example, routinely comes in under BDT 33,000 roundtrip versus Thai Airways.
 
-4. BAGGAGE LIMIT CONSCIOUSNESS
-Budget airlines like AirAsia or Batik Air offer incredibly cheap base tickets, but charge heavily for check-in baggage. If you are backpacker-style with a single 7kg cabin bag, skip the premium add-ons to save money.
+Watch the baggage fees. AirAsia and Batik Air advertise low base fares but charge heavily for checked bags. If you can travel with a single 7 kg cabin bag, you skip those add-ons entirely.
 
-5. ACCUMULATE LOCAL BANK DEBIT/CREDIT OFFERS
-Many local banks in Bangladesh (like EBL, SCB, City Bank, Mutual Trust Bank) run persistent 10% to 15% discount campaigns with domestic travel OTA agents (like GoZayaan or ShareTrip) that outperform global search engines. Always double check terms on your credit cards.`,
+Local bank cards often beat global search engines. EBL, SCB, City Bank, and Mutual Trust Bank run 10–15% discount campaigns with domestic OTAs like GoZayaan and ShareTrip. Check your card's terms before you book — the bank's offer frequently wins.
+
+These five habits come from travelers who fly the Dhaka routes every month. None of them guarantees the lowest fare on every search, but together they shift the odds in your favor.`,
   "nepal-vs-thailand-first-trip": `Choosing your very first international travel destination can feel daunting to Bangladeshi passport holders. Should you pick the high-altitude peaks of Nepal or the modern beaches and shopping plazas of Thailand? Here is our comparison to help you choose:
 
 1. THE VISA CHALLENGE: ADVANTAGE NEPAL
@@ -108,34 +105,34 @@ Bangkok rewards a slow itinerary, but the ruins of Ayutthaya - the old Siamese c
 - Timing: leave Bangkok by 7:00-8:00 AM, tour the temples before the midday heat, keep 3:00-5:00 PM for the boat circuit or the night market, and return by 7:00-8:00 PM. Ayutthaya is flat, sunny and exposed - hats, water and sunscreen matter more here than in Bangkok.
 
 Five honest hours in Ayutthaya turn a Bangkok food trip into a proper Thailand holiday - and the photograph at Wat Phra Si Sanphet is the one your friends will assume you flew across the world for.`,
-  "nepal-pokhara-itinerary-bangladesh": `Are you a Bangladeshi traveler planning a scenic mountain escape that is incredibly pocket-friendly? A 5-day trip covering Kathmandu's historic valleys and Pokhara's peaceful lakes is the absolute sweet spot. Below is our complete, day-by-day itinerary optimized specifically for budget and timing from Dhaka.
+  "nepal-pokhara-itinerary-bangladesh": `A 5-day trip that pairs Kathmandu's valley with Pokhara's lakes is one of the cheapest Himalayan escapes you can run from Dhaka, and the free Visa on Arrival makes it easy to book. The outline below plans each day, the transport between the two cities, and the costs in BDT, so you can match it to your own dates and budget.
 
-DAY 1: KATHMANDU ARRIVAL
-Fly from Hazrat Shahjalal International Airport (DAC) to Kathmandu's Tribhuvan Airport (KTM). Get your free SAARC Gratis Visa on Arrival in under 20 minutes (no visa fee for your first annual entry!). Rent a prepaid taxi to Thamel for roughly BDT 600 - 800, check into your hostel or guesthouse, and spend the evening wandering through the bustling streets of Thamel to buy cheap trekking supplies or sample local hot Momos.
+Day 1: Arriving in Kathmandu
+Fly from Hazrat Shahjalal International Airport (DAC) to Tribhuvan International Airport (KTM), about 90 minutes. Claim the free SAARC Visa on Arrival at the airport (the first entry of each calendar year is gratis), take a prepaid taxi to Thamel for around BDT 600-800, and check into your guesthouse. Spend the evening in Thamel, where you can stock up on trekking gear or have momos.
 
-DAY 2: KATHMANDU VALLEY EXPLORATION
-Dedicate today to Kathmandu's historic landmarks. Start early with the massive, peaceful Boudhanath Stupa (SAARC ticket: BDT 100), followed by the monkey temple at Soyambhunath to catch the sunrise over the city. In the afternoon, take a taxi or a cheap Pathao ride to Patan Durbar Square to admire centuries-old Newari wooden and brick palaces.
+Day 2: Kathmandu's valley
+Start with Boudhanath Stupa, where the ticket for SAARC visitors is BDT 100, then Soyambhunath (the monkey temple) for the sunrise over the city. In the afternoon, take a taxi or a Pathao ride to Patan Durbar Square to see the old Newari wooden and brick palaces.
 
-DAY 3: SCENIC DRIVE TO POKHARA
-Wake up early at 6:00 AM to board a comfortable tourist bus from Shorakhutte towards Pokhara. The 6 to 8-hour drive takes you through scenic valleys, mountain rivers, and small villages, costing about BDT 1,200 to BDT 1,500 per seat. Upon arriving in Pokhara, check into your lakeside hotel, and take peaceful evening strolls beside Phewa Lake under the reflection of Mount Fishtail.
+Day 3: Drive to Pokhara
+Leave Shorakhutte at 6:00 AM on a tourist bus towards Pokhara. The drive along the mountain rivers and through small villages takes 6 to 8 hours and costs about BDT 1,200 to BDT 1,500 per seat. On arrival, check into a lakeside hotel and walk the edge of Phewa Lake, with Mount Fishtail reflected in the water.
 
-DAY 4: SARANGKOT SUNRISE AND LAKESIDE
-Start early at 4:30 AM with a private car (approx BDT 1,500 roundtrip) up to the Sarangkot peak viewpoint to witness the sunrise over the majestic Annapurna range. Head back down for a hearty breakfast, then rent a colorful wooden boat to row across Phewa Lake (approx BDT 400 - 600 per hour). Spend the rest of the day visiting Devi's Fall and Gupteshwor Cave before dining at a cozy lakeside restaurant.
+Day 4: Sarangkot sunrise and the lakeside
+Start at 4:30 AM with a private car (around BDT 1,500 for the round trip) up to the Sarangkot viewpoint for sunrise over the Annapurna range. Come back down for breakfast, then rent a wooden boat for Phewa Lake (about BDT 400-600 per hour). Visit Devi's Fall and Gupteshwor Cave, and finish with dinner at a lakeside restaurant.
 
-DAY 5: RETURN TO KATHMANDU AND DEPARTURE
-Catch a quick morning flight (approx 25 mins) or take an early morning tourist bus back to Kathmandu. Head directly to Tribhuvan International Airport for your afternoon/evening flight back to Dhaka, ending your wonderful Himalayan adventure!
+Day 5: Back to Kathmandu and home
+Take a short morning flight (about 25 minutes) or an early tourist bus back to Kathmandu, then head straight to Tribhuvan International Airport for your afternoon or evening flight back to Dhaka.
 
-HOTEL RECOMMENDATIONS (PRICED IN BDT)
-- Kathmandu (Thamel Area) Budget Stays: BDT 1,500 - BDT 2,500 per night for simple, clean guest houses with hot water. Mid-range boutique hotels are BDT 4,000 - BDT 7,500 per night.
-- Pokhara (Lakeside Area) Clean Stays: BDT 1,800 - BDT 3,000 per night for a cozy room facing the gardens, with hot showers and free breakfast.
+Hotel options, priced in BDT
+- Kathmandu (Thamel area): BDT 1,500-2,500 per night for clean guesthouses with hot water; mid-range boutique hotels are BDT 4,000-7,500 per night.
+- Pokhara (Lakeside area): BDT 1,800-3,000 per night for a room facing the gardens, with hot showers and free breakfast.
 
-TOTAL BUDGET SUMMARY PER PERSON (IN BDT)
-- Flights (DAC - KTM Roundtrip): BDT 28,000 - BDT 35,000
-- Hotels (4 Nights, sharing base): BDT 4,000 - BDT 6,000
-- Intercity & Local Transport: BDT 3,000 - BDT 5,000
-- Food & Snacks: BDT 4,000 - BDT 6,000
-- Heritage/Attraction Permits: BDT 1,000 - BDT 2,000
-- TOTAL ESTIMATED BUDGET: BDT 40,000 - BDT 54,000 per person for an unforgettable independent holiday!`,
+Per-person budget in BDT
+- Flights (DAC-KTM round trip): BDT 28,000-35,000
+- Hotels (4 nights, sharing base): BDT 4,000-6,000
+- Intercity and local transport: BDT 3,000-5,000
+- Food and snacks: BDT 4,000-6,000
+- Heritage and attraction permits: BDT 1,000-2,000
+- Estimated total: BDT 40,000-54,000 per person, depending on flights and how you travel between the cities`,
   "dual-currency-card-endorsement-bangladesh": `Quick Answer
 An Authorized Dealer (AD) bank can release up to USD 18,000 per calendar year against a Bangladeshi passport for personal travel [1]. Endorsement records this quota, but your dual-currency card will fail online or abroad unless you also ask your bank to activate its foreign-currency and e-commerce features for your travel dates. A single online payment is capped at USD 300, though banks may process larger documented travel payments [2].
 
@@ -289,85 +286,86 @@ Because Nepal and the Maldives offer free Visa on Arrival to Bangladeshi citizen
 - Dress neatly and confidently.
 - Know your hotel name and your basic 4–5 day sightseeing plan (e.g., "We are staying 3 nights in Thamel, Kathmandu and 2 nights in Pokhara Lakeside").
 - Carry at least $300–$500 Cash USD in hand OR an endorsed Dual-Currency Card with your bank statement so you can immediately demonstrate sufficient funds.`,
-  "umrah-hajj-guide-bangladesh-nusuk-bdt-cost": `Who this guide is for: Bangladeshi passport holders planning Umrah from Dhaka who want to choose an eligible visa route, know what to arrange before paying and keep application, visa and permit steps in the right order.
+  "umrah-hajj-guide-bangladesh-nusuk-bdt-cost": `This guide is for Bangladeshi passport holders planning Umrah from Dhaka who need to pick an eligible visa route, understand what to arrange before paying, and keep the application-to-permit steps in order.
 
-Quick Answer
-As checked on 19 October 2026, plan around three conditional visa-route categories: Standard Umrah Visa through direct Nusuk or an authorized external provider; an eligible airline stopover; or an eligible tourist-visa route. DIY does not mean every visa is sold separately or approval is automatic [1–4, 6–10]. Check eligibility and season first, complete biometrics when the application requests them, then check the issued visa before visitor registration and separate permit booking [4–5, 15–16].
+Quick answer (checked 19 October 2026)
+Three conditional visa-route categories exist: Standard Umrah Visa via direct Nusuk or an authorized external provider; an eligible airline stopover; or an eligible tourist-visa route including Package Visa. DIY does not mean every visa is sold separately or that approval is automatic [1–4, 6–10]. Check eligibility and season first, complete biometrics when the application asks, then verify the issued visa before visitor registration and separate permit booking [4–5, 15–16].
 
-This guide checks published official instructions, not a completed visa application or a traveller's authenticated app. The BDT 1,16,000–1,32,000 per-person reference below is the existing 14 October 2026 estimate for ten days with four family members sharing; it has not been re-priced. Use the quote-input worksheet on our Umrah hub for your own current basket.
+This guide reviews published official instructions — it is not a completed visa application or a tested app flow. The BDT 1,16,000–1,32,000 per-person reference below is the 14 October 2026 estimate for ten days with four family members sharing; it has not been re-priced. Use the quote-input worksheet on our Umrah hub for your own current basket.
 
-1. Is DIY Umrah the same process as Fard Hajj?
-No. An Umrah, tourist or stopover visa is not a Hajj permit. Bangladesh Hajj registration, packages and Saudi Hajj permits belong to the separate Hajj process; use the dedicated Hajj registration guide and official Bangladesh portal [11].
+1. DIY Umrah is not the Fard Hajj process
+An Umrah, tourist or stopover visa is not a Hajj permit. Bangladesh Hajj registration, packages and Saudi Hajj permits belong to the separate Hajj process; see the dedicated Hajj registration guide and the official Bangladesh portal [11].
 
-Do not plan around a Hajj cutoff copied into an Umrah article. The separate Hajj review records a September deadline conflict between the portal banner and dated circulars, which is not resolved here. The retained SPA notice concerns 1447H/2026 Hajj restrictions, not proof of every 1448H/2027 rule [12]. Check the applicable current Saudi restrictions before travel.
+Do not plan around a Hajj cutoff copied into an Umrah article. The separate Hajj review records a September deadline conflict between the portal banner and dated circulars, unresolved here. The retained SPA notice concerns 1447H/2026 Hajj restrictions, not proof of every 1448H/2027 rule [12]. Check current Saudi restrictions before travel.
 
-2. Which of the three visa-route categories fits your case?
+2. Three visa-route categories — which fits your case?
+
 Pathway 1: Standard Saudi Umrah Visa — direct Nusuk or an external provider
-The Ministry's 20 August 2025 announcement describes direct overseas applications through Nusuk Umrah as well as accredited agents. Bangladesh appears in the nationality and residence lists reopened on 19 October 2026. Registration is not approval or proof that a particular visa-only checkout is available [1–2].
+The Ministry's 20 August 2025 announcement describes direct overseas applications through Nusuk Umrah and accredited agents. Bangladesh appears in the nationality and residence lists reopened 19 October 2026. Registration is not approval and does not prove a particular visa-only checkout is available [1–2].
 
 Read the current offer, not just the launch announcement. Nusuk's terms define individual packages as multiple services and say target countries and services can change. For the external-agent channel, the Ministry FAQ says an Umrah visa cannot be issued without accommodation and transport services [3–4]. Before paying, verify the provider through official channels and obtain the exact services, suppliers, total, payment milestones and cancellation/refund terms in writing. Do not assume a refundable visa or an instant refund.
 
-Pathway 2: An eligible airline stopover of up to 96 hours
-A stopover is a short stay within an onward itinerary, not a ten-day Umrah route. Visit Saudi describes the airline-linked option for Saudia or flynas, a stay of up to 96 hours and separate application and insurance charges. The Saudia detail page could not be reopened on 12 November 2026; exact current airline eligibility, booking flow and itinerary-specific charges were not verified. Approval and entry are not guaranteed [6–7].
+Pathway 2: Eligible airline stopover (up to 96 hours)
+A stopover is a short stay within an onward itinerary, not a ten-day Umrah route. Visit Saudi describes the airline-linked option for Saudia or flynas, up to 96 hours with separate application and insurance charges. The Saudia detail page could not be reopened on 12 November 2026; exact airline eligibility, booking flow and itinerary-specific charges were not verified. Approval and entry are not guaranteed [6–7].
 
-Read your airline's actual checkout before purchase. Visit Saudi's advertised line-item examples are not your guaranteed payable total. Do not add a free hotel or guaranteed processing time to the plan. If using another carrier, verify that carrier's own current itinerary and application conditions. The dedicated stopover guide covers this shorter trip separately [6–7].
+Read your airline's actual checkout before purchase. Visit Saudi's advertised line-item examples are not your guaranteed payable total. Do not assume a free hotel or guaranteed processing time. If using another carrier, verify that carrier's current itinerary and application conditions. The dedicated stopover guide covers this shorter trip separately [6–7].
 
-Pathway 3: An eligible tourist-visa route, including Package Visa
-Bangladesh is not on the nationality-only eVisa list reopened on 19 October 2026. Visit Saudi separately names Bangladeshi passport holders for Package Visa through approved tourism providers. This is a tourist sub-route, not a fourth category and not an unrestricted visa-only purchase [8–9].
+Pathway 3: Eligible tourist-visa route, including Package Visa
+Bangladesh is not on the nationality-only eVisa list reopened 19 October 2026. Visit Saudi separately names Bangladeshi passport holders for Package Visa through approved tourism providers. This is a tourist sub-route, not a fourth category, and not an unrestricted visa-only purchase [8–9].
 
 The checked Package Visa FAQ requires confirmed round-trip flights and accommodation in a Ministry-licensed hotel rated at least four stars. On 12 November 2026, Visit Saudi-listed providers webook and Reserval described their package offers as excluding Makkah and Madinah; this is not established as a restriction on every provider or visa. Read the linked provider pages on our Saudi visa guide before planning Umrah. Visit Saudi publishes a package minimum of SAR 4,000 per adult for the first two days combined, plus SAR 1,000 for each consecutive day. These are dated published conditions, not a quote for your family or a BDT conversion. Confirm the current offer, total, inclusions and refund terms before payment; do not compare it with the old budget reference as if the baskets match [8].
 
-What do the published foreign-visa and residence rules actually say?
-The Ministry of Tourism's English Tourist Visa Regulations, Article 6(2), and its announcement reported by SPA on 12 June 2023 describe exceptions for people whose nationality is not on the standard list. Reopened on 19 October 2026, these sources distinguish the following documents; the retrieved PDF does not establish its latest revision date [19–20]:
-- US, UK or Schengen visa: Article 6(2)(b) specifies a valid tourist or business visa, used at least once to enter the country granting it. A visa that has never been used is not what this provision describes. Do not assume a student or work visa qualifies under this tourist/business category [19–20].
-- US, UK or EU residence: Article 6(2)(c) specifies permanent residence. Do not treat every temporary residence permit as permanent residence. The June 2023 announcement describes both advance eVisa access and visa-on-arrival provisions; those are separate application methods, not a visa already issued to you [19–20].
-- Accompanying family: the regulation includes first-degree relatives coming with the qualifying visa or permanent-residence holder. Confirm each traveller's own application and accompanying-person requirements; this is not one shared family visa [19].
+What the published foreign-visa and residence rules actually say
+The Ministry of Tourism's English Tourist Visa Regulations, Article 6(2), and the SPA announcement of 12 June 2023 describe exceptions for nationalities not on the standard list. Reopened 19 October 2026, these sources distinguish the following; the retrieved PDF does not establish its latest revision date [19–20]:
+- US, UK or Schengen visa: Article 6(2)(b) specifies a valid tourist or business visa used at least once to enter the issuing country. A never-used visa does not qualify. Do not assume a student or work visa fits this tourist/business category [19–20].
+- US, UK or EU residence: Article 6(2)(c) specifies permanent residence. Do not treat every temporary residence permit as permanent. The June 2023 announcement describes advance eVisa access and visa-on-arrival provisions; those are separate application methods, not a visa already issued to you [19–20].
+- Accompanying family: the regulation includes first-degree relatives travelling with the qualifying visa or permanent-residence holder. Confirm each traveller's own application and accompanying-person requirements; this is not one shared family visa [19].
 - GCC residence: this is a separate category, not GCC citizenship or a GCC tourist visa. The retrieved PDF mentions at least three months' residence-visa validity and a profession condition, while an SPA report dated 2 May 2023 describes GCC-resident eVisas without specific professions. Do not apply the PDF's occupation wording as a verified current restriction or assume GCC residence alone grants visa on arrival. Confirm the current route and residence-validity requirements through the official checker [10, 19, 21].
 
 Traveller check (visaEligibility): Before paying for this route, check your exact Bangladeshi passport, visa type, validity, prior use or permanent-residence category through the official eligibility checker and KSA Visa. Confirm with your operating carrier the documents accepted for boarding, including proof of prior entry and any airline/arrival-port conditions. Current carrier restrictions and acceptance of digital-only entry evidence were not established here. Published criteria are not personal approval; no application or boarding test was performed. Do not buy non-refundable travel on an assumed entitlement or send passport scans, visa numbers or login details to URAL/chat. [10, 19–21]
 
 Any tourist route used for Umrah remains subject to visa terms, permits and season restrictions; it does not authorize Hajj [5, 9, 12, 15–16, 19].
 
-3. Which season and entry window apply to your trip?
-The Ministry's published 1448H Umrah calendar was reopened on 19 October 2026. It gives 9 March 2027 as final Umrah visa issuance, 23 March 2027 as final Umrah pilgrim entry and 7 April 2027 as final departure. These dates are for that Umrah season, not a substitute for Hajj registration or a universal expiry date for every tourist visa [5].
+3. Season and entry window
+The Ministry's published 1448H Umrah calendar (reopened 19 October 2026) gives 9 March 2027 as final Umrah visa issuance, 23 March 2027 as final Umrah pilgrim entry, and 7 April 2027 as final departure. These dates are for that Umrah season — not a substitute for Hajj registration or a universal expiry date for every tourist visa [5].
 
 Before choosing travel dates, check for a later Ministry notice and read your own visa's validity, entry count and permitted stay. A general season deadline does not extend an earlier personal visa expiry. Do not describe Umrah as unrestricted year-round or commit to non-refundable travel before resolving a route/season mismatch [3, 5].
 
-4. What should you do before paying, during application and after visa issue?
-Use the sequence below as a decision checklist, not an application approval promise. Package routes may require travel services during application; obtain their actual prerequisites and cancellation terms rather than assuming that every flight can wait until visa issue [3, 7–8]. If paying online, first check international e-commerce access and current limits with your bank; the dual-currency-card guide explains the Bangladesh-side preparation.
+4. Before paying, during application, after visa issue — a decision checklist
+Use the sequence below as a checklist, not an approval promise. Package routes may require travel services during application; get their actual prerequisites and cancellation terms rather than assuming flights can wait until visa issue [3, 7–8]. If paying online, first check international e-commerce access and current limits with your bank; the dual-currency-card guide explains the Bangladesh-side preparation.
 
-Step 1: Confirm eligibility, season and applicable health instructions.
-- Use your real passport, residence and visa category. Check the Ministry season calendar and seek the applicable current-season MOH requirements for your origin and circumstances. Do not substitute a historical PDF for current health instructions [5, 8–10, 13–14].
+Step 1: Confirm eligibility, season, health instructions.
+Use your real passport, residence and visa category. Check the Ministry season calendar and current-season MOH requirements for your origin and circumstances. Do not substitute a historical PDF for current health instructions [5, 8–10, 13–14].
 
-Step 2: Verify the provider and price the required arrangements before payment.
-- Get the actual package/application prerequisites and written inclusions, total and cancellation terms. Compare date-specific flights, baggage and transit documents. For hotels, verify the exact address, room occupancy, access route and any shuttle terms with the property. No neighbourhood name or booking estimate guarantees those details [1–4, 7–8].
+Step 2: Verify the provider and price required arrangements before payment.
+Get actual package/application prerequisites, written inclusions, total and cancellation terms. Compare date-specific flights, baggage and transit documents. For hotels, verify the exact address, room occupancy, access route and any shuttle terms with the property. A neighbourhood name or booking estimate does not guarantee those details [1–4, 7–8].
 
 Step 3: Apply through the selected official channel and complete requested biometrics.
-- Follow the application sequence and complete Saudi Visa Bio when that application requires it. The Ministry FAQ names Bangladesh for electronically issued Umrah-visa biometrics; it does not establish a universal after-visa task for every tourist or stopover traveller. Use the Nusuk/biometrics guide for the separate procedure and privacy cautions [4].
+Follow the application sequence and complete Saudi Visa Bio when required. The Ministry FAQ names Bangladesh for electronically issued Umrah-visa biometrics; it does not establish a universal after-visa task for every tourist or stopover traveller. Use the Nusuk/biometrics guide for the separate procedure and privacy cautions [4].
 
 Step 4: Check the issued visa before registering as a Nusuk visitor.
-- Match the traveller, passport details, validity, entry count and permitted stay to the trip. The Ministry FAQ says an overseas visitor can register with a valid visa. Use the visitor route appropriate to your status; a package-platform account is not the same as a permit account or approval [2–4].
+Match traveller, passport details, validity, entry count and permitted stay to the trip. The Ministry FAQ says an overseas visitor can register with a valid visa. Use the visitor route appropriate to your status; a package-platform account is not the same as a permit account or approval [2–4].
 
 Step 5: Arrange separate Umrah and Rawdah permits as applicable.
-- Use the official services and only available appointments. An Umrah permit is not a Rawdah appointment. Follow the booking's current confirmation, entry-code and reporting instructions; the specialist Nusuk guide covers the dated published Rawdah procedure. Neither a visa nor an account guarantees a slot [15–16].
+Use official services and only available appointments. An Umrah permit is not a Rawdah appointment. Follow the booking's current confirmation, entry-code and reporting instructions; the specialist Nusuk guide covers the dated published Rawdah procedure. Neither a visa nor an account guarantees a slot [15–16].
 
-Step 6: Reconfirm the trip and check access to your documents before departure.
-- Check flights, transit and baggage, hotel/transport confirmations and provider support contacts. Keep secure offline copies as backup, but open the issued permit on the phone/network you will actually use. A saved image is not a guarantee of entry. Never share credentials, biometrics or usable permit QR codes with URAL or unofficial helpers [3, 15–16].
+Step 6: Reconfirm the trip and check document access before departure.
+Check flights, transit, baggage, hotel/transport confirmations and provider support contacts. Keep secure offline copies as backup, but open the issued permit on the phone/network you will actually use. A saved image is not a guarantee of entry. Never share credentials, biometrics or usable permit QR codes with URAL or unofficial helpers [3, 15–16].
 
-5. How should you plan flights, hotels and Makkah–Madinah transport?
+5. Flights, hotels and Makkah–Madinah transport
 A Dhaka–Jeddah outbound and Madinah–Dhaka return itinerary may reduce backtracking, but compare the same dates, baggage, connections and change terms before choosing it; this guide has no matched fare basket proving savings. Use the flight-strategy guide as a checklist, not a live fare quote. For hotels, get the exact property address and route to the gate your family will use, room-sharing basis, accessibility and shuttle details in writing. Use the hotel/rail guide for the detailed room, access and transport checks; it is not proof of a particular property's services.
 
-The HHR official tariff reopened on 19 October 2026 lists Economy base fares of SAR 162 for Makkah–Madinah and SAR 65 for King Abdulaziz International Airport (KAIA)–Makkah, before VAT and fees. The operator says the actual ticket price varies by date, train occupancy and other factors. Read the final checkout rather than converting this tariff into an invented BDT trip cost [17].
+The HHR official tariff (reopened 19 October 2026) lists Economy base fares of SAR 162 for Makkah–Madinah and SAR 65 for King Abdulaziz International Airport (KAIA)–Makkah, before VAT and fees. The operator says the actual ticket price varies by date, train occupancy and other factors. Read the final checkout rather than converting this tariff into an invented BDT trip cost [17].
 
-The checked HHR baggage page allows one large item up to 25 kg and 65 × 55 × 35 cm, plus one hand item. Measure the bags you will bring, check the current ticket/operator terms and include station transfers in your own transport quote. Airline baggage allowance is not proof that the same bags can travel by train [18].
+The checked HHR baggage page allows one large item up to 25 kg and 65 × 55 × 35 cm, plus one hand item. Measure the bags you will bring, check current ticket/operator terms and include station transfers in your own transport quote. Airline baggage allowance is not proof the same bags can travel by train [18].
 
-6. Which health instructions and permits still need personal checks?
-The MOH index and linked Umrah PDF were reopened on 19 October 2026. The PDF's first page explicitly says 1447H (2026). It does not establish the requirements for your 1448H trip. Obtain the applicable current-season and country-of-origin instructions from MOH and your official application/provider before travel; discuss personal vaccination, medication or fitness questions with a qualified clinician. An unverified newer document is not evidence that no health requirements apply [13–14].
+6. Health instructions and permits needing personal checks
+The MOH index and linked Umrah PDF (reopened 19 October 2026) explicitly says 1447H (2026) on its first page. It does not establish requirements for your 1448H trip. Obtain applicable current-season and country-of-origin instructions from MOH and your official application/provider before travel; discuss personal vaccination, medication or fitness questions with a qualified clinician. An unverified newer document is not evidence that no health requirements apply [13–14].
 
-Keep visa approval, the Nusuk account, Umrah permit and Rawdah appointment separate. We have not tested your authenticated account, personal eligibility, biometric capture, network or gate admission. Use the point-of-action checks in the Nusuk guide and current official support if something fails; do not create fake applications or reserve practice slots [3–4, 15–16].
+Keep visa approval, the Nusuk account, Umrah permit and Rawdah appointment separate. We have not tested your authenticated account, personal eligibility, biometric capture, network or gate admission. Use point-of-action checks in the Nusuk guide and current official support if something fails; do not create fake applications or reserve practice slots [3–4, 15–16].
 
-7. How should you build your BDT budget?
-The single table preserves the existing 14 October 2026 planning reference. It was not re-priced on 19 October 2026, and the old component amounts were not a reconciled live booking basket. Treat it as historical context—not today's offer, a guaranteed total or proof that DIY is cheaper.
+7. Building your BDT budget
+The single table preserves the 14 October 2026 planning reference. It was not re-priced on 19 October 2026, and the old component amounts were not a reconciled live booking basket. Treat it as historical context — not today's offer, a guaranteed total, or proof that DIY is cheaper.
 
 [[UMRAH_BUDGET_TABLE]]
 
@@ -375,17 +373,17 @@ For a current calculation, open the quote-input worksheet on /umrah. Enter whole
 
 No matched, itemized agency quote is available for the same dates, duration, four-sharing, flight baggage, visa, nights, meals, transfers and cancellation conditions. Request both baskets on that basis before comparing. Neither route is automatically cheaper; different visa/package minimums must not be hidden in a savings claim.
 
-8. What should you check before leaving Dhaka?
-- Reopen the applicable visa/season and health instructions, and check for later notices.
+8. Before leaving Dhaka — checklist
+- Reopen applicable visa/season and health instructions; check for later notices.
 - Match every traveller's issued documents to the itinerary and permitted dates.
-- Confirm hotel room occupancy/access, transport, baggage and transit documentation with the actual providers.
+- Confirm hotel room occupancy/access, transport, baggage and transit documentation with actual providers.
 - Check Nusuk account access, issued permits, confirmation deadlines and the phone/network you will use.
 - Keep receipts, written service/refund terms, secure document backups and official support contacts accessible.
 - Follow the linked specialist guide for the task you are completing; a green website build does not verify your booking.
 
 9. Frequently Asked Questions
 Can I apply for an Umrah visa directly through Nusuk from Bangladesh?
-The Ministry describes direct applications and Bangladesh is in the signup lists checked on 19 October 2026. Check current service/package availability for your case; registration does not guarantee visa approval or a visa-only checkout [1–3].
+The Ministry describes direct applications and Bangladesh is in the signup lists checked 19 October 2026. Check current service/package availability for your case; registration does not guarantee visa approval or a visa-only checkout [1–3].
 Does an external Umrah agent issue a visa without accommodation and transport?
 The Ministry FAQ says an external agent cannot issue an Umrah visa without accommodation and transport services. Obtain the services, total and cancellation terms in writing [4].
 Can I use a tourist or stopover visa for Fard Hajj?

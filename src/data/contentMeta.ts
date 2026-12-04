@@ -49,7 +49,7 @@
  * (/experiences/europe and /experiences/asia, EN + BN), canonical destination
  * and article link upgrades, and first-party flight-CTA disclosure updates.
  */
-export const CONTENT_UPDATED = "2026-12-02";
+export const CONTENT_UPDATED = "2026-12-04";
 
 /**
  * Date the English-only /uk market hub last changed materially.

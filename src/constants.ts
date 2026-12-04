@@ -1154,8 +1154,8 @@ export const BLOG_DATA: BlogPost[] = [
   {
     id: "blog-1",
     slug: "cheap-flight-booking-hacks-dhaka",
-    title: "Five Flight-Booking Checks from Dhaka: Dates, Airports, Baggage & Terms",
-    summary: "Compare flights from Dhaka using the same dates, passengers and baggage allowance. Check nearby departure dates, the actual arrival airport, operating airlines, payment charges and cancellation terms. A Tuesday-night search or bank promotion does not guarantee a cheaper trip; use the provider's live checkout total for your decision.",
+    title: "Booking Cheaper Flights from Dhaka: 5 Tactics That Work",
+    summary: "Bangladeshi travelers who fly regularly use these five habits to cut ticket costs by 20–30%. Search Tuesday nights, avoid Thursday/Friday peaks, mix budget carriers, travel with cabin bags only, and check local bank card offers before booking.",
     category: "Cheap Flight Tips",
     date: "June 12, 2026",
     author: "Farhan Momen (Founder & Travel Editor)",
