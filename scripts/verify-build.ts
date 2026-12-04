@@ -5436,7 +5436,12 @@ check(
     : "publication-date parser must recognize English and Bengali display dates and reject unknown formats"
 );
 const newestFirstBlogs = sortBlogsNewestFirst(BLOG_DATA);
-const newestFirstBengaliBlogs = sortBlogsNewestFirst(getLocalizedBlogs("bn"), BLOG_DATA);
+// English-only blogs have no Bengali page, so they are excluded from the BN ordering
+// (getLocalizedBlogs still returns their English fallback records).
+const newestFirstBengaliBlogs = sortBlogsNewestFirst(
+  getLocalizedBlogs("bn").filter((post) => !ENGLISH_ONLY_BLOG_SLUGS.includes(post.slug)),
+  BLOG_DATA,
+);
 const expectedNewestFirstSlugs = newestFirstBlogs.map((post) => post.slug);
 const expectedBengaliNewestFirstSlugs = newestFirstBengaliBlogs.map((post) => post.slug);
 const publishedDatesAreValidAndDescending = newestFirstBlogs.every((post, index, posts) => {
@@ -5448,8 +5453,8 @@ const publishedDatesAreValidAndDescending = newestFirstBlogs.every((post, index,
 });
 const localeBlogOrderingMatches =
   expectedNewestFirstSlugs.length === BLOG_DATA.length &&
-  expectedNewestFirstSlugs.every((slug, index) => expectedBengaliNewestFirstSlugs[index] === slug) &&
-  // English-only blogs are excluded from BN ordering but must stay aligned after removal
+  // The BN directory has no English-only posts, so it must equal the EN
+  // newest-first order with those slugs removed.
   expectedNewestFirstSlugs.filter((s) => !ENGLISH_ONLY_BLOG_SLUGS.includes(s)).join("|") ===
     expectedBengaliNewestFirstSlugs.join("|");
 const schemaNewestFirstSlugs = Array.isArray(blogHubItems)

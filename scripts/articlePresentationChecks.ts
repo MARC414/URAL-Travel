@@ -60,7 +60,9 @@ function presentationProblems(html: string, post: BlogPost, canonical: BlogPost,
   const related = anchors(section(html, "related-travel-guides")).filter((link) => link.attributes.includes("data-related-article="));
   // Expected selection comes from the canonical scorer, independent of the new adapter.
   const expected = getRelatedBlogPosts(canonical, BLOG_DATA, 3);
-  const expectedPaths = expected.map((entry) => `${locale === "bn" ? "/bn" : ""}/blog/${entry.slug}`);
+  // The card component renders articleLinkHref, which only prefixes /bn when a
+  // Bengali counterpart exists, so English-only related posts keep their English URL.
+  const expectedPaths = expected.map((entry) => articleLinkHref(`/blog/${entry.slug}`, locale));
   if (!equal(related.map((link) => link.href), expectedPaths)) problems.push("ordered recommendations differ from canonical selection");
   const localized = getLocalizedBlogs(locale);
   for (const [index, candidate] of expected.entries()) {
