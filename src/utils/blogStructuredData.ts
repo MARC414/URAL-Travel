@@ -248,7 +248,7 @@ const HOW_TO_CONFIGS: Record<string, BlogHowToConfig[]> = {
     idSuffix: "howto-diy-umrah-sequence",
     en: {
       start: /^4\.\s*Before paying, during application, after visa issue/i,
-      end: /^5\.\s*How should you plan flights/i,
+      end: /^5\.\s*Flights, hotels and Makkah–Madinah transport/i,
       name: "How to plan the visa application and permit sequence for DIY Umrah from Bangladesh",
       parseStep: englishNumberedStep,
     },

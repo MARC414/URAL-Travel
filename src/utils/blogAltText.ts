@@ -221,11 +221,6 @@ export const CURATED_BLOG_SCENES: Readonly<
   "dhaka-kolkata-train-bus-benapole-border-bdt-cost-guide": {
     en: "Families with suitcases walking beside a green and yellow cross-border train at the Benapole–Petrapole land border station",
     bn: "বেনাপোল–পেট্রাপোল স্থলসীমান্ত স্টেশনে সবুজ-হলুদ আন্তঃসীমান্ত ট্রেনের পাশ দিয়ে ট্রলি হাতে হেঁটে যাওয়া পরিবারগুলো",
-  },
-
-  "bangkok-day-trips-attractions-bangladesh-guide": {
-    en: "Wat Arun and the Chao Phraya riverfront in Bangkok",
-    bn: "বাংককের চাঁো ফ্রায়া নদী ও ওয়াট অরুণ মন্দির",
   },};
 
 /**
