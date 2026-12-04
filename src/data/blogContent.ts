@@ -105,34 +105,34 @@ Bangkok rewards a slow itinerary, but the ruins of Ayutthaya - the old Siamese c
 - Timing: leave Bangkok by 7:00-8:00 AM, tour the temples before the midday heat, keep 3:00-5:00 PM for the boat circuit or the night market, and return by 7:00-8:00 PM. Ayutthaya is flat, sunny and exposed - hats, water and sunscreen matter more here than in Bangkok.
 
 Five honest hours in Ayutthaya turn a Bangkok food trip into a proper Thailand holiday - and the photograph at Wat Phra Si Sanphet is the one your friends will assume you flew across the world for.`,
-  "nepal-pokhara-itinerary-bangladesh": `Are you a Bangladeshi traveler planning a scenic mountain escape that is incredibly pocket-friendly? A 5-day trip covering Kathmandu's historic valleys and Pokhara's peaceful lakes is the absolute sweet spot. Below is our complete, day-by-day itinerary optimized specifically for budget and timing from Dhaka.
+  "nepal-pokhara-itinerary-bangladesh": `A 5-day trip that pairs Kathmandu's valley with Pokhara's lakes is one of the cheapest Himalayan escapes you can run from Dhaka, and the free Visa on Arrival makes it easy to book. The outline below plans each day, the transport between the two cities, and the costs in BDT, so you can match it to your own dates and budget.
 
-DAY 1: KATHMANDU ARRIVAL
-Fly from Hazrat Shahjalal International Airport (DAC) to Kathmandu's Tribhuvan Airport (KTM). Get your free SAARC Gratis Visa on Arrival in under 20 minutes (no visa fee for your first annual entry!). Rent a prepaid taxi to Thamel for roughly BDT 600 - 800, check into your hostel or guesthouse, and spend the evening wandering through the bustling streets of Thamel to buy cheap trekking supplies or sample local hot Momos.
+Day 1: Arriving in Kathmandu
+Fly from Hazrat Shahjalal International Airport (DAC) to Tribhuvan International Airport (KTM), about 90 minutes. Claim the free SAARC Visa on Arrival at the airport (the first entry of each calendar year is gratis), take a prepaid taxi to Thamel for around BDT 600-800, and check into your guesthouse. Spend the evening in Thamel, where you can stock up on trekking gear or have momos.
 
-DAY 2: KATHMANDU VALLEY EXPLORATION
-Dedicate today to Kathmandu's historic landmarks. Start early with the massive, peaceful Boudhanath Stupa (SAARC ticket: BDT 100), followed by the monkey temple at Soyambhunath to catch the sunrise over the city. In the afternoon, take a taxi or a cheap Pathao ride to Patan Durbar Square to admire centuries-old Newari wooden and brick palaces.
+Day 2: Kathmandu's valley
+Start with Boudhanath Stupa, where the ticket for SAARC visitors is BDT 100, then Soyambhunath (the monkey temple) for the sunrise over the city. In the afternoon, take a taxi or a Pathao ride to Patan Durbar Square to see the old Newari wooden and brick palaces.
 
-DAY 3: SCENIC DRIVE TO POKHARA
-Wake up early at 6:00 AM to board a comfortable tourist bus from Shorakhutte towards Pokhara. The 6 to 8-hour drive takes you through scenic valleys, mountain rivers, and small villages, costing about BDT 1,200 to BDT 1,500 per seat. Upon arriving in Pokhara, check into your lakeside hotel, and take peaceful evening strolls beside Phewa Lake under the reflection of Mount Fishtail.
+Day 3: Drive to Pokhara
+Leave Shorakhutte at 6:00 AM on a tourist bus towards Pokhara. The drive along the mountain rivers and through small villages takes 6 to 8 hours and costs about BDT 1,200 to BDT 1,500 per seat. On arrival, check into a lakeside hotel and walk the edge of Phewa Lake, with Mount Fishtail reflected in the water.
 
-DAY 4: SARANGKOT SUNRISE AND LAKESIDE
-Start early at 4:30 AM with a private car (approx BDT 1,500 roundtrip) up to the Sarangkot peak viewpoint to witness the sunrise over the majestic Annapurna range. Head back down for a hearty breakfast, then rent a colorful wooden boat to row across Phewa Lake (approx BDT 400 - 600 per hour). Spend the rest of the day visiting Devi's Fall and Gupteshwor Cave before dining at a cozy lakeside restaurant.
+Day 4: Sarangkot sunrise and the lakeside
+Start at 4:30 AM with a private car (around BDT 1,500 for the round trip) up to the Sarangkot viewpoint for sunrise over the Annapurna range. Come back down for breakfast, then rent a wooden boat for Phewa Lake (about BDT 400-600 per hour). Visit Devi's Fall and Gupteshwor Cave, and finish with dinner at a lakeside restaurant.
 
-DAY 5: RETURN TO KATHMANDU AND DEPARTURE
-Catch a quick morning flight (approx 25 mins) or take an early morning tourist bus back to Kathmandu. Head directly to Tribhuvan International Airport for your afternoon/evening flight back to Dhaka, ending your wonderful Himalayan adventure!
+Day 5: Back to Kathmandu and home
+Take a short morning flight (about 25 minutes) or an early tourist bus back to Kathmandu, then head straight to Tribhuvan International Airport for your afternoon or evening flight back to Dhaka.
 
-HOTEL RECOMMENDATIONS (PRICED IN BDT)
-- Kathmandu (Thamel Area) Budget Stays: BDT 1,500 - BDT 2,500 per night for simple, clean guest houses with hot water. Mid-range boutique hotels are BDT 4,000 - BDT 7,500 per night.
-- Pokhara (Lakeside Area) Clean Stays: BDT 1,800 - BDT 3,000 per night for a cozy room facing the gardens, with hot showers and free breakfast.
+Hotel options, priced in BDT
+- Kathmandu (Thamel area): BDT 1,500-2,500 per night for clean guesthouses with hot water; mid-range boutique hotels are BDT 4,000-7,500 per night.
+- Pokhara (Lakeside area): BDT 1,800-3,000 per night for a room facing the gardens, with hot showers and free breakfast.
 
-TOTAL BUDGET SUMMARY PER PERSON (IN BDT)
-- Flights (DAC - KTM Roundtrip): BDT 28,000 - BDT 35,000
-- Hotels (4 Nights, sharing base): BDT 4,000 - BDT 6,000
-- Intercity & Local Transport: BDT 3,000 - BDT 5,000
-- Food & Snacks: BDT 4,000 - BDT 6,000
-- Heritage/Attraction Permits: BDT 1,000 - BDT 2,000
-- TOTAL ESTIMATED BUDGET: BDT 40,000 - BDT 54,000 per person for an unforgettable independent holiday!`,
+Per-person budget in BDT
+- Flights (DAC-KTM round trip): BDT 28,000-35,000
+- Hotels (4 nights, sharing base): BDT 4,000-6,000
+- Intercity and local transport: BDT 3,000-5,000
+- Food and snacks: BDT 4,000-6,000
+- Heritage and attraction permits: BDT 1,000-2,000
+- Estimated total: BDT 40,000-54,000 per person, depending on flights and how you travel between the cities`,
   "dual-currency-card-endorsement-bangladesh": `Quick Answer
 An Authorized Dealer (AD) bank can release up to USD 18,000 per calendar year against a Bangladeshi passport for personal travel [1]. Endorsement records this quota, but your dual-currency card will fail online or abroad unless you also ask your bank to activate its foreign-currency and e-commerce features for your travel dates. A single online payment is capped at USD 300, though banks may process larger documented travel payments [2].
 
