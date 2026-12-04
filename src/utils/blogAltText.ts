@@ -26,6 +26,10 @@ export interface BlogCoverAltTextInput {
 export const CURATED_BLOG_SCENES: Readonly<
   Record<string, { en: string; bn: string }>
 > = {
+  "bangkok-day-trips-attractions-bangladesh-guide": {
+    en: "Wat Arun's gilded prang glowing at sunset across the Chao Phraya, with longtail boats and the city skyline behind.",
+    bn: "সূর্যাস্তের আলোয় চাও ফ্রায়া নদীর ওপারে ওয়াট আরুণের সোনালি চূড়া; সামনে লংটেইল নৌকা ও ফেরি, পেছনে ব্যাংককের শহর।",
+  },
   "tawaf-sai-seven-circuits-step-by-step-guide": {
     en: "Pilgrims in white Ihram circle the Kaaba counter-clockwise inside the mataf of Masjid al-Haram at dusk",
     bn: "গোধূলিতে মসজিদুল হারামের মাতাফে সাদা ইহরামে কাবা ঘিরে ঘড়ির কাঁটার বিপরীতে তাওয়াফ করছেন হাজিরা",

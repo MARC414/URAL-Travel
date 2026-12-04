@@ -8,6 +8,8 @@
  * chunk into the entry bundle.
  */
 
+import { isEnglishOnlyBlogSlug } from "../data/englishOnlyBlogs";
+
 /** Leading locale segment used by the Bengali surface ("/bn/umrah" mirrors "/umrah"). */
 export const BN_PREFIX = "/bn";
 
@@ -48,21 +50,6 @@ export const SITE_ORIGIN = "https://uraltravel.co.uk";
  */
 export const DEFERRED_BN_GROUPS: readonly string[] = ["/uk"];
 
-/**
- * Individual blog slugs that are English-only (no Bengali counterpart).
- *
- * This is for new UK-market articles that do not get a Bengali version.
- * The six verify-build assertions that assume every English blog post has a
- * Bengali twin will skip these slugs. The list is empty at first; items are
- * added when a new UK article is wired.
- *
- * Invariant: no slug may appear in both ENGLISH_ONLY_BLOG_SLUGS and
- * BENGALI_BLOG_OVERRIDES. verify-build.ts asserts this.
- */
-export const ENGLISH_ONLY_BLOG_SLUGS: readonly string[] = [
-  "bangkok-day-trips-attractions-bangladesh-guide",
-];
-
 /** Normalises a path (or full URL) to its English base ("/bn/blog/x?y=1" → "/blog/x"). */
 export function toEnglishBasePath(path: string): string {
   const withoutOrigin = String(path || "/").replace(/^https?:\/\/[^/]+/i, "") || "/";
@@ -72,7 +59,17 @@ export function toEnglishBasePath(path: string): string {
   return normalized === "/" ? "/" : normalized.replace(/\/+$/, "");
 }
 
-/** True when a Bengali counterpart page can be generated for this English path. */
+/**
+ * True when a Bengali counterpart page can be generated for this English path.
+ *
+ * Two independent gates, both fail-closed:
+ *  1. `DEFERRED_BN_GROUPS` — whole route groups that are English-only.
+ *  2. `ENGLISH_ONLY_BLOG_SLUGS` — individual articles published without Bengali
+ *     copy. Their Bengali route is not built (the prerenderer derives routes
+ *     from `BENGALI_BLOG_OVERRIDES`), so this must return false or the language
+ *     switcher and the `hreflang` cluster would point at a 404. The list is
+ *     asserted against the Bengali data by `npm run test:blog-locale-gate`.
+ */
 export function hasBengaliCounterpart(path: string): boolean {
   const base = toEnglishBasePath(path);
   if (
@@ -82,12 +79,8 @@ export function hasBengaliCounterpart(path: string): boolean {
   ) {
     return false;
   }
-  // Check if this is an English-only blog slug
   if (base.startsWith("/blog/")) {
-    const slug = base.slice("/blog/".length);
-    if (ENGLISH_ONLY_BLOG_SLUGS.includes(slug)) {
-      return false;
-    }
+    return !isEnglishOnlyBlogSlug(base.slice("/blog/".length));
   }
   return true;
 }

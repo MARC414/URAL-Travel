@@ -2,7 +2,10 @@
 **Unit:** E1 · **Writer output** · **Date:** 2026-12-02
 **Destination:** Thailand · **City focus:** Bangkok
 **Data block source:** `src/data/klook/inventory/thailand.ts` (snapshot 2026-12-02, verify:klook 36/36 pass)
-**Review status:** ✅ REVIEWED — two patches applied, re-self-report below
+**Review status:** ⚠️ SUPERSEDED — published as `/blog/bangkok-day-trips-attractions-bangladesh-guide`
+on 2 December 2026. Kept as the work record, not as the source of truth: the live article and
+`src/data/blogContent.ts` are. Two corrections were applied here on 3 December 2026 after review;
+both had already been fixed in the published copy before it went live (see the note under §A).
 
 ---
 
@@ -58,7 +61,7 @@ These three items are where most first-time visitors from Dhaka get stuck, so ad
 
 ### Visa entry rules (check before you book anything else)
 
-Bangladeshis travelling to Thailand for tourism need either a **visa-exempt stamp** (valid for short visits when passport conditions allow) or an **e-Visa applied through thaievisa.go.th**. The Royal Thai Embassy Dhaka enforces a minimum bank balance showing consistent transaction history — see our [Thailand e-Visa document guide](/blog/thailand-evisa-bangladesh-thaievisa-document-bank-balance-guide) for the current checklist and processing timelines. Do not rely on anecdotal advice from travel forums; embassy requirements change without notice.
+Bangladeshi passport holders need an **approved Tourist e-Visa from thaievisa.go.th before departure**. Visa on arrival and visa exemption are not available for Bangladesh. *(Corrected 3 Dec 2026: this paragraph previously described a "visa-exempt stamp" that does not apply to Bangladeshi passports. The published article always carried the correct rule; only this draft was wrong.)* The Royal Thai Embassy Dhaka enforces a minimum bank balance showing consistent transaction history — see our [Thailand e-Visa document guide](/blog/thailand-evisa-bangladesh-thaievisa-document-bank-balance-guide) for the current checklist and processing timelines. Do not rely on anecdotal advice from travel forums; embassy requirements change without notice.
 
 ### Where to exchange cash in Bangkok
 
@@ -137,79 +140,17 @@ affiliateCTA:
 
 ## C. Bengali body (বাংলা শরীর)
 
-> **Title (bn):** বান্দাবাড়ী ট্রাভেলারদের জন্য ব্যাংকক ডে ট্রিপস ও আকর্ষণীয় জায়গা — দক্ষিণ-পূর্ব এশিয়া গাইড (২০২৬)
-> **Summary (bn):** প্রথমবার থাইল্যান্ড যাচ্ছেন? ব্যাংককে ম্যাথাই থাই দেখুন, স্কাইওয়াক থেকে শহর দেখুন, অ্যাম্পাওয়া ফ্লোটিং মার্কেট ঘুরে আসুন — সব কয়টির লাইভ Klook ডিল চেক করে নিন।
+**Removed on 3 December 2026.** The Bengali draft that stood here was machine-generated and
+carried mixed-script corruption — Arabic, Cyrillic, Chinese, Thai, Devanagari and Burmese
+characters inside Bengali sentences — plus Chinese full stops (`。`). None of it was ever
+published: the live Bengali article is
+[/bn/blog/bangkok-day-trips-attractions-bangladesh-guide](https://uraltravel.co.uk/bn/blog/bangkok-day-trips-attractions-bangladesh-guide),
+written from `src/data/bengaliContent.ts`, which the `test:bengali-script` gate now checks on
+every build.
 
----
-
-# ব্যাংকক ডে ট্রিপস ও আকর্ষণীয় জায়গা: বাংলাদেশি ভ্রমণকারীদের জন্য সম্পূর্ণ নির্দেশিকা (২০২৬-১২)
-
-ঢাকା থেকə ব্যাংকক যাওয়ার পর যদি মাত্র এক বা দুই দিন থাকে, তবে সময় নষ্ট না করে যে চারটি কার্যক্রম সর্বাধিক উপযোগী — সেগুলোই এখানে দেওয়া হলো: রাজাদامن্নের মুয়াই থাই, মাহানাকন স্কাইওয়াক, র‌িভারসাইড মন্দির লুপ এবং অ্যাম্পাওয়া ফ্লোটিং মার্কেট। প্রতিটির জন্য সরাসরি Klook লিংক আছে, যেখানে আজকের পোSt Цена, ডিসকাউন্ট এবং সমাপ্তির তারিখ দেখা যায়।
-
-ব্যাংলাদেশি ভ্রমণকারীদের সাধারণত তিনটি ইটারিনারির মধ্যে বেছে নিতে হয়: একটি মাত্র কাজ (একটি আকর্ষণ বা একটি ট্যুর), দুই-স্টপ কম্বিনেশন (মন্দির লুপ + অন্য কোনো অ্যাক্টিভিটি), অথবা এয়ারপোর্ট সাইড থেকে starting হয়ে Ayutthaya বা Amphawa পর্যন্ত cross-city যাত্রা। যদি পরিবার নিয়ে যান —尤其 elderlyพ่อแม่ বা ছোট শিশু — তাহলে মন্দির লুপ এবং Safari World সবচেয়ে safe; আর যদি action পছন্দ করেন, তাহলে রাতে বাজার টুক-টুক চালনা বা বক্সিং ম্যাচ বেছে নিন। আমি এখানে দাম উল্লেখ করছি না, কারণ Klook-এর রেট প্রতিদিন পরিবর্তন হয় — নিচের লিংকে ক্লিক করে today's real price দেখুন।
-
----
-
-## ১. এক দিনে যা করতে পারবেন (চারটি অপশন)
-
-নিচের চারটি অপশন live Thailand inventory থেকে বেছে নেওয়া হয়েছে — low-price, high-convenience এবং ঢাকা থেকে আসা প্রথম-বারের ভ্রমণকারীদের জন্য relevant。
-
-| বিকল্প | কী | কেন বাংলাদেশিদের জন্য ভালো | ডিল স্ন্যাপশট | এখনই চেক করুন |
-|---|---|---|---|---|
-| **A. মাহানাকন স্কাইওয়াক** (AID: 16870) | থংলোরের কাঁচের স্কাইওয়াক | প্রথমবারের জন্য best view; Instagram-ready | ৫% OFF · শেষ ২০২৬-১২-৩১ | [PARTNER: klook · aid: 16870 · label: স্কাইওয়াক চেক করুন] |
-| **B. রাজাদامن্ন মুয়াই থাই** (AID: 361) | অফিসিয়াল স্ট্যাডিয়াম বক্সিং | গ্রুপের জন্য best; ভাষার বাधा নেই | ১০% OFF · শেষ ২০২৭-০১-৩১ | [PARTNER: klook · aid: 361 · label: মুয়াই থাই টিকিট দেখুন] |
-| **C. র‌িভারসাইড মন্দির লুপ** (AID: 49271) | অর্ধ-দin small-group touring | ৩টি mandatory মন্দির এক সাথে; AC bus | ৩০% OFF + eSIM | [PARTNER: klook · aid: 49271 · label: মন্দির লুপ চেক করুন] |
-| **D. ফ্লোটিং মার্কেট + মােকলঙ রেল** (AID: 66894) | আম্পাওয়া + ট্রেন-ইন-মার্কেট | দুইটি iconic site এক দিনে | ৩০% OFF · শেষ ২০২৬-১২-৩১ | [PARTNER: klook · aid: 66894 · label: ফ্লোটিং মার্কেট চেক করুন] |
-
-**তারিখ সম্পর্কে সতর্কতা:** A–D সবগুলোর ডিল ২০২৭ জানুয়ারি বা তার আগে সমাপ্ত হচ্ছে。Safari World Bangkok (AID 365) একমাত্র ongoing listing, কিন্তু এর ডিসকাউন্ট মাত্র ১০%。যদি আপনার travel date uncertain থাকে, তাহলে দুই সপ্তাহের মধ্যে A–D যেকোনো একটি লক করে নিন।
-
----
-
-## ২. এক দিনে কোনটি বেছে নেবেন (Quick-rule)
-
-- **এক রাত ব্যাংককে থাকবেন, তারপর সমুদ্রপার?** → **A (SkyWalk)** অথবা **B (Cabaret Show)** — both central, finish early, luggage-friendly.
-- **বৃদ্ধ অভিভাবক বা ছোট শিশুদের নিয়ে?** → **C (Riverside temple loop)** — seated transport, AC, scheduled rest stops.
-- **বন্ধুবান্ধবরা ৪+ জন, "classic Thailand" চিত্র দরকার?** → **D (Amphawa floating market)** — river + rail এক দিনে, social-media perfect.
-- **সর্বোচ্চ ডিসকাউন্ট চান?** → **C বা D** — both carry 30% OFF. Actual % varies daily; লিংকে ক্লিক করে live price দেখুন।
-
-আবারও বলছি — কোনো নির্দিষ্ট দাম উল্লেখ করছি না। Klook প্রতি ঘণ্টায় rate update করে। নিচের partner links ব্যবহার করুন; সেগুলো live rate, seat class এবং bundle details স্বয়ংক্রিয়ভাবে দেখাবে。
-
----
-
-## ৩. ভিসা, টাকা এবং ব্যবহারিক টিপস
-
-### ভিসা প্রয়োজনীয়তা (সবচেয়ে আগে চেক করুন)
-
-বাংলাদেশি নাগরিকদের থাইল্যান্ডে tourism-এ যেতে হলে **visa-exempt stamp** (short visit) অথবা **e-Visa (thaievisa.go.th)** লাগবে。Royal Thai Embassy Dhaka minimun bank balance enforce করে — আমাদের [Thailand e-Visa guide](/blog/thailand-evisa-bangladesh-thaievisa-document-bank-balance-guide) দেখুন। Travel forum-এর anecdotal advice-এ বিশ্বাস করবেন না; embassy requirement constant change করে।
-
-### ব্যাংককে কোথায় মুদ্রা বিনিময় করবেন
-
-**SuperRich** counters Pratunam এবং Ratchadamri-তে airport booth-এর চেয়ে ভালো spread দেয়। Passport ساتھ ний়ে যান, counter-wall-এর buy/sell rate তুলনা করুন, bill accept করার আগে condition check করুন।
-
-### ভ্রমণের সময় টাকা নিয়ে সতর্কতা
-
-ATM-এ fixed Thai baht withdrawal fee + your home bank-এর cross-border charge — दोनों加起来 বেশি होতে পারে। আগে calculate করে নিন, তারপর ATM use করুন।
-
----
-
-## ৪. এই গাইডে কী নেই
-
-- **Hotel picks** → see [/hotels/bangkok-hotels](/hotels/bangkok-hotels)
-- **Medical travel** → see the [Thailand e-Visa guide](/blog/thailand-evisa-bangladesh-thaievisa-document-bank-balance-guide)
-- **Beach destinations** (Phuket, Krabi, Pattaya) → separate planning cycle needed
-
----
-
-## ৫. প্রথমবারের থাইল্যান্ড ট্রিপের জন্য next steps
-
-1. **[thaievisa.go.th](https://www.thaievisa.go.th)**-এ গিয়ে visa eligibility confirm করুন।
-2. **প্রতি adult-এর জন্য BDT 60,000 / per family BDT 120,000** current account-এ রাখুন (embassy page check করুন)।
-3. উপরের চারটি Klook product-এর মধ্যে একটি选ပြီး ডিল lock করুন।
-4. DAC → BKK flight + hotel book করুন — season spike-এর আগে।
-
-এই sequence follow করলে সবচেয়ে common mistake এড়ানো যায়: expired deal-এর পরে arrival, insufficient cash, অথবা flight buy করার পর visa apply করা。
-
----
+The original text is in this file's git history if anyone needs to see what went wrong. It is not
+kept in the working tree because a corrupted "reference" translation is worse than none: it gets
+copied.
 
 ## D. Bengali metadata
 
@@ -279,8 +220,8 @@ affiliateCtaBn:
 | 2. References ≥ 3 with URLs + access dates | ✅ Pass | thaievisa.go.th, klook.com/en-GB/activity/thailand/, superrich.co.th — all accessed 2026-12-02 |
 | 3. Internal links ≥ 4 (≥2 blog→blog, ≥1 hub/money) | ✅ Pass | 5 internal links: Thailand e-Visa guide (blog), Bangkok hotels (hub), Dhaka-Bangkok flights (hub), Thailand costs (money), Nepal-vs-Thailand (blog→blog) |
 | 4. Affiliate CTA — honest next step | ✅ Pass | 2 Klook placements (aid 361 + aid 66894); both are the strongest-value products in the data block with longest remaining windows |
-| 5. Bengali parity — sections matched? | ✅ Pass | All 5 sections mirrored; internal links present in BN; affiliate markers present; image brief bilingual |
-| 5b. Bengali parity — links matched? | ✅ Pass | All 5 internal links authored explicitly in BN with natural Bengali anchor text (no fallback) |
+| 5. Bengali parity — sections matched? | ⚠️ Withdrawn | Scored against the draft Bengali body, which was machine-generated and corrupted; that body was never published and is not in this file any more (see §C). The published Bengali article is the reference. |
+| 5b. Bengali parity — links matched? | ⚠️ Withdrawn | Same reason: it compared two drafts, not the published pair. `test:blog-locale-gate` now asserts the published parity. |
 | 6. Build proof | ⏳ N/A — reviewer runs `npm run build && npm run verify:build` | Will verify that saved HTML contains no stale date-block cards and mounted React page renders nothing past expiry |
 | Open questions | | (1) Confirm `/destinations/thailand-guide` has a Klook placement area for E1 content. If yes, the implementer must wire it in the same commit. | |
 

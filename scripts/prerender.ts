@@ -1,6 +1,8 @@
 import { HomeEditorialCardsSection } from "../src/components/HomeEditorialCardsSection";
 import { TravellerCheckNote } from "../src/components/TravellerCheckNote";
 import { resolveBookingCtaUrl } from "../src/utils/bookingCta";
+import { outboundLinkRel } from "../src/utils/affiliateLinks";
+import { resolveOfferTokens } from "../src/data/klook/bangkokArticleOffers";
 import JourneyHelpPanel from "../src/components/JourneyHelpPanel";
 import type { JourneyStage } from "../src/utils/journeyHelp";
 import { buildWhiteLabelUrl } from "../src/utils/flightWhiteLabel";
@@ -176,7 +178,6 @@ import {
 } from "../src/data/bengaliContent";
 import {
   BN_BREADCRUMB_LABELS,
-  ENGLISH_ONLY_BLOG_SLUGS,
   hasBengaliCounterpart,
   localizePublicSiteUrl,
   siteUrl,
@@ -307,7 +308,7 @@ function renderInlineMarkdownLinksHtml(escapedText: string, bengali = false): st
         const href = bengali && hasBengaliCounterpart(target) ? toBengaliPath(target) : target;
         return `<a href="${href}" class="text-brand-navy font-semibold underline decoration-[#D4941A] decoration-2 underline-offset-3 hover:text-brand-emerald transition-colors cursor-pointer">${text}</a>`;
       }
-      const rel = target.includes("marker=675992") ? "sponsored noopener noreferrer" : "noopener noreferrer";
+      const rel = outboundLinkRel(target);
       return `<a href="${target}" target="_blank" rel="${rel}" class="text-brand-navy font-semibold underline decoration-[#D4941A] decoration-2 underline-offset-3 hover:text-brand-emerald transition-colors">${text}</a>`;
     },
   );
@@ -3278,7 +3279,7 @@ function buildAllRoutes(): PrerenderRoute[] {
           ${renderToStaticMarkup(React.createElement(BlogArticleHeader, {
             post, canonicalPost: post, locale: "en", coverImage: postLcpImageUrl,
           }))}
-          ${blogBody
+          ${resolveOfferTokens(blogBody, "en")
             .split("\n\n")
             .map((para) => {
               const trimmedPara = String(para).trim();
@@ -3450,7 +3451,7 @@ function bnParagraphs(
   slug?: string,
   referenceCount = 0
 ): string {
-  return String(text || "")
+  return resolveOfferTokens(String(text || ""), "bn")
     .split(/\n{2,}/)
     .map((rawParagraph) => {
       if (
@@ -4822,9 +4823,7 @@ function buildBengaliRoutes(enRoutes: PrerenderRoute[]): PrerenderRoute[] {
           description: copy.description,
           inLanguage: "bn-BD",
           includeNumberOfItems: false,
-          items: sortBlogsNewestFirst(getLocalizedBlogs("bn"), BLOG_DATA)
-            .filter((p) => !ENGLISH_ONLY_BLOG_SLUGS.includes(p.slug))
-            .map((p) => ({
+          items: sortBlogsNewestFirst(getLocalizedBlogs("bn"), BLOG_DATA).map((p) => ({
               name: p.title,
               url: siteUrl(`/blog/${p.slug}`, "bn"),
               description: p.summary,
@@ -5769,12 +5768,7 @@ function generateSiteSearchIndex(enRoutes: PrerenderRoute[], bnRoutes: Prerender
   const bnByEnglishPath = new Map(
     bnRoutes.map((route) => [toEnglishBasePath(route.routePath), route])
   );
-  const entries: SiteSearchEntry[] = enRoutes
-    .filter((en) => {
-      const p = toEnglishBasePath(en.routePath);
-      return !(p.startsWith("/blog/") && ENGLISH_ONLY_BLOG_SLUGS.includes(p.replace("/blog/", "")));
-    })
-    .map((en) => {
+  const entries: SiteSearchEntry[] = enRoutes.map((en) => {
     const englishPath = toEnglishBasePath(en.routePath);
     const bn = bnByEnglishPath.get(englishPath);
     const aliases = SITE_SEARCH_ALIASES[englishPath];
