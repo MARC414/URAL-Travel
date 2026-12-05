@@ -3996,6 +3996,20 @@ if (sitemap) {
       : `focus-set partner next-step parity failed: ${focusMultiIssues.join("; ")}`
   );
 
+  // The blog "Quick Booking Links" Klook button is client-rendered only, so it is
+  // not in the static dist HTML — a source-level guard pins it instead. It must
+  // tag the tracked short link with the work-order per-slug sub_id, and it must
+  // resolve the partner FIRST: `resolvePartnerUrl` matches the registry by exact
+  // bare URL, so a URL tagged before resolving would fall through to a no-op and
+  // silently drop the Klook-pause fallback.
+  const blogRouteSource = read(path.join(ROOT_DIR, "src/routes/BlogPostRouteView.tsx")) ?? "";
+  check(
+    blogRouteSource.includes("withSubId(resolvePartnerUrl(AFFILIATE_LINKS.klook),") &&
+      blogRouteSource.includes("`klook_blog_${activePost.slug}_cta`") &&
+      !blogRouteSource.includes("withSubId(AFFILIATE_LINKS.klook,"),
+    "the blog Klook article CTA tags the tracked short link with a per-slug sub_id and resolves the partner first, so a Klook pause still falls back to the partner link"
+  );
+
   // The Umrah Cost guide's matched next step is its affiliateCTA: live
   // Dhaka–Saudi fares tested against the worksheet (provider aviasales in
   // both languages), rendered by the React route and by the static
