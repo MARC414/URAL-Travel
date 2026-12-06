@@ -23,7 +23,9 @@
  * The empty array is a valid state: every published post currently has Bengali
  * copy, so nothing is excluded from `/bn/`.
  */
-export const ENGLISH_ONLY_BLOG_SLUGS: readonly string[] = [];
+export const ENGLISH_ONLY_BLOG_SLUGS: readonly string[] = [
+  "mount-fuji-lake-kawaguchiko-day-tour-from-tokyo",
+];
 
 /** True when this slug is declared English-only (and so must have no Bengali twin). */
 export function isEnglishOnlyBlogSlug(slug: string): boolean {

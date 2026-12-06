@@ -3320,5 +3320,32 @@ export const BLOG_DATA: BlogPost[] = [
     ],
     affiliateCTA: { provider: "klook", headline: "Check live Bangkok activity prices", body: "Compare current rates for Mahanakhon SkyWalk, Calypso Cabaret, Riverside temple loop and Amphawa floating market." }
   },
+  {
+    id: "blog-52",
+    slug: "mount-fuji-lake-kawaguchiko-day-tour-from-tokyo",
+    title: "Mount Fuji & Lake Kawaguchiko Day Tour from Tokyo (2026): What a Full Day Covers",
+    summary: "For UK travellers in Tokyo, a Mount Fuji and Lake Kawaguchiko day tour is the one excursion most first-time visitors want to lock in. What the day covers (the Fifth Station, Chureito Pagoda, Oshino Hakkai, the Kawaguchiko lakeside), which Klook tours depart from central Tokyo, the UK entry rule for Japan, and what to check before you book — with no fixed price or invented deal window.",
+    category: "Travel Tips",
+    date: "December 6, 2026",
+    author: "Farhan Momen (Founder & Travel Editor)",
+    readTime: "6 min read",
+    references: [
+      {
+        name: "GOV.UK — Japan entry requirements (UK Foreign, Commonwealth & Development Office)",
+        nameBn: "GOV.UK — জাপান প্রবেশ শর্তাবলী (UK Foreign, Commonwealth & Development Office)",
+        url: "https://www.gov.uk/foreign-travel-advice/japan/entry-requirements",
+      },
+      {
+        name: "Klook — Mt. Fuji & Lake Kawaguchiko day tours from Tokyo",
+        nameBn: "Klook — টোকিও থেকে মাউন্ট ফুজি ও লেক কাওয়াগুচিকো দিনভর ভ্রমণ",
+        url: "https://www.klook.com/en-GB/activity/116133",
+      },
+    ],
+    internalLinks: [
+      { text: "Global Flight Search & Fare Benchmark", path: "/flights" },
+      { text: "Compare Asia tours and day-trip listings", path: "/experiences" },
+    ],
+    affiliateCTA: { provider: "klook", headline: "Browse Mt. Fuji & Lake Kawaguchiko day tours", body: "Compare Klook's Mount Fuji and Lake Kawaguchiko day tours departing from central Tokyo — inclusions, hotel pickup options and cancellation terms — before you book." }
+  },
   ...SCHEDULED_BLOG_DATA,
 ];

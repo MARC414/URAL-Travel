@@ -25,7 +25,7 @@ import {
   type OfficialSourceKind,
 } from "../data/officialSources";
 import type { Language } from "../translations";
-import { toBengaliPath } from "../utils/localeRoutes";
+import { hasBengaliCounterpart, toBengaliPath } from "../utils/localeRoutes";
 import {
   OFFICIAL_COMMUNITY_SECTION_ID,
   OFFICIAL_DOWNLOADS_SECTION_ID,
@@ -158,7 +158,7 @@ export default function OfficialResourcesPage({ lang, onNavigate }: OfficialReso
 
   const groups = useMemo(() => groupOfficialSources(filtered), [filtered]);
   const count = (value: number) => formatResourceCount(value, locale);
-  const localPath = (path: string) => (isBn ? toBengaliPath(path) : path);
+  const localPath = (path: string) => (isBn && hasBengaliCounterpart(path) ? toBengaliPath(path) : path);
   // Bengali has no capitals, and letter-spacing breaks its conjuncts.
   const labelCase = isBn ? "" : "uppercase tracking-[0.12em]";
   // JetBrains Mono has no Bengali digits; Bengali counts use the body face.

@@ -54,6 +54,7 @@ export const BLOG_SLUGS = [
   "tawaf-sai-seven-circuits-step-by-step-guide",
   "hajj-rites-mina-arafah-muzdalifah-day-by-day",
   "bangkok-day-trips-attractions-bangladesh-guide",
+  "mount-fuji-lake-kawaguchiko-day-tour-from-tokyo",
   ...SCHEDULED_BLOG_SLUGS,
 ] as const;
 

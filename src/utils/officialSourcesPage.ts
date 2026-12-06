@@ -16,7 +16,7 @@ import {
   type OfficialSourceEntry,
 } from "../data/officialSources";
 import { GLOSSARY_META, GLOSSARY_PATH } from "./glossaryMeta";
-import { toBengaliPath } from "./localeRoutes";
+import { hasBengaliCounterpart, toBengaliPath } from "./localeRoutes";
 import {
   OFFICIAL_COMMUNITY_SECTION_ID,
   OFFICIAL_DOWNLOADS_SECTION_ID,
@@ -45,7 +45,8 @@ export function officialResourcesItems(
 ): Array<{ name: string; url: string; description?: string }> {
   const copy = OFFICIAL_RESOURCES_COPY[lang];
   const groups = groupOfficialSources(getOfficialSources());
-  const localPath = (path: string) => (lang === "bn" ? toBengaliPath(path) : path);
+  const localPath = (path: string) =>
+    lang === "bn" && hasBengaliCounterpart(path) ? toBengaliPath(path) : path;
   return groups.map((group) => {
     const sector = group.sector;
     const label = fillResourceCopy(copy.linkCount, { count: group.total }, lang);
@@ -71,7 +72,8 @@ export function renderOfficialResourcesStaticHtml(lang: OfficialResourcesLocale,
   const groups = groupOfficialSources(sources);
   const countries = new Set(sources.map((source) => source.country)).size;
   const count = (value: number) => formatResourceCount(value, lang);
-  const localPath = (path: string) => (lang === "bn" ? toBengaliPath(path) : path);
+  const localPath = (path: string) =>
+    lang === "bn" && hasBengaliCounterpart(path) ? toBengaliPath(path) : path;
 
   /** One outbound link with its quiet facts; `withSite` adds the website and the type of site. */
   const linkItem = (link: OfficialSourceEntry, withSite: boolean): string => {
