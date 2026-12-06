@@ -2383,6 +2383,50 @@ For short hops within Bangkok, Grab and Bolt work reliably; for longer day trips
 4. Book your DAC → BKK flight and hotel before the season spike.
 
 That sequence avoids the most common mistakes: arriving with expired deals, insufficient evidence of funds, or a visa application that was submitted after the flight was already bought.`,
+  "mount-fuji-lake-kawaguchiko-day-tour-from-tokyo": `Most first-time visitors to Japan who spend a day or two in Tokyo will put one excursion on the must-do list: see Mount Fuji. The problem is that Fuji is about 100 km east of the city, and the weather has a habit of hiding it exactly when you need it. The practical answer is a day tour from central Tokyo — one that takes you out to the Kawaguchiko lakeside, up to the Fifth Station of the mountain or a viewing tower nearby, and past the photo spots Fuji is actually famous for, all before you are back in the city by evening.
+
+This guide is for UK travellers planning that day. It covers what a good Fuji day tour actually includes, when to go, and the practical questions (entry rule for British passports, how to get there, how the weather works, what to wear) that keep the day from going wrong. No fixed prices are quoted; the tour links below open live Klook listings where the operator's current terms, inclusions and cancellation policy are set out.
+
+1. WHAT A MOUNT FUJI DAY TOUR FROM TOKYO COVERS
+A well-built Fuji day tour from Tokyo does not just drive you up the mountain — it is the viewpoints that earn the trip:
+- Mt. Fuji Fifth Station (or a nearby viewing tower): the highest road can climb on the mountain. In the off-season it is usually snow-dusted and quiet; in peak season the car park turns into a queue.
+- Chureito Pagoda (Arakurayama Sengen Park, in Fujiyoshida): a five-tiered red pagoda against a Fuji-shaped backdrop, often the most-photographed Fuji viewpoint in the country, with cherry blossom trees on the hillside in spring.
+- Oshino Hakkai: eight spring-fed pools beneath the mountain, where water seeps out from under Fuji itself. It is the standard stop for a quick, pleasant walk.
+- Lake Kawaguchiko: the largest of Fuji's five lakes, with viewpoints on both shores and a short boat ride where conditions allow.
+- A convenience-store break (Lawson or Family Mart) is a fixture of these tours and a genuinely useful pause.
+
+The tour below is the reference product for this article — a day tour from central Tokyo with cable car ticket included, covering Mt. Tenjo Park, Oshino Hakkai and Chureito Pagoda, scheduled in the off-peak hours: [Mt. Fuji & Lake Kawaguchiko Day Tour (Cable Car Included)](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F116133&sub_id=klook_blog_mount-fuji-lake-kawaguchiko-day-tour-from-tokyo_116133). Before you book, read the operator's page for the current inclusions, hotel pickup options, meeting point and cancellation terms.
+
+2. WHEN TO GO: SEASONS, WEATHER AND THE FOG FACTOR
+The single biggest variable in seeing Fuji is cloud. The mountain is famous for the fog that rolls over the summit — and for the crisp days when it does not.
+- Late autumn (November) through early spring (February to March) is the classic window: the mountain is snow-capped, visibility is usually at its best, and the off-peak tour hours avoid the midday crowds.
+- Spring (late March, early April) brings cherry blossom at Fujiyoshida and around the lakes, and can get busy on holiday weekends.
+- Summer is clear more often but the crowds are heaviest, and a late-summer typhoon can close the roads for a day or two.
+- Winter is cold at altitude — the Fifth Station can be several degrees below freezing even on a mild Tokyo day — so bring layers.
+
+If your dates are flexible, book the off-peak departure window on your chosen tour; the operator's listing will tell you which time slots are off-peak for the season you are travelling.
+
+3. GETTING THERE FROM TOKYO
+- The tours covered here depart from central Tokyo (usually Shimbashi or a nearby hotel pickup zone) — not from the airport. Budget a full day: pickups are typically before 8am and the group is back in the city by around 6pm.
+- If you prefer to go independently, the Hakone Loop train out of Tokyo or a bus to Kawaguchiko are the two standard routes; the guided tour simply packages both ends of that journey and adds the viewpoints you would otherwise have to arrange separately.
+- Stay near Tokyo Station or Shinagawa/Shimbashi so the pickup is a short walk; check the operator's exact meeting point, as it varies by departure time.
+
+4. THE UK ENTRY RULE FOR JAPAN (BRITISH PASSPORTS)
+British nationals visiting Japan for tourism do not need to apply for a visa in advance; entry permission is granted on arrival for stays up to 90 days. Confirm the current rule on the official source before you travel — [GOV.UK: Japan entry requirements](https://www.gov.uk/foreign-travel-advice/japan/entry-requirements) — as conditions, permitted stay length and any additional requirements can change, and the official travel advice page is the one to rely on. This guide cites GOV.UK rather than any aggregator for that point.
+
+5. PRACTICAL CHECKS BEFORE YOU BOOK
+- Weather plan: Fuji hides more often than it shows. If the tour operator allows, book a refundable or reschedulable option so a fogged-out morning is not a written-off day.
+- What to wear: layers plus a warm jacket for the Fifth Station, and closed shoes — the Oshino Hakkai walk is uneven, and it gets busy.
+- Payment: some stops (the Oshino area, the pagoda park) still favour cash for food and small purchases; carry enough for the day.
+- Cancellation terms: read the operator's policy on the linked Klook page before paying; day tours from Tokyo commonly require notice 24–48 hours ahead for a full refund.
+
+6. MAKING THE MOST OF THE DAY
+- Arrive early: the viewpoints are far better before the tour buses peak. If you are staying in Kawaguchiko or Fujikawaguchiko instead, you can see sunrise over the lake and skip the return transfer entirely.
+- Pair the tour with a lake-side stop: a short coffee pause at a Kawaguchiko viewpoint on the return journey is the standard way to end the day.
+- If Fuji is fogged out, the tour still covers the lakeside and Oshino — which are worth a day on their own. The mountain can wait for a clear morning you add on.
+
+Bottom line
+A Mount Fuji and Lake Kawaguchiko day tour from central Tokyo is the highest-reward excursion for a first trip to Japan, and the one UK travellers most often skip because they cannot picture the logistics. The tour does the logistics; you just need to pick the off-peak slot, bring a warm layer for altitude, check the operator's current terms on the linked listing, and confirm the entry rule on GOV.UK before you fly.`,
   ...SCHEDULED_BLOG_BODY,
 };
 
