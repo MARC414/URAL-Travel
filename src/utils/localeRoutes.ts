@@ -9,6 +9,7 @@
  */
 
 import { isEnglishOnlyBlogSlug } from "../data/englishOnlyBlogs";
+import { ENGLISH_ONLY_DESTINATION_SLUGS } from "../data/englishOnlyDestinations";
 
 /** Leading locale segment used by the Bengali surface ("/bn/umrah" mirrors "/umrah"). */
 export const BN_PREFIX = "/bn";
@@ -81,6 +82,9 @@ export function hasBengaliCounterpart(path: string): boolean {
   }
   if (base.startsWith("/blog/")) {
     return !isEnglishOnlyBlogSlug(base.slice("/blog/".length));
+  }
+  if (base.startsWith("/destinations/")) {
+    return !ENGLISH_ONLY_DESTINATION_SLUGS.includes(base.slice("/destinations/".length));
   }
   return true;
 }

@@ -25,6 +25,9 @@ const CITY_BN: Record<string, string> = {
   Dubai: "দুবাই",
   Singapore: "সিঙ্গাপুর",
   "Malé & Maafushi": "মালে ও মাফুশি",
+  Tokyo: "টোকিও",
+  Osaka: "ওসাকা",
+  Kyoto: "ক্যোতো",
 };
 
 /**

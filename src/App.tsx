@@ -485,6 +485,7 @@ const klDestImg = "/assets/images/kl_destination_1781544164707-1200.webp";
 const dubaiDestImg = "/assets/images/dubai_destination_1781544180311-1200.webp";
 const singaporeDestImg = "/assets/images/singapore_destination_1790387270177-1200.webp";
 const maldivesDestImg = "/assets/images/maldives_destination_1790387286896-1200.webp";
+const japanDestImg = "/assets/images/destination_japan_hero_placeholder-1200.webp";
 const blogHeroBannerImg = "/assets/images/blog_editorial_hero_banner_1790429994056-1200.webp";
 const umrahMakkahImg = "/assets/images/umrah_makkah_haram_guide_1790430007679-1200.webp";
 type SectionType = "uk" | "bangladesh" | "home" | "flights" | "hotels" | "visa" | "visaFree" | "destinations" | "experiences" | "attractions" | "umrah" | "banking" | "kkdayHotels" | "costs" | "tools" | "blog" | "contact" | "sitemap" | "preDeparture" | "resources" | "glossary" | "privacy" | "about" | "partners" | "visaAssistance" | "notFound";
@@ -1692,6 +1693,8 @@ export default function App() {
         ? "New York City Itinerary from Bangladesh: Landmarks & Planning | URAL"
         : activeDes.id === "kashmir-guide"
         ? "Azad Kashmir Destination Guide from Bangladesh: Neelum Valley & Planning | URAL"
+        : activeDes.id === "japan-guide"
+        ? "Japan Tour Itinerary & Travel Plan from the UK | URAL"
         : `${activeDes.country} Tour Itinerary & Travel Plan from Bangladesh | URAL`;
       seoDescription = activeDes.id === "nepal-guide"
         ? "Plan a flexible Nepal trip around Kathmandu, nearby heritage sites and Pokhara. Check current entry, transport, access and cost details for your dates."
@@ -1713,6 +1716,8 @@ export default function App() {
         ? "Plan New York City around harbor sights, parks, museums and selected neighborhoods. Check current attraction, transport and entry information for your dates."
         : activeDes.id === "kashmir-guide"
         ? "Plan an Azad Kashmir trip focusing on the Neelum Valley, Muzaffarabad, and Rawalakot. Check current road conditions and Pakistan entry requirements for Bangladeshi passports."
+        : activeDes.id === "japan-guide"
+        ? "Plan a Japan trip from the UK covering Tokyo, Osaka and Kyoto. Check 90-day visa-free entry for UK passports, the JR Pass, and seasonal planning."
         : `Find tourist route plans, day-by-day itineraries, local transport guides, and estimated daily spends in BDT.`;
 
       let schemaObj: any = undefined;
@@ -3006,6 +3011,18 @@ export default function App() {
                     path: "/destinations/kashmir-guide",
                     bgImg: "/assets/images/destination_kashmir_hero_20261119-1200.webp",
                     alt: "Stunning scenic landscape of Azad Kashmir, Pakistan.",
+                  },
+                  {
+                    city: "Tokyo",
+                    country: "Japan",
+                    tag: isBn
+                      ? "যুক্তরাজ্যের পাসপোর্টের জন্য ৯০ দিনের ভিসামুক্ত প্রবেশ। জিআর পাস, শিনকানসেন এবং ঋতু অনুযায়ী সেরি ব্লসামের সময়।"
+                      : "Visa-free 90 days for UK passports. JR Pass, Shinkansen rail, and seasonal cherry blossom timing.",
+                    code: "japan-guide",
+                    img: "🇯🇵",
+                    path: "/destinations/japan-guide",
+                    bgImg: japanDestImg,
+                    alt: "Mount Fuji reflected in Lake Kawaguchiko at dawn.",
                   },
 
                 ].map((dest, idx) => (

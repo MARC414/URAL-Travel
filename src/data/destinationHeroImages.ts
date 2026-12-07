@@ -63,6 +63,11 @@ export const DESTINATION_HERO_IMAGES: Readonly<Record<string, DestinationHeroIma
   "new-york-guide": {
     src: "/assets/images/destination_new_york_hero_20261101-1200.webp",
     altEn: "The Statue of Liberty and Lower Manhattan across New York Harbor",
-    altBn: "নিউ ইয়র্ক হারবারের ওপারে স্ট্যাচু অব লিবার্টি ও লোয়ার ম্যানহাটন",
+    altBn: "নিউ ইয়র্ক হারবারের ওপরে স্ট্যাচু অব লিবার্টি ও লোয়ার ম্যানহাটন",
+  },
+  "japan-guide": {
+    src: "/assets/images/destination_japan_hero_placeholder-1200.webp",
+    altEn: "Mount Fuji reflected in Lake Kawaguchiko at dawn",
+    altBn: "ভোরের আলোয় কাওগুচিকো লেকের ওপর প্রতিফলিত মাউন্ট ফুজি",
   },
 };
