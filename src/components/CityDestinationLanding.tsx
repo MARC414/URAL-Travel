@@ -3,6 +3,7 @@ import { ArrowRight, Compass, ExternalLink, Info, MapPin, Ticket } from "lucide-
 import type { BlogPost, DestinationGuide } from "../types";
 import type { Language } from "../translations";
 import { AFFILIATE_LINKS, PartnerLinkButton } from "./AffiliatePartners";
+import { JapanBudget } from "./JapanBudget";
 import { ResponsiveImage } from "./ResponsiveImage";
 import { DESTINATION_HERO_IMAGES } from "../data/destinationHeroImages";
 import { EvisaDestinationPlacement } from "./EvisaPanels";
@@ -84,6 +85,7 @@ export default function CityDestinationLanding({
   const activityDestination = ACTIVITY_DESTINATION_NAMES[guide.id] ?? { en: guide.country, bn: guide.country };
   const heroImage = DESTINATION_HERO_IMAGES[guide.id];
   const flightSearch = DESTINATION_FLIGHT_SEARCHES[guide.id];
+  const flightOrigin = guide.id === "japan-guide" ? "London Heathrow (LHR)" : "Dhaka (DAC)";
   const officialSources = DESTINATION_OFFICIAL_SOURCES[guide.id] ?? [];
   const localizedHref = (path: string) => isBn
     ? `/bn${path === "/" ? "/" : path}`
@@ -116,6 +118,7 @@ export default function CityDestinationLanding({
         />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-brand-navy/95 via-brand-navy/75 to-brand-navy/25" />
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+          {guide.id === "japan-guide" && <p className="mb-2 text-xs text-white">AI-generated illustration inspired by Mount Fuji and Lake Kawaguchiko</p>}
           <nav aria-label={isBn ? "ব্রেডক্রাম্ব" : "Breadcrumb"} className="mb-7 text-sm text-white/80">
             <a href={localizedHref("/destinations")} onClick={(e) => navigate(e, "/destinations")} className="hover:text-[#F6B73C] hover:underline">
               {isBn ? "গন্তব্যসমূহ" : "Destinations"}
@@ -192,10 +195,11 @@ export default function CityDestinationLanding({
               {guide.localTransport.map((item, index) => <li key={index} className="flex gap-2"><MapPin size={15} className="mt-1 shrink-0 text-brand-navy" aria-hidden="true" /><span>{item}</span></li>)}
             </ul>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          {guide.id === "japan-guide" ? <JapanBudget /> : <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
             <h2 className="ural-section-title font-serif text-lg font-bold text-slate-900">{isBn ? "বাজেট পরিকল্পনার নোট" : "Budget planning note"}</h2>
             <p className="mt-2 text-sm leading-6 text-slate-600">{guide.budgetBdt}</p>
-          </div>
+          </div>}
+          {guide.id === "japan-guide" && <section aria-labelledby="japan-hotel-guides"><h2 id="japan-hotel-guides" className="ural-section-title font-serif text-xl font-bold">Where to stay</h2><ul className="mt-2 space-y-2 text-sm">{[["tokyo", "Tokyo"], ["osaka", "Osaka"], ["kyoto", "Kyoto"]].map(([slug, city]) => <li key={slug}><a className="underline" href={`/hotels/${slug}-hotels`} onClick={(event) => navigate(event, `/hotels/${slug}-hotels`)}>{city} hotel area guide</a></li>)}</ul><p className="mt-3 text-sm"><a className="underline" href="/blog/mount-fuji-lake-kawaguchiko-day-tour-from-tokyo" onClick={(event) => navigate(event, "/blog/mount-fuji-lake-kawaguchiko-day-tour-from-tokyo")}>Mount Fuji and Lake Kawaguchiko day tour guide</a></p></section>}
         </article>
 
         <aside className="space-y-5">
@@ -300,7 +304,7 @@ export default function CityDestinationLanding({
       >
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-emerald">
-            {isBn ? "ঢাকা থেকে ফ্লাইট পরিকল্পনা" : "FLIGHT PLANNING FROM DHAKA"}
+            {isBn ? "ঢাকা থেকে ফ্লাইট পরিকল্পনা" : guide.id === "japan-guide" ? "FLIGHT PLANNING FROM THE UK" : "FLIGHT PLANNING FROM DHAKA"}
           </p>
           <h2 id="destination-flight-search-title" className="ural-section-title mt-1 font-serif text-xl font-bold text-slate-900 sm:text-2xl">
             {isBn ? `${guide.country}-এর ফ্লাইট অপশন খুঁজুন` : `Search flight options for ${guide.country}`}
@@ -308,7 +312,7 @@ export default function CityDestinationLanding({
           <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
             {isBn
               ? `সার্চটি ঢাকা (DAC) থেকে ${flightSearch.initialTo} দিয়ে শুরু হবে। আপনার প্রকৃত শহর, তারিখ, যাত্রী ও মুদ্রা মিলিয়ে নিন। ${flightSearch.noteBn ?? ""}`
-              : `The search starts from Dhaka (DAC) to ${flightSearch.initialTo}. Confirm your actual arrival airport, dates, passengers and currency before continuing. ${flightSearch.noteEn ?? ""}`}
+              : `The search starts from ${flightOrigin} to ${flightSearch.initialTo}. Confirm your actual arrival airport, dates, passengers and currency before continuing. ${flightSearch.noteEn ?? ""}`}
           </p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-5">
@@ -324,7 +328,7 @@ export default function CityDestinationLanding({
             >
               <DestinationFlightSearch
                 initialTab="flights"
-                initialFrom="Dhaka (DAC)"
+                initialFrom={flightOrigin}
                 initialTo={flightSearch.initialTo}
                 flightSearchOnly
                 showInlineResults={false}

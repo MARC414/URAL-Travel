@@ -1,3 +1,4 @@
+import { JapanBudget } from "../src/components/JapanBudget";
 import { HomeEditorialCardsSection } from "../src/components/HomeEditorialCardsSection";
 import { TravellerCheckNote } from "../src/components/TravellerCheckNote";
 import { resolveBookingCtaUrl } from "../src/utils/bookingCta";
@@ -201,6 +202,7 @@ const SEARCH_INDEX_ONLY = process.argv.includes("--search-index-only");
 const OPTIMIZED_SOCIAL_IMAGES_DIR = path.join(ROOT_DIR, "src", "assets", "optimized-social");
 
 const BLOG_IMAGE_MAP: Record<string, string> = {
+  "mount-fuji-lake-kawaguchiko-day-tour-from-tokyo": "destination_japan_fuji.jpg",
   "havana-cuba-travel-guide-bangladesh": "havana_gran_teatro_classic_cars_1791427200000.jpg",
   "chefchaouen-morocco-travel-guide-bangladesh": "chefchaouen_blue_fountain_alley_1791427400000.jpg",
   "hajj-rites-mina-arafah-muzdalifah-day-by-day": "mina_tent_city_arafah_dawn_1791000100000.jpg",
@@ -1547,7 +1549,9 @@ function renderResponsiveSearchImage(src: string, alt: string, sizes: string, pr
 
 function renderDestinationOfficialSources(destinationId: string, locale: "en" | "bn"): string {
   const sources = DESTINATION_OFFICIAL_SOURCES[destinationId] ?? [];
-  const flightPlanner = locale === "bn"
+  const flightPlanner = destinationId === "japan-guide" && locale === "en"
+    ? '<section aria-labelledby="destination-flight-planner"><h2 id="destination-flight-planner">Flights from the UK</h2><p>This guide does not display a live fare. Compare current routes and prices for your departure airport and dates.</p></section>'
+    : locale === "bn"
     ? '<section aria-labelledby="destination-flight-planner"><h2 id="destination-flight-planner">ঢাকা থেকে ফ্লাইট খুঁজুন</h2><p>এই গাইডে লাইভ ভাড়া দেখানো হয় না। বর্তমান রুট ও বিকল্প দেখতে <a href="/bn/flights">সম্পূর্ণ ফ্লাইট প্ল্যানার খুলুন</a>।</p></section>'
     : '<section aria-labelledby="destination-flight-planner"><h2 id="destination-flight-planner">Flights from Dhaka</h2><p>This guide does not display a live fare. <a href="/flights">Open the full flight planner</a> to review current routes and options.</p></section>';
   if (!sources.length) return flightPlanner;
@@ -1564,11 +1568,15 @@ function renderDestinationOfficialSources(destinationId: string, locale: "en" | 
 
 function renderDestinationDirectoryCards(locale: "en" | "bn"): string {
   const guides = locale === "bn" ? getLocalizedDestinations("bn") : DESTINATIONS_DATA;
-  const localePrefix = locale === "bn" ? "/bn" : "";
   return `<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">${guides.map((guide, index) => {
     const image = DESTINATION_HERO_IMAGES[guide.id];
     if (!image) return "";
-    const path = `${localePrefix}/destinations/${guide.id}`;
+    // English-only guides (no Bengali twin, e.g. japan-guide) must not emit a
+    // /bn/ link to a page that does not exist; the shared gate falls back to
+    // the real English path instead.
+    const englishPath = `/destinations/${guide.id}`;
+    const path =
+      locale === "bn" && hasBengaliCounterpart(englishPath) ? `/bn${englishPath}` : englishPath;
     const title = guide.title || guide.country;
     const alt = locale === "bn" ? image.altBn : image.altEn;
     return `<a href="${escapeHtml(path)}" class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"><div class="relative aspect-[16/9] overflow-hidden bg-slate-100">${renderResponsiveSearchImage(image.src, alt, "(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw", index === 0)}<span class="absolute left-3 top-3 rounded-full border border-white/70 bg-white/95 px-2.5 py-1 text-xs font-semibold text-brand-navy">${escapeHtml(guide.country)}</span></div><div class="space-y-2 p-4 sm:p-5"><h2 class="font-serif text-xl font-bold text-brand-navy">${escapeHtml(title)}</h2><p class="line-clamp-3 text-sm leading-relaxed text-slate-600">${escapeHtml(guide.quickAnswer)}</p><span class="inline-flex items-center gap-2 pt-1 text-sm font-bold text-brand-navy">${locale === "bn" ? "গাইড খুলুন" : "Open destination guide"}</span></div></a>`;
@@ -2437,6 +2445,8 @@ function buildAllRoutes(): PrerenderRoute[] {
         ? "Paris Itinerary from Bangladesh: Landmarks & Planning | URAL"
         : d.id === "new-york-guide"
         ? "New York City Itinerary from Bangladesh: Landmarks & Planning | URAL"
+        : d.id === "japan-guide"
+        ? "Japan Tour Itinerary & Travel Plan from the UK | URAL"
         : `${d.country} Tour Itinerary & Travel Plan from Bangladesh | URAL`;
     const description =
       d.id === "nepal-guide"
@@ -2457,11 +2467,13 @@ function buildAllRoutes(): PrerenderRoute[] {
         ? "Plan a flexible Paris itinerary around museums, landmarks and the Seine. Check current opening, ticket, transport and entry information for your dates."
         : d.id === "new-york-guide"
         ? "Plan New York City around harbor sights, parks, museums and selected neighborhoods. Check current attraction, transport and entry information for your dates."
+        : d.id === "japan-guide"
+        ? "Plan a Japan trip from the UK covering Tokyo, Osaka and Kyoto. Check 90-day visa-free visits for British citizens, the JR Pass, and seasonal planning."
         : `Find tourist route plans, day-by-day itineraries and local planning notes. Check current costs, access and schedules for your dates.`;
     const extraNodes: Record<string, unknown>[] = [
       touristTripSchema({
         url: destUrl,
-        name: `${d.country} destination guide from Dhaka`,
+        name: `${d.country} destination guide from ${d.id === "japan-guide" ? "the UK" : "Dhaka"}`,
         description,
         country: d.country,
         places: d.itinerary?.map((p) => p.title) || [d.country],
@@ -2493,15 +2505,16 @@ function buildAllRoutes(): PrerenderRoute[] {
           <ol>${d.itinerary.map((day) => `<li><strong>Day ${escapeHtml(String(day.day))} — ${escapeHtml(day.title)}:</strong> ${day.activities.map(escapeHtml).join("; ")}</li>`).join("")}</ol>
           <h2>Local transport options</h2>
           <ul>${d.localTransport.map((option) => `<li>${escapeHtml(option)}</li>`).join("")}</ul>
-          <p><strong>Budget planning note:</strong> ${escapeHtml(d.budgetBdt)}. Review international flights and current entry rules separately.</p>
+          ${d.id === "japan-guide" ? renderToStaticMarkup(React.createElement(JapanBudget)) : `<p><strong>Budget planning note:</strong> ${escapeHtml(d.budgetBdt)}. Review international flights and current entry rules separately.</p>`}
+          ${d.id === "japan-guide" ? `<section><h2>Where to stay</h2><ul><li><a href="/hotels/tokyo-hotels">Tokyo hotel area guide</a></li><li><a href="/hotels/osaka-hotels">Osaka hotel area guide</a></li><li><a href="/hotels/kyoto-hotels">Kyoto hotel area guide</a></li></ul><p><a href="/blog/mount-fuji-lake-kawaguchiko-day-tour-from-tokyo">Mount Fuji and Lake Kawaguchiko day tour guide</a></p></section>` : ""}
           ${renderToStaticMarkup(React.createElement(EvisaDestinationPlacement, { guideId: d.id, lang: "en" }))}
           ${renderDestinationOfficialSources(d.id, "en")}
           ${d.id === "london-guide" ? '<p><a href="/experiences/europe?city=london">Explore London activities and experiences</a></p>' : d.id === "italy-guide" ? '<p><a href="/experiences/europe?city=rome-italy">Explore Italy activities and experiences</a></p>' : d.id === "paris-guide" ? '<p><a href="/experiences/europe?city=paris">Explore Paris activities and experiences</a></p>' : d.id === "new-york-guide" ? '<p><a href="/experiences/europe?city=new-york">Explore New York City activities and experiences</a></p>' : ""}
           <section>
-            <h2>${escapeHtml(d.country)} key facts for travelers from Bangladesh</h2>
+            <h2>${escapeHtml(d.country)} key facts for ${d.id === "japan-guide" ? "UK travellers" : "travelers from Bangladesh"}</h2>
             <ul>${d.keyFacts.map((fact) => `<li><strong>${escapeHtml(fact.label)}:</strong> ${escapeHtml(fact.value)}</li>`).join("")}</ul>
           </section>
-          ${renderLandingFaqs(`${d.id}-faqs`, `${d.country} itinerary questions for Bangladeshi travelers`, dFaq)}
+          ${renderLandingFaqs(`${d.id}-faqs`, `${d.country} itinerary questions for ${d.id === "japan-guide" ? "UK travellers" : "Bangladeshi travelers"}`, dFaq)}
         </article>
       `,
     });

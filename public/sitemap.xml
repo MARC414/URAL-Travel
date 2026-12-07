@@ -207,6 +207,33 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/hotels/maldives-hotels" />
   </url>
   <url>
+    <loc>https://uraltravel.co.uk/hotels/tokyo-hotels</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/hotels/tokyo-hotels" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://uraltravel.co.uk/bn/hotels/tokyo-hotels" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/hotels/tokyo-hotels" />
+  </url>
+  <url>
+    <loc>https://uraltravel.co.uk/hotels/osaka-hotels</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/hotels/osaka-hotels" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://uraltravel.co.uk/bn/hotels/osaka-hotels" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/hotels/osaka-hotels" />
+  </url>
+  <url>
+    <loc>https://uraltravel.co.uk/hotels/kyoto-hotels</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/hotels/kyoto-hotels" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://uraltravel.co.uk/bn/hotels/kyoto-hotels" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/hotels/kyoto-hotels" />
+  </url>
+  <url>
     <loc>https://uraltravel.co.uk/visa-free-countries</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -394,6 +421,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/destinations/kashmir-guide" />
     <xhtml:link rel="alternate" hreflang="bn" href="https://uraltravel.co.uk/bn/destinations/kashmir-guide" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/destinations/kashmir-guide" />
+  </url>
+  <url>
+    <loc>https://uraltravel.co.uk/destinations/japan-guide</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/destinations/japan-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/destinations/japan-guide" />
   </url>
   <url>
     <loc>https://uraltravel.co.uk/costs</loc>
@@ -1252,7 +1287,7 @@
   </url>
   <url>
     <loc>https://uraltravel.co.uk/blog/mount-fuji-lake-kawaguchiko-day-tour-from-tokyo</loc>
-    <lastmod>2026-12-06T09:00:00+06:00</lastmod>
+    <lastmod>2026-12-07T09:00:00+06:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/blog/mount-fuji-lake-kawaguchiko-day-tour-from-tokyo" />
@@ -1455,6 +1490,33 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/hotels/maldives-hotels" />
     <xhtml:link rel="alternate" hreflang="bn" href="https://uraltravel.co.uk/bn/hotels/maldives-hotels" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/hotels/maldives-hotels" />
+  </url>
+  <url>
+    <loc>https://uraltravel.co.uk/bn/hotels/tokyo-hotels</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/hotels/tokyo-hotels" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://uraltravel.co.uk/bn/hotels/tokyo-hotels" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/hotels/tokyo-hotels" />
+  </url>
+  <url>
+    <loc>https://uraltravel.co.uk/bn/hotels/osaka-hotels</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/hotels/osaka-hotels" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://uraltravel.co.uk/bn/hotels/osaka-hotels" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/hotels/osaka-hotels" />
+  </url>
+  <url>
+    <loc>https://uraltravel.co.uk/bn/hotels/kyoto-hotels</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/hotels/kyoto-hotels" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://uraltravel.co.uk/bn/hotels/kyoto-hotels" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/hotels/kyoto-hotels" />
   </url>
   <url>
     <loc>https://uraltravel.co.uk/bn/visa-free-countries</loc>

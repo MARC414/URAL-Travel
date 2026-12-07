@@ -186,6 +186,96 @@ export const HOTELS_DATA: HotelGuide[] = [
       },
     ],
   },
+  {
+    id: "tokyo-hotels",
+    city: "Tokyo",
+    country: "Japan",
+    description: "Compare Tokyo neighborhoods by the places you plan to visit, preferred pace, transport and dining needs. Room availability and total cost vary by dates and booking terms, so check a live listing before deciding.",
+    neighborhoods: [
+      { name: "Shinjuku", description: "A massive transport and entertainment hub with the world's busiest station. Suits an itinerary that values rail access, observation decks and late-night options; check the exact property exit and walking route.", vibe: "Rail hub, nightlife, observation decks" },
+      { name: "Shibuya / Harajuku", description: "A youth-culture and shopping corridor with major rail interchanges. Compare the property's station access, street noise and proximity to the sights on your list.", vibe: "Shopping, youth culture, transit crossroads" },
+      { name: "Ginza / Tokyo Station", description: "An upscale retail and business district with direct Shinkansen access. Fits a plan that prioritises department stores, fine dining and bullet-train departures; verify the room configuration and total price.", vibe: "Upscale shopping, Shinkansen access, central" },
+      { name: "Asakusa / Ueno", description: "A cultural area around Senso-ji and Ueno Park museums. Check the property's route to the subway lines you will use and the evening atmosphere around the temple precinct.", vibe: "Temples, museums, cultural pace" },
+    ],
+    quickAnswer: "For Tokyo, compare Shinjuku, Shibuya/Harajuku, Ginza/Tokyo Station and Asakusa/Ueno against your itinerary, rail needs and preferred pace. Hotel prices and availability change with dates, room type and occupancy; compare live totals and booking terms before choosing.",
+    keyFacts: [
+      { label: "Rail hub and nightlife", value: "Shinjuku" },
+      { label: "Shopping and youth culture", value: "Shibuya / Harajuku" },
+      { label: "Shinkansen access and upscale retail", value: "Ginza / Tokyo Station" },
+      { label: "Temples and museums", value: "Asakusa / Ueno" },
+      { label: "Before booking", value: "Check exact station exit, room terms and total" },
+    ],
+    faqs: [
+      {
+        question: "Which Tokyo neighborhood should I choose for a first visit?",
+        answer: "Compare Shinjuku, Shibuya/Harajuku, Ginza/Tokyo Station and Asakusa/Ueno against your planned activities, rail lines and preferred evening atmosphere. Confirm the exact property location and recent listing details rather than relying on a neighborhood label alone.",
+      },
+      {
+        question: "How do I compare Tokyo hotel prices?",
+        answer: "Search the same dates, guest count, room type and cancellation conditions. Compare the checkout total after taxes and service charges, and confirm which meals and payment terms are included.",
+      },
+      {
+        question: "Is it better to stay near a JR Yamanote Line station?",
+        answer: "The Yamanote Line loops central Tokyo and connects most major districts. Staying near a Yamanote station simplifies cross-city travel, but also compare Tokyo Metro access for your specific itinerary; some areas are better served by subway.",
+      },
+    ],
+  },
+  {
+    id: "osaka-hotels",
+    city: "Osaka",
+    country: "Japan",
+    description: "Compare Osaka neighborhoods by the places you plan to visit, preferred pace, transport and dining needs. Room availability and total cost vary by dates and booking terms, so check a live listing before deciding.",
+    neighborhoods: [
+      { name: "Namba / Dotonbori", description: "A lively canal-side entertainment and food district with major subway interchanges. Suits a plan focused on street food, nightlife and easy Kansai Airport access; check the exact property address and likely evening noise.", vibe: "Food streets, nightlife, airport rail link" },
+      { name: "Umeda / Osaka Station", description: "A major commercial and transport hub with department stores and rail connections to Shin-Osaka for the Shinkansen. Fits an itinerary that values shopping, day-trip departures and the Midosuji subway spine; verify the room configuration and total price.", vibe: "Shopping, rail connections, transit hub" },
+      { name: "Tennoji / Abeno", description: "A southern gateway with Abeno Harukas tower, Tennoji Park and zoo. Compare the property's route to your planned sights and the transport you will use for day trips.", vibe: "Observation tower, park, southern access" },
+    ],
+    quickAnswer: "For Osaka, compare Namba/Dotonbori, Umeda/Osaka Station and Tennoji/Abeno against your itinerary, rail needs and food preferences. Hotel prices and availability change with dates, room type and occupancy; compare live totals and booking terms before choosing.",
+    keyFacts: [
+      { label: "Food streets and airport rail", value: "Namba / Dotonbori" },
+      { label: "Shopping and rail hub", value: "Umeda / Osaka Station" },
+      { label: "Southern gateway with tower and park", value: "Tennoji / Abeno" },
+      { label: "Before booking", value: "Check exact station access, room terms and total" },
+    ],
+    faqs: [
+      {
+        question: "Which Osaka area is best for food and nightlife?",
+        answer: "Namba and Dotonbori are the classic choices for street food, izakaya and evening atmosphere. Check the property's exact address for noise and walking distance to the canal area you want.",
+      },
+      {
+        question: "Should I stay in Umeda or Namba for day trips?",
+        answer: "Umeda (Osaka Station) has JR Kobe and Kyoto lines for day trips; change at Shin-Osaka for the Shinkansen. Namba has the Nankai Airport Express for Kansai Airport and the Kintetsu Line for Nara. Choose based on your primary day-trip direction.",
+      },
+    ],
+  },
+  {
+    id: "kyoto-hotels",
+    city: "Kyoto",
+    country: "Japan",
+    description: "Compare Kyoto neighborhoods by the temples, gardens and districts you plan to visit, preferred pace, transport and dining needs. Room availability and total cost vary by dates and booking terms, so check a live listing before deciding.",
+    neighborhoods: [
+      { name: "Gion / Higashiyama", description: "A historic preservation district with temples, teahouses and the Kamo River. Suits a plan focused on early-morning temple visits and evening walks; check the property's bus route to Kyoto Station and the exact street atmosphere.", vibe: "Temples, teahouses, historic pace" },
+      { name: "Kawaramachi / Shijo", description: "A central shopping and dining corridor with Hankyu and Keihan railway termini. Fits an itinerary that values department stores, Nishiki Market and quick subway access; verify the room configuration and total price.", vibe: "Shopping, market, rail termini" },
+      { name: "Kyoto Station / Central", description: "A modern transport hub with the Shinkansen, JR lines, subway and a major bus terminal. Suits a plan with frequent day trips or a late arrival; check the property's walking distance to the station concourse.", vibe: "Shinkansen hub, bus terminal, day-trip base" },
+    ],
+    quickAnswer: "For Kyoto, compare Gion/Higashiyama, Kawaramachi/Shijo and Kyoto Station/Central against your temple itinerary, rail needs and preferred evening pace. Hotel prices and availability change with dates, room type and occupancy; compare live totals and booking terms before choosing.",
+    keyFacts: [
+      { label: "Historic temples and teahouses", value: "Gion / Higashiyama" },
+      { label: "Shopping, market and rail termini", value: "Kawaramachi / Shijo" },
+      { label: "Shinkansen and day-trip hub", value: "Kyoto Station / Central" },
+      { label: "Before booking", value: "Check bus route to station, room terms and total" },
+    ],
+    faqs: [
+      {
+        question: "Should I stay near Kyoto Station or in Gion for temple visits?",
+        answer: "Gion and southern Higashiyama offer convenient access to Yasaka Shrine and Kiyomizu-dera; the Philosopher's Path is farther north. Kyoto Station is better if you have day trips (Nara, Osaka, Arashiyama) or a late Shinkansen arrival. Check current bus routes and allow extra time for traffic.",
+      },
+      {
+        question: "How do I get around Kyoto from my hotel?",
+        answer: "Kyoto has city buses, two subway lines and other railways; not all temples are close to the subway. Compare current pass prices against the routes you plan to use. Taxis are available but can be slow in peak tourist seasons; confirm the route with the driver.",
+      },
+    ],
+  }
 ];
 
 export const VISA_DATA: VisaGuide[] = [
@@ -1145,6 +1235,55 @@ export const DESTINATIONS_DATA: DestinationGuide[] = [
       { question: "Is a visa required?", answer: "Yes, Bangladeshi citizens must apply for a Pakistan visa before travel." }
     ],
     schemaMarkup: { type: "DestinationGuide", description: "Azad Kashmir destination planning guide", code: `{"@context":"https://schema.org","@type":"TouristDestination","name":"Azad Kashmir"}` }
+  },
+  {
+    id: "japan-guide",
+    country: "Japan",
+    title: "Japan Destination Guide from the UK: Tokyo, Osaka, Kyoto",
+    description: "A flexible Japan planning guide for UK travellers considering Tokyo, Osaka and Kyoto. Use the outline to shape a trip, then check current flight, rail and entry details for your dates.",
+    bestTimeToVisit: "Choose dates around your interests — cherry blossom (late March to early April), autumn colour (November) or shoulder months for fewer crowds. Check current weather, attraction calendars and rail schedules before booking; conditions and operating hours can vary.",
+    itinerary: [
+      { day: 1, title: "Arrive in Tokyo", activities: ["Keep the first day flexible around arrival time, accommodation and jet-lag recovery.", "Choose a nearby walk or meal, and confirm the current route from Narita (NRT) or Haneda (HND) with your transport provider."] },
+      { day: 2, title: "Tokyo core — Asakusa, Ueno, Akihabara", activities: ["Plan a focused visit to Senso-ji and nearby streets after checking current opening hours and visitor guidance.", "Group Ueno Park museums and Akihabara in the same area to minimise cross-city travel."] },
+      { day: 3, title: "Tokyo west — Shinjuku, Shibuya, Harajuku", activities: ["Choose observation decks, parks or shopping areas based on current access and ticket conditions.", "Use current Tokyo Metro and JR Yamanote Line information to plan routes and transfers."] },
+      { day: 4, title: "Shinkansen to Kyoto", activities: ["Book Shinkansen seats in advance where possible; compare Nozomi, Hikari and Kodama services for your JR Pass status.", "Leave luggage at the station or use takkyubin (luggage forwarding) if staying in central Kyoto with small bags only."] },
+      { day: 5, title: "Kyoto — Gion, Higashiyama, Arashiyama", activities: ["Focus on one corridor (e.g., Higashiyama temples or Arashiyama bamboo grove) rather than trying to cover both in one day.", "Check current bus and subway routes, and confirm temple opening hours before setting a fixed schedule."] },
+      { day: 6, title: "Day trip or second Kyoto day", activities: ["Choose Nara (Todai-ji, deer park) or a second Kyoto area based on current train times and your pace.", "If visiting Nara, confirm the Kintetsu or JR Nara Line schedule and return arrangements."] },
+      { day: 7, title: "Shinkansen to Osaka", activities: ["The Shinkansen reaches Shin-Osaka in around 15 minutes; allow extra time to reach central Osaka and check in.", "Choose an evening walk in Dotonbori or a nearby neighbourhood based on current conditions."] },
+      { day: 8, title: "Osaka — Umeda, Namba, Osaka Castle", activities: ["Group Umeda sky views, Osaka Castle Park and Namba food streets in a logical sequence; check the metro map for connections.", "Check Osaka Castle tower opening hours and the current Osaka Metro service map before travel."] },
+      { day: 9, title: "Flexible day — day trip or deeper Osaka", activities: ["Choose Kobe (harbour, beef), Himeji Castle or a second Osaka neighbourhood based on current rail times and interests.", "If doing a day trip, confirm return train times and allow a buffer before any evening departure."] },
+      { day: 10, title: "Departure from Kansai (KIX) or return to Tokyo", activities: ["Check the current airport express or limousine bus schedule against your flight time.", "If connecting via Tokyo, compare Shinkansen and domestic-flight options for door-to-door time and luggage terms."] }
+    ],
+    localTransport: [
+      "Japan Rail Pass: compare current 7/14/21-day prices and eligibility against point-to-point fares. Purchase and exchange conditions depend on the seller; check the official site before buying.",
+      "IC cards (Suica, PASMO, ICOCA): check current availability and device compatibility for physical or mobile cards. They work on many trains, subways, buses and at participating shops.",
+      "Shinkansen: reserve seats at ticket machines or via the JR East/West/Central apps; Nozomi and Mizuho services require an additional special ticket with the national JR Pass; check current conditions.",
+      "Metro and city buses: use current operator apps or Google Maps for routes, operating hours and fares; allow time for walking between platforms and station exits.",
+      "Airport access: Narita Express (N'EX) or Keisei Skyliner from NRT; Tokyo Monorail or Keikyu Line from HND; Haruka Express or Nankai Airport Express from KIX. Compare current schedules and luggage terms.",
+      "Taxis and ride-hailing: available in major cities; confirm pickup rules and fare terms with the provider. Cash is still common for taxi payment."
+    ],
+    budgetBdt: "No whole-trip total is quoted. Compare current flight and rail fares in GBP for your dates, including any additional fees. Accommodation, meals, local transport and attraction tickets vary by date and travel style; compare current prices and terms before booking.",
+    quickAnswer: "This ten-day outline links Tokyo, Kyoto and Osaka at a deliberately flexible pace. Visitors travelling on a full British citizen passport can normally visit for up to 90 days without applying for a visa before travel (GOV.UK Japan entry requirements, checked 7 December 2026). Compare current flight, rail and accommodation prices for your dates; this page is not a live price quote or visa decision.",
+    keyFacts: [
+      { label: "Route focus", value: "Tokyo, Kyoto, Osaka — three main bases with Shinkansen links" },
+      { label: "Sample duration", value: "Ten flexible days; reduce stops or add nights if the pace feels tight" },
+      { label: "Entry for British citizens", value: "Up to 90 days without applying for a visa before travel (GOV.UK, checked 7 Dec 2026)" },
+      { label: "Rail planning", value: "Compare JR Pass price vs. point-to-point Shinkansen fares for your dates" },
+      { label: "Cash culture", value: "Many small shops and temples prefer cash; carry JPY alongside cards" }
+    ],
+    faqs: [
+      { question: "Do UK citizens need a visa for Japan?", answer: "According to GOV.UK, travellers with a full British citizen passport can normally visit for tourism or business for up to 90 days without applying for a visa before travel. Entry is decided by Japanese authorities. Check current requirements for your passport and purpose before travelling." },
+      { question: "Should I buy a Japan Rail Pass?", answer: "From October 2023 the JR Pass price increased significantly. Compare the current 7/14/21-day ordinary pass price against point-to-point Shinkansen fares for your specific route; whether a pass pays off depends on your route and the current fares. Regional passes (e.g., JR West Kansai, JR East Tohoku) may be better value for single-region itineraries." },
+      { question: "What is the best way to get from the airport to central Tokyo?", answer: "From Narita (NRT): Narita Express (N'EX, ~60 min, covered by JR Pass) or Keisei Skyliner (~41 min, not JR Pass). From Haneda (HND): Tokyo Monorail to Hamamatsucho (~20 min, JR Pass) or Keikyu Line to Shinagawa (~15 min, not JR Pass). Compare current schedules and luggage terms." },
+      { question: "Can I use contactless bank cards on Japanese transit?", answer: "Physical contactless bank cards are not widely accepted on subway or JR gates. Consider a physical Suica, PASMO or ICOCA card, or a compatible mobile IC card. Availability and device support vary; check the operator’s current guidance." },
+      { question: "When should I visit for cherry blossoms?", answer: "Tokyo/Kyoto/Osaka peak bloom is typically late March to early April, but dates shift each year. Check current blossom forecasts and local reports before booking." },
+      { question: "Is Japan a cash-only country?", answer: "Cards are accepted at most hotels, department stores, chain restaurants and major attractions. Many small eateries, temples, shrines and local shops prefer cash. Carry JPY for small purchases and temple offerings. Check whether your card is supported by the ATM and your bank; acceptance and fees vary." }
+    ],
+    schemaMarkup: {
+      type: "DestinationGuide",
+      description: "Japan destination planning guide from the UK",
+      code: `{"@context":"https://schema.org","@type":"TouristDestination","name":"Japan"}`
+    }
   }
 ];
 
@@ -3327,6 +3466,7 @@ export const BLOG_DATA: BlogPost[] = [
     summary: "For UK travellers in Tokyo, a Mount Fuji and Lake Kawaguchiko day tour is the one excursion most first-time visitors want to lock in. What the day covers (the Fifth Station, Chureito Pagoda, Oshino Hakkai, the Kawaguchiko lakeside), which Klook tours depart from central Tokyo, the UK entry rule for Japan, and what to check before you book — with no fixed price or invented deal window.",
     category: "Travel Tips",
     date: "December 6, 2026",
+    updatedAt: "2026-12-07",
     author: "Farhan Momen (Founder & Travel Editor)",
     readTime: "6 min read",
     references: [

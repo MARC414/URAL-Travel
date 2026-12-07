@@ -1,9 +1,10 @@
+import type { Language } from "../translations";
 import type { NavigationRecord, NavigationMenuId, NavigationMembership } from "../utils/navigation";
 
 const paired = (en: string, bn: string) => ({ en, bn });
 const member = (menu: NavigationMenuId, group: string, order: number): NavigationMembership => ({ menu, group, order });
-const link = (id: string, path: string, en: string, bn: string, memberships: NavigationMembership[] = [], subtitle?: { en: string; bn: string }): NavigationRecord => ({
-  id, path, label: paired(en, bn), memberships, publishedLocales: ["en", "bn"], ...(subtitle ? { subtitle } : {}),
+const link = (id: string, path: string, en: string, bn: string, memberships: NavigationMembership[] = [], subtitle?: { en: string; bn: string }, publishedLocales: readonly Language[] = ["en", "bn"]): NavigationRecord => ({
+  id, path, label: paired(en, bn), memberships, publishedLocales, ...(subtitle ? { subtitle } : {}),
 });
 
 /** Small display adapter, not a second content store. Built-path validation is mandatory. */
@@ -22,16 +23,17 @@ export const NAVIGATION_RECORDS: readonly NavigationRecord[] = [
   link("saudi-planning", "/umrah", "Saudi Arabia — Umrah & Hajj", "সৌদি আরব — উমরাহ ও হজ", [member("destinations", "middle-east", 0)], paired("Makkah, Madinah, Nusuk & BDT costs", "মক্কা, মদিনা, নুসুক ও টাকায় খরচ")),
   link("saudi-entry", "/visa/saudi-arabia-visa", "Saudi Arabia visa guide", "সৌদি আরব ভিসা গাইড", [member("destinations", "middle-east", 1)], paired("Umrah, visit & stopover routes", "উমরাহ, ভিজিট ও স্টপওভার রুট")),
   link("dubai", "/destinations/dubai-guide", "Dubai & Abu Dhabi", "দুবাই ও আবুধাবি", [member("destinations", "middle-east", 2)], paired("United Arab Emirates", "সংযুক্ত আরব আমিরাত")),
-  link("london", "/destinations/london-guide", "London", "লন্ডন", [member("destinations", "europe", 0)], paired("United Kingdom", "যুক্তরাজ্য")),
-  link("paris", "/destinations/paris-guide", "Paris", "প্যারিস", [member("destinations", "europe", 1)], paired("France", "ফ্রান্স")),
-  link("italy", "/destinations/italy-guide", "Italy", "ইতালি", [member("destinations", "europe", 2)], paired("Rome, Milan & Venice", "রোম, মিলান ও ভেনিস")),
-  link("nepal", "/destinations/nepal-guide", "Nepal", "নেপাল", [member("destinations", "asia", 0)], paired("Kathmandu & Pokhara", "কাঠমান্ডু ও পোখরা")),
-  link("thailand", "/destinations/thailand-guide", "Thailand", "থাইল্যান্ড", [member("destinations", "asia", 1)], paired("Bangkok & Phuket", "ব্যাংকক ও ফুকেট")),
-  link("malaysia", "/destinations/malaysia-guide", "Malaysia", "মালয়েশিয়া", [member("destinations", "asia", 2)], paired("Kuala Lumpur & Genting", "কুয়ালালামপুর ও গেন্টিং")),
-  link("singapore", "/destinations/singapore-guide", "Singapore", "সিঙ্গাপুর", [member("destinations", "asia", 3)], paired("City travel & Sentosa", "শহর ভ্রমণ ও সেন্টোসা")),
-  link("maldives", "/destinations/maldives-guide", "Maldives", "মালদ্বীপ", [member("destinations", "asia", 4)], paired("Local islands & resorts", "লোকাল আইল্যান্ড ও রিসোর্ট")),
-  link("pakistan", "/destinations/kashmir-guide", "Pakistan", "পাকিস্তান", [member("destinations", "asia", 5)], paired("Azad Kashmir & Neelum Valley", "আজাদ কাশ্মীর ও নীলম ভ্যালি")),
-  link("new-york", "/destinations/new-york-guide", "New York", "নিউইয়র্ক", [member("destinations", "americas", 0)], paired("United States", "যুক্তরাষ্ট্র")),
+  link("london", "/destinations/london-guide", "London", "লন্ডন", [member("destinations", "united-kingdom", 0)], paired("United Kingdom", "যুক্তরাজ্য")),
+  link("paris", "/destinations/paris-guide", "Paris", "প্যারিস", [member("destinations", "europe-americas", 0)], paired("France", "ফ্রান্স")),
+  link("italy", "/destinations/italy-guide", "Italy", "ইতালি", [member("destinations", "europe-americas", 1)], paired("Rome, Milan & Venice", "রোম, মিলান ও ভেনিস")),
+  link("nepal", "/destinations/nepal-guide", "Nepal", "নেপাল", [member("destinations", "south-asia", 0)], paired("Kathmandu & Pokhara", "কাঠমান্ডু ও পোখরা")),
+  link("thailand", "/destinations/thailand-guide", "Thailand", "থাইল্যান্ড", [member("destinations", "east-asia", 0)], paired("Bangkok & Phuket", "ব্যাংকক ও ফুকেট")),
+  link("malaysia", "/destinations/malaysia-guide", "Malaysia", "মালয়েশিয়া", [member("destinations", "east-asia", 1)], paired("Kuala Lumpur & Genting", "কুয়ালালামপুর ও গেন্টিং")),
+  link("singapore", "/destinations/singapore-guide", "Singapore", "সিঙ্গাপুর", [member("destinations", "east-asia", 2)], paired("City travel & Sentosa", "শহর ভ্রমণ ও সেন্টোসা")),
+  link("japan", "/destinations/japan-guide", "Japan", "জাপান", [member("destinations", "east-asia", 3)], paired("Tokyo, Osaka & Kyoto", "টোকিও, ওসাকা, ক্যোতো"), ["en"]),
+  link("maldives", "/destinations/maldives-guide", "Maldives", "মালদ্বীপ", [member("destinations", "south-asia", 1)], paired("Local islands & resorts", "লোকাল আইল্যান্ড ও রিসোর্ট")),
+  link("pakistan", "/destinations/kashmir-guide", "Pakistan", "পাকিস্তান", [member("destinations", "south-asia", 2)], paired("Azad Kashmir & Neelum Valley", "আজাদ কাশ্মীর ও নীলম ভ্যালি")),
+  link("new-york", "/destinations/new-york-guide", "New York", "নিউইয়র্ক", [member("destinations", "europe-americas", 2)], paired("United States", "যুক্তরাষ্ট্র")),
   link("activities-asia", "/experiences/asia", "Asia & Middle East", "এশিয়া ও মধ্যপ্রাচ্য", [member("activities", "regions", 0)], paired("Tours, attractions & activity options", "ট্যুর, দর্শনীয় স্থান ও অ্যাক্টিভিটি")),
   link("activities-europe", "/experiences/europe", "Europe, UK & USA", "ইউরোপ, যুক্তরাজ্য ও যুক্তরাষ্ট্র", [member("activities", "regions", 1)], paired("City experiences & sightseeing passes", "শহর ভ্রমণ ও সাইটসিয়িং পাস")),
   link("activities-dubai", "/experiences/asia?city=dubai-klook", "Dubai", "দুবাই", [member("activities", "cities", 0)]),
@@ -67,7 +69,7 @@ export const NAVIGATION_LAYOUT = {
   utility: ["home", "about", "partners", "contact"],
   primary: ["destinations", "flights", "hotels", "visas", "umrah", "tools", "activities"],
   menus: {
-    destinations: { title: paired("Destination guides", "গন্তব্যের ভ্রমণ গাইড"), description: paired("Choose a place. Find the guide for your trip.", "গন্তব্য বেছে নিয়ে ভ্রমণের গাইড দেখুন।"), all: paired("All destinations", "সব গন্তব্য"), groups: [["middle-east", paired("Middle East", "মধ্যপ্রাচ্য")], ["europe", paired("Europe & UK", "ইউরোপ ও যুক্তরাজ্য")], ["asia", paired("Asia", "এশিয়া")], ["americas", paired("Americas", "আমেরিকা")]] },
+    destinations: { title: paired("Destination guides", "গন্তব্যের ভ্রমণ গাইড"), description: paired("Choose a place. Find the guide for your trip.", "গন্তব্য বেছে নিয়ে ভ্রমণের গাইড দেখুন।"), all: paired("All destinations", "সব গন্তব্য"), groups: [["united-kingdom", paired("United Kingdom", "যুক্তরাজ্য")], ["europe-americas", paired("Europe & Americas", "ইউরোপ ও আমেরিকা")], ["middle-east", paired("Middle East", "মধ্যপ্রাচ্য")], ["south-asia", paired("South Asia", "দক্ষিণ এশিয়া")], ["east-asia", paired("East Asia", "পূর্ব এশিয়া")]] },
     activities: { title: paired("Things to do on your trip", "ভ্রমণে কী কী করবেন"), description: paired("Activities, city experiences and individual attraction guides.", "অ্যাক্টিভিটি, শহর ভ্রমণ ও দর্শনীয় স্থানের গাইড।"), all: paired("All activities & passes", "সব অ্যাক্টিভিটি ও পাস"), groups: [["regions", paired("Browse by region", "অঞ্চল ধরে দেখুন")], ["cities", paired("City shortcuts", "শহর ধরে দেখুন")], ["understand", paired("Understand before booking", "বুকিংয়ের আগে জেনে নিন")]] },
     visas: { title: paired("Visa rules & application guides", "ভিসার নিয়ম ও আবেদনের গাইড"), description: paired("Check entry requirements before you book.", "বুকিংয়ের আগে প্রবেশের শর্ত যাচাই করুন।"), all: paired("All visa guides", "সব ভিসা গাইড"), groups: [["asia", paired("Asia", "এশিয়া")], ["middle-east", paired("Middle East", "মধ্যপ্রাচ্য")], ["prepare", paired("Prepare & get help", "প্রস্তুতি ও সহায়তা")]] },
     tools: { title: paired("Plan with the right guide or tool", "গাইড ও টুলস দিয়ে পরিকল্পনা করুন"), description: paired("Read, calculate and prepare for your journey.", "পড়ুন, হিসাব করুন ও যাত্রার প্রস্তুতি নিন।"), all: paired("All planning tools", "সব প্ল্যানিং টুলস"), allPath: "/tools", groups: [["read", paired("Read & plan", "পড়ুন ও পরিকল্পনা করুন")], ["tools", paired("Tools", "টুলস")], ["prepare", paired("Prepare & resolve", "প্রস্তুতি ও সমস্যার সমাধান")]] },

@@ -27,8 +27,8 @@ export const CURATED_BLOG_SCENES: Readonly<
   Record<string, { en: string; bn: string }>
 > = {
   "mount-fuji-lake-kawaguchiko-day-tour-from-tokyo": {
-    en: "Snow-capped Mount Fuji rising above still Lake Kawaguchiko, with the red Chureito Pagoda on the wooded hillside.",
-    bn: "শান্ত কাওয়াগুচিকো সরোর ওপর তুষার-আবৃত মাউন্ট ফুজি, এবং পাহাড়ে লাল চুরেইটো পাগোডা।",
+    en: "AI-generated illustration inspired by Mount Fuji and Lake Kawaguchiko in spring.",
+    bn: "বসন্তে মাউন্ট ফুজি ও কাওয়াগুচিকো লেক থেকে অনুপ্রাণিত এআই-তৈরি চিত্র।",
   },
   "bangkok-day-trips-attractions-bangladesh-guide": {
     en: "Wat Arun's gilded prang glowing at sunset across the Chao Phraya, with longtail boats and the city skyline behind.",
