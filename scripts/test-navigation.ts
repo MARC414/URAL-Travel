@@ -6,10 +6,11 @@ const { NAVIGATION_RECORDS } = await import("../src/data/navigation");
 const { buildNavigation, navigationHref, activeNavigationMenu, isNavigationPathCurrent } = await import("../src/utils/navigation");
 const expected = {
   destinations: [
+    ["/destinations/london-guide"],
+    ["/destinations/paris-guide", "/destinations/italy-guide", "/destinations/new-york-guide"],
     ["/umrah", "/visa/saudi-arabia-visa", "/destinations/dubai-guide"],
-    ["/destinations/london-guide", "/destinations/paris-guide", "/destinations/italy-guide"],
-    ["/destinations/nepal-guide", "/destinations/thailand-guide", "/destinations/malaysia-guide", "/destinations/singapore-guide", "/destinations/maldives-guide", "/destinations/kashmir-guide"],
-    ["/destinations/new-york-guide"],
+    ["/destinations/nepal-guide", "/destinations/maldives-guide", "/destinations/kashmir-guide"],
+    ["/destinations/thailand-guide", "/destinations/malaysia-guide", "/destinations/singapore-guide", "/destinations/japan-guide"],
   ],
   activities: [
     ["/experiences/asia", "/experiences/europe"],
@@ -34,7 +35,7 @@ const bn = buildNavigation(NAVIGATION_RECORDS, "bn");
 test("Readers scan the seven approved tasks, not suppliers", () => {
   assert.deepEqual(en.primary.map(item => item.label), ["Destinations", "Flights", "Hotels", "Visa Guides", "Umrah & Hajj", "Guides & Tools", "Things to Do"]);
   assert.deepEqual(en.utility.map(item => item.path), ["/", "/about", "/partners", "/contact"]);
-  assert.deepEqual(en.menus.destinations.groups.map(group => group.label), ["Middle East", "Europe & UK", "Asia", "Americas"]);
+  assert.deepEqual(en.menus.destinations.groups.map(group => group.label), ["United Kingdom", "Europe & Americas", "Middle East", "South Asia", "East Asia"]);
 });
 test("Guides & Tools opens the blog while the mega panel routes to the tools hub", () => {
   for (const model of [en, bn]) {
@@ -49,7 +50,8 @@ test("Guides & Tools opens the blog while the mega panel routes to the tools hub
 for (const id of ["destinations", "activities", "visas", "tools"] as const) {
   test(`${id}: approved group destinations survive in both locales`, () => {
     assert.deepEqual(en.menus[id].groups.map(group => group.items.map(item => item.path)), expected[id]);
-    assert.deepEqual(bn.menus[id].groups.map(group => group.items.map(item => item.path)), expected[id]);
+    assert.deepEqual(bn.menus[id].groups.map(group => group.items.map(item => item.path)),
+      id === "destinations" ? expected.destinations.map(group => group.filter(path => path !== "/destinations/japan-guide")) : expected[id]);
     assert.ok(bn.menus[id].groups.every(group => group.items.every(item => /[\u0980-\u09FF]/.test(item.label))));
   });
 }

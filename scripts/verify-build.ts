@@ -464,7 +464,7 @@ check(
 );
 const preparedSiteSearch = prepareSiteSearchIndex(siteSearchEntries);
 check(
-  Object.keys(HOTEL_GUIDE_DESTINATIONS).length === 6 &&
+  Object.keys(HOTEL_GUIDE_DESTINATIONS).length === 9 &&
     Object.values(HOTEL_GUIDE_DESTINATIONS).every((destinationId) => Boolean(DESTINATION_HERO_IMAGES[destinationId])),
   "each existing hotel-area guide is paired with a matching generated destination image"
 );
@@ -567,21 +567,44 @@ check(
     destinationFlightWidgetSource.includes("Compare flights on Aviasales"),
   "destination widget exposes both partner handoffs without rendering simulated inline fare cards"
 );
+const japanHtml = read(path.join(DIST_DIR, "destinations", "japan-guide.html")) ?? "";
+check(
+  japanHtml.includes("Flights from the UK") &&
+    japanHtml.includes("Japan destination guide from the UK") &&
+    !japanHtml.includes("Japan destination guide from Dhaka") &&
+    destinationLandingSource.includes('guide.id === "japan-guide" ? "London Heathrow (LHR)"') &&
+    destinationLandingSource.includes("initialFrom={flightOrigin}"),
+  "Japan guide uses UK flight-planning copy and a London search origin"
+);
+check(
+  japanHtml.includes("Japan budget examples in GBP") && japanHtml.includes("£1 = ¥200") &&
+    japanHtml.includes("not a live exchange rate") && japanHtml.includes("¥50,000") &&
+    japanHtml.includes("¥53,000") && japanHtml.includes("https://japanrailpass.net/en/purchase/price/") &&
+    ["tokyo", "osaka", "kyoto"].every((city) => japanHtml.includes(`href="/hotels/${city}-hotels"`)) &&
+    !japanHtml.includes("https://www.jrpass.com/") &&
+    DESTINATION_HERO_IMAGES["japan-guide"].src.includes("destination_japan_fuji"),
+  "Japan guide includes sourced illustrative GBP examples, official pass link, city hotel links and Fuji artwork"
+);
 const destinationReferencePagesValid = DESTINATIONS_DATA.every((destination) => {
   const enHtml = read(path.join(DIST_DIR, "destinations", `${destination.id}.html`)) ?? "";
-  const bnHtml = read(path.join(DIST_DIR, "bn", "destinations", `${destination.id}.html`)) ?? "";
+  const isEnglishOnly = destination.id === "japan-guide";
+  const bnHtml = isEnglishOnly ? "" : read(path.join(DIST_DIR, "bn", "destinations", `${destination.id}.html`)) ?? "";
   const sources = DESTINATION_OFFICIAL_SOURCES[destination.id] ?? [];
-  const staticFallback = Boolean(
-    enHtml.includes('href="/flights"') && enHtml.includes("Open the full flight planner") &&
+  const enStaticFallback = Boolean(
+    (isEnglishOnly ? enHtml.includes("Flights from the UK") : enHtml.includes('href="/flights"') && enHtml.includes("Open the full flight planner")) &&
+    enHtml.includes("does not display a live fare")
+  );
+  const bnStaticFallback = isEnglishOnly || Boolean(
     bnHtml.includes('href="/bn/flights"') && bnHtml.includes("সম্পূর্ণ ফ্লাইট প্ল্যানার খুলুন") &&
-    enHtml.includes("does not display a live fare") && bnHtml.includes("লাইভ ভাড়া")
+    bnHtml.includes("লাইভ ভাড়া")
   );
   const sourceAnchors = sources.every((source) => {
     const escapedUrl = source.url.replace(/&/g, "&amp;");
-    return enHtml.includes(`href="${escapedUrl}"`) && enHtml.includes(source.labelEn) &&
-      bnHtml.includes(`href="${escapedUrl}"`) && bnHtml.includes(source.labelBn);
+    const enHas = enHtml.includes(`href="${escapedUrl}"`) && enHtml.includes(source.labelEn);
+    const bnHas = isEnglishOnly || (bnHtml.includes(`href="${escapedUrl}"`) && bnHtml.includes(source.labelBn));
+    return enHas && bnHas;
   });
-  return staticFallback && sourceAnchors;
+  return enStaticFallback && bnStaticFallback && sourceAnchors;
 });
 check(
   destinationReferencePagesValid,
@@ -4779,7 +4802,12 @@ if (rss) {
   // extractors and generated scheduled-blog metadata into lazy blog-only chunks
   // (measured 166.5 KB gzip today and 166.5 KB with --include-unpublished; the
   // entry graph now only grows by ~18 bytes gzip of slug text per new post).
-  const EAGER_JS_BUDGET_KB = 185;
+  // Raised from 185 KB to 186 KB on 7 December 2026 for the U1 Japan hub: the
+  // 11th homepage destination card plus its east-asia nav record add ~0.3 KB of
+  // genuine eager copy (tag, alt, label, subtitle). No route-level chunk leaked
+  // in — the Japan guide body still ships in the lazy DestinationsRouteView
+  // chunk. Follow-up: move homepage card data behind a lazy chunk to reclaim it.
+  const EAGER_JS_BUDGET_KB = 186;
   const contentDataIsEager = [...new Set([...eagerScripts, ...eagerPreloads])].some((url) =>
     /content-data/i.test(url)
   );

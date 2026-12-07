@@ -21,6 +21,9 @@ https://uraltravel.co.uk/hotels/kuala-lumpur-hotels
 https://uraltravel.co.uk/hotels/dubai-hotels
 https://uraltravel.co.uk/hotels/singapore-hotels
 https://uraltravel.co.uk/hotels/maldives-hotels
+https://uraltravel.co.uk/hotels/tokyo-hotels
+https://uraltravel.co.uk/hotels/osaka-hotels
+https://uraltravel.co.uk/hotels/kyoto-hotels
 https://uraltravel.co.uk/visa-free-countries
 https://uraltravel.co.uk/visa
 https://uraltravel.co.uk/visa/nepal-visa
@@ -42,6 +45,7 @@ https://uraltravel.co.uk/destinations/italy-guide
 https://uraltravel.co.uk/destinations/paris-guide
 https://uraltravel.co.uk/destinations/new-york-guide
 https://uraltravel.co.uk/destinations/kashmir-guide
+https://uraltravel.co.uk/destinations/japan-guide
 https://uraltravel.co.uk/costs
 https://uraltravel.co.uk/costs/nepal-costs
 https://uraltravel.co.uk/costs/thailand-costs
@@ -160,6 +164,9 @@ https://uraltravel.co.uk/bn/hotels/kuala-lumpur-hotels
 https://uraltravel.co.uk/bn/hotels/dubai-hotels
 https://uraltravel.co.uk/bn/hotels/singapore-hotels
 https://uraltravel.co.uk/bn/hotels/maldives-hotels
+https://uraltravel.co.uk/bn/hotels/tokyo-hotels
+https://uraltravel.co.uk/bn/hotels/osaka-hotels
+https://uraltravel.co.uk/bn/hotels/kyoto-hotels
 https://uraltravel.co.uk/bn/visa-free-countries
 https://uraltravel.co.uk/bn/visa
 https://uraltravel.co.uk/bn/visa/nepal-visa

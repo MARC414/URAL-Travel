@@ -6,14 +6,16 @@ import { ResponsiveImage } from "./ResponsiveImage";
 const BN_CITIES: Record<string, string> = {
   "kathmandu-hotels": "কাঠমান্ডু", "bangkok-hotels": "ব্যাংকক", "kuala-lumpur-hotels": "কুয়ালালামপুর",
   "dubai-hotels": "দুবাই", "singapore-hotels": "সিঙ্গাপুর", "maldives-hotels": "মালদ্বীপ",
+  "tokyo-hotels": "টোকিও", "osaka-hotels": "ওসাকা", "kyoto-hotels": "ক্যোতো",
 };
 const BN_STAY_TITLES: Record<string, string> = {
   "kathmandu-hotels": "কাঠমান্ডুতে", "bangkok-hotels": "ব্যাংককে", "kuala-lumpur-hotels": "কুয়ালালামপুরে",
   "dubai-hotels": "দুবাইয়ে", "singapore-hotels": "সিঙ্গাপুরে", "maldives-hotels": "মালদ্বীপে",
+  "tokyo-hotels": "টোকিওতে", "osaka-hotels": "ওসাকায়", "kyoto-hotels": "ক্যোতোতে",
 };
 const BN_COUNTRIES: Record<string, string> = {
   Nepal: "নেপাল", Thailand: "থাইল্যান্ড", Malaysia: "মালয়েশিয়া", UAE: "সংযুক্ত আরব আমিরাত",
-  Singapore: "সিঙ্গাপুর", Maldives: "মালদ্বীপ",
+  Singapore: "সিঙ্গাপুর", Maldives: "মালদ্বীপ", Japan: "জাপান",
 };
 
 const SUMMARIES: Record<string, { en: string; bn: string }> = {

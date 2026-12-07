@@ -29,6 +29,7 @@ export const DESTINATION_FLIGHT_SEARCHES: Readonly<Record<string, DestinationFli
   "paris-guide": { initialTo: "Paris (CDG)" },
   "new-york-guide": { initialTo: "New York (JFK)" },
   "kashmir-guide": { initialTo: "Islamabad (ISB)" },
+  "japan-guide": { initialTo: "Tokyo (NRT)" },
 };
 
 /**
@@ -188,6 +189,20 @@ export const DESTINATION_OFFICIAL_SOURCES: Readonly<Record<string, readonly Dest
       url: "https://tourism.gov.pk/",
       labelEn: "Pakistan Tourism Development Corporation",
       labelBn: "পাকিস্তান পর্যটন উন্নয়ন কর্পোরেশন",
+    },
+  ],
+  "japan-guide": [
+    {
+      category: "entry",
+      labelEn: "GOV.UK: British citizens visiting Japan visa-free",
+      labelBn: "GOV.UK: ব্রিটিশ পাসপোর্ট হোল্ডারদের জাপান ভিসা-মুক্ত প্রবেশ",
+      url: "https://www.gov.uk/foreign-travel-advice/japan/entry-requirements",
+    },
+    {
+      category: "transport",
+      labelEn: "Japan Rail Pass: official JR Pass information and purchase",
+      labelBn: "জাপান রেল পাস: অফিশিয়াল জেআর পাস তথ্য ও কেনাকাটা",
+      url: "https://japanrailpass.net/en/purchase/price/",
     },
   ],
 };

@@ -40,10 +40,10 @@ try {
   for (const prefix of ["", "/bn"]) {
     await visit(`${prefix}/hotels`, prefix ? "বাংলাদেশি ভ্রমণকারীদের জন্য হোটেল এলাকা গাইড" : "Hotel Area Guides");
     const selector = `a[target="_blank"][href^="${prefix}/hotels/"]`;
-    await waitFor(() => document.querySelectorAll(selector).length === 6, `${prefix} hotel cards`);
+    await waitFor(() => document.querySelectorAll(selector).length === 9, `${prefix} hotel cards`);
     const cards = [...document.querySelectorAll(selector)];
     assert.doesNotMatch(document.querySelector("main").textContent, /AI-generated illustration|AI-তৈরি চিত্র|Pexels · hotel room photo/);
-    assert.equal(new Set(cards.map((link) => link.getAttribute("href"))).size, 6);
+    assert.equal(new Set(cards.map((link) => link.getAttribute("href"))).size, 9);
     for (const card of cards) {
       assert.match(card.rel, /noopener/);
       assert.match(card.rel, /noreferrer/);
@@ -55,6 +55,7 @@ try {
       ["kathmandu-hotels", "Kathmandu"], ["bangkok-hotels", "Bangkok"],
       ["kuala-lumpur-hotels", "Kuala Lumpur"], ["dubai-hotels", "Dubai"],
       ["singapore-hotels", "Singapore"], ["maldives-hotels", "Malé & Maafushi"],
+      ["tokyo-hotels", "Tokyo"], ["osaka-hotels", "Osaka"], ["kyoto-hotels", "Kyoto"],
     ];
     for (const [id, city] of guides) {
       await visit(`${prefix}/hotels/${id}`, prefix ? `${city}-এ কোথায় থাকবেন` : `Where to Stay in ${city}`);

@@ -8,6 +8,9 @@ export const HOTEL_GUIDE_DESTINATIONS: Readonly<Record<string, string>> = {
   "dubai-hotels": "dubai-guide",
   "singapore-hotels": "singapore-guide",
   "maldives-hotels": "maldives-guide",
+  "tokyo-hotels": "japan-guide",
+  "osaka-hotels": "japan-guide",
+  "kyoto-hotels": "japan-guide",
 };
 
 export const DESTINATION_HOTEL_GUIDES: Readonly<Record<string, string>> =
@@ -22,6 +25,12 @@ export function getHotelGuideDestinationImage(guideId: string) {
     src: "/assets/images/nepal_destination_1781544132297-1200.webp",
     altEn: "Illustration inspired by Kathmandu's Boudhanath Stupa",
     altBn: "কাঠমান্ডুর বৌদ্ধনাথ স্তূপ থেকে অনুপ্রাণিত চিত্র",
+  };
+  // The Fuji scene is not a city view: use an honestly labelled generic room for these cards.
+  if (["tokyo-hotels", "osaka-hotels", "kyoto-hotels"].includes(guideId)) return {
+    src: "/assets/images/hotel_guide_guest_room_20261101-1200.webp",
+    altEn: "Illustrative hotel guest room",
+    altBn: "হোটেল কক্ষের উদাহরণমূলক চিত্র",
   };
   const destinationId = HOTEL_GUIDE_DESTINATIONS[guideId];
   return destinationId ? DESTINATION_HERO_IMAGES[destinationId] : undefined;
