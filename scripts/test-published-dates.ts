@@ -16,6 +16,7 @@ import { fileURLToPath } from "node:url";
 import { BLOG_DATA } from "../src/constants";
 import { toIsoDate } from "../src/utils/schema";
 import { dhakaCalendarDate } from "./scheduledPosts";
+import { rssPublicationDate } from "../src/utils/rssPublicationDate";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
@@ -95,6 +96,16 @@ test("no built page publishes a future datePublished or dateModified", () => {
     }
   }
   assert.deepEqual(offenders, [], `built pages advertise a future date:\n  ${offenders.join("\n  ")}`);
+});
+
+test("RSS date-only entries do not invent a future morning time", () => {
+  const earlyDhaka = Date.parse("2026-12-08T18:01:00Z"); // 00:01 on 9 December in Dhaka
+  const dateOnly = rssPublicationDate("December 9, 2026", false);
+  assert.equal(dateOnly, "Tue, 08 Dec 2026 18:00:00 GMT");
+  assert.ok(Date.parse(dateOnly) <= earlyDhaka);
+  // A scheduled article's real 09:00 release is not backdated.
+  assert.equal(rssPublicationDate("December 9, 2026", true), "Wed, 09 Dec 2026 03:00:00 GMT");
+  assert.equal(rssPublicationDate("2026-12-09T12:00:00+06:00", false), "Wed, 09 Dec 2026 06:00:00 GMT");
 });
 
 test("the RSS feed does not announce an item in the future", () => {
