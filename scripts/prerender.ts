@@ -1,3 +1,4 @@
+import { rssPublicationDate } from "../src/utils/rssPublicationDate";
 import { JapanBudget } from "../src/components/JapanBudget";
 import { HomeEditorialCardsSection } from "../src/components/HomeEditorialCardsSection";
 import { TravellerCheckNote } from "../src/components/TravellerCheckNote";
@@ -5221,11 +5222,10 @@ async function submitIndexNow(urls: string[]): Promise<void> {
 }
 
 function renderRssXml(posts: typeof BLOG_DATA): string {
+  const scheduledSlugs = new Set(SCHEDULED_BLOG_DIRECTORY.map((post) => post.slug));
   const rssItems = posts.map((post) => {
     const postUrl = `${BASE_URL}/blog/${post.slug}`;
-    // toIsoDate already returns a full ISO-8601 timestamp. toUTCString yields
-    // the RFC 1123 form expected by feed readers.
-    const pubDate = new Date(toIsoDate(post.date)).toUTCString();
+    const pubDate = rssPublicationDate(post.date, scheduledSlugs.has(post.slug));
     return `    <item>
       <title>${escapeXml(post.title)}</title>
       <link>${escapeXml(postUrl)}</link>
