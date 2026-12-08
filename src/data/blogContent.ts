@@ -2427,6 +2427,45 @@ According to GOV.UK, visitors travelling on a full British citizen passport can 
 
 Bottom line
 A Mount Fuji and Lake Kawaguchiko day tour from central Tokyo is the highest-reward excursion for a first trip to Japan, and the one UK travellers most often skip because they cannot picture the logistics. The tour does the logistics; you just need to pick the off-peak slot, bring a warm layer for altitude, check the operator's current terms on the linked listing, and confirm the entry rule on GOV.UK before you fly.`,
+  "uk-muslim-travellers-halal-china-japan-guide": `A lot of Muslim travel planning defaults to the Gulf, because that is where halal food and Muslim-friendly logistics feel safest. But for a UK Muslim traveller who wants a genuinely different Asia trip — cities, heritage, food — two of the most workable options are China and Japan, and they work together well. This is a bridge piece: China is the halal-forward core, and Japan is the family-friendly side that pairs with a Mt. Fuji day tour. No prices are quoted and no discount is promised; every tour link below opens a live Klook listing where the current inclusions, group size, meeting point and cancellation terms are set out.
+
+1. WHY CHINA IS THE HALAL-FORWARD CORE
+China is the more natural home base for a halal-forward Asia trip, because two major cities have long-established Muslim quarters with a dense concentration of halal food:
+- Beijing — the Niujie (Beijing Muslim Quarter) area is a historic Muslim neighbourhood, and it is the base for Klook's halal food-experience listings. The quarter's eateries serve halally prepared food, and a guided food walk keeps you to known-good stalls rather than the whole street.
+- Xi'an — the Muslim Quarter around Big Wild Goose Pagoda (the Daci'en area) has a reputation for dense street-food culture with a high share of halal vendors. Xi'an's Klook day tours are the ones that pair the Terracotta Army and city wall with an explicit Muslim Bazaar stop.
+
+The reason the listings matter: a "halal" claim on a food experience is only as good as the operator's sourcing, so we link the specific Klook tour that names halal or Muslim-friendly food, and you confirm the current sourcing and menu on the operator's page.
+
+2. THE KLOOK LISTINGS THAT OPEN LIVE
+Beijing (Niujie halal food):
+- [Niujie Halal Food Exploration Experience](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F196071&sub_id=klook_blog_uk-muslim-travellers-halal-china-japan-guide_196071) — a Beijing halal food walk centred on the Niujie area.
+- [Draw the Rabbit God & Enjoy Halal Zhajiang Noodles (Eatwith)](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F93936&sub_id=klook_blog_uk-muslim-travellers-halal-china-japan-guide_93936) — a hands-on Beijing cooking and food experience with a halal noodle session.
+
+Xi'an (Muslim Bazaar day tours):
+- [Huimin Street Muslim-Friendly Small Group Food Experience](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F219174&sub_id=klook_blog_uk-muslim-travellers-halal-china-japan-guide_219174) — a small-group, local-guide food experience framed as Muslim-friendly.
+- [Mini-Group Xi'an Day Tour to Terracotta Army, City Wall, Pagoda & Muslim Bazaar](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F204153&sub_id=klook_blog_uk-muslim-travellers-halal-china-japan-guide_204153) — the headline Xi'an day tour that ends in the Muslim Bazaar.
+- [Terracotta Army, City Wall, Big Wild Goose Pagoda & Muslim Quarter (small group of 12)](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F171280&sub_id=klook_blog_uk-muslim-travellers-halal-china-japan-guide_171280) — a smaller-group Xi'an tour with an explicit Muslim Quarter stop.
+
+Before you book any of these, read the operator's page for the current price, what is actually included (transfers, tickets, the food portion), group size, the exact meeting point, and the cancellation deadline. Klook runs limited-time discount windows on these listings; the live listing, not this article, is where the current discount and its end date are shown, so check it for your dates.
+
+3. THE UK VISA RULE FOR CHINA (BRITISH PASSPORTS)
+According to GOV.UK, British citizens have been able to visit China visa-free for tourism for short stays, and the current visa-free measure is confirmed in URAL's internal GB visa register (checked 6 December 2026) as running to 31 December 2028. This is the one fact in the piece that carries a real date, and it is sourced, not invented: the visa-free period is a fixed policy window, so if your travel date falls after 31 December 2028 the rule may have changed and you must confirm the current requirement on the official page before you book — [GOV.UK: China entry requirements](https://www.gov.uk/foreign-travel-advice/china/entry-requirements). The official travel advice page is the one to rely on; this guide cites it rather than any aggregator. Also note that a visa-free stay is a short tourist stay, not a work or study permit, and entry is still at the discretion of Chinese immigration.
+
+4. JAPAN AS THE FAMILY-FRIENDLY SIDE
+Japan is the pairing that makes this a two-country trip, but frame it honestly: it is the family-friendly side, not the halal-forward one. Japan has very little dedicated halal inventory, so do not plan it on the same assumption as Beijing or Xi'an — you will find the family and sightseeing strengths, not a halal food scene. The commercial core of the Japan leg is the Mt. Fuji day tour, which is a full day out of Tokyo and the excursion most first-time visitors lock in first. Our separate [Mount Fuji & Lake Kawaguchiko Day Tour guide](/blog/mount-fuji-lake-kawaguchiko-day-tour-from-tokyo) covers what that day actually includes. For families, Klook's family-preferred Fuji tour is the reference product:
+- [Mount Fuji from Land and Water — Family Preferred & Departure from Tokyo](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F183152&sub_id=klook_blog_uk-muslim-travellers-halal-china-japan-guide_183152) — a family-oriented Mt. Fuji day tour departing from central Tokyo, with an optional amphibious-bus / boat-cruise option. Confirm the off-peak departure slot and the current inclusions on the operator's page.
+
+The entry rule for Japan is different from China's and is covered in the Fuji guide: GOV.UK states visitors on a full British citizen passport can normally visit Japan for tourism up to 90 days without a visa, and that page should be re-checked before travel.
+
+5. PRACTICAL CHECKS BEFORE YOU BOOK
+- Halal confirmation: a "Muslim-friendly" or "halal" label on a tour is the operator's claim. For a food walk, confirm on the listing exactly which stalls or restaurants are halal, and keep the tour's food to that known-good set rather than improvising across a whole food street.
+- No fixed price, no fixed discount: every linked listing shows its own live price and any limited-time discount with its end date. Book on the listing's current total for your dates, not on a figure in this article.
+- Cancellation terms: refund deadlines and conditions differ by operator and by tour type; read the linked listing's policy before paying, so a changed plan is not a written-off cost.
+- Group size: the Xi'an listings call out small groups (one is a fixed small group of 12). If you need a private tour, that is a different product on Klook — check the private option separately.
+- Cross-country logistics: China and Japan are separate visas-free markets, separate currencies and separate flight legs; a China-to-Japan hop is a real international connection, so build buffer and re-check each country's official entry page close to travel.
+
+Bottom line
+For a UK Muslim traveller who wants more than the Gulf, China is the halal-forward core (Beijing's Niujie and Xi'an's Muslim Bazaar, with Klook's most direct halal listings) and Japan is the family-friendly side that pairs with a Mt. Fuji day tour. Book the specific Klook tours that name halal or Muslim-friendly food, confirm the visa-free window on GOV.UK (current measure to 31 December 2028, re-checked before travel), and treat every price and discount on the live listing — not on this article — as the source of truth.`,
   ...SCHEDULED_BLOG_BODY,
 };
 

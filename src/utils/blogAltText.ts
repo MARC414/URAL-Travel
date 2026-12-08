@@ -26,6 +26,10 @@ export interface BlogCoverAltTextInput {
 export const CURATED_BLOG_SCENES: Readonly<
   Record<string, { en: string; bn: string }>
 > = {
+  "uk-muslim-travellers-halal-china-japan-guide": {
+    en: "Beijing's Niujie Mosque, halal food street at dusk; Terracotta Army and distant Mount Fuji.",
+    bn: "সূর্যাস্তে বেইজিং নিয়ুজি মসজিদ, হ্যালাল খাবারের রাস্তা; টেরাকোটা আর্মি ও দূরে মাউন্ট ফুজি।",
+  },
   "mount-fuji-lake-kawaguchiko-day-tour-from-tokyo": {
     en: "AI-generated illustration inspired by Mount Fuji and Lake Kawaguchiko in spring.",
     bn: "বসন্তে মাউন্ট ফুজি ও কাওয়াগুচিকো লেক থেকে অনুপ্রাণিত এআই-তৈরি চিত্র।",

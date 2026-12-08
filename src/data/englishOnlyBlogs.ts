@@ -25,6 +25,7 @@
  */
 export const ENGLISH_ONLY_BLOG_SLUGS: readonly string[] = [
   "mount-fuji-lake-kawaguchiko-day-tour-from-tokyo",
+  "uk-muslim-travellers-halal-china-japan-guide",
 ];
 
 /** True when this slug is declared English-only (and so must have no Bengali twin). */

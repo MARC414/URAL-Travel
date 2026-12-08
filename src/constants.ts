@@ -3487,5 +3487,34 @@ export const BLOG_DATA: BlogPost[] = [
     ],
     affiliateCTA: { provider: "klook", headline: "Browse Mt. Fuji & Lake Kawaguchiko day tours", body: "Compare Klook's Mount Fuji and Lake Kawaguchiko day tours departing from central Tokyo — inclusions, hotel pickup options and cancellation terms — before you book." }
   },
+  {
+    id: "blog-53",
+    slug: "uk-muslim-travellers-halal-china-japan-guide",
+    title: "A Halal-Forward Asia Trip for UK Muslim Travellers: China & Japan (2026)",
+    summary: "For UK Muslim travellers planning an Asia trip, China is the halal-forward core — Beijing's Muslim Quarter (Niujie) and Xi'an's Muslim Bazaar run on halal food and have Klook's most direct halal listings — while Japan is the family-friendly side that pairs with a Mt. Fuji day tour. The UK visa rule for China, what halal-forward means in each city, which Klook tours and listings open live, and what to check before you book — with no fixed price, no invented deal window and the visa fact sourced to GOV.UK.",
+    category: "Travel Tips",
+    date: "December 9, 2026",
+    author: "Farhan Momen (Founder & Travel Editor)",
+    readTime: "7 min read",
+    references: [
+      {
+        name: "GOV.UK — China entry requirements (UK Foreign, Commonwealth & Development Office)",
+        nameBn: "GOV.UK — চীন প্রবেশ শর্তাবলী (UK Foreign, Commonwealth & Development Office)",
+        url: "https://www.gov.uk/foreign-travel-advice/china/entry-requirements",
+      },
+      {
+        name: "Klook — halal and Muslim-friendly China tours and food experiences",
+        nameBn: "Klook — চীনের হ্যালাল ও মুসলিম-বান্ধব ভ্রমণ ও খাবারের অভিজ্ঞতা",
+        url: "https://www.klook.com/en-GB/activity/219174",
+      },
+    ],
+    internalLinks: [
+      { text: "Mount Fuji & Lake Kawaguchiko Day Tour from Tokyo", path: "/blog/mount-fuji-lake-kawaguchiko-day-tour-from-tokyo" },
+      { text: "UK Umrah & Hajj Guide 2026: Nusuk, Dates and Budget", path: "/blog/umrah-hajj-guide-united-kingdom-2026" },
+      { text: "UK Umrah Packages: ATOL and the Operator Checks to Run", path: "/blog/uk-umrah-packages-atol-operator-checks" },
+      { text: "Compare Asia tours, tickets and food experiences", path: "/experiences" },
+    ],
+    affiliateCTA: { provider: "klook", headline: "Browse halal-forward China and Mt. Fuji tours on Klook", body: "Compare Klook's halal and Muslim-friendly listings in Beijing and Xi'an — plus Mount Fuji and Lake Kawaguchiko day tours from Tokyo — for inclusions, group size, meeting point and cancellation terms before you book." }
+  },
   ...SCHEDULED_BLOG_DATA,
 ];

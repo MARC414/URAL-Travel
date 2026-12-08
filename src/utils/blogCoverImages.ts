@@ -2,6 +2,7 @@ import { SCHEDULED_BLOG_COVER_IMAGES } from "../data/scheduledBlogSeo.generated"
 
 /** Article and card photographs. Social JPEG derivatives have a separate build map. */
 const BLOG_COVER_IMAGES: Record<string, string> = {
+  "uk-muslim-travellers-halal-china-japan-guide": "blog_editorial_hero_banner_1790429994056",
   "mount-fuji-lake-kawaguchiko-day-tour-from-tokyo": "destination_japan_fuji",
   "umrah-hajj-guide-bangladesh-nusuk-bdt-cost": "umrah_makkah_haram_guide_1790430007679",
   "makkah-madinah-hotel-zones-haramain-train-guide-bangladesh": "haramain_bullet_train_1790484312808",
