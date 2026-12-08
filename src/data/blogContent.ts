@@ -2432,7 +2432,7 @@ A Mount Fuji and Lake Kawaguchiko day tour from central Tokyo is the highest-rew
 1. WHY CHINA IS THE HALAL-FORWARD CORE
 China is the more natural home base for a halal-forward Asia trip, because two major cities have long-established Muslim quarters with a dense concentration of halal food:
 - Beijing — the Niujie (Beijing Muslim Quarter) area is a historic Muslim neighbourhood, and it is the base for Klook's halal food-experience listings. The quarter's eateries serve halally prepared food, and a guided food walk keeps you to known-good stalls rather than the whole street.
-- Xi'an — the Muslim Quarter around Big Wild Goose Pagoda (the Daci'en area) has a reputation for dense street-food culture with a high share of halal vendors. Xi'an's Klook day tours are the ones that pair the Terracotta Army and city wall with an explicit Muslim Bazaar stop.
+- Xi'an — the Muslim Quarter (Huimin Street area, near the Drum Tower and the Great Mosque) has a reputation for dense street-food culture with a high share of halal vendors. Xi'an's Klook day tours pair the Terracotta Army and city wall with a Muslim Bazaar stop; Big Wild Goose Pagoda is a separate site some of those tours also visit.
 
 The reason the listings matter: a "halal" claim on a food experience is only as good as the operator's sourcing, so we link the specific Klook tour that names halal or Muslim-friendly food, and you confirm the current sourcing and menu on the operator's page.
 
@@ -2443,8 +2443,8 @@ Beijing (Niujie halal food):
 
 Xi'an (Muslim Bazaar day tours):
 - [Huimin Street Muslim-Friendly Small Group Food Experience](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F219174&sub_id=klook_blog_uk-muslim-travellers-halal-china-japan-guide_219174) — a small-group, local-guide food experience framed as Muslim-friendly.
-- [Mini-Group Xi'an Day Tour to Terracotta Army, City Wall, Pagoda & Muslim Bazaar](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F204153&sub_id=klook_blog_uk-muslim-travellers-halal-china-japan-guide_204153) — the headline Xi'an day tour that ends in the Muslim Bazaar.
-- [Terracotta Army, City Wall, Big Wild Goose Pagoda & Muslim Quarter (small group of 12)](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F171280&sub_id=klook_blog_uk-muslim-travellers-halal-china-japan-guide_171280) — a smaller-group Xi'an tour with an explicit Muslim Quarter stop.
+- [Mini-Group Xi'an Day Tour to Terracotta Army, City Wall, Pagoda & Muslim Bazaar](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F204153&sub_id=klook_blog_uk-muslim-travellers-halal-china-japan-guide_204153) — the headline Xi'an day tour that includes a Muslim Bazaar stop.
+- [Terracotta Army, City Wall, Big Wild Goose Pagoda & Muslim Quarter (small group of 12)](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F171280&sub_id=klook_blog_uk-muslim-travellers-halal-china-japan-guide_171280) — a smaller-group Xi'an tour visiting the pagoda and the Muslim Quarter.
 
 Before you book any of these, read the operator's page for the current price, what is actually included (transfers, tickets, the food portion), group size, the exact meeting point, and the cancellation deadline. Klook runs limited-time discount windows on these listings; the live listing, not this article, is where the current discount and its end date are shown, so check it for your dates.
 
