@@ -2,6 +2,7 @@ import React from "react";
 import { ExternalLink } from "lucide-react";
 
 import { getBlogHotelAffiliatePlacement } from "../utils/affiliatePlacement";
+import { withSubId } from "../utils/affiliateLinks";
 
 import {
   AFFILIATE_LINKS,
@@ -390,6 +391,18 @@ export const KLOOK_HOTEL_BLOG_PLACEMENTS: Record<string, KlookHotelBlogPlacement
     buttonEn: "Browse Klook hotel collection",
     buttonBn: "Klook-এ হোটেল তালিকা দেখুন",
   },
+  "bangkok-day-trips-attractions-bangladesh-guide": {
+    badgeEn: "🏨 PARTNER HOTEL COLLECTION · KLOOK",
+    badgeBn: "🏨 পার্টনার হোটেল তালিকা · Klook",
+    headlineEn: "Basing your day trips in Bangkok? Browse Klook’s hotel collection",
+    headlineBn: "ব্যাংককের ডে ট্রিপের বেস হিসেবে থাকছেন? Klook-এর হোটেল তালিকা দেখুন",
+    bodyEn:
+      "This tracked link opens Klook’s general Asia hotel collection, not a live quote for a selected property or your dates. Re-enter your Bangkok area, dates and guest count on Klook, then compare the same room basis and checkout total — including taxes, service charges, meals and cancellation terms. The collection reflects Klook’s own booking data, not an independent quality rating.",
+    bodyBn:
+      "এই ট্র্যাক করা লিংকটি Klook-এর সাধারণ এশিয়া হোটেল তালিকা খুলবে—নির্বাচিত হোটেল বা আপনার তারিখের লাইভ কোট নয়। Klook-এ আপনার পছন্দের ব্যাংকক এলাকা, তারিখ ও অতিথিসংখ্যা আবার দিয়ে একই রুমের শর্তে ট্যাক্স, সার্ভিস চার্জ, খাবার ও বাতিলের নিয়মসহ চূড়ান্ত মোট দাম তুলনা করুন। তালিকাটি Klook-এর নিজস্ব বুকিং ডেটার ভিত্তিতে, স্বতন্ত্র মানের রেটিং নয়।",
+    buttonEn: "Browse Klook hotel collection",
+    buttonBn: "Klook-এ হোটেল তালিকা দেখুন",
+  },
 };
 
 export function KlookHotelBlogCallout({
@@ -409,7 +422,13 @@ export function KlookHotelBlogCallout({
   ) return null;
 
   const isBn = lang === "bn";
-  const href = resolvePartnerUrl(AFFILIATE_LINKS.klookHotels);
+  // The callout opens Klook's general Asia hotel collection, not a live quote,
+  // but the collection handoff still gets its own per-article sub_id so the
+  // Travelpayouts report can say which post's callout a click came from.
+  const href = withSubId(
+    resolvePartnerUrl(AFFILIATE_LINKS.klookHotels),
+    `klook_blogcallout_${slug}`
+  );
 
   return (
     <aside
