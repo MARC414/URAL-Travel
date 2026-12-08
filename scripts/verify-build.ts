@@ -4204,6 +4204,68 @@ if (sitemap) {
     `the Klook deep-link builder forwards only https Klook hosts and refuses lookalike, plain-http, javascript: and malformed targets (${klookRedirectGuards.filter((ok) => !ok).length} of ${klookRedirectGuards.length} guards failed)`
   );
 
+  // The global attribution guard the work order defers to this pass: no built
+  // page may ship a Travelpayouts tracking-domain href that is neither a
+  // registered collection/search handoff nor one carrying its own attribution
+  // parameter. The exemption set is derived from AFFILIATE_LINKS (the single
+  // source of truth for the plain outbound bases) so a *new* bare tracking
+  // link fails the build instead of shipping unattributable.
+  const TRACKING_BASE_HOSTS = ["tpo.li", "tp.media", "tpembd.com"];
+  const registeredTrackingBases = new Set(
+    Object.values(AFFILIATE_LINKS).map((url) => url.split("?")[0])
+  );
+  const TRACKING_HREF_RE = /href="(https:\/\/[a-z0-9.-]*(?:tpo\.li|tp\.media|tpembd\.com)\/[^"]*)"/g;
+  const ATTRIBUTION_PARAM = /([?&])(?:sub_id|marker|campaign_id|ref|trk|aff)=/;
+  const unattributableTracking: string[] = [];
+  let trackingHrefsInspected = 0;
+  for (const file of distHtmlFiles) {
+    const html = read(file) ?? "";
+    if (!html.includes("tpo.li") && !html.includes("tp.media") && !html.includes("tpembd.com")) continue;
+    for (const href of html.match(TRACKING_HREF_RE) ?? []) {
+      trackingHrefsInspected += 1;
+      const url = href.slice(href.indexOf('"') + 1, href.lastIndexOf('"'));
+      const base = url.split("?")[0];
+      const normalized = url.replace(/&amp;/g, "&");
+      if (ATTRIBUTION_PARAM.test(normalized) || registeredTrackingBases.has(base)) continue;
+      const host = base.replace(/^https:\/\//, "");
+      if (!TRACKING_BASE_HOSTS.some((h) => host === h || host.endsWith(`.${h}`))) continue;
+      unattributableTracking.push(`${path.relative(DIST_DIR, file)} → ${base}`);
+    }
+  }
+  check(
+    unattributableTracking.length === 0,
+    unattributableTracking.length === 0
+      ? `every Travelpayouts tracking link across ${distHtmlFiles.length} shipped pages carries a sub_id/marker or is a registered collection handoff`
+      : `unattributable tracking links (no sub_id and not a registered base): ${unattributableTracking.slice(0, 8).join("; ")}`
+  );
+  // The guard only means something if it actually matched tracking hrefs; a
+  // broken regex that matches nothing would otherwise pass vacuously.
+  check(
+    trackingHrefsInspected > 0,
+    `the global tracking-link guard inspected ${trackingHrefsInspected} tracking hrefs across the build (a zero count would pass vacuously)`
+  );
+
+  // 2b acceptance: the Klook hotel-detail links are URL-encoded inside the ?u=
+  // forward param (hotels%2Fdetail), so assert the encoded form on the two
+  // hotel guides that already carry curated picks.
+  const bkkHotelGuideHtml = read(path.join(DIST_DIR, "hotels", "bangkok-hotels.html")) ?? "";
+  const klHotelGuideHtml = read(path.join(DIST_DIR, "hotels", "kuala-lumpur-hotels.html")) ?? "";
+  check(
+    bkkHotelGuideHtml.includes("hotels%2Fdetail") && klHotelGuideHtml.includes("hotels%2Fdetail"),
+    "the Bangkok and Kuala Lumpur hotel guides link real Klook hotel detail pages (URL-encoded inside the ?u= forward param)"
+  );
+
+  // 2b acceptance: the Bangkok day-trips post gets its Klook hotel callout, and
+  // that callout now carries a per-post sub_id so the click is attributable.
+  const bkkDayTripsSlug = "bangkok-day-trips-attractions-bangladesh-guide";
+  const bkkDayTripsHtml = read(path.join(DIST_DIR, "blog", `${bkkDayTripsSlug}.html`)) ?? "";
+  const bkkDayTripsCalloutHref = `${AFFILIATE_LINKS.klookHotels}?sub_id=${encodeURIComponent(`klook_blogcallout_${bkkDayTripsSlug}`)}`;
+  check(
+    !!KLOOK_HOTEL_BLOG_PLACEMENTS[bkkDayTripsSlug] &&
+      bkkDayTripsHtml.includes(bkkDayTripsCalloutHref.replace(/&/g, "&amp;")),
+    "the Bangkok day-trips post renders its Klook hotel callout with a per-post sub_id"
+  );
+
   // A programme pause overrides the dedicated hotel's still-active link entry.
   // Test both flags independently and restore the real registry before any
   // later render. A fallback must never carry a Klook forwarding instruction.

@@ -3,7 +3,7 @@ import { JapanBudget } from "../src/components/JapanBudget";
 import { HomeEditorialCardsSection } from "../src/components/HomeEditorialCardsSection";
 import { TravellerCheckNote } from "../src/components/TravellerCheckNote";
 import { resolveBookingCtaUrl } from "../src/utils/bookingCta";
-import { outboundLinkRel } from "../src/utils/affiliateLinks";
+import { outboundLinkRel, withSubId } from "../src/utils/affiliateLinks";
 import { resolveOfferTokens } from "../src/data/klook/bangkokArticleOffers";
 import JourneyHelpPanel from "../src/components/JourneyHelpPanel";
 import type { JourneyStage } from "../src/utils/journeyHelp";
@@ -3259,7 +3259,7 @@ function buildAllRoutes(): PrerenderRoute[] {
     const klookHotelPlacement = KLOOK_HOTEL_BLOG_PLACEMENTS[post.slug];
     const klookHotelHtml =
       klookHotelPlacement && AFFILIATE_OFFER_REGISTRY.klook.status === "active" && AFFILIATE_OFFER_REGISTRY.klookHotels.status === "active"
-        ? `<section aria-labelledby="klook-hotel-quote"><h2 id="klook-hotel-quote">${escapeHtml(klookHotelPlacement.headlineEn)}</h2><p>${escapeHtml(klookHotelPlacement.bodyEn)}</p><p><a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.klookHotels))}" data-affiliate-placement="${escapeHtml(getBlogHotelAffiliatePlacement(post.slug))}" target="_blank" rel="noopener noreferrer sponsored">${escapeHtml(klookHotelPlacement.buttonEn)}</a></p><p><em>${escapeHtml(KLOOK_HOTEL_COMMISSION_NOTE.en)}</em></p></section>`
+        ? `<section aria-labelledby="klook-hotel-quote"><h2 id="klook-hotel-quote">${escapeHtml(klookHotelPlacement.headlineEn)}</h2><p>${escapeHtml(klookHotelPlacement.bodyEn)}</p><p><a href="${escapeHtml(withSubId(resolvePartnerUrl(AFFILIATE_LINKS.klookHotels), `klook_blogcallout_${post.slug}`))}" data-affiliate-placement="${escapeHtml(getBlogHotelAffiliatePlacement(post.slug))}" target="_blank" rel="noopener noreferrer sponsored">${escapeHtml(klookHotelPlacement.buttonEn)}</a></p><p><em>${escapeHtml(KLOOK_HOTEL_COMMISSION_NOTE.en)}</em></p></section>`
         : "";
 
     routes.push({
@@ -3748,7 +3748,7 @@ function buildBengaliBody(
           bnSection(
             klookHotelPlacementBn.headlineBn,
             `<p>${escapeHtml(klookHotelPlacementBn.bodyBn)}</p>` +
-              `<p><a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.klookHotels))}" data-affiliate-placement="${escapeHtml(getBlogHotelAffiliatePlacement(id))}" target="_blank" rel="noopener noreferrer sponsored">${escapeHtml(klookHotelPlacementBn.buttonBn)}</a></p>` +
+              `<p><a href="${escapeHtml(withSubId(resolvePartnerUrl(AFFILIATE_LINKS.klookHotels), `klook_blogcallout_${id}`))}" data-affiliate-placement="${escapeHtml(getBlogHotelAffiliatePlacement(id))}" target="_blank" rel="noopener noreferrer sponsored">${escapeHtml(klookHotelPlacementBn.buttonBn)}</a></p>` +
               `<p><em>${escapeHtml(KLOOK_HOTEL_COMMISSION_NOTE.bn)}</em></p>`
           )
         );
