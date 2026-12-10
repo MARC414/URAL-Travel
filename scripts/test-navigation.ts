@@ -10,7 +10,7 @@ const expected = {
     ["/destinations/paris-guide", "/destinations/italy-guide", "/destinations/new-york-guide"],
     ["/umrah", "/visa/saudi-arabia-visa", "/destinations/dubai-guide"],
     ["/destinations/nepal-guide", "/destinations/maldives-guide", "/destinations/kashmir-guide"],
-    ["/destinations/thailand-guide", "/destinations/malaysia-guide", "/destinations/singapore-guide", "/destinations/japan-guide"],
+    ["/destinations/thailand-guide", "/destinations/malaysia-guide", "/destinations/singapore-guide", "/destinations/japan-guide", "/destinations/china-guide"],
   ],
   activities: [
     ["/experiences/asia", "/experiences/europe"],
@@ -51,7 +51,7 @@ for (const id of ["destinations", "activities", "visas", "tools"] as const) {
   test(`${id}: approved group destinations survive in both locales`, () => {
     assert.deepEqual(en.menus[id].groups.map(group => group.items.map(item => item.path)), expected[id]);
     assert.deepEqual(bn.menus[id].groups.map(group => group.items.map(item => item.path)),
-      id === "destinations" ? expected.destinations.map(group => group.filter(path => path !== "/destinations/japan-guide")) : expected[id]);
+      id === "destinations" ? expected.destinations.map(group => group.filter(path => path !== "/destinations/japan-guide" && path !== "/destinations/china-guide")) : expected[id]);
     assert.ok(bn.menus[id].groups.every(group => group.items.every(item => /[\u0980-\u09FF]/.test(item.label))));
   });
 }
