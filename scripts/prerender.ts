@@ -1550,7 +1550,8 @@ function renderResponsiveSearchImage(src: string, alt: string, sizes: string, pr
 
 function renderDestinationOfficialSources(destinationId: string, locale: "en" | "bn"): string {
   const sources = DESTINATION_OFFICIAL_SOURCES[destinationId] ?? [];
-  const flightPlanner = destinationId === "japan-guide" && locale === "en"
+  const isUkGuide = destinationId === "japan-guide" || destinationId === "china-guide";
+  const flightPlanner = isUkGuide && locale === "en"
     ? '<section aria-labelledby="destination-flight-planner"><h2 id="destination-flight-planner">Flights from the UK</h2><p>This guide does not display a live fare. Compare current routes and prices for your departure airport and dates.</p></section>'
     : locale === "bn"
     ? '<section aria-labelledby="destination-flight-planner"><h2 id="destination-flight-planner">ঢাকা থেকে ফ্লাইট খুঁজুন</h2><p>এই গাইডে লাইভ ভাড়া দেখানো হয় না। বর্তমান রুট ও বিকল্প দেখতে <a href="/bn/flights">সম্পূর্ণ ফ্লাইট প্ল্যানার খুলুন</a>।</p></section>'
@@ -2448,6 +2449,8 @@ function buildAllRoutes(): PrerenderRoute[] {
         ? "New York City Itinerary from Bangladesh: Landmarks & Planning | URAL"
         : d.id === "japan-guide"
         ? "Japan Tour Itinerary & Travel Plan from the UK | URAL"
+        : d.id === "china-guide"
+        ? "China Travel Guide from the UK: Shanghai & Beijing | URAL"
         : `${d.country} Tour Itinerary & Travel Plan from Bangladesh | URAL`;
     const description =
       d.id === "nepal-guide"
@@ -2470,11 +2473,13 @@ function buildAllRoutes(): PrerenderRoute[] {
         ? "Plan New York City around harbor sights, parks, museums and selected neighborhoods. Check current attraction, transport and entry information for your dates."
         : d.id === "japan-guide"
         ? "Plan a Japan trip from the UK covering Tokyo, Osaka and Kyoto. Check 90-day visa-free visits for British citizens, the JR Pass, and seasonal planning."
+        : d.id === "china-guide"
+        ? "Plan a China trip from the UK covering Shanghai and Beijing. Check the visa-free entry for British passports, high-speed rail, and seasonal planning."
         : `Find tourist route plans, day-by-day itineraries and local planning notes. Check current costs, access and schedules for your dates.`;
     const extraNodes: Record<string, unknown>[] = [
       touristTripSchema({
         url: destUrl,
-        name: `${d.country} destination guide from ${d.id === "japan-guide" ? "the UK" : "Dhaka"}`,
+        name: `${d.country} destination guide from ${d.id === "japan-guide" || d.id === "china-guide" ? "the UK" : "Dhaka"}`,
         description,
         country: d.country,
         places: d.itinerary?.map((p) => p.title) || [d.country],
@@ -2507,15 +2512,15 @@ function buildAllRoutes(): PrerenderRoute[] {
           <h2>Local transport options</h2>
           <ul>${d.localTransport.map((option) => `<li>${escapeHtml(option)}</li>`).join("")}</ul>
           ${d.id === "japan-guide" ? renderToStaticMarkup(React.createElement(JapanBudget)) : `<p><strong>Budget planning note:</strong> ${escapeHtml(d.budgetBdt)}. Review international flights and current entry rules separately.</p>`}
-          ${d.id === "japan-guide" ? `<section><h2>Where to stay</h2><ul><li><a href="/hotels/tokyo-hotels">Tokyo hotel area guide</a></li><li><a href="/hotels/osaka-hotels">Osaka hotel area guide</a></li><li><a href="/hotels/kyoto-hotels">Kyoto hotel area guide</a></li></ul><p><a href="/blog/mount-fuji-lake-kawaguchiko-day-tour-from-tokyo">Mount Fuji and Lake Kawaguchiko day tour guide</a></p></section>` : ""}
+          ${d.id === "japan-guide" ? `<section><h2>Where to stay</h2><ul><li><a href="/hotels/tokyo-hotels">Tokyo hotel area guide</a></li><li><a href="/hotels/osaka-hotels">Osaka hotel area guide</a></li><li><a href="/hotels/kyoto-hotels">Kyoto hotel area guide</a></li></ul><p><a href="/blog/mount-fuji-lake-kawaguchiko-day-tour-from-tokyo">Mount Fuji and Lake Kawaguchiko day tour guide</a></p></section>` : d.id === "china-guide" ? `<section><h2>Where to stay</h2><ul><li><a href="/hotels/shanghai-hotels">Shanghai hotel area guide</a></li><li><a href="/hotels/beijing-hotels">Beijing hotel area guide</a></li></ul></section>` : ""}
           ${renderToStaticMarkup(React.createElement(EvisaDestinationPlacement, { guideId: d.id, lang: "en" }))}
           ${renderDestinationOfficialSources(d.id, "en")}
           ${d.id === "london-guide" ? '<p><a href="/experiences/europe?city=london">Explore London activities and experiences</a></p>' : d.id === "italy-guide" ? '<p><a href="/experiences/europe?city=rome-italy">Explore Italy activities and experiences</a></p>' : d.id === "paris-guide" ? '<p><a href="/experiences/europe?city=paris">Explore Paris activities and experiences</a></p>' : d.id === "new-york-guide" ? '<p><a href="/experiences/europe?city=new-york">Explore New York City activities and experiences</a></p>' : ""}
           <section>
-            <h2>${escapeHtml(d.country)} key facts for ${d.id === "japan-guide" ? "UK travellers" : "travelers from Bangladesh"}</h2>
+            <h2>${escapeHtml(d.country)} key facts for ${d.id === "japan-guide" || d.id === "china-guide" ? "UK travellers" : "travelers from Bangladesh"}</h2>
             <ul>${d.keyFacts.map((fact) => `<li><strong>${escapeHtml(fact.label)}:</strong> ${escapeHtml(fact.value)}</li>`).join("")}</ul>
           </section>
-          ${renderLandingFaqs(`${d.id}-faqs`, `${d.country} itinerary questions for ${d.id === "japan-guide" ? "UK travellers" : "Bangladeshi travelers"}`, dFaq)}
+          ${renderLandingFaqs(`${d.id}-faqs`, `${d.country} itinerary questions for ${d.id === "japan-guide" || d.id === "china-guide" ? "UK travellers" : "Bangladeshi travelers"}`, dFaq)}
         </article>
       `,
     });

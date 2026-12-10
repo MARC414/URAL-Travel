@@ -20,7 +20,12 @@
     "/hotels/kyoto-hotels",
     "/bn/hotels/tokyo-hotels",
     "/bn/hotels/osaka-hotels",
-    "/bn/hotels/kyoto-hotels"
+    "/bn/hotels/kyoto-hotels",
+    "/destinations/china-guide",
+    "/hotels/shanghai-hotels",
+    "/hotels/beijing-hotels",
+    "/bn/hotels/shanghai-hotels",
+    "/bn/hotels/beijing-hotels"
   ],
   "allowedChangedPaths": [
     "/",
@@ -164,7 +169,12 @@
     "/bn/hotels/tokyo-hotels": "U1 Japan Destination Hub: Bengali Tokyo hotel guide. Owner-approved.",
     "/bn/hotels/osaka-hotels": "U1 Japan Destination Hub: Bengali Osaka hotel guide. Owner-approved.",
     "/bn/hotels/kyoto-hotels": "U1 Japan Destination Hub: Bengali Kyoto hotel guide. Owner-approved.",
-    "/hotels": "U1: three Japan city hotel guides added to the hotels directory body (new guide links). Owner-approved.",
+    "/destinations/china-guide": "U2 China Destination Hub: new UK-first China guide (English-only, no Bengali page) covering Shanghai and Beijing with Klook live hotel deals. Owner-approved.",
+    "/hotels/shanghai-hotels": "U2 China Destination Hub: new Shanghai hotel guide (EN). Owner-approved.",
+    "/hotels/beijing-hotels": "U2 China Destination Hub: new Beijing hotel guide (EN). Owner-approved.",
+    "/bn/hotels/shanghai-hotels": "U2 China Destination Hub: Bengali Shanghai hotel guide (additive /bn/ twin, mirrors the Japan build). Owner-approved.",
+    "/bn/hotels/beijing-hotels": "U2 China Destination Hub: Bengali Beijing hotel guide (additive /bn/ twin, mirrors the Japan build). Owner-approved.",
+    "/hotels": "U2: Shanghai and Beijing hotel guides added to the hotels directory body (new guide links). Owner-approved.",
     "/destinations": "U1: Japan guide added to the destinations directory body (new card + link). Owner-approved.",
     "/bn/destinations": "U1: Japan card added to the Bengali destinations directory body. Owner-approved.",
     "uk-articles": "PR #150 eVisas UK context injected into the seven UK pillar articles in EN and BN; separately authorised work that postdates the baseline revision, not an article rewrite by F01-F09.",

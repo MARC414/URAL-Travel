@@ -85,7 +85,8 @@ export default function CityDestinationLanding({
   const activityDestination = ACTIVITY_DESTINATION_NAMES[guide.id] ?? { en: guide.country, bn: guide.country };
   const heroImage = DESTINATION_HERO_IMAGES[guide.id];
   const flightSearch = DESTINATION_FLIGHT_SEARCHES[guide.id];
-  const flightOrigin = guide.id === "japan-guide" ? "London Heathrow (LHR)" : "Dhaka (DAC)";
+  const isUkGuide = guide.id === "japan-guide" || guide.id === "china-guide";
+  const flightOrigin = isUkGuide ? "London Heathrow (LHR)" : "Dhaka (DAC)";
   const officialSources = DESTINATION_OFFICIAL_SOURCES[guide.id] ?? [];
   const localizedHref = (path: string) => isBn
     ? `/bn${path === "/" ? "/" : path}`
@@ -200,6 +201,7 @@ export default function CityDestinationLanding({
             <p className="mt-2 text-sm leading-6 text-slate-600">{guide.budgetBdt}</p>
           </div>}
           {guide.id === "japan-guide" && <section aria-labelledby="japan-hotel-guides"><h2 id="japan-hotel-guides" className="ural-section-title font-serif text-xl font-bold">Where to stay</h2><ul className="mt-2 space-y-2 text-sm">{[["tokyo", "Tokyo"], ["osaka", "Osaka"], ["kyoto", "Kyoto"]].map(([slug, city]) => <li key={slug}><a className="underline" href={`/hotels/${slug}-hotels`} onClick={(event) => navigate(event, `/hotels/${slug}-hotels`)}>{city} hotel area guide</a></li>)}</ul><p className="mt-3 text-sm"><a className="underline" href="/blog/mount-fuji-lake-kawaguchiko-day-tour-from-tokyo" onClick={(event) => navigate(event, "/blog/mount-fuji-lake-kawaguchiko-day-tour-from-tokyo")}>Mount Fuji and Lake Kawaguchiko day tour guide</a></p></section>}
+          {guide.id === "china-guide" && <section aria-labelledby="china-hotel-guides"><h2 id="china-hotel-guides" className="ural-section-title font-serif text-xl font-bold">Where to stay</h2><ul className="mt-2 space-y-2 text-sm">{[["shanghai", "Shanghai"], ["beijing", "Beijing"]].map(([slug, city]) => <li key={slug}><a className="underline" href={`/hotels/${slug}-hotels`} onClick={(event) => navigate(event, `/hotels/${slug}-hotels`)}>{city} hotel area guide</a></li>)}</ul></section>}
         </article>
 
         <aside className="space-y-5">
@@ -304,7 +306,7 @@ export default function CityDestinationLanding({
       >
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-emerald">
-            {isBn ? "ঢাকা থেকে ফ্লাইট পরিকল্পনা" : guide.id === "japan-guide" ? "FLIGHT PLANNING FROM THE UK" : "FLIGHT PLANNING FROM DHAKA"}
+            {isBn ? "ঢাকা থেকে ফ্লাইট পরিকল্পনা" : isUkGuide ? "FLIGHT PLANNING FROM THE UK" : "FLIGHT PLANNING FROM DHAKA"}
           </p>
           <h2 id="destination-flight-search-title" className="ural-section-title mt-1 font-serif text-xl font-bold text-slate-900 sm:text-2xl">
             {isBn ? `${guide.country}-এর ফ্লাইট অপশন খুঁজুন` : `Search flight options for ${guide.country}`}

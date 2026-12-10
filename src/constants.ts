@@ -275,6 +275,67 @@ export const HOTELS_DATA: HotelGuide[] = [
         answer: "Kyoto has city buses, two subway lines and other railways; not all temples are close to the subway. Compare current pass prices against the routes you plan to use. Taxis are available but can be slow in peak tourist seasons; confirm the route with the driver.",
       },
     ],
+  },
+  {
+    id: "shanghai-hotels",
+    city: "Shanghai",
+    country: "China",
+    description: "Compare Shanghai neighborhoods by the places you plan to visit, preferred pace, transport and dining needs. Room availability and total cost vary by dates and booking terms, so check a live listing before deciding.",
+    neighborhoods: [
+      { name: "The Bund / Yu Garden", description: "The waterfront and the old city side, near the People's Square metro hub. Suits a plan built on the Bund promenade, Yu Garden and classic streets; check the property's metro access and the evening crowds.", vibe: "Waterfront, old town, metro hub" },
+      { name: "Xintiandi / North Sichuan Road", description: "A compact walkable district of restored shikumen lanes, shops and dining next to the North Sichuan Road metro line. Fits a plan that values food and the arts scene on foot; verify the exact building and room terms.", vibe: "Shikumen lanes, dining, walkable" },
+      { name: "Hongqiao / NECC", description: "The western rail and exhibition quarter around Hongqiao hub. Best for a schedule that needs fast access to the high-speed rail line or the exhibition centre; compare the property's transfer time to central districts.", vibe: "Rail hub, exhibitions, business" },
+      { name: "Qiantan / Downtown", description: "A quieter riverside area north of the old Bund core, close to the metro and a calmer walk to the waterfront. Compare the property's route to your sights and the metro lines you will use.", vibe: "Riverside, metro access, calmer" },
+      { name: "Chuansha / Pudong", description: "The newer eastern riverside quarter across the Huangpu from the old Bund. Fits a plan that wants the modern skyline closer and a quieter base; check the bridge or metro crossing to central Shanghai.", vibe: "Modern riverside, newer, quieter" },
+    ],
+    quickAnswer: "For Shanghai, compare The Bund/Yu Garden, Xintiandi/North Sichuan Road, Hongqiao/NECC, Qiantan/Downtown and Chuansha/Pudong against your itinerary, metro needs and preferred pace. Hotel prices and availability change with dates, room type and occupancy; compare live totals and booking terms before choosing.",
+    keyFacts: [
+      { label: "Old town and waterfront", value: "The Bund / Yu Garden" },
+      { label: "Walkable dining and arts", value: "Xintiandi / North Sichuan Road" },
+      { label: "Rail hub and exhibitions", value: "Hongqiao / NECC" },
+      { label: "Riverside metro base", value: "Qiantan / Downtown" },
+      { label: "Before booking", value: "Check metro access, room terms and total" },
+    ],
+    faqs: [
+      {
+        question: "Which Shanghai area should a first-time visitor stay in?",
+        answer: "The Bund/Yu Garden and Xintiandi give the strongest mix of landmarks, dining and metro access for a first visit. Hongqiao suits a schedule built around the high-speed rail line or exhibitions. Confirm the exact property location and current listing details rather than relying on an area label alone.",
+      },
+      {
+        question: "Is the Shanghai metro easy to use from a hotel?",
+        answer: "Shanghai has an extensive metro network; most major districts are on a line or two. Compare the property's nearest station and the lines your plan needs, and check current fares and transfer times before booking.",
+      },
+    ],
+  },
+  {
+    id: "beijing-hotels",
+    city: "Beijing",
+    country: "China",
+    description: "Compare Beijing neighborhoods by the places you plan to visit, preferred pace, transport and dining needs. Room availability and total cost vary by dates and booking terms, so check a live listing before deciding.",
+    neighborhoods: [
+      { name: "Qianmen / Tiananmen", description: "The classic old-centre quarter around Qianmen Street and Tiananmen Square. Suits a plan built on the Forbidden City, the Square and the shopping streets; check the property's metro access and evening pedestrian zones.", vibe: "Old centre, Forbidden City, metro hub" },
+      { name: "Wangfujing / City Center", description: "A busy shopping and food corridor near the city-centre metro. Fits a plan that wants shopping, street food and transit connections close together; verify the exact property and noise.", vibe: "Shopping, food, transit" },
+      { name: "Dongzhimen / East 4th Ring", description: "A quieter north-east base near Dongzhimen and the airport-metro line. Best for a schedule that values space and easy airport access over a walk to the old centre; compare the transfer time to your sights.", vibe: "Quieter, airport metro, space" },
+      { name: "Daxing / South", description: "A south-west base closer to Daxing airport and the newer southern districts. Fits a plan built around that airport or the south of the city; check the property's route to the metro and the old centre.", vibe: "South, airport access, newer" },
+    ],
+    quickAnswer: "For Beijing, compare Qianmen/Tiananmen, Wangfujing/City Center, Dongzhimen/East 4th Ring and Daxing/South against your itinerary, metro needs and preferred pace. Hotel prices and availability change with dates, room type and occupancy; compare live totals and booking terms before choosing.",
+    keyFacts: [
+      { label: "Old centre and Forbidden City", value: "Qianmen / Tiananmen" },
+      { label: "Shopping, food and transit", value: "Wangfujing / City Center" },
+      { label: "Quieter airport-metro base", value: "Dongzhimen / East 4th Ring" },
+      { label: "Southern airport access", value: "Daxing / South" },
+      { label: "Before booking", value: "Check metro access, room terms and total" },
+    ],
+    faqs: [
+      {
+        question: "Which Beijing area should a first-time visitor stay in?",
+        answer: "Qianmen/Tiananmen and Wangfujing/City Center put the core sights and shopping on foot for a first visit. Dongzhimen suits a schedule that needs easy airport access and more space; Daxing fits a plan built around that southern airport. Confirm the exact property location and current listing details.",
+      },
+      {
+        question: "How do I compare Beijing hotel areas with two airports?",
+        answer: "Beijing has two main airports (Capital to the north-east and Daxing to the south-west). Match the property to the airport you are using and the metro or airport-rail line you will take, then compare the door-to-door time to your first sight or meeting.",
+      },
+    ],
   }
 ];
 
@@ -1283,6 +1344,54 @@ export const DESTINATIONS_DATA: DestinationGuide[] = [
       type: "DestinationGuide",
       description: "Japan destination planning guide from the UK",
       code: `{"@context":"https://schema.org","@type":"TouristDestination","name":"Japan"}`
+    }
+  },
+  {
+    id: "china-guide",
+    country: "China",
+    title: "China Destination Guide from the UK: Shanghai & Beijing",
+    description: "A flexible China planning guide for UK travellers considering Shanghai and Beijing. Use the outline to shape a two-city trip, then check current flight, rail and entry details for your dates.",
+    bestTimeToVisit: "Choose dates around your interests — spring (March to April) and autumn (September to November) are generally comfortable for city sightseeing; summer is hot and humid and Chinese public holidays bring heavy domestic crowds. Check current weather, attraction calendars and high-speed rail schedules before booking; conditions and operating hours can vary.",
+    itinerary: [
+      { day: 1, title: "Arrive in Shanghai", activities: ["Keep the first day flexible around arrival time, accommodation and jet-lag recovery.", "Choose a nearby walk or meal, and confirm the current route from Hongqiao (SHA) or Pudong (PVG) with your transport provider."] },
+      { day: 2, title: "Shanghai — The Bund, Yu Garden, People's Square", activities: ["Plan a focused visit to the Bund waterfront and Yu Garden after checking current opening hours and visitor guidance.", "Group People's Square and the old-city streets in the same area to minimise cross-city travel."] },
+      { day: 3, title: "Shanghai — Xintiandi and North Sichuan Road", activities: ["Use a calm afternoon for the shikumen lanes of Xintiandi and the North Sichuan Road metro area; check current opening hours for the shops and galleries you plan to visit.", "Compare the property's nearest metro station against the lines your plan needs before settling a fixed schedule."] },
+      { day: 4, title: "High-speed rail to Beijing", activities: ["Book the intercity high-speed rail seat in advance where possible; compare departure times and station-to-station journeys for your route.", "Allow time from your Shanghai hotel to the departure rail station, then from the Beijing rail station to your Beijing hotel."] },
+      { day: 5, title: "Beijing — Tiananmen, the Forbidden City, Jingshan", activities: ["Focus on one central corridor (Tiananmen Square, the Forbidden City and the Jingshan hill) rather than covering the old and new cities in one day.", "Check current opening hours, booking rules and ticket conditions for the Forbidden City before setting a fixed schedule."] },
+      { day: 6, title: "Beijing — Temple of Heaven and Wangfujing", activities: ["Pair the Temple of Heaven in the morning with a slower afternoon on the Wangfujing shopping and food streets.", "Confirm the temple's current opening hours and the metro routes you will use between areas."] },
+      { day: 7, title: "Day trip or a second Beijing day", activities: ["Choose the Great Wall section that fits your plan, or a second Beijing area, based on current rail or coach times and your pace.", "If doing a day trip, confirm return times and allow a buffer before any evening departure."] },
+      { day: 8, title: "Beijing — Summer Palace and a flexible evening", activities: ["Group the Summer Palace with a nearby sight in a logical sequence and check the current metro or bus connection.", "Choose an evening walk in a quieter neighbourhood based on current conditions."] },
+      { day: 9, title: "High-speed rail back to Shanghai or second Beijing day", activities: ["If returning to Shanghai, compare the rail journey time against your connecting flight and the route from the rail station to the airport.", "A second Beijing day can cover a market, park or museum you have not reached."] },
+      { day: 10, title: "Departure from Shanghai", activities: ["Check the current airport express or metro schedule against your flight time.", "If departing from Pudong or Hongqiao, compare the transfer time from your hotel and the airport opening hours."] }
+    ],
+    localTransport: [
+      "Intercity high-speed rail: the Shanghai–Beijing line is a major route. Compare the current seat classes, departure times and booking conditions for your dates; buy tickets in advance where possible.",
+      "City metro: both Shanghai and Beijing run large metro networks. Compare current fares, transfer times and station access for the property you are considering; the nearest station matters more than the district label.",
+      "Airport access: Shanghai serves Hongqiao (SHA) and Pudong (PVG); Beijing serves Capital (PEK) and Daxing (PKX). Match the property to the airport you are using and compare the current metro, express-bus and rail transfer times.",
+      "Taxis and ride-hailing: available in both cities; confirm pickup rules, fare terms and surge conditions with the provider. Cash and card acceptance vary by operator.",
+      "Tickets and reservations: major attractions and the Forbidden City may require advance booking or timed entry. Check the current rules for your dates before planning a fixed schedule."
+    ],
+    budgetBdt: "No whole-trip total is quoted. Compare current flight and high-speed rail fares in GBP for your dates, including any additional fees. Accommodation, meals, local transport and attraction tickets vary by date and travel style; compare current prices and terms before booking.",
+    quickAnswer: "This ten-day outline links Shanghai and Beijing with a deliberate high-speed-rail pace. Visitors travelling on a full British citizen passport are currently able to enter China for short stays without applying for a visa in advance — the visa-free scheme had been running to 31 December 2028 (GOV.UK China entry requirements, checked 6 December 2026). Compare current flight, rail and accommodation prices for your dates; this page is not a live price quote or visa decision.",
+    keyFacts: [
+      { label: "Route focus", value: "Shanghai and Beijing — two main bases linked by high-speed rail" },
+      { label: "Sample duration", value: "Ten flexible days; add nights in either city if the pace feels tight" },
+      { label: "Entry for British citizens", value: "Visa-free for short stays, running to 31 Dec 2028 (GOV.UK, checked 6 Dec 2026)" },
+      { label: "Inter-city planning", value: "Compare high-speed rail seat classes, times and booking conditions for your dates" },
+      { label: "Tickets and reservations", value: "Book major attraction entry in advance where timed entry or caps apply" }
+    ],
+    faqs: [
+      { question: "Do UK citizens need a visa for China?", answer: "According to GOV.UK, travellers on a full British citizen passport are currently able to enter China for short stays without applying for a visa in advance, and the scheme had been running to 31 December 2028 (GOV.UK China entry requirements, checked 6 December 2026). Entry is decided by Chinese authorities. Check the current requirements for your passport, purpose of travel and dates before travelling." },
+      { question: "Is the high-speed rail between Shanghai and Beijing worth it?", answer: "The intercity high-speed rail line is the main way to move between the two cities. Compare the current seat classes, departure times and booking conditions for your route; booking in advance and choosing a seat suited to your luggage and pace makes the journey far easier. This is a planning note, not a live price quote." },
+      { question: "Which Beijing airport should I use?", answer: "Beijing has two main airports — Capital (PEK) to the north-east and Daxing (PKX) to the south-west. Match the property and the metro or airport-rail line to the airport your flight actually uses, then compare the door-to-door time to your first sight or meeting." },
+      { question: "Do major attractions need advance tickets?", answer: "The Forbidden City and several other major sights can require advance booking or timed entry. Check the current reservation rules and caps for your dates before setting a fixed schedule, and plan the queue or travel time around your chosen slot." },
+      { question: "How much time should I leave in each city?", answer: "A first trip can work with four to five nights in Shanghai and four to five in Beijing, with the high-speed rail day between them. If you want to add a Great Wall day trip or a slower pace, add a night or two to the city you care about most." },
+      { question: "Is China cash-only for travellers?", answer: "Mobile payment is widely used in both cities, but cards are accepted at most hotels, department stores and chain restaurants. Carry some RMB and check whether your bank supports the payment options you will need; acceptance and fees vary by operator and property." }
+    ],
+    schemaMarkup: {
+      type: "DestinationGuide",
+      description: "China destination planning guide from the UK",
+      code: `{"@context":"https://schema.org","@type":"TouristDestination","name":"China"}`
     }
   }
 ];

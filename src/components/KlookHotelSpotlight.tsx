@@ -28,6 +28,8 @@ const CITY_BN: Record<string, string> = {
   Tokyo: "টোকিও",
   Osaka: "ওসাকা",
   Kyoto: "ক্যোতো",
+  Shanghai: "শাংহাই",
+  Beijing: "বেইজিং",
 };
 
 /**
@@ -43,6 +45,14 @@ const KLOOK_PICKS_INTRO: Record<string, { en: string; bn: string }> = {
   "kuala-lumpur-hotels": {
     en: "Alongside Bukit Bintang and KLCC from the neighborhood comparison above, this shortlist includes Mid Valley (rail-linked mall hub) and Bandar Sunway (lagoon resort district).",
     bn: "ওপরের বুকিত বিনতাং ও কেএলসিসি এলাকার পাশাপাশি এখানে মিড ভ্যালি (কমিউটার ট্রেন সংযুক্ত মল হাব) এবং বান্দার সানওয়ে (থিম পার্ক রিসোর্ট এলাকা) অন্তর্ভুক্ত রয়েছে।",
+  },
+  "shanghai-hotels": {
+    en: "Alongside The Bund, Xintiandi and Hongqiao from the neighborhood comparison above, this shortlist adds riverside Qiantan, Pudong (Chuansha) and the far-eastern Lingang waterfront. Each property appears in Klook's live hotel-deals listing, so check the current stay window, room type and checkout total on Klook before booking.",
+    bn: "ওপরের বান্ড, সিনটিয়ান্ডি ও হংচিয়াও এলাকার পাশাপাশি এখানে নদীতীরের চিয়ানতান, পুদং (চুয়াংশা) এবং সর্ব-পূর্বের লিঙ্গাং নদীতীর অন্তর্ভুক্ত। প্রতিটি নির্বাচিত হোটেল Klook-এর লাইভ hotel-deals তালিকায় আছে, তাই বুকিংয়ের আগে বর্তমান থাকা-ক্যালেন্ডার, কক্ষের ধরন ও চেকআউটের মোট মূল্য Klook-এ যাচাই করুন।",
+  },
+  "beijing-hotels": {
+    en: "Alongside Qianmen/Tiananmen and Wangfujing from the neighborhood comparison above, this shortlist adds the north-east Dongzhimen airport-metro base and the south-west Daxing base. Each property appears in Klook's live hotel-deals listing, so check the current stay window, room type and checkout total on Klook before booking.",
+    bn: "ওপরের চিয়ানমেন/টিয়ানআনমেন ও ওয়াংফুজিং এলাকার পাশাপাশি এখানে উত্তর-পূবের ডংঝিমেন এয়ারপোর্ট-মেট্রো বেস এবং দক্ষিণ-পশ্চিমের ডাক্সিং বেস অন্তর্ভুক্ত। প্রতিটি নির্বাচিত হোটেল Klook-এর লাইভ hotel-deals তালিকায় আছে, তাই বুকিংয়ের আগে বর্তমান থাকা-ক্যালেন্ডার, কক্ষের ধরন ও চেকআউটের মোট মূল্য Klook-এ যাচাই করুন।",
   },
 };
 

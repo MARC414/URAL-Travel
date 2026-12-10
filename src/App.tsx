@@ -486,6 +486,7 @@ const dubaiDestImg = "/assets/images/dubai_destination_1781544180311-1200.webp";
 const singaporeDestImg = "/assets/images/singapore_destination_1790387270177-1200.webp";
 const maldivesDestImg = "/assets/images/maldives_destination_1790387286896-1200.webp";
 const japanDestImg = "/assets/images/destination_japan_fuji-1200.webp";
+const chinaDestImg = "/assets/images/hotel_guide_guest_room_20261101-1200.webp";
 const blogHeroBannerImg = "/assets/images/blog_editorial_hero_banner_1790429994056-1200.webp";
 const umrahMakkahImg = "/assets/images/umrah_makkah_haram_guide_1790430007679-1200.webp";
 type SectionType = "uk" | "bangladesh" | "home" | "flights" | "hotels" | "visa" | "visaFree" | "destinations" | "experiences" | "attractions" | "umrah" | "banking" | "kkdayHotels" | "costs" | "tools" | "blog" | "contact" | "sitemap" | "preDeparture" | "resources" | "glossary" | "privacy" | "about" | "partners" | "visaAssistance" | "notFound";
@@ -1695,6 +1696,8 @@ export default function App() {
         ? "Azad Kashmir Destination Guide from Bangladesh: Neelum Valley & Planning | URAL"
         : activeDes.id === "japan-guide"
         ? "Japan Tour Itinerary & Travel Plan from the UK | URAL"
+        : activeDes.id === "china-guide"
+        ? "China Travel Guide from the UK: Shanghai & Beijing | URAL"
         : `${activeDes.country} Tour Itinerary & Travel Plan from Bangladesh | URAL`;
       seoDescription = activeDes.id === "nepal-guide"
         ? "Plan a flexible Nepal trip around Kathmandu, nearby heritage sites and Pokhara. Check current entry, transport, access and cost details for your dates."
@@ -1718,6 +1721,8 @@ export default function App() {
         ? "Plan an Azad Kashmir trip focusing on the Neelum Valley, Muzaffarabad, and Rawalakot. Check current road conditions and Pakistan entry requirements for Bangladeshi passports."
         : activeDes.id === "japan-guide"
         ? "Plan a Japan trip from the UK covering Tokyo, Osaka and Kyoto. Check 90-day visa-free visits for British citizens, the JR Pass, and seasonal planning."
+        : activeDes.id === "china-guide"
+        ? "Plan a China trip from the UK covering Shanghai and Beijing. Check the visa-free entry for British passports, high-speed rail, and seasonal planning."
         : `Find tourist route plans, day-by-day itineraries, local transport guides, and estimated daily spends in BDT.`;
 
       let schemaObj: any = undefined;
@@ -3023,6 +3028,18 @@ export default function App() {
                     path: "/destinations/japan-guide",
                     bgImg: japanDestImg,
                     alt: "AI-generated illustration inspired by Mount Fuji and Lake Kawaguchiko in spring.",
+                  },
+                  {
+                    city: "Shanghai",
+                    country: "China",
+                    tag: isBn
+                      ? "ব্রিটিশ পাসপোর্টে ভিসা-মুক্ত প্রবেশ (২০২৬ সালের ৩১ ডিসেম্বর পর্যন্ত)। শাংহাই ও বেইজিং, হাই-স্পিড রেল।"
+                      : "British passports: visa-free entry (running to 31 Dec 2028). Shanghai and Beijing, high-speed rail links.",
+                    code: "china-guide",
+                    img: "🇨🇳",
+                    path: "/destinations/china-guide",
+                    bgImg: chinaDestImg,
+                    alt: "Illustrative hotel guest room shown as a placeholder image for the China destination guide.",
                   },
 
                 ].map((dest, idx) => (

@@ -43,7 +43,7 @@ export type OfficialSourceSector =
 
 export type OfficialSourceCountry =
   | "BD" | "SA" | "AE" | "TH" | "MY" | "SG" | "MV" | "NP" | "IN" | "PK"
-  | "GB" | "EU" | "DE" | "FR" | "IT" | "TR" | "US" | "INTL" | "JP";
+  | "GB" | "EU" | "DE" | "FR" | "IT" | "TR" | "US" | "INTL" | "JP" | "CN";
 
 /** Who publishes the website. Shown as the badge on each organisation card. */
 export type OfficialSourceKind = "government" | "press" | "international" | "portal" | "operator" | "community";
@@ -181,6 +181,7 @@ export const OFFICIAL_SOURCE_COUNTRIES: Readonly<
   US: { en: "United States", bn: "যুক্তরাষ্ট্র", aliases: ["usa", "america", "american", "york", "যুক্তরাষ্ট্র", "আমেরিকা"] },
   INTL: { en: "International organisations", bn: "আন্তর্জাতিক সংস্থা", aliases: ["international", "icao", "who", "আন্তর্জাতিক"] },
   JP: { en: "Japan", bn: "জাপান", aliases: ["japan", "tokyo", "osaka", "kyoto", "jr", "jrpass", "jp", "jpn", "japan rail", "জাপান", "টোকিও", "ওসাকা", "ক্যোতো"] },
+  CN: { en: "China", bn: "চীন", aliases: ["china", "chinese", "shanghai", "beijing", "guangzhou", "চীন", "শাংহাই", "বেইজিং", "ক্যাংতু"] },
 };
 
 export interface OfficialOrganisation {
@@ -320,6 +321,8 @@ export const OFFICIAL_ORGANISATIONS: readonly OfficialOrganisation[] = [
   org("jp-japan-guide", "Japan National Tourism Organization (JNTO)", "জাপান ন্যাশনাল ট্যুরিজম অর্গানাইজেশন (JNTO)", "government", "JP", "tourism", ["jnto.go.jp", "japan.travel"]),
   org("jp-japan-rail", "Japan Railways Group (JR Group)", "জাপান রেলওয়ে গ্রুপ (JR Group)", "operator", "JP", "transport", ["jr-central.co.jp", "jr-east.co.jp", "jr-west.co.jp", "jr-kyushu.co.jp", "jr-hokkaido.co.jp", "jr-shikoku.co.jp", "jr-freight.co.jp"]),
   org("jp-jr-pass", "Japan Rail Pass (official JR Pass site)", "জাপান রেল পাস (অফিসিয়াল জেআর পাস সাইট)", "operator", "JP", "transport", ["japanrailpass.net"]),
+  // China
+  org("cn-china-railways", "China Railway (official 12306 ticketing portal)", "চীন রেলওয়ে (অফিশিয়াল ১২৩০৬ টিকিটিং পোর্টাল)", "government", "CN", "transport", ["12306.cn"]),
 ];
 
 /** host -> organisation. Built once; a host may belong to one organisation only. */
