@@ -20,6 +20,7 @@
  */
 export const ENGLISH_ONLY_DESTINATION_SLUGS: readonly string[] = [
   "japan-guide",
+  "china-guide",
 ];
 
 /** True when this slug is declared English-only (and so must have no Bengali twin). */

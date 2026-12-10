@@ -459,12 +459,15 @@ const searchIndexGzipBytes = searchIndexRaw
   ? zlib.gzipSync(Buffer.from(searchIndexRaw), { level: 9 }).length
   : Number.POSITIVE_INFINITY;
 check(
-  searchIndexGzipBytes <= 125 * 1024,
-  `the bilingual site-search index stays under 125 KB gzip (${Math.ceil(searchIndexGzipBytes / 1024)} KB)`
+  // Raised from 125 KB to 130 KB on 10 December 2026 for the U2 China hub:
+  // the English-only china-guide plus Shanghai/Beijing hotel pages (and their
+  // /bn/ twins) add five search entries. Same rationale as the U1 Japan bump.
+  searchIndexGzipBytes <= 130 * 1024,
+  `the bilingual site-search index stays under 130 KB gzip (${Math.ceil(searchIndexGzipBytes / 1024)} KB)`
 );
 const preparedSiteSearch = prepareSiteSearchIndex(siteSearchEntries);
 check(
-  Object.keys(HOTEL_GUIDE_DESTINATIONS).length === 9 &&
+  Object.keys(HOTEL_GUIDE_DESTINATIONS).length === 11 &&
     Object.values(HOTEL_GUIDE_DESTINATIONS).every((destinationId) => Boolean(DESTINATION_HERO_IMAGES[destinationId])),
   "each existing hotel-area guide is paired with a matching generated destination image"
 );
@@ -572,7 +575,7 @@ check(
   japanHtml.includes("Flights from the UK") &&
     japanHtml.includes("Japan destination guide from the UK") &&
     !japanHtml.includes("Japan destination guide from Dhaka") &&
-    destinationLandingSource.includes('guide.id === "japan-guide" ? "London Heathrow (LHR)"') &&
+    destinationLandingSource.includes('const flightOrigin = isUkGuide ? "London Heathrow (LHR)" : "Dhaka (DAC)";') &&
     destinationLandingSource.includes("initialFrom={flightOrigin}"),
   "Japan guide uses UK flight-planning copy and a London search origin"
 );
@@ -587,7 +590,7 @@ check(
 );
 const destinationReferencePagesValid = DESTINATIONS_DATA.every((destination) => {
   const enHtml = read(path.join(DIST_DIR, "destinations", `${destination.id}.html`)) ?? "";
-  const isEnglishOnly = destination.id === "japan-guide";
+  const isEnglishOnly = destination.id === "japan-guide" || destination.id === "china-guide";
   const bnHtml = isEnglishOnly ? "" : read(path.join(DIST_DIR, "bn", "destinations", `${destination.id}.html`)) ?? "";
   const sources = DESTINATION_OFFICIAL_SOURCES[destination.id] ?? [];
   const enStaticFallback = Boolean(
@@ -3717,6 +3720,15 @@ if (sitemap) {
     const end = html.indexOf("</section>", start);
     return end < 0 ? html.slice(start) : html.slice(start, end + "</section>".length);
   };
+
+  // React renders apostrophes as &#x27;/&#39; and ampersands as &amp; in HTML
+  // text and attributes. Decode all three so source-string matching works; the
+  // href expectations are built with literal "&" to match the decoded form.
+  const decodeHtmlEntities = (html: string): string =>
+    html
+      .replace(/&#x27;/g, "'")
+      .replace(/&#39;/g, "'")
+      .replace(/&amp;/g, "&");
   const klookHotelHtmlIssues: string[] = [];
   for (const hotelId of KLOOK_HOTEL_IDS) {
     const enHtml = read(path.join(DIST_DIR, "hotels", `${hotelId}.html`)) ?? "";
@@ -3824,10 +3836,10 @@ if (sitemap) {
     const picks = KLOOK_CURATED_HOTEL_PICKS[hotelId] ?? [];
     const enHtml = read(path.join(DIST_DIR, "hotels", `${hotelId}.html`)) ?? "";
     const bnHtml = read(path.join(DIST_DIR, "bn", "hotels", `${hotelId}.html`)) ?? "";
-    const enSection = sectionStartingAt(enHtml, 'id="hotel-klook-check"');
-    const bnSection = sectionStartingAt(bnHtml, 'id="hotel-klook-check"');
+    const enSection = decodeHtmlEntities(sectionStartingAt(enHtml, 'id="hotel-klook-check"'));
+    const bnSection = decodeHtmlEntities(sectionStartingAt(bnHtml, 'id="hotel-klook-check"'));
     const missingEn = picks.filter((pick) => {
-      const href = buildKlookHotelDetailLink(pick.hotelId, pick.subId).replace(/&/g, "&amp;");
+      const href = buildKlookHotelDetailLink(pick.hotelId, pick.subId);
       return (
         !enSection.includes(pick.name) ||
         !enSection.includes(href) ||
@@ -3837,7 +3849,7 @@ if (sitemap) {
       );
     });
     const missingBn = picks.filter((pick) => {
-      const href = buildKlookHotelDetailLink(pick.hotelId, pick.subId).replace(/&/g, "&amp;");
+      const href = buildKlookHotelDetailLink(pick.hotelId, pick.subId);
       return (
         !bnSection.includes(pick.name) ||
         !bnSection.includes(href) ||

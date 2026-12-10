@@ -31,6 +31,7 @@ export const NAVIGATION_RECORDS: readonly NavigationRecord[] = [
   link("malaysia", "/destinations/malaysia-guide", "Malaysia", "মালয়েশিয়া", [member("destinations", "east-asia", 1)], paired("Kuala Lumpur & Genting", "কুয়ালালামপুর ও গেন্টিং")),
   link("singapore", "/destinations/singapore-guide", "Singapore", "সিঙ্গাপুর", [member("destinations", "east-asia", 2)], paired("City travel & Sentosa", "শহর ভ্রমণ ও সেন্টোসা")),
   link("japan", "/destinations/japan-guide", "Japan", "জাপান", [member("destinations", "east-asia", 3)], paired("Tokyo, Osaka & Kyoto", "টোকিও, ওসাকা, ক্যোতো"), ["en"]),
+  link("china", "/destinations/china-guide", "China", "চীন", [member("destinations", "east-asia", 4)], paired("Shanghai & Beijing", "শাংহাই ও বেইজিং"), ["en"]),
   link("maldives", "/destinations/maldives-guide", "Maldives", "মালদ্বীপ", [member("destinations", "south-asia", 1)], paired("Local islands & resorts", "লোকাল আইল্যান্ড ও রিসোর্ট")),
   link("pakistan", "/destinations/kashmir-guide", "Pakistan", "পাকিস্তান", [member("destinations", "south-asia", 2)], paired("Azad Kashmir & Neelum Valley", "আজাদ কাশ্মীর ও নীলম ভ্যালি")),
   link("new-york", "/destinations/new-york-guide", "New York", "নিউইয়র্ক", [member("destinations", "europe-americas", 2)], paired("United States", "যুক্তরাষ্ট্র")),

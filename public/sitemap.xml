@@ -234,6 +234,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/hotels/kyoto-hotels" />
   </url>
   <url>
+    <loc>https://uraltravel.co.uk/hotels/shanghai-hotels</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/hotels/shanghai-hotels" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://uraltravel.co.uk/bn/hotels/shanghai-hotels" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/hotels/shanghai-hotels" />
+  </url>
+  <url>
+    <loc>https://uraltravel.co.uk/hotels/beijing-hotels</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/hotels/beijing-hotels" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://uraltravel.co.uk/bn/hotels/beijing-hotels" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/hotels/beijing-hotels" />
+  </url>
+  <url>
     <loc>https://uraltravel.co.uk/visa-free-countries</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -429,6 +447,14 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/destinations/japan-guide" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/destinations/japan-guide" />
+  </url>
+  <url>
+    <loc>https://uraltravel.co.uk/destinations/china-guide</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/destinations/china-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/destinations/china-guide" />
   </url>
   <url>
     <loc>https://uraltravel.co.uk/costs</loc>
@@ -1525,6 +1551,24 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/hotels/kyoto-hotels" />
     <xhtml:link rel="alternate" hreflang="bn" href="https://uraltravel.co.uk/bn/hotels/kyoto-hotels" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/hotels/kyoto-hotels" />
+  </url>
+  <url>
+    <loc>https://uraltravel.co.uk/bn/hotels/shanghai-hotels</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/hotels/shanghai-hotels" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://uraltravel.co.uk/bn/hotels/shanghai-hotels" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/hotels/shanghai-hotels" />
+  </url>
+  <url>
+    <loc>https://uraltravel.co.uk/bn/hotels/beijing-hotels</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/hotels/beijing-hotels" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://uraltravel.co.uk/bn/hotels/beijing-hotels" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/hotels/beijing-hotels" />
   </url>
   <url>
     <loc>https://uraltravel.co.uk/bn/visa-free-countries</loc>
