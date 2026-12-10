@@ -40,10 +40,10 @@ try {
   for (const prefix of ["", "/bn"]) {
     await visit(`${prefix}/hotels`, prefix ? "বাংলাদেশি ভ্রমণকারীদের জন্য হোটেল এলাকা গাইড" : "Hotel Area Guides");
     const selector = `a[target="_blank"][href^="${prefix}/hotels/"]`;
-    await waitFor(() => document.querySelectorAll(selector).length === 9, `${prefix} hotel cards`);
+    await waitFor(() => document.querySelectorAll(selector).length === 11, `${prefix} hotel cards`);
     const cards = [...document.querySelectorAll(selector)];
     assert.doesNotMatch(document.querySelector("main").textContent, /AI-generated illustration|AI-তৈরি চিত্র|Pexels · hotel room photo/);
-    assert.equal(new Set(cards.map((link) => link.getAttribute("href"))).size, 9);
+    assert.equal(new Set(cards.map((link) => link.getAttribute("href"))).size, 11);
     for (const card of cards) {
       assert.match(card.rel, /noopener/);
       assert.match(card.rel, /noreferrer/);

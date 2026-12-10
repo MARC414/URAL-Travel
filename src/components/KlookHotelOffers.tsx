@@ -489,7 +489,7 @@ export const KLOOK_CURATED_HOTEL_PICKS: Record<string, readonly KlookCuratedHote
     },
     {
       hotelId: "76334",
-      name: "上海滴水湖临港诺富特酒店",
+      name: "Novotel Shanghai Lingang",
       areaEn: "Lingang / Dishui Lake",
       areaBn: "লিঙ্গাং / ডিশুই লেক",
       bestForEn: "The far-eastern Lingang waterfront for a longer, slower stay",
