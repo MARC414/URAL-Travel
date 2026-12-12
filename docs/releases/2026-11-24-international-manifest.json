@@ -25,7 +25,11 @@
     "/hotels/shanghai-hotels",
     "/hotels/beijing-hotels",
     "/bn/hotels/shanghai-hotels",
-    "/bn/hotels/beijing-hotels"
+    "/bn/hotels/beijing-hotels",
+    "/hotels/shenzhen-hotels",
+    "/hotels/zhuhai-hotels",
+    "/bn/hotels/shenzhen-hotels",
+    "/bn/hotels/zhuhai-hotels"
   ],
   "allowedChangedPaths": [
     "/",
@@ -174,7 +178,11 @@
     "/hotels/beijing-hotels": "U2 China Destination Hub: new Beijing hotel guide (EN). Owner-approved.",
     "/bn/hotels/shanghai-hotels": "U2 China Destination Hub: Bengali Shanghai hotel guide (additive /bn/ twin, mirrors the Japan build). Owner-approved.",
     "/bn/hotels/beijing-hotels": "U2 China Destination Hub: Bengali Beijing hotel guide (additive /bn/ twin, mirrors the Japan build). Owner-approved.",
-    "/hotels": "U2: Shanghai and Beijing hotel guides added to the hotels directory body (new guide links). Owner-approved.",
+    "/hotels/shenzhen-hotels": "U2 China Destination Hub: new Shenzhen hotel guide (EN). Owner-approved.",
+    "/hotels/zhuhai-hotels": "U2 China Destination Hub: new Zhuhai hotel guide (EN). Owner-approved.",
+    "/bn/hotels/shenzhen-hotels": "U2 China Destination Hub: Bengali Shenzhen hotel guide (additive /bn/ twin, mirrors the Japan build). Owner-approved.",
+    "/bn/hotels/zhuhai-hotels": "U2 China Destination Hub: Bengali Zhuhai hotel guide (additive /bn/ twin, mirrors the Japan build). Owner-approved.",
+    "/hotels": "U2: Shenzhen and Zhuhai hotel guides added to the hotels directory body (new guide links). Owner-approved.",
     "/destinations": "U1: Japan guide added to the destinations directory body (new card + link). Owner-approved.",
     "/bn/destinations": "U1: Japan card added to the Bengali destinations directory body. Owner-approved.",
     "uk-articles": "PR #150 eVisas UK context injected into the seven UK pillar articles in EN and BN; separately authorised work that postdates the baseline revision, not an article rewrite by F01-F09.",

@@ -336,6 +336,64 @@ export const HOTELS_DATA: HotelGuide[] = [
         answer: "Beijing has two main airports (Capital to the north-east and Daxing to the south-west). Match the property to the airport you are using and the metro or airport-rail line you will take, then compare the door-to-door time to your first sight or meeting.",
       },
     ],
+  },
+  {
+    id: "shenzhen-hotels",
+    city: "Shenzhen",
+    country: "China",
+    description: "Compare Shenzhen neighborhoods by the places you plan to visit, preferred pace, transport and dining needs. Room availability and total cost vary by dates and booking terms, so check a live listing before deciding.",
+    neighborhoods: [
+      { name: "Nanshan / Qianhai", description: "The western tech and financial district around the Qianhai free-trade zone and Shenzhen Bay. Suits a plan built on the metro, the coastal promenade and the Hong Kong ferry; check the property's transfer to the border crossing.", vibe: "Tech hub, bay views, metro, HK link" },
+      { name: "Futian / CBD", description: "The central business district around the Convention Centre and the high-speed rail station. Best for a schedule needing the rail link to Hong Kong or the metro network; compare the property's distance to the sights you want.", vibe: "CBD, high-speed rail, metro, skyline" },
+      { name: "Bao'an / Airport", description: "The north-west district around Shenzhen Bao'an International Airport. Fits a plan built around an early or late flight; verify the hotel's shuttle and metro access to the city.", vibe: "Airport, shuttle, metro, quiet" },
+      { name: "OCT / East", description: "The eastern creative and theme-park district around OCT and the metro line. Suits a plan that wants family attractions and a calmer base; check the property's walkable radius and metro transfer.", vibe: "Theme parks, metro, family, calmer" },
+    ],
+    quickAnswer: "For Shenzhen, compare Nanshan/Qianhai, Futian/CBD, Bao'an/Airport and OCT against your itinerary, metro needs and preferred pace. Hotel prices and availability change with dates, room type and occupancy; compare live totals and booking terms before choosing.",
+    keyFacts: [
+      { label: "Tech hub, bay and HK link", value: "Nanshan / Qianhai" },
+      { label: "CBD, high-speed rail and metro", value: "Futian / CBD" },
+      { label: "Airport base with shuttle", value: "Bao'an / Airport" },
+      { label: "Family attractions and metro", value: "OCT / East" },
+      { label: "Before booking", value: "Check metro access, room terms and total" },
+    ],
+    faqs: [
+      {
+        question: "Which Shenzhen area should a first-time visitor stay in?",
+        answer: "Futian/CBD gives the strongest mix of metro, the high-speed rail to Hong Kong and city-centre access. Nanshan/Qianhai suits a plan built on the bay promenade and the tech hub. Bao'an fits a schedule built around the airport. Confirm the exact property location and current listing details.",
+      },
+      {
+        question: "How do I use the metro from my Shenzhen hotel to Hong Kong?",
+        answer: "Futian station connects to the high-speed rail line to Hong Kong West Kowloon. Nanshan and OCT metro lines connect to the Luohu and Shenzhen Bay border crossings. Check the hotel's nearest station and the line you need before booking.",
+      },
+    ],
+  },
+  {
+    id: "zhuhai-hotels",
+    city: "Zhuhai",
+    country: "China",
+    description: "Compare Zhuhai neighborhoods by the places you plan to visit, preferred pace, transport and dining needs. Room availability and total cost vary by dates and booking terms, so check a live listing before deciding.",
+    neighborhoods: [
+      { name: "Hengqin / Macau border", description: "The new island district around the Hengqin campus, the Chimelong parks and the Macau Lotus Bridge border crossing. Suits a plan that combines Macau day trips, the Chimelong resort and the coastal promenade; check the property's shuttle and border-crossing time.", vibe: "Macau link, Chimelong, coastal, shuttle" },
+      { name: "Xiangzhou / City centre", description: "The central district around the Zhuhai high-speed rail station, the ferry terminal and the shopping streets. Best for a plan that uses the rail link to Guangzhou or the ferry to Shenzhen; compare the property's walkable radius.", vibe: "Rail hub, ferry, shopping, walkable" },
+      { name: "Jida / Coastal", description: "The eastern coastal strip along Lovers' Road and the beaches. Fits a plan that values the sea view and a slower pace over metro density; verify the property's transport to the rail station.", vibe: "Coastal, beaches, promenade, slower" },
+    ],
+    quickAnswer: "For Zhuhai, compare Hengqin/Macau border, Xiangzhou/City centre and Jida/Coastal against your itinerary, transport needs and preferred pace. Hotel prices and availability change with dates, room type and occupancy; compare live totals and booking terms before choosing.",
+    keyFacts: [
+      { label: "Macau border and Chimelong", value: "Hengqin / Macau border" },
+      { label: "Rail hub, ferry and shopping", value: "Xiangzhou / City centre" },
+      { label: "Coastal promenade and beaches", value: "Jida / Coastal" },
+      { label: "Before booking", value: "Check transport access, room terms and total" },
+    ],
+    faqs: [
+      {
+        question: "Which Zhuhai area should a first-time visitor stay in?",
+        answer: "Hengqin suits a plan that combines Macau day trips (Lotus Bridge walk) and the Chimelong resort. Xiangzhou/City centre gives the rail link to Guangzhou and the ferry to Shenzhen. Jida is the coastal promenade choice for a slower pace. Confirm the exact property and current listing details.",
+      },
+      {
+        question: "How do I cross to Macau from my Zhuhai hotel?",
+        answer: "Hengqin hotels are a short shuttle ride to the Lotus Bridge border checkpoint into Macau. Xiangzhou hotels reach Macau via the Gongbei checkpoint (taxi or bus) or the Hengqin metro. Jida hotels need a taxi or bus to either checkpoint. Check current queue times before crossing.",
+      },
+    ],
   }
 ];
 
