@@ -467,7 +467,7 @@ check(
 );
 const preparedSiteSearch = prepareSiteSearchIndex(siteSearchEntries);
 check(
-  Object.keys(HOTEL_GUIDE_DESTINATIONS).length === 11 &&
+  Object.keys(HOTEL_GUIDE_DESTINATIONS).length === 13 &&
     Object.values(HOTEL_GUIDE_DESTINATIONS).every((destinationId) => Boolean(DESTINATION_HERO_IMAGES[destinationId])),
   "each existing hotel-area guide is paired with a matching generated destination image"
 );

@@ -30,6 +30,8 @@ const CITY_BN: Record<string, string> = {
   Kyoto: "ক্যোতো",
   Shanghai: "শাংহাই",
   Beijing: "বেইজিং",
+  Shenzhen: "শেনজেন",
+  Zhuhai: "জুহাই",
 };
 
 /**

@@ -13,6 +13,8 @@ export const HOTEL_GUIDE_DESTINATIONS: Readonly<Record<string, string>> = {
   "kyoto-hotels": "japan-guide",
   "shanghai-hotels": "china-guide",
   "beijing-hotels": "china-guide",
+  "shenzhen-hotels": "china-guide",
+  "zhuhai-hotels": "china-guide",
 };
 
 export const DESTINATION_HOTEL_GUIDES: Readonly<Record<string, string>> =
@@ -35,7 +37,7 @@ export function getHotelGuideDestinationImage(guideId: string) {
     altBn: "হোটেল কক্ষের উদাহরণমূলক চিত্র",
   };
   // The China hero is a generic guest-room illustration, not a city view: keep the honest label.
-  if (["shanghai-hotels", "beijing-hotels"].includes(guideId)) return {
+  if (["shanghai-hotels", "beijing-hotels", "shenzhen-hotels", "zhuhai-hotels"].includes(guideId)) return {
     src: "/assets/images/hotel_guide_guest_room_20261101-1200.webp",
     altEn: "Illustrative hotel guest room",
     altBn: "হোটেল কক্ষের উদাহরণমূলক চিত্র",

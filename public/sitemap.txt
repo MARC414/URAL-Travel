@@ -26,6 +26,8 @@ https://uraltravel.co.uk/hotels/osaka-hotels
 https://uraltravel.co.uk/hotels/kyoto-hotels
 https://uraltravel.co.uk/hotels/shanghai-hotels
 https://uraltravel.co.uk/hotels/beijing-hotels
+https://uraltravel.co.uk/hotels/shenzhen-hotels
+https://uraltravel.co.uk/hotels/zhuhai-hotels
 https://uraltravel.co.uk/visa-free-countries
 https://uraltravel.co.uk/visa
 https://uraltravel.co.uk/visa/nepal-visa
@@ -173,6 +175,8 @@ https://uraltravel.co.uk/bn/hotels/osaka-hotels
 https://uraltravel.co.uk/bn/hotels/kyoto-hotels
 https://uraltravel.co.uk/bn/hotels/shanghai-hotels
 https://uraltravel.co.uk/bn/hotels/beijing-hotels
+https://uraltravel.co.uk/bn/hotels/shenzhen-hotels
+https://uraltravel.co.uk/bn/hotels/zhuhai-hotels
 https://uraltravel.co.uk/bn/visa-free-countries
 https://uraltravel.co.uk/bn/visa
 https://uraltravel.co.uk/bn/visa/nepal-visa

@@ -252,6 +252,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/hotels/beijing-hotels" />
   </url>
   <url>
+    <loc>https://uraltravel.co.uk/hotels/shenzhen-hotels</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/hotels/shenzhen-hotels" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://uraltravel.co.uk/bn/hotels/shenzhen-hotels" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/hotels/shenzhen-hotels" />
+  </url>
+  <url>
+    <loc>https://uraltravel.co.uk/hotels/zhuhai-hotels</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/hotels/zhuhai-hotels" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://uraltravel.co.uk/bn/hotels/zhuhai-hotels" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/hotels/zhuhai-hotels" />
+  </url>
+  <url>
     <loc>https://uraltravel.co.uk/visa-free-countries</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -1569,6 +1587,24 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/hotels/beijing-hotels" />
     <xhtml:link rel="alternate" hreflang="bn" href="https://uraltravel.co.uk/bn/hotels/beijing-hotels" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/hotels/beijing-hotels" />
+  </url>
+  <url>
+    <loc>https://uraltravel.co.uk/bn/hotels/shenzhen-hotels</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/hotels/shenzhen-hotels" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://uraltravel.co.uk/bn/hotels/shenzhen-hotels" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/hotels/shenzhen-hotels" />
+  </url>
+  <url>
+    <loc>https://uraltravel.co.uk/bn/hotels/zhuhai-hotels</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/hotels/zhuhai-hotels" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://uraltravel.co.uk/bn/hotels/zhuhai-hotels" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/hotels/zhuhai-hotels" />
   </url>
   <url>
     <loc>https://uraltravel.co.uk/bn/visa-free-countries</loc>

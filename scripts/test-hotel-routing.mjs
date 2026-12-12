@@ -40,10 +40,10 @@ try {
   for (const prefix of ["", "/bn"]) {
     await visit(`${prefix}/hotels`, prefix ? "বাংলাদেশি ভ্রমণকারীদের জন্য হোটেল এলাকা গাইড" : "Hotel Area Guides");
     const selector = `a[target="_blank"][href^="${prefix}/hotels/"]`;
-    await waitFor(() => document.querySelectorAll(selector).length === 11, `${prefix} hotel cards`);
+    await waitFor(() => document.querySelectorAll(selector).length === 13, `${prefix} hotel cards`);
     const cards = [...document.querySelectorAll(selector)];
     assert.doesNotMatch(document.querySelector("main").textContent, /AI-generated illustration|AI-তৈরি চিত্র|Pexels · hotel room photo/);
-    assert.equal(new Set(cards.map((link) => link.getAttribute("href"))).size, 11);
+    assert.equal(new Set(cards.map((link) => link.getAttribute("href"))).size, 13);
     for (const card of cards) {
       assert.match(card.rel, /noopener/);
       assert.match(card.rel, /noreferrer/);
@@ -56,6 +56,8 @@ try {
       ["kuala-lumpur-hotels", "Kuala Lumpur"], ["dubai-hotels", "Dubai"],
       ["singapore-hotels", "Singapore"], ["maldives-hotels", "Malé & Maafushi"],
       ["tokyo-hotels", "Tokyo"], ["osaka-hotels", "Osaka"], ["kyoto-hotels", "Kyoto"],
+      ["shanghai-hotels", "Shanghai"], ["beijing-hotels", "Beijing"],
+      ["shenzhen-hotels", "Shenzhen"], ["zhuhai-hotels", "Zhuhai"],
     ];
     for (const [id, city] of guides) {
       await visit(`${prefix}/hotels/${id}`, prefix ? `${city}-এ কোথায় থাকবেন` : `Where to Stay in ${city}`);
@@ -72,7 +74,7 @@ try {
       assert.ok(document.querySelector(`#hotel-search a[href="${AFFILIATE_LINKS.klookHotels}"]`));
       assert.ok(document.querySelector("#hotel-ground-transport"));
       const picks = document.querySelector("#klook-hotel-picks");
-      assert.equal(Boolean(picks), id === "bangkok-hotels" || id === "kuala-lumpur-hotels");
+      assert.equal(Boolean(picks), id === "bangkok-hotels" || id === "kuala-lumpur-hotels" || id === "shanghai-hotels" || id === "beijing-hotels" || id === "shenzhen-hotels" || id === "zhuhai-hotels");
     }
     await visit(`${prefix}/hotels?city=dubai-hotels`, prefix ? "Dubai-এ কোথায় থাকবেন" : "Where to Stay in Dubai");
   }
