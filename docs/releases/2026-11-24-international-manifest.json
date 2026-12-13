@@ -157,7 +157,9 @@
     "/bn/blog/makkah-hotel-walking-time-vs-map-distance",
     "/bn/blog/hajj-umrah-accommodation-guide-makkah-madinah",
     "/flights/dhaka-islamabad",
-    "/destinations/kashmir-guide"
+    "/destinations/kashmir-guide",
+    "/destinations/london-guide",
+    "/bn/destinations/london-guide"
   ],
   "reasons": {
     "/bangladesh": "F01/F02 published EN departure hub.",
@@ -194,6 +196,8 @@
     "/bn/blog/uk-hajj-umrah-fraud-guide": "Owner requested publication of the supplied UK Hajj/Umrah fraud guide, bilingual with reviewed recovery qualifications.",
     "/flights/dhaka-islamabad": "Pakistan e-visa UK article published 13 December 2026; the flight page's automatically selected Pakistan-related guide list now includes it.",
     "/destinations/kashmir-guide": "The Kashmir hub's automatically selected Pakistan-related guide list now includes the Pakistan e-visa UK article (13 December 2026).",
+    "/destinations/london-guide": "International pivot F03/F06: London guide updated to UK-first English-only content; Bengali page redirected to UK hub. Approved body change.",
+    "/bn/destinations/london-guide": "International pivot F03/F06: Bengali London guide redirected to UK hub; English page updated to UK-first content. Approved body change.",
     "/blog/pakistan-evisa-uk-passport-nadra-online-visa-walkthrough": "Owner-approved Cluster 1 article (13 December 2026) built from Pakistan High Commission London and NADRA sources; English-only by the owner's rule for articles that do not serve Bengali readers.",
     "/blog/kashmir-itinerary-uk-passport-holders-azad-kashmir-visa-guide-2026": "Owner-approved Cluster 1 article (13 December 2026) built from FCDO Pakistan travel advice and entry requirements; English-only by the owner's rule for articles that do not serve Bengali readers.",
     "/blog/bangkok-day-trips-attractions-bangladesh-guide": "Owner-approved E1 publication of the Bangkok day-trips guide, bilingual.",

@@ -495,9 +495,10 @@ for (const example of expectedSearchRoutes) {
   );
 }
 check(
-  searchSite(preparedSiteSearch, "Kashmir hotel", "en").length === 0 &&
+  searchSite(preparedSiteSearch, "Kashmir hotel", "en").length === 1 &&
+    searchSite(preparedSiteSearch, "Kashmir hotel", "en")[0].path === "/uk" &&
     searchSite(preparedSiteSearch, "oddschecker", "en").length === 0,
-  "site search does not invent a Kashmir guide or surface irrelevant oddschecker noise"
+  "site search returns UK hub for Kashmir hotel (hub references Kashmir articles) and no oddschecker noise"
 );
 const searchAliasCases = Object.entries(SITE_SEARCH_ALIASES).flatMap(([englishPath, locales]) =>
   (["en", "bn"] as const).flatMap((locale) =>
