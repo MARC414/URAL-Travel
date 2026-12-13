@@ -2567,6 +2567,95 @@ export const BLOG_DATA: BlogPost[] = [
     affiliateCTA: { provider: "airalo", headline: "Get Instant Bank OTPs & Rate Checks Abroad with an eSIM", body: "Install an Airalo eSIM before departure so your mobile banking app and live currency calculator work the moment you land." }
   },
   {
+    id: "blog-51",
+    slug: "pakistan-evisa-uk-passport-nadra-online-visa-walkthrough",
+    title: "Pakistan E-Visa for UK Passport Holders: NADRA Portal Walkthrough (2026)",
+    summary: "UK applicants file online through the Pakistan Online Visa System (NADRA). The Pakistan High Commission London's published guidelines (checked 13 December 2026) describe 7-10 working days for standard processing, a non-refundable fee shown in the portal, a Share Code as proof of UK residence, and a 7-day deadline to answer document requests before automatic cancellation. Its NADRA, passport and visa services were announced suspended from 18 November 2026 after a submarine cable fault, so check the portal before you start.",
+    category: "Visa & Immigration",
+    date: "December 13, 2026",
+    updatedAt: "2026-12-13",
+    author: "Farhan Momen (Founder & Travel Editor)",
+    readTime: "5 min read",
+    references: [
+      {
+        name: "Pakistan Online Visa System (NADRA)",
+        nameBn: "পাকিস্তান অনলাইন ভিসা সিস্টেম (NADRA)",
+        url: "https://visa.nadra.gov.pk/",
+      },
+      {
+        name: "Pakistan High Commission London - Visa Application Guidelines",
+        nameBn: "পাকিস্তান হাই কমিশন, লন্ডন - ভিসা আবেদনের নির্দেশিকা",
+        url: "https://phclondon.org/consular-services/online-visa/",
+      },
+      {
+        name: "Pakistan High Commission London - Temporary suspension of NADRA, passport and visa services (18 November 2026)",
+        nameBn: "পাকিস্তান হাই কমিশন, লন্ডন - NADRA, পাসপোর্ট ও ভিসা সেবার সাময়িক স্থগিতাদেশ (১৮ নভেম্বর ২০২৬)",
+        url: "https://phclondon.org/press-release/temporary-suspension-of-nadra-passport-and-visa-services/",
+      },
+      {
+        name: "Pakistan Ministry of Foreign Affairs",
+        nameBn: "পাকিস্তান পররাষ্ট্র মন্ত্রণালয়",
+        url: "https://mofa.gov.pk/",
+      },
+    ],
+    internalLinks: [
+      { text: "Azad Kashmir destination guide", path: "/destinations/kashmir-guide" },
+      { text: "United Kingdom travel hub", path: "/uk" },
+      { text: "UK passport Umrah visa: ETA, e-visa or waiver", path: "/blog/uk-passport-umrah-visa-eta-evisa-waiver-step-by-step" },
+      { text: "UK Hajj & Umrah fraud guide", path: "/blog/uk-hajj-umrah-fraud-guide" },
+      { text: "UK to Saudi flights: direct or connecting", path: "/blog/uk-to-saudi-flights-umrah-direct-or-connecting" },
+      { text: "Search live flights", path: "/flights" },
+      { text: "Paid visa application help", path: "/visa-assistance" },
+    ],
+    affiliateCTA: { provider: "evisas", headline: "Compare paid application assistance for your Pakistan visa", body: "eVisas is a private, paid service, not a government portal. Compare its Pakistan options with the official NADRA requirements, and confirm eligibility, documents and the full fee before paying." }
+  },
+  {
+    id: "blog-52",
+    slug: "kashmir-itinerary-uk-passport-holders-azad-kashmir-visa-guide-2026",
+    title: "Kashmir Travel from the UK: FCDO Warning, NADRA Visa and Azad Kashmir Itinerary (2026)",
+    summary: "The FCDO advises against all but essential travel to Azad Jammu and Kashmir and against all travel within 10 miles of the Line of Control (checked 13 December 2026). UK passport holders also need an advance visa through Pakistan's NADRA online system before travel. This guide covers the FCDO warning, entry rules, how to reach Muzaffarabad and the Neelum Valley from the UK, and what to do if you cannot travel. No money figure is quoted without a date and source.",
+    category: "Visa & Immigration",
+    date: "December 13, 2026",
+    updatedAt: "2026-12-13",
+    author: "Farhan Momen (Founder & Travel Editor)",
+    readTime: "6 min read",
+    references: [
+      {
+        name: "FCDO Foreign Travel Advice - Pakistan",
+        nameBn: "ইউকে পররাষ্ট্র, কমনওয়েলথ ও উন্নয়ন দপ্তর - পাকিস্তান ভ্রমণ উপদেশ",
+        url: "https://www.gov.uk/foreign-travel-advice/pakistan",
+      },
+      {
+        name: "FCDO Entry Requirements - Pakistan",
+        nameBn: "ইউকে পররাষ্ট্র, কমনওয়েলথ ও উন্নয়ন দপ্তর - পাকিস্তান প্রবেশের শর্ত",
+        url: "https://www.gov.uk/foreign-travel-advice/pakistan/entry-requirements",
+      },
+      {
+        name: "Pakistan High Commission London - Visa Application Guidelines",
+        nameBn: "পাকিস্তান হাই কমিশন, লন্ডন - ভিসা আবেদনের নির্দেশিকা",
+        url: "https://phclondon.org/consular-services/online-visa/",
+      },
+      {
+        name: "Pakistan Online Visa System (NADRA)",
+        nameBn: "পাকিস্তান অনলাইন ভিসা সিস্টেম (NADRA)",
+        url: "https://visa.nadra.gov.pk/",
+      },
+      {
+        name: "Pakistan Tourism Development Corporation",
+        nameBn: "পাকিস্তান পর্যটন উন্নয়ন কর্পোরেশন",
+        url: "https://tourism.gov.pk/",
+      },
+    ],
+    internalLinks: [
+      { text: "Pakistan E-Visa for UK Passport Holders: NADRA Portal Walkthrough", path: "/blog/pakistan-evisa-uk-passport-nadra-online-visa-walkthrough" },
+      { text: "Azad Kashmir destination guide", path: "/destinations/kashmir-guide" },
+      { text: "United Kingdom travel hub", path: "/uk" },
+      { text: "UK passport Umrah visa: ETA, e-visa or waiver", path: "/blog/uk-passport-umrah-visa-eta-evisa-waiver-step-by-step" },
+      { text: "Search live flights", path: "/flights" },
+    ],
+    affiliateCTA: { provider: "evisas", headline: "Compare paid application assistance for your Pakistan visa", body: "eVisas is a private, paid service, not a government portal. Compare its Pakistan options with the official NADRA requirements, and confirm eligibility, documents and the full fee before paying." }
+  },
+  {
     id: "blog-32",
     slug: "thailand-evisa-bangladesh-thaievisa-document-bank-balance-guide",
     title: "Thailand Official e-Visa from Bangladesh: Dhaka Documents, Bank Evidence & Application Checks (2026)",

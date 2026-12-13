@@ -9,7 +9,9 @@
     "/blog/travelpayouts-promo-offers-gigsky-yesim-airhelp-travel-guide",
     "/bn/blog/travelpayouts-promo-offers-gigsky-yesim-airhelp-travel-guide",
     "/blog/uk-hajj-umrah-fraud-guide",
-    "/bn/blog/uk-hajj-umrah-fraud-guide"
+    "/bn/blog/uk-hajj-umrah-fraud-guide",
+    "/blog/pakistan-evisa-uk-passport-nadra-online-visa-walkthrough",
+    "/blog/kashmir-itinerary-uk-passport-holders-azad-kashmir-visa-guide-2026"
   ],
   "allowedChangedPaths": [
     "/",
@@ -36,7 +38,9 @@
     "/bn/blog/uk-passport-umrah-visa-eta-evisa-waiver-step-by-step",
     "/bn/blog/hajj-2027-uk-dates-nusuk-registration-cost",
     "/bn/blog/ramadan-umrah-2027-uk-dates-fares-last-ten-nights",
-    "/bn/blog/madinah-first-uk-umrah-routings-open-jaw-stopover"
+    "/bn/blog/madinah-first-uk-umrah-routings-open-jaw-stopover",
+    "/flights/dhaka-islamabad",
+    "/destinations/kashmir-guide"
   ],
   "reasons": {
     "/bangladesh": "F01/F02 published EN departure hub.",
@@ -51,6 +55,10 @@
     "/bn/sitemap": "Matching Bengali hub list additions.",
     "uk-articles": "PR #150 eVisas UK context injected into the seven UK pillar articles in EN and BN; separately authorised work that postdates the baseline revision, not an article rewrite by F01-F09.",
     "/blog/uk-hajj-umrah-fraud-guide": "Owner requested publication of the supplied UK Hajj/Umrah fraud guide, bilingual with reviewed recovery qualifications.",
-    "/bn/blog/uk-hajj-umrah-fraud-guide": "Owner requested publication of the supplied UK Hajj/Umrah fraud guide, bilingual with reviewed recovery qualifications."
+    "/bn/blog/uk-hajj-umrah-fraud-guide": "Owner requested publication of the supplied UK Hajj/Umrah fraud guide, bilingual with reviewed recovery qualifications.",
+    "/flights/dhaka-islamabad": "Pakistan e-visa UK article published 13 December 2026; the flight page's automatically selected Pakistan-related guide list now includes it.",
+    "/destinations/kashmir-guide": "The Kashmir hub's automatically selected Pakistan-related guide list now includes the Pakistan e-visa UK article (13 December 2026).",
+    "/blog/pakistan-evisa-uk-passport-nadra-online-visa-walkthrough": "Owner-approved Cluster 1 article (13 December 2026) built from Pakistan High Commission London and NADRA sources; English-only by the owner's rule for articles that do not serve Bengali readers.",
+    "/blog/kashmir-itinerary-uk-passport-holders-azad-kashmir-visa-guide-2026": "Owner-approved Cluster 1 article (13 December 2026) built from FCDO Pakistan travel advice and entry requirements; English-only by the owner's rule for articles that do not serve Bengali readers."
   }
 }

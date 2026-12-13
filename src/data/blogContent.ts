@@ -1564,6 +1564,55 @@ Step 5: Review before submission:
 - **Keep financial records clear:** Provide truthful statements and supporting evidence for the funds shown. Avoid artificial deposits or unexplained changes that you cannot document.
 - **Keep bookings consistent:** Make sure travel and accommodation details match the dates and purpose in your application; do not rely on dummy or misleading bookings.
 - **Check every identity field:** Review spelling, passport number, and dates before paying. Check the current official government fee, any separate bank/payment charge, optional agency pricing, and applicable refund terms; the final decision rests with the relevant Thai authority.`,
+  "pakistan-evisa-uk-passport-nadra-online-visa-walkthrough": `Quick Answer
+For a UK applicant the Pakistan High Commission London publishes one route: file your visa application online through the **Pakistan Online Visa System (NADRA)** at visa.nadra.gov.pk - not at the High Commission counter (checked 13 December 2026). Its guidelines describe standard processing of **7-10 working days**, a fee that is **non-refundable even if the application is refused**, a **Share Code** as proof of UK residence, and a hard **7-day deadline** to upload anything the visa officer requests, after which the application may be cancelled automatically. Do not book non-refundable travel until the electronic **Visa Grant Notice** arrives by email.
+
+1. THE ONLY OFFICIAL ROUTE - AND WHAT IS NOT
+- The High Commission states that its website is the only authentic one, and that it has no affiliation with the E-Facilitation centres operating in London. If someone offers to "manage" your visa for a fee, that is an optional paid intermediary: the application itself is filed at visa.nadra.gov.pk.
+- Applications are online only. You must live in the consular jurisdiction of the office processing your case and show proof of residence - a Share Code - as required.
+- Visa fees are non-refundable if an application is refused, cancelled, or filed under the wrong category.
+
+2. STEP BY STEP, AS THE HIGH COMMISSION LISTS IT
+1. Open the Pakistan Online Visa System at visa.nadra.gov.pk.
+2. Create an account with your email address and verify it.
+3. Log in.
+4. Select the visa category for your trip.
+5. Complete the form: personal, passport and travel details.
+6. Upload your photograph and the documents your category requires.
+7. Pay the visa fee online, where applicable.
+8. Review everything, then submit.
+9. Log in regularly and read the "Review" tab.
+10. If documents are requested, upload them within 7 days.
+
+3. CHOOSE THE CATEGORY BEFORE YOU START
+- **Visit / tourist:** Share Code plus either a signed, notarised invitation from a host in Pakistan (with CNIC details, full address and telephone) or a confirmed hotel booking covering your stay. The High Commission warns that an unconfirmed or fake hotel booking will lead to refusal.
+- **Family visit:** documents of Pakistani origin or family relationship (CNIC, NICOP, Pakistani passport or birth certificate), an invitation letter, and a marriage certificate for the spouse of a Pakistani national.
+- **Business / investor:** a Chamber of Commerce recommendation, a Board of Investment or Commercial Attaché letter, or an invitation from a Pakistani business.
+- **Applicants under 16:** birth certificate, the parents' Pakistani identity documents where applicable, and a notarised parental consent form.
+
+4. TIMING, FEES AND THE 7-DAY RULE
+- Standard processing usually takes 7-10 working days; some applications take longer. Apply well before your travel dates.
+- The fee depends on nationality and category and is shown in the portal at payment. The High Commission page does not publish an amount for UK passport holders, and this guide does not invent one. Fees are non-refundable.
+- An interview may be requested.
+- The 7-day response deadline is the one that quietly ends applications: miss it and the application may be cancelled automatically.
+- All updates come through the portal - not by post or phone.
+
+5. CHECK SERVICE STATUS BEFORE YOU START
+On 18 November 2026 the High Commission announced that NADRA, passport and visa services were temporarily suspended because of a fault in the SEA-ME-WE 5 submarine cable, until further notice; attestation continued as usual. Check the portal and the High Commission's announcements before paying anything.
+
+6. WHY APPLICATIONS GO WRONG
+- The wrong visa category was selected.
+- The wrong passport type was chosen - Diplomatic or Official instead of Ordinary.
+- A name, date of birth or passport number is wrong; corrections go through the NADRA portal.
+- Documents are incomplete.
+- False or misleading information was supplied - refusal, and blacklisting where applicable.
+- A request for documents was not answered within 7 days.
+
+7. AFTER APPROVAL
+- You receive the electronic Visa Grant Notice by email. Keep a copy and follow the conditions on it.
+- Do not book non-refundable flights or hotels before it arrives.`,
+  "kashmir-itinerary-uk-passport-holders-azad-kashmir-visa-guide-2026": `Quick Answer\nUK passport holders should not plan a trip to Azad Jammu and Kashmir right now. The FCDO advises against all but essential travel to Pakistan-administered Kashmir and against all travel within 10 miles of the Line of Control (checked 13 December 2026; page updated 10 December 2026). If the advice changes, you will need an advance visa through Pakistan's NADRA online system - UK citizens cannot get a visa on arrival. Flights from the UK land in Islamabad, and Muzaffarabad is about a 3-4 hour drive from there.\n\n1. THE FCDO WARNING COMES FIRST\nThe UK Foreign, Commonwealth & Development Office's Pakistan travel advice, still current on 13 December 2026, states:\n- FCDO advises against all but essential travel to Azad Jammu and Kashmir.\n- FCDO advises against all travel to within 10 miles of the Line of Control.\n- Demonstrations are under way in Azad Jammu and Kashmir; local authorities have advised visitors to avoid the area and encouraged those already there to leave. Demonstrations have caused road closures, mobile and internet suspensions, and clashes with injuries and loss of life.\n- Travel insurance can be invalidated if you travel against FCDO advice.\n\nThis is not guidance that changes quietly. Check gov.uk/foreign-travel-advice/pakistan before booking anything, and again before you travel.\n\n2. VISA REQUIREMENTS FOR UK PASSPORT HOLDERS\n- You need a visa to visit Pakistan and you must apply in advance. There is no visa on arrival for British citizen passport holders.\n- Apply through Pakistan's Online Visa System (NADRA) at visa.nadra.gov.pk. Processing is typically 7-10 working days; some applications take longer.\n- Your passport must have an expiry date at least 6 months after your visa application date.\n- Get your passport stamped on entry. Leaving Pakistan is difficult without an entry stamp.\n- Visa fees are non-refundable if the application is refused. Do not book non-refundable travel until your visa is granted.\n\nFull step-by-step application details are in our Pakistan e-visa walkthrough (see Related links below).\n\n3. GETTING THERE FROM THE UK\n- Fly from London, Manchester or Birmingham to Islamabad (ISB). There are no direct flights to Muzaffarabad.\n- From Islamabad, Muzaffarabad is roughly 3-4 hours by road via the Murree Expressway, depending on weather and checkpoint delays.\n- The Kohala Bridge crossing from the Pakistani Punjab side into Azad Kashmir is the usual entry point for road travellers.\n- FCDO advises against all travel to within 10 miles of the Line of Control, which runs close to parts of the Neelum Valley. Do not plan routes near the LoC.\n\n4. WHAT YOU WOULD SEE IN AZAD KASHMIR (IF FCDO ADVICE CHANGES)\nThe Pakistan Tourism Development Corporation (tourism.gov.pk) describes Azad Kashmir as mountainous terrain with rivers, valleys and forests. Places named in the kashmir-guide hub include:\n- **Muzaffarabad** - the capital, at the junction of the Jhelum and Neelum rivers.\n- **Neelum Valley** - river valley scenery, forests and villages upstream from Muzaffarabad.\n- **Rawalakot** - known as the "Pearl Valley", in Poonch district.\n\nThese are destination descriptions, not recommendations to travel there while the FCDO warning is in force.\n\n5. WHEN TO VISIT\n- Spring (March to May) and autumn (September to November) are generally the mildest periods.\n- Summer (June to August) can be hot in the valleys and monsoon-affected.\n- Winter (December to February) brings snow at higher elevations and road closures are common.\n- The Khunjerab Pass on the Pakistan-China border (Karakoram Highway) is open seasonally, typically April to November, and can close at short notice due to snow or landslides.\n\n6. WHAT TO KNOW BEFORE YOU GO\n- Travel insurance: check that your policy covers Kashmir specifically. Many policies exclude travel to areas where FCDO advises against all but essential travel.\n- Register with FCDO email alerts for Pakistan so you are told when the advice changes.\n- The British High Commission in Islamabad and the Pakistan High Commission in London are your consular contacts; consular support in a crisis may be severely limited.\n- Mobile and internet services can be suspended without warning in Azad Kashmir.\n- Alcohol and pork products are illegal to import into Pakistan.\n\n7. IF YOU CANNOT TRAVEL TO KASHMIR RIGHT NOW\nConsider other destinations on the UK hub instead: the london-guide covers Thames landmarks and museums, and other UK-outbound clusters cover Umrah travel to Saudi Arabia, Thailand entry, and Malaysia. When the FCDO warning for Azad Kashmir is lifted, revisit this guide and the NADRA visa requirements before booking.\n\n8. SUMMARY CHECKLIST\n1. Check gov.uk/foreign-travel-advice/pakistan - if the warning against all but essential travel to Azad Kashmir is still active, do not book.\n2. If the warning is lifted, apply for a Pakistan visa via NADRA at least 7-10 working days before travel.\n3. Confirm your passport has 6+ months validity after your visa application date.\n4. Book flights to Islamabad, not Muzaffarabad.\n5. Arrange travel insurance that covers your itinerary.\n6. Register for FCDO email alerts and check again before departure.`,
+
   "malaysia-evisa-mdac-arrival-card-guide-bangladesh-klia-immigration": `Whether you are planning a 5-day family holiday to **Kuala Lumpur, Putrajaya, and Genting Highlands**, or building your passport's travel history after visiting Nepal or the Maldives, **Malaysia's Official Online e-Visa** is one of the smoothest digital visa systems available to Bangladeshi citizens. Verified against the **Immigration Department of Malaysia (imi.gov.my / malaysiavisa.imi.gov.my)**, here is everything you need from application in Dhaka to clearing **KLIA immigration**.
 
 1. STEP-BY-STEP: HOW TO APPLY FOR A MALAYSIA TOURIST E-VISA FROM BANGLADESH

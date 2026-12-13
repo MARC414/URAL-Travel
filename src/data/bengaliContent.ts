@@ -4022,9 +4022,12 @@ IVAC স্টিকার ভিসা আবেদনের ধাপসমূ
 
 export function getLocalizedBlogs(lang: Language): BlogPost[] {
   if (lang === "en") return BLOG_DATA;
-  return BLOG_DATA.map((post) => {
-    const bn = BENGALI_BLOG_OVERRIDES[post.slug];
-    if (!bn) return post;
+  // A Bengali page exists only where Bengali copy exists. Returning the English
+  // post here (the old fallback) would ship an English body under /bn/blog/<slug>
+  // and a bn-BD hreflang pointing at it, which is the failure
+  // ENGLISH_ONLY_BLOG_SLUGS (src/data/englishOnlyBlogs.ts) documents.
+  return BLOG_DATA.filter((post) => BENGALI_BLOG_OVERRIDES[post.slug]).map((post) => {
+    const bn = BENGALI_BLOG_OVERRIDES[post.slug]!;
     return {
       ...post,
       title: bn.title,

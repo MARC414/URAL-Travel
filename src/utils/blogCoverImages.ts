@@ -48,6 +48,8 @@ const BLOG_COVER_IMAGES: Record<string, string> = {
   "chefchaouen-morocco-travel-guide-bangladesh": "chefchaouen_blue_fountain_alley_1791427400000",
   "dhaka-kolkata-train-bus-benapole-border-bdt-cost-guide": "dhaka_kolkata_benapole_border_train_1791500000000",
   "travelpayouts-promo-offers-gigsky-yesim-airhelp-travel-guide": "blog_editorial_hero_banner_1790429994056",
+  "pakistan-evisa-uk-passport-nadra-online-visa-walkthrough": "passport_card_travel_desk_1790430035290",
+  "kashmir-itinerary-uk-passport-holders-azad-kashmir-visa-guide-2026": "destination_kashmir_hero_20261119",
 };
 
 export function getBlogCoverImage(slug: string): string {

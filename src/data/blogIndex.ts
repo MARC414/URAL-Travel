@@ -35,6 +35,8 @@ export const BLOG_SLUGS = [
   "shariah-compliant-islamic-dual-currency-cards-bangladesh-umrah",
   "rfcd-account-vs-travel-quota-bangladesh-300-dollar-limit-fix",
   "cash-sar-usd-vs-dual-currency-card-dcc-fee-money-exchange-guide",
+  "pakistan-evisa-uk-passport-nadra-online-visa-walkthrough",
+  "kashmir-itinerary-uk-passport-holders-azad-kashmir-visa-guide-2026",
   "thailand-evisa-bangladesh-thaievisa-document-bank-balance-guide",
   "malaysia-evisa-mdac-arrival-card-guide-bangladesh-klia-immigration",
   "fresh-bangladeshi-passport-travel-history-ladder-nepal-maldives-malaysia",

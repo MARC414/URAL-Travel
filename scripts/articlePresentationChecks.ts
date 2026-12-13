@@ -14,7 +14,7 @@ import { getBlogCoverImage } from "../src/utils/blogCoverImages";
 import { getBlogAeoSnippet50Words } from "../src/utils/blogSnippets";
 import { getRelatedBlogPosts } from "../src/utils/blogLinks";
 import { toIsoDate } from "../src/utils/schema";
-import { toBengaliPath } from "../src/utils/localeRoutes";
+import { toBengaliPath, hasBengaliCounterpart } from "../src/utils/localeRoutes";
 import { AFFILIATE_LINKS, RADICAL_STORAGE_BLOG_PLACEMENTS, resolvePartnerUrl } from "../src/components/AffiliatePartners";
 import type { BlogPost } from "../src/types";
 
@@ -60,11 +60,11 @@ function presentationProblems(html: string, post: BlogPost, canonical: BlogPost,
   const related = anchors(section(html, "related-travel-guides")).filter((link) => link.attributes.includes("data-related-article="));
   // Expected selection comes from the canonical scorer, independent of the new adapter.
   const expected = getRelatedBlogPosts(canonical, BLOG_DATA, 3);
-  const expectedPaths = expected.map((entry) => `${locale === "bn" ? "/bn" : ""}/blog/${entry.slug}`);
+  const expectedPaths = expected.map((entry) => articleLinkHref(`/blog/${entry.slug}`, locale));
   if (!equal(related.map((link) => link.href), expectedPaths)) problems.push("ordered recommendations differ from canonical selection");
   const localized = getLocalizedBlogs(locale);
   for (const [index, candidate] of expected.entries()) {
-    const copy = localized.find((entry) => entry.slug === candidate.slug)!;
+    const copy = localized.find((entry) => entry.slug === candidate.slug) ?? candidate;
     const card = related[index];
     if (!card || !card.text.includes(plain(copy.title)) || !card.text.includes(plain(getBlogAeoSnippet50Words(copy.slug, locale === "bn", copy.summary))) ||
         !card.body.includes(`src="${getBlogCoverImage(copy.slug)}"`) || !card.body.includes('loading="lazy"')) {
@@ -84,6 +84,7 @@ export function checkArticlePresentation(dist: string, check: Check): void {
     for (const surface of ["static", "react"] as const) {
       const issues: string[] = [];
       for (const canonical of BLOG_DATA) {
+        if (locale === "bn" && !hasBengaliCounterpart(`/blog/${canonical.slug}`)) continue;
         const post = localizedBlogs.find((entry) => entry.slug === canonical.slug)!;
         let html = "";
         try {
@@ -126,6 +127,7 @@ export function checkArticlePresentation(dist: string, check: Check): void {
     .map((link) => ({ href: link.href, placement: link.attributes.match(/data-affiliate-placement="([^"]+)"/)?.[1] ?? "" }));
   for (const locale of ["en", "bn"] as const) {
     for (const post of BLOG_DATA) {
+      if (locale === "bn" && !hasBengaliCounterpart(`/blog/${post.slug}`)) continue;
       const saved = evisaLinks(pages.get(`${locale}:static:${post.slug}`) ?? "");
       const interactive = evisaLinks(pages.get(`${locale}:react:${post.slug}`) ?? "");
       if (!equal(saved, interactive) || [...saved, ...interactive].some((link) => !link.placement)) {
@@ -164,9 +166,14 @@ export function checkArticlePresentation(dist: string, check: Check): void {
     "article presentation guard rejects shortened answers, missing/duplicate sections, altered dates and English related links on Bengali pages (negative controls)");
 
   // Translation and locale-specific editorial arrays cannot change automatic ranking.
+  // The expected sequence is the canonical top three minus any post without
+  // Bengali copy, because the shared adapter drops those from the Bengali list.
   const changedLocale = getLocalizedBlogs("bn").map((post) => ({ ...post, title: "সম্পূর্ণ আলাদা শিরোনাম", category: "আলাদা বিভাগ", internalLinks: [] }));
+  const bengaliAvailable = new Set(changedLocale.map((post) => post.slug));
+  const expectedRanking = (post: BlogPost) =>
+    getRelatedBlogPosts(post, BLOG_DATA, 3).filter((entry) => bengaliAvailable.has(entry.slug)).map((entry) => entry.slug);
   check(BLOG_DATA.every((post) => equal(
     getArticleRelatedPosts(post.slug, BLOG_DATA, changedLocale).map((entry) => entry.slug),
-    getRelatedBlogPosts(post, BLOG_DATA, 3).map((entry) => entry.slug),
+    expectedRanking(post),
   )), "automatic article recommendations depend on the canonical graph, even when translated titles/categories/links differ");
 }

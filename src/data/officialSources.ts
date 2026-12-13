@@ -275,6 +275,8 @@ export const OFFICIAL_ORGANISATIONS: readonly OfficialOrganisation[] = [
   org("mv-visit-maldives", "Visit Maldives (official tourism site)", "Visit Maldives (অফিসিয়াল পর্যটন সাইট)", "portal", "MV", "tourism", ["visitmaldives.com"]),
   // Pakistan
   org("pk-nadra", "NADRA (National Database and Registration Authority)", "নাদ্রা (ন্যাশনাল ডেটাবেস অ্যান্ড রেজিস্ট্রেশন অথরিটি)", "government", "PK", "visa", ["visa.nadra.gov.pk"]),
+  org("pk-mofa", "Pakistan Ministry of Foreign Affairs", "পাকিস্তান পররাষ্ট্র মন্ত্রণালয়", "government", "PK", "visa", ["mofa.gov.pk"]),
+  org("pk-hc-london", "Pakistan High Commission, London", "পাকিস্তান হাই কমিশন, লন্ডন", "government", "PK", "visa", ["phclondon.org"]),
   org("pk-tourism", "Pakistan Tourism Development Corporation (PTDC)", "পাকিস্তান পর্যটন উন্নয়ন কর্পোরেশন (PTDC)", "government", "PK", "tourism", ["tourism.gov.pk"]),
   // Nepal
   org("np-immigration", "Nepal Department of Immigration", "নেপাল ইমিগ্রেশন বিভাগ", "government", "NP", "visa", ["immigration.gov.np", "nepaliport.immigration.gov.np", "pokhara.immigration.gov.np"]),
