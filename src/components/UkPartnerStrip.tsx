@@ -14,6 +14,7 @@ export default function UkPartnerStrip() {
       title: "Flights from the UK",
       desc: "Compare direct and connecting fares in GBP with verified UK airlines and OTAs.",
       image: "/assets/images/uk_tp_flights_hero.webp",
+      imageAlt: "An airport departures display in a modern terminal, intentionally out of focus",
       href: flightHref,
       cta: "Search UK Flights",
       placement: "uk_strip_flights",
@@ -22,6 +23,7 @@ export default function UkPartnerStrip() {
       title: "Hotels & Stays",
       desc: "Browse curations across Pakistan, UAE, Thailand, Turkey and worldwide zones.",
       image: "/assets/images/uk_tp_hotels_hero.webp",
+      imageAlt: "A refined boutique hotel lobby with warm lighting, lounge seating and a floral arrangement",
       href: AFFILIATE_LINKS.klookHotels,
       cta: "Search Hotels",
       placement: "uk_strip_hotels",
@@ -30,6 +32,7 @@ export default function UkPartnerStrip() {
       title: "Tours & Attractions",
       desc: "Instant QR entry, skip-the-line attraction tickets, and guided city excursions.",
       image: "/assets/images/uk_tp_experiences_hero.webp",
+      imageAlt: "A diverse group on a guided walking tour beside Westminster and Big Ben",
       href: AFFILIATE_LINKS.klook,
       cta: "Browse Experiences",
       placement: "uk_strip_experiences",
@@ -57,7 +60,7 @@ export default function UkPartnerStrip() {
               <div className="relative aspect-square w-full bg-slate-900 overflow-hidden">
                 <img
                   src={p.image}
-                  alt={p.title}
+                  alt={p.imageAlt}
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                   loading="lazy"
                   decoding="async"

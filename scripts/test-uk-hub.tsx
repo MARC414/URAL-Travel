@@ -79,6 +79,46 @@ test("uk_hub_reads_serp_copy_from_the_shared_table", () => {
   );
 });
 
+test("uk_hub_has_all_ten_generated_image_assets_and_responsive_hero_variants", () => {
+  const directAssets = [
+    "/assets/images/uk_evisa_banner.webp",
+    "/assets/images/uk_evisa_pakistan_hero.webp",
+    "/assets/images/uk_evisa_uae_hero.webp",
+    "/assets/images/uk_evisa_thailand_hero.webp",
+    "/assets/images/uk_evisa_turkey_hero.webp",
+    "/assets/images/uk_evisa_india_hero.webp",
+    "/assets/images/uk_tp_flights_hero.webp",
+    "/assets/images/uk_tp_hotels_hero.webp",
+    "/assets/images/uk_tp_experiences_hero.webp",
+  ];
+  for (const asset of directAssets) {
+    assert.ok(hubHtml.includes(asset), `the UK hub renders ${asset}`);
+    assert.ok(existsSync(`public${asset}`), `the source asset exists: ${asset}`);
+  }
+
+  const heroStem = "uk_hub_hero_20261214";
+  assert.ok(hubHtml.includes(`${heroStem}-1200.webp`), "the UK hub uses the optimized 1200w hero");
+  for (const width of [640, 960, 1200]) {
+    assert.ok(existsSync(`public/assets/images/${heroStem}-${width}.webp`), `the ${width}w WebP hero exists`);
+    assert.ok(existsSync(`public/assets/images/${heroStem}-${width}.avif`), `the ${width}w AVIF hero exists`);
+  }
+});
+
+test("uk_hub_generated_images_have_scene_specific_alternative_text", () => {
+  for (const alt of [
+    "Faisal Mosque in Islamabad at sunrise",
+    "Burj Khalifa and Dubai Fountain illuminated at blue hour",
+    "Wat Arun beside the Chao Phraya River at sunset in Bangkok",
+    "Hagia Sophia and the Blue Mosque across the historic Istanbul peninsula at dawn",
+    "The Taj Mahal reflected in the Yamuna River at sunrise",
+    "An airport departures display in a modern terminal, intentionally out of focus",
+    "A refined boutique hotel lobby with warm lighting, lounge seating and a floral arrangement",
+    "A diverse group on a guided walking tour beside Westminster and Big Ben",
+  ]) {
+    assert.ok(hubHtml.includes(`alt=\"${alt}\"`), `the UK hub exposes descriptive alt text: ${alt}`);
+  }
+});
+
 test("uk_has_no_bengali_counterpart", () => {
   assert.equal(
     hasBengaliCounterpart("/uk"),
