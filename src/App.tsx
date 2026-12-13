@@ -4299,6 +4299,15 @@ export default function App() {
                 </li>
                 <li>
                   <a
+                    href={getLocalizedRouteHref("/bangladesh")}
+                    onClick={(event) => handleNavigationAnchorClick(event, "/bangladesh")}
+                    className="inline-block py-1 hover:text-white hover:underline cursor-pointer"
+                  >
+                    {isBn ? "বাংলাদেশ ট্রাভেল হাব" : "Bangladesh Travel Hub"}
+                  </a>
+                </li>
+                <li>
+                  <a
                     href={resolvePartnerUrl(AFFILIATE_LINKS.evisas)}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
