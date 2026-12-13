@@ -3,10 +3,10 @@
 **Lifecycle: CURRENT RECORD. Created 2 December 2026.**
 **Owner-supplied files. Read this before using, quoting or republishing anything from them.**
 
-The binaries live in `data/partners/klook/`, which is **gitignored and never served**. They are
-raw partner exports: kept locally for provenance and re-derivation, deliberately absent from git
-history and from `dist/`. Only the values verified against them are committed, as typed modules
-under `src/data/klook/`.
+Keep the local masters in gitignored `data/partners/klook/`, outside the static build. The affected
+workbooks are absent from the current Git tree and build, but the earlier public copies are a
+separate incident below. Only verified, approved values should be committed as typed data under
+`src/data/klook/`. Never upload the workbooks to a writing tool.
 
 The strategy built on these files is in
 [`STAGE-2-EXPANSION-PLAN.md`](STAGE-2-EXPANSION-PLAN.md). How any tool or person works on it is in
@@ -21,41 +21,31 @@ The earlier `KLOOK-PARTNER-ASSETS-PLAN.md` is **superseded** and kept only as a 
 
 > **Incident, 2 December 2026 — still open on the live site.**
 >
-> These three workbooks were committed to `public/KLOOK/`, which is Vite's static root. They were
-> **publicly downloadable** at `https://uraltravel.co.uk/KLOOK/<filename>`. That included the KKday
-> catalogue with the hidden Q4 2025 / Q4 2024 sales-performance sheets.
+> Three workbooks, including the confidential KKday catalogue, were committed to `public/KLOOK/`,
+> which Vite serves as static files. Don't share the former download URLs.
 >
-> **Fixed in the repository (commit `c3b4d6f`, 2 December 2026):** deleted from the tree, now stored
-> only in the gitignored `data/partners/klook/`, and a `.gitignore` tripwire blocks
-> `/public/**/*.xlsx|*.xls|*.csv|*.zip` from ever being committed to the static root again. No page,
-> route or component referenced them, so no rendered output changed.
+> **Current Git tree:** `c3b4d6f` removed the workbooks from `public/` and passed CI. `.gitignore`
+> guards against accidental staging; it does not keep a file under `public/` out of a local build.
 >
-> **Not yet fixed on the live site.** As at 2 December 2026, after `c3b4d6f` was pushed, all three
-> still answer **HTTP 200** — the KKday file returning its exact 2,038,172 bytes, with
-> `cf-cache-status: REVALIDATED`, so Cloudflare is revalidating against an origin that still has it.
-> The live bundle hash also does not match the current `dist/`. The only conclusion the evidence
-> supports: **production is running a deployment built before `c3b4d6f`, and that removal has never
-> been promoted.** Deleting a file from the default branch does not unpublish it.
+> **Live hosting:** Cloudflare marked the `c3b4d6f` deployment successful. HEAD checks on 2 December
+> 2026 returned `404` for all three files on that deployment. The custom domain and the earlier
+> Pages deployment for `bfeb1b2` both still returned `200` with spreadsheet headers. No files were
+> downloaded. The custom-domain routing/cache cause is unconfirmed; do not blindly retry the build.
 >
-> Two further exposures remain even once production catches up:
+> **Owner action:** In Cloudflare → Workers & Pages → the site's Pages project → Deployments and
+> Custom domains, check which deployment and rules serve the custom domain. Approve the narrowest
+> containment for `/KLOOK/` there, and removal or access restriction of the affected old deployment.
+> Do not remove an active deployment. Escalate to Cloudflare support if the legacy host cannot be
+> restricted or removed safely. Recheck only the known paths using HEAD on both hosts.
 >
-> 1. **Git history.** The blobs were added in `bfeb1b2` ("Add files via upload") and are still
->    reachable from `origin/main`, so anyone with repository access can recover them. Only a history
->    rewrite (`git filter-repo`) plus a force-push, and GitHub support to expire the old objects,
->    removes them. Offered, not approved — it rewrites public history and invalidates every clone.
-> 2. **Old deployment URLs.** Cloudflare Pages keeps per-deployment URLs, so an earlier build's URL
->    may still serve these files after production is corrected. Old preview/deployment URLs should
->    be deleted in the dashboard.
->
-> Closing this needs a Cloudflare action, not a commit: check that the `c3b4d6f` deployment actually
-> built and succeeded, and if it is stuck, retry it.
->
-> **What this means going forward:** a partner file is never a website asset. It is an input. It
-> lives in `data/partners/` (gitignored), and only verified, typed values derived from it are
-> committed, under `src/data/klook/`. And "removed from git" must never be written as "taken down" —
-> those are two different systems, and this incident is the proof.
+> **Public Git history is separate:** `bfeb1b2` is still reachable from GitHub `main`. Coordinate
+> any history rewrite and residual exposure with the owner and GitHub Support. A local cleanup or
+> removal from Pages does not remove old Git objects, forks, or downloaded copies. No rewrite or
+> force-push is authorised.
 
-| File | Received | Issuer | Public-safe | Contents |
+The permissions below concern promotion using eligible data, not permission to distribute a workbook.
+
+| File | Received | Issuer | Eligible data for promotion? | Contents |
 |---|---|---|---|---|
 | `[Ext] Klook Year-End Sales Deals 2026.xlsx` | 2 Dec 2026 | Klook affiliate marketing | **Yes**, subject to the code question below | 12 sheets: promo codes, campaign creatives, flash deals, attractions, tours, hotels, transport, transfers, convenience |
 | `Klook_Hotel_Picks_Nov 3 .xlsx` | 2 Dec 2026 | Klook affiliate marketing | **Yes** — addressed to "Hello Affiliate Partners!" | 774 rows → **756 distinct hotels**: 8 curated destination tabs (100 each except United States 20) plus one `Hotel Deals` tab (54). **Superseded** by the Dec 2026 file below |
@@ -115,8 +105,9 @@ Republishing a code that was intended for Klook's own channels is a compliance p
 could cost the account. **Confirm with the Klook/Travelpayouts programme contact before any code
 appears on the site or in social.** Record the answer here.
 
-Note the asymmetry: **the commission is earned on the tracked click, not on the code.** If the
-answer is "no", the plan loses the 5% sweetener and keeps the revenue.
+Tracked clicks support attribution. Only a qualifying booking confirmed by the partner counts as
+commission, and a code is optional. The uncleared code strings already exist in the public Git
+tree; the disabled flag and the inventory verifier guard runtime use, not confidentiality.
 
 - [ ] Confirmed cleared for affiliate republication — date: ____, by: ____
 - [ ] Confirmed NOT cleared — do not publish; link to `https://www.klook.com/deals` instead
@@ -150,7 +141,7 @@ photography is licensed to Klook for its own listings.
 | Item | Window | Status |
 |---|---|---|
 | **Japan Hotel Deals** — 64 hotels, "Stay Min. 3 Nights, Get Up to 50% Off" | 2026-12-01 → **2027-03-31** | **119 days left** |
-| `TNA2026JPKRWINTER15OFF` (15 % off, Japan + South Korea) | 2026-10-12 → **2027-02-28** | 88 days left |
+| Japan / South Korea winter code | 2026-10-12 → **2027-02-28** | 88 days left; permission unconfirmed |
 | `KLOOK_PROMO` commission boost (12 % tours / 8 % hotels) | → 2026-12-31 | 29 days left |
 | 13 of 14 promo codes | 2026-11-09 → 2026-12-31 | 29 days left |
 | Ongoing attraction / tour / hotel rows | mostly → 2026-12-31 | 29 days left |
@@ -161,8 +152,9 @@ photography is licensed to Klook for its own listings.
 | `🎿 Winter & Ski` sheet | mostly → 2026-11-11 | **mostly expired** — 165 of 360 rows still live |
 
 **1,604 of the 4,721 identified product rows (34%) were already past their window on 2 December
-2026.** Anything built from this pack reads its window from data and renders nothing once expired —
-see `isPromoActive` / `sanitizeExpiredPromoText` in `src/components/AffiliatePartners.tsx`.
+2026.** After deduplication, **2,633 of 2,720** activity placements end on 31 December 2026. E0 data
+does not render on any page. Before it does, verify start and end dates, actual bookability and
+expiry removal in saved HTML and in the browser. A hotel stay window is not a booking window.
 
 **The single most durable asset in the whole collection is the Japan Hotel Deals sheet**: it runs
 to 31 March 2027, four months past everything else. It is also the hardest market to sell to a

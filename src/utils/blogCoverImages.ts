@@ -51,6 +51,8 @@ const BLOG_COVER_IMAGES: Record<string, string> = {
   "dhaka-kolkata-train-bus-benapole-border-bdt-cost-guide": "dhaka_kolkata_benapole_border_train_1791500000000",
   "travelpayouts-promo-offers-gigsky-yesim-airhelp-travel-guide": "blog_editorial_hero_banner_1790429994056",
   "bangkok-day-trips-attractions-bangladesh-guide": "bangkok_destination_1781544149435",
+  "pakistan-evisa-uk-passport-nadra-online-visa-walkthrough": "passport_card_travel_desk_1790430035290",
+  "kashmir-itinerary-uk-passport-holders-azad-kashmir-visa-guide-2026": "destination_kashmir_hero_20261119",
 };
 
 export function getBlogCoverImage(slug: string): string {

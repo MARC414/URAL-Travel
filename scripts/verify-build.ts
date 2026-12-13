@@ -8676,7 +8676,8 @@ for (const post of BLOG_DATA) {
     locale: "en",
   });
   if (!enExpected) continue; // paused with no live fallback: nothing to render
-  const bnCta = bnEffectiveCta.get(post.id);
+  // An English-only article has no Bengali page, so there is no BN CTA to find.
+  const bnCta = bengaliBlogSlugSet.has(post.slug) ? bnEffectiveCta.get(post.id) : undefined;
   const bnExpected = bnCta
     ? resolveBlogAffiliateUrl(bnCta, { slug: post.slug, locale: "bn" })
     : "";

@@ -3,7 +3,7 @@
 **Lifecycle: CURRENT PLAN. v2 created 2 December 2026. Supersedes v1 of the same date.**
 **v1 (Bangladesh-audience order) is archived at
 [`docs/history/2026-12-02-stage-2-bd-audience/STAGE-2-EXPANSION-PLAN-v1.md`](../history/2026-12-02-stage-2-bd-audience/STAGE-2-EXPANSION-PLAN-v1.md).**
-**Status: awaiting owner approval on the tier order. No site change has been made.**
+**Status: E0 is on GitHub `main` with no page changes. E1 and release are not approved.**
 
 Read with:
 - [`KLOOK-PARTNER-ASSETS.md`](KLOOK-PARTNER-ASSETS.md) — what the raw files are and what may not be done with them

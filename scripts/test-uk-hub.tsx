@@ -22,11 +22,15 @@ const { UK_HUB_UPDATED, CONTENT_UPDATED } = await import("../src/data/contentMet
 const built = process.argv.includes("--built");
 const distDir = "dist";
 
-// The UK-reader guides, including the owner-requested fraud publication. The Bangladesh outbound "Europe, UK & USA"
-// guide is deliberately absent: it serves a reader leaving Bangladesh.
+// The UK-reader guides, including the owner-requested fraud publication and the
+// Cluster 1 outbound visa guides (owner decision, 13 December 2026: the hub lists
+// UK-reader destination guides, not only Umrah pillars). The Bangladesh outbound
+// "Europe, UK & USA" guide is deliberately absent: it serves a reader leaving Bangladesh.
 const UK_HUB_SLUGS = [
   "hajj-2027-uk-dates-nusuk-registration-cost",
+  "kashmir-itinerary-uk-passport-holders-azad-kashmir-visa-guide-2026",
   "madinah-first-uk-umrah-routings-open-jaw-stopover",
+  "pakistan-evisa-uk-passport-nadra-online-visa-walkthrough",
   "ramadan-umrah-2027-uk-dates-fares-last-ten-nights",
   "uk-passport-umrah-visa-eta-evisa-waiver-step-by-step",
   "uk-hajj-umrah-fraud-guide",

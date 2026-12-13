@@ -29,7 +29,9 @@
     "/hotels/shenzhen-hotels",
     "/hotels/zhuhai-hotels",
     "/bn/hotels/shenzhen-hotels",
-    "/bn/hotels/zhuhai-hotels"
+    "/bn/hotels/zhuhai-hotels",
+    "/blog/pakistan-evisa-uk-passport-nadra-online-visa-walkthrough",
+    "/blog/kashmir-itinerary-uk-passport-holders-azad-kashmir-visa-guide-2026"
   ],
   "allowedChangedPaths": [
     "/",
@@ -153,7 +155,9 @@
     "/bn/blog/makkah-to-madinah-haramain-train-vs-bus-taxi",
     "/bn/blog/family-elderly-umrah-hotels-ground-access",
     "/bn/blog/makkah-hotel-walking-time-vs-map-distance",
-    "/bn/blog/hajj-umrah-accommodation-guide-makkah-madinah"
+    "/bn/blog/hajj-umrah-accommodation-guide-makkah-madinah",
+    "/flights/dhaka-islamabad",
+    "/destinations/kashmir-guide"
   ],
   "reasons": {
     "/bangladesh": "F01/F02 published EN departure hub.",
@@ -188,6 +192,10 @@
     "uk-articles": "PR #150 eVisas UK context injected into the seven UK pillar articles in EN and BN; separately authorised work that postdates the baseline revision, not an article rewrite by F01-F09.",
     "/blog/uk-hajj-umrah-fraud-guide": "Owner requested publication of the supplied UK Hajj/Umrah fraud guide, bilingual with reviewed recovery qualifications.",
     "/bn/blog/uk-hajj-umrah-fraud-guide": "Owner requested publication of the supplied UK Hajj/Umrah fraud guide, bilingual with reviewed recovery qualifications.",
+    "/flights/dhaka-islamabad": "Pakistan e-visa UK article published 13 December 2026; the flight page's automatically selected Pakistan-related guide list now includes it.",
+    "/destinations/kashmir-guide": "The Kashmir hub's automatically selected Pakistan-related guide list now includes the Pakistan e-visa UK article (13 December 2026).",
+    "/blog/pakistan-evisa-uk-passport-nadra-online-visa-walkthrough": "Owner-approved Cluster 1 article (13 December 2026) built from Pakistan High Commission London and NADRA sources; English-only by the owner's rule for articles that do not serve Bengali readers.",
+    "/blog/kashmir-itinerary-uk-passport-holders-azad-kashmir-visa-guide-2026": "Owner-approved Cluster 1 article (13 December 2026) built from FCDO Pakistan travel advice and entry requirements; English-only by the owner's rule for articles that do not serve Bengali readers.",
     "/blog/bangkok-day-trips-attractions-bangladesh-guide": "Owner-approved E1 publication of the Bangkok day-trips guide, bilingual.",
     "/bn/blog/bangkok-day-trips-attractions-bangladesh-guide": "Owner-approved E1 publication of the Bangkok day-trips guide, bilingual.",
     "/bn/hotels": "Bengali FAQ prose rewritten (src/utils/bn-faq-schema.ts): machine-translated sentences replaced with readable Bengali; facts unchanged. Owner-approved 3 Dec 2026.",

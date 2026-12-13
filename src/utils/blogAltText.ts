@@ -130,6 +130,14 @@ export const CURATED_BLOG_SCENES: Readonly<
     en: "A contactless payment terminal beside a wallet, banknotes, and payment cards",
     bn: "মানিব্যাগ, বৈদেশিক মুদ্রার নোট ও কার্ডের পাশে কন্ট্যাক্টলেস পেমেন্ট টার্মিনাল",
   },
+  "pakistan-evisa-uk-passport-nadra-online-visa-walkthrough": {
+    en: "A passport and payment cards laid out on a travel desk",
+    bn: "ট্রাভেল ডেস্কে সাজানো পাসপোর্ট ও পেমেন্ট কার্ড",
+  },
+  "kashmir-itinerary-uk-passport-holders-azad-kashmir-visa-guide-2026": {
+    en: "Mountain valley landscape with a river, pine forests and distant peaks",
+    bn: "পাহাড়ি উপত্যকার দৃশ্য, নদী, পাইন বন ও দূরবর্তী পর্বতশৃঙ্গ",
+  },
   "thailand-evisa-bangladesh-thaievisa-document-bank-balance-guide": {
     en: "Wat Arun across the Chao Phraya River as boats pass at sunset",
     bn: "সূর্যাস্তে চাও ফ্রায়া নদীতে নৌকার ওপারে ওয়াট অরুণ",
