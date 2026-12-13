@@ -4005,74 +4005,64 @@ export default function App() {
         </div>
       </section>
 
-      {/* 🔮 MASTER FOOTER BLOCK */}
-      <footer className="bg-brand-navy text-slate-300 pt-14 pb-10 px-4 sm:px-6 lg:px-8 border-t border-slate-800 text-xs">
-        <div className="max-w-7xl mx-auto space-y-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-6">
+      {/* MASTER FOOTER BLOCK — one fact per zone, no link in two zones:
+          band = "how to get help" (three channels, one row);
+          link grid = "find a page" (four columns, sixteen rows total);
+          bottom bar = "legal + trust" (one disclosure, copyright, utility row).
 
-          {/* SUPPORT BAND — one action, three ways to take it.
-              Previously the same phone number was printed twice in two
-              near-identical boxes (one `wa.me`, one `tel:`), which made two
-              rows of the footer carry one fact. The number now appears once;
-              tapping it calls, and WhatsApp and the form sit beside it.
+          The band's span classes are load-bearing: it is a child of the
+          12-column grid and must claim the full row
+          (`md:col-span-2 lg:col-span-12`); the four columns that follow sum
+          to exactly 12. verify-build.ts renders this footer and asserts both,
+          so the full-width band and the row arithmetic cannot drift. */}
+      <footer className="bg-brand-navy text-slate-300 pt-12 pb-8 px-4 sm:px-6 lg:px-8 border-t border-slate-800 text-xs">
+        <div className="max-w-7xl mx-auto space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
 
-              The span classes are load-bearing, not decoration. This band is a
-              child of the 12-column grid below it and sits ABOVE the five
-              columns, so it must claim the whole row: `md:col-span-2` on the
-              2-column tablet grid, `lg:col-span-12` on desktop. Without them
-              it takes a single 1/12 column (~90px), the copy wraps one word per
-              line, and the five columns that follow no longer fit in one row.
-              verify-build.ts renders this footer and asserts the spans, so the
-              "full width" band and its row arithmetic cannot drift again. */}
-          <div className="md:col-span-2 lg:col-span-12 rounded-2xl border border-slate-800 bg-slate-900/60 px-4 py-4 sm:px-6 sm:py-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-            <div className="space-y-1">
-              <span className="text-white font-bold uppercase text-xs tracking-[0.12em] block">
-                {isBn ? "সরাসরি যোগাযোগ" : "Talk to URAL"}
-              </span>
-              <p className="text-[11px] text-slate-400 leading-relaxed">
-                {isBn
-                  ? "প্রশ্নের জন্য WhatsApp · ভিসা ডকুমেন্ট, রুট ও ওমরাহ তথ্য"
-                  : "WhatsApp questions · visa documents, routes and Umrah information"}
-              </p>
+            {/* SUPPORT BAND — one row, three channels, phone number never printed */}
+            <div className="md:col-span-2 lg:col-span-12 rounded-2xl border border-slate-800 bg-slate-900/60 px-4 py-4 sm:px-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div className="space-y-1">
+                <span className="text-white font-bold uppercase text-xs tracking-[0.12em] block">
+                  {isBn ? "URAL-এর সাথে যোগাযোগ" : "Talk to URAL"}
+                </span>
+                <p className="text-[11px] text-slate-400">
+                  {isBn
+                    ? "WhatsApp-এ যোগাযোগ · ভিসা, রুটপথ ও ট্রিপ প্ল্যানিং"
+                    : "WhatsApp support · visas, routes and trip planning"}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href="https://wa.me/8801784385335?text=Hi%20URAL%2C%20I%20need%20travel%20assistance%21"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={isBn ? "URAL-কে WhatsApp-এ মেসেজ করুন" : "Message URAL on WhatsApp"}
+                  className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-brand-emerald/40 bg-brand-emerald/15 px-3.5 text-xs font-semibold text-emerald-300 hover:bg-brand-emerald/25 hover:text-white cursor-pointer"
+                >
+                  <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.665.988 3.3 1.488 5.35 1.489 5.513 0 10.002-4.486 10.005-9.999.001-2.671-1.037-5.182-2.924-7.071C17.192 1.685 14.685.648 12.012.648c-5.516 0-10.01 4.488-10.014 10.002-.001 1.902.48 3.712 1.404 5.385.98 1.775 2.417 3.303 4.166 4.395l-1.13 4.126 4.22-1.114z" />
+                  </svg>
+                  {isBn ? "হোয়াটসঅ্যাপ" : "WhatsApp"}
+                </a>
+                <a
+                  href={`mailto:${URAL_SUPPORT_EMAIL}`}
+                  className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-700 bg-slate-800/80 px-3.5 text-xs font-mono font-semibold text-slate-200 hover:border-slate-500 hover:text-white cursor-pointer"
+                >
+                  {URAL_SUPPORT_EMAIL}
+                </a>
+                <a
+                  href={getLocalizedRouteHref("/contact")}
+                  onClick={(event) => handleNavigationAnchorClick(event, "/contact")}
+                  className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[#F6B73C]/40 bg-[#F6B73C]/10 px-3.5 text-xs font-semibold text-[#F6B73C] hover:bg-[#F6B73C]/20 hover:text-white cursor-pointer"
+                >
+                  {isBn ? "যোগাযোগ ফর্ম" : "Contact form"}
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
             </div>
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-              <a
-                href="tel:+8801784385335"
-                aria-label={isBn ? "সরাসরি কল করুন: +880 1784-385335" : "Call URAL: +880 1784-385335"}
-                className="min-h-11 inline-flex items-center px-1 font-mono text-sm font-bold tracking-tight text-[#F6B73C] hover:text-white hover:underline"
-              >
-                +880 1784-385335
-              </a>
-              <a
-                href="https://wa.me/8801784385335?text=Hi%20URAL%2C%20I%20need%20travel%20assistance%21"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-11 inline-flex items-center gap-2 rounded-xl border border-brand-emerald/40 bg-brand-emerald/15 px-3.5 text-xs font-semibold text-emerald-300 hover:bg-brand-emerald/25 hover:text-white"
-              >
-                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.665.988 3.3 1.488 5.35 1.489 5.513 0 10.002-4.486 10.005-9.999.001-2.671-1.037-5.182-2.924-7.071C17.192 1.685 14.685.648 12.012.648c-5.516 0-10.01 4.488-10.014 10.002-.001 1.902.48 3.712 1.404 5.385.98 1.775 2.417 3.303 4.166 4.395l-1.13 4.126 4.22-1.114z" />
-                </svg>
-                {isBn ? "হোয়াটসঅ্যাপ" : "WhatsApp"}
-              </a>
-              <a
-                href={`mailto:${URAL_SUPPORT_EMAIL}`}
-                className="min-h-11 inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800/80 px-3.5 text-xs font-mono font-semibold text-slate-200 hover:border-[#F6B73C]/50 hover:text-white"
-              >
-                {URAL_SUPPORT_EMAIL}
-              </a>
-              <a
-                href={getLocalizedRouteHref("/contact")}
-                onClick={(event) => handleNavigationAnchorClick(event, "/contact")}
-                className="min-h-11 inline-flex items-center gap-2 rounded-xl border border-[#F6B73C]/40 bg-[#F6B73C]/10 px-3.5 text-xs font-semibold text-[#F6B73C] hover:bg-[#F6B73C]/20 hover:text-white"
-              >
-                {isBn ? "যোগাযোগ ফর্ম" : "Contact form"}
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
-            
-            {/* COLUMN 1 (3 Cols): Brand Lockup, Slogan & Social Media Community */}
-            <div className="lg:col-span-3 space-y-4">
+
+            {/* COLUMN 1 (4 of 12) — brand lockup, blurb, social, entity signal */}
+            <div className="lg:col-span-4 space-y-4">
               <div className="space-y-1.5">
                 <a
                   href={getLocalizedRouteHref("/")}
@@ -4093,16 +4083,16 @@ export default function App() {
                 </p>
               </div>
 
-              <p className="leading-relaxed text-slate-300 text-xs">
+              <p className="leading-relaxed">
                 {isBn
-                  ? "বাংলাদেশি ও গ্লোবাল ভ্রমণকারীদের জন্য নিরপেক্ষ ফ্লাইট ভাড়া তুলনা, ভেরিফায়েড হোটেল জোন, অফিসিয়াল ভিসা চেকলিস্ট, DIY ওমরাহ এবং BDT বাজেট প্ল্যানার।"
-                  : "Independent flight fare intelligence, verified hotel zones, step-by-step visa checklists, and BDT trip budgets built for Bangladeshi and global travelers."}
+                  ? "আন্তর্জাতিক ভ্রমণকারীদের জন্য স্বাধীন ফ্লাইট ভাড়া তুলনা, যাচাইকৃত হোটেল জোন, ধাপে ধাপে ভিসা চেকলিস্ট ও বাস্তবসম্মত ট্রিপ বাজেট — যুক্তরাজ্য থেকে শুরু।"
+                  : "Independent flight fare comparison, verified hotel zones, step-by-step visa checklists and practical trip budgets for international travelers — starting from the UK."}
               </p>
 
-              {/* Social Media Channels — Official Verified URAL Profiles */}
-              <div className="space-y-2 pt-1">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-slate-300 block">
-                  {isBn ? "সোশ্যাল মিডিয়ায় যুক্ত থাকুন (@uraltravelbd)" : "Follow URAL (@uraltravelbd)"}
+              {/* Social — @uraltravelbd branding, four active channels, 44px targets */}
+              <div className="space-y-2">
+                <span className="text-[11px] font-semibold text-slate-300 block">
+                  {isBn ? "URAL-কে ফলো করুন (@uraltravelbd)" : "Follow URAL (@uraltravelbd)"}
                 </span>
                 <div className="flex flex-wrap items-center gap-2">
                   {[
@@ -4122,12 +4112,12 @@ export default function App() {
                       rel: "me noopener noreferrer",
                       svg: (
                         <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.441 1.441 1.441c.795 0 1.439-.645 1.439-1.44s-.644-1.439-1.439-1.439z" />
                         </svg>
                       ),
                     },
                     {
-                      name: "LinkedIn (URAL Travel Bangladesh)",
+                      name: "LinkedIn (URAL Travel)",
                       href: URAL_SOCIAL_LINKS.linkedin,
                       rel: "me noopener noreferrer",
                       svg: (
@@ -4146,10 +4136,8 @@ export default function App() {
                         </svg>
                       ),
                     },
-                    // WhatsApp deliberately omitted from this row: it is a support
-                    // channel, not a social profile, and it already has its own
-                    // button in the support band above. Listing it twice was the
-                    // same duplication as the old twin phone rows.
+                    // WhatsApp is a support channel, not a social profile — it
+                    // has its own button in the support band above.
                   ].map((social) => (
                     <a
                       key={social.name}
@@ -4158,7 +4146,7 @@ export default function App() {
                       rel={social.rel}
                       aria-label={`URAL on ${social.name}`}
                       title={social.name}
-                      className="w-11 h-11 rounded-xl bg-slate-800/80 hover:bg-[#F6B73C] text-slate-300 hover:text-brand-navy border border-slate-700/70 hover:border-[#F6B73C] flex items-center justify-center transition-colors"
+                      className="w-11 h-11 rounded-xl bg-slate-800/80 hover:bg-[#F6B73C] text-slate-300 hover:text-brand-navy border border-slate-700/70 hover:border-[#F6B73C] flex items-center justify-center transition-colors cursor-pointer"
                     >
                       {social.svg}
                     </a>
@@ -4166,17 +4154,9 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Entity signal, in the identity cluster where "who we are" lives.
-                  Text only, deliberately:
-                  - The old badge hotlinked a PNG from upload.wikimedia.org, which
-                    put a third-party DNS lookup, TLS handshake and request on all
-                    175 pages for a 20px icon.
-                  - Wikimedia logos are trademarks whose use "may require
-                    permission", and a logo here would imply an association that
-                    does not exist. The entity is stated, not decorated.
-                  The machine-readable half of this claim is `sameAs` on the
-                  Organization node (src/utils/schema.ts) — that is what actually
-                  feeds the knowledge graph; this link is for readers. */}
+              {/* Entity signal: stated, not decorated (no third-party logo request).
+                  The machine-readable half is `sameAs` on the Organization schema
+                  node; this link is for readers. */}
               <a
                 href={URAL_WIKIDATA_ENTITY_URL}
                 target="_blank"
@@ -4191,109 +4171,132 @@ export default function App() {
                 <span aria-hidden="true">◈</span>
                 {isBn ? "Wikidata সত্তা Q141682382" : "Wikidata entity Q141682382"}
               </a>
+            </div>
 
-              {/* Affiliate disclosure, short form.
-                  The full legal statement lives in the bottom compliance bar.
-                  This one is deliberately a single scannable sentence: the
-                  brand column is the narrowest on the grid, so a 60-word
-                  paragraph here would stretch this column past every other and
-                  unbalance the 12-column layout. It also keeps the claim
-                  conspicuous next to the brand rather than only in 11px text
-                  at the very bottom of the page. */}
-              <p className="border-t border-slate-800/80 pt-3 text-[11px] leading-relaxed text-slate-400">
-                <strong className="font-semibold text-slate-300">
-                  {isBn ? "অ্যাফিলিয়েট ডিসক্লোজার:" : "Affiliate disclosure:"}
-                </strong>{" "}
-                {isBn
-                  ? "সাইটের কিছু আউটবাউন্ড লিংক অ্যাফিলিয়েট লিংক; আপনার অতিরিক্ত খরচ ছাড়াই আমরা কমিশন পেতে পারি — যা সব গাইড ফ্রি রাখে।"
-                  : "Some outbound links are affiliate links; we may earn a commission at no extra cost to you — which keeps every guide free."}
-              </p>
-            
-               <ul className="space-y-1.5 text-xs pt-1">
-                  {[
-                    ...navigationModel.utility,
-                    { path: "/visa-assistance", label: navigationModel.menus.visas.groups.flatMap(group => group.items).find(item => item.path === "/visa-assistance")!.label },
-                    { path: "/privacy", label: isBn ? "গোপনীয়তা ও কুকি নীতি" : "Privacy & Cookie Policy" },
-                 ].map((item) => (
-                   <li key={item.path}>
-                     <a
-                       href={getLocalizedRouteHref(item.path)}
-                       onClick={(event) => handleNavigationAnchorClick(event, item.path)}
-                       className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer"
-                     >
-                       {item.label}
-                     </a>
-                   </li>
-                 ))}
-               </ul>
-</div>
-
-            {/* COLUMN 2 (2 Cols): Flights & Routes. Every column in this footer
-                now ends with one gold "everything" link — a consistent pattern
-                rather than two unrelated gold links in two columns. */}
-            <div className="lg:col-span-2 space-y-2.5">
+            {/* COLUMN 2 (3 of 12) — Explore: six discovery rows, one gold exit */}
+            <div className="lg:col-span-3 space-y-3">
               <span className="text-white font-bold uppercase text-xs tracking-[0.12em] block">
-                {isBn ? "ফ্লাইট রুট" : "Flight Routes"}
+                {isBn ? "এক্সপ্লোর" : "Explore"}
               </span>
-              <ul className="space-y-1.5 text-xs">
-                <li><a href={getLocalizedRouteHref("/flights/dhaka-kathmandu")} onClick={(event) => handleNavigationAnchorClick(event, "/flights/dhaka-kathmandu")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">Dhaka → Kathmandu (KTM)</a></li>
-                <li><a href={getLocalizedRouteHref("/flights/dhaka-bangkok")} onClick={(event) => handleNavigationAnchorClick(event, "/flights/dhaka-bangkok")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">Dhaka → Bangkok (BKK)</a></li>
-                <li><a href={getLocalizedRouteHref("/flights/dhaka-kuala-lumpur")} onClick={(event) => handleNavigationAnchorClick(event, "/flights/dhaka-kuala-lumpur")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">Dhaka → Kuala Lumpur (KUL)</a></li>
-                <li><a href={getLocalizedRouteHref("/flights/dhaka-singapore")} onClick={(event) => handleNavigationAnchorClick(event, "/flights/dhaka-singapore")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">Dhaka → Singapore (SIN)</a></li>
-                <li><a href={getLocalizedRouteHref("/flights/dhaka-maldives")} onClick={(event) => handleNavigationAnchorClick(event, "/flights/dhaka-maldives")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">Dhaka → Malé, Maldives (MLE)</a></li>
-                <li><a href={getLocalizedRouteHref("/flights/dhaka-dubai")} onClick={(event) => handleNavigationAnchorClick(event, "/flights/dhaka-dubai")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">Dhaka → Dubai (DXB)</a></li>
-                <li><a href={getLocalizedRouteHref("/umrah")} onClick={(event) => handleNavigationAnchorClick(event, "/umrah")} className="inline-block py-1 text-[#F6B73C] font-semibold hover:underline text-left cursor-pointer">{isBn ? "ঢাকা → জেদ্দা ও মদিনা (ওমরাহ)" : "Dhaka → Jeddah & Madinah (Umrah)"}</a></li>
-                <li><a href={getLocalizedRouteHref("/flights")} onClick={(event) => handleNavigationAnchorClick(event, "/flights")} className="inline-block py-1 text-[#F6B73C] font-semibold hover:underline text-left cursor-pointer">{isBn ? "সব ফ্লাইট রুট ও ভাড়া →" : "All flight routes & fares →"}</a></li>
+              <ul className="space-y-2">
+                <li>
+                  <a
+                    href={getLocalizedRouteHref("/flights")}
+                    onClick={(event) => handleNavigationAnchorClick(event, "/flights")}
+                    className="inline-block py-1 hover:text-white hover:underline cursor-pointer"
+                  >
+                    {isBn ? "ফ্লাইট রুট ও দাম" : "Flight routes & fares"}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={getLocalizedRouteHref("/hotels")}
+                    onClick={(event) => handleNavigationAnchorClick(event, "/hotels")}
+                    className="inline-block py-1 hover:text-white hover:underline cursor-pointer"
+                  >
+                    {isBn ? "হোটেল ও এলাকা" : "Hotels & areas"}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={getLocalizedRouteHref("/kkday-hotels")}
+                    onClick={(event) => handleNavigationAnchorClick(event, "/kkday-hotels")}
+                    className="inline-block py-1 hover:text-white hover:underline cursor-pointer"
+                  >
+                    {isBn ? "আরও হোটেল বিকল্প" : "More hotel options"}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={getLocalizedRouteHref("/experiences")}
+                    onClick={(event) => handleNavigationAnchorClick(event, "/experiences")}
+                    className="inline-block py-1 hover:text-white hover:underline cursor-pointer"
+                  >
+                    {navigationModel.primary.find(item => item.id === "activities")!.label}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={getLocalizedRouteHref("/attractions")}
+                    onClick={(event) => handleNavigationAnchorClick(event, "/attractions")}
+                    className="inline-block py-1 hover:text-white hover:underline cursor-pointer"
+                  >
+                    {navigationModel.menus.activities.groups.flatMap(group => group.items).find(item => item.path === "/attractions")!.label}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={getLocalizedRouteHref("/blog")}
+                    onClick={(event) => handleNavigationAnchorClick(event, "/blog")}
+                    className="inline-block py-1 text-[#F6B73C] font-semibold hover:text-white hover:underline cursor-pointer"
+                  >
+                    {isBn ? "সব ট্রাভেল গাইড →" : "All travel guides →"}
+                  </a>
+                </li>
               </ul>
             </div>
 
-            {/* COLUMN 3 (2 Cols): Visa & entry rules — the site's authority column. */}
-            <div className="lg:col-span-2 space-y-2.5">
+            {/* COLUMN 3 (2 of 12) — Visas & Planning: four rows, one gold exit */}
+            <div className="lg:col-span-2 space-y-3">
               <span className="text-white font-bold uppercase text-xs tracking-[0.12em] block">
-                {navigationModel.primary.find(item => item.id === "visas")!.label}
+                {isBn ? "ভিসা ও প্ল্যানিং" : "Visas & Planning"}
               </span>
-              <ul className="space-y-1.5 text-xs">
-                <li><a href={getLocalizedRouteHref("/visa-free-countries")} onClick={(event) => handleNavigationAnchorClick(event, "/visa-free-countries")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">{isBn ? "ভিসা ছাড়া যেসব দেশে যাওয়া যায় (২০২৬)" : "Visa-Free Countries (2026)"}</a></li>
-                <li><a href={getLocalizedRouteHref("/visa/nepal-visa")} onClick={(event) => handleNavigationAnchorClick(event, "/visa/nepal-visa")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">{isBn ? "Nepal ফ্রি Visa on Arrival" : "Nepal Free Visa on Arrival"}</a></li>
-                <li><a href={getLocalizedRouteHref("/visa/maldives-visa")} onClick={(event) => handleNavigationAnchorClick(event, "/visa/maldives-visa")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">{isBn ? "Maldives ফ্রি VOA + IMUGA" : "Maldives Free VOA + IMUGA"}</a></li>
-                <li><a href={getLocalizedRouteHref("/visa/thailand-visa")} onClick={(event) => handleNavigationAnchorClick(event, "/visa/thailand-visa")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">{isBn ? "Thailand অফিসিয়াল e-Visa" : "Thailand Official e-Visa"}</a></li>
-                <li><a href={getLocalizedRouteHref("/visa/malaysia-visa")} onClick={(event) => handleNavigationAnchorClick(event, "/visa/malaysia-visa")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">{isBn ? "Malaysia অনলাইন eVisa" : "Malaysia Online eVisa"}</a></li>
-                <li><a href={getLocalizedRouteHref("/visa/singapore-visa")} onClick={(event) => handleNavigationAnchorClick(event, "/visa/singapore-visa")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">{isBn ? "Singapore অনুমোদিত এজেন্ট ভিসা" : "Singapore Authorized Visa"}</a></li>
-                <li><a href={getLocalizedRouteHref("/visa/dubai-visa")} onClick={(event) => handleNavigationAnchorClick(event, "/visa/dubai-visa")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">{isBn ? "UAE Dubai ট্যুরিস্ট eVisa" : "UAE Dubai Tourist eVisa"}</a></li>
-                <li><a href={getLocalizedRouteHref("/visa")} onClick={(event) => handleNavigationAnchorClick(event, "/visa")} className="inline-block py-1 text-[#F6B73C] font-semibold hover:underline text-left cursor-pointer">{isBn ? "সব ভিসা গাইড →" : "All visa guides →"}</a></li>
+              <ul className="space-y-2">
+                <li>
+                  <a
+                    href={getLocalizedRouteHref("/visa-assistance")}
+                    onClick={(event) => handleNavigationAnchorClick(event, "/visa-assistance")}
+                    className="inline-block py-1 hover:text-white hover:underline cursor-pointer"
+                  >
+                    {navigationModel.menus.visas.groups.flatMap(group => group.items).find(item => item.path === "/visa-assistance")!.label}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={getLocalizedRouteHref(OFFICIAL_RESOURCES_PATH)}
+                    onClick={(event) => handleNavigationAnchorClick(event, OFFICIAL_RESOURCES_PATH)}
+                    className="inline-block py-1 hover:text-white hover:underline cursor-pointer"
+                  >
+                    {OFFICIAL_RESOURCES_META[isBn ? "bn" : "en"].navLabel}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={getLocalizedRouteHref("/tools")}
+                    onClick={(event) => handleNavigationAnchorClick(event, "/tools")}
+                    className="inline-block py-1 hover:text-white hover:underline cursor-pointer"
+                  >
+                    {isBn ? "প্ল্যানিং টুলস ও ট্রিপের খরচ" : "Planning tools & trip costs"}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={getLocalizedRouteHref("/visa")}
+                    onClick={(event) => handleNavigationAnchorClick(event, "/visa")}
+                    className="inline-block py-1 text-[#F6B73C] font-semibold hover:text-white hover:underline cursor-pointer"
+                  >
+                    {isBn ? "সব ভিসা গাইড →" : "All visa guides →"}
+                  </a>
+                </li>
               </ul>
             </div>
 
-            {/* COLUMN 4 (2 Cols): Plan Your Trip. Replaces the blog-directory link that
-                used to sit at the bottom of the visa column, and gives /costs, /hotels,
-                /destinations, /experiences and /tools their only footer entry. */}
-            <div className="lg:col-span-2 space-y-2.5">
+            {/* COLUMN 4 (3 of 12) — Hubs & Partners: UK hub + five earning partners,
+                partner-first labels, one word each, external arrows muted */}
+            <div className="lg:col-span-3 space-y-3">
               <span className="text-white font-bold uppercase text-xs tracking-[0.12em] block">
-                {isBn ? "ট্রিপ পরিকল্পনা" : "Plan Your Trip"}
+                {isBn ? "হাব ও পার্টনার" : "Hubs & Partners"}
               </span>
-              <ul className="space-y-1.5 text-xs">
-                <li><a href={getLocalizedRouteHref("/costs")} onClick={(event) => handleNavigationAnchorClick(event, "/costs")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">{isBn ? "ট্রিপের খরচ (BDT গাইড)" : "What a trip costs (BDT)"}</a></li>
-                <li><a href={getLocalizedRouteHref("/hotels")} onClick={(event) => handleNavigationAnchorClick(event, "/hotels")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">{isBn ? "হোটেল এলাকা ও জোন" : "Hotel areas & neighbourhoods"}</a></li>
-                <li><a href={getLocalizedRouteHref("/kkday-hotels")} onClick={(event) => handleNavigationAnchorClick(event, "/kkday-hotels")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">{isBn ? "আরও হোটেলের বিকল্প" : "More hotel options"}</a></li>
-                <li><a href={getLocalizedRouteHref("/destinations")} onClick={(event) => handleNavigationAnchorClick(event, "/destinations")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">{navigationModel.primary.find(item => item.id === "destinations")!.label}</a></li>
-                <li><a href={getLocalizedRouteHref("/experiences")} onClick={(event) => handleNavigationAnchorClick(event, "/experiences")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">{navigationModel.primary.find(item => item.id === "activities")!.label}</a></li>
-                <li><a href={getLocalizedRouteHref("/attractions")} onClick={(event) => handleNavigationAnchorClick(event, "/attractions")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">{navigationModel.menus.activities.groups.flatMap(group => group.items).find(item => item.path === "/attractions")!.label}</a></li>
-                <li><a href={getLocalizedRouteHref("/tools")} onClick={(event) => handleNavigationAnchorClick(event, "/tools")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">{navigationModel.primary.find(item => item.id === "tools")!.label}</a></li>
-                <li><a href={getLocalizedRouteHref("/bangladesh")} onClick={(event) => handleNavigationAnchorClick(event, "/bangladesh")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">{isBn ? "বাংলাদেশ থেকে শুরু করুন" : "Start from Bangladesh"}</a></li>
-              <li><a href={getLocalizedRouteHref("/uk")} onClick={(event) => handleNavigationAnchorClick(event, "/uk")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">{isBn ? "ব্রিটেনের ভ্রমণ হাব" : "United Kingdom Travel Hub"}</a></li>
-              <li><a href={getLocalizedRouteHref("/blog")} onClick={(event) => handleNavigationAnchorClick(event, "/blog")} className="inline-block py-1 text-[#F6B73C] font-semibold hover:underline text-left cursor-pointer">{isBn ? "সব ট্রাভেল গাইড →" : "All travel guides →"}</a></li>
-              </ul>
-            </div>
-
-            {/* COLUMN 5 (3 Cols): Travel Services — one row per partner and per job.
-                Klook hotels now use the tracked hotel-collection deep link; tours
-                and activities keep the general Klook affiliate destination. Labels
-                distinguish the separate booking tasks. */}
-            <div className="lg:col-span-3 space-y-2.5">
-              <span className="text-white font-bold uppercase text-xs tracking-[0.12em] block">
-                {isBn ? "গ্লোবাল ট্রাভেল সার্ভিস" : "Travel Services"}
-              </span>
-              <ul className="space-y-1.5 text-xs">
+              <ul className="space-y-2">
+                <li>
+                  <a
+                    href={getLocalizedRouteHref("/uk")}
+                    onClick={(event) => handleNavigationAnchorClick(event, "/uk")}
+                    className="inline-block py-1 hover:text-white hover:underline cursor-pointer"
+                  >
+                    {isBn ? "UK ট্রাভেল হাব" : "UK Travel Hub"}
+                  </a>
+                </li>
                 <li>
                   <a
                     href={resolvePartnerUrl(AFFILIATE_LINKS.evisas)}
@@ -4301,7 +4304,7 @@ export default function App() {
                     rel="noopener noreferrer sponsored"
                     className="inline-flex items-center gap-1 py-1 hover:text-white hover:underline"
                   >
-                    {isBn ? "ভিসা আবেদন সহায়তা (eVisas)" : "Visa application assistance (eVisas)"}
+                    {isBn ? "eVisas · ভিসা সহায়তা" : "eVisas · visa help"}
                     <span aria-hidden="true" className="text-slate-500">↗</span>
                   </a>
                 </li>
@@ -4312,7 +4315,7 @@ export default function App() {
                     rel="noopener noreferrer sponsored"
                     className="inline-flex items-center gap-1 py-1 hover:text-white hover:underline"
                   >
-                    {isBn ? "Klook-এর বাছাইকৃত হোটেল" : "Klook Curated Hotels"}
+                    {isBn ? "Klook · হোটেল" : "Klook · hotels"}
                     <span aria-hidden="true" className="text-slate-500">↗</span>
                   </a>
                 </li>
@@ -4323,7 +4326,7 @@ export default function App() {
                     rel="noopener noreferrer sponsored"
                     className="inline-flex items-center gap-1 py-1 hover:text-white hover:underline"
                   >
-                    {isBn ? "Klook ট্যুর ও অ্যাক্টিভিটি" : "Klook Tours & Activities"}
+                    {isBn ? "Klook · ট্যুর ও অ্যাক্টিভিটি" : "Klook · tours & activities"}
                     <span aria-hidden="true" className="text-slate-500">↗</span>
                   </a>
                 </li>
@@ -4334,18 +4337,7 @@ export default function App() {
                     rel="noopener noreferrer sponsored"
                     className="inline-flex items-center gap-1 py-1 hover:text-white hover:underline"
                   >
-                    {isBn ? "সিটিসিপ পাস" : "Sightseeing City Passes"}
-                    <span aria-hidden="true" className="text-slate-500">↗</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={resolvePartnerUrl(AFFILIATE_LINKS.tiqets)}
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
-                    className="inline-flex items-center gap-1 py-1 hover:text-white hover:underline"
-                  >
-                    {isBn ? "মিউজিয়াম ও অ্যাট্রাকশন টিকিট" : "Museum & Attraction Tickets"}
+                    {isBn ? "Go City · সিটি পাস" : "Go City · city passes"}
                     <span aria-hidden="true" className="text-slate-500">↗</span>
                   </a>
                 </li>
@@ -4356,121 +4348,74 @@ export default function App() {
                     rel="noopener noreferrer sponsored"
                     className="inline-flex items-center gap-1 py-1 hover:text-white hover:underline"
                   >
-                    {isBn ? "ট্রাভেল eSIM ডাটা" : "Travel eSIM Data"}
-                    <span aria-hidden="true" className="text-slate-500">↗</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={resolvePartnerUrl(AFFILIATE_LINKS.welcomePickups)}
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
-                    className="inline-flex items-center gap-1 py-1 hover:text-white hover:underline"
-                  >
-                    {isBn ? "এয়ারপোর্ট পিকআপ ও ট্রান্সফার" : "Airport Pickup & Transfers"}
-                    <span aria-hidden="true" className="text-slate-500">↗</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={resolvePartnerUrl(AFFILIATE_LINKS.airhelp)}
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
-                    className="inline-flex items-center gap-1 py-1 hover:text-white hover:underline"
-                  >
-                    {isBn ? "ফ্লাইট বিলম্ব ক্ষতিপূরণ" : "Flight Delay Compensation"}
+                    {isBn ? "Airalo · eSIM" : "Airalo · eSIM"}
                     <span aria-hidden="true" className="text-slate-500">↗</span>
                   </a>
                 </li>
               </ul>
-
-              {/* Free tools, not a paid partner: separated by a rule so it reads as
-                  URAL's own resource sitting below the commercial links. */}
-              <div className="border-t border-slate-800/80 pt-2.5 flex flex-wrap gap-x-4">
-                <a
-                  href={getLocalizedRouteHref("/pre-departure")}
-                  onClick={(event) => handleNavigationAnchorClick(event, "/pre-departure")}
-                  className="inline-block py-1 text-xs font-semibold text-[#F6B73C] hover:text-white hover:underline cursor-pointer"
-                >
-                  {isBn
-                    ? "ঢাকা এয়ারপোর্ট (DAC) প্রি-ডিপার্চার চেকলিস্ট →"
-                    : "Dhaka Airport (DAC) Pre-Departure Checklist →"}
-                </a>
-                <a
-                  href={getLocalizedRouteHref(OFFICIAL_RESOURCES_PATH)}
-                  onClick={(event) => handleNavigationAnchorClick(event, OFFICIAL_RESOURCES_PATH)}
-                  className="inline-block py-1 text-xs font-semibold text-[#F6B73C] hover:text-white hover:underline cursor-pointer"
-                >
-                  {OFFICIAL_RESOURCES_META[isBn ? "bn" : "en"].navLabel} →
-                </a>
-                <a
-                  href={getLocalizedRouteHref(GLOSSARY_PATH)}
-                  onClick={(event) => handleNavigationAnchorClick(event, GLOSSARY_PATH)}
-                  className="inline-block py-1 text-xs font-semibold text-[#F6B73C] hover:text-white hover:underline cursor-pointer"
-                >
-                  {GLOSSARY_META[isBn ? "bn" : "en"].navLabel} →
-                </a>
-                <a
-                  href={getLocalizedRouteHref("/sitemap")}
-                  onClick={(event) => handleNavigationAnchorClick(event, "/sitemap")}
-                  className="inline-block py-1 text-xs font-semibold text-[#F6B73C] hover:text-white hover:underline cursor-pointer"
-                >
-                  {isBn ? "সব গাইড ডিরেক্টরি →" : "All Guides Directory →"}
-                </a>
-              </div>
             </div>
 
           </div>
 
-          {/* BOTTOM COMPLIANCE BAR: FTC / Partner Affiliate Disclosure & Copyright */}
-          <div className="pt-6 border-t border-slate-800/90 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 text-[11px] text-slate-400 leading-relaxed">
-            <p className="max-w-4xl">
-              {isBn ? (
-                <>
-                  <strong className="text-slate-300 font-semibold">অ্যাফিলিয়েট ও সম্পাদকীয় স্বচ্ছতা (Affiliate Disclosure):</strong>{" "}
-                  URAL কোনো প্রথাগত ট্রাভেল এজেন্সি নয়—এটি একটি স্বাধীন ট্রাভেল ইন্টেলিজেন্স প্ল্যাটফর্ম। আমাদের সাইটের কিছু আউটবাউন্ড লিংক ভেরিফায়েড আন্তর্জাতিক বুকিং পার্টনারদের (যেমন Travelpayouts, Klook, Go City, Tiqets, Airalo, Welcome Pickups ও AirHelp) সাথে যুক্ত। এসব লিংকের মাধ্যমে আপনি বুকিং সম্পন্ন করলে আপনার অতিরিক্ত কোনো খরচ ছাড়াই URAL সামান্য রেফারেল কমিশন পেতে পারে, যা আমাদের সব গাইড ও ক্যালকুলেটর ১০০% ফ্রি রাখতে সাহায্য করে।
-                </>
-              ) : (
-                <>
-                  <strong className="text-slate-300 font-semibold">Affiliate &amp; Editorial Disclosure:</strong>{" "}
-                  URAL is an independent travel intelligence system, not a traditional ticket-selling agency. Some outbound links on this site connect to verified global travel partners (including Travelpayouts, Klook, Go City, Tiqets, Airalo, Welcome Pickups, and AirHelp). When you book through these links, URAL may earn a referral commission at zero additional cost to you—keeping our visa checklists, BDT calculators, and travel guides 100% free.
-                </>
-              )}
-            </p>
-            <div className="shrink-0 flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4 font-mono text-[10px] text-slate-300">
+          {/* BOTTOM BAR — one disclosure sentence, copyright, utility row.
+              About/Partners labels come from the navigation model (already
+              natural in both languages); Sitemap/Privacy are footer literals. */}
+          <div className="border-t border-slate-800/90 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 text-[11px] leading-relaxed text-slate-400">
+            <div className="max-w-2xl space-y-2">
+              <p>
+                {isBn
+                  ? "সাইটের কিছু আউটবাউন্ড লিংক অ্যাফিলিয়েট লিংক; আপনি বুকিং করলে আমরা কোনো অতিরিক্ত খরচ ছাড়াই কমিশন পেতে পারি — এতেই আমাদের সব গাইড ফ্রি থাকে।"
+                  : "Some outbound links are affiliate links; we may earn a commission at no extra cost to you — which keeps every guide free."}
+              </p>
+              <p>
+                {isBn
+                  ? "© 2026 URAL ট্রাভেল ইন্টেলিজেন্স। সর্বস্বত্ব সংরক্ষিত।"
+                  : "© 2026 URAL Travel Intelligence. All rights reserved."}
+              </p>
+            </div>
+            <nav
+              aria-label={isBn ? "উপযোগী লিংক" : "Utility links"}
+              className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[11px] text-slate-400"
+            >
               <a
-                href={isBn ? "/bn/about" : "/about"}
+                href={getLocalizedRouteHref("/about")}
                 onClick={(event) => handleNavigationAnchorClick(event, "/about")}
-                className="min-h-10 px-1 inline-flex items-center hover:text-white underline underline-offset-2 text-[#F6B73C] font-semibold cursor-pointer"
+                className="min-h-10 inline-flex items-center hover:text-white hover:underline cursor-pointer"
               >
-                {isBn ? "আমাদের সম্পর্কে" : "About"}
+                {navigationModel.utility.find(item => item.id === "about")!.label}
               </a>
-              <span className="hidden sm:inline">•</span>
               <a
-                href={isBn ? "/bn/privacy" : "/privacy"}
-                onClick={(event) => handleNavigationAnchorClick(event, "/privacy")}
-                className="min-h-10 px-1 inline-flex items-center hover:text-white underline underline-offset-2 text-[#F6B73C] font-semibold cursor-pointer"
+                href={getLocalizedRouteHref("/partners")}
+                onClick={(event) => handleNavigationAnchorClick(event, "/partners")}
+                className="min-h-10 inline-flex items-center hover:text-white hover:underline cursor-pointer"
               >
-                {isBn ? "গোপনীয়তা ও কুকি নীতিমালা" : "Privacy & Cookie Policy"}
+                {navigationModel.utility.find(item => item.id === "partners")!.label}
               </a>
-              <span className="hidden sm:inline">•</span>
+              <a
+                href={getLocalizedRouteHref("/sitemap")}
+                onClick={(event) => handleNavigationAnchorClick(event, "/sitemap")}
+                className="min-h-10 inline-flex items-center hover:text-white hover:underline cursor-pointer"
+              >
+                {isBn ? "সাইটম্যাপ" : "Sitemap"}
+              </a>
+              <a
+                href={getLocalizedRouteHref("/privacy")}
+                onClick={(event) => handleNavigationAnchorClick(event, "/privacy")}
+                className="min-h-10 inline-flex items-center hover:text-white hover:underline cursor-pointer"
+              >
+                {isBn ? "প্রাইভেসি ও কুকি" : "Privacy & Cookies"}
+              </a>
               {/* GDPR Art. 7(3): withdrawing consent must be as easy as giving it.
                   The banner listens for this event and reopens with the
                   per-category panel (see ConsentBanner.tsx). */}
               <button
                 type="button"
                 onClick={openConsentPreferences}
-                className="min-h-11 px-1.5 inline-flex items-center hover:text-white underline underline-offset-2 text-[#F6B73C] font-semibold cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C]"
+                className="min-h-10 px-1.5 inline-flex items-center hover:text-white hover:underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] cursor-pointer"
               >
                 {isBn ? "কুকি সেটিংস" : "Cookie settings"}
               </button>
-              <span className="hidden sm:inline">•</span>
-              <span>
-                {isBn
-                  ? "© 2026 URAL Travel Intelligence. সর্বস্বত্ব সংরক্ষিত।"
-                  : "© 2026 URAL Travel Intelligence. All rights reserved."}
-              </span>
-            </div>
+            </nav>
           </div>
         </div>
       </footer>
