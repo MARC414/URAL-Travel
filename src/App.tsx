@@ -4299,6 +4299,15 @@ export default function App() {
                 </li>
                 <li>
                   <a
+                    href={getLocalizedRouteHref("/bangladesh")}
+                    onClick={(event) => handleNavigationAnchorClick(event, "/bangladesh")}
+                    className="inline-block py-1 hover:text-white hover:underline cursor-pointer"
+                  >
+                    {isBn ? "বাংলাদেশ ট্রাভেল হাব" : "Bangladesh Travel Hub"}
+                  </a>
+                </li>
+                <li>
+                  <a
                     href={resolvePartnerUrl(AFFILIATE_LINKS.evisas)}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
@@ -4364,8 +4373,8 @@ export default function App() {
             <div className="max-w-2xl space-y-2">
               <p>
                 {isBn
-                  ? "সাইটের কিছু আউটবাউন্ড লিংক অ্যাফিলিয়েট লিংক; আপনি বুকিং করলে আমরা কোনো অতিরিক্ত খরচ ছাড়াই কমিশন পেতে পারি — এতেই আমাদের সব গাইড ফ্রি থাকে।"
-                  : "Some outbound links are affiliate links; we may earn a commission at no extra cost to you — which keeps every guide free."}
+                  ? "অ্যাফিলিয়েট ডিসক্লোজার: সাইটের কিছু আউটবাউন্ড লিংক অ্যাফিলিয়েট লিংক; আপনি বুকিং করলে আমরা কোনো অতিরিক্ত খরচ ছাড়াই কমিশন পেতে পারি — এতেই আমাদের সব গাইড ফ্রি থাকে।"
+                  : "Affiliate disclosure: Some outbound links are affiliate links; we may earn a commission at no extra cost to you — which keeps every guide free."}
               </p>
               <p>
                 {isBn

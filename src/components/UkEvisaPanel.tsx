@@ -7,6 +7,7 @@ interface UkEvisaPanelProps {
   campaign: "pakistan" | "uae" | "thailand" | "turkey" | "india";
   name: string;
   imagePath: string;
+  imageAlt: string;
   officialUrl?: string;
   officialLabel?: string;
 }
@@ -15,6 +16,7 @@ export default function UkEvisaPanel({
   campaign,
   name,
   imagePath,
+  imageAlt,
   officialUrl,
   officialLabel,
 }: UkEvisaPanelProps) {
@@ -48,7 +50,7 @@ export default function UkEvisaPanel({
       <div className="relative aspect-video w-full bg-slate-900 overflow-hidden">
         <img
           src={imagePath}
-          alt={name}
+          alt={imageAlt}
           className="w-full h-full object-cover object-center"
           loading="lazy"
           decoding="async"

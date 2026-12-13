@@ -12,8 +12,8 @@ export interface DestinationHeroImage {
 export const DESTINATION_HERO_IMAGES: Readonly<Record<string, DestinationHeroImage>> = {
   "uk-hub": {
     src: "/assets/images/uk_hub_hero_20261214-1200.webp",
-    altEn: "Big Ben and the Palace of Westminster beside the River Thames at golden hour",
-    altBn: "সোনালী আলোয় টেমস নদীর পাশে বিগ বেন ও ওয়েস্টমিনস্টার প্রাসাদ",
+    altEn: "Westminster Bridge, Big Ben and the Palace of Westminster above the River Thames at golden hour",
+    altBn: "সোনালী আলোয় টেমস নদীর ওপর ওয়েস্টমিনস্টার ব্রিজ, বিগ বেন ও ওয়েস্টমিনস্টার প্রাসাদ",
   },
   "kashmir-guide": {
     src: "/assets/images/destination_kashmir_hero_20261119-1200.webp",

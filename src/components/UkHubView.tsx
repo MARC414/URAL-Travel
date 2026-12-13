@@ -31,11 +31,36 @@ export function isUkHubPost(slug: string): boolean {
  * with the advance-visa-needed destinations first.
  */
 const UK_EVISA_COUNTRIES = [
-  { campaign: "pakistan" as const, name: "Pakistan", image: "/assets/images/uk_evisa_pakistan_hero.webp" },
-  { campaign: "uae" as const, name: "UAE (Dubai)", image: "/assets/images/uk_evisa_uae_hero.webp" },
-  { campaign: "thailand" as const, name: "Thailand", image: "/assets/images/uk_evisa_thailand_hero.webp" },
-  { campaign: "turkey" as const, name: "Turkey", image: "/assets/images/uk_evisa_turkey_hero.webp" },
-  { campaign: "india" as const, name: "India", image: "/assets/images/uk_evisa_india_hero.webp" },
+  {
+    campaign: "pakistan" as const,
+    name: "Pakistan",
+    image: "/assets/images/uk_evisa_pakistan_hero.webp",
+    imageAlt: "Faisal Mosque in Islamabad at sunrise",
+  },
+  {
+    campaign: "uae" as const,
+    name: "UAE (Dubai)",
+    image: "/assets/images/uk_evisa_uae_hero.webp",
+    imageAlt: "Burj Khalifa and Dubai Fountain illuminated at blue hour",
+  },
+  {
+    campaign: "thailand" as const,
+    name: "Thailand",
+    image: "/assets/images/uk_evisa_thailand_hero.webp",
+    imageAlt: "Wat Arun beside the Chao Phraya River at sunset in Bangkok",
+  },
+  {
+    campaign: "turkey" as const,
+    name: "Turkey",
+    image: "/assets/images/uk_evisa_turkey_hero.webp",
+    imageAlt: "Hagia Sophia and the Blue Mosque across the historic Istanbul peninsula at dawn",
+  },
+  {
+    campaign: "india" as const,
+    name: "India",
+    image: "/assets/images/uk_evisa_india_hero.webp",
+    imageAlt: "The Taj Mahal reflected in the Yamuna River at sunrise",
+  },
 ];
 
 export default function UkHubView() {
@@ -50,7 +75,7 @@ export default function UkHubView() {
       {/* Full-bleed hero — UK-first trust + action */}
       <UkHubHero />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* GUIDES SECTION — blog-index card pattern with thumbnails */}
         <section id="uk-guides-section" aria-labelledby="uk-hub-title" className="mb-16">
           <div className="mb-8">
@@ -144,12 +169,13 @@ export default function UkHubView() {
 
         <section aria-labelledby="uk-evisa-panels" className="mb-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {UK_EVISA_COUNTRIES.map(({ campaign, name, image }) => (
+            {UK_EVISA_COUNTRIES.map(({ campaign, name, image, imageAlt }) => (
               <UkEvisaPanel
                 key={campaign}
                 campaign={campaign}
                 name={name}
                 imagePath={image}
+                imageAlt={imageAlt}
               />
             ))}
           </div>
@@ -157,7 +183,7 @@ export default function UkHubView() {
 
         {/* TRAVELPAYOUTS PARTNERS STRIP — visual handoff cards */}
         <UkPartnerStrip />
-      </main>
+      </div>
     </div>
   );
 }
