@@ -13,11 +13,13 @@ import { AFFILIATE_LINKS } from "../components/AffiliatePartners";
 import { buildWhiteLabelUrl } from "../utils/flightWhiteLabel";
 
 /**
- * True for a UK-reader pillar post. Matching on whole slug tokens is what keeps
+ * True for a UK-reader guide. Matching on whole slug tokens is what keeps
  * `nusuk-…` (the Saudi Nusuk service) out of a UK hub: `includes("uk-")` matched
  * "nusuk-hotel-…" and listed Bangladeshi pilgrimage guides here. The Bangladesh
  * outbound "Europe, UK & USA" guide is excluded on purpose — it serves a reader
- * leaving Bangladesh, not a UK reader planning Umrah.
+ * leaving Bangladesh, not a UK reader. The China/Japan guide for UK Muslim
+ * travellers is also excluded: it is a destination guide whose own hub covers it,
+ * not a UK-market planning page.
  */
 export function isUkHubPost(slug: string): boolean {
   if (!slug || slug.includes("bangladesh-guide") || slug.includes("uk-muslim-travellers")) return false;

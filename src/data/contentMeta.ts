@@ -59,7 +59,7 @@ export const CONTENT_UPDATED = "2026-12-04";
  * other data-driven page, which is the freshness-signal damage this file exists
  * to prevent. Bump this only when the hub's own listing or copy changes.
  */
-export const UK_HUB_UPDATED = "2026-11-26";
+export const UK_HUB_UPDATED = "2026-12-13";
 
 /**
  * Warn (do not fail) once CONTENT_UPDATED is older than this. Chosen so a content
