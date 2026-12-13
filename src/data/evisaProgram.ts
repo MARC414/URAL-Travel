@@ -51,6 +51,8 @@ export const EVISAS_CAMPAIGNS = {
   thailand: "https://evisas.com/?ref=uraltravel&sid=thailand",
   pakistan: "https://evisas.com/?ref=uraltravel&sid=pakistan",
   uk: "https://evisas.com/?ref=uraltravel&sid=uk",
+  turkey: "https://evisas.com/?ref=uraltravel&sid=turkey",
+  india: "https://evisas.com/?ref=uraltravel&sid=india",
 } as const satisfies Record<EvisaCampaignKey, string>;
 
 export interface EvisaAction {
@@ -351,8 +353,10 @@ export function getEvisaOfficialAction(campaign: EvisaCampaignKey, lang: EvisaLa
     thailand: { href: officialSourceUrl("thailand-visa"), label: isBn ? "সরকারি থাই ই-ভিসা পোর্টাল" : "Official Thai e-Visa portal" },
     uae: { href: officialSourceUrl("dubai-visa"), label: isBn ? "UAE সরকারের ভিসা তথ্য" : "UAE government visa information" },
     morocco: { href: "https://www.acces-maroc.ma/", label: isBn ? "মরক্কোর সরকারি Accès Maroc পোর্টাল" : "Morocco’s official Accès Maroc portal" },
-    pakistan: { href: "https://visa.nadra.gov.pk/", label: isBn ? "পাকিস্তানের সরকারি NADRA ভিসা পোর্টাল" : "Pakistan's official NADRA visa portal" },
-    uk: { href: "https://www.gov.uk/standard-visitor", label: isBn ? "যুক্তরাজ্যের সরকারি ভিসা পোর্টাল" : "UK's official visa portal" },
+    pakistan: { href: "https://visa.nadra.gov.pk/", label: isBn ? "পাকিস্তানের সরকারি NADRA ভিসা পোর্টাল" : "Pakistan’s official NADRA visa portal" },
+    uk: { href: "https://www.gov.uk/standard-visitor", label: isBn ? "যুক্তরাজ্যের সরকারি ভিসা পোর্টাল" : "UK’s official visa portal" },
+    turkey: { href: "https://www.evisa.gov.tr/en/", label: isBn ? "টার্কির সরকারি ই-ভিসা পোর্টাল" : "Turkey’s official e-Visa portal" },
+    india: { href: "https://indianvisaonline.gov.in/", label: isBn ? "ভারতের সরকারি ই-ভিসা পোর্টাল" : "India’s official e-Visa portal" },
   };
   return { ...sources[campaign], sponsored: false, emphasis: "text" };
 }
@@ -384,6 +388,16 @@ export function getEvisaContext(campaign: EvisaCampaignKey, lang: EvisaLang) {
       before: isBn ? "UK ভিসার জন্য " : "For your UK visa, check ",
       label: isBn ? "eVisas-এর UK ভিসা আবেদন সহায়তা" : "UK visa assistance through eVisas",
       after: isBn ? " দেখুন। আবেদনের আগে যোগ্যতা ও ফি যাচাই করুন।" : ". Confirm your eligibility and fees before applying.",
+    },
+    turkey: {
+      before: isBn ? "তুরস্ক যাওয়ার আগে " : "Before travelling to Turkey, check ",
+      label: isBn ? "eVisas-এর তুরস্ক ই-ভিসা আবেদন সহায়তা" : "Turkey eVisa assistance through eVisas",
+      after: isBn ? " দেখুন। আবেদনের আগে যোগ্যতা, নথি ও সম্পূর্ণ ফি যাচাই করুন।" : ". Confirm eligibility, documents and the full fee before applying.",
+    },
+    india: {
+      before: isBn ? "ভারত যাওয়ার আগে " : "Before travelling to India, check ",
+      label: isBn ? "eVisas-এর ভারত ই-ভিসা আবেদন সহায়তা" : "India eVisa assistance through eVisas",
+      after: isBn ? " দেখুন। আবেদনের আগে যোগ্যতা, নথি ও সম্পূর্ণ ফি যাচাই করুন।" : ". Confirm eligibility, documents and the full fee before applying.",
     },
   };
   return { ...copy[campaign], href: evisasCampaignUrl(campaign), official: getEvisaOfficialAction(campaign, lang) };
