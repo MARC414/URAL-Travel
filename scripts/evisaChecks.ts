@@ -38,6 +38,8 @@ export function checkEvisaIntegration(dist: string, check: (ok: boolean, label: 
     morocco: "https://evisas.com/?ref=uraltravel&sid=morocco",
     pakistan: "https://evisas.com/?ref=uraltravel&sid=pakistan",
     uk: "https://evisas.com/?ref=uraltravel&sid=uk",
+    turkey: "https://evisas.com/?ref=uraltravel&sid=turkey",
+    india: "https://evisas.com/?ref=uraltravel&sid=india",
   };
   const inspectLinks = (html: string, expected: string) => {
     const links = [...parse(html).querySelectorAll('a[href^="https://evisas.com/"]')];

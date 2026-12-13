@@ -93,6 +93,7 @@ export const RESPONSIVE_IMAGE_HEIGHTS: Readonly<Record<string, number>> = {
   "hajj_2027_uk_20261116": 800,
   "uk_saudi_flights_20261114": 800,
   "uk_umrah_visa_20261114": 800,
+  "uk_hub_hero_20261214": 670,
   "nusuk_gate_permit_20261108": 800,
   "ural_hero_bg_1781543111624": 670,
   "visa_changi_immigration_20261101": 670,

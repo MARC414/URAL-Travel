@@ -1,16 +1,15 @@
 import React, { useMemo } from "react";
-import { ExternalLink } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import { CORE_PRIORITY_SEO_COPY } from "../utils/coreSeoCopy";
 import { BLOG_DATA } from "../constants";
-import {
-  evisasCampaignUrl,
-  getEvisaContext,
-  getEvisaOfficialAction,
-  type EvisaCampaignKey,
-  type EvisaLang,
-} from "../data/evisaProgram";
-import { AFFILIATE_LINKS } from "../components/AffiliatePartners";
-import { buildWhiteLabelUrl } from "../utils/flightWhiteLabel";
+import { ResponsiveImage } from "./ResponsiveImage";
+import { getBlogCoverImage } from "../utils/blogCoverImages";
+import { generateBlogCoverAltText } from "../utils/blogAltText";
+import { getBlogAeoSnippet50Words } from "../utils/blogSnippets";
+import UkHubHero from "./UkHubHero";
+import UkEvisaBanner from "./UkEvisaBanner";
+import UkEvisaPanel from "./UkEvisaPanel";
+import UkPartnerStrip from "./UkPartnerStrip";
 
 /**
  * True for a UK-reader guide. Matching on whole slug tokens is what keeps
@@ -27,155 +26,138 @@ export function isUkHubPost(slug: string): boolean {
 }
 
 /**
- * Priority countries for UK travellers: where UK passport holders need visa
- * help and URAL already has destination or campaign coverage. Ordered with
- * advance-visa-needed destinations first, then visa-on-arrival / exemption
- * destinations where eVisas can still assist with paperwork.
+ * Countries where UK passport holders need visa help and URAL has eVisas
+ * campaign or destination coverage. Ordered by UK visit volume (highest first),
+ * with the advance-visa-needed destinations first.
  */
-const UK_EVISA_COUNTRIES: { campaign: EvisaCampaignKey; name: string }[] = [
-  { campaign: "pakistan", name: "Pakistan" },
-  { campaign: "uae", name: "UAE (Dubai)" },
-  { campaign: "thailand", name: "Thailand" },
+const UK_EVISA_COUNTRIES = [
+  { campaign: "pakistan" as const, name: "Pakistan", image: "/assets/images/uk_evisa_pakistan_hero.webp" },
+  { campaign: "uae" as const, name: "UAE (Dubai)", image: "/assets/images/uk_evisa_uae_hero.webp" },
+  { campaign: "thailand" as const, name: "Thailand", image: "/assets/images/uk_evisa_thailand_hero.webp" },
+  { campaign: "turkey" as const, name: "Turkey", image: "/assets/images/uk_evisa_turkey_hero.webp" },
+  { campaign: "india" as const, name: "India", image: "/assets/images/uk_evisa_india_hero.webp" },
 ];
 
-function UKEvisaPanel({ campaign, name, lang }: { campaign: EvisaCampaignKey; name: string; lang: EvisaLang }) {
-  const ctx = getEvisaContext(campaign, lang);
-  const official = ctx.official;
-  const flightHref = buildWhiteLabelUrl({
-    currency: "GBP",
-    locale: lang === "bn" ? "bn" : "en",
-    subId: `post_uk_pillar_${campaign}`,
-  });
-  const hotelHref = AFFILIATE_LINKS.klookHotels;
-
-  return (
-    <section
-      aria-labelledby={`uk-evisa-${campaign}`}
-      className="evisa-panel rounded-xl border border-border-subtle bg-white p-5 sm:p-6 mb-6"
-    >
-      <h2 id={`uk-evisa-${campaign}`} className="font-serif text-xl font-bold leading-snug text-brand-navy sm:text-2xl mb-2">
-        Visa help: {name}
-      </h2>
-      <p className="max-w-prose text-sm leading-relaxed text-slate-700 sm:text-base mb-4">
-        UK travellers going to {name}: check the official government route first, then compare with eVisas' paid application assistance.
-      </p>
-      {official.href && (
-        <a
-          href={official.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-navy underline underline-offset-4 hover:text-brand-gold-ink"
-        >
-          {official.label} <ExternalLink size={14} className="shrink-0" aria-hidden="true" />
-        </a>
-      )}
-      {ctx.href && (
-        <a
-          href={ctx.href}
-          target="_blank"
-          rel="noopener noreferrer sponsored"
-          data-affiliate-placement={`uk_evisa_${campaign}`}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-bold bg-brand-gold text-brand-navy hover:bg-brand-gold-dark active:bg-brand-gold-dark mt-3"
-        >
-          {ctx.label} <ExternalLink size={14} className="shrink-0" aria-hidden="true" />
-        </a>
-      )}
-      <a
-        href={flightHref}
-        target="_blank"
-        rel="noopener noreferrer sponsored"
-        data-affiliate-placement={`uk_flights_${campaign}`}
-        className="inline-block mt-3 text-sm font-semibold text-brand-gold underline underline-offset-4 hover:text-brand-gold-dark"
-      >
-        Search flights from the UK to {name} (Travelpayouts) <ExternalLink size={14} className="shrink-0" aria-hidden="true" />
-      </a>
-      <a
-        href={hotelHref}
-        target="_blank"
-        rel="noopener noreferrer sponsored"
-        data-affiliate-placement={`uk_hotels_${campaign}`}
-        className="inline-block mt-2 text-sm font-semibold text-brand-gold underline underline-offset-4 hover:text-brand-gold-dark"
-      >
-        Search hotels in {name} (Klook) <ExternalLink size={14} className="shrink-0" aria-hidden="true" />
-      </a>
-      <p className="mt-4 border-t border-slate-200 pt-3 text-xs leading-relaxed text-slate-600">
-        eVisas is a private, paid application service — not a government portal. URAL may earn a commission. Check the official route and full fees before applying.
-      </p>
-    </section>
-  );
-}
-
 export default function UkHubView() {
-  // Use pure window logic for SSR safety outside the router tree
-  const isBn = typeof window !== "undefined" && window.location.pathname.startsWith("/bn");
-
   // The 7 UK-centric posts as identified by the strategy docs
   const ukPosts = useMemo(() => BLOG_DATA.filter(post => isUkHubPost(post.slug)), []);
 
   const seo = CORE_PRIORITY_SEO_COPY["/uk"];
   const desc = seo?.description || "Travel intelligence for the UK market: DIY Umrah preparation, ATOL checks, and UK261 flight disruption guides.";
 
-  const generalFlightHref = buildWhiteLabelUrl({
-    currency: "GBP",
-    locale: isBn ? "bn" : "en",
-    subId: "post_uk_pillar_general",
-  });
-
   return (
     <div className="bg-gray-50 min-h-screen text-gray-900 font-sans">
-      {/* The app shell already renders <main id="main-content">; a second main
-          landmark here would split the page for screen readers and crawlers. */}
-      <section aria-labelledby="uk-hub-title" className="max-w-6xl mx-auto px-4 py-8 mt-16">
-        <header className="mb-12">
-          <h1 id="uk-hub-title" className="text-4xl font-bold mb-4">{isBn ? "ইউকে ট্রাভেল হাব" : "United Kingdom Travel Hub"}</h1>
-          <p className="text-xl text-gray-600">{desc}</p>
-        </header>
+      {/* Full-bleed hero — UK-first trust + action */}
+      <UkHubHero />
 
-        <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-6">{isBn ? "ইউকে ট্রাভেলার গাইড" : "Guides for UK Travelers"}</h2>
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* GUIDES SECTION — blog-index card pattern with thumbnails */}
+        <section id="uk-guides-section" aria-labelledby="uk-hub-title" className="mb-16">
+          <div className="mb-8">
+            <h1 id="uk-hub-title" className="font-serif text-3xl sm:text-4xl font-bold text-brand-navy">
+              Guides for UK Travellers
+            </h1>
+            <p className="text-slate-600 mt-3 max-w-2xl leading-relaxed">
+              {desc}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            {ukPosts.map((post) => {
+              const coverImg = getBlogCoverImage(post.slug);
+              const aeoSnippet50Words = getBlogAeoSnippet50Words(post.slug, false, post.summary);
+
+              return (
+                <article
+                  key={post.id}
+                  className="group bg-white border border-slate-200/90 hover:border-[#F6B73C] rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+                >
+                  <a
+                    href={`/blog/${post.slug}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex flex-1 flex-col justify-between rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald focus-visible:ring-offset-2"
+                  >
+                    <div className="flex flex-col">
+                      <div className="relative aspect-[16/10] w-full bg-slate-900 overflow-hidden">
+                        <ResponsiveImage
+                          src={coverImg}
+                          sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                          alt={generateBlogCoverAltText({
+                            title: post.title,
+                            category: post.category,
+                            slug: post.slug,
+                            lang: "en",
+                          })}
+                          loading="lazy"
+                          fetchPriority="low"
+                          decoding="async"
+                          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent" />
+                        <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[11px] text-white/95 font-medium">
+                          <span className="bg-brand-navy/85 backdrop-blur-xs px-2.5 py-0.5 rounded-md border border-white/15">
+                            {post.category}
+                          </span>
+                          <span className="font-mono">{post.readTime}</span>
+                        </div>
+                      </div>
+
+                      <div className="p-6 space-y-3">
+                        <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+                          <span>{post.date}</span>
+                          <span aria-hidden="true">·</span>
+                          <span>
+                            By {post.author.split(" (")[0]}
+                          </span>
+                        </div>
+
+                        <h2 className="ural-card-title font-serif text-[20px] sm:text-[22px] font-bold text-brand-navy group-hover:text-brand-emerald leading-[1.3] text-balance">
+                          {post.title}
+                        </h2>
+
+                        <p className="text-[14px] text-slate-700 leading-[1.65]">
+                          {aeoSnippet50Words}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="px-6 pb-6 pt-2">
+                      <span className="w-full bg-brand-navy group-hover:bg-[#F6B73C] text-white group-hover:text-brand-navy font-bold text-xs py-3 px-4 rounded-xl transition-colors flex items-center justify-between">
+                        <span>Read Full Blog</span>
+                        <ArrowRight size={14} className="text-[#F6B73C] group-hover:text-brand-navy transition-transform group-hover:translate-x-0.5" />
+                      </span>
+                      <span className="mt-2 flex items-center gap-1 text-[11px] font-medium text-slate-500">
+                        <ExternalLink size={11} aria-hidden="true" />
+                        Opens in a new tab
+                      </span>
+                    </div>
+                  </a>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* EVISA SECTION — one common banner + country panels */}
+        <UkEvisaBanner />
+
+        <section aria-labelledby="uk-evisa-panels" className="mb-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {ukPosts.map(post => (
-              <a
-                key={post.slug}
-                href={`/blog/${post.slug}`}
-                className="block p-6 bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow"
-              >
-                <div className="font-semibold text-lg mb-2">{post.title}</div>
-                <div className="text-sm text-gray-600 line-clamp-3">{post.summary}</div>
-              </a>
+            {UK_EVISA_COUNTRIES.map(({ campaign, name, image }) => (
+              <UkEvisaPanel
+                key={campaign}
+                campaign={campaign}
+                name={name}
+                imagePath={image}
+              />
             ))}
           </div>
         </section>
 
-        {/* UK + eVisa cluster: official source first, eVisas as labeled alternative,
-            Travelpayouts flight/hotel handoff once the visa is sorted. */}
-        <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-6">{isBn ? "ইউকে ভিসা সহায়তা" : "Visa Help for UK Travellers"}</h2>
-          <p className="max-w-prose text-sm leading-relaxed text-slate-700 sm:text-base mb-6">
-            UK passport holders: check the official government route first, then compare with eVisas' paid application assistance.
-            Once your visa is sorted, use the Travelpayouts links below to search flights and hotels from the UK.
-          </p>
-          {UK_EVISA_COUNTRIES.map(({ campaign, name }) => (
-            <UKEvisaPanel key={campaign} campaign={campaign} name={name} lang={isBn ? "bn" : "en"} />
-          ))}
-        </section>
-
-        <section className="mb-8">
-          <h2 className="text-2xl font-bold mb-4">{isBn ? "ইউকে থেকে ফ্লাইট অনুসন্ধান" : "Search Flights from the UK"}</h2>
-          <p className="text-sm text-gray-600 mb-4">
-            Open the hosted Travelpayouts flight search priced in GBP. Enter your route, dates and passengers on the provider page.
-          </p>
-          <a
-            href={generalFlightHref}
-            target="_blank"
-            rel="noopener noreferrer sponsored"
-            data-affiliate-placement="uk_flights_general"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-bold bg-brand-navy text-white hover:bg-slate-700"
-          >
-            Search flights from the UK (Travelpayouts) <ExternalLink size={14} className="shrink-0" aria-hidden="true" />
-          </a>
-        </section>
-      </section>
+        {/* TRAVELPAYOUTS PARTNERS STRIP — visual handoff cards */}
+        <UkPartnerStrip />
+      </main>
     </div>
   );
 }
