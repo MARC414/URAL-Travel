@@ -50,7 +50,7 @@ export default function UkHubView() {
       {/* Full-bleed hero — UK-first trust + action */}
       <UkHubHero />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* GUIDES SECTION — blog-index card pattern with thumbnails */}
         <section id="uk-guides-section" aria-labelledby="uk-hub-title" className="mb-16">
           <div className="mb-8">
@@ -157,7 +157,7 @@ export default function UkHubView() {
 
         {/* TRAVELPAYOUTS PARTNERS STRIP — visual handoff cards */}
         <UkPartnerStrip />
-      </main>
+      </div>
     </div>
   );
 }
