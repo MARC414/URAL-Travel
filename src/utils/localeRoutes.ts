@@ -9,6 +9,7 @@
  */
 
 import { isEnglishOnlyBlogSlug } from "../data/englishOnlyBlogs";
+import { ENGLISH_ONLY_DESTINATION_SLUGS } from "../data/englishOnlyDestinations";
 
 /** Leading locale segment used by the Bengali surface ("/bn/umrah" mirrors "/umrah"). */
 export const BN_PREFIX = "/bn";
@@ -59,31 +60,33 @@ export function toEnglishBasePath(path: string): string {
   return normalized === "/" ? "/" : normalized.replace(/\/+$/, "");
 }
 
-/** True when a Bengali counterpart page can be generated for this English path. */
+/**
+ * True when a Bengali counterpart page can be generated for this English path.
+ *
+ * Two independent gates, both fail-closed:
+ *  1. `DEFERRED_BN_GROUPS` — whole route groups that are English-only.
+ *  2. `ENGLISH_ONLY_BLOG_SLUGS` — individual articles published without Bengali
+ *     copy. Their Bengali route is not built (the prerenderer derives routes
+ *     from `BENGALI_BLOG_OVERRIDES`), so this must return false or the language
+ *     switcher and the `hreflang` cluster would point at a 404. The list is
+ *     asserted against the Bengali data by `npm run test:blog-locale-gate`.
+ */
 export function hasBengaliCounterpart(path: string): boolean {
   const base = toEnglishBasePath(path);
-  if (DEFERRED_BN_GROUPS.some((group) => base === group || base.startsWith(`${group}/`))) {
+  if (
+    DEFERRED_BN_GROUPS.some(
+      (group) => base === group || base.startsWith(`${group}/`)
+    )
+  ) {
     return false;
   }
   if (base.startsWith("/blog/")) {
     return !isEnglishOnlyBlogSlug(base.slice("/blog/".length));
   }
+  if (base.startsWith("/destinations/")) {
+    return !ENGLISH_ONLY_DESTINATION_SLUGS.includes(base.slice("/destinations/".length));
+  }
   return true;
-}
-
-/**
- * Page path for a locale, honouring the Bengali gate: on a Bengali page a path
- * with no Bengali counterpart (the /uk hub, an English-only article) keeps its
- * English URL, because pointing it at /bn/ would create a 404 link. Used by
- * directories that list pages across the site, such as /resources.
- */
-export function toLocalePath(path: string, locale: "en" | "bn" = "en"): string {
-  const withoutOrigin = String(path || "/").replace(/^https?:\/\/[^/]+/i, "") || "/";
-  const match = withoutOrigin.match(/^([^?#]*)([\s\S]*)$/);
-  const base = toEnglishBasePath(match?.[1] || "/");
-  const rest = match?.[2] || "";
-  if (locale !== "bn" || !hasBengaliCounterpart(base)) return `${base}${rest}`;
-  return base === "/" ? `${BN_PREFIX}${rest}` : `${BN_PREFIX}${base}${rest}`;
 }
 
 /** Builds the Bengali URL for an English path ("/umrah" → "/bn/umrah"). */

@@ -8,6 +8,7 @@ import { prepareSiteSearchIndex, searchSite, type SiteSearchEntry } from "../src
 import { HOTEL_GUIDE_DESTINATIONS } from "../src/data/hotelGuideDestinations";
 import { DESTINATION_HERO_IMAGES } from "../src/data/destinationHeroImages";
 import { SITE_SEARCH_ALIASES } from "../src/data/siteSearchAliases";
+import { resolveOfferTokens } from "../src/data/klook/bangkokArticleOffers";
 import { NAVIGATION_RECORDS } from "../src/data/navigation";
 import { buildNavigation, navigationHref } from "../src/utils/navigation";
 import {
@@ -51,8 +52,7 @@ import { validateSitemapPair } from "./sitemapValidation";
 import { checkKlookHotelRedirect } from "./klookRedirectValidation";
 import { fileURLToPath } from "node:url";
 import { CONTENT_UPDATED, UK_HUB_UPDATED } from "../src/data/contentMeta";
-import { SITE_ORIGIN, localizePublicSiteUrl, hasBengaliCounterpart } from "../src/utils/localeRoutes";
-import { ENGLISH_ONLY_BLOG_SLUGS, isEnglishOnlyBlogSlug } from "../src/data/englishOnlyBlogs";
+import { SITE_ORIGIN, hasBengaliCounterpart, localizePublicSiteUrl } from "../src/utils/localeRoutes";
 import { BLOG_DATA, DESTINATIONS_DATA, FLIGHTS_DATA, HOTELS_DATA, TRIP_COSTS_DATA, VISA_DATA } from "../src/constants";
 import { getBlogAeoPanel, getStaticBlogAeoSlugs } from "../src/utils/blogAeoPanel";
 import {
@@ -413,6 +413,16 @@ function extractGtmLoader(html: string): string {
   return extractInlineScriptContaining(html, "function loadGTM");
 }
 
+// --- Bengali blog set --------------------------------------------------------
+// A Bengali article page exists exactly where Bengali copy exists, so these are
+// the only numbers the checks below may use. A post published without Bengali
+// copy (see src/data/englishOnlyBlogs.ts) drops out here, not out of a `continue`
+// inside each individual check.
+const bengaliBlogPosts = getLocalizedBlogs("bn");
+const bengaliBlogSlugSet = new Set(bengaliBlogPosts.map((post) => post.slug));
+const bengaliBlogSlugs = BLOG_DATA.filter((post) => bengaliBlogSlugSet.has(post.slug)).map((post) => post.slug);
+const englishOnlyBlogSlugs = BLOG_DATA.filter((post) => !bengaliBlogSlugSet.has(post.slug)).map((post) => post.slug);
+
 // --- 1. Build output exists -------------------------------------------------
 
 check(fs.existsSync(path.join(DIST_DIR, "index.html")), "dist/index.html exists");
@@ -436,24 +446,28 @@ check(
     new Set(siteSearchEntries.map((entry) => entry.pathBn).filter(Boolean)).size ===
       siteSearchEntries.filter((entry) => Boolean(entry.pathBn)).length &&
     // An entry is bilingual exactly when the router builds a Bengali page for it.
-    // English-only articles stay in the index with no pathBn, rather than being dropped.
+    // Deleting the English entry (instead of dropping only `pathBn`) would make an
+    // English-only article unfindable in site search, which is what this asserts.
     siteSearchEntries.every((entry) => Boolean(entry.pathBn) === hasBengaliCounterpart(entry.pathEn)) &&
     siteSearchEntries.every((entry) => !entry.pathEn.startsWith("/admin") && !entry.pathBn?.startsWith("/admin")) &&
     siteSearchEntries.some((entry) => entry.pathBn === "/bn/hotels/dubai-hotels") &&
     siteSearchEntries.some((entry) => entry.pathEn === "/hotels/dubai-hotels") &&
-    ENGLISH_ONLY_BLOG_SLUGS.every((slug) => siteSearchEntries.some((entry) => entry.pathEn === `/blog/${slug}`)),
+    englishOnlyBlogSlugs.every((slug) => siteSearchEntries.some((entry) => entry.pathEn === `/blog/${slug}`)),
   "the lazy site-search index contains bilingual public pages without private/admin routes"
 );
 const searchIndexGzipBytes = searchIndexRaw
   ? zlib.gzipSync(Buffer.from(searchIndexRaw), { level: 9 }).length
   : Number.POSITIVE_INFINITY;
 check(
-  searchIndexGzipBytes <= 125 * 1024,
-  `the bilingual site-search index stays under 125 KB gzip (${Math.ceil(searchIndexGzipBytes / 1024)} KB)`
+  // Raised from 125 KB to 130 KB on 10 December 2026 for the U2 China hub:
+  // the English-only china-guide plus Shanghai/Beijing hotel pages (and their
+  // /bn/ twins) add five search entries. Same rationale as the U1 Japan bump.
+  searchIndexGzipBytes <= 130 * 1024,
+  `the bilingual site-search index stays under 130 KB gzip (${Math.ceil(searchIndexGzipBytes / 1024)} KB)`
 );
 const preparedSiteSearch = prepareSiteSearchIndex(siteSearchEntries);
 check(
-  Object.keys(HOTEL_GUIDE_DESTINATIONS).length === 6 &&
+  Object.keys(HOTEL_GUIDE_DESTINATIONS).length === 13 &&
     Object.values(HOTEL_GUIDE_DESTINATIONS).every((destinationId) => Boolean(DESTINATION_HERO_IMAGES[destinationId])),
   "each existing hotel-area guide is paired with a matching generated destination image"
 );
@@ -556,21 +570,44 @@ check(
     destinationFlightWidgetSource.includes("Compare flights on Aviasales"),
   "destination widget exposes both partner handoffs without rendering simulated inline fare cards"
 );
+const japanHtml = read(path.join(DIST_DIR, "destinations", "japan-guide.html")) ?? "";
+check(
+  japanHtml.includes("Flights from the UK") &&
+    japanHtml.includes("Japan destination guide from the UK") &&
+    !japanHtml.includes("Japan destination guide from Dhaka") &&
+    destinationLandingSource.includes('const flightOrigin = isUkGuide ? "London Heathrow (LHR)" : "Dhaka (DAC)";') &&
+    destinationLandingSource.includes("initialFrom={flightOrigin}"),
+  "Japan guide uses UK flight-planning copy and a London search origin"
+);
+check(
+  japanHtml.includes("Japan budget examples in GBP") && japanHtml.includes("£1 = ¥200") &&
+    japanHtml.includes("not a live exchange rate") && japanHtml.includes("¥50,000") &&
+    japanHtml.includes("¥53,000") && japanHtml.includes("https://japanrailpass.net/en/purchase/price/") &&
+    ["tokyo", "osaka", "kyoto"].every((city) => japanHtml.includes(`href="/hotels/${city}-hotels"`)) &&
+    !japanHtml.includes("https://www.jrpass.com/") &&
+    DESTINATION_HERO_IMAGES["japan-guide"].src.includes("destination_japan_fuji"),
+  "Japan guide includes sourced illustrative GBP examples, official pass link, city hotel links and Fuji artwork"
+);
 const destinationReferencePagesValid = DESTINATIONS_DATA.every((destination) => {
   const enHtml = read(path.join(DIST_DIR, "destinations", `${destination.id}.html`)) ?? "";
-  const bnHtml = read(path.join(DIST_DIR, "bn", "destinations", `${destination.id}.html`)) ?? "";
+  const isEnglishOnly = destination.id === "japan-guide" || destination.id === "china-guide";
+  const bnHtml = isEnglishOnly ? "" : read(path.join(DIST_DIR, "bn", "destinations", `${destination.id}.html`)) ?? "";
   const sources = DESTINATION_OFFICIAL_SOURCES[destination.id] ?? [];
-  const staticFallback = Boolean(
-    enHtml.includes('href="/flights"') && enHtml.includes("Open the full flight planner") &&
+  const enStaticFallback = Boolean(
+    (isEnglishOnly ? enHtml.includes("Flights from the UK") : enHtml.includes('href="/flights"') && enHtml.includes("Open the full flight planner")) &&
+    enHtml.includes("does not display a live fare")
+  );
+  const bnStaticFallback = isEnglishOnly || Boolean(
     bnHtml.includes('href="/bn/flights"') && bnHtml.includes("সম্পূর্ণ ফ্লাইট প্ল্যানার খুলুন") &&
-    enHtml.includes("does not display a live fare") && bnHtml.includes("লাইভ ভাড়া")
+    bnHtml.includes("লাইভ ভাড়া")
   );
   const sourceAnchors = sources.every((source) => {
     const escapedUrl = source.url.replace(/&/g, "&amp;");
-    return enHtml.includes(`href="${escapedUrl}"`) && enHtml.includes(source.labelEn) &&
-      bnHtml.includes(`href="${escapedUrl}"`) && bnHtml.includes(source.labelBn);
+    const enHas = enHtml.includes(`href="${escapedUrl}"`) && enHtml.includes(source.labelEn);
+    const bnHas = isEnglishOnly || (bnHtml.includes(`href="${escapedUrl}"`) && bnHtml.includes(source.labelBn));
+    return enHas && bnHas;
   });
-  return staticFallback && sourceAnchors;
+  return enStaticFallback && bnStaticFallback && sourceAnchors;
 });
 check(
   destinationReferencePagesValid,
@@ -3683,6 +3720,15 @@ if (sitemap) {
     const end = html.indexOf("</section>", start);
     return end < 0 ? html.slice(start) : html.slice(start, end + "</section>".length);
   };
+
+  // React renders apostrophes as &#x27;/&#39; and ampersands as &amp; in HTML
+  // text and attributes. Decode all three so source-string matching works; the
+  // href expectations are built with literal "&" to match the decoded form.
+  const decodeHtmlEntities = (html: string): string =>
+    html
+      .replace(/&#x27;/g, "'")
+      .replace(/&#39;/g, "'")
+      .replace(/&amp;/g, "&");
   const klookHotelHtmlIssues: string[] = [];
   for (const hotelId of KLOOK_HOTEL_IDS) {
     const enHtml = read(path.join(DIST_DIR, "hotels", `${hotelId}.html`)) ?? "";
@@ -3790,10 +3836,10 @@ if (sitemap) {
     const picks = KLOOK_CURATED_HOTEL_PICKS[hotelId] ?? [];
     const enHtml = read(path.join(DIST_DIR, "hotels", `${hotelId}.html`)) ?? "";
     const bnHtml = read(path.join(DIST_DIR, "bn", "hotels", `${hotelId}.html`)) ?? "";
-    const enSection = sectionStartingAt(enHtml, 'id="hotel-klook-check"');
-    const bnSection = sectionStartingAt(bnHtml, 'id="hotel-klook-check"');
+    const enSection = decodeHtmlEntities(sectionStartingAt(enHtml, 'id="hotel-klook-check"'));
+    const bnSection = decodeHtmlEntities(sectionStartingAt(bnHtml, 'id="hotel-klook-check"'));
     const missingEn = picks.filter((pick) => {
-      const href = buildKlookHotelDetailLink(pick.hotelId, pick.subId).replace(/&/g, "&amp;");
+      const href = buildKlookHotelDetailLink(pick.hotelId, pick.subId);
       return (
         !enSection.includes(pick.name) ||
         !enSection.includes(href) ||
@@ -3803,7 +3849,7 @@ if (sitemap) {
       );
     });
     const missingBn = picks.filter((pick) => {
-      const href = buildKlookHotelDetailLink(pick.hotelId, pick.subId).replace(/&/g, "&amp;");
+      const href = buildKlookHotelDetailLink(pick.hotelId, pick.subId);
       return (
         !bnSection.includes(pick.name) ||
         !bnSection.includes(href) ||
@@ -3985,6 +4031,20 @@ if (sitemap) {
       : `focus-set partner next-step parity failed: ${focusMultiIssues.join("; ")}`
   );
 
+  // The blog "Quick Booking Links" Klook button is client-rendered only, so it is
+  // not in the static dist HTML — a source-level guard pins it instead. It must
+  // tag the tracked short link with the work-order per-slug sub_id, and it must
+  // resolve the partner FIRST: `resolvePartnerUrl` matches the registry by exact
+  // bare URL, so a URL tagged before resolving would fall through to a no-op and
+  // silently drop the Klook-pause fallback.
+  const blogRouteSource = read(path.join(ROOT_DIR, "src/routes/BlogPostRouteView.tsx")) ?? "";
+  check(
+    blogRouteSource.includes("withSubId(resolvePartnerUrl(AFFILIATE_LINKS.klook),") &&
+      blogRouteSource.includes("`klook_blog_${activePost.slug}_cta`") &&
+      !blogRouteSource.includes("withSubId(AFFILIATE_LINKS.klook,"),
+    "the blog Klook article CTA tags the tracked short link with a per-slug sub_id and resolves the partner first, so a Klook pause still falls back to the partner link"
+  );
+
   // The Umrah Cost guide's matched next step is its affiliateCTA: live
   // Dhaka–Saudi fares tested against the worksheet (provider aviasales in
   // both languages), rendered by the React route and by the static
@@ -4154,6 +4214,68 @@ if (sitemap) {
   check(
     klookRedirectGuards.every(Boolean),
     `the Klook deep-link builder forwards only https Klook hosts and refuses lookalike, plain-http, javascript: and malformed targets (${klookRedirectGuards.filter((ok) => !ok).length} of ${klookRedirectGuards.length} guards failed)`
+  );
+
+  // The global attribution guard the work order defers to this pass: no built
+  // page may ship a Travelpayouts tracking-domain href that is neither a
+  // registered collection/search handoff nor one carrying its own attribution
+  // parameter. The exemption set is derived from AFFILIATE_LINKS (the single
+  // source of truth for the plain outbound bases) so a *new* bare tracking
+  // link fails the build instead of shipping unattributable.
+  const TRACKING_BASE_HOSTS = ["tpo.li", "tp.media", "tpembd.com"];
+  const registeredTrackingBases = new Set(
+    Object.values(AFFILIATE_LINKS).map((url) => url.split("?")[0])
+  );
+  const TRACKING_HREF_RE = /href="(https:\/\/[a-z0-9.-]*(?:tpo\.li|tp\.media|tpembd\.com)\/[^"]*)"/g;
+  const ATTRIBUTION_PARAM = /([?&])(?:sub_id|marker|campaign_id|ref|trk|aff)=/;
+  const unattributableTracking: string[] = [];
+  let trackingHrefsInspected = 0;
+  for (const file of distHtmlFiles) {
+    const html = read(file) ?? "";
+    if (!html.includes("tpo.li") && !html.includes("tp.media") && !html.includes("tpembd.com")) continue;
+    for (const href of html.match(TRACKING_HREF_RE) ?? []) {
+      trackingHrefsInspected += 1;
+      const url = href.slice(href.indexOf('"') + 1, href.lastIndexOf('"'));
+      const base = url.split("?")[0];
+      const normalized = url.replace(/&amp;/g, "&");
+      if (ATTRIBUTION_PARAM.test(normalized) || registeredTrackingBases.has(base)) continue;
+      const host = base.replace(/^https:\/\//, "");
+      if (!TRACKING_BASE_HOSTS.some((h) => host === h || host.endsWith(`.${h}`))) continue;
+      unattributableTracking.push(`${path.relative(DIST_DIR, file)} → ${base}`);
+    }
+  }
+  check(
+    unattributableTracking.length === 0,
+    unattributableTracking.length === 0
+      ? `every Travelpayouts tracking link across ${distHtmlFiles.length} shipped pages carries a sub_id/marker or is a registered collection handoff`
+      : `unattributable tracking links (no sub_id and not a registered base): ${unattributableTracking.slice(0, 8).join("; ")}`
+  );
+  // The guard only means something if it actually matched tracking hrefs; a
+  // broken regex that matches nothing would otherwise pass vacuously.
+  check(
+    trackingHrefsInspected > 0,
+    `the global tracking-link guard inspected ${trackingHrefsInspected} tracking hrefs across the build (a zero count would pass vacuously)`
+  );
+
+  // 2b acceptance: the Klook hotel-detail links are URL-encoded inside the ?u=
+  // forward param (hotels%2Fdetail), so assert the encoded form on the two
+  // hotel guides that already carry curated picks.
+  const bkkHotelGuideHtml = read(path.join(DIST_DIR, "hotels", "bangkok-hotels.html")) ?? "";
+  const klHotelGuideHtml = read(path.join(DIST_DIR, "hotels", "kuala-lumpur-hotels.html")) ?? "";
+  check(
+    bkkHotelGuideHtml.includes("hotels%2Fdetail") && klHotelGuideHtml.includes("hotels%2Fdetail"),
+    "the Bangkok and Kuala Lumpur hotel guides link real Klook hotel detail pages (URL-encoded inside the ?u= forward param)"
+  );
+
+  // 2b acceptance: the Bangkok day-trips post gets its Klook hotel callout, and
+  // that callout now carries a per-post sub_id so the click is attributable.
+  const bkkDayTripsSlug = "bangkok-day-trips-attractions-bangladesh-guide";
+  const bkkDayTripsHtml = read(path.join(DIST_DIR, "blog", `${bkkDayTripsSlug}.html`)) ?? "";
+  const bkkDayTripsCalloutHref = `${AFFILIATE_LINKS.klookHotels}?sub_id=${encodeURIComponent(`klook_blogcallout_${bkkDayTripsSlug}`)}`;
+  check(
+    !!KLOOK_HOTEL_BLOG_PLACEMENTS[bkkDayTripsSlug] &&
+      bkkDayTripsHtml.includes(bkkDayTripsCalloutHref.replace(/&/g, "&amp;")),
+    "the Bangkok day-trips post renders its Klook hotel callout with a per-post sub_id"
   );
 
   // A programme pause overrides the dedicated hotel's still-active link entry.
@@ -4511,7 +4633,11 @@ if (rss) {
   const umrahBudgetMarker = "[[UMRAH_BUDGET_TABLE]]";
   const hajjResourceSlug = "hajj-registration-bangladesh-government-vs-private-package-cost";
   const hajjResourceMarker = "[[HAJJ_RESOURCE_DOWNLOAD]]";
-  for (const [slug, body] of Object.entries(BLOG_BODY)) {
+  for (const [slug, rawBody] of Object.entries(BLOG_BODY)) {
+    // Offer tokens are resolved by the renderer at build time, so the source the
+    // guard compares against must be the resolved copy — otherwise a table cell
+    // that was legitimately rendered reads as missing text.
+    const body = resolveOfferTokens(rawBody, "en");
     const html = read(path.join(DIST_DIR, "blog", `${slug}.html`));
     if (!html) {
       emptyPrerenders.push(slug);
@@ -4750,7 +4876,12 @@ if (rss) {
   // extractors and generated scheduled-blog metadata into lazy blog-only chunks
   // (measured 166.5 KB gzip today and 166.5 KB with --include-unpublished; the
   // entry graph now only grows by ~18 bytes gzip of slug text per new post).
-  const EAGER_JS_BUDGET_KB = 185;
+  // Raised from 185 KB to 186 KB on 7 December 2026 for the U1 Japan hub: the
+  // 11th homepage destination card plus its east-asia nav record add ~0.3 KB of
+  // genuine eager copy (tag, alt, label, subtitle). No route-level chunk leaked
+  // in — the Japan guide body still ships in the lazy DestinationsRouteView
+  // chunk. Follow-up: move homepage card data behind a lazy chunk to reclaim it.
+  const EAGER_JS_BUDGET_KB = 186;
   const contentDataIsEager = [...new Set([...eagerScripts, ...eagerPreloads])].some((url) =>
     /content-data/i.test(url)
   );
@@ -5057,10 +5188,6 @@ check(
 
 
 const missingArticleSchema: string[] = [];
-// English-only articles have no /bn page (see src/data/englishOnlyBlogs.ts), so
-// every Bengali blog check below compares against this set, never BLOG_DATA.
-const bengaliBlogSlugs = BLOG_DATA.filter((post) => !isEnglishOnlyBlogSlug(post.slug)).map((post) => post.slug);
-const bengaliBlogSlugSet = new Set(bengaliBlogSlugs);
 const requiredArticleFields = [
   "headline",
   "image",
@@ -5455,14 +5582,14 @@ const publishedDatesAreValidAndDescending = newestFirstBlogs.every((post, index,
     : Number.NEGATIVE_INFINITY;
   return Number.isFinite(timestamp) && timestamp >= nextTimestamp;
 });
+// Bengali lists every English article that has Bengali copy, in the same
+// relative order. Comparing index-for-index against the English list would fail
+// the moment one article is English-only, so compare the filtered sequences.
+const expectedBengaliOrder = expectedNewestFirstSlugs.filter((slug) => bengaliBlogSlugSet.has(slug));
 const localeBlogOrderingMatches =
   expectedNewestFirstSlugs.length === BLOG_DATA.length &&
   expectedBengaliNewestFirstSlugs.length === bengaliBlogSlugs.length &&
-  // Bengali lists every English article that has Bengali copy, in the same
-  // relative order; English-only articles are filtered out of the comparison.
-  expectedNewestFirstSlugs.filter((slug) => bengaliBlogSlugSet.has(slug)).join("|") ===
-    expectedBengaliNewestFirstSlugs.join("|");
-const expectedBengaliOrder = expectedNewestFirstSlugs.filter((slug) => bengaliBlogSlugSet.has(slug));
+  expectedBengaliOrder.join("|") === expectedBengaliNewestFirstSlugs.join("|");
 const schemaNewestFirstSlugs = Array.isArray(blogHubItems)
   ? (blogHubItems as Record<string, unknown>[]).map((item) =>
       typeof item.url === "string" ? item.url.split("/").filter(Boolean).at(-1) : ""
@@ -5499,6 +5626,7 @@ function bengaliBlogHubTargets(html: string): Set<string> {
 function hasCompleteBengaliBlogHubDirectory(html: string): boolean {
   const targets = bengaliBlogHubTargets(html);
   return (
+    BLOG_POST_COUNT === BLOG_SLUGS.length &&
     targets.size === bengaliBlogSlugs.length &&
     bengaliBlogSlugs.every((slug) => targets.has(`/bn/blog/${slug}`))
   );
@@ -8172,7 +8300,9 @@ check(
   };
 
   const bnBySlug = new Map(localizedBnBlogPosts.map((post) => [post.slug, post]));
-  const publishedPairs = BLOG_DATA.filter((post) => !isEnglishOnlyBlogSlug(post.slug)).map((enPost) => ({
+  // Only posts with Bengali copy form a pair. A one-sided post has no parity to
+  // assert; offering both languages is checked by test:blog-locale-gate instead.
+  const publishedPairs = BLOG_DATA.filter((post) => bengaliBlogSlugSet.has(post.slug)).map((enPost) => ({
     id: enPost.id,
     slug: enPost.slug,
     enLinks: enPost.internalLinks ?? [],
@@ -8368,7 +8498,7 @@ check(
   };
 
   const bnPostMap = new Map(localizedBnBlogPosts.map((post) => [post.slug, post]));
-  const publishedCtaEntries: CtaAuditEntry[] = BLOG_DATA.filter((post) => !isEnglishOnlyBlogSlug(post.slug)).map((post) => ({
+  const publishedCtaEntries: CtaAuditEntry[] = BLOG_DATA.filter((post) => bengaliBlogSlugSet.has(post.slug)).map((post) => ({
     id: post.id,
     slug: post.slug,
     enCta: post.affiliateCTA ?? undefined,
@@ -8546,7 +8676,8 @@ for (const post of BLOG_DATA) {
     locale: "en",
   });
   if (!enExpected) continue; // paused with no live fallback: nothing to render
-  const bnCta = bnEffectiveCta.get(post.id);
+  // An English-only article has no Bengali page, so there is no BN CTA to find.
+  const bnCta = bengaliBlogSlugSet.has(post.slug) ? bnEffectiveCta.get(post.id) : undefined;
   const bnExpected = bnCta
     ? resolveBlogAffiliateUrl(bnCta, { slug: post.slug, locale: "bn" })
     : "";
@@ -8904,14 +9035,8 @@ for (const post of BLOG_DATA) {
   }
 }
 const orphaned = BLOG_DATA.filter((post) => (inboundLinks.get(post.slug) ?? 0) === 0).map((post) => post.id);
-const declaredEnglishOnly = new Set(ENGLISH_ONLY_BLOG_SLUGS);
-const actualEnglishOnly = BLOG_DATA.filter((post) => !BENGALI_BLOG_OVERRIDES[post.slug]).map((post) => post.slug);
-check(
-  declaredEnglishOnly.size === actualEnglishOnly.length && actualEnglishOnly.every((slug) => declaredEnglishOnly.has(slug)),
-  `blog locale gate: ENGLISH_ONLY_BLOG_SLUGS equals published slugs without Bengali copy [declared ${[...declaredEnglishOnly].join(", ") || "none"} · actual ${actualEnglishOnly.join(", ") || "none"}]`
-);
 const bnBare: string[] = [];
-for (const post of BLOG_DATA.filter((entry) => !isEnglishOnlyBlogSlug(entry.slug))) {
+for (const post of bengaliBlogPosts) {
   const bnHtml = read(path.join(DIST_DIR, "bn", "blog", `${post.slug}.html`)) ?? "";
   const anchors = new Set([...bnHtml.matchAll(/href="(\/bn\/blog\/[^"]+)"/g)].map((match) => match[1]));
   if (anchors.size === 0) bnBare.push(post.id);

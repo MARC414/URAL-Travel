@@ -21,6 +21,13 @@ https://uraltravel.co.uk/hotels/kuala-lumpur-hotels
 https://uraltravel.co.uk/hotels/dubai-hotels
 https://uraltravel.co.uk/hotels/singapore-hotels
 https://uraltravel.co.uk/hotels/maldives-hotels
+https://uraltravel.co.uk/hotels/tokyo-hotels
+https://uraltravel.co.uk/hotels/osaka-hotels
+https://uraltravel.co.uk/hotels/kyoto-hotels
+https://uraltravel.co.uk/hotels/shanghai-hotels
+https://uraltravel.co.uk/hotels/beijing-hotels
+https://uraltravel.co.uk/hotels/shenzhen-hotels
+https://uraltravel.co.uk/hotels/zhuhai-hotels
 https://uraltravel.co.uk/visa-free-countries
 https://uraltravel.co.uk/visa
 https://uraltravel.co.uk/visa/nepal-visa
@@ -42,6 +49,8 @@ https://uraltravel.co.uk/destinations/italy-guide
 https://uraltravel.co.uk/destinations/paris-guide
 https://uraltravel.co.uk/destinations/new-york-guide
 https://uraltravel.co.uk/destinations/kashmir-guide
+https://uraltravel.co.uk/destinations/japan-guide
+https://uraltravel.co.uk/destinations/china-guide
 https://uraltravel.co.uk/costs
 https://uraltravel.co.uk/costs/nepal-costs
 https://uraltravel.co.uk/costs/thailand-costs
@@ -138,6 +147,9 @@ https://uraltravel.co.uk/blog/travel-creator-resources
 https://uraltravel.co.uk/blog/dhaka-kolkata-train-bus-benapole-border-bdt-cost-guide
 https://uraltravel.co.uk/blog/tawaf-sai-seven-circuits-step-by-step-guide
 https://uraltravel.co.uk/blog/hajj-rites-mina-arafah-muzdalifah-day-by-day
+https://uraltravel.co.uk/blog/bangkok-day-trips-attractions-bangladesh-guide
+https://uraltravel.co.uk/blog/mount-fuji-lake-kawaguchiko-day-tour-from-tokyo
+https://uraltravel.co.uk/blog/uk-muslim-travellers-halal-china-japan-guide
 https://uraltravel.co.uk/bn/
 https://uraltravel.co.uk/bn/bangladesh
 https://uraltravel.co.uk/bn/umrah
@@ -160,6 +172,13 @@ https://uraltravel.co.uk/bn/hotels/kuala-lumpur-hotels
 https://uraltravel.co.uk/bn/hotels/dubai-hotels
 https://uraltravel.co.uk/bn/hotels/singapore-hotels
 https://uraltravel.co.uk/bn/hotels/maldives-hotels
+https://uraltravel.co.uk/bn/hotels/tokyo-hotels
+https://uraltravel.co.uk/bn/hotels/osaka-hotels
+https://uraltravel.co.uk/bn/hotels/kyoto-hotels
+https://uraltravel.co.uk/bn/hotels/shanghai-hotels
+https://uraltravel.co.uk/bn/hotels/beijing-hotels
+https://uraltravel.co.uk/bn/hotels/shenzhen-hotels
+https://uraltravel.co.uk/bn/hotels/zhuhai-hotels
 https://uraltravel.co.uk/bn/visa-free-countries
 https://uraltravel.co.uk/bn/visa
 https://uraltravel.co.uk/bn/visa/nepal-visa
@@ -275,3 +294,4 @@ https://uraltravel.co.uk/bn/blog/travel-creator-resources
 https://uraltravel.co.uk/bn/blog/dhaka-kolkata-train-bus-benapole-border-bdt-cost-guide
 https://uraltravel.co.uk/bn/blog/tawaf-sai-seven-circuits-step-by-step-guide
 https://uraltravel.co.uk/bn/blog/hajj-rites-mina-arafah-muzdalifah-day-by-day
+https://uraltravel.co.uk/bn/blog/bangkok-day-trips-attractions-bangladesh-guide

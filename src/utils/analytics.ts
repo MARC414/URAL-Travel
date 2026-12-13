@@ -219,9 +219,17 @@ export function initGlobalClickTracking(): () => void {
     if (host === "uraltravel.co.uk" && pathname !== "/travelpayouts-wl.html") return;
 
     // 2. Affiliate / Sponsored link detection
+    // Fallback for markup that predates the shared predicate in
+    // src/utils/affiliateLinks.ts: a partner brand only counts when the URL
+    // carries our attribution, so an editorial source like
+    // `https://evisas.com/affiliate` is not reported as a sponsored referral.
+    const carriesAttribution =
+      ["ref", "marker", "sub_id", "campaign_id", "trk", "aff"].some((param) =>
+        new URL(href, "https://uraltravel.co.uk").searchParams.has(param)
+      );
     const isAffiliateDomain =
       pathname === "/travelpayouts-wl.html" ||
-      PARTNER_DOMAINS.some(([token]) => host.includes(token));
+      (carriesAttribution && PARTNER_DOMAINS.some(([token]) => host.includes(token)));
 
     // 3. Travelpayouts CREATOR REFERRAL - checked BEFORE the affiliate branch,
     //    because these links are also `rel="sponsored"` and also contain the

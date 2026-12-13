@@ -55,6 +55,9 @@ export const BLOG_SLUGS = [
   "dhaka-kolkata-train-bus-benapole-border-bdt-cost-guide",
   "tawaf-sai-seven-circuits-step-by-step-guide",
   "hajj-rites-mina-arafah-muzdalifah-day-by-day",
+  "bangkok-day-trips-attractions-bangladesh-guide",
+  "mount-fuji-lake-kawaguchiko-day-tour-from-tokyo",
+  "uk-muslim-travellers-halal-china-japan-guide",
   ...SCHEDULED_BLOG_SLUGS,
 ] as const;
 

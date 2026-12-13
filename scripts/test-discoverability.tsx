@@ -53,7 +53,7 @@ test("approved_primary_row_with_things_to_do_last", () => {
   );
   assert.deepStrictEqual(
     en.menus.destinations.groups.map((group) => group.label),
-    ["Middle East", "Europe & UK", "Asia", "Americas"],
+    ["United Kingdom", "Europe & Americas", "Middle East", "South Asia", "East Asia"],
   );
   const original = ["/banking", "/pre-departure", "/resources", "/glossary", "/tools/flight-delay-claim"];
   const paths = prepareGroup(en)?.items.map((item) => item.path) ?? [];

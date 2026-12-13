@@ -24,6 +24,8 @@ import { TiqetsEmbedWidget } from "../components/TiqetsEmbedWidget";
 import { TravelIntelligence } from "../components/AeoInspector";
 
 import { SITE_ORIGIN } from "../utils/localeRoutes";
+import { outboundLinkRel, withSubId } from "../utils/affiliateLinks";
+import { resolveOfferTokens } from "../data/klook/bangkokArticleOffers";
 import { toIsoDate } from "../utils/schema";
 
 import { getAuthorProfile } from "../data/authorProfiles";
@@ -36,7 +38,7 @@ import { getBlogCoverImage as defaultGetBlogCoverImage } from "../utils/blogCove
 import { getBlogAeoSnippet50Words as defaultGetBlogAeoSnippet50Words } from "../utils/blogSnippets";
 
 import { resolveBookingCtaUrl } from "../utils/bookingCta";
-import { sanitizeExpiredPromoText, PartnerLinkButton, AFFILIATE_LINKS, RadicalStorageContextualCallout, MultiPartnerBlogCallout, MULTI_PARTNER_BLOG_PLACEMENTS, TravelpayoutsReferralCallout, KlookActivitiesWidget, KiwitaxiTransferWidget, AiraloEsimWidget, getAffiliateCtaButtonLabel, getBlogCtaDisclosure } from "../components/AffiliatePartners";
+import { sanitizeExpiredPromoText, PartnerLinkButton, resolvePartnerUrl, AFFILIATE_LINKS, RadicalStorageContextualCallout, MultiPartnerBlogCallout, MULTI_PARTNER_BLOG_PLACEMENTS, TravelpayoutsReferralCallout, KlookActivitiesWidget, KiwitaxiTransferWidget, AiraloEsimWidget, getAffiliateCtaButtonLabel, getBlogCtaDisclosure } from "../components/AffiliatePartners";
 import { QeeqEmbed } from "../components/QeeqEmbed";
 import { KlookHotelBlogCallout } from "../components/KlookHotelOffers";
 import { EvisaArticleCta, EvisaBlogBanner, EvisaBlogContextLink } from "../components/EvisaPanels";
@@ -237,7 +239,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
               const articleBlocks = articleBody
 
-                ? sanitizeExpiredPromoText(articleBody).split("\n\n")
+                ? resolveOfferTokens(sanitizeExpiredPromoText(articleBody), isBn ? "bn" : "en").split("\n\n")
 
                 : [];
 
@@ -781,7 +783,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
                       if (pathKey !== currentBlogPath) usedInternalPaths.add(pathKey);
                       nodes.push(<a key={`${keyPrefix}-link-${index}`} href={getLocalizedRouteHref(target)} onClick={(e) => { e.preventDefault(); navigateTo(target); }} className="text-brand-navy font-semibold underline decoration-[#D4941A] decoration-2 underline-offset-3 hover:text-brand-emerald transition-colors cursor-pointer">{match[1]}</a>);
                     } else {
-                      nodes.push(<a key={`${keyPrefix}-link-${index}`} href={target} target="_blank" rel={target.includes("marker=675992") ? "sponsored noopener noreferrer" : "noopener noreferrer"} className="text-brand-navy font-semibold underline decoration-[#D4941A] decoration-2 underline-offset-3 hover:text-brand-emerald transition-colors">{match[1]}</a>);
+                      nodes.push(<a key={`${keyPrefix}-link-${index}`} href={target} target="_blank" rel={outboundLinkRel(target)} className="text-brand-navy font-semibold underline decoration-[#D4941A] decoration-2 underline-offset-3 hover:text-brand-emerald transition-colors">{match[1]}</a>);
                     }
                     cursor = match.index + match[0].length;
                     index += 1;
@@ -2327,7 +2329,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                         <PartnerLinkButton href={AFFILIATE_LINKS.aviasales} label={isUkAudience ? (isBn ? "যুক্তরাজ্যের ফ্লাইটের ভাড়া তুলনা করুন" : "Compare fares from UK airports") : isBn ? "Flight ভাড়া তুলনা করুন" : "Compare Flights from Dhaka"} variant="dark" />
 
-                        <PartnerLinkButton href={AFFILIATE_LINKS.klook} label={isBn ? "Tours ও টিকিট বুক করুন" : "Book Tours & Attractions"} variant="dark" />
+                        <PartnerLinkButton href={withSubId(resolvePartnerUrl(AFFILIATE_LINKS.klook), `klook_blog_${activePost.slug}_cta`)} label={isBn ? "Tours ও টিকিট বুক করুন" : "Book Tours & Attractions"} variant="dark" />
 
                         <PartnerLinkButton href={AFFILIATE_LINKS.airalo} label={isBn ? "Saudi / Travel eSIM নিন" : "Get Travel eSIM"} variant="dark" />
 

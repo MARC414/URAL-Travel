@@ -75,6 +75,7 @@ export const BLOG_CATEGORY_GROUPINGS: Readonly<Record<string, readonly string[]>
     "Travel Deals & Intelligence",
     "ট্রাভেল ডিল ও ইন্টেলিজেন্স",
     "ভ্রমণ টিপস",
+    "ট্রাভেল টিপস",
   ],
 };
 

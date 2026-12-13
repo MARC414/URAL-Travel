@@ -80,7 +80,7 @@ export const AttractionDetailPage: React.FC<AttractionDetailPageProps> = ({
         ? `কিভাবে ${attrName}-এর টিকেট বুকিং করব?`
         : `How to book tickets for ${attrName}?`,
       answer: isBn
-        ? `আপনি Tiqets-এর মাধ্যমে অনলাইনে টিকেট বুকিং করতে পারেন। কিউআর টিকেট আপনার স্মার্টফোনে পাঠানো হবে, যা প্রস্তರದ গেটে দেখিয়ে সরাসরি প্রবেশ করা যাবে।`
+        ? `আপনি Tiqets-এর মাধ্যমে অনলাইনে টিকেট বুকিং করতে পারেন। কিউআর টিকেট আপনার স্মার্টফোনে পাঠানো হবে, যা গেটে দেখিয়ে সরাসরি প্রবেশ করা যাবে।`
         : `Book online through Tiqets. Your QR ticket is delivered to your smartphone — show it at the attraction gate for instant entry.`,
     },
     {
@@ -98,7 +98,7 @@ export const AttractionDetailPage: React.FC<AttractionDetailPageProps> = ({
       answer: isBn
         ? attraction.familyFriendly
           ? "হ্যাঁ, এই আকর্ষণটি পেরিবারের জন্য উপযোগী। শিশুদের জন্য বিশেষ অফার থাকতে পারে।"
-          : "এই আকর্ষণটি পেরিবারের জন্য উপযোগী নয়। বয়সসীমা लागू থাকতে পারে।"
+          : "এই আকর্ষণটি পরিবারের সব সদস্যের জন্য উপযোগী নয়। বয়সসীমা প্রযোজ্য হতে পারে।"
         : attraction.familyFriendly
           ? "Yes, this attraction is family-friendly. Special offers may be available for children."
           : "This attraction is not family-friendly. Age restrictions may apply.",
@@ -245,7 +245,7 @@ export const AttractionDetailPage: React.FC<AttractionDetailPageProps> = ({
             <div className="flex flex-wrap gap-3">
               <span className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold border ${skipTheLineClass}`}>
                 <ShieldCheck size={14} className={skipTheLineIconClass} />
-                {isBn ? (attraction.skipTheLine ? "স্ক립-দ্য-লাইন" : "স্ট্যান্ডার্ড এন্ট্রি") : (attraction.skipTheLine ? "Skip-the-Line" : "Standard Entry")}
+                {isBn ? (attraction.skipTheLine ? "স্কিপ-দ্য-লাইন" : "স্ট্যান্ডার্ড এন্ট্রি") : (attraction.skipTheLine ? "Skip-the-Line" : "Standard Entry")}
               </span>
               <span className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold border ${audioGuideClass}`}>
                 <Clock size={14} className={audioGuideIconClass} />
@@ -369,7 +369,7 @@ export const AttractionDetailPage: React.FC<AttractionDetailPageProps> = ({
               {isBn ? "সংক্রান্ত ভ্রমণ গাইড" : "Related Travel Guide"}
             </h2>
             <p className="text-slate-600 text-sm">
-              {isBn ? `এই গন্তব্যে সফর পরিকল্পনার জন্য আমাদের ইউরোপ ও স্ক립-দ্য-লাইন পাস গাইডটি পড়ুন।` : `Read our Europe & skip-the-line passes guide for planning your trip to this destination.`}
+              {isBn ? `এই গন্তব্যে সফর পরিকল্পনার জন্য আমাদের ইউরোপ ও স্কিপ-দ্য-লাইন পাস গাইডটি পড়ুন।` : `Read our Europe & skip-the-line passes guide for planning your trip to this destination.`}
             </p>
             <a
               href={blogUrl}

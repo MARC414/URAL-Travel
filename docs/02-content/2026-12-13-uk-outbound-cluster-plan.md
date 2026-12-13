@@ -72,7 +72,7 @@ A green build satisfies only gates 2 (structurally) and 6; it cannot prove 1, 3,
 
 Each article ships as its own unit: brief → draft EN → BN parity (or an `ENGLISH_ONLY_BLOG_SLUGS` entry) → gates → `verify:build` → report. Nothing is pushed or deployed without separate approval.
 
-**Published so far (local only, 13 December 2026):**
+**Written and verified 13 December 2026 (branch `feat/uk-cluster-kashmir-spoke`, PR #194):**
 
 - Cluster 1 spoke 1 — `/blog/pakistan-evisa-uk-passport-nadra-online-visa-walkthrough` (English-only; Pakistan High Commission London + NADRA sources checked 13 December 2026).
 - Cluster 1 spoke 2 — `/blog/kashmir-itinerary-uk-passport-holders-azad-kashmir-visa-guide-2026` (English-only; FCDO Pakistan travel advice + entry requirements checked 13 December 2026; highlights the FCDO warning against all but essential travel to Azad Jammu and Kashmir).

@@ -87,6 +87,8 @@ const GLOBAL_AIRPORTS = [
   { label: "Toronto (YYZ)", code: "YYZ", city: "Toronto", country: "Canada", flag: "🇨🇦" },
   { label: "Tokyo (NRT)", code: "NRT", city: "Tokyo", country: "Japan", flag: "🇯🇵" },
   { label: "Guangzhou (CAN)", code: "CAN", city: "Guangzhou", country: "China", flag: "🇨🇳" },
+  { label: "Shanghai (PVG)", code: "PVG", city: "Shanghai", country: "China", flag: "🇨🇳" },
+  { label: "Shenzhen (SZX)", code: "SZX", city: "Shenzhen", country: "China", flag: "🇨🇳" },
   { label: "Sydney (SYD)", code: "SYD", city: "Sydney", country: "Australia", flag: "🇦🇺" },
 ];
 

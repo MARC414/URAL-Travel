@@ -1,8 +1,17 @@
 # Stage 2 — Execution register
 
-**Lifecycle: CURRENT. Created 2 December 2026.**
-**Companion to [`STAGE-2-EXPANSION-PLAN.md`](STAGE-2-EXPANSION-PLAN.md). The plan says *what* and
-*in what order*; this register says *how it is tracked, sequenced, risk-managed and rolled back*.**
+**Lifecycle: CURRENT. Created 2 December 2026. Updated 2 December 2026 for the UK-first pivot.**
+**Companion to [`STAGE-2-EXPANSION-PLAN.md`](STAGE-2-EXPANSION-PLAN.md) (now v2 — UK-audience order).
+The plan says *what* and *in what order*; this register says *how it is tracked, sequenced,
+risk-managed and rolled back*.**
+
+> **v2 note.** The rollout calendar below still shows the v1 sequence (E1 Thailand → E6 China → E7
+> Japan). It has not been re-cut, because the v2 order now depends on **U0**, an unbuilt mechanism,
+> and a calendar built on a mechanism that does not exist yet is a guess. §10.1 records the
+> reversal. Read the calendar as *relative effort and gating*, not as dated commitments.
+>
+> **The one place this matters most:** the 1 January 2027 re-check in §9 is still correct and still
+> binding. It is a data refresh, not a strategy decision, so the pivot does not move it.
 
 Read with [`EXPANSION-OPERATING-MANUAL.md`](EXPANSION-OPERATING-MANUAL.md) (roles and workflow).
 
@@ -158,6 +167,12 @@ imagery therefore has to be URAL-designed or come from the owner's Drive `.ai` f
 ---
 
 ## 1. Rollout calendar
+
+> **⚠️ v1 ORDER — NOT THE CURRENT TIER ORDER.** This table sequences E1 Thailand → E6 China → E7
+> Japan, which was correct for a Bangladeshi-passport audience. The current order is **U0 → Japan
+> → China → UK bridge** (see the plan's §4 and §10.1 below). What survives from this table is the
+> **gating discipline** and the relative build effort per destination — not the sequence and not
+> the dates.
 
 Week 1 is the week commencing **2 December 2026**. Dates are planning targets, not commitments;
 each unit still needs its gate.
@@ -371,6 +386,89 @@ E6 (China) remains a January target only if the owner approves and fresh invento
 
 ---
 
+---
+
+## 12. Three-system status model (do not conflate)
+
+**GitHub**, **CI**, and the **live site** are three independent states. A commit merged
+is not the same as CI passing, which is not the same as the production site serving the
+new build. They must be recorded separately in this register.
+
+| System | Source of truth | Checked by | As at 2026-12-02 |
+|---|---|---|---|
+| **GitHub** (repo content, file removal) | `git log`, `git show` | `git merge-base --is-ancestor`, HEAD inspection of committed paths | Fixed — `c3b4d6f` removed workbooks; `e22f7e6` fixed brand-mark test |
+| **CI** (build checks) | GitHub Actions run history | `gh runs view <id>`; locally `npm run lint && npm run build && npm run verify:build` | Green — all checks pass on `origin/main` |
+| **Live site** (`uraltravel.co.uk`) | HTTP responses against deployed assets | `curl -sI https://uraltravel.co.uk/<path>` (HEAD only); never download | Still serving three workbook files at HTTP 200; see [KLOOK-PARTNER-ASSETS.md](KLOOK-PARTNER-ASSETS.md) incident block. Not yet closed. |
+
+Once the live-site incident closes, add a one-line evidence line here (URL,
+`cf-cache-status`, response code) so future readers can confirm without re-running
+the curl themselves.
+
+### Expiry assumptions — corrections to the calendar (§1)
+
+The rollout schedule in §1 treats expiry dates as *planning targets*; these notes correct
+what was assumed wrong at draft time.
+
+- **~34% of pack rows were already expired on 2 December 2026** (1,604 of 4,721). The
+  calendar starts counting from a pool that is one-third dead, not from a full house.
+- **`🛒 11.11 Deals` sheet: fully dead.** 704 rows, 0 live. Nothing to salvage.
+- **`🖤 BFCM` sheet: 42 of 624 rows still live** (already folded into product counts above).
+- **`🎿 Winter & Ski`: 165 of 360 rows still live** (also folded into counts). Note: the
+  2028 date belongs to Japan transport passes in a different tab, not to Winter & Ski.
+- **Most deal rows expire 31 December 2026.** They drop off automatically when
+  `isPromoActive()` evaluates past their window — no code change needed.
+- **Japan Hotel Deals runs to 31 March 2027** — the single most durable asset in the pack.
+- **Thailand rows run to 31 January 2027.**
+- **Singapore attractions run to 31 July 2027.**
+
+### Date-check rule (applies to every verified unit)
+
+A unit whose pages render nothing once a promotional window closes must prove *both* of
+these — not either/or:
+
+1. **`dist/` contains no stale card.** Verify via `verify:build` and an eye-test of the
+   generated HTML files. (This is what `verify:build` is already wide enough to catch for
+   metadata and link integrity.)
+2. **The deployed page renders nothing.** After any deploy lands, open the built page in a
+   browser, wait for the React tree to mount, and confirm no expired cards remain visible.
+
+**Reason:** a build that compiles is not proof the live page is correct. A stale cache or an
+old deployment URL can show inventory that the data layer has correctly dropped. Both
+checks are required before marking the unit done.
+
+### Blank-end-date ≠ evergreen
+
+Rows with no `endsOn` value in the raw workbook are **not** treated as evergreen. They are
+dropped and counted as unknown. Only literal cells reading `Ongoing` / `Now` are accepted
+as genuine open-ended offers. This avoids publishing a deal indefinitely simply because
+the partner forgot to fill a column.
+
+### Uncleared promo codes — public-output boundary
+
+Fourteen promo-code strings are committed in `src/data/klook/promo-codes.ts` (added at E0,
+commit `56bdc8b`). They are gated behind
+
+```ts
+const KLOOK_PROMO_CODES_CLEARED = false
+```
+
+and `npm run verify:klook` fails on any page that imports an uncleared code. **Nothing in
+the public surface renders them.**
+
+Two important consequences:
+
+1. **Deleting `promo-codes.ts` does not remove the 14 strings from Git history.** Once
+   pushed to `origin/main`, they are reachable in the blob store until GitHub expires the
+   object (~90 days after a hard-force-push rewrite). Treat code clearance as still open
+   with Travelpayouts / Klook (target Q1 per the register's original plan) regardless of
+   repo hygiene.
+2. **Never paste a code string into a published article, screenshot, or social post.**
+   The gate exists to prevent exactly that leak. If permission arrives, flip
+   `KLOOK_PROMO_CODES_CLEARED` to `true`, regenerate with the updated parser, and verify
+   the two-condition rule in §above before shipping.
+
+---
+
 ## 10. Decision log
 
 | Date | Decision | Reason | Decided by |
@@ -391,6 +489,27 @@ E6 (China) remains a January target only if the owner approves and fresh invento
 | 2026-12-02 | 212 nameless Car & Transfers rows dropped, not invented | A page cannot name a product it has no name for | Reviewer |
 | 2026-12-02 | `verify:klook` requires `buildKlookDeepLink` wherever inventory is imported | A raw `klook.com` link earns zero commission, silently | Reviewer |
 
+### 10.1 v2 reversal log — 2 December 2026
+
+The owner changed the **audience** for new content to a UK reader, English only. These entries
+supersede the v1 rows above; nothing here is a change to already-published pages.
+
+| Date | Decision | Reason | Decided by |
+|---|---|---|---|
+| 2026-12-02 | **New content targets a UK reader, English only** | Passport determines both the visa friction and the commission. UK passports face no visa for Japan or China. Owner decision. | **Owner** |
+| 2026-12-02 | **Existing 70 posts and their 70 Bengali twins stay untouched** | 41 slugs name Bangladesh and already rank; deleting a working corpus to fund an unranked one is a net loss | **Owner (hybrid scope)** |
+| 2026-12-02 | *(supersedes "China before Japan")* **Japan before China** | The v1 reason was Bangladeshi visa friction. British passport: no visa for Japan (90 days) or China (30 days to 31 Dec 2028). Japan also has 101 city-keyed hotels vs China's 36, and runs to 2028 | Reviewer, owner-approved |
+| 2026-12-02 | *(supersedes "Primary tier = 5 existing pages")* **Tier 1 = Japan, China** | Thailand's 100 hotels carry **no city**, so no city hotel page can be built; Japan/China are the only markets with both attractions and city hotels | Reviewer |
+| 2026-12-02 | **U0: English-only blog mechanism precedes all content** | No per-slug Bengali opt-out exists; six `verify:build` gates assert count parity and would fail | Reviewer |
+| 2026-12-02 | **No UK or Europe hotel page until Klook supplies hotels** | UK pack: 0 hotels. Europe pack: 0 hotels. A hotel page there would have nothing to show | Reviewer |
+| 2026-12-02 | **eVisas re-baselined as a Bangladeshi-audience asset** | All five campaigns sell a visa to *enter* the named country. A British passport needs none of them except Pakistan. `sid=uk` sells a UK visa and cannot convert on a UK reader | Reviewer |
+| 2026-12-02 | **The seven UK eVisas placements are flagged, not yet fixed** | They are outbound Umrah articles written for British readers, yet they render an inbound UK-visa CTA. Separate unit (U4) | Reviewer |
+| 2026-12-02 | **U4 removes the CTA on both locales** (closes Q8, delegated by the owner) | The `/bn` twins are translations of the same UK-resident article — "যুক্তরাজ্য থেকে ওমরাহ" = "Umrah **from** the UK", and ATOL is a UK regulator's scheme. Both locales address a British resident, who needs no UK visa. Keeping it on `/bn` would preserve the bug for a smaller readership | Reviewer, delegated by owner |
+| 2026-12-02 | **`london-guide` is NOT part of the eVisas bug** | Its title is "London Destination Guide from Bangladesh" and it has a `/bn/` twin; its reader is a Bangladeshi planning a UK trip, for whom `sid=uk` is correct. An earlier register entry wrongly grouped it — corrected here | Reviewer |
+| 2026-12-02 | **eVisas for UK readers is a research direction, not a campaign swap** | None of the five campaigns fits a British passport after the 14-code restriction. The GB catalogue snapshot does not exist in the repo; U5 captures it | Reviewer |
+| 2026-12-02 | *(supersedes "eVisas is a zero-revenue channel for UK")* **eVisas is complementary, not dead** | The destinations where a British passport needs a visa (Egypt 47, India 56, Cambodia 14, Kenya 11 Klook offers) all have **0 hotels**; the destinations with hotels (Japan, China) need no visa. The two models stack by market, not on one page | Reviewer |
+| 2026-12-02 | **Rollout calendar left at v1 dates until U0 ships** | A dated calendar built on an unbuilt mechanism is a guess; relative order is what survives | Reviewer |
+
 ---
 
 ## 11. Open questions
@@ -401,4 +520,9 @@ E6 (China) remains a January target only if the owner approves and fresh invento
 | Q2 | Is a Bengali reviewer available? | Bengali quality certification (§6) | Owner |
 | Q3 | Does the owner want Drive `.ai` creatives exported, or URAL-designed banners only? | E1 image assets | Owner |
 | Q4 | Which existing article is the quality exemplar? | Writer's first submission | Reviewer + owner |
-| Q5 | Will a new Klook pack arrive before January? | E6 timing | Travelpayouts |
+| Q5 | Will a new Klook pack arrive before January? | U2 (China) timing | Travelpayouts |
+| Q6 | Does eVisas offer any campaign a **British passport** actually needs, beyond Pakistan? | Whether eVisas belongs in the UK revenue model at all | Travelpayouts / eVisas |
+| Q7 | Will Klook supply a **UK / Europe hotel** pack? | Whether a home-market hotel page is ever buildable | Travelpayouts / Klook |
+| Q8 | ~~Remove on English only, or `/bn/` too?~~ **CLOSED 2026-12-02 — remove on both.** | Was U4 scope | Reviewer, delegated by owner |
+| Q9 | What does eVisas' `/app/destinations` list for nationality **GB**, as at a stated date? | **Every** UK-reader visa page — no page may claim eligibility without it (U5) | Reviewer / owner |
+| Q10 | In which of those GB destinations does eVisas actually beat the official portal (Egypt's $30 kiosk; India's own eVisa)? | Whether an eVisas-for-UK page can honestly recommend it | Owner + provider |

@@ -20,7 +20,7 @@ import { buildWhiteLabelUrl } from "../utils/flightWhiteLabel";
  * leaving Bangladesh, not a UK reader planning Umrah.
  */
 export function isUkHubPost(slug: string): boolean {
-  if (!slug || slug.includes("bangladesh-guide")) return false;
+  if (!slug || slug.includes("bangladesh-guide") || slug.includes("uk-muslim-travellers")) return false;
   return slug.split("-").includes("uk") || slug.includes("united-kingdom");
 }
 
