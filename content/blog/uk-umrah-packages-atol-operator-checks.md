@@ -117,6 +117,24 @@ That last point matters more than usual right now. At check time (11 November 20
 
 Three checks come before any money leaves your account: the ATOL number resolves on atol.org, the certificate arrives with your payment, and the operator's name is not on ATOL's "websites to avoid" list.
 
+---
+
+## Your Traveller Checklist — before you pay
+
+| ✅ | What to do | Where / How |
+|---|---|---|
+| 1 | **ATOL number** → check on [atol.org](https://www.atol.org/) or [CAA checker](https://www.caa.co.uk/atol-protection/check-an-atol/) | Must resolve to the operator selling the package |
+| 2 | **ATOL Certificate** must arrive **with payment** — if "later", stop paying | Names the holder, ties protection to your booking |
+| 3 | Check operator **not on ATOL's "websites to avoid"** list | [atol.org/holiday-fraud/websites-to-avoid/](https://www.atol.org/holiday-fraud/websites-to-avoid/) |
+| 4 | Get **flight details in writing**: airports, direct vs stops, operating carrier | Ask for flight number — if they can't name one, it's marketing |
+| 5 | Get **hotel zone + walk time to Haram** in writing, not just a star rating | Zone 1 = closest; Zone 3+ = long walk or shuttle |
+| 6 | Ask **what's excluded**: meals, Zamzam, Madinah nights, single supplement, taxes, Rawdah permit | Package price ≠ total cost |
+| 7 | **Cancellation terms in writing** — what if FCDO advice changes? | FCDO currently advises against all but essential travel to most of Saudi Arabia |
+| 8 | Pay by **credit card** where possible (FCDO recommends) | Section 75 protection on qualifying purchases >£100 ≤£30,000 |
+| 9 | Check **ABTA membership** as a backup (separate dispute scheme, not ATOL substitute) | [abta.com/find-a-member](https://www.abta.com/find-a-member) |
+
+---
+
 ## 2. What ATOL actually protects
 
 ATOL stands for Air Travel Organisers' Licensing, and the scheme has protected UK holidaymakers since 1973. Its own definition is narrow and worth reading twice: it is **financial protection when you book a package trip that includes a flight** with a UK travel company, and it is **separate from travel insurance** ([ATOL, checked 12 November 2026](https://www.atol.org/about-atol/what-does-atol-protection-mean/)).
@@ -199,6 +217,12 @@ Useful to have written down: the British Consulate General in Jeddah is **+966 1
 If the package's inclusions do not match what you actually want, the alternative is worth pricing honestly: our [UK pillar guide](/blog/umrah-hajj-guide-united-kingdom-2026) covers the visa routes and Nusuk step, [where to stay](/blog/hajj-umrah-accommodation-guide-makkah-madinah) covers hotel zones, and the [BRN and Rawdah walkthrough](/blog/nusuk-hotel-brn-rawdah-gate-guide) covers the permit chain. DIY is not automatically cheaper — it is simply a different set of risks, and the one you carry yourself. Two of those steps now have their own walkthroughs: [the UK–Saudi flights guide](/blog/uk-to-saudi-flights-umrah-direct-or-connecting) for what is nonstop and what it costs, and [the passport and visa step-by-step](/blog/uk-passport-umrah-visa-eta-evisa-waiver-step-by-step) for which entry route a British passport should use.
 
 For suspected deception or missing payments, use our [UK Hajj and Umrah fraud and financial-recovery guide](/blog/uk-hajj-umrah-fraud-guide) for historical cases, evidence checks and payment-specific claims.
+
+---
+
+## Your next action
+
+**[Price the flight before you price the package →](/flights)** — Search current fares from London, Manchester and Birmingham to Jeddah and Madinah for your own dates — then compare that number against the package quote you were given.
 
 9. Frequently Asked Questions
 

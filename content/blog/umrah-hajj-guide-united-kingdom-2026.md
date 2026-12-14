@@ -138,6 +138,20 @@ Umrah and Hajj from the UK come down to three moves — visa, permit, booking �
 - **Everyone:** the Umrah permit comes through Nusuk, the Ministry's platform, and MenACWY is required at least 10 days before arrival (UK FCDO).
 - **Before you pay:** the FCDO currently advises against all but essential travel to most of Saudi Arabia, and warns insurance could be invalidated if you travel against its advice (checked 11 November 2026).
 
+## Your Traveller Checklist — before you book
+
+| ✅ | What to do | Where / How |
+|---|---|---|
+| 1 | Confirm which visa route your passport qualifies for | British citizen → [FCDO three routes](#which-saudi-visa-route-applies); other passports → [eVisa portal](https://visa.visitsaudi.com/) |
+| 2 | Check passport has **6+ months** validity after arrival | Blank pages too |
+| 3 | Book **MenACWY** vaccine so certificate is dated **≥10 days before arrival** | UK travel clinic — quote at booking |
+| 4 | Create Nusuk account and **book Umrah permit** for your dates | [nusuk.sa](https://www.nusuk.sa/) — permit is what the Haram checks |
+| 5 | If buying a package: **ATOL number** → check on [atol.org](https://www.atol.org/); certificate must arrive **with payment** | ATOL = financial protection if operator fails; not insurance |
+| 6 | Read your **insurance wording against the FCDO advisory of the day** | If policy excludes travel against advice, cover is void |
+| 7 | Re-check **FCDO page** and **airline timetable** on the day you book | Both are live documents |
+
+---
+
 ## Which Saudi visa route applies?
 
 The FCDO's entry-requirements page covers the full **British citizen passport** route from the UK — three online options:
@@ -218,6 +232,12 @@ For the stay itself — zones, gates, lead times — [the Makkah and Madinah acc
 | Return flights (LHR / MAN → JED) | KAYAK GBP fare search | From £347 (LHR) / £326 (MAN) return, 1 stop; direct £669 / £515 |
 | MenACWY vaccination | UK travel clinic | Price varies — quote at booking |
 | Umrah package / hotel | ATOL-protected operator or Nusuk-approved booking | No official price — operator quote; ATOL certificate on payment |
+
+---
+
+## Your next action
+
+**[Compare live fares for your dates →](/flights)** — Search current fares from London, Manchester and Birmingham to Jeddah and Madinah for the dates you actually plan to travel, then confirm any package booking is ATOL-protected before you pay.
 
 7. Frequently Asked Questions
 Can you perform Umrah on a Saudi ETA, e-visa or visa waiver from the UK?

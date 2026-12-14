@@ -53,6 +53,9 @@ const BLOG_COVER_IMAGES: Record<string, string> = {
   "bangkok-day-trips-attractions-bangladesh-guide": "bangkok_destination_1781544149435",
   "pakistan-evisa-uk-passport-nadra-online-visa-walkthrough": "passport_card_travel_desk_1790430035290",
   "kashmir-itinerary-uk-passport-holders-azad-kashmir-visa-guide-2026": "destination_kashmir_hero_20261119",
+  "uk-visa-logistics-bangladeshi-passport-brp-evidence": "uk_bangladesh_visa_logistics_20261114",
+  "gbp-budget-templates-uk-bangladesh-trips": "gbp_budget_uk_bangladesh_20261114",
+  "halal-london-city-guide": "halal_london_city_20261114",
 };
 
 export function getBlogCoverImage(slug: string): string {
