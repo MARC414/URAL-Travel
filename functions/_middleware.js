@@ -24,6 +24,9 @@ const LEGACY_TOOL_TAB_SLUGS = {
   // 301-ing to a page that no longer exists.
   airhelp: "flight-delay-claim",
   airports: "airport-codes",
+  uk261: "uk261-flight-delay-compensation",
+  atol: "atol-protection-checker",
+  esim: "esim-comparison",
 };
 
 // These slugs appeared in older internal links and should converge in one hop.
