@@ -87,6 +87,9 @@ https://uraltravel.co.uk/tools/budget-calculator
 https://uraltravel.co.uk/tools/packing-checklist
 https://uraltravel.co.uk/tools/flight-delay-claim
 https://uraltravel.co.uk/tools/airport-codes
+https://uraltravel.co.uk/tools/uk261-flight-delay-compensation
+https://uraltravel.co.uk/tools/atol-protection-checker
+https://uraltravel.co.uk/tools/esim-comparison
 https://uraltravel.co.uk/pre-departure
 https://uraltravel.co.uk/resources
 https://uraltravel.co.uk/glossary
@@ -236,6 +239,9 @@ https://uraltravel.co.uk/bn/tools/budget-calculator
 https://uraltravel.co.uk/bn/tools/packing-checklist
 https://uraltravel.co.uk/bn/tools/flight-delay-claim
 https://uraltravel.co.uk/bn/tools/airport-codes
+https://uraltravel.co.uk/bn/tools/uk261-flight-delay-compensation
+https://uraltravel.co.uk/bn/tools/atol-protection-checker
+https://uraltravel.co.uk/bn/tools/esim-comparison
 https://uraltravel.co.uk/bn/pre-departure
 https://uraltravel.co.uk/bn/resources
 https://uraltravel.co.uk/bn/glossary

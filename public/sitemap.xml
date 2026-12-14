@@ -799,6 +799,33 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/tools/airport-codes" />
   </url>
   <url>
+    <loc>https://uraltravel.co.uk/tools/uk261-flight-delay-compensation</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/tools/uk261-flight-delay-compensation" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://uraltravel.co.uk/bn/tools/uk261-flight-delay-compensation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/tools/uk261-flight-delay-compensation" />
+  </url>
+  <url>
+    <loc>https://uraltravel.co.uk/tools/atol-protection-checker</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/tools/atol-protection-checker" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://uraltravel.co.uk/bn/tools/atol-protection-checker" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/tools/atol-protection-checker" />
+  </url>
+  <url>
+    <loc>https://uraltravel.co.uk/tools/esim-comparison</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/tools/esim-comparison" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://uraltravel.co.uk/bn/tools/esim-comparison" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/tools/esim-comparison" />
+  </url>
+  <url>
     <loc>https://uraltravel.co.uk/pre-departure</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -2134,6 +2161,33 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/tools/airport-codes" />
     <xhtml:link rel="alternate" hreflang="bn" href="https://uraltravel.co.uk/bn/tools/airport-codes" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/tools/airport-codes" />
+  </url>
+  <url>
+    <loc>https://uraltravel.co.uk/bn/tools/uk261-flight-delay-compensation</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/tools/uk261-flight-delay-compensation" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://uraltravel.co.uk/bn/tools/uk261-flight-delay-compensation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/tools/uk261-flight-delay-compensation" />
+  </url>
+  <url>
+    <loc>https://uraltravel.co.uk/bn/tools/atol-protection-checker</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/tools/atol-protection-checker" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://uraltravel.co.uk/bn/tools/atol-protection-checker" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/tools/atol-protection-checker" />
+  </url>
+  <url>
+    <loc>https://uraltravel.co.uk/bn/tools/esim-comparison</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/tools/esim-comparison" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://uraltravel.co.uk/bn/tools/esim-comparison" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/tools/esim-comparison" />
   </url>
   <url>
     <loc>https://uraltravel.co.uk/bn/pre-departure</loc>

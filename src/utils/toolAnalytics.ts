@@ -40,7 +40,10 @@ export type ToolId =
   | "budget-estimator"
   | "packing-checklist"
   | "airport-codes"
-  | "flight-delay-claim";
+  | "flight-delay-claim"
+  | "uk261-compensator"
+  | "atol-checker"
+  | "esim-comparator";
 
 /** Party size, coarsened so an exact traveller count never leaves the browser. */
 export function partySizeBand(people: number): string {

@@ -1186,7 +1186,7 @@ const toolRoutesSource = read(path.join(ROOT_DIR, "src", "utils", "toolRoutes.ts
 const middlewareSource = read(path.join(ROOT_DIR, "functions", "_middleware.js")) ?? "";
 const redirectsSource = read(path.join(ROOT_DIR, "public", "_redirects")) ?? "";
 const routesConfigSource = read(path.join(ROOT_DIR, "public", "_routes.json")) ?? "";
-const supportedToolTabs = ["airports", "calculator", "converter", "packing", "airhelp"];
+const supportedToolTabs = ["airports", "calculator", "converter", "packing", "airhelp", "uk261", "atol", "esim"];
 const toolDeepLinksArePreserved =
   interactiveToolsSource.includes('new URLSearchParams(window.location.search)') &&
   supportedToolTabs.every((tab) => {
@@ -1204,13 +1204,18 @@ const toolDeepLinksArePreserved =
   middlewareSource.includes("LEGACY_TOOL_TAB_SLUGS") &&
   routesConfigSource.includes('"/tools"') &&
   toolRoutesSource.includes("flight-delay-claim") &&
+  // The three UK growth tools are named in the source of truth (toolRoutes.ts),
+  // which drives the canonical /tools/<slug> + /bn/tools/<slug> pages and slugs.
+  toolRoutesSource.includes("uk261-flight-delay-compensation") &&
+  toolRoutesSource.includes("atol-protection-checker") &&
+  toolRoutesSource.includes("esim-comparison") &&
   // … while /pre-departure is a standalone canonical page (no 301 to /sitemap).
   !redirectsSource.split("\n").some((line) => line.startsWith("/pre-departure"));
 check(
   toolDeepLinksArePreserved,
   toolDeepLinksArePreserved
-    ? "all five tool tabs, canonical /tools/<slug> links, legacy ?tab= edge 301s, and the standalone /pre-departure URL remain wired"
-    : "tool deep links regressed: keep the five tabs, canonical /tools/<slug> menu links, the middleware ?tab= rule, and no /pre-departure→/sitemap redirect"
+    ? "all eight tool tabs, canonical /tools/<slug> links, legacy ?tab= edge 301s, and the standalone /pre-departure URL remain wired"
+    : "tool deep links regressed: keep the eight tabs, canonical /tools/<slug> menu links, the middleware ?tab= rule, and no /pre-departure→/sitemap redirect"
 );
 
 // The split routes must actually ship as prerendered static files (no SPA
@@ -1222,8 +1227,14 @@ const expectedSplitRoutes = [
   "tools/packing-checklist.html",
   "tools/flight-delay-claim.html",
   "tools/airport-codes.html",
+  "tools/uk261-flight-delay-compensation.html",
+  "tools/atol-protection-checker.html",
+  "tools/esim-comparison.html",
   "bn/pre-departure.html",
   "bn/tools/flight-delay-claim.html",
+  "bn/tools/uk261-flight-delay-compensation.html",
+  "bn/tools/atol-protection-checker.html",
+  "bn/tools/esim-comparison.html",
 ];
 const missingSplitRoutes = expectedSplitRoutes.filter(
   (rel) => !fs.existsSync(path.join(DIST_DIR, rel))
