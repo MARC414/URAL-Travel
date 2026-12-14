@@ -224,7 +224,7 @@ Many UK-resident Bangladeshis run **two parallel logistics chains**:
 
 ---
 
-## 11. Frequently Asked Questions
+11. Frequently Asked Questions
 
 **Can I use my Bangladesh e-visa as proof of UK address for a bank?**
 No. UK banks require BRP, Home Office letter, or utility bill/council tax/tenancy agreement. A Bangladesh e-visa is a foreign entry document, not UK residence evidence.
@@ -379,7 +379,7 @@ VFS গ্লোবাল UK (UK-এ অধিকাংশ শেঙ্গেন
 
 ---
 
-## ১১. সচরাচর জিজ্ঞাসা
+১১. সচরাচর জিজ্ঞাসা
 
 **বাংলাদেশ ই-ভিসা কি UK ব্যাংকের জন্য UK ঠিকানার প্রুফ হিসেবে কাজ করবে?**
 না। UK ব্যাংক BRP, হোম অফিস চিঠি, বা ইউটিলিটি বিল/কাউন্সিল ট্যাক্স/টেন্যান্সি অ্যাগ্রিমেন্ট চায়। বাংলাদেশ ই-ভিসা বৈদেশিক প্রবেশ নথি, UK বাসিন্দগির প্রুফ নয়।

@@ -177,7 +177,7 @@ All information reflects status as of 14 November 2026.
 
 ---
 
-## 12. Frequently Asked Questions
+12. Frequently Asked Questions
 
 **Are shopping mall prayer rooms accessible 24/7?**
 No. They follow mall opening hours. Use major mosques for early/late prayers outside mall times.
@@ -286,7 +286,7 @@ No. A bank-issued contactless card (debit/credit) or ApplePay/GooglePay works pe
 
 ---
 
-## ১২. সচরাচর জিজ্ঞাসা
+১২. সচরাচর জিজ্ঞাসা
 
 **শপিং মলের নামাজের রুম কি ২৪/৭ খোলা থাকে?**
 না। মলের খোলার সময় অনুসরণ করে। মলের সময়ের বাইরে নামাজের জন্য বড় মসজিদ ব্যবহার করুন।

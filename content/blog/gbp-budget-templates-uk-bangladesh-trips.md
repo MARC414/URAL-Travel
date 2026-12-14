@@ -241,7 +241,7 @@ TOTAL,,=SUM(F2:F20),,,=F21,"Grand total (excl. zakat/remittance if 0)",14-Nov-20
 
 ---
 
-## 10. Frequently Asked Questions
+10. Frequently Asked Questions
 
 **Can I use this template for a 7-day or 21-day trip?**
 Yes. Change the **Qty** column (days/nights) for Hotel, Meals, Transport. Flights stay 1 return. Contingency auto-adjusts.
@@ -416,7 +416,7 @@ TOTAL,,=SUM(F2:F20),,,=F21,"Grand total (excl. zakat/remittance if 0)",14-Nov-20
 
 ---
 
-## ১০. সচরাচর জিজ্ঞাসা
+১০. সচরাচর জিজ্ঞাসা
 
 **এই টেমপ্লেট কি ৭ দিন বা ২১ দিনের ট্রিপে কাজ করবে?**
 হ্যাঁ। Hotel, Meals, Transport-এর **Qty** কলাম বদলান (দিন/রাত)। Flights ১ রিটার্ন থাকে। কন্টিনজেন্সি অটো অ্যাডজাস্ট হবে।
