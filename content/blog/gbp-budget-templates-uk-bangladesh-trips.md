@@ -243,28 +243,28 @@ TOTAL,,=SUM(F2:F20),,,=F21,"Grand total (excl. zakat/remittance if 0)",14-Nov-20
 
 10. Frequently Asked Questions
 
-**Can I use this template for a 7-day or 21-day trip?**
+Can I use this template for a 7-day or 21-day trip?
 Yes. Change the **Qty** column (days/nights) for Hotel, Meals, Transport. Flights stay 1 return. Contingency auto-adjusts.
 
-**Why is contingency 10%?**
+Why is contingency 10%?
 It covers price shifts (fuel surcharge, hotel rate change), emergencies (medical, lost item), and the "extra gift" you didn't plan. 10% is a standard project-management buffer.
 
-**Should I carry GBP cash or just use Wise/card?**
+Should I carry GBP cash or just use Wise/card?
 Both. Carry **£200–£300 cash** for emergencies (ATM down, card blocked, rural areas). Use Wise for large transfers; card for daily spend (check your bank's FX fee).
 
-**What if I stay with family (no hotel cost)?**
+What if I stay with family (no hotel cost)?
 Set Hotel **Qty = 0** or **Unit Cost = 0**. Increase Meals slightly (you may eat out more). Contingency auto-adjusts.
 
-**How do I calculate zakat accurately?**
+How do I calculate zakat accurately?
 Use the [UK Gov zakat guidance](https://www.gov.uk/government/publications/zakat-guidance-for-taxpayers) or a UK-based zakat calculator (e.g., NZF, Muslim Aid). Assets: cash, gold/silver, investments, business stock, money owed to you — held ≥1 lunar year. Nisab ≈ £400–£500 (check current gold price).
 
-**Can I pay zakat in Bangladesh during my trip?**
+Can I pay zakat in Bangladesh during my trip?
 Yes. Many UK-resident Bangladeshis pay zakat directly to family/villages/madrassas in Bangladesh. Keep records (receipt, photos, names) for your own files.
 
-**What's the best way to send remittance from the UK?**
+What's the best way to send remittance from the UK?
 **Wise** (mid-market rate, low fee, fast) or **Remitly** (sometimes promo rates for new users). Avoid high-street banks (poor rate + £20+ fee). Compare both live before each transfer.
 
-**Do I need travel insurance for a Bangladesh trip?**
+Do I need travel insurance for a Bangladesh trip?
 Yes. UK annual multi-trip policies often cover Bangladesh, but **check FCDO advice** — if FCDO advises against travel to a region, cover may be void. Declare pre-existing conditions.
 
 ---
