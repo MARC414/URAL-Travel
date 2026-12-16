@@ -103,20 +103,6 @@ For a UK Hajj booking, start on the official Nusuk Hajj platform; for an Umrah p
 
 This guide adapts the owner's supplied research into practical checks and recovery steps. Guidance reviewed 26 November 2026. Historical court reporting below describes the named defendants at the time, not the current status of any similarly named business. This is general consumer information, not individual legal advice or a promise of reimbursement.
 
----
-
-## Your Traveller Checklist — before you pay
-
-| ✅ | What to do | Where / How |
-|---|---|---|
-| 1 | **Hajj**: book only via [Nusuk Hajj](https://hajj.nusuk.sa/) — no agent "guarantees" a place | Type the address yourself, don't click forwarded links |
-| 2 | **Umrah package with flights**: ask for the **exact ATOL holder name** → verify on [CAA checker](https://www.caa.co.uk/atol-protection/check-an-atol/search-atol-holders/) | Retailer may act for a different ATOL holder — confirm the relationship |
-| 3 | Get the **ATOL Certificate** at the moment of payment — if "later", treat as unprotected | Certificate names the holder and ties protection to your booking |
-| 4 | Get **written contract**: hotels, dates, occupancy, transfers, flights, visa duties, exclusions, cancellation terms, payment deadlines | Reservation reference ≠ ticket — verify with airline/hotel independently |
-| 5 | Pay by **credit card** where accepted (extra rights); avoid cash, personal accounts, third-party wallets | Section 75 threshold = qualifying cash price >£100 and ≤£30,000 (not deposit size) |
-| 6 | Save: advert, legal name, invoice, ATOL check, certificate, full terms, emails, refs, receipts — one folder, trusted family access | Never publish passport scans or full bank details publicly |
-
----
 
 ## 1. Why Hajj and Umrah need different booking checks
 
