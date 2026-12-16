@@ -15,7 +15,10 @@ export type ToolTabId =
   | "calculator"
   | "converter"
   | "packing"
-  | "airhelp";
+  | "airhelp"
+  | "uk261"
+  | "atol"
+  | "esim";
 
 /** Interactive tab → canonical URL slug. */
 export const TOOL_TAB_TO_SLUG: Record<ToolTabId, string> = {
@@ -24,6 +27,9 @@ export const TOOL_TAB_TO_SLUG: Record<ToolTabId, string> = {
   packing: "packing-checklist",
   airhelp: "flight-delay-claim",
   airports: "airport-codes",
+  uk261: "uk261-flight-delay-compensation",
+  atol: "atol-protection-checker",
+  esim: "esim-comparison",
 };
 
 /**
@@ -193,5 +199,56 @@ export const TOOL_PAGE_SEO: Record<string, ToolPageMeta> = {
     subBn:
       "সার্চযোগ্য তিন-অক্ষরের IATA কোড, এয়ারলাইন ও হাবসহ — হোয়াটসঅ্যাপে ভাড়া জানার লিংক।",
     serviceNameEn: "IATA Airport Codes Directory & Fare Inquiry for Dhaka Routes",
+  },
+  "uk261-flight-delay-compensation": {
+    nameEn: "UK261 Delay Compensator",
+    nameBn: "UK261 বিলম্ব ক্ষতিপূরণ",
+    titleEn: "UK/EU Flight Delay Compensation (Regulation 261/2004) | URAL",
+    descriptionEn:
+      "See the standard UK/EU passenger-rights tiers for a flight delay or cancellation by route distance. A starting point, not a payout — confirm the rules on gov.uk or with a claims service.",
+    titleBn: "ইউকে/ইউরোপীয়ান ফ্লাইট বিলম্বের ক্ষতিপূরণ (Regulation 261/2004) | URAL",
+    descriptionBn:
+      "রুটের দূরত্ব অনুযায়ী ফ্লাইট বিলম্ব বা বাতিলে মানসম্পন্ন ইউকে/ইউরোপীয়ান যাত্রী-অধিকারের স্তর দেখুন। এটি একটি প্রাথমিক নির্দেশিকা, পেআউট নয় — নিয়মগুলো gov.uk-এ বা কোনো দাবি-সেবার সঙ্গে যাচাই করুন।",
+    h1En: "UK/EU Flight Delay Compensation",
+    h1Bn: "ইউকে/ইউরোপীয়ান ফ্লাইট বিলম্বের ক্ষতিপূরণ",
+    subEn:
+      "Pick your disruption and route distance to see the standard compensation tiers and care duties under passenger-rights rules. This is not a legal decision or a guaranteed amount.",
+    subBn:
+      "আপনার সমস্যা ও রুটের দূরত্ব বেছে মানসম্পন্ন ক্ষতিপূরণের স্তর ও যত্নের দায়িত্ব দেখুন। এটি কোনো আইনি সিদ্ধান্ত বা নিশ্চিত পরিমাণ নয়।",
+    serviceNameEn: "UK/EU Flight Delay and Cancellation Compensation Starting Point",
+  },
+  "atol-protection-checker": {
+    nameEn: "ATOL Protection Checker",
+    nameBn: "ATOL সুরক্ষা যাচাই",
+    titleEn: "Check a UK Package Holiday Is ATOL Protected | URAL",
+    descriptionEn:
+      "Understand how to verify an ATOL certificate before paying for a flight-inclusive UK package, and use the official CAA holder search to confirm the operator.",
+    titleBn: "ফ্লাইটসহ ইউকে প্যাকেজ ATOL সুরক্ষিত কিনা যাচাই করুন | URAL",
+    descriptionBn:
+      "একটি ফ্লাইটসহ ইউকে প্যাকেজে টাকা দেওয়ার আগে ATOL সার্টিফিকেট যেভাবে যাচাই করবেন তা বুঝুন এবং অপারেটর নিশ্চিত করতে অফিশিয়াল CAA হোল্ডার সার্চ ব্যবহার করুন।",
+    h1En: "ATOL Protection Checker",
+    h1Bn: "ATOL সুরক্ষা যাচাই",
+    subEn:
+      "Enter your operator to get the official CAA path to confirm the ATOL holder, plus a plain-language checklist of what to match before you pay.",
+    subBn:
+      "আপনার অপারেটর দিয়ে অফিশিয়াল CAA-তে ATOL হোল্ডার নিশ্চিত করার পথ ও টাকা দেওয়ার আগে যা মিলিয়ে দেখতে হবে তার তালিকা দেখুন।",
+    serviceNameEn: "ATOL Package-Holiday Protection Verification Guide",
+  },
+  "esim-comparison": {
+    nameEn: "eSIM & Roaming Comparator",
+    nameBn: "eSIM ও রোয়ামিং তুলনা",
+    titleEn: "Compare eSIM, Local SIM & Roaming for UK Travellers | URAL",
+    descriptionEn:
+      "Compare eSIM, local SIM and roaming options for your destination and where to buy each. Live prices come from the provider — URAL shows the option, not a guessed fee.",
+    titleBn: "ইউকে ভ্রমণকারীদের জন্য eSIM, লোকাল SIM ও রোয়ামিং তুলনা | URAL",
+    descriptionBn:
+      "আপনার গন্তব্যের জন্য eSIM, লোকাল SIM ও রোয়ামিং বিকল্প এবং কোথা থেকে কিনবেন তা তুলনা করুন। লাইভ দাম প্রোভাইডারের — URAL বিকল্প দেখায়, ধারণা করা ফি নয়।",
+    h1En: "eSIM & Roaming Comparator",
+    h1Bn: "eSIM ও রোয়ামিং তুলনা",
+    subEn:
+      "Choose a destination to compare how eSIM, local SIM and roaming each work, what they cover, and where to get live prices from trusted providers.",
+    subBn:
+      "একটি গন্তব্য বেছে eSIM, লোকাল SIM ও রোয়ামিং কীভাবে কাজ করে, কী কভার করে এবং নির্ভরযোগ্য প্রোভাইডার থেকে লাইভ দাম কোথা থেকে জানবেন তা তুলনা করুন।",
+    serviceNameEn: "Connectivity Options Comparator for UK Travellers",
   },
 };

@@ -224,13 +224,19 @@ test("the component is actually wired to these helpers", () => {
   const workspace = readFileSync(new URL("../src/components/InteractiveTools.tsx", import.meta.url), "utf8");
   const estimator = readFileSync(new URL("../src/components/TripCostEstimator.tsx", import.meta.url), "utf8");
   const converter = readFileSync(new URL("../src/components/CurrencyConverter.tsx", import.meta.url), "utf8");
+  const uk261 = readFileSync(new URL("../src/components/UkFlightCompensator.tsx", import.meta.url), "utf8");
+  const atol = readFileSync(new URL("../src/components/UkAtolChecker.tsx", import.meta.url), "utf8");
+  const esim = readFileSync(new URL("../src/components/UkEsimComparator.tsx", import.meta.url), "utf8");
   assert.ok(workspace.includes("<TripCostEstimator") && workspace.includes("<CurrencyConverter"), "measured tools must actually be mounted");
-  const source = [workspace, estimator, converter].join("\n");
+  const source = [workspace, estimator, converter, uk261, atol, esim].join("\n");
   for (const call of [
     "trackToolOpen(",
     'trackToolResult("budget-estimator"',
     'trackToolResult("currency-converter"',
     'trackToolResult("packing-checklist"',
+    'trackToolResult("uk261-compensator"',
+    'trackToolResult("atol-checker"',
+    'trackToolResult("esim-comparator"',
   ]) {
     assert.ok(source.includes(call), `the tools workspace never calls ${call}`);
   }

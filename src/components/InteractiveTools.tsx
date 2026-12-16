@@ -2,6 +2,9 @@ import React, { useState } from "react";
 import { CheckSquare, Check, Plane, Search, Copy, Send, ArrowRight } from "lucide-react";
 import { AscentMark } from "./AscentMark";
 import { AirHelpWidget } from "./AirHelpWidget";
+import { UkFlightCompensator } from "./UkFlightCompensator";
+import { UkAtolChecker } from "./UkAtolChecker";
+import { UkEsimComparator } from "./UkEsimComparator";
 import { trackWhatsAppInquiry } from "../utils/analytics";
 import { checklistProgress } from "../utils/checklistProgress";
 import { trackToolOpen, trackToolResult, type ToolId } from "../utils/toolAnalytics";
@@ -60,7 +63,7 @@ const AIRPORTS_DIRECTORY: AirportItem[] = [
   { code: "IST", city: "Istanbul", name: "Istanbul Airport", country: "Turkey", category: "global", airlines: "Turkish Airlines, Biman" },
 ];
 
-type ActiveTool = "converter" | "calculator" | "packing" | "airhelp" | "airports";
+type ActiveTool = "converter" | "calculator" | "packing" | "airhelp" | "airports" | "uk261" | "atol" | "esim";
 
 interface InteractiveToolsProps {
   /**
@@ -79,7 +82,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
       const tab = params.get("tab");
-      if (tab === "airhelp" || tab === "converter" || tab === "calculator" || tab === "packing" || tab === "airports") {
+      if (tab === "airhelp" || tab === "converter" || tab === "calculator" || tab === "packing" || tab === "airports" || tab === "uk261" || tab === "atol" || tab === "esim") {
         return tab;
       }
     }
@@ -90,7 +93,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
     if (typeof window === "undefined" || initialTool) return;
     const params = new URLSearchParams(window.location.search);
     const tab = params.get("tab");
-    if (tab === "airhelp" || tab === "converter" || tab === "calculator" || tab === "packing" || tab === "airports") {
+    if (tab === "airhelp" || tab === "converter" || tab === "calculator" || tab === "packing" || tab === "airports" || tab === "uk261" || tab === "atol" || tab === "esim") {
       setActiveTool(tab);
     }
   }, [typeof window !== "undefined" ? window.location.search : "", initialTool]);
@@ -112,6 +115,9 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
     packing: "packing-checklist",
     airports: "airport-codes",
     airhelp: "flight-delay-claim",
+    uk261: "uk261-compensator",
+    atol: "atol-checker",
+    esim: "esim-comparator",
   };
   React.useEffect(() => {
     const tool = TOOL_ID_BY_TAB[activeTool];
@@ -279,6 +285,39 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
           >
             {isBn ? "ফ্লাইট-সমস্যার দাবি যাচাই (AirHelp)" : "Flight Disruption Check (AirHelp)"}
           </button>
+          <button
+            id="tool-nav-uk261"
+            type="button"
+            aria-pressed={activeTool === "uk261"}
+            onClick={() => setActiveTool("uk261")}
+            className={`min-h-11 px-2 py-2 rounded-md font-semibold leading-tight text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] sm:px-3 ${
+              activeTool === "uk261" ? "bg-[#F6B73C] text-brand-navy shadow-sm" : "text-slate-300 hover:text-white"
+            }`}
+          >
+            {isBn ? "ইউকে ইউরোপ দেরি ক্ষতিপূরণ (UK261)" : "UK/EU Delay Compensation (UK261)"}
+          </button>
+          <button
+            id="tool-nav-atol"
+            type="button"
+            aria-pressed={activeTool === "atol"}
+            onClick={() => setActiveTool("atol")}
+            className={`min-h-11 px-2 py-2 rounded-md font-semibold leading-tight text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] sm:px-3 ${
+              activeTool === "atol" ? "bg-[#F6B73C] text-brand-navy shadow-sm" : "text-slate-300 hover:text-white"
+            }`}
+          >
+            {isBn ? "এটোল সুরক্ষা যাচাই (ATOL)" : "ATOL Protection Check"}
+          </button>
+          <button
+            id="tool-nav-esim"
+            type="button"
+            aria-pressed={activeTool === "esim"}
+            onClick={() => setActiveTool("esim")}
+            className={`min-h-11 px-2 py-2 rounded-md font-semibold leading-tight text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] sm:px-3 ${
+              activeTool === "esim" ? "bg-[#F6B73C] text-brand-navy shadow-sm" : "text-slate-300 hover:text-white"
+            }`}
+          >
+            {isBn ? "ইসিম ও রোএমিং তুলনা" : "eSIM & Roaming"}
+          </button>
         </div>
       </div>
 
@@ -357,6 +396,27 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
         {activeTool === "airhelp" && (
           <div className="animate-fade-in">
             <AirHelpWidget lang={isBn ? "bn" : "en"} />
+          </div>
+        )}
+
+        {/* TOOL 7: UK/EU REGULATION 261/2004 DELAY COMPENSATION STARTING POINT */}
+        {activeTool === "uk261" && (
+          <div className="animate-fade-in">
+            <UkFlightCompensator />
+          </div>
+        )}
+
+        {/* TOOL 8: ATOL PACKAGE-PROTECTION CHECKER */}
+        {activeTool === "atol" && (
+          <div className="animate-fade-in">
+            <UkAtolChecker />
+          </div>
+        )}
+
+        {/* TOOL 9: eSIM / ROAMING COMPARATOR */}
+        {activeTool === "esim" && (
+          <div className="animate-fade-in">
+            <UkEsimComparator />
           </div>
         )}
 

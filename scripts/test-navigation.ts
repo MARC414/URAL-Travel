@@ -24,7 +24,7 @@ const expected = {
   ],
   tools: [
     ["/blog", "/costs"],
-    ["/tools/currency-converter", "/tools/budget-calculator", "/tools/packing-checklist", "/tools/airport-codes"],
+    ["/tools/currency-converter", "/tools/budget-calculator", "/tools/packing-checklist", "/tools/airport-codes", "/tools/uk261-flight-delay-compensation", "/tools/atol-protection-checker", "/tools/esim-comparison"],
     ["/banking", "/pre-departure", "/resources", "/glossary", "/tools/flight-delay-claim", "/bangladesh"],
   ],
 };

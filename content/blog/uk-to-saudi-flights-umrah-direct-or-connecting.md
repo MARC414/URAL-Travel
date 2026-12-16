@@ -122,6 +122,23 @@ KAYAK's Birmingham route page states plainly that there are currently no direct 
 
 Two facts outrank the fare. The FCDO currently advises **against all travel within 10km of the Yemen border** and **against all but essential travel to the rest of Saudi Arabia**, and warns that travel insurance may be invalidated if you travel against that advice. And around Hajj, Saudi authorities have **stopped visitors who are not performing Hajj from flying to Jeddah, Madinah and Taif** — you may need a Hajj visa simply to board. Both are dated, and both can decide your trip before price does.
 
+---
+
+## Your Traveller Checklist — before you book
+
+| ✅ | What to do | Where / How |
+|---|---|---|
+| 1 | Confirm which UK airport flies **non-stop** to your destination | Heathrow & Manchester → Jeddah non-stop; Birmingham = connections only; **no UK non-stop to Madinah** |
+| 2 | Get the **flight number + operating carrier** from the airline's own site for your date | If they can't name one, it's marketing |
+| 3 | Check **one ticket vs two** — protected connection or your own risk | Separate tickets = missed connection = your loss |
+| 4 | Check **Hajj-season boarding rule** if your dates touch Hajj period | FCDO: non-Hajj visitors may be stopped from flying to JED/MED/TIF |
+| 5 | Confirm **visa route matches the ticket** (ETA, e-visa, waiver limits) | [UK pillar guide](/blog/umrah-hajj-guide-united-kingdom-2026) |
+| 6 | **MenACWY certificate** dated **≥10 days before arrival** | UK travel clinic |
+| 7 | If package: **ATOL number** → check on [atol.org](https://www.atol.org/); certificate with payment | ATOL = financial protection if operator fails |
+| 8 | **Insurance** that covers you against current FCDO advisory | Read policy wording before paying |
+
+---
+
 ## 2. Which UK airports are actually direct
 
 | Route | Non-stop today (14 Nov 2026) | Sold by | Non-stop time |
@@ -186,6 +203,12 @@ The same pages add a booking-window claim worth noting rather than obeying: abou
 - **Insurance that survives the advisory**, and a transfer plan for a late arrival.
 
 Then compare what you have found with [live UK departures on our flight search](/flights) — the point is to have your own dated number before anyone quotes you one.
+
+---
+
+## Your next action
+
+**[Price your own dates before you accept a quote →](/flights)** — Search current fares from Heathrow, Manchester and Birmingham to Jeddah and Madinah for the dates you would actually fly, then compare that number with the package or agent quote in front of you.
 
 9. Frequently Asked Questions
 

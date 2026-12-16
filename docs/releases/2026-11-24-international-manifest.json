@@ -31,7 +31,13 @@
     "/bn/hotels/shenzhen-hotels",
     "/bn/hotels/zhuhai-hotels",
     "/blog/pakistan-evisa-uk-passport-nadra-online-visa-walkthrough",
-    "/blog/kashmir-itinerary-uk-passport-holders-azad-kashmir-visa-guide-2026"
+    "/blog/kashmir-itinerary-uk-passport-holders-azad-kashmir-visa-guide-2026",
+    "/tools/uk261-flight-delay-compensation",
+    "/bn/tools/uk261-flight-delay-compensation",
+    "/tools/atol-protection-checker",
+    "/bn/tools/atol-protection-checker",
+    "/tools/esim-comparison",
+    "/bn/tools/esim-comparison"
   ],
   "allowedChangedPaths": [
     "/",
@@ -165,6 +171,12 @@
     "/bangladesh": "F01/F02 published EN departure hub.",
     "/bn/bangladesh": "F01/F02 published BN departure hub.",
     "/uk": "PR #148 step-4 market hub, repaired and published by PR #153; the route did not exist in the baseline revision.",
+    "/tools/uk261-flight-delay-compensation": "UK growth release (owner-approved sequence): new UK/EU Regulation 261/2004 delay-compensation starting-point tool. English-only functional copy, English-first per the /uk hub; BN twin is the shared bilingual /tools framework chrome. New route, not in the baseline revision.",
+    "/bn/tools/uk261-flight-delay-compensation": "UK growth release: Bengali twin of the UK261 delay-compensation tool (additive /bn/ twin, mirrors the shared /tools framework). Owner-approved.",
+    "/tools/atol-protection-checker": "UK growth release (owner-approved sequence): ATOL package-protection checker that hands off to the official CAA ATOL holder search; no operator registry is stored. New route, not in the baseline revision.",
+    "/bn/tools/atol-protection-checker": "UK growth release: Bengali twin of the ATOL protection checker (additive /bn/ twin, mirrors the shared /tools framework). Owner-approved.",
+    "/tools/esim-comparison": "UK growth release (owner-approved sequence): eSIM & roaming option comparator (Airalo, Yesim, local SIM, roaming). No undated prices — links to live partner stores. New route, not in the baseline revision.",
+    "/bn/tools/esim-comparison": "UK growth release: Bengali twin of the eSIM & roaming comparator (additive /bn/ twin, mirrors the shared /tools framework). Owner-approved.",
     "/": "F03/F06/F07/F08 approved international home copy, unselected widget defaults, scoped locale head and footer doorway.",
     "/bn/": "Matching Bengali home copy, head and footer doorway.",
     "/costs": "F08 approved directory-boundary intro (Bangladesh/BDT).",

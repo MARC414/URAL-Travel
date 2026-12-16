@@ -113,6 +113,24 @@ A British passport covers Umrah in Ramadan on any of the three routes the FCDO s
 
 **Fares on 14 November 2026** put the cheapest Heathrow–Jeddah return at **£347** for **27 January to 9 February** — the week Ramadan opens — with the cheapest non-stop at **£669**. From Manchester the cheapest was **£326** and the cheapest non-stop **£515**, and KAYAK marks **February as Manchester's most popular month**. That is what a Ramadan Umrah looks like in the booking data: the crowd is not a surprise, it is the product.
 
+---
+
+## Your Traveller Checklist — before you book
+
+| ✅ | What to do | Where / How |
+|---|---|---|
+| 1 | **Decide your window**: middle of Ramadan (20–26 Feb) or last ten nights (27 Feb–8 Mar) | The answer changes every later decision — see [section 4](#4-choosing-your-ten-days) |
+| 2 | **Price your own dates** on live departures before accepting a package's flight allowance | [/flights](/flights) — have your own dated number first |
+| 3 | **Pick your visa route**: ETA (multi-trip), e-visa (insurance included), waiver (single, late decide) | [UK passport step-by-step](/blog/uk-passport-umrah-visa-eta-evisa-waiver-step-by-step) |
+| 4 | **Book MenACWY** so certificate is dated **≥10 days before arrival** (e.g., 27 Jan for 6 Feb arrival) | UK travel clinic — calendar it now |
+| 5 | Check **passport expires after August 2027** (6 months after Feb 2027 arrival) | Renew now if needed |
+| 6 | **Choose hotel by walking time to your Haram gate**, not star rating | [Walking-time vs map-distance](/blog/makkah-hotel-walking-time-vs-map-distance) |
+| 7 | **Book Nusuk permit AFTER flight arrival time is fixed** — then screenshot QR code | [nusuk.sa](https://www.nusuk.sa/) — permit is the booking, not the visa |
+| 8 | **Rawdah permit**: apply when batch opens (once per 365 days, men/women separate) | Same Nusuk app |
+| 9 | **Insurance**: read policy wording against current FCDO advisory before paying | FCDO advises against all but essential travel to most of Saudi Arabia |
+
+---
+
 ## 2. The dates, and the nights that matter
 
 | Ramadan | Expected | What changes for a visitor |
@@ -205,6 +223,12 @@ The FCDO still advises **against all but essential travel to most of Saudi Arabi
 ## 12. What will change before February
 
 Three things, and none of them are in your control: the crescent (a day either way at both ends), the permit capacity in the last ten nights, and the FCDO advisory. Everything else on this page is a decision you can make this week — which is the point of booking nine weeks before the month rather than nine days.
+
+---
+
+## Your next action
+
+**[Price the last ten nights before you commit to them →](/hotels)** — Compare Makkah and Madinah hotel rates for the exact February or March dates you are considering, so the difference between the middle of Ramadan and the last ten nights is a number rather than a guess.
 
 13. Frequently Asked Questions
 
