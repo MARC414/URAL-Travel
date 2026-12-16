@@ -5,7 +5,7 @@ publishDate: "2026-12-18"
 title: "UK Visa Logistics for Bangladeshi Passport Holders (2026): BRP, Schengen, eVisa & Dual-Logistics Paperwork"
 titleBn: "বাংলাদেশি পাসপোর্টধারীদের জন্য UK ভিসা লজিস্টিক্স (২০২৬): BRP, শেঙ্গেন, ই-ভিসা ও ডুয়াল-লজিস্টিক্স নথিভুক্তি"
 summary: "Checked 14 November 2026: a Bangladeshi citizen resident in the UK applies for Bangladesh e-visa from a UK address using the UK BRP as proof of residence. Schengen visas need the UK BRP + 3-month bank statements in GBP; no dual-currency card workaround. The Bangladesh High Commission London requires original passport + BRP copy + UK address proof. UK Home Office guidance does not recognize a Bangladesh e-visa as a UK residence document. Evidence chain verified 14 Nov 2026 — no guessed rules."
-summaryBn: "১৪ নভেম্বর ২০২৬-এ যাচাই করা: যুক্তরাজ্যে বাসিন্দা বাংলাদেশি নাগরিক UK BRP দিয়ে বাংলাদেশ ই-ভিসা আবেদন করেন UK ঠিকানা থেকে। শেঙ্গেন ভিসাতে UK BRP + ৩ মাসের জিবিপি ব্যাংক স্টেটমেন্ট লাগে; ডুয়াল-কারেন্সি কার্ড কোনো বিকল্প নয়। বাংলাদেশ হাই কমিশন লন্ডন আসল পাসপোর্ট + BRP কপি + UK ঠিকানার প্রুফ চায়। UK হোম অফিস বাংলাদেশ ই-ভিসাকে UK বাসিন্দگی প্রুফ হিসেবে মেনে নেয় না। ১৪ নভেম্বর ২০২৬-এ প্রমাণ যাচাই — অনুমান নয়।"
+summaryBn: "১৪ নভেম্বর ২০২৬-এ যাচাই করা: যুক্তরাজ্যে বাসিন্দা বাংলাদেশি নাগরিক UK BRP দিয়ে বাংলাদেশ ই-ভিসা আবেদন করেন UK ঠিকানা থেকে। শেঙ্গেন ভিসাতে UK BRP + ৩ মাসের জিবিপি ব্যাংক স্টেটমেন্ট লাগে; ডুয়াল-কারেন্সি কার্ড কোনো বিকল্প নয়। বাংলাদেশ হাই কমিশন লন্ডন আসল পাসপোর্ট + BRP কপি + UK ঠিকানার প্রুফ চায়। UK হোম অফিস বাংলাদেশ ই-ভিসাকে UK বাসস্঵ান প্রুফ হিসেবে মেনে নেয় না। ১৪ নভেম্বর ২০২৬-এ প্রমাণ যাচাই — অনুমান নয়।"
 category: Visas & Entry
 categoryBn: ভিসা ও প্রবেশ
 journeyStage: prepare
@@ -54,7 +54,7 @@ references:
     nameBn: "VFS গ্লোবাল UK — UK বাসিন্দাদের শেঙ্গেন ভিসা নথির চেকলিস্ট (১৪ নভেম্বর ২০২৬ যাচাই)"
     url: "https://www.vfsglobal.com/UK/en/"
   - name: "UK Home Office — evidence of residence and immigration status (checked 14 November 2026)"
-    nameBn: "UK হোম অফিস — বাসিন্দگی ও ইমিগ্রেশন স্ট্যাটাসের প্রমাণ (১৪ নভেম্বর ২০২৬ যাচাই)"
+    nameBn: "UK হোম অফিস — বাসস্঵ান ও ইমিগ্রেশন স্ট্যাটাসের প্রমাণ (১৪ নভেম্বর ২০২৬ যাচাই)"
     url: "https://www.gov.uk/government/publications/evidence-of-residence-and-immigration-status"
   - name: "UK FCDO — Bangladesh entry requirements for British passport holders (checked 14 November 2026)"
     nameBn: "UK FCDO — ব্রিটিশ পাসপোর্টধারীদের বাংলাদেশ প্রবেশ শর্ত (১৪ নভেম্বর ২০২৬ যাচাই)"
@@ -250,8 +250,6 @@ Yes. Use your Home Office status letter (digital or paper) + 3 months UK bank st
 **How long does a Bangladesh e-visa take from the UK?**
 Usually 72 hours. Apply at least 5 working days before travel to allow for delays. The e-visa is emailed; print it and save on your phone.
 
----
-
 <!-- lang:bn -->
 
 ## ১. সংক্ষেপে উত্তর
@@ -373,7 +371,7 @@ VFS গ্লোবাল UK (UK-এ অধিকাংশ শেঙ্গেন
 
 ---
 
-## আপনার পরবর্তী কदम
+## আপনার পরবর্তী ধাপ
 
 **[UK↔ঢাকা বা UK↔শেঙ্গেন লেগে ফ্লাইট বিলম্বিত? →](https://www.airhelp.com/en/)** — আপনার ফ্লাইট ৩+ ঘণ্টা বিলম্বিত, বাতিল বা বোর্ডিং থেকে বঞ্চিত থাকলে ক্ষতিপূরণের যোগ্য হতে পারেন। ২ মিনিটেই যোগ্যতা যাচাই করুন।
 
@@ -400,7 +398,7 @@ VFS গ্লোবাল UK (UK-এ অধিকাংশ শেঙ্গেন
 না। Right to Rent-এর জন্য BRP, হোম অফিস স্ট্যাটাস চিঠি, বা হোম অফিস গাইডলাইনের তালিকাকৃত নথি লাগে। বাংলাদেশ ই-ভিসা সেখানে নেই।
 
 **ILR আছে (BRP নেই) — শেঙ্গেন ভিসা পাবে?**
-হ্যাঁ। হোম অফিস স্ট্যাটাস চিঠি (ডিজিটাল/পেপার) + ৩ মাস UK ব্যাংক স্টেটমেন্ট জিবিপিতে ব্যবহার করুন। BRP শুধু লিমিটেড লিভ वालাদের; ILR वालারা স্ট্যাটাস চিঠি ব্যবহার করেন।
+হ্যাঁ। হোম অফিস স্ট্যাটাস চিঠি (ডিজিটাল/পেপার) + ৩ মাস UK ব্যাংক স্টেটমেন্ট জিবিপিতে ব্যবহার করুন। BRP শুধু লিমিটেড লিভ ওযালাদের; ILR ওযালারা স্ট্যাটাস চিঠি ব্যবহার করেন।
 
 **UK থেকে বাংলাদেশ ই-ভিসা কত দিন লাগে?**
 সাধারণত ৭২ ঘণ্টা। ট্রাভেলের কমপক্ষে ৫ ওয়ারকিং ডে আগে আবেদন করুন বিলম্বের সুবিধা নিয়ে। ই-ভিসা ইমেইলে আসে; প্রিন্ট করে ফোনে সেভ করুন।

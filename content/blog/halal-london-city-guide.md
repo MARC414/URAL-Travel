@@ -179,25 +179,23 @@ All information reflects status as of 14 November 2026.
 
 12. Frequently Asked Questions
 
-**Are shopping mall prayer rooms accessible 24/7?**
+Are shopping mall prayer rooms accessible 24/7?
 No. They follow mall opening hours. Use major mosques for early/late prayers outside mall times.
 
-**Is Halal food easy to find in Central London (e.g., Oxford St)?**
+Is Halal food easy to find in Central London (e.g., Oxford St)?
 Yes, but expensive. Use Edgware Road (nearby) for cheaper, authentic Middle Eastern. Major malls have Halal-friendly chains.
 
-**Can I travel with a prayer mat?**
+Can I travel with a prayer mat?
 Yes. A thin, travel-size mat is essential for London — parks and museums are great, but prayer rooms can be crowded.
 
-**Is the Underground (Tube) family-friendly?**
+Is the Underground (Tube) family-friendly?
 Mostly, but avoid peak times (07:30–09:30, 17:00–19:00). Use buses for sight-seeing — sit at the front of a double-decker for the best view.
 
-**What is the "Daily Cap" on TfL?**
+What is the "Daily Cap" on TfL?
 Contactless automatically limits your daily spend. Whether you take 1 or 20 journeys, you pay the same cap.
 
-**Do I need an Oyster card for a tourist?**
+Do I need an Oyster card for a tourist?
 No. A bank-issued contactless card (debit/credit) or ApplePay/GooglePay works perfectly and is easier to manage.
-
----
 
 <!-- lang:bn -->
 
@@ -280,7 +278,7 @@ No. A bank-issued contactless card (debit/credit) or ApplePay/GooglePay works pe
 
 ---
 
-## আপনার পরবর্তী কदम
+## আপনার পরবর্তী ধাপ
 
 **[যাওয়ার আগেই লন্ডনের আকর্ষণ বুক করুন — লাইন এড়ান →](https://www.klook.com/)** — লন্ডন আই, মিউজিয়াম এবং ফ্যামিলি ট্যুর দ্রুত ভরে যায়। Klook-এ টিকিট বুক করুন ইনস্ট্যান্ট কনফার্মেশন এবং স্কিপ-দ্য-লাইন অ্যাক্সেসের জন্য।
 
@@ -288,20 +286,20 @@ No. A bank-issued contactless card (debit/credit) or ApplePay/GooglePay works pe
 
 ১২. সচরাচর জিজ্ঞাসা
 
-**শপিং মলের নামাজের রুম কি ২৪/৭ খোলা থাকে?**
+শপিং মলের নামাজের রুম কি ২৪/৭ খোলা থাকে?
 না। মলের খোলার সময় অনুসরণ করে। মলের সময়ের বাইরে নামাজের জন্য বড় মসজিদ ব্যবহার করুন।
 
-**সেন্ট্রাল লন্ডনে (যেমন অক্সফোর্ড স্ট্রিট) হালাল খাবার কি সহজে পাওয়া যায়?**
+সেন্ট্রাল লন্ডনে (যেমন অক্সফোর্ড স্ট্রিট) হালাল খাবার কি সহজে পাওয়া যায়?
 হ্যাঁ, কিন্তু ব্যয়বহুল। সস্তা ও অথেনটিক মধ্যপ্রাচ্য খাবারের জন্য এজওয়্যার রোড (কাছেই) ব্যবহার করুন। বড় মলগুলোতে হালাল-ফ্রেন্ডলি চেইন আছে।
 
-**আমি কি নামাজের মাদুর নিয়ে ভ্রমণ করতে পারি?**
+আমি কি নামাজের মাদুর নিয়ে ভ্রমণ করতে পারি?
 হ্যাঁ। লন্ডনের জন্য ছোট ট্রাভেল মাদুর অপরিহার্য — পার্ক এবং মিউজিয়ামগুলো দারুণ, কিন্তু নামাজের রুম ভিড় হতে পারে।
 
-**আন্ডারগ্রাউন্ড (টিউব) কি পরিবার-বান্ধব?**
+আন্ডারগ্রাউন্ড (টিউব) কি পরিবার-বান্ধব?
 বেশিরভাগই, কিন্তু পিক আওয়ার এড়িয়ে চলুন (০৭:৩০–০৯:৩০, ১৭:০০–১৯:০০)। সাইট-সিয়িংয়ের জন্য বাস ব্যবহার করুন — ডাবল-ডেকারের সামনের সিটে বসুন সেরা ভিউয়ের জন্য।
 
-**TfL-এর "ডেইলি ক্যাপ" কী?**
+TfL-এর "ডেইলি ক্যাপ" কী?
 কন্টাক্টলেস অটোমেটিক আপনার দৈনিক খরচ লিমিট করে। ১ বা ২০ জার্নি যা-ই হোক, একই ক্যাপ কাটবে।
 
-**টুরিস্ট হিসেবে অয়েস্টার কার্ড লাগে?**
+টুরিস্ট হিসেবে অয়েস্টার কার্ড লাগে?
 না। ব্যাংক-ইস্যুড কন্টাক্টলেস কার্ড (ডেবিট/ক্রেডিট) বা ApplePay/GooglePay পারফেক্ট কাজ করে এবং ম্যানেজ করা সহজ।
