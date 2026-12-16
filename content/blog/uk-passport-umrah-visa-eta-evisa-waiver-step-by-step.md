@@ -116,6 +116,22 @@ All of that is from the FCDO's entry requirements page, checked **14 November 20
 
 If you hold a **Bangladeshi passport and live in the UK**, read section 7 before paying anyone: these rules are written for British citizen passports.
 
+---
+
+## Your Traveller Checklist — before you apply
+
+| ✅ | What to do | Where / How |
+|---|---|---|
+| 1 | Pick your route: **ETA** (multi-trip, 2 yrs), **e-visa** (1 yr + insurance), **waiver** (single trip, decide late) | Compare the table in [section 2](#2-which-of-the-three-routes-fits-your-trip) |
+| 2 | Check passport has **6+ months** validity after your **arrival date** | Not departure — arrival |
+| 3 | Book **MenACWY** vaccine so certificate is dated **≥10 days before arrival** | UK travel clinic — quote at booking |
+| 4 | Apply on the **correct portal** for your route | ETA: ksavisa.sa | e-visa: visa.visitsaudi.com | Waiver: visa.mofa.gov.sa |
+| 5 | If using waiver: have **flight details ready** — apply **48 hrs–90 days** before flight | No flight details = no waiver |
+| 6 | After approval: **save confirmation** on phone + paper, carry **ACWY certificate** | Leave copies with family in UK |
+| 7 | Re-check **FCDO advisory** on day of travel — insurance may be void if you travel against it | [gov.uk/foreign-travel-advice/saudi-arabia](https://www.gov.uk/foreign-travel-advice/saudi-arabia) |
+
+---
+
 ## 2. Which of the three routes fits your trip
 
 | | ETA | e-visa | Electronic visa waiver |
@@ -188,6 +204,12 @@ Carry the visa or ETA confirmation, the **ACWY certificate**, flight details, ho
 The FCDO's anti-fraud advice is worth more than the price comparison: use a credit card, keep an audit trail, and insist on written terms. Before paying an operator, run the checks in [the ATOL and operator guide](/blog/uk-umrah-packages-atol-operator-checks) — and keep the advisory in view, since insurance may be invalid if you travel against it.
 
 Once the route is settled, price your own dates through [live flight search](/flights) and [the Umrah planning hub](/umrah).
+
+---
+
+## Your next action
+
+**[Compare live fares for your dates →](/flights)** — Search current fares from London, Manchester and Birmingham to Jeddah and Madinah for the dates you actually plan to travel.
 
 10. Frequently Asked Questions
 

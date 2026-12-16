@@ -103,6 +103,21 @@ For a UK Hajj booking, start on the official Nusuk Hajj platform; for an Umrah p
 
 This guide adapts the owner's supplied research into practical checks and recovery steps. Guidance reviewed 26 November 2026. Historical court reporting below describes the named defendants at the time, not the current status of any similarly named business. This is general consumer information, not individual legal advice or a promise of reimbursement.
 
+---
+
+## Your Traveller Checklist — before you pay
+
+| ✅ | What to do | Where / How |
+|---|---|---|
+| 1 | **Hajj**: book only via [Nusuk Hajj](https://hajj.nusuk.sa/) — no agent "guarantees" a place | Type the address yourself, don't click forwarded links |
+| 2 | **Umrah package with flights**: ask for the **exact ATOL holder name** → verify on [CAA checker](https://www.caa.co.uk/atol-protection/check-an-atol/search-atol-holders/) | Retailer may act for a different ATOL holder — confirm the relationship |
+| 3 | Get the **ATOL Certificate** at the moment of payment — if "later", treat as unprotected | Certificate names the holder and ties protection to your booking |
+| 4 | Get **written contract**: hotels, dates, occupancy, transfers, flights, visa duties, exclusions, cancellation terms, payment deadlines | Reservation reference ≠ ticket — verify with airline/hotel independently |
+| 5 | Pay by **credit card** where accepted (extra rights); avoid cash, personal accounts, third-party wallets | Section 75 threshold = qualifying cash price >£100 and ≤£30,000 (not deposit size) |
+| 6 | Save: advert, legal name, invoice, ATOL check, certificate, full terms, emails, refs, receipts — one folder, trusted family access | Never publish passport scans or full bank details publicly |
+
+---
+
 ## 1. Why Hajj and Umrah need different booking checks
 
 The [FCDO pilgrimage advice](https://www.gov.uk/foreign-travel-advice/saudi-arabia/pilgrimage) says a Hajj place can only be booked through [Nusuk Hajj](https://hajj.nusuk.sa/). Registration, help filling in a form or an agent's relationship with a Saudi provider does not independently secure a place. Do not pay someone outside the official process for a supposedly guaranteed allocation. An Umrah or tourist visa is not a substitute for Hajj permission.
@@ -204,6 +219,12 @@ For consumer advice and referral to Trading Standards in England and Wales, use 
 If the bank rejects your claim, ask for its reasons in writing and use its formal complaints process. The [Financial Ombudsman Service](https://www.financial-ombudsman.org.uk/consumers/how-to-complain) explains when an eligible unresolved complaint can be referred and the deadlines. Keep track of all refunds and claims; you cannot recover the same loss twice. A confiscation order against an offender does not automatically mean every victim will receive full compensation.
 
 Do not pay an unsolicited 'recovery agent' an advance fee to release your refund. If a passport is missing or you are stranded abroad, address personal safety and consular assistance separately from the money claim.
+
+---
+
+## Your next action
+
+**[Verify your operator on the CAA ATOL checker →](https://www.caa.co.uk/atol-protection/check-an-atol/search-atol-holders/)** — Before paying any Umrah package, search the exact legal name on the official register. If the name doesn't match, stop.
 
 6. Frequently asked questions
 

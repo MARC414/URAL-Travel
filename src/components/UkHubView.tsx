@@ -19,9 +19,17 @@ import UkPartnerStrip from "./UkPartnerStrip";
  * leaving Bangladesh, not a UK reader. The China/Japan guide for UK Muslim
  * travellers is also excluded: it is a destination guide whose own hub covers it,
  * not a UK-market planning page.
+ *
+ * Explicit allow-list for guides that don't contain "uk" or "united-kingdom" in
+ * their slug but are UK-audience guides (e.g., halal-london-city-guide).
  */
+const UK_HUB_ALLOWLIST = new Set([
+  "halal-london-city-guide",
+]);
+
 export function isUkHubPost(slug: string): boolean {
   if (!slug || slug.includes("bangladesh-guide") || slug.includes("uk-muslim-travellers")) return false;
+  if (UK_HUB_ALLOWLIST.has(slug)) return true;
   return slug.split("-").includes("uk") || slug.includes("united-kingdom");
 }
 
