@@ -108,7 +108,6 @@ import { sortBlogsNewestFirst } from "../src/utils/blogOrdering";
 import { SITE_SEARCH_ALIASES } from "../src/data/siteSearchAliases";
 import { NAVIGATION_RECORDS } from "../src/data/navigation";
 import { buildNavigation } from "../src/utils/navigation";
-import { HAJJ_UMRAH_FAQS } from "../src/hooks/useSeoMeta";
 import { StaticSiteNavigation } from "../src/components/StaticSiteNavigation";
 import BangladeshHubView from "../src/components/BangladeshHubView";
 import UkHubView from "../src/components/UkHubView";
