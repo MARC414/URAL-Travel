@@ -349,7 +349,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
       {/* =====================================================================
           Cross-link Banner: UK Residents → Plan from the UK
       ===================================================================== */}
-      <section aria-label="UK resident cross-link" className="w-screen relative left-1/2 -translate-x-1/2 bg-emerald-50 border-b border-emerald-200 py-4">
+      <section aria-label="UK resident cross-link" className="w-screen relative left-1/2 -translate-x-1/2 -mt-10 sm:-mt-12 bg-emerald-50 border-b border-emerald-200 py-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-sm font-medium text-emerald-900">
             {isBn
