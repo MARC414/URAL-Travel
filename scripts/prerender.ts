@@ -111,6 +111,7 @@ import { buildNavigation } from "../src/utils/navigation";
 import { StaticSiteNavigation } from "../src/components/StaticSiteNavigation";
 import BangladeshHubView from "../src/components/BangladeshHubView";
 import UkHubView from "../src/components/UkHubView";
+import { UkUmrahLandingPage } from "../src/components/UkUmrahLandingPage";
 import { getDepartureHub } from "../src/data/departureHubs";
 import { departureHubCollectionSchema } from "../src/utils/departureHubSchema";
 import type { SiteSearchEntry, SiteSearchKind } from "../src/utils/siteSearch";
@@ -160,6 +161,7 @@ import { KlookHotelSpotlight } from "../src/components/KlookHotelSpotlight";
 import { HomeGuideNavigation } from "../src/components/HomeGuideNavigation";
 import {
   HAJJ_UMRAH_FAQS,
+  UK_UMRAH_FAQS,
   generateFAQSchema,
   getFaqSchemaForPage,
   getPreDepartureFaqSchema,
@@ -1924,7 +1926,36 @@ function buildAllRoutes(): PrerenderRoute[] {
     `,
   });
 
-  // 2b. Banking & Forex Hub (/banking)
+  // 2b. UK Umrah & Hajj Page (/uk/umrah) — English only
+  const ukUmrahFaq = stripContext(
+    generateFAQSchema(UK_UMRAH_FAQS, {
+      url: `${BASE_URL}/uk/umrah`,
+      name: "Umrah & Hajj from the UK: GBP Costs, ATOL Checks & Visa Routes (2026)",
+    })
+  );
+  ukUmrahFaq["@id"] = `${BASE_URL}/uk/umrah#faq`;
+  ukUmrahFaq["mainEntityOfPage"] = { "@id": `${BASE_URL}/uk/umrah#webpage` };
+  ukUmrahFaq["inLanguage"] = "en-GB";
+
+  routes.push({
+    routePath: "/uk/umrah",
+    canonicalUrl: `${BASE_URL}/uk/umrah`,
+    title: "Umrah & Hajj from the UK: GBP Costs, ATOL & Visa Routes (2026) | URAL",
+    description:
+      "Plan Umrah from the UK with GBP cost bands, ATOL operator verification, UK departure airports (LHR/MAN/BHX), ETA/e-visa/waiver routes, MenACWY vaccine, and 6 UK blog playbook links.",
+    imageUrl: defaultOgImage,
+    lcpImageUrl: `/assets/images/umrah_makkah_haram_guide_1790430007679-1200.webp`,
+    lcpImageSizes: "100vw",
+    breadcrumbs: [
+      { name: "Home", url: `${BASE_URL}/` },
+      { name: "United Kingdom Travel Hub", url: `${BASE_URL}/uk` },
+      { name: "Umrah & Hajj from UK", url: `${BASE_URL}/uk/umrah` },
+    ],
+    extraGraphNodes: [ukUmrahFaq],
+    bodyHtml: renderToStaticMarkup(React.createElement(UkUmrahLandingPage, { onNavigate: () => {}, coverImage: "/assets/images/umrah_makkah_haram_guide_1790430007679-1200.webp" })),
+  });
+
+  // 2c. Banking & Forex Hub (/banking)
   const bankingFaq = stripContext(
     generateFAQSchema(
       BANKING_HUB_FAQS.map((faq) => ({

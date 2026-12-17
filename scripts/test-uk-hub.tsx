@@ -34,6 +34,7 @@ const UK_HUB_SLUGS = [
   "ramadan-umrah-2027-uk-dates-fares-last-ten-nights",
   "uk-passport-umrah-visa-eta-evisa-waiver-step-by-step",
   "uk-hajj-umrah-fraud-guide",
+  "uk-to-dhaka-flights-diaspora-fare-sanity-gbp",
   "uk-to-saudi-flights-umrah-direct-or-connecting",
   "uk-umrah-packages-atol-operator-checks",
   "umrah-hajj-guide-united-kingdom-2026",

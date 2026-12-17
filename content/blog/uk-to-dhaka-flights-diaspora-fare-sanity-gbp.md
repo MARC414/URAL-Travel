@@ -6,8 +6,8 @@ title: "UK to Dhaka Flights (2026): Diaspora Fare Reality, Multi-City vs Roundtr
 titleBn: "যুক্তরাজ্য থেকে ঢাকা ফ্লাইট (২০২৬): অভিবাসী ভাড়া, মাল্টি-সিটি বনাম রাউন্ডট্রিপ, লাগেজ ও জমজম"
 summary: "Checked 14 November 2026: direct UK→Dhaka flights run from Heathrow (Biman, Virgin) and Manchester (Biman seasonal); no Birmingham direct. GBP fares are seasonal — cheapest return £489 with one stop, £749 non-stop on 14 Nov 2026. Multi-city (UK→JED→DAC) often beats roundtrip for Umrah-return legs. Baggage policies differ: Biman 30 kg + 5 L Zamzam on some fares; others charge separately. London agent quotes can exceed direct booking by £100–£200 — compare before you pay."
 summaryBn: "১৪ নভেম্বর ২০২৬-এ যাচাই করা: সরাসরি যুক্তরাজ্য→ঢাকা ফ্লাইট হিথরো থেকে (বিমান, ভার্জিন) এবং ম্যানচেস্টার থেকে (বিমান মৌসুমানুসারী); বার্মিংহাম থেকে সরাসরি নেই। জিবিপি ভাড়া মৌসুমানুসারী — ১৪ নভেম্বর ২০২৬-এ সবচেয়ে কম রিটার্ন £৪৮৯ (এক স্টপ), £৭৪৯ নন-স্টপ। মাল্টি-সিটি (যুক্তরাজ্য→জেদ্দা→ঢাকা) প্রায়শই ওমরাহ-ফেরার পাদে রাউন্ডট্রিপের চেয়ে ভালো দাম দেয়। লাগেজ নীতি আলাদা: বিমানে কিছু ভাড়ায় ৩০ কেজি + ৫ লিটার জমজম, অন্যদের আলাদা চার্জ। লন্ডনের এজেন্টের কোটেশন সরাসরি বুকিং থেকে £১০০–২০০ বেশি হতে পারে — টাকা দেওয়ার আগে মিলিয়ে দেখুন।"
-category: Flights & Routes
-categoryBn: ফ্লাইট ও রুট
+category: Cheap Flight Tips
+categoryBn: এয়ারলাইন্স ও লাগেজ
 journeyStage: travel
 author: Farhan Momen (Founder & Travel Editor)
 authorBn: ফারহান মোমেন (ফাউন্ডার ও ট্রাভেল এডিটর)

@@ -300,6 +300,7 @@ export const OFFICIAL_ORGANISATIONS: readonly OfficialOrganisation[] = [
   org("gb-travelhealthpro", "TravelHealthPro (UK National Travel Health Network and Centre)", "TravelHealthPro (যুক্তরাজ্যের ন্যাশনাল ট্রাভেল হেলথ নেটওয়ার্ক অ্যান্ড সেন্টার)", "government", "GB", "health", ["travelhealthpro.org.uk"]),
   org("gb-city-police", "City of London Police (UK national lead force for fraud)", "সিটি অব লন্ডন পুলিশ (যুক্তরাজ্যে প্রতারণা তদন্তের জাতীয় প্রধান বাহিনী)", "government", "GB", "consumer", ["cityoflondon.police.uk"]),
   org("gb-british-airways", "British Airways", "ব্রিটিশ এয়ারওয়েজ", "operator", "GB", "airlines", ["britishairways.com"]),
+  org("gb-virgin-atlantic", "Virgin Atlantic", "ভার্জিন আটলান্টিক", "operator", "GB", "airlines", ["virginatlantic.com"]),
   org("gb-tfl", "Transport for London (TfL)", "Transport for London (TfL)", "government", "GB", "transport", ["tfl.gov.uk"]),
   org("gb-cbh", "Council of British Hajjis (CBHUK)", "কাউন্সিল অব ব্রিটিশ হাজিস (CBHUK)", "community", "GB", "pilgrimage", ["cbhuk.org"]),
   // European Union and member states
@@ -318,6 +319,7 @@ export const OFFICIAL_ORGANISATIONS: readonly OfficialOrganisation[] = [
   org("us-mta", "MTA (New York)", "MTA (নিউ ইয়র্ক)", "operator", "US", "transport", ["new.mta.info"]),
   // International organisations
   org("intl-icao", "International Civil Aviation Organization (ICAO)", "আন্তর্জাতিক বেসামরিক বিমান চলাচল সংস্থা (ICAO)", "international", "INTL", "aviation", ["icao.int"]),
+  org("intl-iata", "International Air Transport Association (IATA)", "আন্তর্জাতিক এয়ার ট্রান্সপোর্ট অ্যাসোসিয়েশন (IATA)", "international", "INTL", "aviation", ["iatatravelcentre.com"]),
   org("intl-who", "World Health Organization (WHO)", "বিশ্ব স্বাস্থ্য সংস্থা (WHO)", "international", "INTL", "health", ["who.int"]),
   // Japan
   org("jp-japan-guide", "Japan National Tourism Organization (JNTO)", "জাপান ন্যাশনাল ট্যুরিজম অর্গানাইজেশন (JNTO)", "government", "JP", "tourism", ["jnto.go.jp", "japan.travel"]),

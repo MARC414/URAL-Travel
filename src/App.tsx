@@ -103,6 +103,7 @@ import {
   useSeoMeta,
   generateFAQSchema,
   HAJJ_UMRAH_FAQS,
+  UK_UMRAH_FAQS,
   buildFaqSchema,
   getFaqSchemaForPage,
   getPreDepartureFaqSchema,
@@ -182,6 +183,9 @@ const TopBarSiteSearch = React.lazy(() =>
 
 const UmrahLandingPage = React.lazy(() =>
   import("./components/UmrahLandingPage").then((m) => ({ default: m.UmrahLandingPage }))
+);
+const UkUmrahLandingPage = React.lazy(() =>
+  import("./components/UkUmrahLandingPage").then((m) => ({ default: m.UkUmrahLandingPage }))
 );
 const BankingHubLandingPage = React.lazy(() =>
   import("./components/BankingHubLandingPage").then((m) => ({ default: m.BankingHubLandingPage }))
@@ -489,7 +493,7 @@ const japanDestImg = "/assets/images/destination_japan_fuji-1200.webp";
 const chinaDestImg = "/assets/images/hotel_guide_guest_room_20261101-1200.webp";
 const blogHeroBannerImg = "/assets/images/blog_editorial_hero_banner_1790429994056-1200.webp";
 const umrahMakkahImg = "/assets/images/umrah_makkah_haram_guide_1790430007679-1200.webp";
-type SectionType = "uk" | "bangladesh" | "home" | "flights" | "hotels" | "visa" | "visaFree" | "destinations" | "experiences" | "attractions" | "umrah" | "banking" | "kkdayHotels" | "costs" | "tools" | "blog" | "contact" | "sitemap" | "preDeparture" | "resources" | "glossary" | "privacy" | "about" | "partners" | "visaAssistance" | "notFound";
+type SectionType = "uk" | "ukUmrah" | "bangladesh" | "home" | "flights" | "hotels" | "visa" | "visaFree" | "destinations" | "experiences" | "attractions" | "umrah" | "banking" | "kkdayHotels" | "costs" | "tools" | "blog" | "contact" | "sitemap" | "preDeparture" | "resources" | "glossary" | "privacy" | "about" | "partners" | "visaAssistance" | "notFound";
 
 function getCountryIata(country: string): string {
   const c = country.toLowerCase();
@@ -1198,6 +1202,9 @@ export default function App() {
 
     if (!root) {
       section = "home";
+      isLanding = true;
+    } else if (root === "uk" && subSegment === "umrah" && segs.length === 2) {
+      section = "ukUmrah";
       isLanding = true;
     } else if (root === "uk" && segs.length === 1) {
       section = "uk";
@@ -2120,6 +2127,25 @@ export default function App() {
       { name: "Home", url: siteUrl("/", lang) },
       { name: "Umrah & Hajj Hub", url: umrahUrl }
     ];
+  } else if (section === "ukUmrah") {
+    // /uk/umrah is English-only (the /uk hub has no /bn twin), so its meta and
+    // FAQPage markup stay English even on a /bn-locale visit.
+    const ukUmrahUrl = siteUrl("/uk/umrah", "en");
+    seoTitle = "Umrah & Hajj from the UK: GBP Costs, Flights & ATOL | URAL";
+    seoDescription = "Plan Umrah & Hajj from London, Manchester or Birmingham: UK-to-Saudi e-visa routes for British passports, dated non-stop fares in GBP, Makkah–Madinah hotel zones, and how to verify an ATOL-licensed operator.";
+    const ukUmrahFaqNode = generateFAQSchema(UK_UMRAH_FAQS, {
+      url: ukUmrahUrl,
+      name: "Umrah & Hajj Planning Hub from the United Kingdom (2026)",
+    }) as unknown as Record<string, unknown>;
+    ukUmrahFaqNode["@id"] = `${ukUmrahUrl}#faq`;
+    ukUmrahFaqNode["mainEntityOfPage"] = { "@id": `${ukUmrahUrl}#webpage` };
+    ukUmrahFaqNode["inLanguage"] = "en";
+    seoSchema = ukUmrahFaqNode;
+    seoBreadcrumbs = [
+      { name: "Home", url: siteUrl("/", "en") },
+      { name: "UK Travel", url: siteUrl("/uk", "en") },
+      { name: "Umrah & Hajj from the UK", url: ukUmrahUrl }
+    ];
   } else if (section === "banking") {
     const bankingUrl = siteUrl("/banking", lang);
     seoTitle = isBn
@@ -2246,6 +2272,7 @@ export default function App() {
     if (section === "experiences") return parameterId ? `/experiences/${parameterId}` : "/experiences";
     if (section === "attractions") return isLanding ? "/attractions" : `/attractions/${parameterId}`;
     if (section === "umrah") return "/umrah";
+    if (section === "ukUmrah") return "/uk/umrah";
     if (section === "banking") return "/banking";
     if (section === "kkdayHotels") return "/kkday-hotels";
     if (section === "visaFree") return "/visa-free-countries";
@@ -3525,6 +3552,15 @@ export default function App() {
           <UmrahLandingPage
             lang={lang}
             localizedHajjFaqs={localizedHajjFaqs}
+            onNavigate={navigateTo}
+            coverImage={umrahMakkahImg}
+          />
+        </React.Suspense>
+      )}
+
+      {section === "ukUmrah" && (
+        <React.Suspense fallback={null}>
+          <UkUmrahLandingPage
             onNavigate={navigateTo}
             coverImage={umrahMakkahImg}
           />
