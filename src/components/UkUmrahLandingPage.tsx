@@ -845,7 +845,7 @@ export const UkUmrahLandingPage: React.FC<UkUmrahLandingPageProps> = ({
       ===================================================================== */}
       <section className="space-y-4">
         <h2 className="ural-section-title font-serif text-xl sm:text-2xl font-bold text-slate-900">
-          Essential Travel &amp; Umrah Guides for UK Flyers
+          Featured Travel Guides &middot; Verified Playbooks for UK Travelers (2026)
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {[
