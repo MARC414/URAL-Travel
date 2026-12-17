@@ -347,6 +347,27 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
       </section>
 
       {/* =====================================================================
+          Cross-link Banner: UK Residents → Plan from the UK
+      ===================================================================== */}
+      <section aria-label="UK resident cross-link" className="w-screen relative left-1/2 -translate-x-1/2 bg-emerald-50 border-b border-emerald-200 py-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <p className="text-sm font-medium text-emerald-900">
+            {isBn
+              ? "যুক্তরাজ্যে বসবাস করছেন? "
+              : "Living in the UK? "}
+            <a
+              href="/uk/umrah"
+              className="font-bold text-emerald-700 underline hover:text-emerald-900 transition-colors"
+            >
+              {isBn
+                ? "UK থেকেও ওমরাহ পরিকল্পনা করুন →"
+                : "Plan from the UK →"}
+            </a>
+          </p>
+        </div>
+      </section>
+
+      {/* =====================================================================
           2. H2: UMRAH COST FROM BANGLADESH 2026 — INTERACTIVE COST CALCULATOR
       ===================================================================== */}
       <UmrahBudgetCalculator isBn={isBn} />

@@ -93,6 +93,60 @@ export const HAJJ_UMRAH_FAQS: FAQItem[] = [
 ];
 
 /**
+ * FAQ content for Umrah & Hajj from the United Kingdom. English-only (the /uk
+ * hub has no /bn twin). Every figure below is drawn from URAL's published UK
+ * guides so the numbers stay dated and sourced: flights from
+ * uk-to-saudi-flights-umrah-direct-or-connecting (checked 14 Nov 2026, KAYAK),
+ * visa routes from uk-passport-umrah-visa-eta-evisa-waiver-step-by-step
+ * (FCDO entry requirements, checked 14 Nov 2026), and ATOL/payment protection
+ * from uk-umrah-packages-atol-operator-checks (12 Nov 2026) and
+ * uk-hajj-umrah-fraud-guide (26 Nov 2026). Emit as FAQPage markup only where
+ * the matching Q&A is visibly rendered.
+ */
+export const UK_UMRAH_FAQS: FAQItem[] = [
+  {
+    question: "What visa do UK passport holders need for Umrah in 2026?",
+    answer:
+      "British citizens use a Saudi electronic visa rather than a physical sticker visa. There are three routes, all checked against the FCDO entry-requirements page on 14 November 2026: (1) an ETA from ksavisa.sa, valid 730 days and multi-entry with up to 180 days total and no insurance; (2) the e-visa from visa.visitsaudi.com, valid 365 days and multi-entry with up to 90 days total, which carries travel insurance to SAR 100,000 and can sometimes be issued on arrival; and (3) the single-entry e-visa waiver from visa.mofa.gov.sa, up to 180 days, with no insurance, applied for 48 hours to 90 days before flying. Shared conditions for all routes: a passport valid for at least 6 months after arrival and a MenACWY vaccination certificate issued at least 10 days before entry. Approval and entry are not guaranteed, and Fard Hajj needs a separate, non-extendable visa booked through Nusuk only.",
+  },
+  {
+    question: "How much do UK-to-Saudi flights cost for Umrah?",
+    answer:
+      "Fares checked on 14 November 2026 from KAYAK UK route pages (economy, one adult, before baggage): from London Heathrow (LHR) to Jeddah (JED) non-stop, operated by Saudia and British Airways (about 6h 05m), the typical non-stop return was £642–£949 with all-returns as low as £462–£624. From Manchester (MAN) to Jeddah, non-stop on Saudia only (about 6h 27m), the typical non-stop return was £631–£936 with all-returns £553–£824. Birmingham (BHX) has no non-stop to Jeddah — connections via Istanbul, Cairo or Doha (about 10h 36m via Cairo) ran £460–£667. There is no UK non-stop to Madinah (MED); the cheapest return from London to MED was £387 with one stop, and all-returns ran £494–£687. These are dated reference fares, not live quotes — compare before you book.",
+  },
+  {
+    question: "Which UK airports fly non-stop to Makkah and Madinah?",
+    answer:
+      "For Jeddah (JED, the closest airport to Makkah), two UK airports offer non-stop service: London Heathrow (LHR) and Manchester (MAN), both on Saudia, with British Airways also operating the Heathrow route. Birmingham does not have a non-stop to Jeddah. For Madinah (MED) there is no UK non-stop at all, so itineraries that end the trip in Madinah use a one- or two-stop flight — which is the point of an open-jaw (JED out, MED return) route that avoids the long return road transfer to Jeddah. Confirm live schedules with the carrier before booking, because routes and non-stop status can change seasonally.",
+  },
+  {
+    question: "Do I need an ATOL certificate when I book a UK Umrah package?",
+    answer:
+      "ATOL (Air Travel Organisers' Licensing) is insolvency protection run by the CAA for packages that include a flight — it is not travel insurance. Since 1973, and with 1,674 businesses licensed as of April 2026, it is a genuine safety marker for a flight-inclusive Umrah deal. Before paying, run three checks: confirm the operator's ATOL number resolves on the CAA checker at caa.co.uk (atol.org), confirm the ATOL certificate arrives with your payment, and confirm the operator is not on the CAA's 'websites to avoid' list. ATOL protects against operator insolvency; it does not cover the operator's service failures or cancellations caused by external events, so read the fine print on what is and is not covered.",
+  },
+  {
+    question: "How is my payment protected if a UK travel operator fails?",
+    answer:
+      "If you pay by debit or credit card, two UK protections sit on top of ATOL. First, Section 75 of the Consumer Credit Act makes the card issuer jointly liable for a qualifying purchase over £100 and up to £30,000 — the threshold is the full purchase price, not just the deposit. Second, the Payment Systems Regulator's APP-reimbursement protection (for Authorised Push Payment fraud) can recover up to £85,000 per claim, applies to eligible payments from 7 October 2024, requires the transaction to be at most £100 over the reimbursable limit, and must be reported within 13 months. If an operator asks you to transfer money by APP, get that advice wrong and you can lose the whole amount — verify before you send it.",
+  },
+  {
+    question: "What vaccination is required for Umrah from the UK?",
+    answer:
+      "Saudi Arabia requires a quadrivalent meningococcal (MenACWY / ACWY-135) vaccination certificate for Umrah travellers, issued at least 10 days before arrival, per the Saudi Ministry of Health regulations. Arrange it through your GP or a travel clinic well before your flight; the certificate is checked on entry. It is separate from the usual UK travel-health advice. If you travel in Hajj season, the Saudi authority also restricts non-Hajj visitors from flying into Jeddah, Madinah or Tabuk and may require a Hajj visa to board — so check your dates against the Hajj calendar, and note the FCDO currently advises against all but essential travel to Saudi Arabia (checked 14 November 2026).",
+  },
+  {
+    question: "How do I book my Umrah slot and the Madinah Rawdah permit?",
+    answer:
+      "Book the Umrah slot and, for Madinah, the free Al-Rawdah Al-Sharifiyah appointment permit through the official Nusuk app and portal at haj.gov.sa. Slots are dynamic with no fixed weekly release day, so check availability in advance for your target dates. For the 1448H season the final visa-issuance date is 9 March 2027, the final entry date is 23 March 2027 and the final departure date is 7 April 2027. An Umrah, stopover or visit visa does not permit Fard Hajj; Hajj needs its own non-extendable visa arranged through Nusuk, and attempting Hajj without a permit carries fines of up to SAR 20,000 and, for deported overstayers, a 10-year re-entry ban.",
+  },
+  {
+    question: "What travel advisories affect Umrah from the UK right now?",
+    answer:
+      "The FCDO advisory, checked on 14 November 2026, is against all travel within 10 km of the Saudi–Yemen border and against all but essential travel to the rest of Saudi Arabia; travelling against this advice may void your travel insurance. King Khalid International Airport (Riyadh) was struck by a missile on 10 October 2026 and airports are described as continuing to be targeted, so plan Jeddah or Madinah departures and avoid unnecessary transfers through Riyadh. If you lose your passport abroad, the UK Emergency Travel Document costs £125. Re-check the live FCDO advice and your insurer's war-exclusion wording before departure.",
+  },
+];
+
+/**
  * Generates a ready-to-inject Schema.org FAQPage JSON-LD object specifically for
  * Hajj and Umrah preparation pages and guides from Bangladesh.
  */

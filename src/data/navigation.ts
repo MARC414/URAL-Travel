@@ -19,6 +19,9 @@ export const NAVIGATION_RECORDS: readonly NavigationRecord[] = [
   link("hotels", "/hotels", "Hotels", "হোটেল"),
   link("visas", "/visa", "Visa Guides", "ভিসা গাইড"),
   link("umrah", "/umrah", "Umrah & Hajj", "উমরাহ ও হজ"),
+  // The UK market page is English-only by design (the /uk hub has no /bn twin),
+  // so the panel shows it in both locales pointing at the same EN URL.
+  link("uk-umrah", "/uk/umrah", "Umrah & Hajj from UK", "ইউকে থেকে উমরাহ ও হজ", [member("umrah", "plan-from-the-uk", 0)]),
   link("tools", "/blog", "Guides & Tools", "গাইড ও টুলস"),
   link("saudi-planning", "/umrah", "Saudi Arabia — Umrah & Hajj", "সৌদি আরব — উমরাহ ও হজ", [member("destinations", "middle-east", 0)], paired("Makkah, Madinah, Nusuk & BDT costs", "মক্কা, মদিনা, নুসুক ও টাকায় খরচ")),
   link("saudi-entry", "/visa/saudi-arabia-visa", "Saudi Arabia visa guide", "সৌদি আরব ভিসা গাইড", [member("destinations", "middle-east", 1)], paired("Umrah, visit & stopover routes", "উমরাহ, ভিজিট ও স্টপওভার রুট")),
@@ -77,5 +80,8 @@ export const NAVIGATION_LAYOUT = {
     activities: { title: paired("Things to do on your trip", "ভ্রমণে কী কী করবেন"), description: paired("Activities, city experiences and individual attraction guides.", "অ্যাক্টিভিটি, শহর ভ্রমণ ও দর্শনীয় স্থানের গাইড।"), all: paired("All activities & passes", "সব অ্যাক্টিভিটি ও পাস"), groups: [["regions", paired("Browse by region", "অঞ্চল ধরে দেখুন")], ["cities", paired("City shortcuts", "শহর ধরে দেখুন")], ["understand", paired("Understand before booking", "বুকিংয়ের আগে জেনে নিন")]] },
     visas: { title: paired("Visa rules & application guides", "ভিসার নিয়ম ও আবেদনের গাইড"), description: paired("Check entry requirements before you book.", "বুকিংয়ের আগে প্রবেশের শর্ত যাচাই করুন।"), all: paired("All visa guides", "সব ভিসা গাইড"), groups: [["asia", paired("Asia", "এশিয়া")], ["middle-east", paired("Middle East", "মধ্যপ্রাচ্য")], ["prepare", paired("Prepare & get help", "প্রস্তুতি ও সহায়তা")]] },
     tools: { title: paired("Plan with the right guide or tool", "গাইড ও টুলস দিয়ে পরিকল্পনা করুন"), description: paired("Read, calculate and prepare for your journey.", "পড়ুন, হিসাব করুন ও যাত্রার প্রস্তুতি নিন।"), all: paired("All planning tools", "সব প্ল্যানিং টুলস"), allPath: "/tools", groups: [["read", paired("Read & plan", "পড়ুন ও পরিকল্পনা করুন")], ["tools", paired("Tools", "টুলস")], ["prepare", paired("Prepare & resolve", "প্রস্তুতি ও সমস্যার সমাধান")]] },
+    // The parent link stays the Bangladesh page; the panel adds the one other
+    // market page so each menu entry points at a distinct page.
+    umrah: { title: paired("Umrah & Hajj by departure market", "প্রস্থানস্থান অনুযায়ী উমরাহ ও হজ"), description: paired("The main guide plans from Bangladesh; open the panel for the UK market page.", "মূল গাইডটি বাংলাদেশ থেকে পরিকল্পনা করে; ইউকে মার্কেট পেজের জন্য প্যানেল খুলুন।"), all: paired("Umrah & Hajj from Bangladesh", "বাংলাদেশ থেকে উমরাহ ও হজ"), groups: [["plan-from-the-uk", paired("", "")]] },
   },
 } as const;

@@ -125,14 +125,54 @@ export function SiteHeader({ lang, currentPath, model, getHref, onNavigate, onLa
         ))}</nav>
         <button type="button" id="btn-signup-cta" className="ural-email-cta ural-desktop-email" onClick={emailUpdates} aria-controls="sitewide-subscription">{translations[lang].signUpCta}</button>
         <div className="ural-mobile-actions"><button type="button" id="mobile-site-search" className="ural-header-icon" aria-label={isBn ? "গাইড খুঁজুন" : "Search guides"} aria-haspopup="dialog" onClick={event => requestSearch(event.currentTarget)}><Search size={20} aria-hidden="true" /></button><button type="button" id="mobile-menu-burger" ref={burgerRef} className="ural-header-icon" onClick={openDrawer} aria-label={isBn ? "নেভিগেশন মেনু খুলুন" : "Open navigation menu"} aria-expanded={drawerOpen} aria-controls="mobile-intent-drawer"><Menu size={22} aria-hidden="true" /></button></div>
-        {Object.values(model.menus).map(menu => <section key={menu.id} id={`nav-${menu.id}-panel`} className="ural-mega-panel" role="region" aria-labelledby={`nav-${menu.id}-title`} hidden={openMenu !== menu.id}><div className="ural-mega-surface"><div className="ural-mega-head"><div><h2 id={`nav-${menu.id}-title`}>{menu.title}</h2><p>{menu.description}</p></div><a className="ural-menu-all" href={getHref(menu.parent.path)} onClick={event => follow(event, menu.parent.path)}>{menu.allLabel}<ArrowRight size={15} aria-hidden="true" /></a></div><div className={`ural-mega-columns ${menu.id === "destinations" ? "ural-mega-columns-four" : ""}`}>{groups(menu)}</div></div></section>)}
+        {Object.values(model.menus).map(menu => menu.id === "umrah" ? (
+          // Compact vertical panel: the two market pages stacked, no head block
+          // and no "see everything" arrow. Sized to its content via the -compact
+          // surface, so it does not stretch to the full-width mega surface.
+          <section key={menu.id} id={`nav-${menu.id}-panel`} className="ural-mega-panel ural-mega-panel-compact" role="region" aria-label={isBn ? "উমরাহ ও হজ" : "Umrah & Hajj"} hidden={openMenu !== menu.id}>
+            <div className="ural-mega-surface ural-mega-surface-compact ural-mega-compact-links">
+              <a href={getHref(menu.parent.path)} data-navigation-path={menu.parent.path} onClick={event => follow(event, menu.parent.path)} aria-current={isNavigationPathCurrent(menu.parent.path, currentPath) ? "page" : undefined} className="ural-navigation-link ural-mega-compact-link">
+                <span className="ural-navigation-title">{menu.allLabel}</span>
+              </a>
+              {menu.groups.flatMap(group => group.items).map(item => (
+                <a key={item.id} href={getHref(item.path)} data-navigation-path={item.path} onClick={event => follow(event, item.path)} aria-current={isNavigationPathCurrent(item.path, currentPath) ? "page" : undefined} className="ural-navigation-link ural-mega-compact-link">
+                  <span className="ural-navigation-title">{item.label}</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        ) : (
+          <section key={menu.id} id={`nav-${menu.id}-panel`} className="ural-mega-panel" role="region" aria-labelledby={`nav-${menu.id}-title`} hidden={openMenu !== menu.id}><div className="ural-mega-surface"><div className="ural-mega-head"><div><h2 id={`nav-${menu.id}-title`}>{menu.title}</h2><p>{menu.description}</p></div><a className="ural-menu-all" href={getHref(menu.parent.path)} onClick={event => follow(event, menu.parent.path)}>{menu.allLabel}<ArrowRight size={15} aria-hidden="true" /></a></div><div className={`ural-mega-columns ${menu.id === "destinations" ? "ural-mega-columns-four" : ""}`}>{groups(menu)}</div></div></section>
+        ))}
       </div></header>
       {drawerVisible && typeof document !== "undefined" && createPortal(
         <div className="ural-drawer-overlay" data-ural-overlay="navigation" onClick={event => { if (event.target === event.currentTarget) closeDrawer(); }}>
           <div id="mobile-intent-drawer" ref={drawerRef} className="ural-drawer" role="dialog" aria-modal="true" aria-label={isBn ? "নেভিগেশন মেনু" : "Navigation menu"} tabIndex={-1}>
             <div className="ural-drawer-top"><img src="/assets/brand/svg/ural-wordmark-v1.svg" alt="URAL" width="90" height="32" /><div className="ural-drawer-controls">{language}<button type="button" id="mobile-menu-close" ref={closeRef} className="ural-header-icon" onClick={() => closeDrawer()} aria-label={isBn ? "মেনু বন্ধ করুন" : "Close navigation menu"}><X size={22} aria-hidden="true" /></button></div></div>
             <div className="ural-drawer-content"><nav className="ural-drawer-trust" aria-label={isBn ? "URAL সম্পর্কে" : "About URAL"}>{model.utility.map(item => anchor(item, "ural-utility-link"))}</nav>
-              <nav aria-label={isBn ? "মোবাইল প্রধান নেভিগেশন" : "Mobile primary navigation"}>{model.primary.map(item => item.menu ? <div className="ural-drawer-section" key={item.id}><button type="button" id={`mobile-${item.menu}-toggle`} className="ural-drawer-toggle" aria-expanded={drawerGroup === item.menu} aria-controls={`mobile-${item.menu}-group`} onClick={() => setDrawerGroup(current => current === item.menu ? null : item.menu!)}>{item.label}<ChevronDown size={16} aria-hidden="true" /></button><div id={`mobile-${item.menu}-group`} hidden={drawerGroup !== item.menu}><a className="ural-menu-all" href={getHref(model.menus[item.menu!].parent.path)} onClick={event => follow(event, model.menus[item.menu!].parent.path)}>{model.menus[item.menu!].allLabel}<ArrowRight size={15} aria-hidden="true" /></a>{groups(model.menus[item.menu!], true)}</div></div> : <a key={item.id} className="ural-drawer-direct" href={getHref(item.path)} onClick={event => follow(event, item.path)} aria-current={isNavigationPathCurrent(item.path, currentPath) ? "page" : undefined}>{item.label}<ArrowRight size={16} aria-hidden="true" /></a>)}</nav>
+              <nav aria-label={isBn ? "মোবাইল প্রধান নেভিগেশন" : "Mobile primary navigation"}>{model.primary.map(item => item.menu ? (
+                item.menu === "umrah" ? (
+                  // Umrah drawer: the two market pages as plain links, matching the
+                  // compact desktop panel — no "see everything" arrow, no empty group heading.
+                  <div className="ural-drawer-section" key={item.id}>
+                    <button type="button" id="mobile-umrah-toggle" className="ural-drawer-toggle" aria-expanded={drawerGroup === "umrah"} aria-controls="mobile-umrah-group" onClick={() => setDrawerGroup(current => current === "umrah" ? null : "umrah")}>{item.label}<ChevronDown size={16} aria-hidden="true" /></button>
+                    <div id="mobile-umrah-group" hidden={drawerGroup !== "umrah"}>
+                      <a className="ural-drawer-direct" href={getHref(model.menus.umrah.parent.path)} onClick={event => follow(event, model.menus.umrah.parent.path)} aria-current={isNavigationPathCurrent(model.menus.umrah.parent.path, currentPath) ? "page" : undefined}>{model.menus.umrah.allLabel}<ArrowRight size={16} aria-hidden="true" /></a>
+                      {model.menus.umrah.groups.flatMap(group => group.items).map(sub => (
+                        <a key={sub.id} className="ural-drawer-direct" href={getHref(sub.path)} onClick={event => follow(event, sub.path)} aria-current={isNavigationPathCurrent(sub.path, currentPath) ? "page" : undefined}>{sub.label}<ArrowRight size={16} aria-hidden="true" /></a>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="ural-drawer-section" key={item.id}>
+                    <button type="button" id={`mobile-${item.menu}-toggle`} className="ural-drawer-toggle" aria-expanded={drawerGroup === item.menu} aria-controls={`mobile-${item.menu}-group`} onClick={() => setDrawerGroup(current => current === item.menu ? null : item.menu!)}>{item.label}<ChevronDown size={16} aria-hidden="true" /></button>
+                    <div id={`mobile-${item.menu}-group`} hidden={drawerGroup !== item.menu}>
+                      <a className="ural-menu-all" href={getHref(model.menus[item.menu!].parent.path)} onClick={event => follow(event, model.menus[item.menu!].parent.path)}>{model.menus[item.menu!].allLabel}<ArrowRight size={15} aria-hidden="true" /></a>
+                      {groups(model.menus[item.menu!], true)}
+                    </div>
+                  </div>
+                )
+              ) : <a key={item.id} className="ural-drawer-direct" href={getHref(item.path)} onClick={event => follow(event, item.path)} aria-current={isNavigationPathCurrent(item.path, currentPath) ? "page" : undefined}>{item.label}<ArrowRight size={16} aria-hidden="true" /></a>)}</nav>
             </div><div className="ural-drawer-foot"><div className="ural-header-help"><TopBarWhatsApp lang={lang} /></div><button type="button" id="mobile-email-updates" className="ural-email-cta" onClick={emailUpdates} aria-controls="sitewide-subscription">{translations[lang].signUpCta}</button></div>
           </div>
         </div>, document.body,

@@ -752,6 +752,13 @@ footer ul li a[href] {
 .ural-mega-columns-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .ural-mega-column { padding-inline: 16px; }
 .ural-mega-column + .ural-mega-column { border-left: 1px solid rgb(245 241 232 / 10%); }
+/* Compact single-menu panel (Umrah & Hajj): a narrow vertical link list with no
+   head block and no "see everything" arrow — sized to its content, not the
+   full-width mega surface the other menus use. */
+.ural-mega-panel.ural-mega-panel-compact { width: auto; }
+.ural-mega-surface.ural-mega-surface-compact { min-width: 232px; padding: 10px; }
+.ural-mega-compact-links { display: flex; flex-direction: column; gap: 4px; }
+.ural-mega-compact-link { min-height: 44px; display: flex; align-items: center; }
 .ural-mega-column h3, .ural-drawer-group h3 { font-family: var(--font-sans); font-size: 12px; line-height: 1.6; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--color-brand-gold); margin: 0 8px 12px; }
 .ural-mega-column ul, .ural-drawer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
 .ural-navigation-link { display: block; min-height: 52px; padding: 8px; border-radius: 10px; text-underline-offset: 3px; }

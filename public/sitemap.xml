@@ -36,6 +36,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/umrah" />
   </url>
   <url>
+    <loc>https://uraltravel.co.uk/uk/umrah</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/uk/umrah" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/uk/umrah" />
+  </url>
+  <url>
     <loc>https://uraltravel.co.uk/banking</loc>
     <lastmod>2026-10-19T09:00:00+06:00</lastmod>
     <changefreq>monthly</changefreq>

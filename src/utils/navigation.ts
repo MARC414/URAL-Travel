@@ -2,7 +2,7 @@ import type { Language } from "../translations";
 import { NAVIGATION_LAYOUT } from "../data/navigation";
 import { SITE_ORIGIN, hasBengaliCounterpart, toEnglishBasePath } from "./localeRoutes";
 
-export type NavigationMenuId = "destinations" | "activities" | "visas" | "tools";
+export type NavigationMenuId = "destinations" | "activities" | "visas" | "tools" | "umrah";
 export type NavigationMembership = { menu: NavigationMenuId; group: string; order: number };
 export interface NavigationRecord {
   id: string;
@@ -124,6 +124,7 @@ export function activeNavigationMenu(path: string): NavigationMenuId | null {
   if (base === "/experiences" || base.startsWith("/experiences/") || base === "/attractions" || base.startsWith("/attractions/")) return "activities";
   if (base === "/visa" || base.startsWith("/visa/") || base === "/visa-free-countries" || base === "/visa-assistance") return "visas";
   if (["/tools", "/blog", "/costs", "/banking", "/pre-departure", "/resources", "/glossary", "/sitemap"].some(hub => base === hub || base.startsWith(`${hub}/`))) return "tools";
+  if (base === "/umrah" || base === "/uk/umrah") return "umrah";
   return null;
 }
 
