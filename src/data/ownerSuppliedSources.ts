@@ -70,4 +70,5 @@ export const OWNER_SUPPLIED_SOURCES: readonly OwnerSuppliedSource[] = [
   { url: "https://hajj.nusuk.sa/", checked: UK_HAJJ_UMRAH_CHECKED, aboutEn: "Registration, package choice and booking for Hajj pilgrims from abroad.", aboutBn: "বিদেশি হাজিদের নিবন্ধন, প্যাকেজ বাছাই ও বুকিং।" },
   { url: "https://umrah.nusuk.sa/Journey", checked: UK_HAJJ_UMRAH_CHECKED, aboutEn: "The steps and rites of Umrah, as the Ministry describes them.", aboutBn: "মন্ত্রণালয়ের বর্ণনায় ওমরাহর ধাপ ও কাজ।" },
   { url: "https://hajj.nusuk.sa/PackagesCategories", checked: UK_HAJJ_UMRAH_CHECKED, aboutEn: "How the Hajj package types differ in stay and transport.", aboutBn: "হজ প্যাকেজের ধরনগুলো থাকা ও যাতায়াতে কীভাবে আলাদা।" },
+  { url: "https://www.saudia.com/pages/travel-with-saudia/where-we-fly/our-network", checked: UK_HAJJ_UMRAH_CHECKED, aboutEn: "Saudia's published route network, including its UK and Saudi destinations.", aboutBn: "সৌদিয়ার প্রকাশিত রুট নেটওয়ার্ক, যুক্তরাজ্য ও সৌদি গন্তব্যসহ।", en: "Route network", bn: "রুট নেটওয়ার্ক", sector: "airlines" },
 ];

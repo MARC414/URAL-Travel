@@ -206,6 +206,59 @@ if (built) {
       `the sitemap states the hub change date (${UK_HUB_UPDATED}), not the blog content date`,
     );
   });
+
+  const ukHubSlug = "umrah-hajj-guide-united-kingdom-2026";
+  const ukHubEnPath = `${distDir}/blog/${ukHubSlug}.html`;
+  const ukHubBnPath = `${distDir}/bn/blog/${ukHubSlug}.html`;
+
+  test("built_uk_umrah_hub_is_english_only", () => {
+    assert.ok(existsSync(ukHubEnPath), "the English UK Umrah hub is built");
+    assert.equal(existsSync(ukHubBnPath), false, "no Bengali twin page is generated for the UK hub");
+    const html = readFileSync(ukHubEnPath, "utf8");
+    assert.match(html, /<html lang="en">/);
+    assert.match(html, /<link rel="alternate" hreflang="en" href="https:\/\/uraltravel\.co\.uk\/blog\/umrah-hajj-guide-united-kingdom-2026" \/>/);
+    assert.match(html, /<link rel="alternate" hreflang="x-default" href="https:\/\/uraltravel\.co\.uk\/blog\/umrah-hajj-guide-united-kingdom-2026" \/>/);
+    assert.equal(/hreflang="(?:bn|bn-bd)"/.test(html), false, "an English-only guide must not claim a Bengali alternate");
+    assert.equal(html.includes(`/bn/blog/${ukHubSlug}`), false, "no built link points at the removed Bengali twin");
+    assert.equal(sitemap.includes(`/bn/blog/${ukHubSlug}`), false, "the sitemap must not list a Bengali twin");
+    assert.equal(readFileSync(`${distDir}/sitemap.txt`, "utf8").includes(`/bn/blog/${ukHubSlug}`), false);
+    const searchIndex = readFileSync(`${distDir}/site-search-index.json`, "utf8");
+    assert.equal(searchIndex.includes(`/bn/blog/${ukHubSlug}`), false, "site search must not index a Bengali twin");
+  });
+
+  test("built_uk_umrah_hub_schema_and_body_stay_in_the_uk_market", () => {
+    const html = readFileSync(ukHubEnPath, "utf8");
+    const articleMatch = html.match(/<article\b[\s\S]*?<\/article>/i);
+    assert.ok(articleMatch, "the built UK hub carries one article element");
+    const articleHtml = articleMatch[0];
+    const articleText = articleHtml
+      .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+      .replace(/<[^>]+>/g, " ");
+    assert.doesNotMatch(
+      articleText,
+      /Bangladesh|Dhaka|\bBDT\b|Bangladeshi/i,
+      "the UK article body, bio, planning links and CTA must not mention Bangladesh, Dhaka, BDT or Bangladeshi",
+    );
+
+    const schemaBlocks = [...html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)]
+      .map((match) => JSON.parse(match[1]));
+    const graphNodes = schemaBlocks.flatMap((block) => Array.isArray(block?.["@graph"]) ? block["@graph"] : [block]);
+    const articleNode = graphNodes.find((node) => node?.["@type"] === "Article");
+    const faqNode = graphNodes.find((node) => node?.["@type"] === "FAQPage");
+    assert.equal(articleNode?.inLanguage, "en-GB", "the UK article schema declares en-GB");
+    assert.equal(articleNode?.author?.description?.includes("Bangladesh"), false, "the UK author schema uses UK-neutral wording");
+    assert.equal(faqNode?.inLanguage, "en-GB", "the UK FAQ schema declares en-GB");
+    assert.equal(faqNode?.mainEntity?.length, 4, "four UK-specific FAQ questions are published");
+
+    for (const href of ["/uk", "/resources#uk-hajj-umrah", "/hotels", "/glossary", "/blog"]) {
+      assert.ok(articleHtml.includes(`href="${href}"`), `the UK article planning hubs include ${href}`);
+    }
+    const hubsSection = articleHtml.match(/<section aria-labelledby="planning-hub-links"[\s\S]*?<\/section>/)?.[0] ?? "";
+    assert.ok(hubsSection, "the planning hubs section is shipped");
+    for (const href of ["/flights", "/visa", "/destinations", "/costs"]) {
+      assert.equal(hubsSection.includes(`href="${href}"`), false, `the UK planning hubs must not send readers to the Bangladesh-market ${href} hub`);
+    }
+  });
 }
 
 console.log(`\n[test-uk-hub] ${checks} checks passed.`);

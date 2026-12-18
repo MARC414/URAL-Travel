@@ -39,7 +39,7 @@ test("en: metadata, date and the three primary sources", () => {
     assert.ok(ref.url.startsWith("https://"), `${index}: not https`);
     assert.ok(ref.url.includes(host), `${index}: expected ${host}`);
     assert.ok(ref.name.length > 10, `${index}: thin English name`);
-    assert.ok(ref.nameBn.length > 10, `${index}: missing Bengali name`);
+    assert.ok((ref.nameBn ?? "").length > 10, `${index}: missing Bengali name`);
   }
 });
 

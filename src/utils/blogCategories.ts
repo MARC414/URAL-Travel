@@ -61,7 +61,9 @@ export const BLOG_CATEGORY_GROUPINGS: Readonly<Record<string, readonly string[]>
     "Cheap Flight Tips",
     "Hotel Planning",
     "Food & Culture",
+    "Flights & Routes",
     "এয়ারলাইন্স ও লাগেজ",
+    "ফ্লাইট ও রুট",
   ],
   "Travel Creator Economy": [
     "Travel Creator Economy",

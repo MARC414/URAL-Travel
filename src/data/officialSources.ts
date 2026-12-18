@@ -241,6 +241,7 @@ export const OFFICIAL_ORGANISATIONS: readonly OfficialOrganisation[] = [
   org("sa-ksa-visa", "Saudi Unified Visa Platform (KSA Visa)", "সৌদি ইউনিফায়েড ভিসা প্ল্যাটফর্ম (KSA Visa)", "portal", "SA", "visa", ["ksavisa.sa"]),
   org("sa-tourism-ministry", "Saudi Ministry of Tourism", "সৌদি পর্যটন মন্ত্রণালয়", "government", "SA", "visa", ["cdn.mt.gov.sa"]),
   org("sa-hajj-ministry", "Saudi Ministry of Hajj and Umrah", "সৌদি হজ ও ওমরাহ মন্ত্রণালয়", "government", "SA", "pilgrimage", ["haj.gov.sa"]),
+  org("sa-pep", "Saudi Pilgrim Experience Program (PEP)", "সৌদি পিলগ্রিম এক্সপেরিয়েন্স প্রোগ্রাম (PEP)", "government", "SA", "pilgrimage", ["pep.gov.sa"]),
   org("sa-nusuk", "Nusuk (official Saudi pilgrimage platform)", "Nusuk (সৌদি আরবের অফিসিয়াল হজ-ওমরাহ প্ল্যাটফর্ম)", "portal", "SA", "pilgrimage", ["nusuk.sa", "umrah.nusuk.sa", "hajj.nusuk.sa", "services.nusuk.sa"]),
   org("sa-two-mosques", "General Authority for the Care of the Two Holy Mosques", "দুই পবিত্র মসজিদ পরিচর্যা ও ব্যবস্থাপনা কর্তৃপক্ষ", "government", "SA", "pilgrimage", ["alharamain.gov.sa", "eservices.alharamain.gov.sa"]),
   org("sa-religious-presidency", "Presidency of Religious Affairs of the Grand Mosque and the Prophet's Mosque", "মহান মসজিদ ও নবী মসজিদের ধর্মীয় বিষয়ক প্রেসিডেন্সি", "government", "SA", "pilgrimage", ["prh.gov.sa"]),

@@ -509,7 +509,7 @@ export function generateBlogCoverAltText(
     : undefined;
 
   if (curated) {
-    return normalizeAltText(isBn ? curated.bn : curated.en, isBn);
+    return normalizeAltText(isBn ? (curated.bn ?? curated.en) : curated.en, isBn);
   }
 
   // Infer only a visual subject. Do not append the article title: it is already

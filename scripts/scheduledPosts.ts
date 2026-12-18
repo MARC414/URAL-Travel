@@ -14,7 +14,8 @@ export type ScheduledPostStatus = "draft" | "scheduled";
 
 export interface ScheduledBlogReference {
   name: string;
-  nameBn: string;
+  /** Required for bilingual posts; an English-only post carries no Bengali reference title. */
+  nameBn?: string;
   url: string;
 }
 
@@ -59,9 +60,11 @@ export type ScheduledBlogAeoAudience = (typeof AEO_AUDIENCES)[number];
  */
 export interface ScheduledBlogAeoFact {
   label: string;
-  labelBn: string;
+  /** Required for bilingual posts; omitted on an English-only post. */
+  labelBn?: string;
   value: string;
-  valueBn: string;
+  /** Required for bilingual posts; omitted on an English-only post. */
+  valueBn?: string;
 }
 
 export interface ScheduledBlogAeoPanel {
@@ -77,6 +80,12 @@ export interface ScheduledBlogPost {
   slug: string;
   status: ScheduledPostStatus;
   publishDate?: string;
+  /**
+   * True for a single-language English article written for a non-Bengali
+   * audience (for example a UK-only guide). Its slug must also be listed in
+   * `src/data/englishOnlyBlogs.ts`; it has no Bengali body or Bengali fields.
+   */
+  englishOnly: boolean;
   title: string;
   titleBn: string;
   summary: string;
@@ -341,7 +350,11 @@ export function resolveScheduledAffiliateCtaPair(
  * fall back to another page's copy (the bug this replaced) or ship English into
  * a Bengali article. Exactly three facts keeps the grid honest.
  */
-function parseAeoPanel(data: Record<string, unknown>, file: string): {
+function parseAeoPanel(
+  data: Record<string, unknown>,
+  file: string,
+  englishOnly: boolean
+): {
   audience?: ScheduledBlogAeoAudience;
   audienceLabelEn?: string;
   audienceLabelBn?: string;
@@ -359,11 +372,18 @@ function parseAeoPanel(data: Record<string, unknown>, file: string): {
   if (!declared) return {};
 
   if (!audience) return fail(file, 'an AEO panel needs "audience": "uk" or "bd"');
-  if (!aeoSummary || !aeoSummaryBn) {
-    return fail(file, "an AEO panel needs both aeoSummary and aeoSummaryBn");
-  }
-  if ((audienceLabelEn && !audienceLabelBn) || (audienceLabelBn && !audienceLabelEn)) {
-    return fail(file, "audienceLabelEn and audienceLabelBn must be supplied together");
+  if (englishOnly) {
+    if (aeoSummaryBn || audienceLabelBn) {
+      return fail(file, "an English-only post must not define Bengali AEO copy");
+    }
+    if (!aeoSummary) return fail(file, "an AEO panel needs aeoSummary");
+  } else {
+    if (!aeoSummary || !aeoSummaryBn) {
+      return fail(file, "an AEO panel needs both aeoSummary and aeoSummaryBn");
+    }
+    if ((audienceLabelEn && !audienceLabelBn) || (audienceLabelBn && !audienceLabelEn)) {
+      return fail(file, "audienceLabelEn and audienceLabelBn must be supplied together");
+    }
   }
   if (!Array.isArray(rawFacts)) return fail(file, 'frontmatter field "aeoFacts" must be a list');
   if (rawFacts.length !== 3) {
@@ -374,6 +394,19 @@ function parseAeoPanel(data: Record<string, unknown>, file: string): {
       return fail(file, `frontmatter field "aeoFacts[${index}]" must be a mapping`);
     }
     const fact = item as Record<string, unknown>;
+    if (englishOnly) {
+      if (fact.labelBn !== undefined || fact.valueBn !== undefined) {
+        return fail(file, `aeoFacts[${index}] on an English-only post must not define labelBn or valueBn`);
+      }
+      const out: ScheduledBlogAeoFact = {
+        label: requiredString(fact, "label", file),
+        value: requiredString(fact, "value", file),
+      };
+      if (!/\b(?:19|20)\d{2}\b/.test(out.value)) {
+        return fail(file, `aeoFacts[${index}].value must carry the year it was checked (e.g. "checked 14 Nov 2026")`);
+      }
+      return out;
+    }
     const out: ScheduledBlogAeoFact = {
       label: requiredString(fact, "label", file),
       labelBn: requiredString(fact, "labelBn", file),
@@ -385,34 +418,45 @@ function parseAeoPanel(data: Record<string, unknown>, file: string): {
     }
     // Bengali copy writes the year in Bengali digits (২০২৬), so accept a run of
     // four Bengali numerals as the localised equivalent of the ASCII year.
-    if (!/\b(?:19|20)\d{2}\b/.test(out.valueBn) && !/[\u09E6-\u09EF]{4}/.test(out.valueBn)) {
+    if (!/\b(?:19|20)\d{2}\b/.test(out.valueBn as string) && !/[\u09E6-\u09EF]{4}/.test(out.valueBn as string)) {
       return fail(file, `aeoFacts[${index}].valueBn must carry the year it was checked (e.g. "১৪ নভেম্বর ২০২৬")`);
     }
     return out;
   });
 
-  return { audience, audienceLabelEn, audienceLabelBn, aeoSummary, aeoSummaryBn, aeoFacts: facts };
+  return {
+    audience,
+    audienceLabelEn,
+    ...(englishOnly ? {} : { audienceLabelBn }),
+    aeoSummary,
+    ...(englishOnly ? {} : { aeoSummaryBn }),
+    aeoFacts: facts,
+  };
 }
 
-function parseReferences(value: unknown, file: string): ScheduledBlogReference[] {
+function parseReferences(value: unknown, file: string, englishOnly: boolean): ScheduledBlogReference[] {
   if (value === undefined) return [];
   if (!Array.isArray(value)) return fail(file, 'frontmatter field "references" must be a list');
   return value.map((item, index) => {
     if (!item || typeof item !== "object" || Array.isArray(item)) {
-      return fail(file, `frontmatter field "references[${index}]" must contain name, nameBn and url`);
+      return fail(file, `frontmatter field "references[${index}]" must contain name${englishOnly ? "" : ", nameBn"} and url`);
     }
     const reference = item as Record<string, unknown>;
-    for (const field of ["name", "nameBn", "url"] as const) {
+    const required = englishOnly ? (["name", "url"] as const) : (["name", "nameBn", "url"] as const);
+    for (const field of required) {
       if (typeof reference[field] !== "string" || !reference[field].trim()) {
         return fail(file, `frontmatter field "references[${index}].${field}" must be non-empty`);
       }
+    }
+    if (englishOnly && reference.nameBn !== undefined) {
+      return fail(file, `frontmatter field "references[${index}].nameBn" must be omitted on an English-only post`);
     }
     if (!/^https:\/\//i.test(reference.url as string)) {
       return fail(file, `frontmatter field "references[${index}].url" must use https`);
     }
     return {
       name: (reference.name as string).trim(),
-      nameBn: (reference.nameBn as string).trim(),
+      ...(reference.nameBn ? { nameBn: (reference.nameBn as string).trim() } : {}),
       url: (reference.url as string).trim(),
     };
   });
@@ -430,6 +474,7 @@ function parseInlineFigure(
   file: string,
   englishBody: string,
   bengaliBody: string,
+  englishOnly: boolean,
 ): ScheduledBlogPost["inlineFigure"] {
   if (value === undefined || value === null) return undefined;
   if (typeof value !== "object" || Array.isArray(value)) {
@@ -449,7 +494,13 @@ function parseInlineFigure(
     const variant = path.join(ROOT_DIR, "public", "assets", "images", `${basename}-${width}.webp`);
     if (!fs.existsSync(variant)) return fail(file, `inlineFigure is missing ${path.relative(ROOT_DIR, variant)}`);
   }
-  for (const [body, label] of [[englishBody, "English"], [bengaliBody, "Bengali"]] as const) {
+  if (englishOnly && (figure.altBn !== undefined || figure.captionBn !== undefined)) {
+    return fail(file, '"inlineFigure" on an English-only post must not define altBn or captionBn');
+  }
+  const bodies: [string, string][] = englishOnly
+    ? [[englishBody, "English"]]
+    : [[englishBody, "English"], [bengaliBody, "Bengali"]];
+  for (const [body, label] of bodies) {
     const markers = body.split("\n\n").filter((para) => para.trim() === "[[figure]]").length;
     if (markers !== 1) {
       return fail(file, `the ${label} body must carry exactly one standalone [[figure]] paragraph (found ${markers})`);
@@ -458,9 +509,9 @@ function parseInlineFigure(
   return {
     imageSrc,
     altEn: requiredString(figure, "altEn", file),
-    altBn: requiredString(figure, "altBn", file),
+    altBn: englishOnly ? "" : requiredString(figure, "altBn", file),
     captionEn: requiredString(figure, "captionEn", file),
-    captionBn: requiredString(figure, "captionBn", file),
+    captionBn: englishOnly ? "" : requiredString(figure, "captionBn", file),
   };
 }
 
@@ -497,14 +548,41 @@ function parsePost(file: string): ScheduledBlogPost {
     return fail(file, 'a "scheduled" post must have a quoted publishDate: YYYY-MM-DD');
   }
 
-  const separator = /\r?\n<!--\s*lang:bn\s*-->\r?\n/;
-  const bodyParts = bodyContent.split(separator);
-  if (bodyParts.length !== 2) {
-    return fail(file, 'body must contain one Bengali section separator on its own line: <!-- lang:bn -->');
+  const englishOnlyRaw = data.englishOnly;
+  if (englishOnlyRaw !== undefined && typeof englishOnlyRaw !== "boolean") {
+    return fail(file, '"englishOnly" must be true or false when provided');
   }
-  const englishBody = bodyParts[0].trim();
-  const bengaliBody = bodyParts[1].trim();
-  if (!englishBody || !bengaliBody) return fail(file, "English and Bengali article bodies must both be non-empty");
+  const englishOnly = englishOnlyRaw === true;
+  if (englishOnly) {
+    const bengaliFields = [
+      "titleBn", "summaryBn", "categoryBn", "authorBn", "readTimeBn", "coverAltBn",
+      "seoTitleBn", "seoDescriptionBn", "snippetBn", "faqHeadingBn", "internalLinksBn",
+      "affiliateCtaBnProvider", "affiliateCtaBnHeadline", "affiliateCtaBnBody", "affiliateCtaBnCampaign",
+      "audienceLabelBn", "aeoSummaryBn",
+    ].filter((key) => data[key] !== undefined);
+    if (bengaliFields.length > 0) {
+      return fail(file, `an English-only post must not define Bengali frontmatter field(s): ${bengaliFields.join(", ")}`);
+    }
+  }
+
+  const separator = /\r?\n<!--\s*lang:bn\s*-->\r?\n/;
+  let englishBody: string;
+  let bengaliBody = "";
+  if (englishOnly) {
+    if (/<!--\s*lang:bn\s*-->/.test(bodyContent)) {
+      return fail(file, "an English-only post must not contain a Bengali body section");
+    }
+    englishBody = bodyContent.trim();
+  } else {
+    const bodyParts = bodyContent.split(separator);
+    if (bodyParts.length !== 2) {
+      return fail(file, 'body must contain one Bengali section separator on its own line: <!-- lang:bn -->');
+    }
+    englishBody = bodyParts[0].trim();
+    bengaliBody = bodyParts[1].trim();
+    if (!englishBody || !bengaliBody) return fail(file, "English and Bengali article bodies must both be non-empty");
+  }
+  if (!englishBody) return fail(file, "English article body must be non-empty");
 
   const coverImage = optionalString(data, "coverImage", file);
   const coverAltEn = optionalString(data, "coverAltEn", file);
@@ -512,7 +590,10 @@ function parsePost(file: string): ScheduledBlogPost {
   if (status === "scheduled" && !coverImage) {
     return fail(file, 'a "scheduled" post must define a validated coverImage');
   }
-  if (coverImage && (!coverAltEn || !coverAltBn)) {
+  if (coverImage && englishOnly && !coverAltEn) {
+    return fail(file, "coverImage on an English-only post requires coverAltEn text");
+  }
+  if (coverImage && !englishOnly && (!coverAltEn || !coverAltBn)) {
     return fail(file, "coverImage requires localized coverAltEn and coverAltBn text");
   }
   if (coverImage) {
@@ -534,37 +615,40 @@ function parsePost(file: string): ScheduledBlogPost {
   }
 
   const updatedAt = dateString(data.updatedAt, "updatedAt", file);
-  const aeo = parseAeoPanel(data, file);
+  const aeo = parseAeoPanel(data, file, englishOnly);
   return {
     slug,
     status,
     publishDate,
+    englishOnly,
     title: requiredString(data, "title", file),
-    titleBn: requiredString(data, "titleBn", file),
+    titleBn: englishOnly ? "" : requiredString(data, "titleBn", file),
     summary: requiredString(data, "summary", file),
-    summaryBn: requiredString(data, "summaryBn", file),
+    summaryBn: englishOnly ? "" : requiredString(data, "summaryBn", file),
     category: requiredString(data, "category", file),
-    categoryBn: requiredString(data, "categoryBn", file),
+    categoryBn: englishOnly ? "" : requiredString(data, "categoryBn", file),
     author: requiredString(data, "author", file),
-    authorBn: requiredString(data, "authorBn", file),
+    authorBn: englishOnly ? "" : requiredString(data, "authorBn", file),
     readTime: requiredString(data, "readTime", file),
-    readTimeBn: requiredString(data, "readTimeBn", file),
+    readTimeBn: englishOnly ? "" : requiredString(data, "readTimeBn", file),
     updatedAt,
     coverImage,
     coverAltEn,
-    coverAltBn,
-    inlineFigure: parseInlineFigure(data.inlineFigure, file, englishBody, bengaliBody),
+    coverAltBn: englishOnly ? undefined : coverAltBn,
+    inlineFigure: parseInlineFigure(data.inlineFigure, file, englishBody, bengaliBody, englishOnly),
     seoTitle: optionalString(data, "seoTitle", file),
     seoDescription: optionalString(data, "seoDescription", file),
-    seoTitleBn: optionalString(data, "seoTitleBn", file),
-    seoDescriptionBn: optionalString(data, "seoDescriptionBn", file),
+    ...(englishOnly ? {} : {
+      seoTitleBn: optionalString(data, "seoTitleBn", file),
+      seoDescriptionBn: optionalString(data, "seoDescriptionBn", file),
+      snippetBn: optionalString(data, "snippetBn", file),
+      faqHeadingBn: optionalString(data, "faqHeadingBn", file),
+    }),
     snippet: optionalString(data, "snippet", file),
-    snippetBn: optionalString(data, "snippetBn", file),
     faqHeadingEn: optionalString(data, "faqHeadingEn", file),
-    faqHeadingBn: optionalString(data, "faqHeadingBn", file),
-    references: parseReferences(data.references, file),
+    references: parseReferences(data.references, file, englishOnly),
     internalLinksEn: parseLinks(data.internalLinksEn, "internalLinksEn", file),
-    internalLinksBn: parseLinks(data.internalLinksBn, "internalLinksBn", file),
+    internalLinksBn: englishOnly ? [] : parseLinks(data.internalLinksBn, "internalLinksBn", file),
     journeyStage: optionalEnum(data, "journeyStage", file, JOURNEY_STAGES),
     ...resolveScheduledAffiliateCtaPair(data, file, partnerKeys),
     ...aeo,

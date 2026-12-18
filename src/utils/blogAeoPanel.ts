@@ -24,7 +24,7 @@ export interface BlogAeoPanel {
   audience: BlogAeoAudience;
   /** Wording for the panel subtitle: "Key facts … for <audience label>". */
   audienceLabel: { en: string; bn: string };
-  summary: { en: string; bn: string };
+  summary: { en: string; bn?: string };
   facts: { en: BlogAeoKeyFact[]; bn: BlogAeoKeyFact[] };
 }
 
@@ -35,16 +35,16 @@ export interface BlogAeoPanel {
  */
 export interface BlogAeoFactRecord {
   label: string;
-  labelBn: string;
+  labelBn?: string;
   value: string;
-  valueBn: string;
+  valueBn?: string;
 }
 
 export interface BlogAeoPanelRecord {
   audience: BlogAeoAudience;
   audienceLabelEn?: string;
   audienceLabelBn?: string;
-  summary: { en: string; bn: string };
+  summary: { en: string; bn?: string };
   facts: BlogAeoFactRecord[];
 }
 
@@ -66,10 +66,14 @@ export function getBlogAeoPanel(slug: string): BlogAeoPanel | undefined {
       en: panel.audienceLabelEn ?? fallback.en,
       bn: panel.audienceLabelBn ?? fallback.bn,
     },
-    summary: { ...panel.summary },
+    summary: { en: panel.summary.en, ...(panel.summary.bn ? { bn: panel.summary.bn } : {}) },
     facts: {
       en: panel.facts.map((fact) => ({ label: fact.label, value: fact.value })),
-      bn: panel.facts.map((fact) => ({ label: fact.labelBn, value: fact.valueBn })),
+      // An English-only panel has no Bengali facts. Never copy English into a
+      // Bengali slot: a missing Bengali route is caught by the locale gate.
+      bn: panel.facts.flatMap((fact) =>
+        fact.labelBn && fact.valueBn ? [{ label: fact.labelBn, value: fact.valueBn }] : [],
+      ),
     },
   };
 }

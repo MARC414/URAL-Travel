@@ -22,6 +22,7 @@ import { Language } from "../translations";
 import { FAQ } from "../types";
 import { ResponsiveImage } from "./ResponsiveImage";
 import { UmrahBudgetCalculator } from "./UmrahBudgetCalculator";
+import { hasBengaliCounterpart } from "../utils/localeRoutes";
 
 interface UmrahLandingPageProps {
   lang: Language;
@@ -37,7 +38,8 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
   coverImage,
 }) => {
   const isBn = lang === "bn";
-  const blogHref = (slug: string) => (isBn ? "/bn/blog/" : "/blog/") + slug;
+  const blogHref = (slug: string) =>
+    isBn && hasBengaliCounterpart(`/blog/${slug}`) ? `/bn/blog/${slug}` : `/blog/${slug}`;
 
   const [bookingMode, setBookingMode] = useState<"diy" | "bdtDesk">("diy");
 
@@ -1105,7 +1107,9 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
                   {g.group}
                 </h4>
                 <ul className="space-y-2">
-                  {g.links.map((l) => (
+                  {g.links
+                    .filter((l) => !isBn || hasBengaliCounterpart(`/blog/${l.slug}`))
+                    .map((l) => (
                     <li key={l.slug}>
                       <a
                         href={blogHref(l.slug)}

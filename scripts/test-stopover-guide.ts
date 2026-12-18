@@ -7,6 +7,7 @@ import { BLOG_BODY } from "../src/data/blogContent";
 import { getLocalizedBlogs, getLocalizedHajjFaqs } from "../src/data/bengaliContent";
 import { getVisibleBlogFaqSection, getVisibleBlogHowTos } from "../src/utils/blogStructuredData";
 import { getTravellerCheck } from "../src/utils/travellerChecks";
+import { articleLinkHref } from "../src/utils/blogPresentation";
 import BlogPostRouteView from "../src/routes/BlogPostRouteView";
 
 const slug = "saudi-stopover-visa-96-hours-bangladesh-saudia-flynas-umrah";
@@ -86,7 +87,7 @@ for (const locale of ["en", "bn"] as const) {
       AuthorBioCard: () => null, blogBodies: { [slug]: body },
       getBlogAeoSnippet50Words: (_slug: string, _isBn: boolean, fallback: string) => fallback,
       getBlogCoverImage: () => "/assets/images/saudi_stopover_aircraft_1790484351784-1200.webp",
-      getLocalizedRouteHref: (path: string) => isBn ? `/bn${path}` : path,
+      getLocalizedRouteHref: (path: string) => articleLinkHref(path, locale),
       isBn, isLanding: false, lang: locale,
       localizedBlogs: posts.map((entry) => entry.slug === slug ? { ...entry, content: body } : entry),
       localizedHajjFaqs: getLocalizedHajjFaqs(locale), navigateTo: () => {}, parameterId: slug,
@@ -101,7 +102,12 @@ for (const locale of ["en", "bn"] as const) {
       assert.ok(html.includes(escapedText));
     }
     for (const reference of post.references!) assert.ok(html.includes(`href="${reference.url}"`));
-    for (const link of post.internalLinks!) assert.ok(html.includes(`href="${isBn ? "/bn" : ""}${link.path}"`));
+    for (const link of post.internalLinks!) assert.ok(html.includes(`href="${articleLinkHref(link.path, locale)}"`));
+    if (isBn) {
+      assert.ok(post.internalLinks!.some((link) => link.path === "/blog/umrah-hajj-guide-united-kingdom-2026"));
+      assert.ok(html.includes('href="/blog/umrah-hajj-guide-united-kingdom-2026"'));
+      assert.ok(!html.includes('href="/bn/blog/umrah-hajj-guide-united-kingdom-2026"'));
+    }
   });
 }
 

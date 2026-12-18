@@ -9,6 +9,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { getLocalizedBlogs } from "../src/data/bengaliContent";
+import { isEnglishOnlyBlogSlug } from "../src/data/englishOnlyBlogs";
 import { OFFICIAL_GUIDE_DOWNLOADS, OFFICIAL_JOURNEYS, URAL_DOWNLOADS } from "../src/data/officialJourneys";
 import {
   NON_OFFICIAL_HOSTS,
@@ -99,7 +100,12 @@ export function runOfficialSourcesChecks(): OfficialSourcesCheck[] {
       for (const url of stage.links) {
         if (!officialByKey.has(officialSourceUrlKey(url))) journeyProblems.push(`${journey.id}/${stage.id}: ${url}`);
       }
-      if (stage.guide && (!publishedGuides.has(stage.guide) || !bengaliGuides.has(stage.guide))) {
+      if (
+        stage.guide &&
+        (!publishedGuides.has(stage.guide) ||
+          (!bengaliGuides.has(stage.guide) &&
+            !(stage.guide.startsWith("/blog/") && isEnglishOnlyBlogSlug(stage.guide.slice("/blog/".length)))))
+      ) {
         journeyProblems.push(`${journey.id}/${stage.id}: guide ${stage.guide}`);
       }
     }

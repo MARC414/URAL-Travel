@@ -462,7 +462,11 @@ check(
   // Raised from 125 KB to 130 KB on 10 December 2026 for the U2 China hub:
   // the English-only china-guide plus Shanghai/Beijing hotel pages (and their
   // /bn/ twins) add five search entries. Same rationale as the U1 Japan bump.
-  // Raised to 135 KB on 17 December 2026 for UK Umrah page + UK blog posts.
+  // Raised to 135 KB on 17 December 2026 for the UK Umrah page and UK blog
+  // posts, then kept at 135 KB on 18 December 2026 after the Day 1
+  // /visa-free-countries upgrade added a destination table and a published
+  // count reconciliation section in English and Bengali; the heading text feeds
+  // the search index and still measures under 135 KB gzip.
   searchIndexGzipBytes <= 135 * 1024,
   `the bilingual site-search index stays under 135 KB gzip (${Math.ceil(searchIndexGzipBytes / 1024)} KB)`
 );
@@ -947,10 +951,11 @@ const aeoPanelSlugs: string[] = [];
 for (const post of BLOG_DATA) {
   const panel = getBlogAeoPanel(post.slug);
   if (!panel) continue;
+  const expectsBengali = hasBengaliCounterpart(`/blog/${post.slug}`);
   aeoPanelSlugs.push(post.slug);
   const authored = [
     panel.summary.en,
-    panel.summary.bn,
+    panel.summary.bn ?? "",
     ...panel.facts.en.flatMap((fact) => [fact.label, fact.value]),
     ...panel.facts.bn.flatMap((fact) => [fact.label, fact.value]),
   ].join(" ");
@@ -962,13 +967,20 @@ for (const post of BLOG_DATA) {
       aeoPanelIssues.push(`${post.slug} (fact ${index + 1} has no checked year: ${fact.label})`);
     }
   });
-  panel.facts.bn.forEach((fact, index) => {
-    // Frontmatter panels are validated by the parser; the static map is not, so
-    // the Bengali half is asserted here for every source.
-    if (!/[\u09E6-\u09EF]{4}/.test(fact.value) && !/\b(?:19|20)\d{2}\b/.test(fact.value)) {
-      aeoPanelIssues.push(`${post.slug} (Bengali fact ${index + 1} has no checked year)`);
+  if (expectsBengali) {
+    if (panel.facts.bn.length !== 3) {
+      aeoPanelIssues.push(`${post.slug} (needs exactly 3 Bengali facts, has ${panel.facts.bn.length})`);
     }
-  });
+    panel.facts.bn.forEach((fact, index) => {
+      // Frontmatter panels are validated by the parser; the static map is not, so
+      // the Bengali half is asserted here for every source.
+      if (!/[\u09E6-\u09EF]{4}/.test(fact.value) && !/\b(?:19|20)\d{2}\b/.test(fact.value)) {
+        aeoPanelIssues.push(`${post.slug} (Bengali fact ${index + 1} has no checked year)`);
+      }
+    });
+  } else if (panel.summary.bn || panel.facts.bn.length > 0) {
+    aeoPanelIssues.push(`${post.slug} (English-only panel carries Bengali copy)`);
+  }
   if (panel.audience === "uk") {
     for (const [pattern, description] of AEO_UK_FORBIDDEN) {
       if (pattern.test(authored)) {
@@ -976,10 +988,13 @@ for (const post of BLOG_DATA) {
       }
     }
   }
-  for (const [locale, relative] of [
-    ["en", `blog/${post.slug}.html`],
-    ["bn", `bn/blog/${post.slug}.html`],
-  ] as const) {
+  const panelRoutes: Array<["en" | "bn", string]> = expectsBengali
+    ? [
+        ["en", `blog/${post.slug}.html`],
+        ["bn", `bn/blog/${post.slug}.html`],
+      ]
+    : [["en", `blog/${post.slug}.html`]];
+  for (const [locale, relative] of panelRoutes) {
     const file = path.join(DIST_DIR, relative);
     if (!fs.existsSync(file)) {
       aeoPanelIssues.push(`${post.slug} (${locale} panel has no rendered route)`);
@@ -1013,8 +1028,13 @@ check(
 );
 
 const altTextIssues: string[] = [];
+let altTextChecked = 0;
 for (const post of BLOG_DATA) {
-  for (const [locale, lang] of [["en", "en"], ["bn", "bn-BD"]] as const) {
+  const locales: readonly (readonly [locale: "en" | "bn", lang: string])[] = hasBengaliCounterpart(`/blog/${post.slug}`)
+    ? [["en", "en"], ["bn", "bn-BD"]]
+    : [["en", "en"]];
+  for (const [locale, lang] of locales) {
+    altTextChecked += 1;
     const alt = generateBlogCoverAltText({
       title: post.title,
       category: post.category,
@@ -1041,7 +1061,7 @@ for (const post of BLOG_DATA) {
 }
 check(
   altTextIssues.length === 0,
-  `blog cover alt text is concise, localized, and scene-focused (${BLOG_DATA.length * 2 - altTextIssues.length}/${BLOG_DATA.length * 2})${
+  `blog cover alt text is concise, localized, and scene-focused (${altTextChecked - altTextIssues.length}/${altTextChecked})${
     altTextIssues.length ? `; issues: ${altTextIssues.slice(0, 5).join(", ")}` : ""
   }`,
 );
@@ -8610,11 +8630,12 @@ const flagshipRenderIssues: string[] = [];
 for (const post of flagshipPosts) {
   const enHtml = read(path.join(DIST_DIR, "blog", `${post.slug}.html`)) ?? "";
   const bnHtml = read(path.join(DIST_DIR, "bn", "blog", `${post.slug}.html`)) ?? "";
+  const expectsBengali = hasBengaliCounterpart(`/blog/${post.slug}`);
   if (!enHtml) {
     flagshipRenderIssues.push(`${post.id}: EN page missing`);
     continue;
   }
-  if (!bnHtml) {
+  if (expectsBengali && !bnHtml) {
     flagshipRenderIssues.push(`${post.id}: BN page missing`);
     continue;
   }
@@ -8622,6 +8643,10 @@ for (const post of flagshipPosts) {
     if (!enHtml.includes(`href="${link.path}"`)) {
       flagshipRenderIssues.push(`${post.id}: EN missing ${link.path}`);
     }
+  }
+  if (!expectsBengali) {
+    if (bnHtml) flagshipRenderIssues.push(`${post.id}: English-only guide has a BN page`);
+    continue;
   }
   const bnAnchors = new Set(
     [...bnHtml.matchAll(/href="(\/bn\/blog\/[^"]+)"/g)].map((match) => match[1])
@@ -9686,11 +9711,16 @@ check(
       missingTerms.length === 0 && (main.match(/<dt id="term-/g) ?? []).length === GLOSSARY_TERMS.length,
       `/glossary (${locale}): saved page lists all ${GLOSSARY_TERMS.length} terms once${missingTerms.length ? ` — missing ${missingTerms.slice(0, 3).join(", ")}` : ""}`
     );
-    const deadGuides = guidePaths.filter(
-      (guide) =>
-        !main.includes(`href="${prefix ? `/${prefix}` : ""}${guide}"`) ||
-        !fs.existsSync(path.join(DIST_DIR, prefix, `${guide.slice(1)}.html`))
-    );
+    const deadGuides = guidePaths.filter((guide) => {
+      const localized = prefix && hasBengaliCounterpart(guide);
+      const expectedHref = localized ? `/${prefix}${guide}` : guide;
+      const expectedFile = path.join(
+        DIST_DIR,
+        localized ? prefix : "",
+        `${guide.slice(1)}.html`,
+      );
+      return !main.includes(`href="${expectedHref}"`) || !fs.existsSync(expectedFile);
+    });
     check(
       deadGuides.length === 0,
       `/glossary (${locale}): all ${guidePaths.length} URAL guide links point to saved ${locale} pages${deadGuides.length ? ` — ${deadGuides.slice(0, 3).join(", ")}` : ""}`
@@ -9813,7 +9843,11 @@ checkBangladeshHubBuild(DIST_DIR, check);
   const fixtureRaw = read(path.join(ROOT_DIR, "scripts/fixtures/route-baseline-pre-international.json"));
   const manifestRaw = read(path.join(ROOT_DIR, "docs/releases/2026-11-24-international-manifest.json"));
   let fixture: RouteBaseline | null = null;
-  type ApprovedManifest = { allowedAddedPaths: string[]; allowedChangedPaths: string[] };
+  type ApprovedManifest = {
+    allowedAddedPaths: string[];
+    allowedChangedPaths: string[];
+    allowedRemovedPaths?: string[];
+  };
   let manifest: ApprovedManifest | null = null;
   try {
     fixture = fixtureRaw ? JSON.parse(fixtureRaw) as RouteBaseline : null;
@@ -9827,7 +9861,13 @@ checkBangladeshHubBuild(DIST_DIR, check);
     const current = captureBaselineFromDist(DIST_DIR, "current-build", "verification");
     let issue: string | null = null;
     try {
-      assertRoutePreservation(fixture, current, manifest.allowedAddedPaths, manifest.allowedChangedPaths);
+      assertRoutePreservation(
+        fixture,
+        current,
+        manifest.allowedAddedPaths,
+        manifest.allowedChangedPaths,
+        manifest.allowedRemovedPaths ?? [],
+      );
     } catch (error) { issue = String(error); }
     check(
       !issue,

@@ -12,7 +12,7 @@ import {
   glossaryTermAnchor,
   type GlossaryLocale,
 } from "./glossaryCopy";
-import { toBengaliPath } from "./localeRoutes";
+import { hasBengaliCounterpart, toBengaliPath } from "./localeRoutes";
 
 export { GLOSSARY_COPY, GLOSSARY_PATH };
 
@@ -34,7 +34,8 @@ export function glossaryTermNames(term: GlossaryTerm, lang: GlossaryLocale): { p
 export function renderGlossaryStaticHtml(lang: GlossaryLocale, h1Override?: string): string {
   const copy = GLOSSARY_COPY[lang];
   const count = (value: number) => formatGlossaryCount(value, lang);
-  const localPath = (path: string) => (lang === "bn" ? toBengaliPath(path) : path);
+  const localPath = (path: string) =>
+    lang === "bn" && hasBengaliCounterpart(path) ? toBengaliPath(path) : path;
   const otherLang = lang === "bn" ? "en" : "bn";
 
   const parts: string[] = [
