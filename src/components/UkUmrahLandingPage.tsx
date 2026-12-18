@@ -35,7 +35,7 @@ interface UkUmrahLandingPageProps {
  * dated and cited rather than invented:
  *  - flights: content/blog/uk-to-saudi-flights-umrah-direct-or-connecting.md (14 Nov 2026, KAYAK)
  *  - visa:    content/blog/uk-passport-umrah-visa-eta-evisa-waiver-step-by-step.md (FCDO, 14 Nov 2026)
- *  - ATOL:    content/blog/uk-umrah-packages-atol-operator-checks.md (12 Nov 2026)
+ *  - ATOL:    content/blog/uk-umrah-packages-atol-operator-checks.md (checked 18 Dec 2026)
  *  - fraud:   content/blog/uk-hajj-umrah-fraud-guide.md (26 Nov 2026)
  */
 export const UkUmrahLandingPage: React.FC<UkUmrahLandingPageProps> = ({

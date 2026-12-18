@@ -259,6 +259,55 @@ if (built) {
       assert.equal(hubsSection.includes(`href="${href}"`), false, `the UK planning hubs must not send readers to the Bangladesh-market ${href} hub`);
     }
   });
+
+  const packagesSlug = "uk-umrah-packages-atol-operator-checks";
+  const packagesEnPath = `${distDir}/blog/${packagesSlug}.html`;
+  const packagesBnPath = `${distDir}/bn/blog/${packagesSlug}.html`;
+
+  test("built_uk_packages_guide_is_english_only", () => {
+    assert.ok(existsSync(packagesEnPath), "the English UK packages guide is built");
+    assert.equal(existsSync(packagesBnPath), false, "no Bengali twin page is generated for the UK packages guide");
+    const html = readFileSync(packagesEnPath, "utf8");
+    assert.match(html, /<html lang="en">/);
+    assert.match(html, /<link rel="alternate" hreflang="en" href="https:\/\/uraltravel\.co\.uk\/blog\/uk-umrah-packages-atol-operator-checks" \/>/);
+    assert.match(html, /<link rel="alternate" hreflang="x-default" href="https:\/\/uraltravel\.co\.uk\/blog\/uk-umrah-packages-atol-operator-checks" \/>/);
+    assert.equal(/hreflang="(?:bn|bn-bd)"/.test(html), false, "an English-only guide must not claim a Bengali alternate");
+    assert.equal(html.includes(`/bn/blog/${packagesSlug}`), false, "no built link points at the removed Bengali twin");
+    assert.ok(sitemap.includes(`https://uraltravel.co.uk/blog/${packagesSlug}`), "the sitemap lists the English packages guide");
+    assert.equal(sitemap.includes(`/bn/blog/${packagesSlug}`), false, "the sitemap must not list a Bengali twin");
+    assert.equal(readFileSync(`${distDir}/sitemap.txt`, "utf8").includes(`/bn/blog/${packagesSlug}`), false);
+    const searchIndex = readFileSync(`${distDir}/site-search-index.json`, "utf8");
+    assert.equal(searchIndex.includes(`/bn/blog/${packagesSlug}`), false, "site search must not index a Bengali twin");
+    assert.ok(searchIndex.includes(`/blog/${packagesSlug}`), "site search still indexes the English packages guide");
+  });
+
+  test("built_uk_packages_guide_stays_in_the_uk_market_with_the_atol_primary_cta", () => {
+    const html = readFileSync(packagesEnPath, "utf8");
+    const articleMatch = html.match(/<article\b[\s\S]*?<\/article>/i);
+    assert.ok(articleMatch, "the built UK packages guide carries one article element");
+    const articleHtml = articleMatch[0];
+    const articleText = articleHtml
+      .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+      .replace(/<[^>]+>/g, " ");
+    assert.doesNotMatch(
+      articleText,
+      /Bangladesh|Dhaka|\bBDT\b|Bangladeshi/i,
+      "the UK packages article body, bio, planning links and CTA must not mention Bangladesh, Dhaka, BDT or Bangladeshi",
+    );
+    assert.match(articleText, /No verified dated quote/i, "the airport/star grid carries its honest quote caveat");
+    assert.match(articleHtml, /href="\/tools\/atol-protection-checker"/, "the ATOL checker is the primary on-site CTA");
+    assert.match(articleHtml, /Frequently Asked Questions/, "the visible FAQ block matches the FAQPage schema");
+
+    const schemaBlocks = [...html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)]
+      .map((match) => JSON.parse(match[1]));
+    const graphNodes = schemaBlocks.flatMap((block) => (Array.isArray(block?.["@graph"]) ? block["@graph"] : [block]));
+    const articleNode = graphNodes.find((node) => node?.["@type"] === "Article");
+    const faqNode = graphNodes.find((node) => node?.["@type"] === "FAQPage");
+    assert.equal(articleNode?.inLanguage, "en-GB", "the UK packages article schema declares en-GB");
+    assert.equal(articleNode?.author?.description?.includes("Bangladesh"), false, "the UK author schema uses UK-neutral wording");
+    assert.equal(faqNode?.inLanguage, "en-GB", "the UK packages FAQ schema declares en-GB");
+    assert.equal(faqNode?.mainEntity?.length, 7, "seven UK-specific FAQ questions are published");
+  });
 }
 
 console.log(`\n[test-uk-hub] ${checks} checks passed.`);

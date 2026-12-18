@@ -115,7 +115,7 @@ deprioritised forever; they are outside this query set.
 | # | Title | Slug | Queries owned | Current state (measured) | Upgrade job |
 |---|---|---|---|---|---|
 | 1 | **Umrah and Hajj from the UK (2026): Visas, Nusuk & ATOL** | `umrah-hajj-guide-united-kingdom-2026` | 1, 7, 8, 9, 10, 14, 15, 17, 19, 20, 21, 22, 23, 24 | 3 tables, ~3,930 words | Add a dated “what it costs” table and a one-line answer to “can I go?”. Reconcile the £449–£1,195 range. |
-| 2 | **UK Umrah Packages (2026): ATOL Checks and Operator Vetting** | `uk-umrah-packages-atol-operator-checks` | 2, 5, 6, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24 | 1 table, ~3,930 words | Add Birmingham, London and 7-night price tables; define “all-inclusive”; add a named-agent vetting section (no directory). |
+| 2 | **UK Umrah Packages (2026): ATOL, Agent Checks & Costs** | `uk-umrah-packages-atol-operator-checks` | 2, 5, 6, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24 | 1 table, ~3,930 words | Add Birmingham, London and 7-night price tables; define “all-inclusive”; add a named-agent vetting section (no directory). |
 | 3 | **Umrah Visa for UK Passports (2026): ETA vs e-Visa vs Waiver** | `uk-passport-umrah-visa-eta-evisa-waiver-step-by-step` | 1, 4 | 2 tables, ~3,800 words | Add a dated fee table for ETA, e-visa, waiver and a 1-month/30-day stay; separate government fee from agent service fee. |
 | 4 | **UK to Saudi Flights for Umrah (2026): Direct Routes and Dated Fares** | `uk-to-saudi-flights-umrah-direct-or-connecting` | 16, 23 | 3 tables, ~3,855 words | Add a Birmingham-to-Jeddah block (no non-stop; realistic connections) and a London/Manchester/Birmingham comparison. |
 | 5 | **Ramadan Umrah 2027 From the UK: Dates and Dated Fares** | `ramadan-umrah-2027-uk-dates-fares-last-ten-nights` | 19, 21, 22 | 4 tables, ~4,340 words | Add an off-peak 2027 baseline so “cheapest 2027” is not answered only with Ramadan prices. |
@@ -314,14 +314,16 @@ HTML, not just the source. Then release one URL per day.
 
 ## 8. Release sequence — 12 days, one URL per day
 
-Day 1 (`/visa-free-countries`) shipped 18 December 2026. The UK sprint's Day 1 was pulled forward to 18 December 2026, so the remaining days shift one day earlier. This sprint does not cancel the earlier Wave 1; it moves the UK cluster ahead of it because the queries are now observed. The earlier Wave 1 resumes after Day 12.
+Day 1 (`/visa-free-countries`) shipped 18 December 2026. The UK sprint's Day 1 (the UK hub) was pulled forward to 18 December 2026, and its Day 2 (the UK packages guide) was upgraded locally on the same date; the remaining days keep their order and planned dates. This sprint does not cancel the earlier Wave 1; it moves the UK cluster ahead of it because the queries are now observed. The earlier Wave 1 resumes after Day 12.
 
-**Day 1 status (18 December 2026).** The UK hub local upgrade is complete: English-only per the owner correction (no Bengali twin route or Bengali metadata), answer-first question H2s, dated cost reconciliation, Hajj 2027 status, ATOL/FCDO checks, non-duplicate FAQs and dated sources. Local `npm run lint`, `npm run build` and `npm run verify:build` pass. Nothing is committed, pushed or deployed; deployment awaits explicit owner approval. The citation baseline (§10) remains an owner-run step.
+**Day 1 status (18 December 2026).** The UK hub upgrade is complete and merged in PR #200 (merge commit `46965a39`): English-only per the owner correction (no Bengali twin route or Bengali metadata), answer-first question H2s, dated cost reconciliation, Hajj 2027 status, ATOL/FCDO checks, non-duplicate FAQs and dated sources. Local `npm run lint`, `npm run build` and `npm run verify:build` pass. Production deployment awaits explicit owner approval. The citation baseline (§10) remains an owner-run step.
+
+**Day 2 status (18 December 2026).** The UK packages guide local upgrade is complete: English-only (no Bengali twin route, metadata, sitemap or search entry), query-first H2s, dated 18 December 2026 package lead-in and KAYAK flight benchmarks, an explicit "no verified dated quote" airport/star grid, an all-inclusive definition, generic named-agent vetting and seven FAQs. `publishDate` remains 2026-11-13 and `updatedAt` is 2026-12-18. Local `npm run lint`, `npm run build`, `npm run verify:build` and all 58 `test:*` suites pass. The upgrade is prepared for review and merge; production deployment awaits explicit owner approval. The owner-supplied dated quotes and official fee pages (§9.1) remain absent.
 
 | Day | Date | Article | Primary queries | Release |
 |---|---|---|---|---|
-| 1 | 2026-12-18 | UK Umrah hub | 1, 7, 8, 9, 10, 14, 15, 17, 23 | Local upgrade complete; English-only; deploy awaits owner approval; `updatedAt` 2026-12-18 |
-| 2 | 2026-12-19 | UK packages | 2, 5, 6, 11, 12, 13, 18, 24 | Deploy; `updatedAt` 2026-12-19 |
+| 1 | 2026-12-18 | UK Umrah hub | 1, 7, 8, 9, 10, 14, 15, 17, 23 | Merged in PR #200; English-only; deploy awaits owner approval; `updatedAt` 2026-12-18 |
+| 2 | 2026-12-18 | UK packages | 2, 5, 6, 11, 12, 13, 18, 24 | Local upgrade complete; English-only; deploy awaits owner approval; `updatedAt` 2026-12-18 |
 | 3 | 2026-12-20 | UK visa | 1, 4 | Deploy; `updatedAt` 2026-12-20 |
 | 4 | 2026-12-21 | UK–Saudi flights | 16, 23 | Deploy; `updatedAt` 2026-12-21 |
 | 5 | 2026-12-22 | Ramadan Umrah 2027 | 19, 21, 22 | Deploy; `updatedAt` 2026-12-22 |
@@ -442,10 +444,12 @@ sprint. Record citation rate and accuracy rate separately.
 
 ## 12. The next action
 
-Day 1 (the UK hub) local upgrade completed on 18 December 2026 and awaits owner deployment
-approval. Its first job is the one-sentence answer to “Can I go to Umrah from the UK?”, followed by
-the cost reconciliation table. The packages page follows on 19 December 2026 with the Birmingham and
-7-night tables.
+Day 1 (the UK hub) is merged in PR #200 (18 December 2026); its first job is the one-sentence answer
+to “Can I go to Umrah from the UK?”, followed by the cost reconciliation table. Day 2 (the UK packages
+guide) is upgraded locally on 18 December 2026 and awaits owner deployment approval; it answers the
+package-cost, Birmingham and 7-night questions with dated flight benchmarks and explicit no-quote
+cells. Both are English-only. The next owner-selected article is Day 3 (UK visa) in the plan's order.
 
 The sprint cannot make a verified price claim until the owner supplies the dated package quotes and
-the official fee pages in §9.1. Structure can start now; the claims wait for the evidence.
+the official fee pages in §9.1. Day 2 states that gap explicitly; structure can continue while the
+claims wait for the evidence.

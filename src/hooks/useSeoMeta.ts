@@ -99,7 +99,7 @@ export const HAJJ_UMRAH_FAQS: FAQItem[] = [
  * uk-to-saudi-flights-umrah-direct-or-connecting (checked 14 Nov 2026, KAYAK),
  * visa routes from uk-passport-umrah-visa-eta-evisa-waiver-step-by-step
  * (FCDO entry requirements, checked 14 Nov 2026), and ATOL/payment protection
- * from uk-umrah-packages-atol-operator-checks (12 Nov 2026) and
+ * from uk-umrah-packages-atol-operator-checks (checked 18 Dec 2026) and
  * uk-hajj-umrah-fraud-guide (26 Nov 2026). Emit as FAQPage markup only where
  * the matching Q&A is visibly rendered.
  */
