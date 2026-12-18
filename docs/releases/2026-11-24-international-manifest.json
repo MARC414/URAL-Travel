@@ -43,7 +43,8 @@
     "/bn/tools/esim-comparison"
   ],
   "allowedRemovedPaths": [
-    "/bn/blog/umrah-hajj-guide-united-kingdom-2026"
+    "/bn/blog/umrah-hajj-guide-united-kingdom-2026",
+    "/bn/blog/uk-umrah-packages-atol-operator-checks"
   ],
   "allowedChangedPaths": [
     "/",
@@ -76,7 +77,6 @@
     "/blog/hajj-2027-uk-dates-nusuk-registration-cost",
     "/blog/ramadan-umrah-2027-uk-dates-fares-last-ten-nights",
     "/blog/madinah-first-uk-umrah-routings-open-jaw-stopover",
-    "/bn/blog/uk-umrah-packages-atol-operator-checks",
     "/bn/blog/uk-to-saudi-flights-umrah-direct-or-connecting",
     "/bn/blog/uk-passport-umrah-visa-eta-evisa-waiver-step-by-step",
     "/bn/blog/hajj-2027-uk-dates-nusuk-registration-cost",
@@ -178,6 +178,7 @@
     "/bangladesh": "F01/F02 published EN departure hub.",
     "/bn/bangladesh": "F01/F02 published BN departure hub.",
     "/bn/blog/umrah-hajj-guide-united-kingdom-2026": "Owner correction (18 December 2026): the UK Umrah/Hajj hub is English-only, matching the repo's English-only article contract for non-Bengali-audience guides. The Bengali route was removed; Bengali Hajj/Umrah content remains on the Bangladesh guide.",
+    "/bn/blog/uk-umrah-packages-atol-operator-checks": "Owner UK query-binding sprint, Day 2 (18 December 2026): the UK Umrah package guide is English-only, matching the repo's English-only article contract for non-Bengali-audience guides. The Bengali route was removed; the English route remains.",
     "/uk": "PR #148 step-4 market hub, repaired and published by PR #153; the route did not exist in the baseline revision.",
     "/uk/umrah": "UK Umrah & Hajj page mirroring BD structure with UK-specific GBP costs, ATOL checks, UK visa routes, and 6 UK blog playbooks. English-only market page, not in baseline revision.",
     "/tools/uk261-flight-delay-compensation": "UK growth release (owner-approved sequence): new UK/EU Regulation 261/2004 delay-compensation starting-point tool. English-only functional copy, English-first per the /uk hub; BN twin is the shared bilingual /tools framework chrome. New route, not in the baseline revision.",

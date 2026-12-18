@@ -296,6 +296,7 @@ export const OFFICIAL_ORGANISATIONS: readonly OfficialOrganisation[] = [
   org("gb-report-fraud", "Report Fraud (police reporting service)", "Report Fraud (পুলিশ রিপোর্টিং সেবা)", "government", "GB", "consumer", ["reportfraud.police.uk"]),
   org("gb-gov-uk", "GOV.UK (UK Government)", "GOV.UK (যুক্তরাজ্য সরকার)", "government", "GB", "government", ["gov.uk", "assets.publishing.service.gov.uk"], true),
   org("gb-caa", "UK Civil Aviation Authority (CAA)", "যুক্তরাজ্য সিভিল এভিয়েশন অথরিটি (CAA)", "government", "GB", "consumer", ["caa.co.uk"]),
+  org("gb-companies-house", "Companies House (UK company register)", "কোম্পানিজ হাউস (যুক্তরাজ্য কোম্পানি নিবন্ধন)", "government", "GB", "consumer", ["find-and-update.company-information.service.gov.uk"]),
   org("gb-atol", "ATOL (UK package-holiday protection scheme)", "এটিওএল (যুক্তরাজ্যের প্যাকেজ-হলিডে সুরক্ষা স্কিম)", "portal", "GB", "consumer", ["atol.org"]),
   org("gb-legislation", "UK Legislation (legislation.gov.uk)", "যুক্তরাজ্যের আইন (legislation.gov.uk)", "government", "GB", "consumer", ["legislation.gov.uk"]),
   org("gb-travelhealthpro", "TravelHealthPro (UK National Travel Health Network and Centre)", "TravelHealthPro (যুক্তরাজ্যের ন্যাশনাল ট্রাভেল হেলথ নেটওয়ার্ক অ্যান্ড সেন্টার)", "government", "GB", "health", ["travelhealthpro.org.uk"]),
@@ -352,6 +353,8 @@ export const NON_OFFICIAL_HOSTS: readonly string[] = [
   "asianimage.co.uk", "manchestereveningnews.co.uk", "news.bbc.co.uk", "thebusinessdesk.com",
   // Independent consumer charity, not a government regulator.
   "citizensadvice.org.uk",
+  // Travel trade association, not a government or statutory regulator.
+  "abta.com",
   // news and trade press (a state-owned news agency reporting a rule is still a news report)
   "bangladeshmonitor.com.bd", "bdnews24.com", "bssnews.net", "dhakatribune.com", "tbsnews.net",
   "thedailystar.net", "tob.news", "viewsbangladesh.com", "saudigazette.com.sa",

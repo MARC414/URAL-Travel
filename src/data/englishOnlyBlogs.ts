@@ -35,6 +35,10 @@ export const ENGLISH_ONLY_BLOG_SLUGS: readonly string[] = [
   // UK-market Umrah/Hajj pillar: British passport routes, GBP costs and FCDO
   // advice; Bengali copy is for Bangladesh-facing Hajj/Umrah guides only.
   "umrah-hajj-guide-united-kingdom-2026",
+  // UK-market package guide: ATOL, named-agent vetting and GBP package
+  // benchmarks for UK travellers, not a Bengali-reader audience (owner rule,
+  // 18 December 2026).
+  "uk-umrah-packages-atol-operator-checks",
 ];
 
 /** True when this slug is declared English-only (and so must have no Bengali twin). */

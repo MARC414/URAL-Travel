@@ -128,8 +128,13 @@ if (process.argv.includes("--built")) {
       const doc = parse(html);
       assert.equal(doc.querySelectorAll("table").length, 2);
       assert.ok(doc.querySelectorAll('a[href*="reportfraud.police.uk"]').length);
-      const inbound = readFileSync(`dist/${prefix}blog/uk-umrah-packages-atol-operator-checks.html`, "utf8");
+      const inbound = readFileSync("dist/blog/uk-umrah-packages-atol-operator-checks.html", "utf8");
       assert.ok(inbound.includes(`/blog/${slug}`));
+      assert.equal(
+        existsSync("dist/bn/blog/uk-umrah-packages-atol-operator-checks.html"),
+        false,
+        "the English-only UK packages page has no Bengali twin",
+      );
       const hits = searchSite(prepared, locale === "bn" ? "ওমরাহ প্রতারণা" : "UK Hajj fraud", locale, 5);
       assert.ok(hits.some(hit => hit.path.endsWith(`/blog/${slug}`)));
     }
