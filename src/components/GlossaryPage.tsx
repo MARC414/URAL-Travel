@@ -4,7 +4,7 @@ import { ArrowRight, ExternalLink, Landmark, Search, X } from "lucide-react";
 import { GLOSSARY_GROUPS, GLOSSARY_TERMS, glossaryTermsByGroup, type GlossaryGroupId, type GlossaryTerm } from "../data/glossary";
 import type { Language } from "../translations";
 import { GLOSSARY_COPY, formatGlossaryCount, glossaryGroupSectionId, glossaryTermAnchor } from "../utils/glossaryCopy";
-import { toBengaliPath } from "../utils/localeRoutes";
+import { hasBengaliCounterpart, toBengaliPath } from "../utils/localeRoutes";
 import { OFFICIAL_RESOURCES_PATH } from "../utils/officialResourcesMeta";
 
 interface GlossaryPageProps {
@@ -37,7 +37,8 @@ export default function GlossaryPage({ lang, onNavigate }: GlossaryPageProps) {
   const [topic, setTopic] = useState<GlossaryGroupId | "all">("all");
 
   const count = (value: number) => formatGlossaryCount(value, locale);
-  const localPath = (path: string) => (isBn ? toBengaliPath(path) : path);
+  const localPath = (path: string) =>
+    isBn && hasBengaliCounterpart(path) ? toBengaliPath(path) : path;
   // JetBrains Mono has no Bengali digits; Bengali counts use the body face.
   const numberFont = isBn ? "font-sans" : "font-mono";
 

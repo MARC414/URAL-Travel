@@ -7,6 +7,7 @@
  * Shared by `npm run test:glossary` and `npm run verify:build`.
  */
 import { getLocalizedBlogs } from "../src/data/bengaliContent";
+import { isEnglishOnlyBlogSlug } from "../src/data/englishOnlyBlogs";
 import { GLOSSARY_GROUPS, GLOSSARY_TERMS, glossaryTermsByGroup } from "../src/data/glossary";
 import { getOfficialSources } from "../src/data/officialSources";
 
@@ -125,9 +126,9 @@ export function runGlossaryChecks(): GlossaryCheck[] {
       if (HUB_PATHS.has(guide)) return false;
       if (/^\/visa\/[a-z-]+-visa$/.test(guide) || /^\/tools\/[a-z-]+$/.test(guide)) return false;
       const slug = guide.match(/^\/blog\/([a-z0-9-]+)$/)?.[1];
-      return !slug || !published.en.has(slug) || !published.bn.has(slug);
+      return !slug || !published.en.has(slug) || (!published.bn.has(slug) && !isEnglishOnlyBlogSlug(slug));
     }).map((term) => `${term.id} → ${term.guide}`),
-    "every URAL guide link is a hub, visa, tool or published blog path in both languages"
+    "every URAL guide link is a hub, visa, tool or published blog path (with a Bengali page unless declared English-only)"
   );
 
   const officialUrls = new Set(getOfficialSources().map((source) => source.url));

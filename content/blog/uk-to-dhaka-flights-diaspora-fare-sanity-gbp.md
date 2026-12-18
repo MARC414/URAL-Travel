@@ -28,7 +28,7 @@ faqHeadingBn: "১০. সচরাচর জিজ্ঞাসা"
 audience: uk
 audienceLabelEn: UK travellers to Bangladesh
 audienceLabelBn: বাংলাদেশ যেতে যুক্তরাজ্যের ভ্রমণকারীদের
-aeoSummary: "Direct UK→Dhaka runs from Heathrow (Biman, Virgin Atlantic) and Manchester (Biman seasonal); Birmingham has no non-stop. Dated 14 Nov 2026: cheapest return £489 one-stop, £749 non-stop. Multi-city UK→JED→DAC often beats roundtrip for Umrah-return trips. Biman includes 30 kg + 5 L Zamzam on selected fares; others charge separately. London travel agents can quote £100–£200 above direct airline prices — compare on the airline site or our flight search before paying."
+aeoSummary: "Direct UK→DAC flights run from Heathrow (Biman, Virgin Atlantic) and Manchester (Biman seasonal); Birmingham has no non-stop. Dated 14 Nov 2026: cheapest return £489 one-stop, £749 non-stop. Multi-city UK→JED→DAC often beats roundtrip for Umrah-return trips. Biman includes 30 kg + 5 L Zamzam on selected fares; others charge separately. London travel agents can quote £100–£200 above direct airline prices — compare on the airline site or our flight search before paying."
 aeoSummaryBn: "সরাসরি যুক্তরাজ্য→ঢাকা হয়ফরো (বিমান, ভার্জিন আটলান্টিক) ও ম্যানচেস্টার (বিমান মৌসুমানুসারী) থেকে; বার্মিংহামে নন-স্টপ নেই। ১৪ নভেম্বর ২০২৬-এ স্ন্যাপশট: £৪৮৯ এক-স্টপ, £৭৪৯ নন-স্টপ রিটার্ন। ওমরাহ ফেরাতে মাল্টি-সিটি UK→JED→DAC প্রায়শই রাউন্ডট্রিপের চেয়ে ভালো দাম দেয়। বিমান নির্বাচিত ভাড়ায় ৩০ কেজি + ৫ লিটার জমজম দেয়; অন্যদের আলাদা চার্জ। লন্ডনের ট্রাভেল এজেন্ট সরাসরি এয়ারলাইন সাইটের চেয়ে £১০০–২০০ বেশি কোট করতে পারে — আমাদের ফ্লাইট সার্চে বা এয়ারলাইন সাইটে মিলিয়ে টাকা দিন।"
 aeoFacts:
   - label: Direct UK airports

@@ -40,6 +40,20 @@ assert.equal(getPostsDueForPublishing(dueFixtures, nowAtPublish, true).length, 2
 
 const repoPosts = loadScheduledBlogPosts();
 assert.ok(repoPosts.length >= 4, "the retained articles must stay in content/blog");
+
+const ukHubPost = repoPosts.find((post) => post.slug === "umrah-hajj-guide-united-kingdom-2026");
+assert.ok(ukHubPost, "the UK Umrah pillar must remain in content/blog");
+assert.equal(ukHubPost.englishOnly, true, "the UK hub must be declared English-only");
+assert.equal(ukHubPost.bengaliBody, "", "the UK hub must carry no Bengali body section");
+assert.equal(ukHubPost.titleBn, "", "the UK hub must carry no Bengali title");
+assert.equal(ukHubPost.summaryBn, "", "the UK hub must carry no Bengali summary");
+assert.equal(ukHubPost.categoryBn, "", "the UK hub must carry no Bengali category");
+assert.equal(ukHubPost.authorBn, "", "the UK hub must carry no Bengali author metadata");
+assert.equal(ukHubPost.readTimeBn, "", "the UK hub must carry no Bengali read-time metadata");
+assert.equal(ukHubPost.internalLinksBn.length, 0, "the UK hub must carry no Bengali internal links");
+assert.ok(ukHubPost.englishBody.includes("## Can I go to Umrah from the UK?"));
+assert.ok(ukHubPost.englishBody.includes("Frequently Asked Questions"));
+assert.doesNotMatch(ukHubPost.englishBody, /[\u0980-\u09FF]/, "the UK hub body must contain no Bengali letters");
 for (const retainedSlug of [
   "coxs-bazar-travel-guide-flights-train-hotels-costs-bangladesh",
   "kathmandu-to-coxs-bazar-flights-route-status-booking",

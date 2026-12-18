@@ -31,10 +31,15 @@ function test(name: string, fn: () => void) {
   console.log(`PASS ${name}`);
 }
 
-test("a removed old route fails", () => {
+test("a removed old route fails unless the manifest approves that exact path", () => {
+  const before = baseline([route("/visa"), route("/bn/blog/old-guide")]);
+  const after = baseline([route("/visa")]);
   assert.throws(
-    () => assertRoutePreservation(baseline([route("/visa"), route("/flights")]), baseline([route("/visa")]), [], []),
+    () => assertRoutePreservation(before, after, [], []),
     /removed route/i,
+  );
+  assert.doesNotThrow(() =>
+    assertRoutePreservation(before, after, [], [], ["/bn/blog/old-guide"]),
   );
 });
 

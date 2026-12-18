@@ -52,7 +52,7 @@ test("en: metadata, date and the eight sources", () => {
   for (const [index, ref] of entry!.references!.entries()) {
     assert.ok(ref.url.startsWith("https://"), `${index}: not https`);
     assert.ok(ref.name.length > 20, `${index}: thin English name`);
-    assert.ok(ref.nameBn.length > 20, `${index}: missing Bengali name`);
+    assert.ok((ref.nameBn ?? "").length > 20, `${index}: missing Bengali name`);
   }
 });
 

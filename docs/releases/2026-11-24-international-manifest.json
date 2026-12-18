@@ -42,6 +42,9 @@
     "/tools/esim-comparison",
     "/bn/tools/esim-comparison"
   ],
+  "allowedRemovedPaths": [
+    "/bn/blog/umrah-hajj-guide-united-kingdom-2026"
+  ],
   "allowedChangedPaths": [
     "/",
     "/bn/",
@@ -73,9 +76,6 @@
     "/blog/hajj-2027-uk-dates-nusuk-registration-cost",
     "/blog/ramadan-umrah-2027-uk-dates-fares-last-ten-nights",
     "/blog/madinah-first-uk-umrah-routings-open-jaw-stopover",
-    "/blog/uk-to-dhaka-flights-diaspora-fare-sanity-gbp",
-    "/bn/blog/uk-to-dhaka-flights-diaspora-fare-sanity-gbp",
-    "/bn/blog/umrah-hajj-guide-united-kingdom-2026",
     "/bn/blog/uk-umrah-packages-atol-operator-checks",
     "/bn/blog/uk-to-saudi-flights-umrah-direct-or-connecting",
     "/bn/blog/uk-passport-umrah-visa-eta-evisa-waiver-step-by-step",
@@ -85,7 +85,6 @@
     "/bn/hotels",
     "/bn/visa",
     "/bn/contact",
-    "/blog/cheap-flight-booking-hacks-dhaka",
     "/blog/nepal-vs-thailand-first-trip",
     "/blog/hotel-savings-guide-bangkok-kl-dubai",
     "/blog/halal-food-guide-bangkok-bangladesh",
@@ -126,7 +125,6 @@
     "/blog/family-elderly-umrah-hotels-ground-access",
     "/blog/makkah-hotel-walking-time-vs-map-distance",
     "/blog/hajj-umrah-accommodation-guide-makkah-madinah",
-    "/bn/blog/cheap-flight-booking-hacks-dhaka",
     "/bn/blog/nepal-vs-thailand-first-trip",
     "/bn/blog/hotel-savings-guide-bangkok-kl-dubai",
     "/bn/blog/halal-food-guide-bangkok-bangladesh",
@@ -170,11 +168,16 @@
     "/flights/dhaka-islamabad",
     "/destinations/kashmir-guide",
     "/destinations/london-guide",
-    "/bn/destinations/london-guide"
+    "/bn/destinations/london-guide",
+    "/visa-free-countries",
+    "/bn/visa-free-countries",
+    "/bn/umrah",
+    "/bn/glossary"
   ],
   "reasons": {
     "/bangladesh": "F01/F02 published EN departure hub.",
     "/bn/bangladesh": "F01/F02 published BN departure hub.",
+    "/bn/blog/umrah-hajj-guide-united-kingdom-2026": "Owner correction (18 December 2026): the UK Umrah/Hajj hub is English-only, matching the repo's English-only article contract for non-Bengali-audience guides. The Bengali route was removed; Bengali Hajj/Umrah content remains on the Bangladesh guide.",
     "/uk": "PR #148 step-4 market hub, repaired and published by PR #153; the route did not exist in the baseline revision.",
     "/uk/umrah": "UK Umrah & Hajj page mirroring BD structure with UK-specific GBP costs, ATOL checks, UK visa routes, and 6 UK blog playbooks. English-only market page, not in baseline revision.",
     "/tools/uk261-flight-delay-compensation": "UK growth release (owner-approved sequence): new UK/EU Regulation 261/2004 delay-compensation starting-point tool. English-only functional copy, English-first per the /uk hub; BN twin is the shared bilingual /tools framework chrome. New route, not in the baseline revision.",
@@ -304,7 +307,13 @@
     "/bn/blog/makkah-to-madinah-haramain-train-vs-bus-taxi": "3 Dec 2026: renderer-wide link compliance and attribution — affiliate links now carry rel=sponsored (previously only the marker=675992 link did) and the article CTA carries sub_id=<provider>_blog_<slug>. Copy unchanged. Owner-approved.",
     "/bn/blog/family-elderly-umrah-hotels-ground-access": "3 Dec 2026: renderer-wide link compliance and attribution — affiliate links now carry rel=sponsored (previously only the marker=675992 link did) and the article CTA carries sub_id=<provider>_blog_<slug>. Copy unchanged. Owner-approved.",
     "/bn/blog/makkah-hotel-walking-time-vs-map-distance": "3 Dec 2026: renderer-wide link compliance and attribution — affiliate links now carry rel=sponsored (previously only the marker=675992 link did) and the article CTA carries sub_id=<provider>_blog_<slug>. Copy unchanged. Owner-approved.",
-    "/bn/blog/hajj-umrah-accommodation-guide-makkah-madinah": "3 Dec 2026: renderer-wide link compliance and attribution — affiliate links now carry rel=sponsored (previously only the marker=675992 link did) and the article CTA carries sub_id=<provider>_blog_<slug>. Copy unchanged. Owner-approved."
+    "/bn/blog/hajj-umrah-accommodation-guide-makkah-madinah": "3 Dec 2026: renderer-wide link compliance and attribution — affiliate links now carry rel=sponsored (previously only the marker=675992 link did) and the article CTA carries sub_id=<provider>_blog_<slug>. Copy unchanged. Owner-approved.",
+    "/blog/uk-to-dhaka-flights-diaspora-fare-sanity-gbp": "Owner-authored UK growth guide published from the scheduled queue on 17 December 2026; route was absent from the pre-international baseline. Owner-approved Release 2 UK guide.",
+    "/bn/blog/uk-to-dhaka-flights-diaspora-fare-sanity-gbp": "Bengali twin of the owner-authored UK growth guide published from the scheduled queue on 17 December 2026; route was absent from the pre-international baseline. Owner-approved Release 2 UK guide.",
+    "/visa-free-countries": "Owner-requested content upgrade programme, Day 1 (18 December 2026; pending deployment approval): destination table, published-count reconciliation table and question headings. No visa rule changed; sources remain those in src/data/visaFreeData.ts.",
+    "/bn/visa-free-countries": "Bengali twin of the Day 1 /visa-free-countries upgrade (18 December 2026; pending deployment approval): matching destination and count-reconciliation tables and question headings.",
+    "/bn/umrah": "Owner correction (18 December 2026): the Bengali Umrah hub now lists only Bengali guides with a Bengali page; the English-only UK Umrah hub link was removed. This is the same English-only rule applied to the UK blog twin, not a content rewrite of the Bangladesh guide.",
+    "/bn/glossary": "Owner correction (18 December 2026): the Bengali glossary's Travel advice term now links to the English-only UK Umrah hub at its English URL instead of the removed Bengali route. All other term links are unchanged."
   },
   "batches": {
     "2026-12-03-affiliate-disclosure-and-attribution": {

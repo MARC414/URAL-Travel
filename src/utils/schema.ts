@@ -75,12 +75,17 @@ export function toIsoDate(
  * Parses the single-editor byline string "Farhan Momen (Founder & Travel
  * Editor)" into a Schema.org Person entity linked to the URAL Organization.
  */
-export function parseAuthor(authorRaw?: string, inLanguage = "en-BD") {
+export function parseAuthor(
+  authorRaw?: string,
+  inLanguage = "en-BD",
+  audience: "uk" | "bd" = "bd",
+) {
   const raw = (authorRaw || "Farhan Momen (Founder & Travel Editor)").trim();
   const match = raw.match(/^([^(]+?)(?:\s*\(([^)]+)\))?$/);
   const name = (match?.[1] || raw).trim();
   const jobTitle = (match?.[2] || "Founder & Travel Editor").trim();
   const profile = getAuthorProfile(name);
+  const isBengali = inLanguage.toLowerCase().startsWith("bn");
 
   return {
     "@type": "Person" as const,
@@ -92,14 +97,16 @@ export function parseAuthor(authorRaw?: string, inLanguage = "en-BD") {
           ...(profile.alternateNames.length > 0
             ? { alternateName: profile.alternateNames }
             : {}),
-          description: inLanguage.toLowerCase().startsWith("bn")
+          description: isBengali
             ? profile.bioBn
-            : profile.bioEn,
+            : audience === "uk"
+              ? profile.bioEnUk
+              : profile.bioEn,
           ...(profile.portfolioUrl ? { url: profile.portfolioUrl } : {}),
           ...(profile.sameAs.length > 0 ? { sameAs: profile.sameAs } : {}),
           subjectOf: profile.creativeWorks.map((work) => ({
             "@type": "CreativeWork" as const,
-            name: inLanguage.toLowerCase().startsWith("bn")
+            name: isBengali
               ? work.titleBn
               : work.titleEn,
             url: work.url,
@@ -281,6 +288,7 @@ export function articleSchema(options: {
   imageUrl?: string;
   imageCaption?: string;
   inLanguage?: string;
+  audience?: "uk" | "bd";
 }) {
   const {
     url,
@@ -294,6 +302,7 @@ export function articleSchema(options: {
     imageUrl = `${BASE_URL}/img/blog/${slug}.jpg`,
     imageCaption,
     inLanguage = "en-BD",
+    audience = "bd",
   } = options;
 
   const isoPub = toIsoDate(datePublished);
@@ -315,7 +324,7 @@ export function articleSchema(options: {
     },
     datePublished: isoPub,
     dateModified: isoMod,
-    author: parseAuthor(authorRaw, inLanguage),
+    author: parseAuthor(authorRaw, inLanguage, audience),
     publisher: { "@id": SITE_ORG_ID },
     articleSection,
     inLanguage,

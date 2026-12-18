@@ -32,6 +32,9 @@ export const ENGLISH_ONLY_BLOG_SLUGS: readonly string[] = [
   // UK-market Kashmir itinerary: FCDO safety warning and NADRA visa rules for
   // UK passport holders; not a Bengali-reader audience (owner rule, 13 December 2026).
   "kashmir-itinerary-uk-passport-holders-azad-kashmir-visa-guide-2026",
+  // UK-market Umrah/Hajj pillar: British passport routes, GBP costs and FCDO
+  // advice; Bengali copy is for Bangladesh-facing Hajj/Umrah guides only.
+  "umrah-hajj-guide-united-kingdom-2026",
 ];
 
 /** True when this slug is declared English-only (and so must have no Bengali twin). */

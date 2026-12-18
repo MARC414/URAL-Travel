@@ -129,7 +129,7 @@ export interface BlogPost {
   author: string;
   readTime: string;
   /** Article-specific references; category-level portal links are used when absent. */
-  references?: { name: string; nameBn: string; url: string }[];
+  references?: { name: string; nameBn?: string; url: string }[];
   /**
    * Long-form body. Optional on purpose: the 43 English bodies live in
    * `src/data/blogContent.ts` and are imported lazily on blog routes, so
@@ -157,6 +157,7 @@ export interface BlogPost {
    * Optional: absent means the panel does not render. Chosen by where the
    * reader is in the journey, never by what the article is about.
    */
+  audience?: "uk" | "bd";
   journeyStage?: "prepare" | "travel" | "perform" | "return";
   internalLinks: { text: string; path: string }[];
   affiliateCTA?: {

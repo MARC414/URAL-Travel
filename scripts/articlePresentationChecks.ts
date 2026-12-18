@@ -7,9 +7,10 @@ import { BLOG_BODY } from "../src/data/blogContent";
 import { getLocalizedBlogs, getLocalizedHajjFaqs } from "../src/data/bengaliContent";
 import BlogPostRouteView from "../src/routes/BlogPostRouteView";
 import {
-  ARTICLE_PLANNING_HUBS, articleLinkPath, articleLinkHref,
+  articleLinkPath, articleLinkHref, getArticlePlanningHubs,
   getArticlePlanningLinks, getArticleRelatedPosts, type ArticleLocale,
 } from "../src/utils/blogPresentation";
+import { isUkAudiencePost } from "../src/utils/blogAeoPanel";
 import { getBlogCoverImage } from "../src/utils/blogCoverImages";
 import { getBlogAeoSnippet50Words } from "../src/utils/blogSnippets";
 import { getRelatedBlogPosts } from "../src/utils/blogLinks";
@@ -54,7 +55,12 @@ function presentationProblems(html: string, post: BlogPost, canonical: BlogPost,
   const expectedPlanning = getArticlePlanningLinks(post).map((link) => ({ href: articleLinkHref(link.path, locale), text: plain(link.text) }));
   if (!equal(planning.map(({ href, text }) => ({ href, text })), expectedPlanning)) problems.push("curated targets or complete labels differ");
   const hubs = anchors(section(html, "planning-hub-links"));
-  if (!equal(hubs.map(({ href, text }) => ({ href, text })), ARTICLE_PLANNING_HUBS.map((hub) => ({ href: articleLinkHref(hub.path, locale), text: hub[locale] })))) {
+  const hubAudience = locale === "en" && isUkAudiencePost(canonical.slug) ? "uk" : "bd";
+  const expectedHubs = getArticlePlanningHubs(locale, hubAudience).map((hub) => ({
+    href: articleLinkHref(hub.path, locale),
+    text: hub.text,
+  }));
+  if (!equal(hubs.map(({ href, text }) => ({ href, text })), expectedHubs)) {
     problems.push("localized planning hubs differ");
   }
   const related = anchors(section(html, "related-travel-guides")).filter((link) => link.attributes.includes("data-related-article="));

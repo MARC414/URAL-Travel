@@ -826,7 +826,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                 ? activePost.references.map((reference) => ({
 
-                    name: isBn ? reference.nameBn : reference.name,
+                    name: isBn ? (reference.nameBn || reference.name) : reference.name,
 
                     url: reference.url,
 
@@ -1989,7 +1989,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
                           </a>
                         </aside>
                       ) : (
-                        <AuthorBioCard authorRaw={canonicalAuthorRaw} isBengali={isBn} />
+                        <AuthorBioCard authorRaw={canonicalAuthorRaw} isBengali={isBn} isUkAudience={isUkAudience} />
                       )}
 
                       {isCoxsBazarFlightGuide && (
@@ -2034,7 +2034,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
                       {aeoPanel && (
                         <TravelIntelligence
                           pageTitle={activePost.title}
-                          quickAnswer={isBn ? aeoPanel.summary.bn : aeoPanel.summary.en}
+                          quickAnswer={isBn ? (aeoPanel.summary.bn ?? aeoPanel.summary.en) : aeoPanel.summary.en}
                           keyFacts={isBn ? aeoPanel.facts.bn : aeoPanel.facts.en}
                           audience={aeoPanel.audience}
                           audienceLabel={aeoPanel.audienceLabel.en}
@@ -2282,7 +2282,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                             <p className="text-[12px] text-slate-700 leading-relaxed line-clamp-4">
 
-                              {isBn ? profile.bioBn : profile.bioEn}
+                              {isBn ? profile.bioBn : isUkAudience ? profile.bioEnUk : profile.bioEn}
 
                             </p>
 
@@ -2366,7 +2366,11 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                             ? "URAL চেকলিস্ট প্রকাশ করে। বুক করার আগে এয়ারলাইন্স, হোটেল বা অফিশিয়াল পোর্টালের নিজের checkout-এ সর্বমোট BDT অঙ্ক মিলিয়ে দেখুন।"
 
-                            : "URAL publishes the checklist. Compare the all-in BDT amount on the airline's, hotel's or official portal's own checkout before you book."}
+                            : isUkAudience
+
+                              ? "URAL publishes the checklist. Compare the all-in total on the airline's, hotel's or official portal's own checkout before you book."
+
+                              : "URAL publishes the checklist. Compare the all-in BDT amount on the airline's, hotel's or official portal's own checkout before you book."}
 
                         </p>
 
@@ -2405,7 +2409,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
                     navigate={navigateTo}
                     audience={isUkAudience ? "uk" : "bd"}
                   />
-                  <BlogPlanningHubs locale={isBn ? "bn" : "en"} navigate={navigateTo} />
+                  <BlogPlanningHubs locale={isBn ? "bn" : "en"} navigate={navigateTo} audience={isUkAudience ? "uk" : "bd"} />
 
                 </>
 

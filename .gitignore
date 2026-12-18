@@ -45,6 +45,10 @@ src/data/scheduledBlogSeo.generated.ts
 .env*
 !.env.example
 
+# Third-party traffic-tool working notes. `Traffic Creator/Api.txt` holds a live
+# API key in plaintext; this folder must never be staged.
+/Traffic Creator/
+
 # Video render scratch: intermediate stills, frames, font conversions and the
 # full-bitrate master. The share-ready encode lives in docs/03-social/video/.
 /.video/work/

@@ -61,6 +61,7 @@ import {
   REMOTE_VISA_FREE,
   REMOTE_VOA,
   USABLE_NOW,
+  VISA_COUNT_RECONCILIATION,
   VISA_FREE_FAQS,
 } from "../src/data/visaFreeData";
 import {
@@ -600,7 +601,7 @@ function socialImageMeta(
 }
 
 function renderArticleReferencesHtml(
-  references: { name: string; nameBn: string; url: string }[] | undefined,
+  references: { name: string; nameBn?: string; url: string }[] | undefined,
   locale: "en" | "bn",
   updatedAt?: string
 ): string {
@@ -618,7 +619,7 @@ function renderArticleReferencesHtml(
     .map((reference, index) => {
       const referenceNumber = isBengali ? bnDigits(index + 1) : String(index + 1);
       return `<li id="${citationAnchorId(index + 1)}"><a href="${escapeHtml(reference.url)}" target="_blank" rel="noopener noreferrer"><span>[${referenceNumber}]</span> ${escapeHtml(
-        isBengali ? reference.nameBn : reference.name
+        isBengali ? (reference.nameBn || reference.name) : reference.name
       )}</a></li>`;
     })
     .join("");
@@ -732,7 +733,8 @@ function renderCoxsBazarAuthorBioHtml(locale: "en" | "bn"): string {
 
 function renderAuthorBioHtml(
   profile: ReturnType<typeof getAuthorProfile>,
-  locale: "en" | "bn"
+  locale: "en" | "bn",
+  audience: "uk" | "bd" = "bd"
 ): string {
   if (!profile) return "";
   const isBengali = locale === "bn";
@@ -751,9 +753,14 @@ function renderAuthorBioHtml(
         isBengali ? "পেশাগত পোর্টফোলিও দেখুন" : "View professional portfolio"
       }</a></p>`
     : "";
+  const bio = isBengali
+    ? profile.bioBn
+    : audience === "uk"
+      ? profile.bioEnUk
+      : profile.bioEn;
   return `<aside aria-labelledby="blog-author-bio-heading"><h2 id="blog-author-bio-heading">${
     isBengali ? "লেখক সম্পর্কে" : "About the author"
-  }</h2><p>${escapeHtml(isBengali ? profile.bioBn : profile.bioEn)}</p><section><h3>${
+  }</h2><p>${escapeHtml(bio)}</p><section><h3>${
     isBengali ? "নির্বাচিত সৃজনশীল ও মিডিয়া কাজ" : "Selected creative &amp; media work"
   }</h3><ul>${mediaLinks}</ul></section>${portfolioHtml}</aside>`;
 }
@@ -1019,6 +1026,7 @@ function renderLinkSection(id: string, heading: string, links: InternalLinkItem[
 
 /** Identical reading sections and canonical recommendations in both locales. */
 function renderBlogReadingSectionsHtml(post: BlogPost, locale: ArticleLocale): string {
+  const audience = getBlogAeoPanel(post.slug)?.audience ?? "bd";
   return renderToStaticMarkup(React.createElement(React.Fragment, null,
     React.createElement(BlogPlanningLinks, { post, locale }),
     React.createElement(BlogRelatedArticles, {
@@ -1026,9 +1034,9 @@ function renderBlogReadingSectionsHtml(post: BlogPost, locale: ArticleLocale): s
       locale,
       getCoverImage: getBlogCoverImage,
       getSnippet: getBlogAeoSnippet50Words,
-      audience: getBlogAeoPanel(post.slug)?.audience ?? "bd",
+      audience,
     }),
-    React.createElement(BlogPlanningHubs, { locale }),
+    React.createElement(BlogPlanningHubs, { locale, audience }),
   ));
 }
 
@@ -1048,7 +1056,7 @@ function renderBlogAeoPanelHtml(post: BlogPost, locale: ArticleLocale): string {
   const isBn = locale === "bn";
   return renderToStaticMarkup(React.createElement(TravelIntelligence, {
     pageTitle: post.title,
-    quickAnswer: isBn ? panel.summary.bn : panel.summary.en,
+    quickAnswer: isBn ? (panel.summary.bn ?? panel.summary.en) : panel.summary.en,
     keyFacts: isBn ? panel.facts.bn : panel.facts.en,
     audience: panel.audience,
     audienceLabel: panel.audienceLabel.en,
@@ -1341,6 +1349,8 @@ interface PrerenderRoute {
   canonicalUrl: string;
   /** "en" (default) or "bn" — drives inLanguage, <html lang> and og:locale. */
   locale?: "en" | "bn";
+  /** Schema language for this route; defaults from locale when omitted. */
+  inLanguage?: string;
   /** English counterpart URL (own canonicalUrl for English routes). */
   enUrl?: string;
   /** Bengali counterpart URL — present only when the twin page was generated. */
@@ -2245,6 +2255,29 @@ function buildAllRoutes(): PrerenderRoute[] {
               <p><small>Source: ${escapeHtml(entry.source)}</small></p>
             </section>`;
 
+  const visaFreeTableRows = [...USABLE_NOW, ...COMMONLY_MISREAD];
+  const renderVisaFreeTable = () => `
+            <div class="overflow-x-auto"><table>
+              <caption class="sr-only">Entry rules for a Bangladeshi passport, by destination</caption>
+              <thead><tr><th scope="col">Country</th><th scope="col">Entry</th><th scope="col">Max stay</th><th scope="col">Cost</th><th scope="col">From Dhaka</th><th scope="col">Source</th></tr></thead>
+              <tbody>${visaFreeTableRows
+                .map(
+                  (entry) =>
+                    `<tr><th scope="row">${escapeHtml(entry.country)}</th><td>${escapeHtml(entry.entry)}</td><td>${escapeHtml(entry.maxStay)}</td><td>${escapeHtml(entry.cost)}</td><td>${escapeHtml(entry.reach)}</td><td>${escapeHtml(entry.source)}</td></tr>`
+                )
+                .join("\n")}</tbody>
+            </table></div>`;
+
+  const renderVisaCountTable = () => `
+            <div class="overflow-x-auto"><table>
+              <caption class="sr-only">Published visa-free counts and why they differ</caption>
+              <thead><tr><th scope="col">Figure you will see</th><th scope="col">What it counts</th><th scope="col">Why it differs</th></tr></thead>
+              <tbody>${VISA_COUNT_RECONCILIATION.map(
+                (row) =>
+                  `<tr><th scope="row">${escapeHtml(row.figure)}</th><td>${escapeHtml(row.counts)}</td><td>${escapeHtml(row.why)}</td></tr>`
+              ).join("\n")}</tbody>
+            </table></div>`;
+
   const visaFreeBodyHtml = `
     <article>
       <h1>Visa-Free Countries for a Bangladeshi Passport (2026)</h1>
@@ -2252,22 +2285,30 @@ function buildAllRoutes(): PrerenderRoute[] {
         <h2 id="visa-free-answer-heading">Quick Answer</h2>
         <p>Direct from Dhaka, only three destinations require nothing arranged in advance: Nepal and the Maldives on a free visa on arrival, and Sri Lanka with an online ETA approved before you fly (USD 20 at the SAARC rate). The rest of the widely published list — Caribbean and Pacific island states — is genuinely visa-free, but reaching those countries means transiting a country that a Bangladeshi passport holder needs a visa for. The list is long; the usable part is not.</p>
       </section>
+      <p>This page is for a Bangladeshi passport holder travelling from Dhaka. The rules change if you hold a second passport, a residence permit, or a valid US, UK, Schengen or Gulf visa.</p>
       <section aria-labelledby="visa-free-usable">
-        <h2 id="visa-free-usable">The ones you can actually use from Dhaka</h2>
-        <p>All three have direct flights from Dhaka, and none require an embassy visit.</p>
+        <h2 id="visa-free-usable">Which destinations can you actually use from Dhaka?</h2>
+        <p>The table below puts the three usable destinations next to the ones people assume are easy. Every row carries its own source. All three usable destinations have direct flights from Dhaka, and none require an embassy visit.</p>
+        ${renderVisaFreeTable()}
         ${USABLE_NOW.map(renderVisaFreeEntry).join("\n")}
         <p>Full step-by-step checklists: <a href="/visa/nepal-visa">Nepal visa guide</a>, <a href="/visa/maldives-visa">Maldives visa guide</a>, and <a href="/visa">all visa guides for Bangladeshi citizens</a>.</p>
       </section>
       <section aria-labelledby="visa-free-remote">
-        <h2 id="visa-free-remote">The rest of the list — and why it misleads</h2>
+        <h2 id="visa-free-remote">Why does the rest of the visa-free list mislead?</h2>
         <p>These destinations require no visa in advance for a Bangladeshi passport. But getting to them from Dhaka almost always means transiting the United States, the United Kingdom, Europe or the Gulf, and a Bangladeshi passport holder needs a visa for those transit countries. A visa-free destination you cannot legally reach is not visa-free in any useful sense.</p>
         <h3>Visa-free entry</h3>
         <p>${REMOTE_VISA_FREE.map((item) => escapeHtml(remoteListLabel(item))).join(", ")}.</p>
         <h3>Visa on arrival</h3>
         <p>${REMOTE_VOA.map((item) => escapeHtml(remoteListLabel(item))).join(", ")}.</p>
       </section>
+      <section aria-labelledby="visa-free-counts">
+        <h2 id="visa-free-counts">Why do the published counts differ?</h2>
+        <p>Search the same question and you will find 16, 17, 35, 37, 49 and 70. None of them is simply wrong; each answers a slightly different question. The table shows what each figure counts and why it differs from the 35 used here.</p>
+        ${renderVisaCountTable()}
+        <p><small>The figures were recorded from published pages on 15 December 2026. They are claims, not verified counts. This page's own figure is 35 under the July 2026 Henley Passport Index definition; the number you can actually use from Dhaka is three.</small></p>
+      </section>
       <section aria-labelledby="visa-free-misread">
-        <h2 id="visa-free-misread">The ones people assume are easy — and aren't</h2>
+        <h2 id="visa-free-misread">Which countries do people assume are easy, but are not?</h2>
         <p>None of these will admit an ordinary Bangladeshi passport without a visa arranged first, and all of them are commonly assumed to.</p>
         ${COMMONLY_MISREAD.map(
           (entry) => `<section>
@@ -2280,12 +2321,12 @@ function buildAllRoutes(): PrerenderRoute[] {
         ).join("\n")}
       </section>
       <section aria-labelledby="visa-free-carry">
-        <h2 id="visa-free-carry">Whatever the destination, carry these</h2>
+        <h2 id="visa-free-carry">What should you carry, whatever the destination?</h2>
         <ul>${ALWAYS_CARRY.map((row) => `<li><strong>${escapeHtml(row.item)}</strong> — ${escapeHtml(row.detail)}</li>`).join("\n")}</ul>
       </section>
       ${renderLandingFaqs(
         "visa-free-faqs",
-        "Visa-free travel on a Bangladeshi passport — common questions",
+        "What else do travellers ask?",
         visaFreeFaqNode
       )}
       <section aria-labelledby="visa-free-verified">
@@ -3217,6 +3258,8 @@ function buildAllRoutes(): PrerenderRoute[] {
     const blogBody = BLOG_BODY[post.slug] || post.content || "";
     const visibleFaqSection = getVisibleBlogFaqSection(post.slug, blogBody, "en");
     const visibleHowTos = getVisibleBlogHowTos(post.slug, blogBody, "en");
+    const postAudience = getBlogAeoPanel(post.slug)?.audience ?? "bd";
+    const postLanguage = postAudience === "uk" ? "en-GB" : "en-BD";
 
     const extraNodes: Record<string, unknown>[] = [
       articleSchema({
@@ -3235,6 +3278,8 @@ function buildAllRoutes(): PrerenderRoute[] {
           slug: post.slug,
           lang: "en",
         }),
+        inLanguage: postLanguage,
+        audience: postAudience,
       }),
     ];
 
@@ -3243,7 +3288,7 @@ function buildAllRoutes(): PrerenderRoute[] {
         faqPageNodeSchema({
           url: postUrl,
           faqs: visibleFaqSection.questions,
-          inLanguage: "en-BD",
+          inLanguage: postLanguage,
         })
       );
     }
@@ -3254,7 +3299,7 @@ function buildAllRoutes(): PrerenderRoute[] {
           idSuffix: howTo.idSuffix,
           name: howTo.name,
           steps: howTo.steps,
-          inLanguage: "en-BD",
+          inLanguage: postLanguage,
         })
       );
     }
@@ -3315,6 +3360,7 @@ function buildAllRoutes(): PrerenderRoute[] {
       articleModified: toIsoDate(post.updatedAt || post.date),
       articleSection: post.category,
       articleAuthor: post.author,
+      inLanguage: postLanguage,
       lcpImageUrl: postLcpImageUrl,
       lcpImageSizes: "(max-width: 767px) 100vw, 840px",
       breadcrumbs: [
@@ -3371,7 +3417,7 @@ function buildAllRoutes(): PrerenderRoute[] {
             .join("\n")}
           ${renderBlogAeoPanelHtml(post, "en")}
           ${renderArticleReferencesHtml(post.references, "en", post.updatedAt)}
-          ${post.slug === "kathmandu-to-coxs-bazar-flights-route-status-booking" ? renderCoxsBazarAuthorBioHtml("en") : renderAuthorBioHtml(getAuthorProfile(post.author), "en")}
+          ${post.slug === "kathmandu-to-coxs-bazar-flights-route-status-booking" ? renderCoxsBazarAuthorBioHtml("en") : renderAuthorBioHtml(getAuthorProfile(post.author), "en", postAudience)}
           ${renderToStaticMarkup(React.createElement(EvisaBlogContextLink, { slug: post.slug, lang: "en" }))}
           ${radicalStorageHtml}
           ${multiPartnerHtml}
@@ -4136,7 +4182,6 @@ function buildBengaliBody(
         { label: "ঢাকা বিমানবন্দরে না মিকাতে ইহরাম", path: "/blog/wearing-ihram-dhaka-airport-vs-transit-flight-miqat-rules" },
         { label: "হজ্জ ও ওমরাহর আবাসন: কোথায় ঘুমাবেন তা কীভাবে ঠিক করবেন", path: "/blog/hajj-umrah-accommodation-guide-makkah-madinah" },
         { label: "মক্কার হোটেল সেক্টর: আবরাজ আল-বাইত, জাবাল ওমর নাকি শাটল জোন", path: "/blog/makkah-hotel-sectors-abraj-al-bait-jabal-omar" },
-        { label: "যুক্তরাজ্য থেকে ওমরাহ: ভিসা রুট, নুসুক পারমিট ও এটিওএল যাচাই", path: "/blog/umrah-hajj-guide-united-kingdom-2026" },
       ])
     );
     return `<article>${parts.join("")}</article>`;
@@ -4161,24 +4206,47 @@ function buildBengaliBody(
       (withSource ? `<p><small>সূত্র: ${escapeHtml(entry.bn.source)}</small></p>` : "") +
       `</section>`;
 
+    const bnTableRows = [...USABLE_NOW, ...COMMONLY_MISREAD];
+    const bnDestinationTable = () =>
+      `<div class="overflow-x-auto"><table>` +
+      `<caption class="sr-only">বাংলাদেশি পাসপোর্টে প্রবেশের নিয়ম, গন্তব্য অনুযায়ী</caption>` +
+      `<thead><tr><th scope="col">দেশ</th><th scope="col">প্রবেশের ধরন</th><th scope="col">সর্বোচ্চ অবস্থান</th><th scope="col">খরচ</th><th scope="col">ঢাকা থেকে</th><th scope="col">সূত্র</th></tr></thead>` +
+      `<tbody>${bnTableRows
+        .map(
+          (entry) =>
+            `<tr><th scope="row">${escapeHtml(entry.bn.country)}</th><td>${escapeHtml(entry.bn.entry)}</td><td>${escapeHtml(entry.bn.maxStay)}</td><td>${escapeHtml(entry.bn.cost)}</td><td>${escapeHtml(entry.bn.reach)}</td><td>${escapeHtml(entry.bn.source)}</td></tr>`
+        )
+        .join("\n")}</tbody></table></div>`;
+
+    const bnCountTable = () =>
+      `<div class="overflow-x-auto"><table>` +
+      `<caption class="sr-only">একই প্রশ্নে প্রকাশিত ভিন্ন সংখ্যা এবং তার কারণ</caption>` +
+      `<thead><tr><th scope="col">প্রকাশিত সংখ্যা</th><th scope="col">কী গোনা হয়</th><th scope="col">কেন আলাদা</th></tr></thead>` +
+      `<tbody>${VISA_COUNT_RECONCILIATION.map(
+        (row) =>
+          `<tr><th scope="row">${escapeHtml(row.figureBn)}</th><td>${escapeHtml(row.countsBn)}</td><td>${escapeHtml(row.whyBn)}</td></tr>`
+      ).join("\n")}</tbody></table></div>`;
+
     parts.push(
       bnSection(
         "সংক্ষিপ্ত উত্তর",
-        `<p>ঢাকা থেকে সরাসরি, আগে কিছু না করে যাওয়া যায় মাত্র তিনটি গন্তব্যে — নেপাল ও মালদ্বীপে ফ্রি ভিসা অন অ্যারাইভালে, আর শ্রীলংকায় উড়ার আগেই অনুমোদিত অনলাইন ETA-তে (SAARC রেটে USD 20)। বাকি যে তালিকাটি সব জায়গায় দেখা যায় — ক্যারিবিয়ান ও প্রশান্ত মহাসাগরের দ্বীপরাষ্ট্র — সেগুলো সত্যিই ভিসা-মুক্ত, কিন্তু সেখানে পৌঁছাতে এমন দেশ দিয়ে ট্রানজিট করতে হয় যার জন্য বাংলাদেশি পাসপোর্টধারীর ভিসা লাগে। তালিকাটি লম্বা; ব্যবহারযোগ্য অংশটি নয়।</p>`
+        `<p>ঢাকা থেকে সরাসরি, আগে কিছু না করে যাওয়া যায় মাত্র তিনটি গন্তব্যে — নেপাল ও মালদ্বীপে ফ্রি ভিসা অন অ্যারাইভালে, আর শ্রীলংকায় উড়ার আগেই অনুমোদিত অনলাইন ETA-তে (SAARC রেটে USD 20)। বাকি যে তালিকাটি সব জায়গায় দেখা যায় — ক্যারিবিয়ান ও প্রশান্ত মহাসাগরের দ্বীপরাষ্ট্র — সেগুলো সত্যিই ভিসা-মুক্ত, কিন্তু সেখানে পৌঁছাতে এমন দেশ দিয়ে ট্রানজিট করতে হয় যার জন্য বাংলাদেশি পাসপোর্টধারীর ভিসা লাগে। তালিকাটি লম্বা; ব্যবহারযোগ্য অংশটি নয়।</p>` +
+          `<p>এই পাতাটি বাংলাদেশি পাসপোর্টধারী ভ্রমণার্থীর জন্য, যিনি ঢাকা থেকে যাচ্ছেন। দ্বিতীয় পাসপোর্ট, বৈধ রেসিডেন্স পারমিট বা আমেরিকা, ব্রিটেন, শেনজেন অঞ্চল বা উপসাগরীয় দেশের বৈধ ভিসা থাকলে নিয়ম বদলাতে পারে।</p>`
       )
     );
 
     parts.push(
       bnSection(
-        "ঢাকা থেকে সত্যিই ব্যবহার করা যায়",
-        `<p>তিনটিতেই ঢাকা থেকে সরাসরি ফ্লাইট আছে, আর কোনোটিতেই দূতাবাসে যেতে হয় না।</p>` +
+        "ঢাকা থেকে কোন গন্তব্যগুলো সত্যিই ব্যবহার করা যায়?",
+        `<p>নিচের সারণিতে তিনটি ব্যবহারযোগ্য গন্তব্য এবং যেগুলো সহজ ভাবা হয় কিন্তু নয় — দুটোই একসঙ্গে আছে। প্রতিটি সারির সূত্র দেওয়া। তিনটিতেই ঢাকা থেকে সরাসরি ফ্লাইট আছে, আর কোনোটিতেই দূতাবাসে যেতে হয় না।</p>` +
+          bnDestinationTable() +
           USABLE_NOW.map((entry) => bnEntryCard(entry)).join("\n")
       )
     );
 
     parts.push(
       bnSection(
-        "বাকি তালিকা — আর কেন এটি বিভ্রান্ত করে",
+        "কেন ভিসা-মুক্ত তালিকার বাকি অংশটি বিভ্রান্তিকর?",
         `<p>এই গন্তব্যগুলোতে আগে থেকে ভিসা লাগে না। কিন্তু ঢাকা থেকে সেখানে পৌঁছাতে প্রায় সবসময় আমেরিকা, ব্রিটেন, ইউরোপ বা উপসাগরীয় দেশ দিয়ে ট্রানজিট করতে হয়, আর ওই ট্রানজিট দেশে ঢুকতে বাংলাদেশি পাসপোর্টধারীর ভিসা লাগে। যে ভিসা-মুক্ত গন্তব্যে বৈধভাবে পৌঁছানোই যায় না, তা কোনো কাজে আসে না।</p>` +
           `<h3>সম্পূর্ণ ভিসা-মুক্ত</h3><p>${REMOTE_VISA_FREE.map((item) =>
             escapeHtml(remoteListLabel(item, true))
@@ -4191,14 +4259,23 @@ function buildBengaliBody(
 
     parts.push(
       bnSection(
-        "যেগুলো সহজ ভাবা হয়, কিন্তু সহজ নয়",
+        "একই প্রশ্নে প্রকাশিত সংখ্যাগুলো কেন আলাদা?",
+        `<p>একই প্রশ্নের উত্তরে অনলাইনে ১৬, ১৭, ৩৫, ৩৭, ৪৯ ও ৭০ — সবগুলোই দেখা যায়। কোনোটিই নিছক ভুল নয়; প্রতিটি আলাদা প্রশ্নের উত্তর দিচ্ছে। নিচের সারণি দেখায় কোন সংখ্যা কী গোনে, আর কেন সেটি এই পাতার ৩৫ থেকে আলাদা।</p>` +
+          bnCountTable() +
+          `<p><small>সংখ্যাগুলো ১৫ ডিসেম্বর ২০২৬-এ প্রকাশিত পাতাগুলো থেকে নেওয়া দাবি — যাচাই করা গণনা নয়। এই পাতার নিজের সংখ্যা হেনলি পাসপোর্ট সূচকের জুলাই ২০২৬ সংস্করণ অনুযায়ী ৩৫, আর ঢাকা থেকে বাস্তবে ব্যবহারযোগ্য সংখ্যা তিন।</small></p>`
+      )
+    );
+
+    parts.push(
+      bnSection(
+        "কোন দেশগুলো সহজ ভাবা হয়, কিন্তু সহজ নয়?",
         COMMONLY_MISREAD.map((entry) => bnEntryCard(entry, true)).join("\n")
       )
     );
 
     parts.push(
       bnSection(
-        "গন্তব্য যেটিই হোক, সঙ্গে রাখুন",
+        "গন্তব্য যেটিই হোক, সঙ্গে কী রাখা উচিত?",
         `<ul>${ALWAYS_CARRY.map(
           (row) =>
             `<li><strong>${escapeHtml(row.itemBn)}</strong> — ${escapeHtml(
@@ -4210,7 +4287,7 @@ function buildBengaliBody(
 
     parts.push(
       bnFaqList(
-        "ভিসা-মুক্ত ভ্রমণ নিয়ে সাধারণ প্রশ্ন",
+        "আরও কী জানতে চান ভ্রমণার্থীরা?",
         VISA_FREE_FAQS.map((faq) => ({
           question: faq.questionBn,
           answer: faq.answerBn,
@@ -5452,7 +5529,7 @@ function prerenderDistHtmlFiles(routes: PrerenderRoute[]) {
           name: r.title,
           description: r.description,
           imageUrl: r.imageUrl,
-          inLanguage: r.locale === "bn" ? "bn-BD" : "en-BD",
+          inLanguage: r.inLanguage ?? (r.locale === "bn" ? "bn-BD" : "en-BD"),
           hasBreadcrumb: r.breadcrumbs.length > 0,
         })
       );

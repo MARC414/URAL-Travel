@@ -37,6 +37,7 @@ export function assertRoutePreservation(
   after: RouteBaseline,
   allowedAddedPaths: readonly string[],
   allowedChangedPaths: readonly string[],
+  allowedRemovedPaths: readonly string[] = [],
 ): void {
   assertNoDuplicates(before.routes, "baseline");
   assertNoDuplicates(after.routes, "current build");
@@ -45,9 +46,10 @@ export function assertRoutePreservation(
   const previous = new Map(before.routes.map((route) => [route.path, route]));
   const added = new Set(allowedAddedPaths);
   const changed = new Set(allowedChangedPaths);
+  const removed = new Set(allowedRemovedPaths);
 
   for (const path of previous.keys()) {
-    if (!after.routes.some((route) => route.path === path)) {
+    if (!after.routes.some((route) => route.path === path) && !removed.has(path)) {
       throw new Error(`removed route: ${path}`);
     }
   }

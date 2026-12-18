@@ -60,7 +60,7 @@ for (const locale of ["en", "bn"] as const) {
       "bindawoodholding.com/bindawood-supermarkets",
     ].entries()) {
       assert.ok(live.references![index].url.includes(host), `${index}: expecting ${host}, got ${live.references![index].url}`);
-      assert.ok(live.references![index].nameBn.length > 10, `${index}: missing bn name`);
+      assert.ok((live.references![index].nameBn ?? "").length > 10, `${index}: missing bn name`);
     }
     const digits = "০১২৩৪৫৬৭৮৯";
     const citations = [...body.matchAll(/\[([0-9০-৯]+)\]/g)].map((match) =>

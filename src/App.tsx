@@ -576,9 +576,11 @@ function getCountryDestId(country: string): string {
 function AuthorBioCard({
   authorRaw,
   isBengali,
+  isUkAudience = false,
 }: {
   authorRaw?: string;
   isBengali: boolean;
+  isUkAudience?: boolean;
 }) {
   const profile = getAuthorProfile(authorRaw);
   if (!profile) return null;
@@ -597,7 +599,7 @@ function AuthorBioCard({
             {isBengali ? "লেখক সম্পর্কে" : "About the author"}
           </h2>
           <p className="text-sm leading-7 text-slate-700">
-            {isBengali ? profile.bioBn : profile.bioEn}
+            {isBengali ? profile.bioBn : isUkAudience ? profile.bioEnUk : profile.bioEn}
           </p>
           {profile.creativeWorks.length > 0 && (
             <div className="pt-1">
@@ -1475,7 +1477,7 @@ export default function App() {
   let seoSchema: any = undefined;
   let seoBreadcrumbs: { name: string; url: string }[] = [];
   let seoImageUrl = `${SITE_ORIGIN}/og-image.jpg`;
-  const pageLanguage = lang === "bn" ? "bn-BD" : "en-BD";
+  let pageLanguage = lang === "bn" ? "bn-BD" : "en-BD";
 
   if (section === "home") {
     seoTitle = homePositioning.title;
@@ -1886,6 +1888,8 @@ export default function App() {
 
       const articleHeadline = bnPostSeo?.h1 || activePost.title;
       const articleSectionLabel = activePost.category || "Bangladesh Outbound Travel Guides";
+      const articleAudience: "uk" | "bd" = !isBn && activePost.audience === "uk" ? "uk" : "bd";
+      if (articleAudience === "uk") pageLanguage = "en-GB";
       const articleNode = articleSchema({
         url: postUrl,
         headline: articleHeadline,
@@ -1905,6 +1909,7 @@ export default function App() {
             })
           : articleHeadline,
         inLanguage: pageLanguage,
+        audience: articleAudience,
       });
 
       const articleBodyForSchema = isBn
