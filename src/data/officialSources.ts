@@ -222,6 +222,8 @@ function org(
 export const OFFICIAL_ORGANISATIONS: readonly OfficialOrganisation[] = [
   // Bangladesh
   org("bd-mrv", "Bangladesh Online MRV Portal", "বাংলাদেশ অনলাইন MRV পোর্টাল", "government", "BD", "visa", ["visa.gov.bd"]),
+  org("bd-evisa", "Bangladesh e-Visa Portal", "বাংলাদেশ ই-ভিসা পোর্টাল", "government", "BD", "visa", ["evisa.gov.bd"]),
+  org("bd-hc-london", "Bangladesh High Commission, London", "লন্ডনে বাংলাদেশ হাই কমিশন", "government", "BD", "visa", ["bangladeshhighcommission.uk"]),
   org("bd-special-branch", "Bangladesh Police Special Branch", "বাংলাদেশ পুলিশ স্পেশাল ব্রাঞ্চ", "government", "BD", "visa", ["voa.specialbranch.gov.bd"]),
   org("bd-embassy-kathmandu", "Embassy of Bangladesh in Kathmandu", "কাঠমান্ডুতে বাংলাদেশ দূতাবাস", "government", "BD", "visa", ["kathmandu.mofa.gov.bd"]),
   org("bd-hajj", "Bangladesh Haj Management Portal", "বাংলাদেশ হজ ব্যবস্থাপনা পোর্টাল", "government", "BD", "pilgrimage", ["hajj.gov.bd", "ehaj.hajj.gov.bd"]),
@@ -365,6 +367,9 @@ export const NON_OFFICIAL_HOSTS: readonly string[] = [
   "packageumrah.co.uk", "reserval.com", "roaming.grameenphone.com", "siblbd.com",
   "webook.com", "yesim.app", "gigsky.com", "ziyarago.com", "thefabryk.com", "toptravelsights.com",
   "klook.com", "superrich.co.th",
+  // Visa application outsourcer acting for governments; a commercial company,
+  // not an issuing authority, so its checklist is guidance rather than the rule.
+  "vfsglobal.com",
   // encyclopaedias and app-store listings
   "en.wikipedia.org", "saudipedia.com", "play.google.com",
   // private prayer-time and calendar sites

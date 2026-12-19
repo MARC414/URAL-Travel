@@ -57,6 +57,9 @@ export const BLOG_CATEGORY_TABS: readonly BlogCategoryTab[] = [
 /** Filter id → every post category label (both locales) that the tab groups in. */
 export const BLOG_CATEGORY_GROUPINGS: Readonly<Record<string, readonly string[]>> = {
   "Hajj & Umrah": ["Hajj & Umrah", "হজ্জ ও ওমরাহ"],
+  // The tab's Bengali label differs from its id, so without this entry every
+  // Bengali post in this category was reachable only under "All Guides".
+  "Visa & Immigration": ["Visa & Immigration", "ভিসা ও ইমিগ্রেশন", "ভিসা ও প্রবেশ"],
   "Flights, Hotels & Food": [
     "Cheap Flight Tips",
     "Hotel Planning",

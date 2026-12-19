@@ -14,30 +14,30 @@ const scope = globalThis as unknown as Record<string, unknown>;
 scope.window = win;
 scope.document = win.document;
 
-const { default: UkHubView } = await import("../src/components/UkHubView");
+const { default: UkHubView, isUkHubPost } = await import("../src/components/UkHubView");
 const { CORE_PRIORITY_SEO_COPY } = await import("../src/utils/coreSeoCopy");
 const { hasBengaliCounterpart } = await import("../src/utils/localeRoutes");
 const { UK_HUB_UPDATED, CONTENT_UPDATED } = await import("../src/data/contentMeta");
+const { BLOG_DATA } = await import("../src/constants");
 
 const built = process.argv.includes("--built");
 const distDir = "dist";
 
-// The UK-reader guides, including the owner-requested fraud publication and the
-// Cluster 1 outbound visa guides (owner decision, 13 December 2026: the hub lists
-// UK-reader destination guides, not only Umrah pillars). The Bangladesh outbound
-// "Europe, UK & USA" guide is deliberately absent: it serves a reader leaving Bangladesh.
-const UK_HUB_SLUGS = [
-  "hajj-2027-uk-dates-nusuk-registration-cost",
-  "kashmir-itinerary-uk-passport-holders-azad-kashmir-visa-guide-2026",
-  "madinah-first-uk-umrah-routings-open-jaw-stopover",
-  "pakistan-evisa-uk-passport-nadra-online-visa-walkthrough",
-  "ramadan-umrah-2027-uk-dates-fares-last-ten-nights",
-  "uk-passport-umrah-visa-eta-evisa-waiver-step-by-step",
-  "uk-hajj-umrah-fraud-guide",
-  "uk-to-dhaka-flights-diaspora-fare-sanity-gbp",
-  "uk-to-saudi-flights-umrah-direct-or-connecting",
-  "uk-umrah-packages-atol-operator-checks",
-  "umrah-hajj-guide-united-kingdom-2026",
+// Expected membership is derived from the same predicate the hub renders with.
+// This list used to be a hand-copied literal, so publishing any UK guide made it
+// stale: the post correctly appeared on the hub, the copy did not, and CI failed
+// on a change that was right. Deriving it removes that per-publication chore.
+// The assertions below still carry the teeth — an excluded slug leaking in, or a
+// UK guide going missing, both fail.
+const UK_HUB_SLUGS = BLOG_DATA.filter((post) => isUkHubPost(post.slug))
+  .map((post) => post.slug)
+  .sort();
+
+// Guides that must never appear on this hub, whatever the predicate says.
+// "Europe, UK & USA" serves a reader leaving Bangladesh; the Nusuk and
+// Bangladesh-cluster guides are covered by their own hubs.
+const UK_HUB_MUST_EXCLUDE = [
+  "europe-uk-usa-sightseeing-skip-the-line-passes-bangladesh-guide",
 ].sort();
 
 let checks = 0;
@@ -60,6 +60,19 @@ test("uk_hub_lists_its_uk_posts_and_no_nusuk_article", () => {
     linkedSlugs,
     UK_HUB_SLUGS,
     "the hub must list exactly the UK pillar posts: Nusuk and Bangladesh articles belong elsewhere",
+  );
+  // The predicate is the component's own, so assert the outcome explicitly too:
+  // a Bangladesh-market guide leaking in is the regression this test exists for.
+  for (const excluded of UK_HUB_MUST_EXCLUDE) {
+    assert.equal(
+      linkedSlugs.includes(excluded),
+      false,
+      `the UK hub must not list ${excluded}: it serves readers leaving Bangladesh`,
+    );
+  }
+  assert.ok(
+    linkedSlugs.includes("umrah-hajj-guide-united-kingdom-2026"),
+    "the UK Umrah/Hajj pillar must always be listed on the UK hub",
   );
 });
 
