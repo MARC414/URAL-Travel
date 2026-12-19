@@ -42,7 +42,9 @@
     "/tools/esim-comparison",
     "/bn/tools/esim-comparison",
     "/blog/uk-visa-logistics-bangladeshi-passport-brp-evidence",
-    "/bn/blog/uk-visa-logistics-bangladeshi-passport-brp-evidence"
+    "/bn/blog/uk-visa-logistics-bangladeshi-passport-brp-evidence",
+    "/blog/evisas-service-review-worth-paying-2026",
+    "/bn/blog/evisas-service-review-worth-paying-2026"
   ],
   "allowedRemovedPaths": [
     "/bn/blog/umrah-hajj-guide-united-kingdom-2026",
@@ -318,7 +320,9 @@
     "/bn/umrah": "Owner correction (18 December 2026): the Bengali Umrah hub now lists only Bengali guides with a Bengali page; the English-only UK Umrah hub link was removed. This is the same English-only rule applied to the UK blog twin, not a content rewrite of the Bangladesh guide.",
     "/bn/glossary": "Owner correction (18 December 2026): the Bengali glossary's Travel advice term now links to the English-only UK Umrah hub at its English URL instead of the removed Bengali route. All other term links are unchanged.",
     "/blog/uk-visa-logistics-bangladeshi-passport-brp-evidence": "Owner-authored UK guide published from the scheduled queue on 18 December 2026; route was absent from the pre-international baseline, as with the other UK growth guides.",
-    "/bn/blog/uk-visa-logistics-bangladeshi-passport-brp-evidence": "Owner-authored UK guide published from the scheduled queue on 18 December 2026; route was absent from the pre-international baseline, as with the other UK growth guides."
+    "/bn/blog/uk-visa-logistics-bangladeshi-passport-brp-evidence": "Owner-authored UK guide published from the scheduled queue on 18 December 2026; route was absent from the pre-international baseline, as with the other UK growth guides.",
+    "/blog/evisas-service-review-worth-paying-2026": "Owner-authored eVisas explainer published 19 December 2026; route was absent from the pre-international baseline.",
+    "/bn/blog/evisas-service-review-worth-paying-2026": "Owner-authored eVisas explainer published 19 December 2026; route was absent from the pre-international baseline."
   },
   "batches": {
     "2026-12-03-affiliate-disclosure-and-attribution": {

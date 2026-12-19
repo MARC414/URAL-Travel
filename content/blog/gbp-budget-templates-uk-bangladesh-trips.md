@@ -74,7 +74,7 @@ internalLinksEn:
   - text: "Halal London city guide: prayer, food, family"
     path: /blog/halal-london-city-guide
   - text: "Visa-free countries for Bangladesh passport (2026)"
-    path: /blog/visa-free-countries
+    path: /visa-free-countries
 internalLinksBn:
   - text: "UK→ঢাকা ফ্লাইট: সরাসরি রুট, ভাড়া ও লাগেজ"
     path: /blog/uk-to-dhaka-flights-diaspora-fare-sanity-gbp
@@ -87,7 +87,7 @@ internalLinksBn:
   - text: "হালাল লন্ডন সিটি গাইড: নামাজ, খাবার, পরিবার"
     path: /blog/halal-london-city-guide
   - text: "বাংলাদেশি পাসপোর্টে ভিসা-মুক্ত দেশসমূহ (২০২৬)"
-    path: /blog/visa-free-countries
+    path: /visa-free-countries
 affiliateCtaProvider: airalo
 affiliateCtaHeadline: "Stay connected on your UK→Bangladesh trip — eSIM from Airalo"
 affiliateCtaBody: "Instant eSIM data for Bangladesh (and 200+ countries). Install before you leave, land connected. No physical SIM, no roaming surprises."
