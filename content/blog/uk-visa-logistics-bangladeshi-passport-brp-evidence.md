@@ -6,8 +6,8 @@ title: "UK Visa Logistics for Bangladeshi Passport Holders (2026): BRP, Schengen
 titleBn: "বাংলাদেশি পাসপোর্টধারীদের জন্য UK ভিসা লজিস্টিক্স (২০২৬): BRP, শেঙ্গেন, ই-ভিসা ও ডুয়াল-লজিস্টিক্স নথিভুক্তি"
 summary: "Checked 14 November 2026: a Bangladeshi citizen resident in the UK applies for Bangladesh e-visa from a UK address using the UK BRP as proof of residence. Schengen visas need the UK BRP + 3-month bank statements in GBP; no dual-currency card workaround. The Bangladesh High Commission London requires original passport + BRP copy + UK address proof. UK Home Office guidance does not recognize a Bangladesh e-visa as a UK residence document. Evidence chain verified 14 Nov 2026 — no guessed rules."
 summaryBn: "১৪ নভেম্বর ২০২৬-এ যাচাই করা: যুক্তরাজ্যে বাসিন্দা বাংলাদেশি নাগরিক UK BRP দিয়ে বাংলাদেশ ই-ভিসা আবেদন করেন UK ঠিকানা থেকে। শেঙ্গেন ভিসাতে UK BRP + ৩ মাসের জিবিপি ব্যাংক স্টেটমেন্ট লাগে; ডুয়াল-কারেন্সি কার্ড কোনো বিকল্প নয়। বাংলাদেশ হাই কমিশন লন্ডন আসল পাসপোর্ট + BRP কপি + UK ঠিকানার প্রুফ চায়। UK হোম অফিস বাংলাদেশ ই-ভিসাকে UK বাসস্঵ান প্রুফ হিসেবে মেনে নেয় না। ১৪ নভেম্বর ২০২৬-এ প্রমাণ যাচাই — অনুমান নয়।"
-category: Visas & Entry
-categoryBn: ভিসা ও প্রবেশ
+category: Visa & Immigration
+categoryBn: ভিসা ও ইমিগ্রেশন
 journeyStage: prepare
 author: Farhan Momen (Founder & Travel Editor)
 authorBn: ফারহান মোমেন (ফাউন্ডার ও ট্রাভেল এডিটর)
@@ -28,7 +28,7 @@ faqHeadingBn: "১১. সচরাচর জিজ্ঞাসা"
 audience: uk
 audienceLabelEn: UK-resident Bangladeshi passport holders
 audienceLabelBn: UK-বাসিন্দা বাংলাদেশি পাসপোর্টধারীদের
-aeoSummary: "A Bangladeshi citizen living in the UK applies for a Bangladesh e-visa using their UK BRP as proof of residence — the official portal (evisa.gov.bd) accepts UK address + BRP. For Schengen, VFS UK requires the BRP and 3 months of UK bank statements in GBP; a dual-currency card does not satisfy the funds rule. The Bangladesh High Commission London needs the original passport, BRP copy, and UK address proof for any consular service. The UK Home Office does not treat a Bangladesh e-visa as evidence of UK residence. All claims verified 14 November 2026 against primary sources."
+aeoSummary: "A Bangladeshi citizen living in the UK applies for a Bangladesh e-visa using their UK BRP as proof of residence — the official portal (evisa.gov.bd) accepts UK address + BRP. For Schengen, VFS UK requires the BRP and 3 months of UK bank statements in GBP; a dual-currency card does not satisfy the funds rule. Bangladesh's high commission in London needs the original passport, BRP copy, and UK address proof for any consular service. The UK Home Office does not treat a Bangladesh e-visa as evidence of UK residence. All claims verified 14 November 2026 against primary sources."
 aeoSummaryBn: "UK-বাসিন্দা বাংলাদেশি বাংলাদেশ ই-ভিসা আবেদন করেন UK BRP দিয়ে বাসিন্দগির প্রুফ হিসেবে — অফিসিয়াল পোর্টাল (evisa.gov.bd) UK ঠিকানা + BRP গ্রহণ করে। শেঙ্গেনে VFS UK চায় BRP আর ৩ মাসের জিবিপি ব্যাংক স্টেটমেন্ট; ডুয়াল-কারেন্সি কার্ড ফান্ডস রুল পূরণ করে না। বাংলাদেশ হাই কমিশন লন্ডন আসল পাসপোর্ট, BRP কপি, UK ঠিকানার প্রুফ চায়। UK হোম অফিস বাংলাদেশ ই-ভিসাকে UK বাসিন্দগির প্রুফ ধরে না। সকল দাবি ১৪ নভেম্বর ২০২৬-এ প্রাথমিক সূত্র থেকে যাচাই।"
 aeoFacts:
   - label: Bangladesh e-visa from UK
@@ -39,8 +39,8 @@ aeoFacts:
     labelBn: UK থেকে শেঙ্গেন ফান্ডস প্রুফ
     value: BRP + 3 months UK bank statements in GBP; dual-currency card not accepted — checked 14 Nov 2026
     valueBn: BRP + ৩ মাস UK ব্যাংক স্টেটমেন্ট জিবিপিতে; ডুয়াল-কার্ড মান্য নয় — ১৪ নভ ২০২৬ যাচাই
-  - label: Bangladesh High Commission London
-    labelBn: বাংলাদেশ হাই কমিশন লন্ডন
+  - label: Bangladesh's high commission in London
+    labelBn: লন্ডনে বাংলাদেশের হাই কমিশন
     value: Original passport + BRP copy + UK address proof required for consular services — checked 14 Nov 2026
     valueBn: আসল পাসপোর্ট + BRP কপি + UK ঠিকানার প্রুফ কনসুলার সেবার জন্য প্রয়োজন — ১৪ নভ ২০২৬ যাচাই
 references:
@@ -72,8 +72,8 @@ internalLinksEn:
     path: /blog/uk-to-dhaka-flights-diaspora-fare-sanity-gbp
   - text: "UK passport Umrah visa: ETA vs e-visa vs waiver"
     path: /blog/uk-passport-umrah-visa-eta-evisa-waiver-step-by-step
-  - text: "Visa-free countries for Bangladesh passport (2026)"
-    path: /blog/visa-free-countries
+  - text: "GBP trip budgets for UK-Bangladesh travel"
+    path: /blog/gbp-budget-templates-uk-bangladesh-trips
   - text: "UK Hajj & Umrah fraud guide: checks and money recovery"
     path: /blog/uk-hajj-umrah-fraud-guide
   - text: "UK ATOL checks for Umrah packages"
@@ -85,8 +85,8 @@ internalLinksBn:
     path: /blog/uk-to-dhaka-flights-diaspora-fare-sanity-gbp
   - text: "যুক্তরাজ্যের পাসপোর্টে ওমরাহ ভিসা: ইটিএ, ই-ভিসা, ওয়েভার"
     path: /blog/uk-passport-umrah-visa-eta-evisa-waiver-step-by-step
-  - text: "বাংলাদেশি পাসপোর্টে ভিসা-মুক্ত দেশসমূহ (২০২৬)"
-    path: /blog/visa-free-countries
+  - text: "UK-বাংলাদেশ ভ্রমণের জিবিপি বাজেট"
+    path: /blog/gbp-budget-templates-uk-bangladesh-trips
   - text: "যুক্তরাজ্যে হজ্জ ও ওমরাহ প্রতারণা: যাচাই ও টাকা ফেরত"
     path: /blog/uk-hajj-umrah-fraud-guide
   - text: "UK এটিওএল যাচাই ওমরাহ প্যাকেজের জন্য"

@@ -40,7 +40,9 @@
     "/tools/atol-protection-checker",
     "/bn/tools/atol-protection-checker",
     "/tools/esim-comparison",
-    "/bn/tools/esim-comparison"
+    "/bn/tools/esim-comparison",
+    "/blog/uk-visa-logistics-bangladeshi-passport-brp-evidence",
+    "/bn/blog/uk-visa-logistics-bangladeshi-passport-brp-evidence"
   ],
   "allowedRemovedPaths": [
     "/bn/blog/umrah-hajj-guide-united-kingdom-2026",
@@ -314,7 +316,9 @@
     "/visa-free-countries": "Owner-requested content upgrade programme, Day 1 (18 December 2026; pending deployment approval): destination table, published-count reconciliation table and question headings. No visa rule changed; sources remain those in src/data/visaFreeData.ts.",
     "/bn/visa-free-countries": "Bengali twin of the Day 1 /visa-free-countries upgrade (18 December 2026; pending deployment approval): matching destination and count-reconciliation tables and question headings.",
     "/bn/umrah": "Owner correction (18 December 2026): the Bengali Umrah hub now lists only Bengali guides with a Bengali page; the English-only UK Umrah hub link was removed. This is the same English-only rule applied to the UK blog twin, not a content rewrite of the Bangladesh guide.",
-    "/bn/glossary": "Owner correction (18 December 2026): the Bengali glossary's Travel advice term now links to the English-only UK Umrah hub at its English URL instead of the removed Bengali route. All other term links are unchanged."
+    "/bn/glossary": "Owner correction (18 December 2026): the Bengali glossary's Travel advice term now links to the English-only UK Umrah hub at its English URL instead of the removed Bengali route. All other term links are unchanged.",
+    "/blog/uk-visa-logistics-bangladeshi-passport-brp-evidence": "Owner-authored UK guide published from the scheduled queue on 18 December 2026; route was absent from the pre-international baseline, as with the other UK growth guides.",
+    "/bn/blog/uk-visa-logistics-bangladeshi-passport-brp-evidence": "Owner-authored UK guide published from the scheduled queue on 18 December 2026; route was absent from the pre-international baseline, as with the other UK growth guides."
   },
   "batches": {
     "2026-12-03-affiliate-disclosure-and-attribution": {
