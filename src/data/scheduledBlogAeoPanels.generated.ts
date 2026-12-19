@@ -275,5 +275,121 @@ export const SCHEDULED_BLOG_AEO_PANELS: Record<string, { audience: "uk" | "bd"; 
         "valueBn": "বার্মিংহাম থেকে নন-স্টপ নেই, মদিনার জন্য যুক্তরাজ্যের কোনো নন-স্টপ ফ্লাইটও নেই — ১৪ নভেম্বর ২০২৬-এ যাচাই"
       }
     ]
+  },
+  "uk-passport-umrah-visa-eta-evisa-waiver-step-by-step": {
+    "audience": "uk",
+    "audienceLabelEn": "British passport holders",
+    "audienceLabelBn": "ব্রিটিশ পাসপোর্টধারীদের",
+    "summary": {
+      "en": "A British citizen passport has three legal entry routes for Umrah outside Hajj season. The ETA runs 730 days with 180 days in total and no health insurance, the e-visa runs 365 days with 90 days in total and insurance to SAR 100,000, and the electronic visa waiver is single entry for up to 180 days, applied for 48 hours to 90 days ahead with flight details. The passport needs six months left after arrival and the ACWY meningitis certificate must be dated at least 10 days before arrival. Hajj needs its own non-extendable visa, booked only through Nusuk Hajj.",
+      "bn": "ব্রিটিশ নাগরিক পাসপোর্টে হজ্জ মৌসুমের বাইরে ওমরাহর জন্য তিনটি বৈধ প্রবেশ রুট আছে। ইটিএ ৭৩০ দিনের, মোট ১৮০ দিন, স্বাস্থ্যবিমা অন্তর্ভুক্ত নয়; ই-ভিসা ৩৬৫ দিনের, মোট ৯০ দিন, ১ লাখ রিয়াল পর্যন্ত বিমা; আর ইলেকট্রনিক ভিসা ওয়েভার এক-entry, ১৮০ দিন পর্যন্ত, ফ্লাইটের তথ্যসহ ৪৮ ঘণ্টা থেকে ৯০ দিন আগে আবেদন করতে হয়। পাসপোর্টে পৌঁছানোর পরে ছয় মাস মেয়াদ থাকতে হবে এবং এসিডব্লিউওয়াই মেনিনজাইটিস সার্টিফিকেট পৌঁছানোর অন্তত ১০ দিন আগের হতে হবে। হজ্জের জন্য আলাদা, বাড়ানো-অযোগ্য ভিসা লাগে, শুধু নুসুক হজ্জ দিয়ে।"
+    },
+    "facts": [
+      {
+        "label": "ETA (730 days)",
+        "labelBn": "ইটিএ (৭৩০ দিন)",
+        "value": "180 days in total, multiple entry, health insurance not included — checked 14 Nov 2026",
+        "valueBn": "মোট ১৮০ দিন, একাধিক প্রবেশ, স্বাস্থ্যবিমা অন্তর্ভুক্ত নয় — ১৪ নভেম্বর ২০২৬-এ যাচাই"
+      },
+      {
+        "label": "e-Visa (365 days)",
+        "labelBn": "ই-ভিসা (৩৬৫ দিন)",
+        "value": "90 days in total with insurance to SAR 100,000 — checked 14 Nov 2026",
+        "valueBn": "মোট ৯০ দিন, ১ লাখ রিয়াল পর্যন্ত বিমাসহ — ১৪ নভেম্বর ২০২৬-এ যাচাই"
+      },
+      {
+        "label": "Visa waiver (single entry)",
+        "labelBn": "ভিসা ওয়েভার (এক প্রবেশ)",
+        "value": "Up to 180 days, applied for 48 hours to 90 days ahead with flight details — checked 14 Nov 2026",
+        "valueBn": "১৮০ দিন পর্যন্ত, ফ্লাইটের তথ্যসহ ৪৮ ঘণ্টা থেকে ৯০ দিন আগে আবেদন — ১৪ নভেম্বর ২০২৬-এ যাচাই"
+      }
+    ]
+  },
+  "hajj-2027-uk-dates-nusuk-registration-cost": {
+    "audience": "uk",
+    "audienceLabelEn": "UK pilgrims",
+    "audienceLabelBn": "যুক্তরাজ্যের হজ্জযাত্রীদের",
+    "summary": {
+      "en": "Hajj 2027 is expected from Friday 14 May to Wednesday 19 May 2027, with Arafah on Saturday 15 May and Eid al-Adha on Sunday 16 May, pending the Saudi crescent confirmation. On 14 November 2026 no 1448 package was on sale and Nusuk Hajj still showed 1447 content. Only Nusuk Hajj can sell a place, registering is not acceptance, and a Hajj visa cannot be replaced by an ETA, e-visa or waiver. Heathrow–Jeddah cost £347 return with stops or £669 non-stop, and an emergency travel document costs £125.",
+      "bn": "হজ্জ ২০২৭ সম্ভাব্য শুক্রবার ১৪ মে থেকে বুধবার ১৯ মে ২০২৭, আরাফাহ শনিবার ১৫ মে ও ঈদুল আজহা রোববার ১৬ মে — সৌদি চাঁদ দেখার নিশ্চিতকরণ সাপেক্ষে। ১৪ নভেম্বর ২০২৬-এ ১৪৪৮-এর কোনো প্যাকেজ বিক্রি হচ্ছিল না, নুসুক হজ্জে ছিল ১৪৪৭-এর তথ্য। জায়গা দিতে পারে শুধু নুসুক হজ্জ, নিবন্ধন মানেই গ্রহণ নয়, আর হজ্জ ভিসার বদলে ইটিএ, ই-ভিসা বা ওয়েভার চলে না। হিথরো-জেদ্দা £৩৪৭ (স্টপসহ) বা নন-স্টপ £৬৬৯, জরুরি ভ্রমণ দলিলের খরচ £১২৫।"
+    },
+    "facts": [
+      {
+        "label": "Hajj 2027 dates",
+        "labelBn": "হজ্জ ২০২৭-এর তারিখ",
+        "value": "Expected 14–19 May 2027, Arafah 15 May, Eid al-Adha 16 May — checked 14 Nov 2026",
+        "valueBn": "সম্ভাব্য ১৪–১৯ মে ২০২৭, আরাফাহ ১৫ মে, ঈদুল আজহা ১৬ মে — ১৪ নভেম্বর ২০২৬-এ যাচাই"
+      },
+      {
+        "label": "What is open now",
+        "labelBn": "এখন কী খোলা",
+        "value": "1448 AH licensing for foreign companies only; no 1448 packages on Nusuk Hajj — checked 14 Nov 2026",
+        "valueBn": "শুধু বিদেশি কোম্পানির ১৪৪৮ হিজরি লাইসেন্সিং; নুসুক হজ্জে ১৪৪৮-এর প্যাকেজ নেই — ১৪ নভেম্বর ২০২৬-এ যাচাই"
+      },
+      {
+        "label": "Heathrow–Jeddah return",
+        "labelBn": "হিথরো–জেদ্দা রিটার্ন",
+        "value": "£347 with stops, £669 non-stop, typical non-stop £642–£949 — checked 14 Nov 2026",
+        "valueBn": "স্টপসহ £৩৪৭, নন-স্টপ £৬৬৯, নন-স্টপের সাধারণ পরিসর £৬৪২–£৯৪৯ — ১৪ নভেম্বর ২০২৬-এ যাচাই"
+      }
+    ]
+  },
+  "ramadan-umrah-2027-uk-dates-fares-last-ten-nights": {
+    "audience": "uk",
+    "audienceLabelEn": "UK pilgrims",
+    "audienceLabelBn": "যুক্তরাজ্যের ওমরাহ যাত্রীদের",
+    "summary": {
+      "en": "Ramadan 1448 is expected from Monday 8 February to Monday 8 March 2027, with Eid al-Fitr on Tuesday 9 March, the last ten nights from sunset on Saturday 27 February, and the 27th night on 5–6 March. A British passport covers Umrah in Ramadan on the ETA, the e-visa or the visa waiver, but the Nusuk permit is booked per date and hour. On 14 November 2026 Heathrow–Jeddah was £347 return with stops and £669 non-stop, Manchester £326 and £515, and February was Manchester's most popular month.",
+      "bn": "রমজান ১৪৪৮ সম্ভাব্য সোমবার ৮ ফেব্রুয়ারি থেকে সোমবার ৮ মার্চ ২০২৭, ঈদুল ফিতর মঙ্গলবার ৯ মার্চ, শেষ দশ রাত শুরু শনিবার ২৭ ফেব্রুয়ারি সূর্যাস্তে, ২৭তম রাত ৫–৬ মার্চ। ব্রিটিশ পাসপোর্টে রমজানে ওমরাহ করা যায় ইটিএ, ই-ভিসা বা ওয়েভারে, কিন্তু নুসুক পারমিট নিতে হয় তারিখ ও ঘণ্টা ধরে। ১৪ নভেম্বর ২০২৬-এ হিথরো-জেদ্দা £৩৪৭ (স্টপসহ) ও নন-স্টপ £৬৬৯, ম্যানচেস্টার £৩২৬ ও £৫১৫, আর ফেব্রুয়ারি ছিল ম্যানচেস্টারের সবচেয়ে জনপ্রিয় মাস।"
+    },
+    "facts": [
+      {
+        "label": "Ramadan 2027 dates",
+        "labelBn": "রমজান ২০২৭-এর তারিখ",
+        "value": "Expected 8 Feb – 8 Mar 2027, Eid al-Fitr 9 Mar, last ten nights from sunset 27 Feb — checked 14 Nov 2026",
+        "valueBn": "সম্ভাব্য ৮ ফেব্রুয়ারি – ৮ মার্চ ২০২৭, ঈদুল ফিতর ৯ মার্চ, শেষ দশ রাত ২৭ ফেব্রুয়ারি সূর্যাস্ত থেকে — ১৪ নভেম্বর ২০২৬-এ যাচাই"
+      },
+      {
+        "label": "Ramadan fares, 14 Nov 2026",
+        "labelBn": "রমজানের ভাড়া, ১৪ নভেম্বর ২০২৬",
+        "value": "Heathrow £347 return with stops and £669 non-stop; Manchester £326 and £515 — checked 14 Nov 2026",
+        "valueBn": "হিথরো স্টপসহ £৩৪৭ ও নন-স্টপ £৬৬৯; ম্যানচেস্টার £৩২৬ ও £৫১৫ — ১৪ নভেম্বর ২০২৬-এ যাচাই"
+      },
+      {
+        "label": "Permits",
+        "labelBn": "পারমিট",
+        "value": "Umrah permit booked per date and hour on Nusuk; Rawdah is separate, once per 365 days — checked 14 Nov 2026",
+        "valueBn": "নুসুকে তারিখ ও ঘণ্টা ধরে ওমরাহ পারমিট; রওদা আলাদা, ৩৬৫ দিনে একবার — ১৪ নভেম্বর ২০২৬-এ যাচাই"
+      }
+    ]
+  },
+  "madinah-first-uk-umrah-routings-open-jaw-stopover": {
+    "audience": "uk",
+    "audienceLabelEn": "UK pilgrims",
+    "audienceLabelBn": "যুক্তরাজ্যের ওমরাহ যাত্রীদের",
+    "summary": {
+      "en": "No UK airport sells a non-stop flight to Madinah. On 14 November 2026 Heathrow–Madinah was connection-only: cheapest return £387, typical £494–£687, with Turkish via Istanbul at £487 and 9h35 in the air. Jeddah non-stop was £669 from Heathrow and £515 from Manchester, then the Haramain train takes 2h20 on the rails and about 4.5–5.5 hours door to door. Madinah first means entering ihram at Dhul Hulayfah instead of travelling in it, and an open-jaw ticket into Jeddah and out of Madinah is the third routing to price before booking a return.",
+      "bn": "মদিনার জন্য যুক্তরাজ্যের কোনো বিমানবন্দর থেকে নন-স্টপ ফ্লাইট নেই। ১৪ নভেম্বর ২০২৬-এ হিথরো-মদিনা ছিল শুধু কানেকশন: সবচেয়ে কম রিটার্ন £৩৮৭, সাধারণ £৪৯৪–£৬৮৭, ইস্তাম্বুল হয়ে তুর্কিশে £৪৮৭ ও আকাশে ৯ ঘণ্টা ৩৫ মিনিট। জেদ্দার নন-স্টপ হিথরো থেকে £৬৬৯, ম্যানচেস্টার থেকে £৫১৫; এরপর হারামাইন ট্রেনে রেলে ২ ঘণ্টা ২০ মিনিট, দরজা থেকে দরজা প্রায় ৪.৫–৫.৫ ঘণ্টা। মদিনা-আগে মানে ইহরাম পরে না ভ্রমণ করা — ইহরাম পড়তে হয় ধুল হুলাইফায়; আর জেদ্দায় ঢুকে মদিনা থেকে ফেরার ওপেন-জো টিকিট তৃতীয় রুট, রিটার্ন বুক করার আগে যার দাম দেখা উচিত।"
+    },
+    "facts": [
+      {
+        "label": "Madinah from the UK",
+        "labelBn": "যুক্তরাজ্য থেকে মদিনা",
+        "value": "No non-stop; Heathrow–Madinah cheapest return £387, typical £494–£687 — checked 14 Nov 2026",
+        "valueBn": "নন-স্টপ নেই; হিথরো–মদিনা সবচেয়ে কম রিটার্ন £৩৮৭, সাধারণ £৪৯৪–£৬৮৭ — ১৪ নভেম্বর ২০২৬-এ যাচাই"
+      },
+      {
+        "label": "Jeddah non-stop",
+        "labelBn": "জেদ্দার নন-স্টপ",
+        "value": "Heathrow £669, Manchester £515 non-stop; £347 and £326 with stops — checked 14 Nov 2026",
+        "valueBn": "হিথরো £৬৬৯, ম্যানচেস্টার নন-স্টপ £৫১৫; স্টপসহ £৩৪৭ ও £৩২৬ — ১৪ নভেম্বর ২০২৬-এ যাচাই"
+      },
+      {
+        "label": "Makkah–Madinah by rail",
+        "labelBn": "মক্কা–মদিনা রেলে",
+        "value": "2h20 on the rails, 4.5–5.5 hours door to door, one bag up to 25 kg — checked 8 Nov 2026",
+        "valueBn": "রেলে ২ ঘণ্টা ২০ মিনিট, দরজা থেকে দরজা ৪.৫–৫.৫ ঘণ্টা, এক ব্যাগ সর্বোচ্চ ২৫ কেজি — ৮ নভেম্বর ২০২৬-এ যাচাই"
+      }
+    ]
   }
 };

@@ -4422,7 +4422,15 @@ if (rss) {
   // gate permanently red. The white-label change adds 0.2 KB on top of that. The
   // real fix is to stop paying for blog metadata in the entry graph; until then
   // this number is the tripwire, and it should come back down when that lands.
-  const EAGER_JS_BUDGET_KB = 215;
+  // Raised to 218 KB on 19 December 2026 (measured, not projected): the three
+  // UK Hajj/Umrah posts of 16–18 November added their slugs, cover images and
+  // curated alt text to scheduledBlogIndex.generated.ts, which reaches the entry
+  // graph through BLOG_SLUGS (App.tsx route resolution). That file is 4.0 KB
+  // gzip in full; the three posts' share of it put the measured total at
+  // 215.5 KB. It cannot simply be made lazy: BLOG_SLUGS.includes() decides
+  // whether a URL is a blog route before any lazy chunk resolves. The real fix
+  // remains moving that resolution behind a lazy chunk.
+  const EAGER_JS_BUDGET_KB = 218;
   const contentDataIsEager = [...new Set([...eagerScripts, ...eagerPreloads])].some((url) =>
     /content-data/i.test(url)
   );
