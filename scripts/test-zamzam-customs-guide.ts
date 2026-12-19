@@ -54,7 +54,7 @@ for (const locale of ["en", "bn"] as const) {
       "saudigazette.com.sa/article/653942",
     ].entries()) {
       assert.ok(entry.references![index].url.includes(host), `${index}: ${host}`);
-      assert.ok(entry.references![index].nameBn.length > 10, `${index}: missing bn name`);
+      assert.ok((entry.references![index].nameBn ?? "").length > 10, `${index}: missing bn name`);
     }
     const digits = "০১২৩৪৫৬৭৮৯";
     const citations = [...body.matchAll(/\[([0-9০-৯]+)\]/g)].map((match) =>

@@ -1,0 +1,182 @@
+{
+  "results": [
+    {
+      "lang": "en",
+      "width": 390,
+      "height": 1170,
+      "cards": 4,
+      "images": [
+        {
+          "loaded": true,
+          "width": 88,
+          "height": 66
+        },
+        {
+          "loaded": true,
+          "width": 88,
+          "height": 66
+        },
+        {
+          "loaded": true,
+          "width": 88,
+          "height": 66
+        },
+        {
+          "loaded": true,
+          "width": 88,
+          "height": 66
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "height": 983,
+      "cards": 4,
+      "images": [
+        {
+          "loaded": true,
+          "width": 112,
+          "height": 84
+        },
+        {
+          "loaded": true,
+          "width": 112,
+          "height": 84
+        },
+        {
+          "loaded": true,
+          "width": 112,
+          "height": 84
+        },
+        {
+          "loaded": true,
+          "width": 112,
+          "height": 84
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "lang": "en",
+      "width": 1280,
+      "height": 623,
+      "cards": 4,
+      "images": [
+        {
+          "loaded": true,
+          "width": 239,
+          "height": 217
+        },
+        {
+          "loaded": true,
+          "width": 239,
+          "height": 217
+        },
+        {
+          "loaded": true,
+          "width": 239,
+          "height": 194
+        },
+        {
+          "loaded": true,
+          "width": 239,
+          "height": 194
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "lang": "bn",
+      "width": 390,
+      "height": 1137,
+      "cards": 4,
+      "images": [
+        {
+          "loaded": true,
+          "width": 88,
+          "height": 66
+        },
+        {
+          "loaded": true,
+          "width": 88,
+          "height": 66
+        },
+        {
+          "loaded": true,
+          "width": 88,
+          "height": 66
+        },
+        {
+          "loaded": true,
+          "width": 88,
+          "height": 66
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "lang": "bn",
+      "width": 768,
+      "height": 960,
+      "cards": 4,
+      "images": [
+        {
+          "loaded": true,
+          "width": 112,
+          "height": 84
+        },
+        {
+          "loaded": true,
+          "width": 112,
+          "height": 84
+        },
+        {
+          "loaded": true,
+          "width": 112,
+          "height": 84
+        },
+        {
+          "loaded": true,
+          "width": 112,
+          "height": 84
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "lang": "bn",
+      "width": 1280,
+      "height": 600,
+      "cards": 4,
+      "images": [
+        {
+          "loaded": true,
+          "width": 239,
+          "height": 194
+        },
+        {
+          "loaded": true,
+          "width": 239,
+          "height": 194
+        },
+        {
+          "loaded": true,
+          "width": 239,
+          "height": 194
+        },
+        {
+          "loaded": true,
+          "width": 239,
+          "height": 194
+        }
+      ],
+      "overflow": false
+    }
+  ],
+  "scrollReveal": true,
+  "runtimeReducedMotion": true,
+  "noJavaScriptBengali": true,
+  "externalRequests": "blocked for deterministic checks"
+}

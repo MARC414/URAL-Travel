@@ -30,9 +30,14 @@
  * ---------------------------------------------------------------------------
  * MAINTENANCE — the one thing you must remember
  * ---------------------------------------------------------------------------
- * Bump `CONTENT_UPDATED` whenever you materially change content in
- * `src/constants.ts` or `src/data/bengaliContent.ts` — prices, visa rules,
- * itineraries, hotel/route data, Bengali copy. Format: `YYYY-MM-DD`.
+ * Bump `CONTENT_UPDATED` when the change is structural or spans pages the
+ * sitemap dates from this constant — navigation, shared copy, hub pages,
+ * locale-wide wording. Format: `YYYY-MM-DD`.
+ *
+ * When you change *one article*, set that article's `updatedAt` instead. This
+ * constant moves the inherited `lastmod` of ~164 URLs at once, so using it for a
+ * single edit tells crawlers that 164 untouched pages changed today. article
+ * `updatedAt` is per-URL and precise; prefer it whenever it can carry the truth.
  *
  * The safe failure mode here is *staleness*, not freshness: a `lastmod` that is
  * too old only under-signals to crawlers, while one that is too new is a lie
@@ -40,10 +45,21 @@
  * once this value is more than `CONTENT_UPDATED_MAX_AGE_DAYS` old, so it cannot
  * rot silently.
  *
- * Last intentional refresh: 2026-11-12 — Saudi visa route corrections and
- * Bengali visa-guide localization, plus visa and hotel directory updates.
+ * Last intentional refresh: 2026-11-18 — regional Experiences pages
+ * (/experiences/europe and /experiences/asia, EN + BN), canonical destination
+ * and article link upgrades, and first-party flight-CTA disclosure updates.
  */
-export const CONTENT_UPDATED = "2026-11-12";
+export const CONTENT_UPDATED = "2026-12-04";
+
+/**
+ * Date the English-only /uk market hub last changed materially.
+ *
+ * The hub keeps its own date instead of borrowing `CONTENT_UPDATED`: bumping the
+ * site-wide value to record one hub's change would move `<lastmod>` for every
+ * other data-driven page, which is the freshness-signal damage this file exists
+ * to prevent. Bump this only when the hub's own listing or copy changes.
+ */
+export const UK_HUB_UPDATED = "2026-12-13";
 
 /**
  * Warn (do not fail) once CONTENT_UPDATED is older than this. Chosen so a content

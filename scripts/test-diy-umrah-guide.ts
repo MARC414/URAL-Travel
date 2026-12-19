@@ -41,11 +41,16 @@ for (const locale of ["en", "bn"] as const) {
     assert.ok(body.includes(isBn ? "সর্বশেষ revision date নিশ্চিত হয়নি" : "does not establish its latest revision date"));
   });
   test(`${locale}: foreign-document criteria distinguish visa type, prior use, PR and GCC uncertainty`, () => {
-    const section = body.slice(body.indexOf(isBn ? "প্রকাশিত বিদেশি ভিসা" : "What do the published foreign-visa"),
-      body.indexOf(isBn ? "৩. আপনার সফরে" : "3. Which season"));
+    const startHeading = isBn ? "প্রকাশিত বিদেশি ভিসা" : "What the published foreign-visa and residence rules actually say";
+    const endHeading = isBn ? "৩. মৌসুম ও প্রবেশের উইন্ডো" : "3. Season and entry window";
+    const start = body.indexOf(startHeading);
+    const end = body.indexOf(endHeading, start + startHeading.length);
+    assert.ok(start >= 0, `Missing start heading: ${startHeading}`);
+    assert.ok(end >= 0, `Missing end heading: ${endHeading}`);
+    const section = body.slice(start, end);
     for (const phrase of isBn
       ? ["Article 6(2)(b)", "tourist বা business", "অন্তত একবার", "student বা work", "permanent residence", "temporary residence", "first-degree relatives", "সঙ্গে আসা", "তিন মাস", "নির্দিষ্ট পেশার শর্ত ছাড়া", "বর্তমান নিষেধাজ্ঞা", "শুধু GCC residence দিয়েই visa on arrival মিলবে ধরবেন না"]
-      : ["Article 6(2)(b)", "tourist or business", "used at least once", "student or work", "permanent residence", "temporary residence", "first-degree relatives", "coming with", "three months", "without specific professions", "verified current restriction", "assume GCC residence alone grants visa on arrival"]) {
+      : ["Article 6(2)(b)", "tourist or business", "used at least once", "student or work", "permanent residence", "temporary residence", "first-degree relatives", "travelling with", "three months", "without specific professions", "verified current restriction", "assume GCC residence alone grants visa on arrival"]) {
       assert.ok(section.includes(phrase), `Missing foreign-document qualifier: ${phrase}`);
     }
     assert.ok(section.includes(isBn ? "১২ জুন ২০২৩" : "12 June 2023"));
@@ -76,7 +81,7 @@ for (const locale of ["en", "bn"] as const) {
     assert.equal(steps.length, 6);
     assert.ok(steps[0].text.includes(isBn ? "বর্তমান মৌসুমের MOH" : "current-season MOH"));
     assert.ok(steps[1].text.includes(isBn ? "বাতিলের শর্ত" : "cancellation terms"));
-    assert.ok(steps[2].text.includes(isBn ? "সেই আবেদনে চাইলে" : "when that application requires it"));
+    assert.ok(steps[2].text.includes(isBn ? "সেই আবেদনে চাইলে" : "when required"));
     assert.ok(steps[3].text.includes(isBn ? "বৈধ ভিসা" : "valid visa"));
     assert.ok(steps[4].text.includes(isBn ? "ওমরাহ পারমিট Rawdah অ্যাপয়েন্টমেন্ট নয়" : "not a Rawdah appointment"));
     assert.ok(steps[5].text.includes(isBn ? "ব্যবহারযোগ্য" : "usable"));

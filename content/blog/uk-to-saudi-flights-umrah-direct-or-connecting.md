@@ -73,6 +73,10 @@ internalLinksEn:
     path: /blog/umrah-hajj-guide-united-kingdom-2026
   - text: "UK Umrah packages: ATOL and operator checks"
     path: /blog/uk-umrah-packages-atol-operator-checks
+  - text: "Hajj 2027 from the UK: dates, Nusuk Hajj registration and what it costs"
+    path: /blog/hajj-2027-uk-dates-nusuk-registration-cost
+  - text: "Ramadan Umrah 2027 from the UK: dates, fares and the last ten nights"
+    path: /blog/ramadan-umrah-2027-uk-dates-fares-last-ten-nights
   - text: "Haramain train, VIP bus or private van between Makkah and Madinah"
     path: /blog/makkah-to-madinah-haramain-train-vs-bus-taxi
   - text: "Madinah first or Jeddah first: the three routings priced"
@@ -88,8 +92,14 @@ internalLinksBn:
     path: /blog/umrah-hajj-guide-united-kingdom-2026
   - text: "যুক্তরাজ্যের ওমরাহ প্যাকেজ: এটিওএল ও অপারেটর যাচাই"
     path: /blog/uk-umrah-packages-atol-operator-checks
+  - text: "যুক্তরাজ্য থেকে হজ্জ ২০২৭: তারিখ, নুসুক হজ্জ নিবন্ধন ও খরচ"
+    path: /blog/hajj-2027-uk-dates-nusuk-registration-cost
+  - text: "রমজান ওমরাহ ২০২৭: তারিখ, যাচাই করা ভাড়া ও শেষ দশ রাত"
+    path: /blog/ramadan-umrah-2027-uk-dates-fares-last-ten-nights
   - text: "মক্কা-মদিনায় হারামাইন ট্রেন, ভিআইপি বাস নাকি প্রাইভেট ভ্যান"
     path: /blog/makkah-to-madinah-haramain-train-vs-bus-taxi
+  - text: "আগে মদিনা নাকি আগে জেদ্দা: তিন রুটের ভাড়া তুলনা"
+    path: /blog/madinah-first-uk-umrah-routings-open-jaw-stopover
   - text: "মক্কা ও মদিনায় কোথায় থাকবেন"
     path: /blog/hajj-umrah-accommodation-guide-makkah-madinah
   - text: "যুক্তরাজ্যের ডিপার্চার ও লাইভ ভাড়া মিলিয়ে দেখুন"
@@ -111,6 +121,23 @@ If your question is "which UK airport can put me in Saudi Arabia without changin
 KAYAK's Birmingham route page states plainly that there are currently no direct flights between Birmingham and Jeddah, and its Heathrow–Madinah page says the same about Madinah (both checked 14 November 2026). On the same day the cheapest non-stop return it listed was **£669 from Heathrow** (Saudia, 7–13 December) and **£515 from Manchester** (Saudia, 7–14 December). The cheapest return of any kind was **£347 from Heathrow with three stops**, **£326 from Manchester with one stop**, **£354 from Birmingham with two**, and **£387 from Heathrow to Madinah with one** — economy, one adult, before bags.
 
 Two facts outrank the fare. The FCDO currently advises **against all travel within 10km of the Yemen border** and **against all but essential travel to the rest of Saudi Arabia**, and warns that travel insurance may be invalidated if you travel against that advice. And around Hajj, Saudi authorities have **stopped visitors who are not performing Hajj from flying to Jeddah, Madinah and Taif** — you may need a Hajj visa simply to board. Both are dated, and both can decide your trip before price does.
+
+---
+
+## Your Traveller Checklist — before you book
+
+| ✅ | What to do | Where / How |
+|---|---|---|
+| 1 | Confirm which UK airport flies **non-stop** to your destination | Heathrow & Manchester → Jeddah non-stop; Birmingham = connections only; **no UK non-stop to Madinah** |
+| 2 | Get the **flight number + operating carrier** from the airline's own site for your date | If they can't name one, it's marketing |
+| 3 | Check **one ticket vs two** — protected connection or your own risk | Separate tickets = missed connection = your loss |
+| 4 | Check **Hajj-season boarding rule** if your dates touch Hajj period | FCDO: non-Hajj visitors may be stopped from flying to JED/MED/TIF |
+| 5 | Confirm **visa route matches the ticket** (ETA, e-visa, waiver limits) | [UK pillar guide](/blog/umrah-hajj-guide-united-kingdom-2026) |
+| 6 | **MenACWY certificate** dated **≥10 days before arrival** | UK travel clinic |
+| 7 | If package: **ATOL number** → check on [atol.org](https://www.atol.org/); certificate with payment | ATOL = financial protection if operator fails |
+| 8 | **Insurance** that covers you against current FCDO advisory | Read policy wording before paying |
+
+---
 
 ## 2. Which UK airports are actually direct
 
@@ -176,6 +203,12 @@ The same pages add a booking-window claim worth noting rather than obeying: abou
 - **Insurance that survives the advisory**, and a transfer plan for a late arrival.
 
 Then compare what you have found with [live UK departures on our flight search](/flights) — the point is to have your own dated number before anyone quotes you one.
+
+---
+
+## Your next action
+
+**[Price your own dates before you accept a quote →](/flights)** — Search current fares from Heathrow, Manchester and Birmingham to Jeddah and Madinah for the dates you would actually fly, then compare that number with the package or agent quote in front of you.
 
 9. Frequently Asked Questions
 

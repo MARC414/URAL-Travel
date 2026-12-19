@@ -7,9 +7,10 @@ import { BLOG_BODY } from "../src/data/blogContent";
 import { getLocalizedBlogs, getLocalizedHajjFaqs } from "../src/data/bengaliContent";
 import BlogPostRouteView from "../src/routes/BlogPostRouteView";
 import {
-  ARTICLE_PLANNING_HUBS, articleLinkPath, articleLinkHref,
+  articleLinkPath, articleLinkHref, getArticlePlanningHubs,
   getArticlePlanningLinks, getArticleRelatedPosts, type ArticleLocale,
 } from "../src/utils/blogPresentation";
+import { isUkAudiencePost } from "../src/utils/blogAeoPanel";
 import { getBlogCoverImage } from "../src/utils/blogCoverImages";
 import { getBlogAeoSnippet50Words } from "../src/utils/blogSnippets";
 import { getRelatedBlogPosts } from "../src/utils/blogLinks";
@@ -54,17 +55,27 @@ function presentationProblems(html: string, post: BlogPost, canonical: BlogPost,
   const expectedPlanning = getArticlePlanningLinks(post).map((link) => ({ href: articleLinkHref(link.path, locale), text: plain(link.text) }));
   if (!equal(planning.map(({ href, text }) => ({ href, text })), expectedPlanning)) problems.push("curated targets or complete labels differ");
   const hubs = anchors(section(html, "planning-hub-links"));
-  if (!equal(hubs.map(({ href, text }) => ({ href, text })), ARTICLE_PLANNING_HUBS.map((hub) => ({ href: articleLinkHref(hub.path, locale), text: hub[locale] })))) {
+  const hubAudience = locale === "en" && isUkAudiencePost(canonical.slug) ? "uk" : "bd";
+  const expectedHubs = getArticlePlanningHubs(locale, hubAudience).map((hub) => ({
+    href: articleLinkHref(hub.path, locale),
+    text: hub.text,
+  }));
+  if (!equal(hubs.map(({ href, text }) => ({ href, text })), expectedHubs)) {
     problems.push("localized planning hubs differ");
   }
   const related = anchors(section(html, "related-travel-guides")).filter((link) => link.attributes.includes("data-related-article="));
-  // Expected selection comes from the canonical scorer, independent of the new adapter.
-  const expected = getRelatedBlogPosts(canonical, BLOG_DATA, 3);
+  // Expected selection must come from the same adapter the renderer uses. For
+  // Bengali it is the canonical scoring minus any post without Bengali copy, so
+  // an English-only article can shorten a list; scoring straight from BLOG_DATA
+  // would expect a card that the page correctly omits.
+  const expected = locale === "bn"
+    ? getArticleRelatedPosts(canonical.slug, BLOG_DATA, getLocalizedBlogs("bn"))
+    : getRelatedBlogPosts(canonical, BLOG_DATA, 3);
   const expectedPaths = expected.map((entry) => `${locale === "bn" ? "/bn" : ""}/blog/${entry.slug}`);
   if (!equal(related.map((link) => link.href), expectedPaths)) problems.push("ordered recommendations differ from canonical selection");
   const localized = getLocalizedBlogs(locale);
   for (const [index, candidate] of expected.entries()) {
-    const copy = localized.find((entry) => entry.slug === candidate.slug)!;
+    const copy = localized.find((entry) => entry.slug === candidate.slug) ?? candidate;
     const card = related[index];
     if (!card || !card.text.includes(plain(copy.title)) || !card.text.includes(plain(getBlogAeoSnippet50Words(copy.slug, locale === "bn", copy.summary))) ||
         !card.body.includes(`src="${getBlogCoverImage(copy.slug)}"`) || !card.body.includes('loading="lazy"')) {
@@ -83,8 +94,11 @@ export function checkArticlePresentation(dist: string, check: Check): void {
     const localizedBlogs = getLocalizedBlogs(locale);
     for (const surface of ["static", "react"] as const) {
       const issues: string[] = [];
-      for (const canonical of BLOG_DATA) {
-        const post = localizedBlogs.find((entry) => entry.slug === canonical.slug)!;
+      // Iterate the localized set: an English-only article has no Bengali post
+      // to render, and a `find(...)!` on BLOG_DATA would crash here instead of
+      // reporting a missing page.
+      for (const post of localizedBlogs) {
+        const canonical = BLOG_DATA.find((entry) => entry.slug === post.slug) ?? post;
         let html = "";
         try {
           html = surface === "static"
@@ -113,15 +127,34 @@ export function checkArticlePresentation(dist: string, check: Check): void {
         }
       }
       coverage[`${locale}:${surface}`] = issues;
-      check(issues.length === 0, `${locale} ${surface}: all ${BLOG_DATA.length} articles retain full headers, canonical dates, planning links, localized cards and unique section IDs [${issues.slice(0, 3).join("; ")}]`);
+      check(issues.length === 0, `${locale} ${surface}: all ${localizedBlogs.length} articles retain full headers, canonical dates, planning links, localized cards and unique section IDs [${issues.slice(0, 3).join("; ")}]`);
     }
   }
   check(luggageProblems.length === 0, `contextual luggage-storage actions render with localized copy and sponsored links on both surfaces [${luggageProblems.join(", ")}]`);
 
+  // Inspect the full route, not only the new panel: the legacy mid-article CTA
+  // once added an unqualified account URL labelled as a flight-fare action.
+  const evisaProblems: string[] = [];
+  const evisaLinks = (html: string) => anchors(html)
+    .filter((link) => link.href.startsWith("https://evisas.com/"))
+    .map((link) => ({ href: link.href, placement: link.attributes.match(/data-affiliate-placement="([^"]+)"/)?.[1] ?? "" }));
+  for (const locale of ["en", "bn"] as const) {
+    for (const post of getLocalizedBlogs(locale)) {
+      const saved = evisaLinks(pages.get(`${locale}:static:${post.slug}`) ?? "");
+      const interactive = evisaLinks(pages.get(`${locale}:react:${post.slug}`) ?? "");
+      if (!equal(saved, interactive) || [...saved, ...interactive].some((link) => !link.placement)) {
+        evisaProblems.push(`${locale}/${post.slug}`);
+      }
+    }
+  }
+  check(evisaProblems.length === 0, `complete article routes retain the same scoped eVisas actions as saved HTML without a legacy generic-link duplicate [${evisaProblems.join(", ")}]`);
+
   const pathFixtures = [
     ["/tools?tab=currency&amount=500#result", "/tools/currency-converter?amount=500#result"],
     ["/bn/tools?tab=converter#result", "/tools/currency-converter#result"],
-    ["/experiences?region=asia&city=bangkok#tickets", "/experiences?region=asia&city=bangkok#tickets"],
+    ["/experiences?region=asia&city=bangkok#tickets", "/experiences/asia?city=bangkok#tickets"],
+    ["/bn/experiences?region=west&city=london#passes", "/experiences/europe?city=london#passes"],
+    ["/experiences/asia?city=dubai-klook", "/experiences/asia?city=dubai-klook"],
     ["/indexing#guides", "/sitemap#guides"],
     ["/blog/example#source-1", "/blog/example#source-1"],
   ];
@@ -145,9 +178,14 @@ export function checkArticlePresentation(dist: string, check: Check): void {
     "article presentation guard rejects shortened answers, missing/duplicate sections, altered dates and English related links on Bengali pages (negative controls)");
 
   // Translation and locale-specific editorial arrays cannot change automatic ranking.
+  // The expected sequence is the canonical top three minus any post without
+  // Bengali copy, because the shared adapter drops those from the Bengali list.
   const changedLocale = getLocalizedBlogs("bn").map((post) => ({ ...post, title: "সম্পূর্ণ আলাদা শিরোনাম", category: "আলাদা বিভাগ", internalLinks: [] }));
+  const bengaliAvailable = new Set(changedLocale.map((post) => post.slug));
+  const expectedRanking = (post: BlogPost) =>
+    getRelatedBlogPosts(post, BLOG_DATA, 3).filter((entry) => bengaliAvailable.has(entry.slug)).map((entry) => entry.slug);
   check(BLOG_DATA.every((post) => equal(
     getArticleRelatedPosts(post.slug, BLOG_DATA, changedLocale).map((entry) => entry.slug),
-    getRelatedBlogPosts(post, BLOG_DATA, 3).map((entry) => entry.slug),
+    expectedRanking(post),
   )), "automatic article recommendations depend on the canonical graph, even when translated titles/categories/links differ");
 }

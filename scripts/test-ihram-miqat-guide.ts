@@ -42,7 +42,7 @@ for (const locale of ["en", "bn"] as const) {
       "aliftaa.jo/research-fatwa-english/2982",
     ].entries()) {
       assert.ok(entry.references![index].url.includes(host), `${index}: ${host}`);
-      assert.ok(entry.references![index].nameBn.length > 10, `${index}: missing bn reference name`);
+      assert.ok((entry.references![index].nameBn ?? "").length > 10, `${index}: missing bn reference name`);
     }
     const digits = "০১২৩৪৫৬৭৮৯";
     const citations = [...body.matchAll(/\[([0-9০-৯]+)\]/g)].map((match) =>

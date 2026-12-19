@@ -6,7 +6,7 @@
  * English and Bengali by slug; a concise destination/category fallback is used
  * for new or unmapped posts.
  */
-import { SCHEDULED_BLOG_ALT_TEXT } from "../data/scheduledBlogIndex.generated";
+import { SCHEDULED_BLOG_ALT_TEXT } from "../data/scheduledBlogSeo.generated";
 
 export interface BlogCoverAltTextInput {
   /** The article title in English or Bengali. */
@@ -26,6 +26,18 @@ export interface BlogCoverAltTextInput {
 export const CURATED_BLOG_SCENES: Readonly<
   Record<string, { en: string; bn: string }>
 > = {
+  "uk-muslim-travellers-halal-china-japan-guide": {
+    en: "Beijing's Niujie Mosque, halal food street at dusk; Terracotta Army and distant Mount Fuji.",
+    bn: "সূর্যাস্তে বেইজিং নিয়ুজি মসজিদ, হ্যালাল খাবারের রাস্তা; টেরাকোটা আর্মি ও দূরে মাউন্ট ফুজি।",
+  },
+  "mount-fuji-lake-kawaguchiko-day-tour-from-tokyo": {
+    en: "AI-generated illustration inspired by Mount Fuji and Lake Kawaguchiko in spring.",
+    bn: "বসন্তে মাউন্ট ফুজি ও কাওয়াগুচিকো লেক থেকে অনুপ্রাণিত এআই-তৈরি চিত্র।",
+  },
+  "bangkok-day-trips-attractions-bangladesh-guide": {
+    en: "Wat Arun's gilded prang glowing at sunset across the Chao Phraya, with longtail boats and the city skyline behind.",
+    bn: "সূর্যাস্তের আলোয় চাও ফ্রায়া নদীর ওপারে ওয়াট আরুণের সোনালি চূড়া; সামনে লংটেইল নৌকা ও ফেরি, পেছনে ব্যাংককের শহর।",
+  },
   "tawaf-sai-seven-circuits-step-by-step-guide": {
     en: "Pilgrims in white Ihram circle the Kaaba counter-clockwise inside the mataf of Masjid al-Haram at dusk",
     bn: "গোধূলিতে মসজিদুল হারামের মাতাফে সাদা ইহরামে কাবা ঘিরে ঘড়ির কাঁটার বিপরীতে তাওয়াফ করছেন হাজিরা",
@@ -117,6 +129,14 @@ export const CURATED_BLOG_SCENES: Readonly<
   "cash-sar-usd-vs-dual-currency-card-dcc-fee-money-exchange-guide": {
     en: "A contactless payment terminal beside a wallet, banknotes, and payment cards",
     bn: "মানিব্যাগ, বৈদেশিক মুদ্রার নোট ও কার্ডের পাশে কন্ট্যাক্টলেস পেমেন্ট টার্মিনাল",
+  },
+  "pakistan-evisa-uk-passport-nadra-online-visa-walkthrough": {
+    en: "A passport and payment cards laid out on a travel desk",
+    bn: "ট্রাভেল ডেস্কে সাজানো পাসপোর্ট ও পেমেন্ট কার্ড",
+  },
+  "kashmir-itinerary-uk-passport-holders-azad-kashmir-visa-guide-2026": {
+    en: "Mountain valley landscape with a river, pine forests and distant peaks",
+    bn: "পাহাড়ি উপত্যকার দৃশ্য, নদী, পাইন বন ও দূরবর্তী পর্বতশৃঙ্গ",
   },
   "thailand-evisa-bangladesh-thaievisa-document-bank-balance-guide": {
     en: "Wat Arun across the Chao Phraya River as boats pass at sunset",
@@ -217,8 +237,7 @@ export const CURATED_BLOG_SCENES: Readonly<
   "dhaka-kolkata-train-bus-benapole-border-bdt-cost-guide": {
     en: "Families with suitcases walking beside a green and yellow cross-border train at the Benapole–Petrapole land border station",
     bn: "বেনাপোল–পেট্রাপোল স্থলসীমান্ত স্টেশনে সবুজ-হলুদ আন্তঃসীমান্ত ট্রেনের পাশ দিয়ে ট্রলি হাতে হেঁটে যাওয়া পরিবারগুলো",
-  },
-};
+  },};
 
 /**
  * Destination & entity keywords mapped to descriptive scene anchors in English and Bengali.
@@ -374,8 +393,9 @@ const CATEGORY_THEMES: Record<string, CategoryTheme> = {
   "বাজেট ট্রাভেল": {
     en: "Scenic vacation landmarks and family holiday travel destinations",
     bn: "নয়নাভিরাম অবকাশ যাপন ও পারিবারিক ভ্রমণ গন্তব্য",
-  },
+  	},
 };
+
 
 /**
  * Clean and normalize a blog article title for accessibility & alt text generation.
@@ -489,7 +509,7 @@ export function generateBlogCoverAltText(
     : undefined;
 
   if (curated) {
-    return normalizeAltText(isBn ? curated.bn : curated.en, isBn);
+    return normalizeAltText(isBn ? (curated.bn ?? curated.en) : curated.en, isBn);
   }
 
   // Infer only a visual subject. Do not append the article title: it is already

@@ -2,9 +2,9 @@ import type { MouseEvent } from "react";
 import { ArrowRight } from "lucide-react";
 import type { BlogPost } from "../types";
 import {
-  ARTICLE_PLANNING_HUBS, articleLinkHref, getArticlePlanningLinks, type ArticleLocale,
+  articleLinkHref, getArticlePlanningHubs, getArticlePlanningLinks, type ArticleAudience, type ArticleLocale,
 } from "../utils/blogPresentation";
-import { generateBlogCoverAltText } from "../utils/imageAssets";
+import { generateBlogCoverAltText } from "../utils/blogAltText";
 import { ResponsiveImage } from "./ResponsiveImage";
 
 type Navigate = (path: string) => void;
@@ -40,17 +40,18 @@ export function BlogPlanningLinks({ post, locale, navigate }: { post: BlogPost; 
   );
 }
 
-export function BlogPlanningHubs({ locale, navigate }: { locale: ArticleLocale; navigate?: Navigate }) {
+export function BlogPlanningHubs({ locale, navigate, audience = "bd" }: { locale: ArticleLocale; navigate?: Navigate; audience?: ArticleAudience }) {
+  const hubs = getArticlePlanningHubs(locale, audience);
   return (
     <section aria-labelledby="planning-hub-links" className="space-y-4 border-t border-slate-200 pt-8 font-sans">
       <h2 id="planning-hub-links" className="ural-section-title font-serif text-xl font-bold leading-relaxed text-brand-navy">
         {locale === "bn" ? "ভ্রমণ পরিকল্পনার আরও সহায়তা" : "More trip-planning hubs"}
       </h2>
       <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
-        {ARTICLE_PLANNING_HUBS.map((link) => (
+        {hubs.map((link) => (
           <li key={link.path}>
             <a href={articleLinkHref(link.path, locale)} onClick={(event) => handleArticleNavigation(event, link.path, navigate)} className={linkClass}>
-              <span className="min-w-0 break-words">{link[locale]}</span>
+              <span className="min-w-0 break-words">{link.text}</span>
               <ArrowRight size={14} aria-hidden="true" className="shrink-0" />
             </a>
           </li>

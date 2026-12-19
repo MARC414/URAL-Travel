@@ -15,6 +15,58 @@ questions and becomes the content queue. This replaces the planned on-site AI he
 
 ## Current plan (6 November 2026)
 
+### International expansion — corrected proposal and technical handoff, 22 November 2026
+
+The owner requested an international-facing direction, preserved Bangladesh expertise and existing
+public URLs, with UK growth as a focused expansion rather than a UK-only rewrite. Start with the
+[**master implementation plan**](docs/superpowers/plans/2026-11-22-international-expansion-master.md)
+and [**corrected design**](docs/superpowers/specs/2026-11-22-international-expansion-design.md).
+Readiness, foundation and growth/pilot companions break the proposal into 24 bounded tasks.
+
+**Landed 24 November 2026:** the foundation slice (F01–F09) is integrated in `main`; its scope,
+limitations and evidence are in the [release summary](docs/handoff/2026-11-24-international-release-summary.md).
+The readiness (R) and growth/pilot (G) companions are separate, still-open work; landing this slice does
+not approve later content, acquisition, language or deployment work.
+
+[**Review-only instructions**](URAL-INTERNATIONAL-PLAN-REVIEW-INSTRUCTIONS.md) retain the two open
+handoff refinements: release-manifest lifecycle and acquisition attribution acceptance.
+[**Next implementation-and-authoring prompt**](URAL-INTERNATIONAL-IMPLEMENTATION-START.md) switches
+the recipient from review to a bounded start. **Owner correction:** that same AI also researches and
+writes the approved articles, homepage/hub/FAQ copy and Bengali translations; the earlier separate-
+writer restriction is withdrawn. The prompt directs qualified A-D plan corrections before code.
+Missing evidence is not replaced by publishable placeholders; publication/deployment remain gated.
+
+**Authority:** the owner authorised this documentation-only commit/push to main using
+`[CF-Pages-Skip]`, not application implementation in this publishing session or production UI release.
+The detailed content/deployment gates remain; `/uk`, articles, account changes and communications are
+separately scoped. The earlier 22 November drafts are withdrawn behind historical pointers.
+
+**Source correction:** fetched upstream already includes the navigation implementation below at
+`f782dd7`. The original planning checkout was stale. Do not repeat the archived navigation work or
+overwrite the merged header. Reconfirm current source and preserve later contributions before execution.
+
+### Navigation stabilization — local implementation, 19 November 2026
+
+[**Navigation, catalogue clarity and affiliate handoffs — design**](docs/superpowers/specs/2026-11-19-navigation-and-earning-flow-design.md)
+records the owner-accepted, brand-preserving direction: visible Home/About links, organized desktop mega menus,
+equivalent mobile navigation, clearer roles for Destinations/Things to Do, **all existing URLs unchanged**, and
+preserved affiliate doorways. The owner authorized documentation integration and then **native
+navigation implementation**, not deployment.
+**Visual gate satisfied, 19 November 2026:** the owner approved the local EN/BN desktop/mobile preview,
+including **Middle East → Europe & UK → Asia → Americas**. The
+[**executed navigation plan**](docs/history/2026-11-19-approved-navigation-plan.md) is archived as a
+historical work order. One independent review's two material findings were fixed with passing
+regressions; the work passed all 46 CI commands and was merged to `main` as `aeab651` on
+19 November 2026. The
+[**implementation handoff**](docs/handoff/2026-11-19-approved-navigation-implementation.md) records
+source changes, preservation evidence, the static production check and the remaining interactive
+checks. Broader catalogue/article/trust repairs are a
+separate subproject, not approval inferred from the navbar preview.
+[**Earlier preview handoff**](docs/handoff/2026-11-19-navigation-preview-first.md) preserves the resolved
+stale-checkout/Pakistan finding as historical context. Future UK/Pakistan visa publication remains separate.
+
+### Existing master-plan reference
+
 [**MASTER PLAN — international positioning, honest tools, live rates, free AI**](docs/MASTER-PLAN-2026-11-06.md)
 is the single authoritative plan as of 6 November 2026. It records twelve verified findings (including three live
 defects), nine work packages in execution order, the rejected alternatives with reasons, licence constraints and a
@@ -22,6 +74,16 @@ verification matrix. **Nothing in it is applied** — each package needs owner g
 listed in its Part 8. It consolidates the earlier dated material in
 [docs/01-technical-seo-aeo/](docs/01-technical-seo-aeo/PLAN-international-and-tool-audit.md) and
 [docs/02-content/2026-11-06-international-planner-proposal-review.md](docs/02-content/2026-11-06-international-planner-proposal-review.md).
+
+## UK-led homepage refinement — review only (26 November 2026)
+
+The owner explicitly does **not** want a massive homepage change. See the
+[minimal refinement review record](docs/handoff/2026-11-26-uk-homepage-minimal-refinement-review.md)
+for the narrowed proposal: remove duplicated hero elements, repurpose the existing
+post-hero strip into useful guide links, and review international empty-field airport
+suggestions. Preserve layout, section order, brand, URLs and Bangladesh usefulness.
+Broader editorial reordering, UK-hub redesign and promotion execution are deferred.
+This is an independent-review entry point, **not implementation or deployment approval**.
 
 ## Read order and authority
 

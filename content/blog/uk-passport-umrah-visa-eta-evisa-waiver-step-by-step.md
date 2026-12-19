@@ -15,7 +15,7 @@ readTimeBn: ৮ মিনিট পঠন
 updatedAt: "2026-11-14"
 publishDate: "2026-11-15"
 coverImage: uk_umrah_visa_20261114
-coverAltEn: "A navy passport, a blank vaccination record card, glasses and a pen on a wooden desk beside an open travel folder."
+coverAltEn: "A navy passport, a blank vaccination card, glasses and a pen on a sunlit wooden desk beside an open travel folder."
 coverAltBn: "রোদ পড়া কাঠের টেবিলে নীল পাসপোর্ট, ফাঁকা টিকা-রেকর্ড কার্ড, চশমা ও কলম রাখা, পাশে খোলা একটি ট্রাভেল ফোল্ডার।"
 seoTitle: "Umrah Visa for UK Passports (2026): ETA vs e-Visa vs Waiver"
 seoDescription: "Which Saudi entry route a British passport should use for Umrah, the 730-day and 90-day limits, the six-month passport rule, the 10-day MenACWY clock and the cases that get refused."
@@ -67,6 +67,8 @@ internalLinksEn:
     path: /blog/umrah-hajj-guide-united-kingdom-2026
   - text: "UK Umrah packages: ATOL and the twelve operator checks"
     path: /blog/uk-umrah-packages-atol-operator-checks
+  - text: "Hajj 2027 from the UK: dates, Nusuk Hajj registration and what it costs"
+    path: /blog/hajj-2027-uk-dates-nusuk-registration-cost
   - text: "Ramadan Umrah 2027 from the UK: dates, fares and permits"
     path: /blog/ramadan-umrah-2027-uk-dates-fares-last-ten-nights
   - text: "Nusuk hotel BRN and the Rawdah permit chain"
@@ -80,6 +82,8 @@ internalLinksEn:
 internalLinksBn:
   - text: "যুক্তরাজ্যের পিলার গাইড: কোন রুট, কোন এয়ারলাইন, খরচ কত"
     path: /blog/umrah-hajj-guide-united-kingdom-2026
+  - text: "যুক্তরাজ্য থেকে হজ্জ ২০২৭: তারিখ, নুসুক হজ্জ নিবন্ধন ও খরচ"
+    path: /blog/hajj-2027-uk-dates-nusuk-registration-cost
   - text: "রমজান ওমরাহ ২০২৭: তারিখ, ভাড়া ও পারমিট"
     path: /blog/ramadan-umrah-2027-uk-dates-fares-last-ten-nights
   - text: "যুক্তরাজ্যের ওমরাহ প্যাকেজ: এটিওএল ও বারোটি অপারেটর যাচাই"
@@ -111,6 +115,22 @@ For **Umrah outside the Hajj season**, a full British citizen passport has three
 All of that is from the FCDO's entry requirements page, checked **14 November 2026**. Three conditions sit under all three routes: your passport must have **at least six months left after your arrival date**, you must hold a **meningitis ACWY certificate dated at least 10 days before arrival**, and **Hajj needs a different visa** — booked only through the Nusuk Hajj platform, fixed in length and **not extendable**.
 
 If you hold a **Bangladeshi passport and live in the UK**, read section 7 before paying anyone: these rules are written for British citizen passports.
+
+---
+
+## Your Traveller Checklist — before you apply
+
+| ✅ | What to do | Where / How |
+|---|---|---|
+| 1 | Pick your route: **ETA** (multi-trip, 2 yrs), **e-visa** (1 yr + insurance), **waiver** (single trip, decide late) | Compare the table in [section 2](#2-which-of-the-three-routes-fits-your-trip) |
+| 2 | Check passport has **6+ months** validity after your **arrival date** | Not departure — arrival |
+| 3 | Book **MenACWY** vaccine so certificate is dated **≥10 days before arrival** | UK travel clinic — quote at booking |
+| 4 | Apply on the **correct portal** for your route | ETA: ksavisa.sa | e-visa: visa.visitsaudi.com | Waiver: visa.mofa.gov.sa |
+| 5 | If using waiver: have **flight details ready** — apply **48 hrs–90 days** before flight | No flight details = no waiver |
+| 6 | After approval: **save confirmation** on phone + paper, carry **ACWY certificate** | Leave copies with family in UK |
+| 7 | Re-check **FCDO advisory** on day of travel — insurance may be void if you travel against it | [gov.uk/foreign-travel-advice/saudi-arabia](https://www.gov.uk/foreign-travel-advice/saudi-arabia) |
+
+---
 
 ## 2. Which of the three routes fits your trip
 
@@ -184,6 +204,12 @@ Carry the visa or ETA confirmation, the **ACWY certificate**, flight details, ho
 The FCDO's anti-fraud advice is worth more than the price comparison: use a credit card, keep an audit trail, and insist on written terms. Before paying an operator, run the checks in [the ATOL and operator guide](/blog/uk-umrah-packages-atol-operator-checks) — and keep the advisory in view, since insurance may be invalid if you travel against it.
 
 Once the route is settled, price your own dates through [live flight search](/flights) and [the Umrah planning hub](/umrah).
+
+---
+
+## Your next action
+
+**[Compare live fares for your dates →](/flights)** — Search current fares from London, Manchester and Birmingham to Jeddah and Madinah for the dates you actually plan to travel.
 
 10. Frequently Asked Questions
 

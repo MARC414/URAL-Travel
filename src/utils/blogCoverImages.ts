@@ -1,7 +1,9 @@
-import { SCHEDULED_BLOG_COVER_IMAGES } from "../data/scheduledBlogIndex.generated";
+import { SCHEDULED_BLOG_COVER_IMAGES } from "../data/scheduledBlogSeo.generated";
 
 /** Article and card photographs. Social JPEG derivatives have a separate build map. */
 const BLOG_COVER_IMAGES: Record<string, string> = {
+  "uk-muslim-travellers-halal-china-japan-guide": "blog_editorial_hero_banner_1790429994056",
+  "mount-fuji-lake-kawaguchiko-day-tour-from-tokyo": "destination_japan_fuji",
   "umrah-hajj-guide-bangladesh-nusuk-bdt-cost": "umrah_makkah_haram_guide_1790430007679",
   "makkah-madinah-hotel-zones-haramain-train-guide-bangladesh": "haramain_bullet_train_1790484312808",
   "hajj-registration-bangladesh-government-vs-private-package-cost": "mina_hajj_tents_1790484325661",
@@ -47,6 +49,10 @@ const BLOG_COVER_IMAGES: Record<string, string> = {
   "havana-cuba-travel-guide-bangladesh": "havana_gran_teatro_classic_cars_1791427200000",
   "chefchaouen-morocco-travel-guide-bangladesh": "chefchaouen_blue_fountain_alley_1791427400000",
   "dhaka-kolkata-train-bus-benapole-border-bdt-cost-guide": "dhaka_kolkata_benapole_border_train_1791500000000",
+  "travelpayouts-promo-offers-gigsky-yesim-airhelp-travel-guide": "blog_editorial_hero_banner_1790429994056",
+  "bangkok-day-trips-attractions-bangladesh-guide": "bangkok_destination_1781544149435",
+  "pakistan-evisa-uk-passport-nadra-online-visa-walkthrough": "passport_card_travel_desk_1790430035290",
+  "kashmir-itinerary-uk-passport-holders-azad-kashmir-visa-guide-2026": "destination_kashmir_hero_20261119",
 };
 
 export function getBlogCoverImage(slug: string): string {

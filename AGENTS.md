@@ -9,6 +9,16 @@ Start with [`00-URAL-STRATEGY-INDEX.md`](00-URAL-STRATEGY-INDEX.md) and
 from 25 October 2026. The current owner task controls scope; the audit's recommendations are not
 automatic implementation approval.
 
+**International-expansion cross-tool entry points (22 November 2026):** for plan review, read
+[`URAL-INTERNATIONAL-PLAN-REVIEW-INSTRUCTIONS.md`](URAL-INTERNATIONAL-PLAN-REVIEW-INSTRUCTIONS.md).
+For an owner-authorised technical implementation session, read
+[`URAL-INTERNATIONAL-IMPLEMENTATION-START.md`](URAL-INTERNATIONAL-IMPLEMENTATION-START.md), then its
+corrected master/design and companion plan. Follow the current assigned role, not an earlier
+review-only prompt. **Owner correction:** the implementing AI also owns scope-approved research,
+article/homepage/hub/FAQ writing and Bengali translations; the earlier separate-writer instruction
+is withdrawn. Source, publication and deployment gates remain. A documentation commit/push or prior
+navigation approval does not authorise UI deployment.
+
 The direction is **international travel intelligence, with Bangladesh as the home market and priority**
 (owner decision, 6 November 2026 — see [`PRODUCT.md`](PRODUCT.md) and
 [`docs/MASTER-PLAN-2026-11-06.md`](docs/MASTER-PLAN-2026-11-06.md)). Display currency follows the
@@ -25,6 +35,8 @@ standard. [`URAL-SOCIAL-CONTENT-ECOSYSTEM.md`](URAL-SOCIAL-CONTENT-ECOSYSTEM.md)
 existing-content production programme. Guides and draft calendars do not authorize article rewrites,
 site repairs or live publication outside the current owner task.
 
+**Landed 24 November 2026 — international foundation F01–F09.** The published Bangladesh EN/BN hub pair, the repaired English-only /uk hub, the unselected international homepage widget, UK-origin GBP mapping in the hosted flight search, one scoped locale policy shared by the saved and mounted heads, and hub links in the nav/footer/search are all in `main` (see [`release summary`](docs/handoff/2026-11-24-international-release-summary.md)). The flight search still prefers BDT for Bangladesh gateways and honours a manual currency choice; budget worksheets and published totals still require dated rates. Additional languages, a domain change and Europe/rail expansion remain unapproved. Deployment of this package needs the owner's separate explicit approval.
+
 ---
 
 ## 1. Mission & Product Identity
@@ -34,7 +46,7 @@ site repairs or live publication outside the current owner task.
   - Global flight search and hotel-partner handoffs using Travelpayouts White Label **Page 24232** at `https://flights.uraltravel.co.uk/`, Aviasales, and Kiwi.com (`marker=675992`, project `trs=589561`). Provider activation evidence is recorded in [the hosted-search reference](docs/04-monetization/FLIGHT-WHITE-LABEL.md).
   - Step-by-step Tourist, Medical, and Umrah Visa Checklists (`Nepal`, `Thailand`, `Malaysia`, `UAE/Dubai`, `Singapore`, `Maldives`, `Schengen`, `Saudi Arabia`).
   - Bilingual Support (`en` English & `bn` Bengali) with dynamic `<html lang>` synchronization.
-  - Multi-Currency Display (`BDT`, `USD`, `EUR`, `GBP`, `SAR`, `AED`). Local conversions use ExchangeRate API's dated daily reference rates, with source attribution and a bounded, labelled cache fallback. These are planning references, not transaction quotes. See the [travel-tool contracts](docs/01-technical-seo-aeo/TRAVEL-TOOLS.md).
+  - Multi-Currency Display (`BDT`, `USD`, `EUR`, `GBP`, `SAR`, `AED`). Local conversions use ExchangeRate API's dated daily reference rates, with Frankfurter v2 blended rates as a validated free-provider fallback, actual-provider attribution and a bounded, labelled stale cache. Flight-search currency preferences do not fetch local FX rates. These are planning references, not transaction quotes. See the [travel-tool contracts](docs/01-technical-seo-aeo/TRAVEL-TOOLS.md).
   - Static Prerendering (`scripts/prerender.ts`) generating crawlable HTML, OpenGraph metadata, and Schema.org JSON-LD (`FAQPage`, `Article`, `Organization`, `BreadcrumbList`) for English and Bengali routes. URAL is a travel-information and affiliate referral platform; partner products are not sold by URAL and must not be marked up as URAL `Product`/`Offer` listings.
 
 ---
@@ -46,16 +58,23 @@ The canonical registry for Travelpayouts partner links and promotional campaigns
 the rules below are the required convention, not a claim that every existing call site complies.
 
 ### Single Source of Truth
-- **`AFFILIATE_LINKS`**: Canonical dictionary of partner `.tpo.li` and short URLs (`aviasales`, `klook`, `tiqets`, `airhelp`, `kkday`, `kiwitaxi`, `welcomePickups`, `airalo`, `qeeq`, `radicalStorage`, `yesim`, `kiwi`, `getTransfer`, `goCity`). **Never hardcode raw `.tpo.li` URLs in UI components**—always import `AFFILIATE_LINKS` and resolve through `resolvePartnerUrl(...)` or `<PartnerLinkButton />`.
+- **`AFFILIATE_LINKS`**: Canonical dictionary of partner `.tpo.li` and destination URLs (`aviasales`, `klook`, `klookHotels`, `tiqets`, `airhelp`, `kkday`, `kkdayHotels`, `kiwitaxi`, `welcomePickups`, `airalo`, `qeeq`, `radicalStorage`, `yesim`, `kiwi`, `getTransfer`, `goCity`, `evisas`). **Never hardcode raw `.tpo.li` URLs in UI components**—always import `AFFILIATE_LINKS` and resolve through `resolvePartnerUrl(...)` or `<PartnerLinkButton />`.
 - **`AFFILIATE_OFFER_REGISTRY`**: Maps every partner key to its `status` (`"active" | "paused"`), `offerType` (`"evergreen" | "commission-boost" | "customer-promo"`), `fallbackPartner`, and optional `expiresAt` (`YYYY-MM-DD` evaluated in Bangladesh Standard Time `UTC+06:00`).
 - **Automatic Fallback Behavior (`resolvePartnerUrl`)**: If a partner program is paused (`status: "paused"`), registry-based callers of `resolvePartnerUrl()` receive the active `fallbackPartner` URL. Hardcoded links bypass that behavior.
 - **Automatic Promo Expiry (`isPromoActive` & `sanitizeExpiredPromoText`)**:
   - Time-limited customer promos (such as `KKDAY_PROMO` or `AIRHELP_PROMO`) must always be gated by `isPromoActive(PROMO.expiresAt)`.
   - Blog post body text and CTA headlines must pass through `sanitizeExpiredPromoText(text)` in both `src/App.tsx` and `scripts/prerender.ts` so expired coupon codes or sale dates never appear in live or prerendered HTML.
 - **Required Link Attributes**: Every outbound affiliate `<a>` element must include `target="_blank" rel="noopener noreferrer sponsored"`.
+- **eVisas destination campaigns**: Resolve the owner-supplied links through `evisasDestinationUrl(...)` in `src/data/evisaProgram.ts`; article CTAs use `resolveBlogAffiliateUrl(...)` (scheduled Markdown posts may declare `affiliateCtaCampaign: uae | morocco | thailand` alongside `affiliateCtaProvider: evisas`). Do not derive embed URLs or invent campaign IDs. The owner-supplied `EVISAS_WIDGET` URL is gated on `Marketing & Partner Tools` consent via `src/utils/consent.ts`. [The eVisas reference](docs/04-monetization/EVISAS.md) records the placement map, passport qualifications, Bengali treatment and widget behavior.
+- **Centralized GDPR/ePrivacy consent (`src/utils/consent.ts`)**: Single source of truth for consent storage (`cookie-consent`, `cookie-consent-settings`), events (`ural:consent-updated`, `ural:open-cookie-banner`), canonical EN/BN category labels (`CONSENT_CATEGORY_LABELS`), optional `localStorage` (`readOptionalStorage` / `writeOptionalStorage`), withdrawal cookie/script cleanup, and `useConsent(category)`. Direct `localStorage` / `document.cookie` calls and ungated third-party scripts/iframes fail `npm run verify:build`.
 
 ---
 
+- **This file outranks any external work order.** A pasted brief (`PROMPT-FOR-CLAUDE.md` or
+  similar) describes the repository as it was when it was written. Where it disagrees with
+  `AGENTS.md`, the code or the tests here, this repository wins: the gates below are executed on
+  every build, a brief is not. If a brief asks you to build a mechanism that already exists, read
+  the module before writing a second one.
 ## 2b. Content Authoring Contract (normative)
 
 **Before writing, upgrading, auditing or repurposing an article, read
@@ -78,6 +97,29 @@ Both apply to every AI tool and contributor. Social tasks also use the current a
   wording. Length and phrasing can differ. Shared automatic recommendations should use the same selection with
   localized titles and URLs. Passing a minimum link count does not establish parity. The
   [focused parity audit](docs/02-content/2026-11-05-en-bn-parity-audit.md) records the measured gaps.
+- **Parity applies only to articles written for Bengali readers — owner rule, 13 December 2026.** An article whose
+  audience the Bengali surface does not serve (a UK-passport-only guide, for example) ships English-only: publish it
+  with no `bengaliContent.ts` entry, add its slug to `src/data/englishOnlyBlogs.ts` (`ENGLISH_ONLY_BLOG_SLUGS`), and
+  let `verify:build`'s blog locale gate confirm the two agree. That list drives `/bn` route generation, the language
+  switcher, sitemap alternates and the site-search index, so no `/bn/blog/<slug>` page or `bn-BD` alternate is
+  produced. Do not write a Bengali twin for an article no Bengali reader is meant to open.
+- **A Bengali page exists only where Bengali copy exists.** `ENGLISH_ONLY_BLOG_SLUGS`
+  (`src/data/englishOnlyBlogs.ts`) is the declared mirror of "this post has no
+  `BENGALI_BLOG_OVERRIDES` entry", and `npm run test:blog-locale-gate` fails when the two
+  disagree, when a `/bn/` page appears without Bengali copy, or when an English-only article
+  loses its `hreflang`, hub or site-search entry. Publish a one-language article by adding
+  Bengali copy (bilingual) or by listing the slug (English-only); never by letting the
+  renderer fall back to the English body on a `/bn/` URL. `npm run test:bengali-script`
+  rejects any letter in Bengali copy outside Bengali and Latin, and
+  `npm run test:published-dates` rejects a published page whose date, JSON-LD or sitemap
+  `lastmod` is in the future.
+- **Partner claims have one source.** A deal's end date comes from
+  `src/data/klook/inventory/*` (`isOfferLive`), never from prose: article copy writes
+  `{{klook-offer:<aid>}}`, and a closed window renders as "check the live price" instead of a
+  dead date. `npm run test:bangkok-offers` fails if copy restates a date or a table row is
+  missing from the workbook. Every outbound partner link must carry `rel="sponsored"`; the host
+  list is `src/utils/affiliateLinks.ts` and `npm run test:affiliate-rel` checks every built page
+  (an untracked link to a partner's own site stays editorial, which is deliberate).
 - **Bengali links have no fallback.** `getLocalizedBlogs("bn")` assigns `internalLinks` from the Bengali override
   only. Author the same canonical destinations explicitly with natural Bengali anchor text. This requirement
   concerns curated links; the React article view already supplies automatic related cards in both languages.
@@ -133,7 +175,7 @@ date as a supplier price-check date. Details and test commands: [travel-tool con
 
 ## 5. Build, Verification & Prerendering Commands
 
-- `npm run lint` — Runs `tsc --noEmit` to verify TypeScript types across `src/`.
+- `npm run lint` — Regenerates scheduled-blog modules (`npm run generate:scheduled`) and runs `tsc --noEmit` to verify TypeScript types.
 - `npm run build` — Runs `vite build` followed by `tsx scripts/prerender.ts` to generate static route HTML and sitemaps in `dist/`.
 - `npm run verify:build` — Runs the post-build assertions against `dist/` (metadata, sitemap `lastmod`, schema,
   rendered content, and the content-linking contract). It must exit 0 before a change is reported as shipped.

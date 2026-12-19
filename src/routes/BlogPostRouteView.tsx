@@ -24,6 +24,8 @@ import { TiqetsEmbedWidget } from "../components/TiqetsEmbedWidget";
 import { TravelIntelligence } from "../components/AeoInspector";
 
 import { SITE_ORIGIN } from "../utils/localeRoutes";
+import { outboundLinkRel, withSubId } from "../utils/affiliateLinks";
+import { resolveOfferTokens } from "../data/klook/bangkokArticleOffers";
 import { toIsoDate } from "../utils/schema";
 
 import { getAuthorProfile } from "../data/authorProfiles";
@@ -32,10 +34,16 @@ import { getArticleRelatedPosts } from "../utils/blogPresentation";
 import JourneyHelpPanel from "../components/JourneyHelpPanel";
 
 import { getVisibleBlogFaqSection } from "../utils/blogStructuredData";
+import { getBlogCoverImage as defaultGetBlogCoverImage } from "../utils/blogCoverImages";
+import { getBlogAeoSnippet50Words as defaultGetBlogAeoSnippet50Words } from "../utils/blogSnippets";
 
 import { resolveBookingCtaUrl } from "../utils/bookingCta";
-import { sanitizeExpiredPromoText, PartnerLinkButton, AFFILIATE_LINKS, RadicalStorageContextualCallout, MultiPartnerBlogCallout, MULTI_PARTNER_BLOG_PLACEMENTS, TravelpayoutsReferralCallout, KlookActivitiesWidget, KiwitaxiTransferWidget, AiraloEsimWidget, QeeqCarRentalWidget, getAffiliateCtaButtonLabel, BLOG_AFFILIATE_CTA_DISCLOSURE } from "../components/AffiliatePartners";
+import { sanitizeExpiredPromoText, PartnerLinkButton, resolvePartnerUrl, AFFILIATE_LINKS, RadicalStorageContextualCallout, MultiPartnerBlogCallout, MULTI_PARTNER_BLOG_PLACEMENTS, TravelpayoutsReferralCallout, KlookActivitiesWidget, KiwitaxiTransferWidget, AiraloEsimWidget, getAffiliateCtaButtonLabel, getBlogCtaDisclosure } from "../components/AffiliatePartners";
+import { QeeqEmbed } from "../components/QeeqEmbed";
 import { KlookHotelBlogCallout } from "../components/KlookHotelOffers";
+import { EvisaArticleCta, EvisaBlogBanner, EvisaBlogContextLink } from "../components/EvisaPanels";
+import { EVISAS_BLOG_PLACEMENTS } from "../data/evisaProgram";
+import { resolveBlogAffiliateUrl } from "../utils/blogAffiliate";
 
 
 
@@ -195,7 +203,7 @@ function parseMarkdownTableBlock(block: string): { header: string[]; rows: strin
 
 export default function BlogPostRouteView({ context }: RouteViewProps) {
 
-  const { AuthorBioCard, blogBodies, getBlogAeoSnippet50Words, getBlogCoverImage, getLocalizedRouteHref, isBn, isLanding, lang, localizedBlogs, localizedHajjFaqs, navigateTo, parameterId, section, setAffiliateToast } = context;
+  const { AuthorBioCard, blogBodies, getBlogAeoSnippet50Words = defaultGetBlogAeoSnippet50Words, getBlogCoverImage = defaultGetBlogCoverImage, getLocalizedRouteHref, isBn, isLanding, lang, localizedBlogs, localizedHajjFaqs, navigateTo, parameterId, section, setAffiliateToast } = context;
 
   return (
 
@@ -204,6 +212,12 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
             {(() => {
 
               const activePost = localizedBlogs.find((p) => p.slug === parameterId) || localizedBlogs[0];
+
+              const affiliateCtaHref = resolveBlogAffiliateUrl(activePost.affiliateCTA, {
+                slug: activePost.slug,
+                locale: isBn ? "bn" : "en",
+              });
+              const evisaPlacement = EVISAS_BLOG_PLACEMENTS[activePost.slug];
 
               const isCoxsBazarFlightGuide =
                 activePost.slug === "kathmandu-to-coxs-bazar-flights-route-status-booking";
@@ -225,7 +239,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
               const articleBlocks = articleBody
 
-                ? sanitizeExpiredPromoText(articleBody).split("\n\n")
+                ? resolveOfferTokens(sanitizeExpiredPromoText(articleBody), isBn ? "bn" : "en").split("\n\n")
 
                 : [];
 
@@ -769,7 +783,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
                       if (pathKey !== currentBlogPath) usedInternalPaths.add(pathKey);
                       nodes.push(<a key={`${keyPrefix}-link-${index}`} href={getLocalizedRouteHref(target)} onClick={(e) => { e.preventDefault(); navigateTo(target); }} className="text-brand-navy font-semibold underline decoration-[#D4941A] decoration-2 underline-offset-3 hover:text-brand-emerald transition-colors cursor-pointer">{match[1]}</a>);
                     } else {
-                      nodes.push(<a key={`${keyPrefix}-link-${index}`} href={target} target="_blank" rel={target.includes("marker=675992") ? "sponsored noopener noreferrer" : "noopener noreferrer"} className="text-brand-navy font-semibold underline decoration-[#D4941A] decoration-2 underline-offset-3 hover:text-brand-emerald transition-colors">{match[1]}</a>);
+                      nodes.push(<a key={`${keyPrefix}-link-${index}`} href={target} target="_blank" rel={outboundLinkRel(target)} className="text-brand-navy font-semibold underline decoration-[#D4941A] decoration-2 underline-offset-3 hover:text-brand-emerald transition-colors">{match[1]}</a>);
                     }
                     cursor = match.index + match[0].length;
                     index += 1;
@@ -812,7 +826,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                 ? activePost.references.map((reference) => ({
 
-                    name: isBn ? reference.nameBn : reference.name,
+                    name: isBn ? (reference.nameBn || reference.name) : reference.name,
 
                     url: reference.url,
 
@@ -1283,6 +1297,34 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
 
 
+                          // Standalone markdown image: ![alt](src) or ![alt](src "caption")
+                          {
+                            const mdImageMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$/);
+                            if (mdImageMatch) {
+                              const [, altText, src, caption] = mdImageMatch;
+                              const safeSrc = src.trim();
+                              const isAllowedSrc = safeSrc.startsWith("/") || safeSrc.startsWith("https://");
+                              if (isAllowedSrc) {
+                                return (
+                                  <figure key={bIdx} className="my-6">
+                                    <img
+                                      src={safeSrc}
+                                      alt={altText}
+                                      loading="lazy"
+                                      decoding="async"
+                                      className="w-full h-auto rounded-2xl border border-slate-200"
+                                    />
+                                    {caption ? (
+                                      <figcaption className="mt-2 text-xs text-slate-500 leading-relaxed">
+                                        {caption}
+                                      </figcaption>
+                                    ) : null}
+                                  </figure>
+                                );
+                              }
+                            }
+                          }
+
                           // Explicit Markdown headings preserve the author-defined outline.
                           // H1 is the page title; article sections are H2 and nested topics are H3.
                           if (/^##\s+/.test(trimmed) && trimmed.length < 200 && !trimmed.includes("\n")) {
@@ -1555,6 +1597,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
 
 
+                                  {activePost.affiliateCTA?.provider !== "evisas" && (
                                   <div className="flex flex-wrap items-center justify-between gap-3 pt-0.5">
 
                                     <div className="text-xs text-slate-700 max-w-xl">
@@ -1651,6 +1694,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
                                     </div>
 
                                   </div>
+                                  )}
 
                                 </div>
 
@@ -1781,6 +1825,8 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
 
 
+                      <EvisaBlogContextLink slug={activePost.slug} lang={isBn ? "bn" : "en"} />
+
                       {/* Contextual Luggage Storage Offer Callout (Radical Storage on matching travel guides) */}
 
                       <RadicalStorageContextualCallout slug={activePost.slug} lang={lang} />
@@ -1792,10 +1838,14 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
                       <MultiPartnerBlogCallout
                         slug={activePost.slug}
                         lang={lang}
-                        primaryHrefOverride={resolveBookingCtaUrl(
-                          MULTI_PARTNER_BLOG_PLACEMENTS[activePost.slug]?.primaryPartner ?? "aviasales",
-                          { slug: activePost.slug, locale: isBn ? "bn" : "en" }
-                        )}
+                        primaryHrefOverride={
+                          MULTI_PARTNER_BLOG_PLACEMENTS[activePost.slug]
+                            ? resolveBookingCtaUrl(
+                                MULTI_PARTNER_BLOG_PLACEMENTS[activePost.slug].primaryPartner,
+                                { slug: activePost.slug, locale: isBn ? "bn" : "en" }
+                              )
+                            : undefined
+                        }
                       />
 
 
@@ -1817,7 +1867,9 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                       {/* Contextual Affiliate Widget */}
 
-                      {activePost.affiliateCTA && (
+                      {activePost.affiliateCTA && affiliateCtaHref && (activePost.affiliateCTA.provider === "evisas" ? (
+                        <EvisaArticleCta cta={activePost.affiliateCTA} lang={isBn ? "bn" : "en"} />
+                      ) : (
 
                         <div className="bg-slate-50 border border-slate-200 p-6 rounded-2xl space-y-3 text-left">
 
@@ -1881,13 +1933,13 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                           ) : activePost.affiliateCTA.provider === "qeeq" ? (
 
-                            <QeeqCarRentalWidget />
+                            <QeeqEmbed />
 
                           ) : (
 
                             <PartnerLinkButton
 
-                              href={AFFILIATE_LINKS[activePost.affiliateCTA.provider]}
+                              href={affiliateCtaHref}
 
                               label={getAffiliateCtaButtonLabel(
                                 activePost.affiliateCTA.provider,
@@ -1901,12 +1953,12 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
                           )}
 
                           <p className="text-[11px] leading-relaxed text-slate-500">
-                            {BLOG_AFFILIATE_CTA_DISCLOSURE[isBn ? "bn" : "en"]}
+                            {getBlogCtaDisclosure(affiliateCtaHref, isBn ? "bn" : "en")}
                           </p>
 
                         </div>
 
-                      )}
+                      ))}
 
 
 
@@ -1937,7 +1989,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
                           </a>
                         </aside>
                       ) : (
-                        <AuthorBioCard authorRaw={canonicalAuthorRaw} isBengali={isBn} />
+                        <AuthorBioCard authorRaw={canonicalAuthorRaw} isBengali={isBn} isUkAudience={isUkAudience} />
                       )}
 
                       {isCoxsBazarFlightGuide && (
@@ -1982,7 +2034,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
                       {aeoPanel && (
                         <TravelIntelligence
                           pageTitle={activePost.title}
-                          quickAnswer={isBn ? aeoPanel.summary.bn : aeoPanel.summary.en}
+                          quickAnswer={isBn ? (aeoPanel.summary.bn ?? aeoPanel.summary.en) : aeoPanel.summary.en}
                           keyFacts={isBn ? aeoPanel.facts.bn : aeoPanel.facts.en}
                           audience={aeoPanel.audience}
                           audienceLabel={aeoPanel.audienceLabel.en}
@@ -2003,9 +2055,10 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
 
 
+                      <EvisaBlogBanner slug={activePost.slug} lang={isBn ? "bn" : "en"} />
                       {/* Saudi eSIM offers are hidden on this Nepal–Bangladesh route guide. */}
 
-                      {!isCoxsBazarFlightGuide && (
+                      {!isCoxsBazarFlightGuide && !evisaPlacement && activePost.affiliateCTA?.provider !== "evisas" && (
                         <div className="bg-brand-navy text-white rounded-2xl p-5 space-y-3.5 shadow-sm">
 
                         <div className="text-[11px] font-bold uppercase tracking-wider text-[#F6B73C]">
@@ -2229,7 +2282,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                             <p className="text-[12px] text-slate-700 leading-relaxed line-clamp-4">
 
-                              {isBn ? profile.bioBn : profile.bioEn}
+                              {isBn ? profile.bioBn : isUkAudience ? profile.bioEnUk : profile.bioEn}
 
                             </p>
 
@@ -2276,7 +2329,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                         <PartnerLinkButton href={AFFILIATE_LINKS.aviasales} label={isUkAudience ? (isBn ? "যুক্তরাজ্যের ফ্লাইটের ভাড়া তুলনা করুন" : "Compare fares from UK airports") : isBn ? "Flight ভাড়া তুলনা করুন" : "Compare Flights from Dhaka"} variant="dark" />
 
-                        <PartnerLinkButton href={AFFILIATE_LINKS.klook} label={isBn ? "Tours ও টিকিট বুক করুন" : "Book Tours & Attractions"} variant="dark" />
+                        <PartnerLinkButton href={withSubId(resolvePartnerUrl(AFFILIATE_LINKS.klook), `klook_blog_${activePost.slug}_cta`)} label={isBn ? "Tours ও টিকিট বুক করুন" : "Book Tours & Attractions"} variant="dark" />
 
                         <PartnerLinkButton href={AFFILIATE_LINKS.airalo} label={isBn ? "Saudi / Travel eSIM নিন" : "Get Travel eSIM"} variant="dark" />
 
@@ -2313,7 +2366,11 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                             ? "URAL চেকলিস্ট প্রকাশ করে। বুক করার আগে এয়ারলাইন্স, হোটেল বা অফিশিয়াল পোর্টালের নিজের checkout-এ সর্বমোট BDT অঙ্ক মিলিয়ে দেখুন।"
 
-                            : "URAL publishes the checklist. Compare the all-in BDT amount on the airline's, hotel's or official portal's own checkout before you book."}
+                            : isUkAudience
+
+                              ? "URAL publishes the checklist. Compare the all-in total on the airline's, hotel's or official portal's own checkout before you book."
+
+                              : "URAL publishes the checklist. Compare the all-in BDT amount on the airline's, hotel's or official portal's own checkout before you book."}
 
                         </p>
 
@@ -2352,7 +2409,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
                     navigate={navigateTo}
                     audience={isUkAudience ? "uk" : "bd"}
                   />
-                  <BlogPlanningHubs locale={isBn ? "bn" : "en"} navigate={navigateTo} />
+                  <BlogPlanningHubs locale={isBn ? "bn" : "en"} navigate={navigateTo} audience={isUkAudience ? "uk" : "bd"} />
 
                 </>
 

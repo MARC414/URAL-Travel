@@ -32,7 +32,7 @@ Function called FormSubmit *and then* Resend.
 
 | File | Change |
 | --- | --- |
-| `functions/api/contact.js` | **Rewritten.** Single transport (Resend). FormSubmit removed. Adds: per-IP sliding-window rate limit (5 / 10 min), body-size cap (16 KB), per-field length caps, origin allowlist for CORS, server-side Turnstile verification when `TURNSTILE_SECRET_KEY` is set, and an honest `503 mail_transport_not_configured` when no key exists. |
+| `functions/api/contact.js` | **Rewritten.** Single transport (Resend). FormSubmit removed. Adds: per-IP sliding-window rate limit (5 / 10 min), body-size cap (16 KB), per-field length caps, an origin allowlist for CORS, server-side Turnstile verification when `TURNSTILE_SECRET_KEY` is set, and an honest `503 mail_transport_not_configured` when no key exists. **Superseded in part on 17 November 2026 — see §5: the allowlist only shaped CORS headers and did not refuse a request.** |
 | `functions/api/subscribe.js` | **Rewritten.** Single transport (Resend). FormSubmit removed. Rate limit (3 / 10 min), 8 KB body cap, field caps, origin allowlist. |
 | `src/components/TurnstileWidget.tsx` | **New.** Lazy-loads Turnstile *on the contact form only*; renders nothing when `VITE_TURNSTILE_SITE_KEY` is absent, so a partially-configured deployment never locks visitors out. |
 | `src/routes/ContactRouteView.tsx` | Browser-side FormSubmit call deleted. One `POST /api/contact`, real error handling (`contactError`, `role="alert"`), Turnstile token included, token cleared after each attempt. |
@@ -93,3 +93,91 @@ it re-opens the unauthenticated relay.
 | Central DPA/SCC text for each processor | The policy now names processors and the safeguard class; full contract text lives with the providers. |
 | Form-relay cleanup on the *deployed* site | Verify after deploy that no page still posts to a relay; the guard covers the repo, not the running build. |
 | `contact.js` / `subscribe.js` still share ~60 lines of helpers | A shared module would have to live outside `functions/` (anything inside becomes a route). Not worth the routing risk for this PR. |
+
+---
+
+## 5. Update — 17 November 2026: the contact endpoint's own gates
+
+Four defects in `POST /api/contact` were found by executing the handler rather than
+reading it. All four are fixed, and `npm run test:contact-endpoint` now asserts the
+behaviour, so they cannot return.
+
+| Defect | What actually happened | Now |
+| --- | --- | --- |
+| **The origin allowlist was not a gate** | `Access-Control-Allow-Origin` was emitted per request, but a request from any other site was still *processed*. CORS hides a response; it does not stop the mail. A `text/plain` body needed no preflight, so a foreign page could make the endpoint send mail, and the response was simply unreadable to it. | A browser request whose `Origin` is not this site is refused with `403 origin_not_allowed` before any work. A body that does not declare `application/json` is refused with `415`. Requests with no `Origin` (curl, server-to-server, uptime checks) remain allowed, on purpose. |
+| **The honeypot never armed** | The handler checked `_honey`, but no form ever sent the field, so the trap had nothing to catch. | The contact form posts a hidden, unfocusable `_honey` input. A filled value returns an ordinary-looking `200 {status:"filtered"}` and sends nothing. |
+| **The body cap trusted a header** | The 16 KB check read `content-length`; a chunked request omits it, which read as `0`, so a 2 MB body was accepted. | The declared length is a fast path; the bytes actually received are measured before the body is parsed or mailed. |
+| **Turnstile failed closed on a transport error** | The comment promised to fail closed only on an explicit rejection, but the `catch` returned `ok: false`. During any outage at the verifier, every genuine visitor was told "we could not verify that you are a person". | A transport error logs and fails **open** — the inquiry is delivered. Only an explicit `success: false` fails closed. Operator error codes stay in the log instead of being echoed to the caller. |
+
+Related repair in the browser: Turnstile tokens are single-use, and the form cleared
+its token after a failed attempt without resetting the widget. The widget still
+*looked* solved while React held an empty string, so "try again" posted no token and
+the server answered `403`. `TurnstileWidget` now accepts a `resetSignal` and re-runs
+the challenge after a failure.
+
+**Why this was missed:** `scripts/verify-build.ts` validates both mail endpoints by
+reading their source as text and matching patterns in it. A regex cannot see that a
+header is emitted but not enforced. `/api/contact` is now covered by a suite that
+imports the handler and stubs `fetch` — the same approach `test-rates.ts` already
+used for `/api/rates`.
+
+**Signup endpoint, same repair (17 November 2026):** `functions/api/subscribe.js`
+carried the same three defects and now has the same treatment — origin gate, JSON-only
+rule, measured body cap, and a honeypot the form actually sends. It is covered by
+`npm run test:subscribe-endpoint` (12 behaviours).
+
+**Still open — and it is the substantive half:** `/api/subscribe` is *not* a
+subscriber list. A signup produces one notification to the desk; nothing is stored,
+no confirmation is required, and no unsubscribe link is sent, so there is no list to
+mail and no record of consent. The traffic rules above stop the endpoint being abused;
+they do not make the page's "you're subscribed" claim true. Closing that needs a
+storage decision (hosted list vs Cloudflare storage), a double opt-in confirmation
+email, and an unsubscribe path — plus new EN/BN copy for the two-step signup.
+
+## 6. Update — 17 November 2026: the list half, closed
+
+§5 ended on the honest admission that `/api/subscribe` was not a subscriber list.
+It is one now, and the "Subscription confirmed" line is gone.
+
+**What a signup does today**
+
+1. `POST /api/subscribe` writes the address to the Resend contact list with
+   `unsubscribed: true` — known, but not allowed to receive a broadcast — and adds
+   it to the segment in `RESEND_SEGMENT_ID`.
+2. The same request sends a confirmation email to the subscriber, and a
+   "awaiting confirmation" copy to the desk.
+3. Clicking the signed link in that email hits `GET /api/confirm`, which flips
+   `unsubscribed` to `false`. That single flag is the consent record.
+4. Broadcasts sent from the Resend dashboard carry Resend's own one-click
+   unsubscribe, so the signup block's "Spam-free · 1-Click Unsubscribe" promise is
+   finally true rather than aspirational.
+
+**Why the link is signed.** `functions/api/_lib/signing.js` HMACs the address into
+the link. Without that, a stranger could confirm an address they do not own, which
+turns a newsletter into a spam relay and damages the sending domain. A tampered
+link is refused and nothing is written; there is a test for exactly that.
+
+**Two keys, on purpose.** `RESEND_API_KEY` (the existing "URAL Gmail & Site" key,
+Sending access) cannot touch contacts, so list writes use `RESEND_LIST_API_KEY`
+(Full access). A leak of the sending key therefore cannot read or edit the list.
+
+**What failure looks like.** If the list write or the confirmation email fails, the
+visitor is told to retry — never told they are subscribed. The desk copy is best
+effort: it runs after the subscriber is safely pending, because a broken copy to
+Gmail must not undo a real signup.
+
+**Unconfigured deployments** (no list key, no segment, or no signing secret) fall
+back to the old behaviour and answer `pending: false`, so the browser says "we have
+your request" rather than claiming a confirmation. Nothing silently pretends.
+
+**Tests:** `npm run test:subscribe-double-opt-in` (15 behaviours) runs both handlers
+against a stubbed Resend API — pending creation, segment membership, signed-link
+acceptance and refusal, the 404/410 paths, re-submission of a confirmed and of a
+pending address, both failure modes, the unconfigured fallback, and a source
+assertion that the untrue string cannot come back.
+
+**Still open, deliberately:** there is no expiry on confirmation links (a stale link
+only ever turns on the address it names); the confirm page is a standalone branded
+page rather than the site shell; and the "pending" badge in the browser clears on
+returning with `#confirmed`, so a visitor who confirms in another browser keeps
+seeing "check your inbox" in the first one until they revisit from the email.

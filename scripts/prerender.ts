@@ -1,5 +1,10 @@
+import { rssPublicationDate } from "../src/utils/rssPublicationDate";
+import { JapanBudget } from "../src/components/JapanBudget";
+import { HomeEditorialCardsSection } from "../src/components/HomeEditorialCardsSection";
 import { TravellerCheckNote } from "../src/components/TravellerCheckNote";
 import { resolveBookingCtaUrl } from "../src/utils/bookingCta";
+import { outboundLinkRel, withSubId } from "../src/utils/affiliateLinks";
+import { resolveOfferTokens } from "../src/data/klook/bangkokArticleOffers";
 import JourneyHelpPanel from "../src/components/JourneyHelpPanel";
 import type { JourneyStage } from "../src/utils/journeyHelp";
 import { buildWhiteLabelUrl } from "../src/utils/flightWhiteLabel";
@@ -56,6 +61,7 @@ import {
   REMOTE_VISA_FREE,
   REMOTE_VOA,
   USABLE_NOW,
+  VISA_COUNT_RECONCILIATION,
   VISA_FREE_FAQS,
 } from "../src/data/visaFreeData";
 import {
@@ -75,7 +81,8 @@ import {
 // The homepage's four FAQ pairs. One array drives the visible block in
 // dist/index.html, the static FAQPage node, and the React render in App.tsx, so
 // the marked-up answer and the visible answer cannot diverge.
-import { HOME_FAQS, HOME_FAQ_HEADING } from "../src/data/homeFaqs";
+import { getHomeFaqs, getHomeFaqHeading } from "../src/data/homeFaqs";
+import { getHomePositioning } from "../src/data/homePositioning";
 import {
   BASE_URL,
   breadcrumbSchema,
@@ -84,6 +91,7 @@ import {
   touristTripSchema,
   serviceSchema,
   collectionPageSchema,
+  aboutPageSchema,
   faqPageNodeSchema,
   howToSchema,
   buildSchemaGraph,
@@ -99,12 +107,37 @@ import { TOOL_PAGE_SEO, TOOL_SLUGS } from "../src/utils/toolRoutes";
 import { buildResponsiveSrcSet, getResponsiveImageDimensions } from "../src/utils/imageAssets";
 import { sortBlogsNewestFirst } from "../src/utils/blogOrdering";
 import { SITE_SEARCH_ALIASES } from "../src/data/siteSearchAliases";
+import { NAVIGATION_RECORDS } from "../src/data/navigation";
+import { buildNavigation } from "../src/utils/navigation";
+import { StaticSiteNavigation } from "../src/components/StaticSiteNavigation";
+import BangladeshHubView from "../src/components/BangladeshHubView";
+import UkHubView from "../src/components/UkHubView";
+import { UkUmrahLandingPage } from "../src/components/UkUmrahLandingPage";
+import { getDepartureHub } from "../src/data/departureHubs";
+import { departureHubCollectionSchema } from "../src/utils/departureHubSchema";
 import type { SiteSearchEntry, SiteSearchKind } from "../src/utils/siteSearch";
+import {
+  OFFICIAL_RESOURCES_COPY,
+  OFFICIAL_RESOURCES_PATH,
+  officialResourcesItems,
+  renderOfficialResourcesStaticHtml,
+} from "../src/utils/officialSourcesPage";
+import { GLOSSARY_COPY, GLOSSARY_PATH, glossarySchema, renderGlossaryStaticHtml } from "../src/utils/glossaryPage";
+import { renderAboutStaticHtml } from "../src/utils/aboutPage";
+import { ABOUT_COPY } from "../src/utils/aboutCopy";
+import { renderPartnersStaticHtml } from "../src/utils/partnersPage";
+import { PARTNERS_META, PARTNERS_PATH } from "../src/utils/partnersMeta";
+import { renderVisaAssistanceStaticHtml } from "../src/utils/visaAssistancePage";
+import {
+  VISA_ASSISTANCE_META,
+  VISA_ASSISTANCE_PATH,
+} from "../src/utils/visaAssistanceMeta";
 import { HOTEL_GUIDE_DESTINATIONS } from "../src/data/hotelGuideDestinations";
 import { TIQETS_TOP_ATTRACTIONS, TIQETS_CITY_STACKS } from "../src/data/tiqetsAttractionsData";
 import {
   CONTENT_UPDATED,
   CONTENT_UPDATED_MAX_AGE_DAYS,
+  UK_HUB_UPDATED,
 } from "../src/data/contentMeta";
 import {
   RADICAL_STORAGE_BLOG_PLACEMENTS,
@@ -116,15 +149,20 @@ import {
   sanitizeExpiredPromoText,
   AFFILIATE_LINKS,
   getAffiliateCtaButtonLabel,
-  BLOG_AFFILIATE_CTA_DISCLOSURE,
+  getBlogCtaDisclosure,
+  isSameOriginCtaHref,
 } from "../src/components/AffiliatePartners";
+import { EvisaArticleCta, EvisaBanner, EvisaBlogBanner, EvisaBlogContextLink, EvisaDestinationPlacement, EvisaHomeSection, EvisaVisaPanel, EvisaWidgetPrivacyNote } from "../src/components/EvisaPanels";
+import type { EvisaBannerSize, EvisaCampaignKey } from "../src/data/evisaProgram";
 import {
   KLOOK_HOTEL_BLOG_PLACEMENTS,
   KLOOK_HOTEL_COMMISSION_NOTE,
 } from "../src/components/KlookHotelOffers";
 import { KlookHotelSpotlight } from "../src/components/KlookHotelSpotlight";
+import { HomeGuideNavigation } from "../src/components/HomeGuideNavigation";
 import {
   HAJJ_UMRAH_FAQS,
+  UK_UMRAH_FAQS,
   generateFAQSchema,
   getFaqSchemaForPage,
   getPreDepartureFaqSchema,
@@ -158,6 +196,8 @@ import {
   DESTINATION_PARTNER_COPY,
   DESTINATION_RELATED_BLOG_SLUGS,
 } from "../src/data/destinationResources";
+import { CORE_PRIORITY_SEO_COPY } from "../src/utils/coreSeoCopy";
+import { getBengaliAlternateHreflang, getPageAlternates, getPageLocaleProfile } from "../src/utils/pageLocale";
 
 const ROOT_DIR = process.cwd();
 const PUBLIC_DIR = path.join(ROOT_DIR, "public");
@@ -166,6 +206,7 @@ const SEARCH_INDEX_ONLY = process.argv.includes("--search-index-only");
 const OPTIMIZED_SOCIAL_IMAGES_DIR = path.join(ROOT_DIR, "src", "assets", "optimized-social");
 
 const BLOG_IMAGE_MAP: Record<string, string> = {
+  "mount-fuji-lake-kawaguchiko-day-tour-from-tokyo": "destination_japan_fuji.jpg",
   "havana-cuba-travel-guide-bangladesh": "havana_gran_teatro_classic_cars_1791427200000.jpg",
   "chefchaouen-morocco-travel-guide-bangladesh": "chefchaouen_blue_fountain_alley_1791427400000.jpg",
   "hajj-rites-mina-arafah-muzdalifah-day-by-day": "mina_tent_city_arafah_dawn_1791000100000.jpg",
@@ -273,7 +314,7 @@ function renderInlineMarkdownLinksHtml(escapedText: string, bengali = false): st
         const href = bengali && hasBengaliCounterpart(target) ? toBengaliPath(target) : target;
         return `<a href="${href}" class="text-brand-navy font-semibold underline decoration-[#D4941A] decoration-2 underline-offset-3 hover:text-brand-emerald transition-colors cursor-pointer">${text}</a>`;
       }
-      const rel = target.includes("marker=675992") ? "sponsored noopener noreferrer" : "noopener noreferrer";
+      const rel = outboundLinkRel(target);
       return `<a href="${target}" target="_blank" rel="${rel}" class="text-brand-navy font-semibold underline decoration-[#D4941A] decoration-2 underline-offset-3 hover:text-brand-emerald transition-colors">${text}</a>`;
     },
   );
@@ -354,26 +395,37 @@ function stripInlineEmphasis(text: string): string {
 }
 
 /**
- * Renders the homepage's visible FAQ block from `HOME_FAQS`.
+ * Renders the homepage's visible FAQ block from its localized records.
  *
  * `src/index.html` carries only the marker, so the visible question and answer
  * text and the FAQPage node in the same document are generated from one array.
  * A missing marker throws rather than shipping a page whose schema describes text
  * the reader cannot see.
  */
-function injectHomeFaq(html: string): string {
+function injectHomeFaq(html: string, lang: "en" | "bn" = "en"): string {
   const marker = "<!-- HOME_FAQ -->";
   if (!html.includes(marker)) {
     throw new Error("The source homepage is missing the home FAQ marker.");
   }
-  const sections = HOME_FAQS.map(
+  const sections = getHomeFaqs(lang).map(
     (faq) =>
       `          <section>\n            <h3>${escapeHtml(faq.question)}</h3>\n            <p>${escapeHtml(faq.answer)}</p>\n          </section>`
   ).join("\n");
   const block = `        <section aria-labelledby="home-faqs">\n          <h2 id="home-faqs">${escapeHtml(
-    HOME_FAQ_HEADING
+    getHomeFaqHeading(lang)
   )}</h2>\n${sections}\n        </section>`;
-  return html.replace(`        ${marker}`, block);
+  return html.replace(marker, block);
+}
+
+/** Localize the existing first-paint hero without changing its image or layout. */
+function localizeHomeHero(html: string, lang: "en" | "bn"): string {
+  const copy = getHomePositioning(lang);
+  return html
+    .replace(/(<h1 class="pre-hydration-hero__title">)[\s\S]*?(<\/h1>)/, `$1${escapeHtml(copy.h1Lines[0])}<br /><span>${escapeHtml(copy.h1Lines[1])}</span>$2`)
+    .replace(/(<p class="pre-hydration-hero__description">)[\s\S]*?(<\/p>)/, `$1${escapeHtml(copy.subtitle)}$2`)
+    .replace('aria-label="Travel planning from anywhere"', `aria-label="${lang === "bn" ? "যেকোনো স্থান থেকে ভ্রমণ পরিকল্পনা" : "Travel planning from anywhere"}"`)
+    .replace('href="/flights">Search Global Flights', `href="${lang === "bn" ? "/bn/flights" : "/flights"}">${lang === "bn" ? "গ্লোবাল ফ্লাইট খুঁজুন" : "Search Global Flights"}`)
+    .replace('href="/hotels">Explore Global Hotels', `href="${lang === "bn" ? "/bn/hotels" : "/hotels"}">${lang === "bn" ? "হোটেল ও আবাসন খুঁজুন" : "Explore Global Hotels"}`);
 }
 
 function renderVisibleFaqHtml(
@@ -549,7 +601,7 @@ function socialImageMeta(
 }
 
 function renderArticleReferencesHtml(
-  references: { name: string; nameBn: string; url: string }[] | undefined,
+  references: { name: string; nameBn?: string; url: string }[] | undefined,
   locale: "en" | "bn",
   updatedAt?: string
 ): string {
@@ -567,7 +619,7 @@ function renderArticleReferencesHtml(
     .map((reference, index) => {
       const referenceNumber = isBengali ? bnDigits(index + 1) : String(index + 1);
       return `<li id="${citationAnchorId(index + 1)}"><a href="${escapeHtml(reference.url)}" target="_blank" rel="noopener noreferrer"><span>[${referenceNumber}]</span> ${escapeHtml(
-        isBengali ? reference.nameBn : reference.name
+        isBengali ? (reference.nameBn || reference.name) : reference.name
       )}</a></li>`;
     })
     .join("");
@@ -639,21 +691,32 @@ function renderJourneyHelpHtml(stage: string | undefined, isBn: boolean, slug: s
 }
 
 function renderBlogAffiliateCtaHtml(
-  cta: { provider: string; headline: string; body: string } | undefined,
+  cta: { provider: string; headline: string; body: string; campaign?: string } | undefined,
   locale: "en" | "bn",
   slug?: string
 ): string {
   if (!cta) return "";
+  if (cta.provider === "evisas") {
+    return renderToStaticMarkup(
+      React.createElement(EvisaArticleCta, {
+        cta: cta as NonNullable<BlogPost["affiliateCTA"]>,
+        lang: locale,
+      })
+    );
+  }
   const href = resolveBookingCtaUrl(cta.provider, { slug, locale });
   if (!href) return "";
   const label = getAffiliateCtaButtonLabel(cta.provider, locale);
+  const linkAttrs = isSameOriginCtaHref(href)
+    ? ""
+    : ' target="_blank" rel="noopener noreferrer sponsored"';
   return `<section aria-labelledby="article-affiliate-cta"><h2 id="article-affiliate-cta">${escapeHtml(
     sanitizeExpiredPromoText(cta.headline)
   )}</h2><p>${escapeHtml(sanitizeExpiredPromoText(cta.body))}</p><p><a href="${escapeHtml(
     href
-  )}" target="_blank" rel="noopener noreferrer sponsored">${escapeHtml(
+  )}"${linkAttrs}>${escapeHtml(
     label
-  )}</a></p><p><em>${escapeHtml(BLOG_AFFILIATE_CTA_DISCLOSURE[locale])}</em></p></section>`;
+  )}</a></p><p><em>${escapeHtml(getBlogCtaDisclosure(href, locale))}</em></p></section>`;
 }
 
 function renderCoxsBazarAuthorBioHtml(locale: "en" | "bn"): string {
@@ -670,7 +733,8 @@ function renderCoxsBazarAuthorBioHtml(locale: "en" | "bn"): string {
 
 function renderAuthorBioHtml(
   profile: ReturnType<typeof getAuthorProfile>,
-  locale: "en" | "bn"
+  locale: "en" | "bn",
+  audience: "uk" | "bd" = "bd"
 ): string {
   if (!profile) return "";
   const isBengali = locale === "bn";
@@ -689,9 +753,14 @@ function renderAuthorBioHtml(
         isBengali ? "পেশাগত পোর্টফোলিও দেখুন" : "View professional portfolio"
       }</a></p>`
     : "";
+  const bio = isBengali
+    ? profile.bioBn
+    : audience === "uk"
+      ? profile.bioEnUk
+      : profile.bioEn;
   return `<aside aria-labelledby="blog-author-bio-heading"><h2 id="blog-author-bio-heading">${
     isBengali ? "লেখক সম্পর্কে" : "About the author"
-  }</h2><p>${escapeHtml(isBengali ? profile.bioBn : profile.bioEn)}</p><section><h3>${
+  }</h2><p>${escapeHtml(bio)}</p><section><h3>${
     isBengali ? "নির্বাচিত সৃজনশীল ও মিডিয়া কাজ" : "Selected creative &amp; media work"
   }</h3><ul>${mediaLinks}</ul></section>${portfolioHtml}</aside>`;
 }
@@ -792,12 +861,31 @@ const STANDALONE_PAGE_LINKS: Record<string, InternalLinkItem[]> = {
     },
   ],
   "/experiences": [
+    { href: "/experiences/europe", text: "Europe, UK and US attraction passes and timed-entry guides" },
+    { href: "/experiences/asia", text: "Asia and Dubai attraction passes and activity guides" },
     { href: "/blog/europe-uk-usa-sightseeing-skip-the-line-passes-bangladesh-guide", text: "Europe, UK and USA attraction passes for Bangladeshi travelers" },
     { href: "/blog/abu-dhabi-sheikh-zayed-mosque-day-trip-from-dubai-guide", text: "Abu Dhabi day trip from Dubai: mosque and attraction guide" },
     { href: "/blog/umrah-dubai-10-day-combo-trip-dhaka-multi-city-guide", text: "Umrah and Dubai multi-city itinerary from Dhaka" },
     { href: "/blog/singapore-4-day-budget-itinerary-mrt-simplygo-mustafa-halal-guide", text: "Singapore family itinerary with Sentosa and halal food" },
     { href: "/destinations/dubai-guide", text: "Plan a Dubai itinerary from Bangladesh" },
     { href: "/destinations/singapore-guide", text: "Explore the Singapore destination guide" },
+  ],
+  "/experiences/europe": [
+    { href: "/blog/europe-uk-usa-sightseeing-skip-the-line-passes-bangladesh-guide", text: "Europe, UK and USA sightseeing and pass planning guide" },
+    { href: "/attractions", text: "Browse the European attraction guide directory" },
+    { href: "/destinations/london-guide", text: "London itinerary and landmark guide from Bangladesh" },
+    { href: "/destinations/paris-guide", text: "Paris itinerary and timed-entry planning from Bangladesh" },
+    { href: "/destinations/italy-guide", text: "Italy itinerary covering Rome, Milan and Venice" },
+    { href: "/destinations/new-york-guide", text: "New York City itinerary and landmark guide" },
+  ],
+  "/experiences/asia": [
+    { href: "/blog/abu-dhabi-sheikh-zayed-mosque-day-trip-from-dubai-guide", text: "Abu Dhabi day trip from Dubai: mosque and attraction guide" },
+    { href: "/blog/umrah-dubai-10-day-combo-trip-dhaka-multi-city-guide", text: "Umrah and Dubai multi-city itinerary from Dhaka" },
+    { href: "/blog/singapore-4-day-budget-itinerary-mrt-simplygo-mustafa-halal-guide", text: "Singapore family itinerary with Sentosa and halal food" },
+    { href: "/destinations/dubai-guide", text: "Plan a Dubai itinerary from Bangladesh" },
+    { href: "/destinations/thailand-guide", text: "Plan a Thailand and Bangkok itinerary from Bangladesh" },
+    { href: "/destinations/singapore-guide", text: "Explore the Singapore destination guide" },
+    { href: "/destinations/malaysia-guide", text: "Plan a Malaysia family itinerary from Bangladesh" },
   ],
   "/tools": [
     { href: "/tools/budget-calculator", text: "Trip Cost Estimator: Quotes, Travellers & Hotel Nights" },
@@ -938,6 +1026,7 @@ function renderLinkSection(id: string, heading: string, links: InternalLinkItem[
 
 /** Identical reading sections and canonical recommendations in both locales. */
 function renderBlogReadingSectionsHtml(post: BlogPost, locale: ArticleLocale): string {
+  const audience = getBlogAeoPanel(post.slug)?.audience ?? "bd";
   return renderToStaticMarkup(React.createElement(React.Fragment, null,
     React.createElement(BlogPlanningLinks, { post, locale }),
     React.createElement(BlogRelatedArticles, {
@@ -945,9 +1034,9 @@ function renderBlogReadingSectionsHtml(post: BlogPost, locale: ArticleLocale): s
       locale,
       getCoverImage: getBlogCoverImage,
       getSnippet: getBlogAeoSnippet50Words,
-      audience: getBlogAeoPanel(post.slug)?.audience ?? "bd",
+      audience,
     }),
-    React.createElement(BlogPlanningHubs, { locale }),
+    React.createElement(BlogPlanningHubs, { locale, audience }),
   ));
 }
 
@@ -967,7 +1056,7 @@ function renderBlogAeoPanelHtml(post: BlogPost, locale: ArticleLocale): string {
   const isBn = locale === "bn";
   return renderToStaticMarkup(React.createElement(TravelIntelligence, {
     pageTitle: post.title,
-    quickAnswer: isBn ? panel.summary.bn : panel.summary.en,
+    quickAnswer: isBn ? (panel.summary.bn ?? panel.summary.en) : panel.summary.en,
     keyFacts: isBn ? panel.facts.bn : panel.facts.en,
     audience: panel.audience,
     audienceLabel: panel.audienceLabel.en,
@@ -1030,6 +1119,9 @@ function addInternalLinkSections(
   const categoryHubPaths = new Set(CATEGORY_HUB_LINKS.map((link) => link.href));
 
   for (const route of routes) {
+    // This index already renders its complete native guide links through the
+    // shared React component; do not append a second static-only index.
+    if (route.routePath === "/bangladesh") continue;
     let extraLinks = "";
     if (categoryHubPaths.has(route.routePath)) {
       const siblingHubs = CATEGORY_HUB_LINKS.filter((link) => link.href !== route.routePath);
@@ -1084,7 +1176,7 @@ function addInternalLinkSections(
                   ? "Related Umrah and Hajj guides"
                   : route.routePath === "/banking"
                     ? "Related money, card and NOC guides"
-                    : route.routePath === "/experiences"
+                    : route.routePath.startsWith("/experiences")
                       ? "Related attraction and destination guides"
                       : route.routePath.startsWith("/tools")
                         ? "Guides for using travel tools"
@@ -1109,11 +1201,16 @@ function addInternalLinkSections(
       const parentHubPath =
         CATEGORY_HUB_LINKS.map((link) => link.href).find((hubPath) =>
           route.routePath.startsWith(`${hubPath}/`)
-        ) ?? (route.routePath.startsWith("/tools/") ? "/tools" : undefined);
+        ) ??
+        (route.routePath.startsWith("/tools/")
+          ? "/tools"
+          : route.routePath.startsWith("/experiences/")
+            ? "/experiences"
+            : undefined);
       const ownHubLink = !parentHubPath
         ? undefined
-        : parentHubPath === "/tools"
-          ? { href: "/tools", text: stripBrandSuffix(getSeoCopy("/tools", "", "").title) }
+        : parentHubPath === "/tools" || parentHubPath === "/experiences"
+          ? { href: parentHubPath, text: stripBrandSuffix(getSeoCopy(parentHubPath, "", "").title) }
           : CATEGORY_HUB_LINKS.find((link) => link.href === parentHubPath);
       const sitewideHubLinks = [
         ...(ownHubLink ? [ownHubLink] : []),
@@ -1129,7 +1226,7 @@ function addInternalLinkSections(
       route.bodyHtml = route.bodyHtml.replace("</article>", `${sitewideHubSection}</article>`);
     }
 
-    if (route.bnUrl && bnRouteByCanonicalUrl) {
+    if (route.bnUrl && bnRouteByCanonicalUrl && route.routePath !== "/uk") {
       const bnTwin = bnRouteByCanonicalUrl.get(route.bnUrl);
       const bnTitle = bnTwin?.title ? stripBrandSuffix(bnTwin.title) : "বাংলা সংস্করণ";
       const bnHref = toBengaliPath(route.routePath);
@@ -1176,6 +1273,7 @@ function addBengaliLinkSections(
 ): void {
   for (const route of bnRoutes) {
     const englishPath = toEnglishBasePath(route.routePath);
+    if (englishPath === "/bangladesh") continue;
     const en = enByPath.get(englishPath);
     const sections: string[] = [];
 
@@ -1251,6 +1349,8 @@ interface PrerenderRoute {
   canonicalUrl: string;
   /** "en" (default) or "bn" — drives inLanguage, <html lang> and og:locale. */
   locale?: "en" | "bn";
+  /** Schema language for this route; defaults from locale when omitted. */
+  inLanguage?: string;
   /** English counterpart URL (own canonicalUrl for English routes). */
   enUrl?: string;
   /** Bengali counterpart URL — present only when the twin page was generated. */
@@ -1380,6 +1480,19 @@ function renderVisaOfficialSources(routeId: string): string {
     .join("")}</ul></section>`;
 }
 
+/** Share the actual components so static and interactive placements stay in step. */
+function renderEvisaVisaBlockHtml(visaId: string, locale: "en" | "bn"): string {
+  return renderToStaticMarkup(React.createElement(EvisaVisaPanel, { visaId, lang: locale }));
+}
+
+function renderEvisaBannerHtml(
+  size: EvisaBannerSize,
+  campaign?: EvisaCampaignKey,
+  locale: "en" | "bn" = "en"
+): string {
+  return renderToStaticMarkup(React.createElement(EvisaBanner, { size, campaign, lang: locale, placement: "evisas_visa_hub_banner" }));
+}
+
 function renderVisaRouteContext(routeId: string): string {
   const contextByRoute: Record<string, string> = {
     "nepal-visa": `<p>Nepal's Department of Immigration describes tourist visa on arrival and provides an online immigration portal. The department's current instructions explain the arrival-card and online-form or kiosk process, and set out the applicable tourist-visa categories and gratis eligibility. Check those official instructions close to travel: a saved fee table or old application receipt may no longer reflect the current visa year, charge or stay period. A tourist visa is for tourism; if your purpose is different, confirm the correct category before travel.</p>`,
@@ -1449,7 +1562,10 @@ function renderResponsiveSearchImage(src: string, alt: string, sizes: string, pr
 
 function renderDestinationOfficialSources(destinationId: string, locale: "en" | "bn"): string {
   const sources = DESTINATION_OFFICIAL_SOURCES[destinationId] ?? [];
-  const flightPlanner = locale === "bn"
+  const isUkGuide = destinationId === "japan-guide" || destinationId === "china-guide";
+  const flightPlanner = isUkGuide && locale === "en"
+    ? '<section aria-labelledby="destination-flight-planner"><h2 id="destination-flight-planner">Flights from the UK</h2><p>This guide does not display a live fare. Compare current routes and prices for your departure airport and dates.</p></section>'
+    : locale === "bn"
     ? '<section aria-labelledby="destination-flight-planner"><h2 id="destination-flight-planner">ঢাকা থেকে ফ্লাইট খুঁজুন</h2><p>এই গাইডে লাইভ ভাড়া দেখানো হয় না। বর্তমান রুট ও বিকল্প দেখতে <a href="/bn/flights">সম্পূর্ণ ফ্লাইট প্ল্যানার খুলুন</a>।</p></section>'
     : '<section aria-labelledby="destination-flight-planner"><h2 id="destination-flight-planner">Flights from Dhaka</h2><p>This guide does not display a live fare. <a href="/flights">Open the full flight planner</a> to review current routes and options.</p></section>';
   if (!sources.length) return flightPlanner;
@@ -1466,11 +1582,15 @@ function renderDestinationOfficialSources(destinationId: string, locale: "en" | 
 
 function renderDestinationDirectoryCards(locale: "en" | "bn"): string {
   const guides = locale === "bn" ? getLocalizedDestinations("bn") : DESTINATIONS_DATA;
-  const localePrefix = locale === "bn" ? "/bn" : "";
   return `<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">${guides.map((guide, index) => {
     const image = DESTINATION_HERO_IMAGES[guide.id];
     if (!image) return "";
-    const path = `${localePrefix}/destinations/${guide.id}`;
+    // English-only guides (no Bengali twin, e.g. japan-guide) must not emit a
+    // /bn/ link to a page that does not exist; the shared gate falls back to
+    // the real English path instead.
+    const englishPath = `/destinations/${guide.id}`;
+    const path =
+      locale === "bn" && hasBengaliCounterpart(englishPath) ? `/bn${englishPath}` : englishPath;
     const title = guide.title || guide.country;
     const alt = locale === "bn" ? image.altBn : image.altEn;
     return `<a href="${escapeHtml(path)}" class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"><div class="relative aspect-[16/9] overflow-hidden bg-slate-100">${renderResponsiveSearchImage(image.src, alt, "(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw", index === 0)}<span class="absolute left-3 top-3 rounded-full border border-white/70 bg-white/95 px-2.5 py-1 text-xs font-semibold text-brand-navy">${escapeHtml(guide.country)}</span></div><div class="space-y-2 p-4 sm:p-5"><h2 class="font-serif text-xl font-bold text-brand-navy">${escapeHtml(title)}</h2><p class="line-clamp-3 text-sm leading-relaxed text-slate-600">${escapeHtml(guide.quickAnswer)}</p><span class="inline-flex items-center gap-2 pt-1 text-sm font-bold text-brand-navy">${locale === "bn" ? "গাইড খুলুন" : "Open destination guide"}</span></div></a>`;
@@ -1527,6 +1647,7 @@ function renderVisaHubBody(title: string, description: string, faqSchema: Return
     <p>If you only need to know which destinations a Bangladeshi passport can enter with nothing arranged in advance, start with <a href="/visa-free-countries">visa-free countries for Bangladeshi passport holders</a> — it separates the destinations you can actually use from the ones that only look easy.</p>
     <p>This visa hub brings together entry-route, fee, processing-time and document guidance for popular destinations for Bangladeshi passport holders. Start with the country-specific guide below to understand whether the route described is visa-free, visa on arrival, electronic or an advance application. Requirements depend on the travel purpose, passport and current policy; the amounts and timeframes shown are guidance from the underlying destination pages, not an approval guarantee. Immigration rules can change without notice, so verify the latest requirements and application channel with the destination's official immigration department, embassy or authorized portal before booking or applying.</p>
     <section><h2>Country visa guides and application routes</h2>${directory}</section>
+    ${renderEvisaBannerHtml("horizontal")}
     <section><h2>Documents and steps by destination</h2>${guideDetails}</section>
     <section><h2>Before submitting a tourist visa application</h2>
       <p>Check that the visa category matches your real travel purpose and intended length of stay. Use the current application form and document list published by the official authority, and make sure names, passport numbers, dates and supporting bookings match across every document. If an application must be submitted through an embassy or authorized service provider, confirm the Dhaka jurisdiction, appointment process and payment instructions directly with that provider.</p>
@@ -1711,25 +1832,69 @@ function buildAllRoutes(): PrerenderRoute[] {
   //
   // The pairs come from src/data/homeFaqs.ts, which also renders the visible
   // #home-faqs block in index.html and the runtime schema in src/App.tsx.
-  const homeFaq = stripContext(generateFAQSchema(HOME_FAQS));
+  const homeFaq = stripContext(generateFAQSchema(getHomeFaqs("en")));
+  homeFaq["inLanguage"] = getPageLocaleProfile("/", "en").languageTag;
   homeFaq["@id"] = `${BASE_URL}/#faq`;
   homeFaq["mainEntityOfPage"] = { "@id": `${BASE_URL}/#webpage` };
 
   routes.push({
     routePath: "/",
     canonicalUrl: `${BASE_URL}/`,
-    title: "URAL — Compare Flights, Hotels & Visa Guides for Bangladeshi Travelers",
-    description:
-      "Compare flight prices from Dhaka to Nepal, Thailand, Malaysia and Dubai, check visa requirements step by step, and plan your trip budget in BDT.",
+    title: getHomePositioning("en").title,
+    description: getHomePositioning("en").description,
     imageUrl: defaultOgImage,
     lcpImageUrl: `/assets/images/clouds_boat_hero_1781438671378-1200.webp`,
     lcpImageSizes: "100vw",
     breadcrumbs: [{ name: "Home", url: `${BASE_URL}/` }],
     extraGraphNodes: [homeFaq],
     bodyHtml: `
-      <h1>URAL — Flights, Hotels, Umrah &amp; Visa Guides for Bangladeshi Travelers</h1>
-      <p>Compare cheap international flights from Dhaka (DAC), check official e-Visa checklists, plan DIY Umrah &amp; Hajj in BDT, and explore verified travel guides for Bangladeshi passport holders.</p>
+      <h1>${escapeHtml(getHomePositioning("en").h1Lines.join(" "))}</h1>
+      <p>${escapeHtml(getHomePositioning("en").subtitle)}</p>
     `,
+  });
+
+  // Step 4: Add the UK Hub view static generation.
+  // English-only market hub: no /bn/uk page is generated, so it declares no
+  // Bengali alternate. `bnUrl` stays unset and the head/sitemap writers read
+  // that as "no twin" rather than inventing one.
+  const ukHubCopy = CORE_PRIORITY_SEO_COPY["/uk"];
+  if (!ukHubCopy) throw new Error("The /uk hub SERP copy is missing from CORE_PRIORITY_SEO_COPY");
+  routes.push({
+    routePath: "/uk",
+    canonicalUrl: `${BASE_URL}/uk`,
+    enUrl: `${BASE_URL}/uk`,
+    // The hub's listing and head were repaired on this date; lastmod states that
+    // change, not the shared blog-content date it used to inherit.
+    lastmod: UK_HUB_UPDATED,
+    title: ukHubCopy.title,
+    description: ukHubCopy.description,
+    imageUrl: defaultOgImage,
+    breadcrumbs: [
+      { name: "Home", url: `${BASE_URL}/` },
+      { name: "United Kingdom Travel Hub", url: `${BASE_URL}/uk` },
+    ],
+    extraGraphNodes: [],
+    bodyHtml: renderToStaticMarkup(React.createElement(UkHubView, { lang: "en" })),
+  });
+
+  // F02: the real departure hub is rendered by the same component as React.
+  const bangladeshHub = getDepartureHub("bangladesh");
+  if (!bangladeshHub) throw new Error("Bangladesh departure hub record is missing");
+  routes.push({
+    routePath: bangladeshHub.path,
+    canonicalUrl: `${BASE_URL}${bangladeshHub.path}`,
+    title: bangladeshHub.copy.en.title,
+    description: bangladeshHub.copy.en.description,
+    imageUrl: defaultOgImage,
+    lcpImageUrl: `/assets/images/dhaka_airport_widebody_airlines_tarmac_1790520836931-1200.webp`,
+    lcpImageSizes: "100vw",
+    lastmod: bangladeshHub.updatedAt,
+    breadcrumbs: [
+      { name: "Home", url: `${BASE_URL}/` },
+      { name: bangladeshHub.copy.en.h1, url: `${BASE_URL}${bangladeshHub.path}` },
+    ],
+    extraGraphNodes: [departureHubCollectionSchema(bangladeshHub, "en")],
+    bodyHtml: renderToStaticMarkup(React.createElement(BangladeshHubView, { lang: "en" })),
   });
 
   // 2. Umrah & Hajj Hub (/umrah)
@@ -1771,7 +1936,36 @@ function buildAllRoutes(): PrerenderRoute[] {
     `,
   });
 
-  // 2b. Banking & Forex Hub (/banking)
+  // 2b. UK Umrah & Hajj Page (/uk/umrah) — English only
+  const ukUmrahFaq = stripContext(
+    generateFAQSchema(UK_UMRAH_FAQS, {
+      url: `${BASE_URL}/uk/umrah`,
+      name: "Umrah & Hajj from the UK: GBP Costs, ATOL Checks & Visa Routes (2026)",
+    })
+  );
+  ukUmrahFaq["@id"] = `${BASE_URL}/uk/umrah#faq`;
+  ukUmrahFaq["mainEntityOfPage"] = { "@id": `${BASE_URL}/uk/umrah#webpage` };
+  ukUmrahFaq["inLanguage"] = "en-GB";
+
+  routes.push({
+    routePath: "/uk/umrah",
+    canonicalUrl: `${BASE_URL}/uk/umrah`,
+    title: "Umrah & Hajj from the UK: GBP Costs, ATOL & Visa Routes (2026) | URAL",
+    description:
+      "Plan Umrah from the UK with GBP cost bands, ATOL operator verification, UK departure airports (LHR/MAN/BHX), ETA/e-visa/waiver routes, MenACWY vaccine, and 6 UK blog playbook links.",
+    imageUrl: defaultOgImage,
+    lcpImageUrl: `/assets/images/umrah_makkah_haram_guide_1790430007679-1200.webp`,
+    lcpImageSizes: "100vw",
+    breadcrumbs: [
+      { name: "Home", url: `${BASE_URL}/` },
+      { name: "United Kingdom Travel Hub", url: `${BASE_URL}/uk` },
+      { name: "Umrah & Hajj from UK", url: `${BASE_URL}/uk/umrah` },
+    ],
+    extraGraphNodes: [ukUmrahFaq],
+    bodyHtml: renderToStaticMarkup(React.createElement(UkUmrahLandingPage, { onNavigate: () => {}, coverImage: "/assets/images/umrah_makkah_haram_guide_1790430007679-1200.webp" })),
+  });
+
+  // 2c. Banking & Forex Hub (/banking)
   const bankingFaq = stripContext(
     generateFAQSchema(
       BANKING_HUB_FAQS.map((faq) => ({
@@ -2061,6 +2255,29 @@ function buildAllRoutes(): PrerenderRoute[] {
               <p><small>Source: ${escapeHtml(entry.source)}</small></p>
             </section>`;
 
+  const visaFreeTableRows = [...USABLE_NOW, ...COMMONLY_MISREAD];
+  const renderVisaFreeTable = () => `
+            <div class="overflow-x-auto"><table>
+              <caption class="sr-only">Entry rules for a Bangladeshi passport, by destination</caption>
+              <thead><tr><th scope="col">Country</th><th scope="col">Entry</th><th scope="col">Max stay</th><th scope="col">Cost</th><th scope="col">From Dhaka</th><th scope="col">Source</th></tr></thead>
+              <tbody>${visaFreeTableRows
+                .map(
+                  (entry) =>
+                    `<tr><th scope="row">${escapeHtml(entry.country)}</th><td>${escapeHtml(entry.entry)}</td><td>${escapeHtml(entry.maxStay)}</td><td>${escapeHtml(entry.cost)}</td><td>${escapeHtml(entry.reach)}</td><td>${escapeHtml(entry.source)}</td></tr>`
+                )
+                .join("\n")}</tbody>
+            </table></div>`;
+
+  const renderVisaCountTable = () => `
+            <div class="overflow-x-auto"><table>
+              <caption class="sr-only">Published visa-free counts and why they differ</caption>
+              <thead><tr><th scope="col">Figure you will see</th><th scope="col">What it counts</th><th scope="col">Why it differs</th></tr></thead>
+              <tbody>${VISA_COUNT_RECONCILIATION.map(
+                (row) =>
+                  `<tr><th scope="row">${escapeHtml(row.figure)}</th><td>${escapeHtml(row.counts)}</td><td>${escapeHtml(row.why)}</td></tr>`
+              ).join("\n")}</tbody>
+            </table></div>`;
+
   const visaFreeBodyHtml = `
     <article>
       <h1>Visa-Free Countries for a Bangladeshi Passport (2026)</h1>
@@ -2068,22 +2285,30 @@ function buildAllRoutes(): PrerenderRoute[] {
         <h2 id="visa-free-answer-heading">Quick Answer</h2>
         <p>Direct from Dhaka, only three destinations require nothing arranged in advance: Nepal and the Maldives on a free visa on arrival, and Sri Lanka with an online ETA approved before you fly (USD 20 at the SAARC rate). The rest of the widely published list — Caribbean and Pacific island states — is genuinely visa-free, but reaching those countries means transiting a country that a Bangladeshi passport holder needs a visa for. The list is long; the usable part is not.</p>
       </section>
+      <p>This page is for a Bangladeshi passport holder travelling from Dhaka. The rules change if you hold a second passport, a residence permit, or a valid US, UK, Schengen or Gulf visa.</p>
       <section aria-labelledby="visa-free-usable">
-        <h2 id="visa-free-usable">The ones you can actually use from Dhaka</h2>
-        <p>All three have direct flights from Dhaka, and none require an embassy visit.</p>
+        <h2 id="visa-free-usable">Which destinations can you actually use from Dhaka?</h2>
+        <p>The table below puts the three usable destinations next to the ones people assume are easy. Every row carries its own source. All three usable destinations have direct flights from Dhaka, and none require an embassy visit.</p>
+        ${renderVisaFreeTable()}
         ${USABLE_NOW.map(renderVisaFreeEntry).join("\n")}
         <p>Full step-by-step checklists: <a href="/visa/nepal-visa">Nepal visa guide</a>, <a href="/visa/maldives-visa">Maldives visa guide</a>, and <a href="/visa">all visa guides for Bangladeshi citizens</a>.</p>
       </section>
       <section aria-labelledby="visa-free-remote">
-        <h2 id="visa-free-remote">The rest of the list — and why it misleads</h2>
+        <h2 id="visa-free-remote">Why does the rest of the visa-free list mislead?</h2>
         <p>These destinations require no visa in advance for a Bangladeshi passport. But getting to them from Dhaka almost always means transiting the United States, the United Kingdom, Europe or the Gulf, and a Bangladeshi passport holder needs a visa for those transit countries. A visa-free destination you cannot legally reach is not visa-free in any useful sense.</p>
         <h3>Visa-free entry</h3>
         <p>${REMOTE_VISA_FREE.map((item) => escapeHtml(remoteListLabel(item))).join(", ")}.</p>
         <h3>Visa on arrival</h3>
         <p>${REMOTE_VOA.map((item) => escapeHtml(remoteListLabel(item))).join(", ")}.</p>
       </section>
+      <section aria-labelledby="visa-free-counts">
+        <h2 id="visa-free-counts">Why do the published counts differ?</h2>
+        <p>Search the same question and you will find 16, 17, 35, 37, 49 and 70. None of them is simply wrong; each answers a slightly different question. The table shows what each figure counts and why it differs from the 35 used here.</p>
+        ${renderVisaCountTable()}
+        <p><small>The figures were recorded from published pages on 15 December 2026. They are claims, not verified counts. This page's own figure is 35 under the July 2026 Henley Passport Index definition; the number you can actually use from Dhaka is three.</small></p>
+      </section>
       <section aria-labelledby="visa-free-misread">
-        <h2 id="visa-free-misread">The ones people assume are easy — and aren't</h2>
+        <h2 id="visa-free-misread">Which countries do people assume are easy, but are not?</h2>
         <p>None of these will admit an ordinary Bangladeshi passport without a visa arranged first, and all of them are commonly assumed to.</p>
         ${COMMONLY_MISREAD.map(
           (entry) => `<section>
@@ -2096,12 +2321,12 @@ function buildAllRoutes(): PrerenderRoute[] {
         ).join("\n")}
       </section>
       <section aria-labelledby="visa-free-carry">
-        <h2 id="visa-free-carry">Whatever the destination, carry these</h2>
+        <h2 id="visa-free-carry">What should you carry, whatever the destination?</h2>
         <ul>${ALWAYS_CARRY.map((row) => `<li><strong>${escapeHtml(row.item)}</strong> — ${escapeHtml(row.detail)}</li>`).join("\n")}</ul>
       </section>
       ${renderLandingFaqs(
         "visa-free-faqs",
-        "Visa-free travel on a Bangladeshi passport — common questions",
+        "What else do travellers ask?",
         visaFreeFaqNode
       )}
       <section aria-labelledby="visa-free-verified">
@@ -2226,6 +2451,7 @@ function buildAllRoutes(): PrerenderRoute[] {
           <ul>${v.keyFacts.map((fact) => `<li><strong>${escapeHtml(fact.label)}:</strong> ${escapeHtml(fact.value)}</li>`).join("")}</ul>
           <h2 id="visa-documents">Documents to check</h2>
           ${v.documentChecklist.map((checklist) => `<section><h3>${escapeHtml(checklist.category)}</h3><ul>${checklist.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></section>`).join("")}
+          ${renderEvisaVisaBlockHtml(v.id, "en")}
           <h2 id="visa-steps">Application steps</h2>
           <ol>${v.stepByStep.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>
           ${renderVisaRouteContext(v.id)}
@@ -2293,6 +2519,10 @@ function buildAllRoutes(): PrerenderRoute[] {
         ? "Paris Itinerary from Bangladesh: Landmarks & Planning | URAL"
         : d.id === "new-york-guide"
         ? "New York City Itinerary from Bangladesh: Landmarks & Planning | URAL"
+        : d.id === "japan-guide"
+        ? "Japan Tour Itinerary & Travel Plan from the UK | URAL"
+        : d.id === "china-guide"
+        ? "China Travel Guide from the UK: Shanghai & Beijing | URAL"
         : `${d.country} Tour Itinerary & Travel Plan from Bangladesh | URAL`;
     const description =
       d.id === "nepal-guide"
@@ -2313,11 +2543,15 @@ function buildAllRoutes(): PrerenderRoute[] {
         ? "Plan a flexible Paris itinerary around museums, landmarks and the Seine. Check current opening, ticket, transport and entry information for your dates."
         : d.id === "new-york-guide"
         ? "Plan New York City around harbor sights, parks, museums and selected neighborhoods. Check current attraction, transport and entry information for your dates."
+        : d.id === "japan-guide"
+        ? "Plan a Japan trip from the UK covering Tokyo, Osaka and Kyoto. Check 90-day visa-free visits for British citizens, the JR Pass, and seasonal planning."
+        : d.id === "china-guide"
+        ? "Plan a China trip from the UK covering Shanghai and Beijing. Check the visa-free entry for British passports, high-speed rail, and seasonal planning."
         : `Find tourist route plans, day-by-day itineraries and local planning notes. Check current costs, access and schedules for your dates.`;
     const extraNodes: Record<string, unknown>[] = [
       touristTripSchema({
         url: destUrl,
-        name: `${d.country} destination guide from Dhaka`,
+        name: `${d.country} destination guide from ${d.id === "japan-guide" || d.id === "china-guide" ? "the UK" : "Dhaka"}`,
         description,
         country: d.country,
         places: d.itinerary?.map((p) => p.title) || [d.country],
@@ -2349,14 +2583,16 @@ function buildAllRoutes(): PrerenderRoute[] {
           <ol>${d.itinerary.map((day) => `<li><strong>Day ${escapeHtml(String(day.day))} — ${escapeHtml(day.title)}:</strong> ${day.activities.map(escapeHtml).join("; ")}</li>`).join("")}</ol>
           <h2>Local transport options</h2>
           <ul>${d.localTransport.map((option) => `<li>${escapeHtml(option)}</li>`).join("")}</ul>
-          <p><strong>Budget planning note:</strong> ${escapeHtml(d.budgetBdt)}. Review international flights and current entry rules separately.</p>
+          ${d.id === "japan-guide" ? renderToStaticMarkup(React.createElement(JapanBudget)) : `<p><strong>Budget planning note:</strong> ${escapeHtml(d.budgetBdt)}. Review international flights and current entry rules separately.</p>`}
+          ${d.id === "japan-guide" ? `<section><h2>Where to stay</h2><ul><li><a href="/hotels/tokyo-hotels">Tokyo hotel area guide</a></li><li><a href="/hotels/osaka-hotels">Osaka hotel area guide</a></li><li><a href="/hotels/kyoto-hotels">Kyoto hotel area guide</a></li></ul><p><a href="/blog/mount-fuji-lake-kawaguchiko-day-tour-from-tokyo">Mount Fuji and Lake Kawaguchiko day tour guide</a></p></section>` : d.id === "china-guide" ? `<section><h2>Where to stay</h2><ul><li><a href="/hotels/shanghai-hotels">Shanghai hotel area guide</a></li><li><a href="/hotels/beijing-hotels">Beijing hotel area guide</a></li></ul></section>` : ""}
+          ${renderToStaticMarkup(React.createElement(EvisaDestinationPlacement, { guideId: d.id, lang: "en" }))}
           ${renderDestinationOfficialSources(d.id, "en")}
-          ${d.id === "london-guide" ? '<p><a href="/experiences?region=west&amp;city=london">Explore London activities and experiences</a></p>' : d.id === "italy-guide" ? '<p><a href="/experiences?region=west&amp;city=rome-italy">Explore Italy activities and experiences</a></p>' : d.id === "paris-guide" ? '<p><a href="/experiences?region=west&amp;city=paris">Explore Paris activities and experiences</a></p>' : d.id === "new-york-guide" ? '<p><a href="/experiences?region=west&amp;city=new-york">Explore New York City activities and experiences</a></p>' : ""}
+          ${d.id === "london-guide" ? '<p><a href="/experiences/europe?city=london">Explore London activities and experiences</a></p>' : d.id === "italy-guide" ? '<p><a href="/experiences/europe?city=rome-italy">Explore Italy activities and experiences</a></p>' : d.id === "paris-guide" ? '<p><a href="/experiences/europe?city=paris">Explore Paris activities and experiences</a></p>' : d.id === "new-york-guide" ? '<p><a href="/experiences/europe?city=new-york">Explore New York City activities and experiences</a></p>' : ""}
           <section>
-            <h2>${escapeHtml(d.country)} key facts for travelers from Bangladesh</h2>
+            <h2>${escapeHtml(d.country)} key facts for ${d.id === "japan-guide" || d.id === "china-guide" ? "UK travellers" : "travelers from Bangladesh"}</h2>
             <ul>${d.keyFacts.map((fact) => `<li><strong>${escapeHtml(fact.label)}:</strong> ${escapeHtml(fact.value)}</li>`).join("")}</ul>
           </section>
-          ${renderLandingFaqs(`${d.id}-faqs`, `${d.country} itinerary questions for Bangladeshi travelers`, dFaq)}
+          ${renderLandingFaqs(`${d.id}-faqs`, `${d.country} itinerary questions for ${d.id === "japan-guide" || d.id === "china-guide" ? "UK travellers" : "Bangladeshi travelers"}`, dFaq)}
         </article>
       `,
     });
@@ -2418,7 +2654,10 @@ function buildAllRoutes(): PrerenderRoute[] {
     });
   }
 
-  // 8. Experiences Hub (/experiences)
+  // 8. Experiences Hub (/experiences) + Regional Pages (/experiences/europe, /experiences/asia)
+  const klookExpActive = AFFILIATE_OFFER_REGISTRY.klook.status === "active";
+  const klookHotelsExpActive =
+    klookExpActive && AFFILIATE_OFFER_REGISTRY.klookHotels.status === "active";
   routes.push({
     routePath: "/experiences",
     canonicalUrl: `${BASE_URL}/experiences`,
@@ -2435,12 +2674,92 @@ function buildAllRoutes(): PrerenderRoute[] {
       <article>
         <h1>Europe, UK, USA &amp; Asian Attraction Passes (Tiqets &amp; Klook Hub)</h1>
         <p>Browse attraction and activity listings for Europe, the UK, the USA and Asia. Before booking, compare the specific dates, inclusions, checkout totals, entry instructions and cancellation terms shown by the relevant operator.</p>
+        <section aria-labelledby="experiences-region-directory">
+          <h2 id="experiences-region-directory">Browse attraction and activity guides by region</h2>
+          <ul>
+            <li><a href="/experiences/europe">Europe, UK &amp; US attraction passes (Paris, London, Rome, Milan, Venice &amp; New York)</a></li>
+            <li><a href="/experiences/asia">Asia &amp; Dubai attraction passes and activity guides (Dubai, Abu Dhabi, Bangkok, Singapore &amp; Kuala Lumpur)</a></li>
+            <li><a href="/attractions">European attraction guide directory</a></li>
+          </ul>
+        </section>
         <section aria-labelledby="luggage-storage-tip">
           <h2 id="luggage-storage-tip">Museum Bag-Ban Rule, Go City All-Inclusive &amp; Explorer Passes &amp; Luggage Storage</h2>
           <p>Major European, UK, and US attractions (Louvre, Eiffel Tower, Colosseum, Vatican, British Museum, and Statue of Liberty) strictly prohibit suitcases and large backpacks inside security. Store your bags for ~€5/day per bag (with €3,000 security guarantee) at verified hotels and shops near major stations via <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.radicalStorage))}" target="_blank" rel="noopener noreferrer sponsored">Radical Storage luggage storage network</a>, bundle 3 to 10+ city landmarks with <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.goCity))}" target="_blank" rel="noopener noreferrer sponsored">Go City All-Inclusive &amp; Explorer Passes</a>, browse Klook's curated hotel collection via <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.klookHotels))}" target="_blank" rel="noopener noreferrer sponsored">Klook Global Hotels</a>, or book sightseeing tours on <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.klook))}" target="_blank" rel="noopener noreferrer sponsored">Klook Activities</a>.</p>
         </section>
       </article>
     `,
+    lastmod: CONTENT_DATA_LASTMOD,
+  });
+
+  routes.push({
+    routePath: "/experiences/europe",
+    canonicalUrl: `${BASE_URL}/experiences/europe`,
+    title: "Europe, UK & US Attraction Passes: Tiqets Guides | URAL",
+    description:
+      "Plan timed-entry museum, landmark and river-cruise tickets in Paris, London, Rome, Milan, Venice and New York. Check current slots and terms before booking.",
+    imageUrl: defaultOgImage,
+    breadcrumbs: [
+      { name: "Home", url: `${BASE_URL}/` },
+      { name: "Attractions & Passes", url: `${BASE_URL}/experiences` },
+      { name: "Europe, UK & US Attraction Passes", url: `${BASE_URL}/experiences/europe` },
+    ],
+    extraGraphNodes: [],
+    bodyHtml: `
+      <article>
+        <h1>Europe, UK &amp; US Attraction Passes &amp; Timed-Entry Guides</h1>
+        <p>Plan timed-entry museum, landmark, observation-deck and river-cruise tickets in Paris, London, Rome, Milan, Venice and New York before departing from Bangladesh. High-demand venues enforce mandatory arrival windows, so confirm available time slots, included areas, checkout totals, entry rules and cancellation policies on the provider page before booking.</p>
+        <section aria-labelledby="europe-city-coverage">
+          <h2 id="europe-city-coverage">Covered European, UK and US cities</h2>
+          <ul>
+            <li><strong>Paris:</strong> Louvre Museum timed entry, Eiffel Tower lift access and Seine river cruises — pair with the <a href="/destinations/paris-guide">Paris destination guide</a>.</li>
+            <li><strong>London:</strong> London Eye, Tower of London, Westminster highlights and Thames river trips — pair with the <a href="/destinations/london-guide">London destination guide</a>.</li>
+            <li><strong>Rome, Milan &amp; Venice:</strong> Colosseum and Roman Forum, Vatican Museums, Duomo di Milano and Venice canal passes — pair with the <a href="/destinations/italy-guide">Italy destination guide</a>.</li>
+            <li><strong>New York City:</strong> Statue of Liberty ferry access, Manhattan observation decks and museum passes — pair with the <a href="/destinations/new-york-guide">New York City destination guide</a>.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="europe-partner-options">
+          <h2 id="europe-partner-options">Ticket, multi-attraction pass and bag-storage options</h2>
+          <p>Compare single-attraction timed-entry tickets on <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.tiqets))}" target="_blank" rel="noopener noreferrer sponsored">Tiqets</a>, check multi-attraction city pass inclusions on <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.goCity))}" target="_blank" rel="noopener noreferrer sponsored">Go City</a>, and review short-term bag drop locations near stations via <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.radicalStorage))}" target="_blank" rel="noopener noreferrer sponsored">Radical Storage</a> when museums restrict cabin suitcases or large backpacks. URAL may earn a commission on qualifying partner bookings at no extra cost to you.</p>
+          <p>Looking for Asia or Middle East trips instead? <a href="/experiences/asia">Browse Asia and Dubai attraction passes</a> or return to the <a href="/experiences">all-regions experiences hub</a>.</p>
+        </section>
+      </article>
+    `,
+    lastmod: CONTENT_DATA_LASTMOD,
+  });
+
+  routes.push({
+    routePath: "/experiences/asia",
+    canonicalUrl: `${BASE_URL}/experiences/asia`,
+    title: "Asia & Dubai Attraction Passes & Activity Guides | URAL",
+    description:
+      "Browse Klook and partner activity listings in Dubai, Abu Dhabi, Bangkok, Singapore and Kuala Lumpur. Compare dates, inclusions, totals and booking terms.",
+    imageUrl: defaultOgImage,
+    breadcrumbs: [
+      { name: "Home", url: `${BASE_URL}/` },
+      { name: "Attractions & Passes", url: `${BASE_URL}/experiences` },
+      { name: "Asia & Dubai Attraction Passes", url: `${BASE_URL}/experiences/asia` },
+    ],
+    extraGraphNodes: [],
+    bodyHtml: `
+      <article>
+        <h1>Asia &amp; Dubai Attraction Passes &amp; Activity Guides</h1>
+        <p>Plan attraction entries, day tours, airport rail transfers and family activities across Dubai, Abu Dhabi, Bangkok, Singapore and Kuala Lumpur. Before paying with an endorsed dual-currency card, check the exact travel date, pickup window, included admissions, checkout currency total and cancellation rules on the listing page.</p>
+        <section aria-labelledby="asia-city-coverage">
+          <h2 id="asia-city-coverage">Covered Middle East and Asian hubs</h2>
+          <ul>
+            <li><strong>Dubai &amp; Abu Dhabi:</strong> Burj Khalifa observation decks, desert safari excursions, Museum of the Future and Abu Dhabi day tours — pair with the <a href="/destinations/dubai-guide">Dubai destination guide</a>.</li>
+            <li><strong>Bangkok &amp; Thailand:</strong> Chao Phraya river cruises, Safari World, city temple tours and airport rail links — pair with the <a href="/destinations/thailand-guide">Thailand destination guide</a>.</li>
+            <li><strong>Singapore &amp; Kuala Lumpur:</strong> Gardens by the Bay, Sentosa attractions, KLIA Ekspres transfers and Genting day trips — pair with the <a href="/destinations/singapore-guide">Singapore guide</a> and <a href="/destinations/malaysia-guide">Malaysia guide</a>.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="asia-partner-options">
+          <h2 id="asia-partner-options">Activity and booking options</h2>
+          <p>Review current dates, inclusions and cancellation terms${klookExpActive ? ` on <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.klook))}" target="_blank" rel="noopener noreferrer sponsored">Klook Activities</a>` : ""}${klookHotelsExpActive ? `, compare property stays via <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.klookHotels))}" target="_blank" rel="noopener noreferrer sponsored">Klook Hotels</a>` : ""}${klookExpActive ? "," : ""} or compare regional tours and rail passes on <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.kkday))}" target="_blank" rel="noopener noreferrer sponsored">KKday</a>. URAL may earn a commission on qualifying partner bookings; confirm the final total and operator conditions before checkout.</p>
+          <p>Planning a Schengen, UK or US itinerary? <a href="/experiences/europe">Browse Europe, UK and US attraction passes</a> or return to the <a href="/experiences">all-regions experiences hub</a>.</p>
+        </section>
+      </article>
+    `,
+    lastmod: CONTENT_DATA_LASTMOD,
   });
 
   // 8a. Attractions Hub (/attractions) — static directory over the editorial
@@ -2666,6 +2985,45 @@ function buildAllRoutes(): PrerenderRoute[] {
     `,
   });
 
+  // 10b. Official sources directory (/resources) — every official website the
+  // guides cite, grouped by topic and country. Body shared with the React view.
+  routes.push({
+    routePath: OFFICIAL_RESOURCES_PATH,
+    canonicalUrl: `${BASE_URL}${OFFICIAL_RESOURCES_PATH}`,
+    title: OFFICIAL_RESOURCES_COPY.en.seoTitle,
+    description: OFFICIAL_RESOURCES_COPY.en.seoDescription,
+    imageUrl: defaultOgImage,
+    breadcrumbs: [
+      { name: "Home", url: `${BASE_URL}/` },
+      { name: OFFICIAL_RESOURCES_COPY.en.breadcrumb, url: `${BASE_URL}${OFFICIAL_RESOURCES_PATH}` },
+    ],
+    extraGraphNodes: [
+      collectionPageSchema({
+        url: `${BASE_URL}${OFFICIAL_RESOURCES_PATH}`,
+        name: OFFICIAL_RESOURCES_COPY.en.h1,
+        description: OFFICIAL_RESOURCES_COPY.en.seoDescription,
+        items: officialResourcesItems("en"),
+      }),
+    ],
+    bodyHtml: renderOfficialResourcesStaticHtml("en"),
+  });
+
+  // 10c. Glossary (/glossary) — plain meanings of the terms used across the
+  // site, each linked to a URAL guide and an official source.
+  routes.push({
+    routePath: GLOSSARY_PATH,
+    canonicalUrl: `${BASE_URL}${GLOSSARY_PATH}`,
+    title: GLOSSARY_COPY.en.seoTitle,
+    description: GLOSSARY_COPY.en.seoDescription,
+    imageUrl: defaultOgImage,
+    breadcrumbs: [
+      { name: "Home", url: `${BASE_URL}/` },
+      { name: GLOSSARY_COPY.en.breadcrumb, url: `${BASE_URL}${GLOSSARY_PATH}` },
+    ],
+    extraGraphNodes: [glossarySchema("en", `${BASE_URL}${GLOSSARY_PATH}`)],
+    bodyHtml: renderGlossaryStaticHtml("en"),
+  });
+
   // 11. Site Directory (/sitemap) — directory-only since the split; the
   // pre-departure FAQs moved to /pre-departure so the two URLs never compete.
   routes.push({
@@ -2738,15 +3096,52 @@ function buildAllRoutes(): PrerenderRoute[] {
     `,
   });
 
+  // 11a-iv. Our Partners (/partners) — who URAL links to, and why.
+  // The body is not written here: it is rendered from PARTNERS_COPY so the
+  // prerendered page and the React view cannot drift (see partnersPage.ts).
+  routes.push({
+    routePath: PARTNERS_PATH,
+    canonicalUrl: `${BASE_URL}${PARTNERS_PATH}`,
+    title: PARTNERS_META.en.seoTitle,
+    description: PARTNERS_META.en.seoDescription,
+    imageUrl: defaultOgImage,
+    breadcrumbs: [
+      { name: "Home", url: `${BASE_URL}/` },
+      { name: PARTNERS_META.en.breadcrumb, url: `${BASE_URL}${PARTNERS_PATH}` },
+    ],
+    extraGraphNodes: [],
+    bodyHtml: renderPartnersStaticHtml("en"),
+  });
+
+  // 11a-v. Visa Assistance (/visa-assistance) — what eVisas is, and where URAL stops.
+  // The body is rendered from VISA_ASSISTANCE_COPY; the apply link comes from the
+  // eVisas programme module, which is also what removes it when paused.
+  routes.push({
+    routePath: VISA_ASSISTANCE_PATH,
+    canonicalUrl: `${BASE_URL}${VISA_ASSISTANCE_PATH}`,
+    title: VISA_ASSISTANCE_META.en.seoTitle,
+    description: VISA_ASSISTANCE_META.en.seoDescription,
+    imageUrl: defaultOgImage,
+    breadcrumbs: [
+      { name: "Home", url: `${BASE_URL}/` },
+      {
+        name: VISA_ASSISTANCE_META.en.breadcrumb,
+        url: `${BASE_URL}${VISA_ASSISTANCE_PATH}`,
+      },
+    ],
+    extraGraphNodes: [],
+    bodyHtml: renderVisaAssistanceStaticHtml("en"),
+  });
+
   // 11b. About / Editorial Standards (/about)
   //
   // This route existed in the app but was never prerendered, which meant the
   // page holding the founder profile, the Organization and Person entities and
   // the editorial-policy story was invisible to search engines — and 404'd for
   // anyone who refreshed it or opened a shared link, because no about.html was
-  // written. The body below is written prose rather than a summary stub: it is
-  // the crawlable half of the page, and the thing an answer engine reads when
-  // asked who publishes this site.
+  // written. It was later prerendered from an inline template literal here,
+  // which drifted from the React view and left the Bengali twin with nothing.
+  // Both halves now read ABOUT_COPY through renderAboutStaticHtml / AboutRouteView.
   routes.push({
     routePath: "/about",
     canonicalUrl: `${BASE_URL}/about`,
@@ -2758,59 +3153,15 @@ function buildAllRoutes(): PrerenderRoute[] {
       { name: "Home", url: `${BASE_URL}/` },
       { name: "About", url: `${BASE_URL}/about` },
     ],
-    extraGraphNodes: [],
-    bodyHtml: `
-      <article>
-        <h1>About URAL: Travel Intelligence, Not a Travel Agency</h1>
-        <p>URAL is an independent outbound-travel publisher in Dhaka: flight-fare guidance in Bangladeshi Taka, visa checklists built from official sources, Umrah and Hajj planning material, and trip budgets a family in Bangladesh can compare against its own income. It links the official portal or the affiliate partner for each service, and answers questions on WhatsApp or through the contact form.</p>
-
-        <section>
-          <h2>Who writes it</h2>
-          <p>Every guide on this site is written and edited by <strong>Farhan Momen</strong>, founder and travel editor. URAL is a single-editor publication, not a content farm: the same person researches the visa rule, prices the flights in BDT, and answers the WhatsApp messages when a reader disagrees with something on the page. That is unusual for a travel site, and it is the main reason the information here is dated and sourced rather than endlessly reworded from somewhere else.</p>
-        </section>
-
-        <section>
-          <h2>How the guides are researched</h2>
-          <p>Each guide starts with the authority that actually decides the question — an immigration department, an embassy, an airline's own baggage policy, or a government portal — and works backwards to the traveller. Where the official position is unclear, the page says so instead of choosing an answer that sounds confident. Where sources disagree, both are given with their dates.</p>
-          <p>Visa and fee pages carry the date they were last checked, because these rules change without notice and a page that hides its age cannot be trusted on a topic this volatile. The <a href="/visa-free-countries">visa-free countries guide for Bangladeshi passports</a> is the clearest example of the approach: it separates the destinations a Bangladeshi passport can genuinely use from the much longer list that only looks usable, because reaching those places requires transiting a country that requires a visa.</p>
-          <p>Prices are published as planning estimates in BDT, not as quotes. Fares, hotel rates and fees move constantly, and the pages say so rather than presenting a snapshot as a promise.</p>
-        </section>
-
-        <section>
-          <h2>How the site stays independent</h2>
-          <p>Some outbound links are affiliate partner links, and they are marked where they appear. The partner sets the price, the terms and the cancellation policy on its own site. A guide's recommendation is never sold or sponsored: no airline, hotel or booking platform can pay to change what a page says, and the arrangement is disclosed in the footer of every page and in the <a href="/privacy">privacy and cookie policy</a>.</p>
-          <p>Each guide also names the official source it relies on and the date it was last checked, so a reader can verify a rule at the source instead of trusting the summary here. Questions and consultation go to the WhatsApp line or the contact form, and the reply explains the options with the official or partner link that completes the step.</p>
-        </section>
-
-        <section>
-          <h2>Correcting mistakes</h2>
-          <p>Travel rules are exactly the kind of information that goes stale quietly, and a wrong visa detail can cost someone a denied boarding rather than an inconvenience. If a page here is wrong, the fastest correction is a message to the <a href="/contact">support desk</a> — the WhatsApp number and the form both reach the same person who writes the pages. Corrections are made to the page itself rather than appended as a note, and the verification date is updated with them.</p>
-        </section>
-
-        <section>
-          <h2>Bengali and English</h2>
-          <p>URAL publishes in both Bengali and English, and Bengali pages are written for Bengali readers rather than machine-translated from the English. The English edition is currently the more complete of the two: Bengali coverage is being brought to full parity section by section, starting with destination itineraries, visa rules and trip costs, because those are the pages a Bengali reader searches for first.</p>
-          <p>Where a Bengali page is a summary rather than a full translation, it is a summary by design and not a translation of the research. This page states that plainly because a reader planning around a visa rule or a fee needs to know how much of the detail they are getting.</p>
-        </section>
-
-        <section>
-          <h2>Where to start</h2>
-          <ul>
-            <li><a href="/visa-free-countries">Which countries a Bangladeshi passport can enter without a prior visa</a> — and which of them you can actually reach from Dhaka.</li>
-            <li><a href="/visa">Visa guides and checklists by country</a> — Nepal, Maldives, Thailand, Malaysia, Singapore and the UAE.</li>
-            <li><a href="/costs">What an international trip costs in BDT</a> — per-head budgets by destination.</li>
-            <li><a href="/tools">Travel calculators and pre-departure tools</a> — currency conversion, packing and airport checks.</li>
-            <li><a href="/umrah">Umrah and Hajj planning from Bangladesh</a> — Nusuk permits, hotel zones and BDT costs.</li>
-          </ul>
-        </section>
-
-        <section>
-          <h2>Contact</h2>
-          <p>URAL is a small desk, not a call centre. WhatsApp is the fastest route, on +880 1784-385335, email reaches <a href="mailto:support@uraltravel.co.uk">support@uraltravel.co.uk</a>, and the <a href="/contact">contact form</a> reaches the same inbox.</p>
-          <p><small>Published by URAL Travel Intelligence, Dhaka, Bangladesh.</small></p>
-        </section>
-      </article>
-    `,
+    extraGraphNodes: [
+      aboutPageSchema({
+        url: `${BASE_URL}/about`,
+        name: "About URAL Travel Intelligence | Farhan Momen, Founder & Travel Editor",
+        description:
+          "URAL is an independent travel-intelligence publisher in Dhaka — not a travel agency. Who writes it, how each guide is sourced and dated, and how the site stays independent.",
+      }),
+    ],
+    bodyHtml: renderAboutStaticHtml("en"),
   });
 
   // 12. Privacy & Cookie Policy (/privacy)
@@ -2849,15 +3200,16 @@ function buildAllRoutes(): PrerenderRoute[] {
           <h2>3. Affiliate Partnerships &amp; FTC Transparency</h2>
           <p>URAL participates in Travelpayouts, Aviasales, Klook, KKday, Airalo, and other affiliate programs. Outbound links may earn referral commissions at zero added cost to visitors.</p>
         </section>
+        ${renderToStaticMarkup(React.createElement(EvisaWidgetPrivacyNote, { lang: "en" }))}
       </article>
     `,
   });
 
   // 13. Blog Hub (/blog) + individual Blog Guides (/blog/:slug)
   const blogHubTitle =
-    "Travel Guides, Umrah Preparation & Outbound Intelligence for Bangladesh (2026) | URAL Blog";
+    "URAL Travel Blog: Visa Checklists, Umrah & Trip Budget Guides";
   const blogHubDesc =
-    "Explore verified travel guides built for Bangladeshi travelers: DIY Umrah & Hajj preparation, dual-currency card endorsement, visa checklists, and family trip budgets in BDT.";
+    "Practical travel guides for global travelers: visa checklists, DIY Umrah planning, destination itineraries and smart trip budgets — sourced, dated and updated by URAL editors.";
   routes.push({
     routePath: "/blog",
     canonicalUrl: `${BASE_URL}/blog`,
@@ -2906,6 +3258,8 @@ function buildAllRoutes(): PrerenderRoute[] {
     const blogBody = BLOG_BODY[post.slug] || post.content || "";
     const visibleFaqSection = getVisibleBlogFaqSection(post.slug, blogBody, "en");
     const visibleHowTos = getVisibleBlogHowTos(post.slug, blogBody, "en");
+    const postAudience = getBlogAeoPanel(post.slug)?.audience ?? "bd";
+    const postLanguage = postAudience === "uk" ? "en-GB" : "en-BD";
 
     const extraNodes: Record<string, unknown>[] = [
       articleSchema({
@@ -2918,6 +3272,14 @@ function buildAllRoutes(): PrerenderRoute[] {
         authorRaw: post.author,
         articleSection: post.category,
         imageUrl: postImgUrl,
+        imageCaption: generateBlogCoverAltText({
+          title: post.title,
+          category: post.category,
+          slug: post.slug,
+          lang: "en",
+        }),
+        inLanguage: postLanguage,
+        audience: postAudience,
       }),
     ];
 
@@ -2926,7 +3288,7 @@ function buildAllRoutes(): PrerenderRoute[] {
         faqPageNodeSchema({
           url: postUrl,
           faqs: visibleFaqSection.questions,
-          inLanguage: "en-BD",
+          inLanguage: postLanguage,
         })
       );
     }
@@ -2937,7 +3299,7 @@ function buildAllRoutes(): PrerenderRoute[] {
           idSuffix: howTo.idSuffix,
           name: howTo.name,
           steps: howTo.steps,
-          inLanguage: "en-BD",
+          inLanguage: postLanguage,
         })
       );
     }
@@ -2954,8 +3316,14 @@ function buildAllRoutes(): PrerenderRoute[] {
 
     const radicalStorageHtml = renderBlogLuggagePlacementHtml(post.slug, "en");
     const multiPlacement = MULTI_PARTNER_BLOG_PLACEMENTS[post.slug];
+    const multiPrimaryRaw = multiPlacement
+      ? resolveBookingCtaUrl(multiPlacement.primaryPartner, { slug: post.slug, locale: "en" })
+      : "";
+    const multiPrimaryAttrs = isSameOriginCtaHref(multiPrimaryRaw)
+      ? ""
+      : ' target="_blank" rel="noopener noreferrer sponsored"';
     const multiPartnerHtml = multiPlacement
-      ? `<section aria-labelledby="partner-travel-tools"><h2 id="partner-travel-tools">${escapeHtml(multiPlacement.headlineEn)}</h2><p>${escapeHtml(multiPlacement.bodyBeforeAnchorEn)}<a href="${escapeHtml(resolveBookingCtaUrl(multiPlacement.primaryPartner, { slug: post.slug, locale: "en" }))}" target="_blank" rel="noopener noreferrer sponsored">${escapeHtml(multiPlacement.anchorTextEn)}</a>${escapeHtml(multiPlacement.bodyAfterAnchorEn)} <a href="${escapeHtml(resolveBookingCtaUrl(multiPlacement.primaryPartner, { slug: post.slug, locale: "en" }))}" target="_blank" rel="noopener noreferrer sponsored">${escapeHtml(multiPlacement.primaryButtonEn)}</a>${
+      ? `<section aria-labelledby="partner-travel-tools"><h2 id="partner-travel-tools">${escapeHtml(multiPlacement.headlineEn)}</h2><p>${escapeHtml(multiPlacement.bodyBeforeAnchorEn)}<a href="${escapeHtml(multiPrimaryRaw)}"${multiPrimaryAttrs}>${escapeHtml(multiPlacement.anchorTextEn)}</a>${escapeHtml(multiPlacement.bodyAfterAnchorEn)} <a href="${escapeHtml(multiPrimaryRaw)}"${multiPrimaryAttrs}>${escapeHtml(multiPlacement.primaryButtonEn)}</a>${
           multiPlacement.secondaryPartner && multiPlacement.secondaryButtonEn
             ? ` · <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS[multiPlacement.secondaryPartner]))}" target="_blank" rel="noopener noreferrer sponsored">${escapeHtml(multiPlacement.secondaryButtonEn)}</a>`
             : ""
@@ -2972,7 +3340,7 @@ function buildAllRoutes(): PrerenderRoute[] {
     const klookHotelPlacement = KLOOK_HOTEL_BLOG_PLACEMENTS[post.slug];
     const klookHotelHtml =
       klookHotelPlacement && AFFILIATE_OFFER_REGISTRY.klook.status === "active" && AFFILIATE_OFFER_REGISTRY.klookHotels.status === "active"
-        ? `<section aria-labelledby="klook-hotel-quote"><h2 id="klook-hotel-quote">${escapeHtml(klookHotelPlacement.headlineEn)}</h2><p>${escapeHtml(klookHotelPlacement.bodyEn)}</p><p><a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.klookHotels))}" data-affiliate-placement="${escapeHtml(getBlogHotelAffiliatePlacement(post.slug))}" target="_blank" rel="noopener noreferrer sponsored">${escapeHtml(klookHotelPlacement.buttonEn)}</a></p><p><em>${escapeHtml(KLOOK_HOTEL_COMMISSION_NOTE.en)}</em></p></section>`
+        ? `<section aria-labelledby="klook-hotel-quote"><h2 id="klook-hotel-quote">${escapeHtml(klookHotelPlacement.headlineEn)}</h2><p>${escapeHtml(klookHotelPlacement.bodyEn)}</p><p><a href="${escapeHtml(withSubId(resolvePartnerUrl(AFFILIATE_LINKS.klookHotels), `klook_blogcallout_${post.slug}`))}" data-affiliate-placement="${escapeHtml(getBlogHotelAffiliatePlacement(post.slug))}" target="_blank" rel="noopener noreferrer sponsored">${escapeHtml(klookHotelPlacement.buttonEn)}</a></p><p><em>${escapeHtml(KLOOK_HOTEL_COMMISSION_NOTE.en)}</em></p></section>`
         : "";
 
     routes.push({
@@ -2992,6 +3360,7 @@ function buildAllRoutes(): PrerenderRoute[] {
       articleModified: toIsoDate(post.updatedAt || post.date),
       articleSection: post.category,
       articleAuthor: post.author,
+      inLanguage: postLanguage,
       lcpImageUrl: postLcpImageUrl,
       lcpImageSizes: "(max-width: 767px) 100vw, 840px",
       breadcrumbs: [
@@ -3006,7 +3375,7 @@ function buildAllRoutes(): PrerenderRoute[] {
           ${renderToStaticMarkup(React.createElement(BlogArticleHeader, {
             post, canonicalPost: post, locale: "en", coverImage: postLcpImageUrl,
           }))}
-          ${blogBody
+          ${resolveOfferTokens(blogBody, "en")
             .split("\n\n")
             .map((para) => {
               const trimmedPara = String(para).trim();
@@ -3048,7 +3417,8 @@ function buildAllRoutes(): PrerenderRoute[] {
             .join("\n")}
           ${renderBlogAeoPanelHtml(post, "en")}
           ${renderArticleReferencesHtml(post.references, "en", post.updatedAt)}
-          ${post.slug === "kathmandu-to-coxs-bazar-flights-route-status-booking" ? renderCoxsBazarAuthorBioHtml("en") : renderAuthorBioHtml(getAuthorProfile(post.author), "en")}
+          ${post.slug === "kathmandu-to-coxs-bazar-flights-route-status-booking" ? renderCoxsBazarAuthorBioHtml("en") : renderAuthorBioHtml(getAuthorProfile(post.author), "en", postAudience)}
+          ${renderToStaticMarkup(React.createElement(EvisaBlogContextLink, { slug: post.slug, lang: "en" }))}
           ${radicalStorageHtml}
           ${multiPartnerHtml}
           ${klookHotelHtml}
@@ -3057,6 +3427,7 @@ function buildAllRoutes(): PrerenderRoute[] {
           ${post.slug === "kathmandu-to-coxs-bazar-flights-route-status-booking" ? renderCoxsBazarBookingCtaHtml("en") : ""}
           ${journeyHelpHtml}
           ${renderBlogReadingSectionsHtml(post, "en")}
+          ${renderToStaticMarkup(React.createElement(EvisaBlogBanner, { slug: post.slug, lang: "en" }))}
         </article>
       `,
     });
@@ -3176,7 +3547,7 @@ function bnParagraphs(
   slug?: string,
   referenceCount = 0
 ): string {
-  return String(text || "")
+  return resolveOfferTokens(String(text || ""), "bn")
     .split(/\n{2,}/)
     .map((rawParagraph) => {
       if (
@@ -3293,12 +3664,39 @@ function buildBengaliBody(
   h1: string,
   description: string
 ): string {
+  if (englishPath === "/bangladesh") {
+    return renderToStaticMarkup(React.createElement(BangladeshHubView, { lang: "bn" }));
+  }
+  if (englishPath === "/") {
+    const source = fs.readFileSync(path.join(ROOT_DIR, "index.html"), "utf8");
+    const hero = source.match(/<section class="hero-bg pre-hydration-hero"[\s\S]*?<\/section>/)?.[0];
+    if (!hero) throw new Error("The source homepage is missing the first-paint hero");
+    return `${localizeHomeHero(hero, "bn")}${renderToStaticMarkup(React.createElement(HomeGuideNavigation, { lang: "bn" }))}<article><h2>ভ্রমণ পরিকল্পনার গাইড ও পরবর্তী ধাপ</h2>
+      <p>বিশ্বজুড়ে ফ্লাইট খুঁজুন, হোটেল সেবাদাতার লিংক দেখুন এবং আপনার পাসপোর্ট ও যাত্রার স্থান অনুযায়ী শর্ত যাচাই করতে সংশ্লিষ্ট গাইড ব্যবহার করুন। বাংলাদেশভিত্তিক গাইডে ঢাকা থেকে রুট, পাসপোর্টের চেকলিস্ট ও BDT বাজেট ইনপুট বজায় রয়েছে।</p>
+      ${renderToStaticMarkup(React.createElement(EvisaHomeSection, { lang: "bn" }))}
+      ${renderToStaticMarkup(React.createElement(HomeEditorialCardsSection, { lang: "bn" }))}
+      ${bnLinkList("মূল ভ্রমণ পরিকল্পনা", [
+        { label: "ঢাকা থেকে ফ্লাইট রুটের গাইড", path: "/flights" },
+        { label: "হোটেল ও আবাসনের গাইড", path: "/hotels" },
+        { label: "বাংলাদেশি পাসপোর্টের ভিসা চেকলিস্ট", path: "/visa" },
+        { label: "গন্তব্যভিত্তিক ভ্রমণ গাইড", path: "/destinations" },
+        { label: "বাংলাদেশ থেকে ওমরাহ ও হজের পরিকল্পনা", path: "/umrah" },
+        { label: "BDT ইনপুটে ভ্রমণ বাজেট", path: "/costs" },
+        { label: "ভ্রমণের টুলস", path: "/tools" },
+        { label: "ভ্রমণের অভিজ্ঞতা ও আকর্ষণ", path: "/experiences" },
+        { label: "সব ট্রাভেল ও ওমরাহ গাইড", path: "/blog" },
+      ])}
+      ${injectHomeFaq("<!-- HOME_FAQ -->", "bn")}</article>`;
+  }
   const segments = englishPath.split("/").filter(Boolean);
   const [group, id] = segments;
   const parts: string[] = [
     `<h1>${escapeHtml(h1)}</h1>`,
     `<p>${escapeHtml(description)}</p>`,
   ];
+  if (englishPath === "/privacy") {
+    parts.push(renderToStaticMarkup(React.createElement(EvisaWidgetPrivacyNote, { lang: "bn" })));
+  }
   if (englishPath === "/kkday-hotels") {
     // Same direct hotel affiliate CTA as the English page (AFFILIATE_LINKS.kkdayHotels).
     parts.push(
@@ -3378,6 +3776,7 @@ function buildBengaliBody(
           : renderAuthorBioHtml(getAuthorProfile(bnPost?.author), "bn")
       );
       parts.push(renderBlogLuggagePlacementHtml(id, "bn"));
+      parts.push(renderToStaticMarkup(React.createElement(EvisaBlogContextLink, { slug: id, lang: "bn" })));
       const refPlacementBn = TRAVELPAYOUTS_REFERRAL_BLOG_PLACEMENTS[id];
       if (refPlacementBn) {
         // Same SubID as the English sibling: the report should tell us which PAGE
@@ -3396,7 +3795,11 @@ function buildBengaliBody(
         // same partner next step as /blog/<slug>, using the placement's own
         // Bengali copy (the React callout already renders it after hydration;
         // without this block the crawlable BN page silently had none).
-        const multiUrlBn = escapeHtml(resolveBookingCtaUrl(multiPlacementBn.primaryPartner, { slug: id, locale: "bn" }));
+        const multiRawBn = resolveBookingCtaUrl(multiPlacementBn.primaryPartner, { slug: id, locale: "bn" });
+        const multiUrlBn = escapeHtml(multiRawBn);
+        const multiAttrsBn = isSameOriginCtaHref(multiRawBn)
+          ? ""
+          : ' target="_blank" rel="noopener noreferrer sponsored"';
         const multiSecondaryBn =
           multiPlacementBn.secondaryPartner && multiPlacementBn.secondaryButtonBn
             ? ` · <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS[multiPlacementBn.secondaryPartner]))}" target="_blank" rel="noopener noreferrer sponsored">${escapeHtml(multiPlacementBn.secondaryButtonBn)}</a>`
@@ -3404,7 +3807,7 @@ function buildBengaliBody(
         parts.push(
           bnSection(
             multiPlacementBn.headlineBn,
-            `<p>${escapeHtml(multiPlacementBn.bodyBeforeAnchorBn)}<a href="${multiUrlBn}" target="_blank" rel="noopener noreferrer sponsored">${escapeHtml(multiPlacementBn.anchorTextBn)}</a>${escapeHtml(multiPlacementBn.bodyAfterAnchorBn)} <a href="${multiUrlBn}" target="_blank" rel="noopener noreferrer sponsored">${escapeHtml(multiPlacementBn.primaryButtonBn)}</a>${multiSecondaryBn}.</p>`
+            `<p>${escapeHtml(multiPlacementBn.bodyBeforeAnchorBn)}<a href="${multiUrlBn}"${multiAttrsBn}>${escapeHtml(multiPlacementBn.anchorTextBn)}</a>${escapeHtml(multiPlacementBn.bodyAfterAnchorBn)} <a href="${multiUrlBn}"${multiAttrsBn}>${escapeHtml(multiPlacementBn.primaryButtonBn)}</a>${multiSecondaryBn}.</p>`
           )
         );
       }
@@ -3427,7 +3830,7 @@ function buildBengaliBody(
           bnSection(
             klookHotelPlacementBn.headlineBn,
             `<p>${escapeHtml(klookHotelPlacementBn.bodyBn)}</p>` +
-              `<p><a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.klookHotels))}" data-affiliate-placement="${escapeHtml(getBlogHotelAffiliatePlacement(id))}" target="_blank" rel="noopener noreferrer sponsored">${escapeHtml(klookHotelPlacementBn.buttonBn)}</a></p>` +
+              `<p><a href="${escapeHtml(withSubId(resolvePartnerUrl(AFFILIATE_LINKS.klookHotels), `klook_blogcallout_${id}`))}" data-affiliate-placement="${escapeHtml(getBlogHotelAffiliatePlacement(id))}" target="_blank" rel="noopener noreferrer sponsored">${escapeHtml(klookHotelPlacementBn.buttonBn)}</a></p>` +
               `<p><em>${escapeHtml(KLOOK_HOTEL_COMMISSION_NOTE.bn)}</em></p>`
           )
         );
@@ -3449,6 +3852,7 @@ function buildBengaliBody(
         if (aeoPanelHtmlBn) parts.push(aeoPanelHtmlBn);
       }
       parts.push(renderBlogReadingSectionsHtml(localizedPost, "bn"));
+      parts.push(renderToStaticMarkup(React.createElement(EvisaBlogBanner, { slug: id, lang: "bn" })));
     }
     return `<article>${parts.join("")}</article>`;
   }
@@ -3619,6 +4023,7 @@ function buildBengaliBody(
         parts.push(`<section id="visa-key-facts"><h2>এক নজরে ভিসার তথ্য</h2><ul>${visa.keyFacts.map((fact) => `<li lang="${contentLang(fact.label + fact.value)}"><strong>${escapeHtml(fact.label)}:</strong> ${escapeHtml(fact.value)}</li>`).join("")}</ul></section>`);
         parts.push(`<section id="visa-steps"><h2>আবেদনের ধাপ</h2><ol>${visa.stepByStep.map((step) => `<li lang="${contentLang(step)}">${escapeHtml(step)}</li>`).join("")}</ol></section>`);
         parts.push(`<section id="visa-documents"><h2>ডকুমেন্ট চেকলিস্ট</h2>${visa.documentChecklist.map((group) => `<section><h3 lang="${contentLang(group.category)}">${escapeHtml(group.category)}</h3><ul>${group.items.map((item) => `<li lang="${contentLang(item)}">${escapeHtml(item)}</li>`).join("")}</ul></section>`).join("")}</section>`);
+        parts.push(renderEvisaVisaBlockHtml(visa.id, "bn"));
         parts.push(`<section id="official-visa-sources"><h2>বর্তমান নিয়ম যাচাইয়ের সরকারি সূত্র</h2><ul>${(VISA_OFFICIAL_SOURCES[visa.id] ?? []).map((source) => `<li><a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer" lang="en">${escapeHtml(source.label)}</a></li>`).join("")}</ul></section>`);
         parts.push(
           bnLinkList(
@@ -3644,6 +4049,7 @@ function buildBengaliBody(
     } else {
       parts.push(
         `<section><h2>দেশ অনুযায়ী ভিসা গাইড</h2>${renderToStaticMarkup(React.createElement(VisaDirectoryCards, { guides: getLocalizedVisas("bn"), isBn: true }))}</section>`,
+        renderEvisaBannerHtml("horizontal", undefined, "bn"),
         `<section><h2>আবেদনের আগে সরকারি নিয়ম দেখুন</h2><p>ভ্রমণের উদ্দেশ্য ও পাসপোর্ট অনুযায়ী ভিসার ধরন বেছে নিন। সরকারি পোর্টাল বা দূতাবাসে বর্তমান নথি, ফি, পেমেন্ট ও প্রসেসিং নির্দেশনা যাচাই করুন। অনুমোদন নিশ্চিত নয়; অফেরতযোগ্য বুকিংয়ের আগে শর্ত বুঝে নিন।</p><p><a href="/bn/visa-free-countries">বাংলাদেশি পাসপোর্টে ভিসা ছাড়া প্রবেশের গাইড</a></p></section>`,
         bnFaqList("ভিসা নিয়ে সাধারণ প্রশ্ন", BN_LANDING_VISA_FAQS),
         bnLinkList("ভ্রমণের বাকি পরিকল্পনা", [{ label: "গন্তব্য গাইড", path: "/destinations" }, { label: "ফ্লাইট রুট", path: "/flights" }, { label: "হোটেল গাইড", path: "/hotels" }, { label: "ভ্রমণ খরচ", path: "/costs" }])
@@ -3701,6 +4107,7 @@ function buildBengaliBody(
           )
         );
         parts.push(renderDestinationOfficialSources(id, "bn"));
+        parts.push(renderToStaticMarkup(React.createElement(EvisaDestinationPlacement, { guideId: id, lang: "bn" })));
 
         parts.push(
           bnSection(
@@ -3728,28 +4135,28 @@ function buildBengaliBody(
           parts.push(
             bnSection(
               "লন্ডনের আকর্ষণ ও কার্যক্রম",
-              '<p><a href="/bn/experiences?region=west&amp;city=london">লন্ডনের কার্যক্রম ও অভিজ্ঞতা দেখুন</a></p>'
+              '<p><a href="/bn/experiences/europe?city=london">লন্ডনের কার্যক্রম ও অভিজ্ঞতা দেখুন</a></p>'
             )
           );
         } else if (id === "italy-guide") {
           parts.push(
             bnSection(
               "ইতালির আকর্ষণ ও কার্যক্রম",
-              '<p><a href="/bn/experiences?region=west&amp;city=rome-italy">ইতালির কার্যক্রম ও অভিজ্ঞতা দেখুন</a></p>'
+              '<p><a href="/bn/experiences/europe?city=rome-italy">ইতালির কার্যক্রম ও অভিজ্ঞতা দেখুন</a></p>'
             )
           );
         } else if (id === "paris-guide") {
           parts.push(
             bnSection(
               "প্যারিসের আকর্ষণ ও কার্যক্রম",
-              '<p><a href="/bn/experiences?region=west&amp;city=paris">প্যারিসের কার্যক্রম ও অভিজ্ঞতা দেখুন</a></p>'
+              '<p><a href="/bn/experiences/europe?city=paris">প্যারিসের কার্যক্রম ও অভিজ্ঞতা দেখুন</a></p>'
             )
           );
         } else if (id === "new-york-guide") {
           parts.push(
             bnSection(
               "নিউ ইয়র্ক সিটির আকর্ষণ ও কার্যক্রম",
-              '<p><a href="/bn/experiences?region=west&amp;city=new-york">নিউ ইয়র্ক সিটির কার্যক্রম ও অভিজ্ঞতা দেখুন</a></p>'
+              '<p><a href="/bn/experiences/europe?city=new-york">নিউ ইয়র্ক সিটির কার্যক্রম ও অভিজ্ঞতা দেখুন</a></p>'
             )
           );
         }
@@ -3775,7 +4182,6 @@ function buildBengaliBody(
         { label: "ঢাকা বিমানবন্দরে না মিকাতে ইহরাম", path: "/blog/wearing-ihram-dhaka-airport-vs-transit-flight-miqat-rules" },
         { label: "হজ্জ ও ওমরাহর আবাসন: কোথায় ঘুমাবেন তা কীভাবে ঠিক করবেন", path: "/blog/hajj-umrah-accommodation-guide-makkah-madinah" },
         { label: "মক্কার হোটেল সেক্টর: আবরাজ আল-বাইত, জাবাল ওমর নাকি শাটল জোন", path: "/blog/makkah-hotel-sectors-abraj-al-bait-jabal-omar" },
-        { label: "যুক্তরাজ্য থেকে ওমরাহ: ভিসা রুট, নুসুক পারমিট ও এটিওএল যাচাই", path: "/blog/umrah-hajj-guide-united-kingdom-2026" },
       ])
     );
     return `<article>${parts.join("")}</article>`;
@@ -3800,24 +4206,47 @@ function buildBengaliBody(
       (withSource ? `<p><small>সূত্র: ${escapeHtml(entry.bn.source)}</small></p>` : "") +
       `</section>`;
 
+    const bnTableRows = [...USABLE_NOW, ...COMMONLY_MISREAD];
+    const bnDestinationTable = () =>
+      `<div class="overflow-x-auto"><table>` +
+      `<caption class="sr-only">বাংলাদেশি পাসপোর্টে প্রবেশের নিয়ম, গন্তব্য অনুযায়ী</caption>` +
+      `<thead><tr><th scope="col">দেশ</th><th scope="col">প্রবেশের ধরন</th><th scope="col">সর্বোচ্চ অবস্থান</th><th scope="col">খরচ</th><th scope="col">ঢাকা থেকে</th><th scope="col">সূত্র</th></tr></thead>` +
+      `<tbody>${bnTableRows
+        .map(
+          (entry) =>
+            `<tr><th scope="row">${escapeHtml(entry.bn.country)}</th><td>${escapeHtml(entry.bn.entry)}</td><td>${escapeHtml(entry.bn.maxStay)}</td><td>${escapeHtml(entry.bn.cost)}</td><td>${escapeHtml(entry.bn.reach)}</td><td>${escapeHtml(entry.bn.source)}</td></tr>`
+        )
+        .join("\n")}</tbody></table></div>`;
+
+    const bnCountTable = () =>
+      `<div class="overflow-x-auto"><table>` +
+      `<caption class="sr-only">একই প্রশ্নে প্রকাশিত ভিন্ন সংখ্যা এবং তার কারণ</caption>` +
+      `<thead><tr><th scope="col">প্রকাশিত সংখ্যা</th><th scope="col">কী গোনা হয়</th><th scope="col">কেন আলাদা</th></tr></thead>` +
+      `<tbody>${VISA_COUNT_RECONCILIATION.map(
+        (row) =>
+          `<tr><th scope="row">${escapeHtml(row.figureBn)}</th><td>${escapeHtml(row.countsBn)}</td><td>${escapeHtml(row.whyBn)}</td></tr>`
+      ).join("\n")}</tbody></table></div>`;
+
     parts.push(
       bnSection(
         "সংক্ষিপ্ত উত্তর",
-        `<p>ঢাকা থেকে সরাসরি, আগে কিছু না করে যাওয়া যায় মাত্র তিনটি গন্তব্যে — নেপাল ও মালদ্বীপে ফ্রি ভিসা অন অ্যারাইভালে, আর শ্রীলংকায় উড়ার আগেই অনুমোদিত অনলাইন ETA-তে (SAARC রেটে USD 20)। বাকি যে তালিকাটি সব জায়গায় দেখা যায় — ক্যারিবিয়ান ও প্রশান্ত মহাসাগরের দ্বীপরাষ্ট্র — সেগুলো সত্যিই ভিসা-মুক্ত, কিন্তু সেখানে পৌঁছাতে এমন দেশ দিয়ে ট্রানজিট করতে হয় যার জন্য বাংলাদেশি পাসপোর্টধারীর ভিসা লাগে। তালিকাটি লম্বা; ব্যবহারযোগ্য অংশটি নয়।</p>`
+        `<p>ঢাকা থেকে সরাসরি, আগে কিছু না করে যাওয়া যায় মাত্র তিনটি গন্তব্যে — নেপাল ও মালদ্বীপে ফ্রি ভিসা অন অ্যারাইভালে, আর শ্রীলংকায় উড়ার আগেই অনুমোদিত অনলাইন ETA-তে (SAARC রেটে USD 20)। বাকি যে তালিকাটি সব জায়গায় দেখা যায় — ক্যারিবিয়ান ও প্রশান্ত মহাসাগরের দ্বীপরাষ্ট্র — সেগুলো সত্যিই ভিসা-মুক্ত, কিন্তু সেখানে পৌঁছাতে এমন দেশ দিয়ে ট্রানজিট করতে হয় যার জন্য বাংলাদেশি পাসপোর্টধারীর ভিসা লাগে। তালিকাটি লম্বা; ব্যবহারযোগ্য অংশটি নয়।</p>` +
+          `<p>এই পাতাটি বাংলাদেশি পাসপোর্টধারী ভ্রমণার্থীর জন্য, যিনি ঢাকা থেকে যাচ্ছেন। দ্বিতীয় পাসপোর্ট, বৈধ রেসিডেন্স পারমিট বা আমেরিকা, ব্রিটেন, শেনজেন অঞ্চল বা উপসাগরীয় দেশের বৈধ ভিসা থাকলে নিয়ম বদলাতে পারে।</p>`
       )
     );
 
     parts.push(
       bnSection(
-        "ঢাকা থেকে সত্যিই ব্যবহার করা যায়",
-        `<p>তিনটিতেই ঢাকা থেকে সরাসরি ফ্লাইট আছে, আর কোনোটিতেই দূতাবাসে যেতে হয় না।</p>` +
+        "ঢাকা থেকে কোন গন্তব্যগুলো সত্যিই ব্যবহার করা যায়?",
+        `<p>নিচের সারণিতে তিনটি ব্যবহারযোগ্য গন্তব্য এবং যেগুলো সহজ ভাবা হয় কিন্তু নয় — দুটোই একসঙ্গে আছে। প্রতিটি সারির সূত্র দেওয়া। তিনটিতেই ঢাকা থেকে সরাসরি ফ্লাইট আছে, আর কোনোটিতেই দূতাবাসে যেতে হয় না।</p>` +
+          bnDestinationTable() +
           USABLE_NOW.map((entry) => bnEntryCard(entry)).join("\n")
       )
     );
 
     parts.push(
       bnSection(
-        "বাকি তালিকা — আর কেন এটি বিভ্রান্ত করে",
+        "কেন ভিসা-মুক্ত তালিকার বাকি অংশটি বিভ্রান্তিকর?",
         `<p>এই গন্তব্যগুলোতে আগে থেকে ভিসা লাগে না। কিন্তু ঢাকা থেকে সেখানে পৌঁছাতে প্রায় সবসময় আমেরিকা, ব্রিটেন, ইউরোপ বা উপসাগরীয় দেশ দিয়ে ট্রানজিট করতে হয়, আর ওই ট্রানজিট দেশে ঢুকতে বাংলাদেশি পাসপোর্টধারীর ভিসা লাগে। যে ভিসা-মুক্ত গন্তব্যে বৈধভাবে পৌঁছানোই যায় না, তা কোনো কাজে আসে না।</p>` +
           `<h3>সম্পূর্ণ ভিসা-মুক্ত</h3><p>${REMOTE_VISA_FREE.map((item) =>
             escapeHtml(remoteListLabel(item, true))
@@ -3830,14 +4259,23 @@ function buildBengaliBody(
 
     parts.push(
       bnSection(
-        "যেগুলো সহজ ভাবা হয়, কিন্তু সহজ নয়",
+        "একই প্রশ্নে প্রকাশিত সংখ্যাগুলো কেন আলাদা?",
+        `<p>একই প্রশ্নের উত্তরে অনলাইনে ১৬, ১৭, ৩৫, ৩৭, ৪৯ ও ৭০ — সবগুলোই দেখা যায়। কোনোটিই নিছক ভুল নয়; প্রতিটি আলাদা প্রশ্নের উত্তর দিচ্ছে। নিচের সারণি দেখায় কোন সংখ্যা কী গোনে, আর কেন সেটি এই পাতার ৩৫ থেকে আলাদা।</p>` +
+          bnCountTable() +
+          `<p><small>সংখ্যাগুলো ১৫ ডিসেম্বর ২০২৬-এ প্রকাশিত পাতাগুলো থেকে নেওয়া দাবি — যাচাই করা গণনা নয়। এই পাতার নিজের সংখ্যা হেনলি পাসপোর্ট সূচকের জুলাই ২০২৬ সংস্করণ অনুযায়ী ৩৫, আর ঢাকা থেকে বাস্তবে ব্যবহারযোগ্য সংখ্যা তিন।</small></p>`
+      )
+    );
+
+    parts.push(
+      bnSection(
+        "কোন দেশগুলো সহজ ভাবা হয়, কিন্তু সহজ নয়?",
         COMMONLY_MISREAD.map((entry) => bnEntryCard(entry, true)).join("\n")
       )
     );
 
     parts.push(
       bnSection(
-        "গন্তব্য যেটিই হোক, সঙ্গে রাখুন",
+        "গন্তব্য যেটিই হোক, সঙ্গে কী রাখা উচিত?",
         `<ul>${ALWAYS_CARRY.map(
           (row) =>
             `<li><strong>${escapeHtml(row.itemBn)}</strong> — ${escapeHtml(
@@ -3849,7 +4287,7 @@ function buildBengaliBody(
 
     parts.push(
       bnFaqList(
-        "ভিসা-মুক্ত ভ্রমণ নিয়ে সাধারণ প্রশ্ন",
+        "আরও কী জানতে চান ভ্রমণার্থীরা?",
         VISA_FREE_FAQS.map((faq) => ({
           question: faq.questionBn,
           answer: faq.answerBn,
@@ -3970,6 +4408,35 @@ function buildBengaliBody(
     return `<article>${parts.join("")}</article>`;
   }
 
+  if (englishPath === OFFICIAL_RESOURCES_PATH) {
+    // Same registry and section order as the English page, Bengali labels.
+    return renderOfficialResourcesStaticHtml("bn", h1);
+  }
+
+  if (englishPath === GLOSSARY_PATH) {
+    // Same terms and order as the English page, Bengali names and definitions.
+    return renderGlossaryStaticHtml("bn", h1);
+  }
+
+  if (englishPath === "/about") {
+    // Same sections, same order and same destinations as the English page —
+    // ABOUT_COPY holds both languages, so the Bengali body cannot fall through
+    // to the generic article builder and lose most of the page again.
+    return renderAboutStaticHtml("bn", h1);
+  }
+
+  if (englishPath === PARTNERS_PATH) {
+    // Same table, facts and source dates as the English page — PARTNERS_COPY
+    // holds both languages.
+    return renderPartnersStaticHtml("bn", h1);
+  }
+
+  if (englishPath === VISA_ASSISTANCE_PATH) {
+    // Same sections, facts and dated snapshot as the English page —
+    // VISA_ASSISTANCE_COPY holds both languages.
+    return renderVisaAssistanceStaticHtml("bn", h1);
+  }
+
   if (englishPath === "/sitemap") {
     // The Bengali site directory: grouped hub links so the static twin works
     // as an actual index (and survives without JS), not just an intro + 6 hubs.
@@ -3997,9 +4464,66 @@ function buildBengaliBody(
     parts.push(
       bnLinkList("পড়ার জায়গা", [
         { label: "সব বাংলা ট্রাভেল ব্লগ", path: "/blog" },
-        { label: "এক্সপিরিয়েন্স ও টিকট", path: "/experiences" },
+        { label: "এক্সপিরিয়েন্স ও টিকিট হাব", path: "/experiences" },
+        { label: "ইউরোপ, যুক্তরাজ্য ও যুক্তরাষ্ট্রের আকর্ষণ পাস", path: "/experiences/europe" },
+        { label: "এশিয়া ও দুবাই আকর্ষণ পাস ও অ্যাক্টিভিটি", path: "/experiences/asia" },
         { label: "আমাদের সম্পর্কে", path: "/about" },
+        { label: "আমাদের পার্টনাররা", path: "/partners" },
+        { label: "ভিসা সহায়তা (eVisas)", path: "/visa-assistance" },
         { label: "যোগাযোগ", path: "/contact" },
+      ])
+    );
+    return `<article>${parts.join("")}</article>`;
+  }
+
+  if (group === "experiences") {
+    const klookBnActive = AFFILIATE_OFFER_REGISTRY.klook.status === "active";
+    if (id === "europe") {
+      parts.push(
+        bnSection(
+          "প্যারিস, লন্ডন, রোম, মিলান, ভেনিস ও নিউ ইয়র্কের নির্ধারিত সময়ের টিকিট",
+          `<p>ইউরোপ, যুক্তরাজ্য ও যুক্তরাষ্ট্রের জনপ্রিয় জাদুঘর, প্রাসাদ ও ভিউপয়েন্টে প্রবেশের জন্য প্রায়ই আগে থেকে নির্ধারিত সময়ের (timed-entry) টিকিট প্রয়োজন হয়। ঢাকা থেকে রওনা হওয়ার আগে <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.tiqets))}" target="_blank" rel="noopener noreferrer sponsored">Tiqets</a> ও <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.goCity))}" target="_blank" rel="noopener noreferrer sponsored">Go City</a>-তে আপনার পছন্দের তারিখ, অন্তর্ভুক্ত সুবিধা, মোট মূল্য ও বাতিলের শর্ত মিলিয়ে নিন। বড় ব্যাগ নিয়ে জাদুঘরে প্রবেশ নিষিদ্ধ থাকলে স্টেশনের কাছে <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.radicalStorage))}" target="_blank" rel="noopener noreferrer sponsored">Radical Storage</a>-এর শর্ত দেখে নিতে পারেন। যোগ্য পার্টনার বুকিংয়ে আপনার অতিরিক্ত খরচ ছাড়াই URAL কমিশন পেতে পারে।</p>`
+        ),
+        bnLinkList("শহরভিত্তিক গন্তব্য গাইড ও সম্পর্কিত পাতা", [
+          { label: "সব অঞ্চলের অ্যাক্টিভিটি ও আকর্ষণ হাব", path: "/experiences" },
+          { label: "এশিয়া ও দুবাই আকর্ষণ পাস ও অ্যাক্টিভিটি গাইড", path: "/experiences/asia" },
+          { label: "ইউরোপীয় আকর্ষণ ডিরেক্টরি (Tiqets)", path: "/attractions" },
+          { label: "লন্ডন ভ্রমণ পরিকল্পনা গাইড", path: "/destinations/london-guide" },
+          { label: "প্যারিস ভ্রমণ পরিকল্পনা গাইড", path: "/destinations/paris-guide" },
+          { label: "ইতালি (রোম, মিলান ও ভেনিস) ভ্রমণ গাইড", path: "/destinations/italy-guide" },
+          { label: "নিউ ইয়র্ক সিটি ভ্রমণ পরিকল্পনা গাইড", path: "/destinations/new-york-guide" },
+          { label: "ইউরোপ, UK ও USA দর্শনীয় স্থান ও পাস গাইড", path: "/blog/europe-uk-usa-sightseeing-skip-the-line-passes-bangladesh-guide" },
+        ])
+      );
+      return `<article>${parts.join("")}</article>`;
+    }
+    if (id === "asia") {
+      parts.push(
+        bnSection(
+          "দুবাই, আবুধাবি, ব্যাংকক, সিঙ্গাপুর ও কুয়ালালামপুরের অ্যাক্টিভিটি পরিকল্পনা",
+          `<p>দুবাইয়ের বুর্জ খলিফা ও ডেজার্ট সাফারি, আবুধাবি ডে-ট্রিপ, ব্যাংকক রিভার ক্রুজ, সিঙ্গাপুরের গার্ডেনস বাই দ্য বে ও সেন্তোসা এবং কুয়ালালামপুরের KLIA Ekspres বা গেন্টিং ভ্রমণের আগে${klookBnActive ? ` <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.klook))}" target="_blank" rel="noopener noreferrer sponsored">Klook</a> ও` : ""} <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.kkday))}" target="_blank" rel="noopener noreferrer sponsored">KKday</a>-তে তারিখ, পিকআপ সময়, কী অন্তর্ভুক্ত, চূড়ান্ত মূল্য ও বাতিলের নিয়ম যাচাই করুন। যোগ্য পার্টনার বুকিংয়ে আপনার অতিরিক্ত খরচ ছাড়াই URAL কমিশন পেতে পারে।</p>`
+        ),
+        bnLinkList("শহরভিত্তিক গন্তব্য গাইড ও সম্পর্কিত পাতা", [
+          { label: "সব অঞ্চলের অ্যাক্টিভিটি ও আকর্ষণ হাব", path: "/experiences" },
+          { label: "ইউরোপ, যুক্তরাজ্য ও যুক্তরাষ্ট্রের আকর্ষণ পাস গাইড", path: "/experiences/europe" },
+          { label: "দুবাই ভ্রমণ পরিকল্পনা গাইড", path: "/destinations/dubai-guide" },
+          { label: "থাইল্যান্ড ও ব্যাংকক ভ্রমণ গাইড", path: "/destinations/thailand-guide" },
+          { label: "সিঙ্গাপুর ভ্রমণ পরিকল্পনা গাইড", path: "/destinations/singapore-guide" },
+          { label: "মালয়েশিয়া পারিবারিক ভ্রমণ গাইড", path: "/destinations/malaysia-guide" },
+          { label: "দুবাই থেকে আবুধাবি শেখ জায়েদ মসজিদ ডে-ট্রিপ গাইড", path: "/blog/abu-dhabi-sheikh-zayed-mosque-day-trip-from-dubai-guide" },
+          { label: "ওমরাহ ও দুবাই ১০ দিনের মাল্টি-সিটি গাইড", path: "/blog/umrah-dubai-10-day-combo-trip-dhaka-multi-city-guide" },
+        ])
+      );
+      return `<article>${parts.join("")}</article>`;
+    }
+    parts.push(
+      bnLinkList("অঞ্চলভিত্তিক আকর্ষণ ও অ্যাক্টিভিটি গাইড", [
+        { label: "ইউরোপ, যুক্তরাজ্য ও যুক্তরাষ্ট্রের আকর্ষণ পাস গাইড", path: "/experiences/europe" },
+        { label: "এশিয়া ও দুবাই আকর্ষণ পাস ও অ্যাক্টিভিটি গাইড", path: "/experiences/asia" },
+        { label: "ইউরোপীয় আকর্ষণ ডিরেক্টরি (Tiqets)", path: "/attractions" },
+        { label: "দুবাই ভ্রমণ পরিকল্পনা গাইড", path: "/destinations/dubai-guide" },
+        { label: "সিঙ্গাপুর ভ্রমণ পরিকল্পনা গাইড", path: "/destinations/singapore-guide" },
+        { label: "সব বাংলা ট্রাভেল গাইড", path: "/blog" },
       ])
     );
     return `<article>${parts.join("")}</article>`;
@@ -4091,6 +4615,10 @@ function buildBengaliBody(
 function bengaliStaticCopy(
   englishPath: string
 ): { title: string; description: string; h1: string } | null {
+  if (englishPath === "/bangladesh") {
+    const hub = getDepartureHub("bangladesh");
+    return hub ? { title: hub.copy.bn.title, description: hub.copy.bn.description, h1: hub.copy.bn.h1 } : null;
+  }
   const copy = BENGALI_SEO_COPY[englishPath];
   if (!copy) return null;
   return {
@@ -4194,11 +4722,21 @@ function buildBengaliRoutes(enRoutes: PrerenderRoute[]): PrerenderRoute[] {
 
     const extraGraphNodes: Record<string, unknown>[] = [];
     const segments = englishPath.split("/").filter(Boolean);
-    if (segments[0] === "blog" && segments[1]) {
+    if (englishPath === "/") {
+      const faq = stripContext(generateFAQSchema(getHomeFaqs("bn")));
+      faq["@id"] = `${canonicalUrl}#faq`;
+      faq["mainEntityOfPage"] = { "@id": `${canonicalUrl}#webpage` };
+      extraGraphNodes.push(faq);
+    } else if (englishPath === "/bangladesh") {
+      const hub = getDepartureHub("bangladesh");
+      if (!hub) throw new Error("Bangladesh departure hub record is missing");
+      extraGraphNodes.push(departureHubCollectionSchema(hub, "bn"));
+    } else if (segments[0] === "blog" && segments[1]) {
       const localizedPost = getLocalizedBlogs("bn").find(
         (item) => item.slug === segments[1]
       );
       const sourcePost = BLOG_DATA.find((item) => item.slug === segments[1]);
+        const bnArticleSection = localizedPost?.category || "Bangladesh Outbound Travel Guides";
       extraGraphNodes.push(
         articleSchema({
           url: canonicalUrl,
@@ -4208,7 +4746,13 @@ function buildBengaliRoutes(enRoutes: PrerenderRoute[]): PrerenderRoute[] {
           datePublished: sourcePost?.date,
           dateModified: sourcePost?.updatedAt || sourcePost?.date,
           authorRaw: sourcePost?.author,
-          articleSection: localizedPost?.category,
+          articleSection: bnArticleSection,
+          imageCaption: generateBlogCoverAltText({
+            title: copy.h1,
+            category: bnArticleSection,
+            slug: segments[1],
+            lang: "bn",
+          }),
           inLanguage: "bn-BD",
         })
       );
@@ -4407,10 +4951,10 @@ function buildBengaliRoutes(enRoutes: PrerenderRoute[]): PrerenderRoute[] {
           inLanguage: "bn-BD",
           includeNumberOfItems: false,
           items: sortBlogsNewestFirst(getLocalizedBlogs("bn"), BLOG_DATA).map((p) => ({
-            name: p.title,
-            url: siteUrl(`/blog/${p.slug}`, "bn"),
-            description: p.summary,
-          })),
+              name: p.title,
+              url: siteUrl(`/blog/${p.slug}`, "bn"),
+              description: p.summary,
+            })),
         })
       );
     } else if (englishPath === "/tools") {
@@ -4443,6 +4987,27 @@ function buildBengaliRoutes(enRoutes: PrerenderRoute[]): PrerenderRoute[] {
         bnContactFaq["inLanguage"] = "bn-BD";
         extraGraphNodes.push(bnContactFaq);
       }
+    } else if (englishPath === GLOSSARY_PATH) {
+      extraGraphNodes.push(glossarySchema("bn", canonicalUrl));
+    } else if (englishPath === OFFICIAL_RESOURCES_PATH) {
+      extraGraphNodes.push(
+        collectionPageSchema({
+          url: canonicalUrl,
+          name: OFFICIAL_RESOURCES_COPY.bn.h1,
+          description: OFFICIAL_RESOURCES_COPY.bn.seoDescription,
+          items: officialResourcesItems("bn"),
+          inLanguage: "bn-BD",
+        })
+      );
+    } else if (englishPath === "/about") {
+      extraGraphNodes.push(
+        aboutPageSchema({
+          url: canonicalUrl,
+          name: ABOUT_COPY.bn.h1,
+          description: ABOUT_COPY.bn.intro,
+          inLanguage: "bn-BD",
+        })
+      );
     } else if (englishPath === "/privacy") {
       extraGraphNodes.push(
         webPageSchema({
@@ -4663,15 +5228,11 @@ ${routesToRender
     const hub = isHub(englishPath);
     const changefreq = hub ? "weekly" : "monthly";
     const priority = englishPath === "/" ? "1.0" : hub ? "0.9" : "0.7";
-    // Reciprocal hreflang annotations, emitted only when the twin page exists.
-    // The three values are derived from the pair, so both members of a pair
-    // publish byte-identical annotations (a one-sided cluster is invalid).
-    const alternates =
-      r.enUrl && r.bnUrl
-        ? `\n    <xhtml:link rel="alternate" hreflang="en-bd" href="${escapeXml(r.enUrl)}" />` +
-          `\n    <xhtml:link rel="alternate" hreflang="bn-bd" href="${escapeXml(r.bnUrl)}" />` +
-          `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(r.enUrl)}" />`
-        : "";
+    // Sitemap annotations come from the same scoped policy as the saved head
+    // and the mounted client, so a route can never publish a one-sided pair.
+    const alternates = getPageAlternates(r.routePath, Boolean(r.bnUrl))
+      .map((a) => `\n    <xhtml:link rel="alternate" hreflang="${escapeXml(a.hreflang)}" href="${escapeXml(a.href)}" />`)
+      .join("");
     return `  <url>
     <loc>${escapeXml(r.canonicalUrl)}</loc>
     <lastmod>${escapeXml(lastmod)}</lastmod>
@@ -4717,11 +5278,24 @@ function generateSitemaps(routes: PrerenderRoute[]) {
  * breaks the build or blocks deployment; IndexNow is a notification channel,
  * not a prerequisite for going live.
  *
+ * OPT-IN, OFF BY DEFAULT — because it used to run on *every* build. That meant
+ * every pull-request and preview build announced unmerged URLs to four search
+ * engines, and every local/CI build made an outbound request it could not
+ * complete (in restricted CI it only ever logged "fetch failed"). A notification
+ * channel belongs to a production deploy, so it now runs only when the build is
+ * explicitly allowed to: `INDEXNOW_SUBMIT=1` in the production environment.
+ *
  * The key file `public/uralindexnow2026bangladesh83pages.txt` holds the opaque
  * credential. Its contents MUST equal the `key` value sent to the API — never
  * rename the file or "fix" the number in it (it is not a page count).
  */
 async function submitIndexNow(urls: string[]): Promise<void> {
+  if (process.env.INDEXNOW_SUBMIT !== "1") {
+    console.log(
+      "[IndexNow] skipped — set INDEXNOW_SUBMIT=1 to notify Bing, Yandex, Seznam and Naver (production deploys only)."
+    );
+    return;
+  }
   const keyFile = path.join(PUBLIC_DIR, "uralindexnow2026bangladesh83pages.txt");
   let key: string;
   try {
@@ -4761,11 +5335,10 @@ async function submitIndexNow(urls: string[]): Promise<void> {
 }
 
 function renderRssXml(posts: typeof BLOG_DATA): string {
+  const scheduledSlugs = new Set(SCHEDULED_BLOG_DIRECTORY.map((post) => post.slug));
   const rssItems = posts.map((post) => {
     const postUrl = `${BASE_URL}/blog/${post.slug}`;
-    // toIsoDate already returns a full ISO-8601 timestamp. toUTCString yields
-    // the RFC 1123 form expected by feed readers.
-    const pubDate = new Date(toIsoDate(post.date)).toUTCString();
+    const pubDate = rssPublicationDate(post.date, scheduledSlugs.has(post.slug));
     return `    <item>
       <title>${escapeXml(post.title)}</title>
       <link>${escapeXml(postUrl)}</link>
@@ -4853,6 +5426,33 @@ function getBlogBodyChunkPath(): string | null {
 }
 
 /**
+ * Blog SEO copy, cover-alt, snippet, cover-image, and structured-data helpers
+ * live in the lazy `blog-meta` chunk so non-blog routes never download them.
+ * Preload on EN/BN blog routes so cold loads start the fetch during HTML parse.
+ */
+function getBlogMetaChunkPath(): string | null {
+  try {
+    const manifestPath = path.join(DIST_DIR, ".vite", "manifest.json");
+    if (!fs.existsSync(manifestPath)) return null;
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8")) as Record<
+      string,
+      { file?: string }
+    >;
+    for (const [key, entry] of Object.entries(manifest)) {
+      if (
+        entry.file &&
+        (key.includes("utils/blogRouteMeta") || /^assets\/blog-meta-[^/]+\.js$/.test(entry.file))
+      ) {
+        return `/${entry.file}`;
+      }
+    }
+  } catch (err) {
+    console.warn("  ! could not read the build manifest for the blog-meta preload:", err);
+  }
+  return null;
+}
+
+/**
  * Attraction data chunk path — preloaded on /attractions routes so the
  * Tiqets data starts downloading during HTML parse instead of waiting for
  * React.lazy to discover it on click.
@@ -4906,6 +5506,11 @@ function prerenderDistHtmlFiles(routes: PrerenderRoute[]) {
     console.log(`  preloading blog body chunk on blog routes: ${blogBodyChunk}`);
   }
   let blogPreloadCount = 0;
+  const blogMetaChunk = getBlogMetaChunkPath();
+  if (blogMetaChunk) {
+    console.log(`  preloading blog metadata chunk on blog routes: ${blogMetaChunk}`);
+  }
+  let blogMetaPreloadCount = 0;
   const attractionDataChunk = getAttractionDataChunkPath();
   if (attractionDataChunk) {
     console.log(`  preloading attraction data chunk on /attractions routes: ${attractionDataChunk}`);
@@ -4924,7 +5529,7 @@ function prerenderDistHtmlFiles(routes: PrerenderRoute[]) {
           name: r.title,
           description: r.description,
           imageUrl: r.imageUrl,
-          inLanguage: r.locale === "bn" ? "bn-BD" : "en-BD",
+          inLanguage: r.inLanguage ?? (r.locale === "bn" ? "bn-BD" : "en-BD"),
           hasBreadcrumb: r.breadcrumbs.length > 0,
         })
       );
@@ -4955,14 +5560,23 @@ function prerenderDistHtmlFiles(routes: PrerenderRoute[]) {
           ? `    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-400-v1.woff2" crossorigin />\n    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-600-v1.woff2" crossorigin />\n    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-700-v1.woff2" crossorigin />\n`
           : `    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-400-v1.woff2" crossorigin />\n    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-600-v1.woff2" crossorigin />\n`;
 
-    // Reciprocal hreflang cluster: identical on both members of a locale pair
-    // (en-bd/x-default → the English URL, bn-bd → the Bengali URL). The bn-bd
-    // tag is dropped entirely when no Bengali twin was generated, because a
-    // return tag pointing at a 404 is worse than no tag at all.
+    // One scoped locale policy drives every head tag. The client reads the
+    // same helpers in useSeoMeta, so a route change cannot leave a stale
+    // en-bd/bn pair behind on a page that never had a Bengali twin.
     const englishUrl = r.enUrl || r.canonicalUrl;
-    const bengaliUrl = r.bnUrl || null;
-    const localeTag = r.locale === "bn" ? "bn-BD" : "en-BD";
-    const localeOgp = r.locale === "bn" ? "bn_BD" : "en_BD";
+    const profile = getPageLocaleProfile(r.routePath, r.locale === "bn" ? "bn" : "en");
+    const alternates = getPageAlternates(r.routePath, Boolean(r.bnUrl));
+    const englishAlternate = alternates.find((a) => a.hreflang !== "x-default")!;
+    const bengaliAlternate = alternates.find((a) => a.hreflang.startsWith("bn"));
+    const bengaliUrl = bengaliAlternate?.href ?? null;
+    const bnHreflang = bengaliAlternate?.hreflang ?? null;
+    const localeTag = profile.languageTag;
+    const localeOgp = profile.ogLocale;
+    // The alternate locale names the other member of the pair, so its value
+    // must match that page's own og:locale, not the current page's.
+    const counterpartOg = r.locale === "bn"
+      ? getPageLocaleProfile(r.routePath, "en").ogLocale
+      : "bn_BD";
 
     let pageHtml = templateHtml
       .replace(/<html lang="[^"]*">/, `<html lang="${localeTag}">`)
@@ -4991,17 +5605,17 @@ function prerenderDistHtmlFiles(routes: PrerenderRoute[]) {
       // all 83 pages would declare the homepage as their alternate, which
       // Search Console reports as "no return tag" and ignores wholesale.
       .replace(
-        /<link rel="alternate" hreflang="en-bd" href="[^"]*" \/>/,
-        `<link rel="alternate" hreflang="en-bd" href="${escapeHtml(englishUrl)}" />`
+        /<link rel="alternate" hreflang="en" href="[^"]*" \/>/,
+        `<link rel="alternate" hreflang="${escapeHtml(profile.englishHreflang)}" href="${escapeHtml(englishAlternate.href)}" />`
       )
       .replace(
         /<link rel="alternate" hreflang="x-default" href="[^"]*" \/>/,
         `<link rel="alternate" hreflang="x-default" href="${escapeHtml(englishUrl)}" />`
       )
       .replace(
-        /\n?\s*<link rel="alternate" hreflang="bn-bd" href="[^"]*" \/>/,
+        /\n?\s*<link rel="alternate" hreflang="bn" href="[^"]*" \/>/,
         bengaliUrl
-          ? `\n    <link rel="alternate" hreflang="bn-bd" href="${escapeHtml(bengaliUrl)}" />`
+          ? `\n    <link rel="alternate" hreflang="${escapeHtml(bnHreflang ?? "bn")}" href="${escapeHtml(bengaliUrl ?? englishUrl)}" />`
           : ""
       )
       .replace(
@@ -5010,7 +5624,7 @@ function prerenderDistHtmlFiles(routes: PrerenderRoute[]) {
       )
       .replace(
         /<meta property="og:locale:alternate" content="[^"]*" \/>/,
-        `<meta property="og:locale:alternate" content="${r.locale === "bn" ? "en_BD" : "bn_BD"}" />`
+        bengaliUrl ? `<meta property="og:locale:alternate" content="${escapeHtml(counterpartOg)}" />` : ""
       )
       .replace(
         /<meta property="og:url" content="[^"]*" \/>/,
@@ -5101,6 +5715,20 @@ function prerenderDistHtmlFiles(routes: PrerenderRoute[]) {
       blogPreloadCount++;
     }
 
+    // Preload lazy blog metadata (SEO copy, cover-alt, snippets, structured data)
+    // on both English and Bengali blog routes; kept out of all non-blog pages.
+    if (
+      blogMetaChunk &&
+      /(^|\/)blog(\/|$)/.test(r.routePath) &&
+      pageHtml.includes("</head>")
+    ) {
+      pageHtml = pageHtml.replace(
+        "</head>",
+        `  <link rel="modulepreload" crossorigin href="${blogMetaChunk}" />\n  </head>`
+      );
+      blogMetaPreloadCount++;
+    }
+
     // Preload attraction data chunk on /attractions routes so Tiqets entries
     // start downloading during HTML parse instead of waiting for React.lazy.
     if (
@@ -5142,8 +5770,26 @@ function staticAffiliateDisclosure(isBn: boolean): string {
       );
     }
 
+    const navigationLocale = r.locale === "bn" ? "bn" : "en";
+    const staticNavigation = renderToStaticMarkup(React.createElement(StaticSiteNavigation, {
+      model: buildNavigation(NAVIGATION_RECORDS, navigationLocale), lang: navigationLocale, currentPath: r.routePath,
+    }));
+    if (!pageHtml.includes('<div id="root">')) throw new Error(`Missing root shell: ${r.routePath}`);
+    pageHtml = pageHtml.replace('<div id="root">', `<div id="root">${staticNavigation}`);
+
     if (r.routePath === "/") {
+      pageHtml = localizeHomeHero(pageHtml, "en");
+      const guideNavMarker = "<!-- HOME_GUIDE_NAVIGATION -->";
+      if (!pageHtml.includes(guideNavMarker)) throw new Error("The source homepage is missing the guide navigation marker.");
+      pageHtml = pageHtml.replace(guideNavMarker, renderToStaticMarkup(React.createElement(HomeGuideNavigation, { lang: "en" })));
       pageHtml = injectScheduledBlogDirectory(pageHtml);
+      const cardMarker = "<!-- HOME_EDITORIAL_CARDS -->";
+      if (!pageHtml.includes(cardMarker)) throw new Error("Missing homepage editorial-card marker");
+      pageHtml = pageHtml.replace(cardMarker, renderToStaticMarkup(React.createElement(HomeEditorialCardsSection, { lang: "en" })));
+      const evisaHomeMarker = "<!-- HOME_EVISAS -->";
+      if (!pageHtml.includes(evisaHomeMarker)) throw new Error("The source homepage is missing the eVisas marker.");
+      const evisaHomeHtml = renderToStaticMarkup(React.createElement(EvisaHomeSection, { lang: "en" }));
+      pageHtml = pageHtml.replace(evisaHomeMarker, evisaHomeHtml);
       pageHtml = injectHomeFaq(pageHtml);
       // The home is the one route skipped by the shell replacement above, so it
       // needs the disclosure injected explicitly - it hosts the hotel search
@@ -5178,10 +5824,13 @@ function staticAffiliateDisclosure(isBn: boolean): string {
   if (blogBodyChunk) {
     console.log(`  modulepreload added to ${blogPreloadCount} blog pages`);
   }
+  if (blogMetaChunk) {
+    console.log(`  blog-meta modulepreload added to ${blogMetaPreloadCount} blog pages`);
+  }
   if (attractionDataChunk) {
     console.log(`  attraction-data modulepreload added to ${attractionDataPreloadCount} pages`);
   }
-  if (contentDataChunk || blogBodyChunk || attractionDataChunk) {
+  if (contentDataChunk || blogBodyChunk || blogMetaChunk || attractionDataChunk) {
     // Read once, then drop it: the manifest is a build-time artifact and nothing
     // in the deployed site or the verify pass needs it.
     try {
@@ -5237,7 +5886,7 @@ function searchKindForPath(routePath: string): SiteSearchKind {
   if (pathOnly.startsWith("/blog/")) return "article";
   if (pathOnly.startsWith("/tools/")) return "tool";
   if (pathOnly === "/tools") return "hub";
-  if (["/", "/umrah", "/banking", "/experiences", "/attractions"].includes(pathOnly)) return "hub";
+  if (["/", "/bangladesh", "/uk", "/umrah", "/banking", "/experiences", "/experiences/europe", "/experiences/asia", "/attractions"].includes(pathOnly)) return "hub";
   return "other";
 }
 
@@ -5250,13 +5899,13 @@ function generateSiteSearchIndex(enRoutes: PrerenderRoute[], bnRoutes: Prerender
     const bn = bnByEnglishPath.get(englishPath);
     const aliases = SITE_SEARCH_ALIASES[englishPath];
     const bnPath = bn?.routePath;
+    // Titles and descriptions already travel as their own fields and are
+    // added to the corpus by prepareSiteSearchIndex; do not transmit twice.
     const searchText = [
-      en.title,
-      en.description,
       stripHtmlForSearch(en.bodyHtml),
       ...(aliases?.en ?? []),
       ...(aliases?.bn ?? []),
-      ...(bn ? [bn.title, bn.description, stripHtmlForSearch(bn.bodyHtml)] : []),
+      ...(bn ? [stripHtmlForSearch(bn.bodyHtml)] : []),
     ].filter(Boolean).join(" ");
     return {
       id: englishPath,
@@ -5363,7 +6012,9 @@ async function main() {
   warnIfContentDateStale();
   generateSitemaps(routes);
   // Notify IndexNow (Bing, Yandex, Seznam, Naver) about all canonical URLs so
-  // they recrawl promptly after every deploy. Best-effort — never blocks deploy.
+  // they recrawl promptly after a *production* deploy. Skipped unless
+  // INDEXNOW_SUBMIT=1, so pull-request and preview builds stay silent. The
+  // function itself is best-effort and never blocks a deploy.
   await submitIndexNow(routes.map((r) => r.canonicalUrl));
   generateRssXml();
   prerenderDistHtmlFiles(routes);

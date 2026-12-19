@@ -28,7 +28,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
   const { TravelEssentials, TravelpayoutsCustomWidget, TravelpayoutsEmbed, TravelpayoutsWidgetSkeleton, areTpScriptsReady, getCountryCityName, getCountryCityWithIata, getCountryIata, getCountryVisaId, getLocalizedRouteHref, isBn, isLanding, lang, localizedBlogs, localizedHotels = [], navigateTo, openPriceAlert, parameterId, section, setAreTpScriptsReady, triggerAffiliateToast } = context;
   const DESTINATIONS_DATA = context.localizedDestinations ?? EN_DESTINATIONS_DATA;
 
-  if (!isLanding && ["nepal-guide", "thailand-guide", "malaysia-guide", "singapore-guide", "maldives-guide", "dubai-guide", "london-guide", "italy-guide", "paris-guide", "new-york-guide"].includes(parameterId)) {
+  if (!isLanding && ["nepal-guide", "thailand-guide", "malaysia-guide", "singapore-guide", "maldives-guide", "dubai-guide", "london-guide", "italy-guide", "paris-guide", "new-york-guide", "kashmir-guide", "japan-guide", "china-guide"].includes(parameterId)) {
     const destinationGuide = DESTINATIONS_DATA.find((destination: any) => destination.id === parameterId);
     if (destinationGuide) {
       return (
@@ -73,7 +73,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
         </header>
 
         <section aria-label={isBn ? "গন্তব্য গাইডের তালিকা" : "Destination guide directory"}>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {DESTINATIONS_DATA.map((guide: any, index: number) => {
               const image = DESTINATION_HERO_IMAGES[guide.id];
               if (!image) return null;

@@ -1,5 +1,17 @@
 import React, { useState, useEffect, useRef } from "react";
+const BangladeshHubView = React.lazy(() => import("./components/BangladeshHubView"));
+const UkHubView = React.lazy(() => import("./components/UkHubView"));
 import { initGlobalClickTracking } from "./utils/analytics";
+import {
+  CONSENT_OPEN_EVENT,
+  applyConsentState,
+  openConsentPreferences,
+  hasConsent,
+  readConsentState,
+  readOptionalStorage,
+  subscribeConsent,
+  writeOptionalStorage,
+} from "./utils/consent";
 import {
   Globe,
   Plane,
@@ -26,6 +38,7 @@ import {
   BarChart3,
   Calculator,
   ShieldCheck,
+  Landmark,
   MessageSquare,
   Ticket,
   CreditCard,
@@ -37,7 +50,10 @@ import {
   Wifi,
   Zap,
   Lightbulb,
-  AlertTriangle
+  AlertTriangle,
+  Info,
+  HandCoins,
+  Stamp
 } from "lucide-react";
 
 // Types
@@ -45,34 +61,49 @@ import { FlightRoute, HotelGuide, VisaGuide, DestinationGuide, TripCostData, Blo
 
 // Database Constants
 import { BLOG_SLUGS } from "./data/blogIndex";
-import { getBlogCoverImage } from "./utils/blogCoverImages";
-import { getBlogAeoSnippet50Words } from "./utils/blogSnippets";
+import {
+  ENGLISH_FEATURED_GROWTH_TOPICS,
+  HOME_FEATURED_BLOG_META,
+} from "./data/homeFeaturedBlogMeta";
 import type { BankingFaq } from "./data/bankingHubFaqs";
-import { HOME_FAQS, HOME_FAQ_HEADING } from "./data/homeFaqs";
+import { getHomeFaqs, getHomeFaqHeading } from "./data/homeFaqs";
+import { getHomePositioning } from "./data/homePositioning";
+import { getDepartureHub } from "./data/departureHubs";
+import { departureHubCollectionSchema } from "./utils/departureHubSchema";
 
 // Subcomponents
 import { TravelIntelligence } from "./components/AeoInspector";
 import { AscentMark } from "./components/AscentMark";
+import { RouteErrorBoundary } from "./components/RouteErrorBoundary";
+import { focusSitewideSignup } from "./utils/signupCta";
+import { SiteHeader } from "./components/SiteHeader";
+import { HomeGuideNavigation } from "./components/HomeGuideNavigation";
+import { NAVIGATION_RECORDS } from "./data/navigation";
+import { buildNavigation, navigationHref, navigationLocationPath, restoreNavigationFragment, selectNavigationSearchOpener } from "./utils/navigation";
 import {
-  KiwitaxiTransferWidget,
-  WelcomePickupsWidget,
-  AiraloEsimWidget,
-  KlookActivitiesWidget,
-  QeeqCarRentalWidget,
-  PartnerLinkButton,
-  RadicalStorageContextualCallout,
-  MultiPartnerBlogCallout,
-  TravelpayoutsReferralCallout,
   AFFILIATE_LINKS,
   KKDAY_PROMO,
   isPromoActive,
   resolvePartnerUrl,
   sanitizeExpiredPromoText,
 } from "./components/AffiliatePartners";
+// Keep the partner module and deferred cookie dialog outside the guarded homepage entry graph.
+const EvisaHomeSection = React.lazy(() =>
+  import("./components/EvisaPanels").then((m) => ({ default: m.EvisaHomeSection }))
+);
+// Below the fold, like the eVisa block: keep the card copy and photography out
+// of the guarded homepage entry chunk.
+const HomeEditorialCardsSection = React.lazy(() =>
+  import("./components/HomeEditorialCardsSection").then((m) => ({
+    default: m.HomeEditorialCardsSection,
+  }))
+);
+const ConsentBanner = React.lazy(() => import("./components/ConsentBanner"));
 import {
   useSeoMeta,
   generateFAQSchema,
   HAJJ_UMRAH_FAQS,
+  UK_UMRAH_FAQS,
   buildFaqSchema,
   getFaqSchemaForPage,
   getPreDepartureFaqSchema,
@@ -85,10 +116,19 @@ import {
 } from "./hooks/useSeoMeta";
 import { Language, translations } from "./translations";
 import type * as BengaliContentModule from "./data/bengaliContent";
-import { WhatsAppSupport, TopBarWhatsApp } from "./components/WhatsAppSupport";
-import { LanguageSwitcher } from "./components/LanguageSwitcher";
-import { KKdayPromoBanner } from "./components/KKdayPromoBanner";
-import { getBengaliSeoCopy, getSeoCopy } from "./utils/seoCopy";
+import { WhatsAppSupport } from "./components/WhatsAppSupport";
+import { OFFICIAL_RESOURCES_META, OFFICIAL_RESOURCES_PATH } from "./utils/officialResourcesMeta";
+import { GLOSSARY_META, GLOSSARY_PATH } from "./utils/glossaryMeta";
+import { PARTNERS_META, PARTNERS_PATH } from "./utils/partnersMeta";
+import {
+  VISA_ASSISTANCE_META,
+  VISA_ASSISTANCE_PATH,
+} from "./utils/visaAssistanceMeta";
+import {
+  getCoreBengaliSeoCopy as getBengaliSeoCopy,
+  getCoreSeoCopy as getSeoCopy,
+} from "./utils/coreSeoCopy";
+import type * as BlogRouteMetaModule from "./utils/blogRouteMeta";
 import {
   isToolSlug,
   toolPathForTab,
@@ -102,12 +142,10 @@ import {
   siteUrl,
   SITE_ORIGIN,
 } from "./utils/localeRoutes";
+import { getPageLocaleProfile } from "./utils/pageLocale";
 import { AirHelpWidget } from "./components/AirHelpWidget";
 import { TiqetsEmbedWidget } from "./components/TiqetsEmbedWidget";
-import { ConsentBanner } from "./components/ConsentBanner";
-import { generateBlogCoverAltText } from "./utils/imageAssets";
 import { ResponsiveImage } from "./components/ResponsiveImage";
-import { getRelatedBlogPosts } from "./utils/blogLinks";
 import {
   faqPageNodeSchema,
   howToSchema,
@@ -116,51 +154,8 @@ import {
   URAL_WIKIDATA_ENTITY_URL,
 } from "./utils/schema";
 import { getAuthorProfile } from "./data/authorProfiles";
-import {
-  getVisibleBlogFaqSection,
-  getVisibleBlogHowTos,
-} from "./utils/blogStructuredData";
 
 const BRAND_TAGLINE = "A Travel Intelligence Ecosystem";
-
-const ENGLISH_FEATURED_GROWTH_TOPICS = [
-  {
-    id: "trend-umrah-hajj",
-    category: "Religious Travel · 12 min",
-    searchQuery: "“DIY Umrah cost & Nusuk guide Bangladesh”",
-    title: "DIY Umrah from Bangladesh: Visa Routes, Nusuk Steps & Budget Checks",
-    excerpt:
-      "Conditional Umrah visa routes, application-to-permit steps and the limits of the historical budget. Use your own quotes for current totals; Hajj is a separate process.",
-    slug: "umrah-hajj-guide-bangladesh-nusuk-bdt-cost",
-  },
-  {
-    id: "trend-endorsement",
-    category: "Banking & FX · 7 min",
-    searchQuery: "“How to get dual-currency card endorsement”",
-    title: "How to Get Dual-Currency Card Endorsement (2026 Passport Dollar Quota Guide)",
-    excerpt:
-      "Step-by-step guide to the $18,000 annual passport endorsement quota (Bangladesh Bank FEPD-1 Circular No. 33), endorsement and card activation, the $300 online-payment rule, and RFCD vs. travel-quota cards.",
-    slug: "dual-currency-card-endorsement-bangladesh",
-  },
-  {
-    id: "trend-family-budget",
-    category: "Family & Budget · 7 min",
-    searchQuery: "“Top budget-friendly family destinations from Dhaka”",
-    title: "Top 6 Budget-Friendly Family Destinations from Dhaka (Ranked by 5-Day BDT Cost)",
-    excerpt:
-      "Compare Nepal (from ৳42k), Malaysia (from ৳68k), Thailand, Maldives Local Islands, Singapore, and Dubai by total family BDT cost, visa speed, and Halal dining.",
-    slug: "top-budget-family-destinations-from-dhaka",
-  },
-  {
-    id: "trend-dac-immigration",
-    category: "Outbound Rules · 6 min",
-    searchQuery: "“Dhaka airport immigration documents checklist”",
-    title: "Dhaka Airport (DAC) Outbound Immigration Checklist: NOC, GO & First-Time Rules",
-    excerpt:
-      "Exact document folder checklist to clear Hazrat Shahjalal Airport emigration in under 2 minutes for job holders (NOC), govt staff (GO), business owners, and fresh passports.",
-    slug: "dhaka-airport-outbound-immigration-checklist-noc-go",
-  },
-];
 
 // Non-critical route & modal components loaded on demand to reduce initial JS parse/compile cost
 const FlightsRouteView = React.lazy(() => import("./routes/FlightsRouteView"));
@@ -175,6 +170,10 @@ const ContactRouteView = React.lazy(() => import("./routes/ContactRouteView"));
 const AboutRouteView = React.lazy(() => import("./routes/AboutRouteView"));
 const NotFoundRouteView = React.lazy(() => import("./routes/NotFoundRouteView"));
 const VisaFreeCountriesRouteView = React.lazy(() => import("./routes/VisaFreeCountriesRouteView"));
+const OfficialResourcesPage = React.lazy(() => import("./components/OfficialResourcesPage"));
+const GlossaryPage = React.lazy(() => import("./components/GlossaryPage"));
+const PartnersPage = React.lazy(() => import("./components/PartnersPage"));
+const VisaAssistancePage = React.lazy(() => import("./components/VisaAssistancePage"));
 const GlobalSiteSearch = React.lazy(() =>
   import("./components/GlobalSiteSearch").then((module) => ({ default: module.GlobalSiteSearch }))
 );
@@ -184,6 +183,9 @@ const TopBarSiteSearch = React.lazy(() =>
 
 const UmrahLandingPage = React.lazy(() =>
   import("./components/UmrahLandingPage").then((m) => ({ default: m.UmrahLandingPage }))
+);
+const UkUmrahLandingPage = React.lazy(() =>
+  import("./components/UkUmrahLandingPage").then((m) => ({ default: m.UkUmrahLandingPage }))
 );
 const BankingHubLandingPage = React.lazy(() =>
   import("./components/BankingHubLandingPage").then((m) => ({ default: m.BankingHubLandingPage }))
@@ -353,25 +355,14 @@ export function TravelpayoutsWidgetSkeleton({
       onFocus={onInteract}
       className="w-full overflow-hidden rounded-xl bg-white shadow-sm border border-slate-200/90 text-slate-900 select-none"
     >
-      {/* 1. Popular Routes Bar Skeleton */}
-      <div className="bg-slate-50 border-b border-slate-200/80 px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <div className="h-3.5 w-20 rounded bg-slate-200 animate-pulse mr-1" />
-          {[1, 2, 3, 4, 5].map((pill) => (
-            <div
-              key={pill}
-              className="h-7 w-28 rounded-lg bg-slate-200/90 animate-pulse"
-            />
-          ))}
-        </div>
-        <div className="flex items-center gap-2 text-[11px] font-mono text-slate-600">
-          <span className="w-2 h-2 rounded-full bg-[#07C369]" />
-          <span>
-            {isBn
-              ? "লাইভ এয়ারলাইন ভাড়া লোড হচ্ছে..."
-              : "Initializing Travelpayouts live fares..."}
-          </span>
-        </div>
+      {/* 1. Status bar — the popular-route chips row was removed from the widget. */}
+      <div className="bg-slate-50 border-b border-slate-200/80 px-3 sm:px-5 py-2.5 flex items-center justify-end gap-2 text-[11px] font-mono text-slate-600">
+        <span className="w-2 h-2 rounded-full bg-[#07C369]" />
+        <span>
+          {isBn
+            ? "লাইভ এয়ারলাইন ভাড়া লোড হচ্ছে..."
+            : "Initializing Travelpayouts live fares..."}
+        </span>
       </div>
 
       {/* 2. Main Interactive Search Form Skeleton */}
@@ -498,9 +489,11 @@ const klDestImg = "/assets/images/kl_destination_1781544164707-1200.webp";
 const dubaiDestImg = "/assets/images/dubai_destination_1781544180311-1200.webp";
 const singaporeDestImg = "/assets/images/singapore_destination_1790387270177-1200.webp";
 const maldivesDestImg = "/assets/images/maldives_destination_1790387286896-1200.webp";
+const japanDestImg = "/assets/images/destination_japan_fuji-1200.webp";
+const chinaDestImg = "/assets/images/hotel_guide_guest_room_20261101-1200.webp";
 const blogHeroBannerImg = "/assets/images/blog_editorial_hero_banner_1790429994056-1200.webp";
 const umrahMakkahImg = "/assets/images/umrah_makkah_haram_guide_1790430007679-1200.webp";
-type SectionType = "home" | "flights" | "hotels" | "visa" | "visaFree" | "destinations" | "experiences" | "attractions" | "umrah" | "banking" | "kkdayHotels" | "costs" | "tools" | "blog" | "contact" | "sitemap" | "preDeparture" | "privacy" | "about" | "notFound";
+type SectionType = "uk" | "ukUmrah" | "bangladesh" | "home" | "flights" | "hotels" | "visa" | "visaFree" | "destinations" | "experiences" | "attractions" | "umrah" | "banking" | "kkdayHotels" | "costs" | "tools" | "blog" | "contact" | "sitemap" | "preDeparture" | "resources" | "glossary" | "privacy" | "about" | "partners" | "visaAssistance" | "notFound";
 
 function getCountryIata(country: string): string {
   const c = country.toLowerCase();
@@ -576,15 +569,18 @@ function getCountryDestId(country: string): string {
   if (c === "uae") return "dubai-guide";
   if (c === "singapore") return "singapore-guide";
   if (c === "maldives") return "maldives-guide";
+  if (c === "pakistan" || c === "azad kashmir" || c === "kashmir") return "kashmir-guide";
   return "nepal-guide";
 }
 
 function AuthorBioCard({
   authorRaw,
   isBengali,
+  isUkAudience = false,
 }: {
   authorRaw?: string;
   isBengali: boolean;
+  isUkAudience?: boolean;
 }) {
   const profile = getAuthorProfile(authorRaw);
   if (!profile) return null;
@@ -603,7 +599,7 @@ function AuthorBioCard({
             {isBengali ? "লেখক সম্পর্কে" : "About the author"}
           </h2>
           <p className="text-sm leading-7 text-slate-700">
-            {isBengali ? profile.bioBn : profile.bioEn}
+            {isBengali ? profile.bioBn : isUkAudience ? profile.bioEnUk : profile.bioEn}
           </p>
           {profile.creativeWorks.length > 0 && (
             <div className="pt-1">
@@ -667,7 +663,7 @@ const readSavedSubscriptionInterests = (): SubscriptionInterest[] => {
 
   try {
     const storedInterests: unknown = JSON.parse(
-      window.localStorage.getItem("ural_subscription_interests") || "[]",
+      readOptionalStorage("ural_subscription_interests") || "[]",
     );
     return Array.isArray(storedInterests)
       ? SUBSCRIPTION_INTERESTS.filter((interest) => storedInterests.includes(interest))
@@ -749,7 +745,7 @@ export default function App() {
   // Simulated Browser Routing State
   const [currentPath, setCurrentPath] = useState<string>(() => {
     if (typeof window !== "undefined") {
-      return window.location.pathname + window.location.search;
+      return navigationLocationPath(window.location);
     }
     return "/";
   });
@@ -757,7 +753,7 @@ export default function App() {
   useEffect(() => {
     const cleanupClickTracking = initGlobalClickTracking();
     const handlePopState = () => {
-      setCurrentPath(window.location.pathname + window.location.search);
+      setCurrentPath(navigationLocationPath(window.location));
     };
     window.addEventListener("popstate", handlePopState);
     return () => {
@@ -778,37 +774,31 @@ export default function App() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [siteSearchOpen, setSiteSearchOpen] = useState(false);
   const [topBarSearchEnhanced, setTopBarSearchEnhanced] = useState(false);
   const [topBarSearchQuery, setTopBarSearchQuery] = useState("");
   const [siteSearchInitialQuery, setSiteSearchInitialQuery] = useState("");
   const siteSearchTriggerRef = useRef<HTMLInputElement>(null);
+  const siteSearchOpenerRef = useRef<HTMLElement | null>(null);
+  const fallbackSearchTrigger = () => window.innerWidth < 1280 ? document.getElementById("mobile-site-search") : siteSearchTriggerRef.current;
   const openSiteSearch = (query = "") => {
+    const focused = document.activeElement;
+    siteSearchOpenerRef.current = selectNavigationSearchOpener(focused instanceof HTMLElement ? focused : null, fallbackSearchTrigger());
     setSiteSearchInitialQuery(query);
     setSiteSearchOpen(true);
   };
   const closeSiteSearch = () => {
+    siteSearchOpenerRef.current = selectNavigationSearchOpener(siteSearchOpenerRef.current, fallbackSearchTrigger());
     setSiteSearchOpen(false);
     setSiteSearchInitialQuery("");
   };
-  const mobileMenuTriggerRef = useRef<HTMLButtonElement>(null);
-  const mobileMenuCloseRef = useRef<HTMLButtonElement>(null);
-  const mobileDrawerPanelRef = useRef<HTMLDivElement>(null);
-  const [desktopMenuOpen, setDesktopMenuOpen] = useState<"destinations" | "tools" | null>(null);
-  const destinationsMenuRef = useRef<HTMLDivElement>(null);
-  const toolsMenuRef = useRef<HTMLDivElement>(null);
-  const destinationsDisclosureRef = useRef<HTMLButtonElement>(null);
-  const toolsDisclosureRef = useRef<HTMLButtonElement>(null);
-
   useEffect(() => {
     const handleSearchShortcut = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
       if (event.altKey || target?.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target?.tagName ?? "")) return;
       if ((event.key === "/" && !event.metaKey && !event.ctrlKey) || ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k")) {
         event.preventDefault();
-        setSiteSearchInitialQuery("");
-        setSiteSearchOpen(true);
+        openSiteSearch();
       }
     };
     window.addEventListener("keydown", handleSearchShortcut);
@@ -842,14 +832,12 @@ export default function App() {
   });
 
   const handleLangToggle = (newLang: Language) => {
-    if (typeof window !== "undefined") {
-      localStorage.setItem("ural_lang", newLang);
-    }
+    writeOptionalStorage("ural_lang", newLang);
     // Switching language navigates to the other locale's URL — /bn/* is the
     // crawlable Bengali surface, it is not just a client-side state flip.
     const current =
       typeof window !== "undefined"
-        ? window.location.pathname + window.location.search
+        ? navigationLocationPath(window.location)
         : currentPath;
     pushPath(toLocalePath(current, newLang));
   };
@@ -871,7 +859,9 @@ export default function App() {
   // the wrong pronunciation rules (WCAG 3.1.1 / 3.1.2).
   useEffect(() => {
     if (typeof document !== "undefined") {
-      document.documentElement.lang = lang === "bn" ? "bn-BD" : "en-BD";
+      // Scoped by page, not by site: deep English guides keep their native en,
+    // the Bangladesh pair keeps en-BD/bn-BD, and /uk keeps en-GB.
+    document.documentElement.lang = getPageLocaleProfile(currentPath, lang).languageTag;
     }
     if (lang === "bn" && !bnContent) {
       import("./data/bengaliContent").then((mod) => setBnContent(mod));
@@ -880,11 +870,36 @@ export default function App() {
 
   const t = translations[lang];
   const isBn = lang === "bn";
+  const homePositioning = getHomePositioning(lang);
   const localizedHajjFaqs = isBn && bnContent ? bnContent.getLocalizedHajjFaqs(lang) : HAJJ_UMRAH_FAQS;
   const featuredGrowthTopics =
     isBn && bnContent ? bnContent.getFeaturedGrowthTopics(lang) : ENGLISH_FEATURED_GROWTH_TOPICS;
   const [isPriceAlertOpen, setIsPriceAlertOpen] = useState(false);
   const [alertDestination, setAlertDestination] = useState("Bangkok (BKK)");
+  const [consentBannerMode, setConsentBannerMode] = useState<"idle" | "auto" | "customize">("idle");
+  const [consentBannerVisible, setConsentBannerVisible] = useState(false);
+
+  useEffect(() => {
+    let timer: number | undefined;
+    const initial = readConsentState();
+    if (initial.status === "unset") {
+      timer = window.setTimeout(() => {
+        setConsentBannerMode((prev) => (prev === "idle" ? "auto" : prev));
+      }, 800);
+    } else {
+      applyConsentState(initial.status, initial.settings, false);
+    }
+    const handleOpenConsent = () => setConsentBannerMode("customize");
+    window.addEventListener(CONSENT_OPEN_EVENT, handleOpenConsent);
+    // Keep cross-tab Consent Mode updates, cookie expiry and storage cleanup active
+    // on every route even when the deferred ConsentBanner chunk has not been mounted.
+    const unsubscribeConsent = subscribeConsent(() => {});
+    return () => {
+      if (timer !== undefined) window.clearTimeout(timer);
+      window.removeEventListener(CONSENT_OPEN_EVENT, handleOpenConsent);
+      unsubscribeConsent();
+    };
+  }, []);
 
   const openPriceAlert = (dest?: string) => {
     if (dest) setAlertDestination(dest);
@@ -894,32 +909,53 @@ export default function App() {
   const [heroHotelCity, setHeroHotelCity] = useState("kathmandu-hotels");
   const [heroVisaCountry, setHeroVisaCountry] = useState("nepal-visa");
 
-  // Custom Interactive Home states
-  const [emailSubscribed, setEmailSubscribed] = useState<boolean>(() => {
-    if (typeof window !== "undefined") {
-      return Boolean(localStorage.getItem("ural_subscribed_email"));
-    }
-    return false;
-  });
-  const [userEmail, setUserEmail] = useState<string>(() => {
-    if (typeof window !== "undefined") {
-      return localStorage.getItem("ural_subscribed_email") || "";
-    }
-    return "";
-  });
-  const [subscriptionId, setSubscriptionId] = useState<string>(() => {
-    if (typeof window !== "undefined") {
-      return localStorage.getItem("ural_subscription_id") || "";
-    }
-    return "";
-  });
+  // Custom Interactive Home states (persisted only when preferences consent is granted)
+  const [emailSubscribed, setEmailSubscribed] = useState<boolean>(() =>
+    Boolean(readOptionalStorage("ural_subscribed_email")),
+  );
+  const [userEmail, setUserEmail] = useState<string>(
+    () => readOptionalStorage("ural_subscribed_email") || "",
+  );
+  const [subscriptionId, setSubscriptionId] = useState<string>(
+    () => readOptionalStorage("ural_subscription_id") || "",
+  );
   const [selectedSubscriptionInterests, setSelectedSubscriptionInterests] = useState<SubscriptionInterest[]>(
     readSavedSubscriptionInterests,
   );
   const [emailSubmitting, setEmailSubmitting] = useState<boolean>(false);
   const [emailSubscribeError, setEmailSubscribeError] = useState<string | null>(null);
+  // Double opt-in. A signup now writes the address to the Resend list as
+  // "pending" and emails a confirmation link, so until that link is opened the
+  // visitor is NOT subscribed. This flag is what keeps the panel below honest —
+  // without it the page would go straight back to "you're subscribed", which is
+  // exactly the lie this work removed. Cleared when the visitor returns from the
+  // confirmation page with `#confirmed`.
+  const [subscriptionPending, setSubscriptionPending] = useState<boolean>(
+    () => readOptionalStorage("ural_subscription_pending") === "1",
+  );
+  // Honeypot field for /api/subscribe. The endpoint has always checked `_honey`,
+  // but the form never sent it, so the trap could never fire. Hidden from people,
+  // unfocusable and hidden from assistive tech; only a bot fills it. Keep the
+  // name in step with functions/api/subscribe.js.
+  const newsletterHoneypotRef = useRef<HTMLInputElement>(null);
   const hasFareAlertPreference = selectedSubscriptionInterests.includes("dhaka-fare-alerts");
   const hasNewsletterPreference = selectedSubscriptionInterests.includes("travel-newsletter");
+
+  // The confirmation page links back here as `/#confirmed`. That is the only
+  // signal the browser ever gets that the link was clicked, so it is where the
+  // pending badge comes off. A hash rather than a query string so the router,
+  // which reads `pathname + search`, cannot mistake it for a different page.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.location.hash !== "#confirmed") return;
+    writeOptionalStorage("ural_subscription_pending", "0");
+    setSubscriptionPending(false);
+    setAffiliateToast(
+      lang === "bn"
+        ? "সাবস্ক্রিপশন নিশ্চিত হয়েছে — স্বাগতম!"
+        : "Subscription confirmed — welcome aboard!",
+    );
+  }, [lang]);
 
   const toggleSubscriptionInterest = (interest: SubscriptionInterest) => {
     setSelectedSubscriptionInterests((current) =>
@@ -980,6 +1016,10 @@ export default function App() {
         ? window.location.href
         : `${SITE_ORIGIN}${currentPath}`;
     const preferredLanguage = lang === "bn" ? "Bengali (BN)" : "English (EN)";
+    // Filled in from the endpoint's answer; defaults to the pre-double-opt-in
+    // behaviour so an unconfigured deployment keeps telling the truth.
+    let serverPending = false;
+    let serverAlreadyConfirmed = false;
 
     try {
       // Single authenticated transport: the Pages Function, which delivers via
@@ -999,10 +1039,17 @@ export default function App() {
           language: preferredLanguage,
           pageUrl: activePageUrl,
           timestamp: dhakaTimestamp,
+          _honey: newsletterHoneypotRef.current?.value ?? "",
         }),
       }).catch(() => null);
 
       const result = response && response.ok ? await response.json().catch(() => null) : null;
+      if (result && result.ok === true) {
+        // Pending: the address is on the list but has not confirmed yet, so the
+        // panel and the toast must ask for a click rather than celebrate.
+        serverPending = result.pending === true;
+        serverAlreadyConfirmed = result.alreadyConfirmed === true;
+      }
       if (!response || !response.ok || !result || result.ok !== true) {
         setEmailSubscribeError(
           (result && typeof result.error === "string" && result.error) ||
@@ -1024,22 +1071,26 @@ export default function App() {
       setEmailSubmitting(false);
     }
 
-    if (typeof window !== "undefined") {
-      try {
-        localStorage.setItem("ural_subscribed_email", cleanEmail);
-        localStorage.setItem("ural_subscription_id", generatedSubId);
-        localStorage.setItem("ural_subscription_interests", JSON.stringify(selectedInterests));
-      } catch {
-        // ignore storage quota errors
-      }
-    }
+    writeOptionalStorage("ural_subscribed_email", cleanEmail);
+    writeOptionalStorage("ural_subscription_id", generatedSubId);
+    writeOptionalStorage("ural_subscription_interests", JSON.stringify(selectedInterests));
+    writeOptionalStorage("ural_subscription_pending", serverPending ? "1" : "0");
     setSubscriptionId(generatedSubId);
     setSelectedSubscriptionInterests(selectedInterests);
     setEmailSubscribed(true);
+    setSubscriptionPending(serverPending);
     setAffiliateToast(
-      lang === "bn"
-        ? `সাবস্ক্রিপশন নিশ্চিত হয়েছে (${generatedSubId})! ${localizedInterestSummary} আপডেটের জন্য ${cleanEmail} যুক্ত হয়েছে।`
-        : `Subscription confirmed (${generatedSubId})! ${localizedInterestSummary} updates are selected for ${cleanEmail}.`
+      serverAlreadyConfirmed
+        ? lang === "bn"
+          ? `আপনি ইতিমধ্যে তালিকায় আছেন — ${cleanEmail} নিশ্চিত করা হয়েছে। আর কিছু করার নেই।`
+          : `You're already on the list — ${cleanEmail} has confirmed. Nothing else to do.`
+        : serverPending
+          ? lang === "bn"
+            ? `প্রায় শেষ — ${cleanEmail}-এ একটি নিশ্চিতকরণ লিংক পাঠানো হয়েছে। ${localizedInterestSummary} আপডেট পেতে লিংকটিতে ক্লিক করুন। (রেফ ${generatedSubId})`
+            : `Almost there — we've sent a confirm link to ${cleanEmail}. Click it to start receiving ${localizedInterestSummary} updates. (Ref ${generatedSubId})`
+          : lang === "bn"
+            ? `আপনার অনুরোধ পাওয়া গেছে (${generatedSubId})। ${localizedInterestSummary} আপডেটের জন্য ${cleanEmail} যোগ করা হয়েছে।`
+            : `We have your request (${generatedSubId}). ${localizedInterestSummary} updates are noted for ${cleanEmail}.`
     );
   };
   const [packingItems, setPackingItems] = useState([
@@ -1154,6 +1205,15 @@ export default function App() {
     if (!root) {
       section = "home";
       isLanding = true;
+    } else if (root === "uk" && subSegment === "umrah" && segs.length === 2) {
+      section = "ukUmrah";
+      isLanding = true;
+    } else if (root === "uk" && segs.length === 1) {
+      section = "uk";
+      isLanding = true;
+    } else if (root === "bangladesh" && segs.length === 1) {
+      section = "bangladesh";
+      isLanding = true;
     } else if (root === "flights" && segs.length <= 2) {
       const routeParam = searchParams.get("route") || subSegment;
       section = "flights";
@@ -1184,11 +1244,16 @@ export default function App() {
       parameterId = countryParam || "nepal-costs";
       isLanding = !countryParam;
     } else if (root === "experiences" && segs.length <= 2) {
-      section = "experiences";
-      isLanding = true;
-      // Clean static region paths: /experiences/europe (west) and /experiences/asia
-      if (segs.length === 2 && (segs[1] === "europe" || segs[1] === "asia")) {
-        parameterId = segs[1];
+      // Clean static region paths: /experiences/europe (west) and /experiences/asia.
+      // An unknown second segment falls through to notFound (noindex) so mistyped
+      // sub-paths cannot be indexed as duplicates of /experiences.
+      if (!subSegment) {
+        section = "experiences";
+        isLanding = true;
+      } else if (subSegment === "europe" || subSegment === "asia") {
+        section = "experiences";
+        parameterId = subSegment;
+        isLanding = false;
       }
     } else if (root === "attractions" && segs.length <= 2) {
       section = "attractions";
@@ -1231,6 +1296,22 @@ export default function App() {
       isLanding = true;
     } else if (root === "about" && segs.length === 1) {
       section = "about";
+      isLanding = true;
+    } else if (root === "resources" && segs.length === 1) {
+      // Official sources directory: every official website URAL cites.
+      section = "resources";
+      isLanding = true;
+    } else if (root === "glossary" && segs.length === 1) {
+      // Glossary: plain meanings of Hajj, Umrah, visa, banking and flight terms.
+      section = "glossary";
+      isLanding = true;
+    } else if (root === "partners" && segs.length === 1) {
+      // Our partners: who completes the bookings behind the booking links.
+      section = "partners";
+      isLanding = true;
+    } else if (root === "visa-assistance" && segs.length === 1) {
+      // Visa application assistance: what eVisas is, and where URAL stops.
+      section = "visaAssistance";
       isLanding = true;
     } else if (root === "pre-departure" && segs.length === 1) {
       // Standalone pre-departure hub (split out of the old combined /sitemap
@@ -1323,6 +1404,18 @@ export default function App() {
   // 122 routes. Idle scheduling keeps the fetch out of the critical path; the
   // fallback timer guarantees it still happens on browsers without
   // requestIdleCallback. Mirrors how ./data/bengaliContent is loaded for /bn/*.
+  const [blogRouteMeta, setBlogRouteMeta] = useState<typeof BlogRouteMetaModule | null>(null);
+  useEffect(() => {
+    if (section !== "blog" || blogRouteMeta) return;
+    let cancelled = false;
+    import("./utils/blogRouteMeta").then((mod) => {
+      if (!cancelled) setBlogRouteMeta(mod);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [section, blogRouteMeta]);
+
   const [blogBodies, setBlogBodies] = useState<Readonly<Record<string, string>> | null>(null);
   useEffect(() => {
     if (section !== "blog" || locale === "bn" || blogBodies) return;
@@ -1352,79 +1445,6 @@ export default function App() {
   }, [locale]);
 
   // Mobile Drawer User-Intent Accordion State (reduces vertical scroll depth)
-  const getDefaultDrawerGroup = (sec: SectionType): "booking" | "destinations" | "research" | "tools" => {
-    if (sec === "destinations" || sec === "experiences" || sec === "attractions") return "destinations";
-    if (sec === "blog" || sec === "costs") return "research";
-    if (sec === "tools" || sec === "sitemap" || sec === "preDeparture" || sec === "contact") return "tools";
-    return "booking";
-  };
-
-  const [expandedDrawerGroup, setExpandedDrawerGroup] = useState<
-    "booking" | "destinations" | "research" | "tools" | null
-  >(() => getDefaultDrawerGroup(section));
-
-  useEffect(() => {
-    setExpandedDrawerGroup(getDefaultDrawerGroup(section));
-  }, [section]);
-
-  useEffect(() => {
-    if (!mobileMenuOpen) return;
-
-    const previousOverflow = document.body.style.overflow;
-    const focusableSelector =
-      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-    document.body.style.overflow = "hidden";
-
-    const focusFrame = window.requestAnimationFrame(() => {
-      mobileMenuCloseRef.current?.focus();
-    });
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        setMobileMenuOpen(false);
-        return;
-      }
-      if (event.key !== "Tab") return;
-
-      const drawer = mobileDrawerPanelRef.current;
-      const focusableElements: HTMLElement[] = drawer
-        ? Array.from(drawer.querySelectorAll(focusableSelector)).filter(
-            (element): element is HTMLElement =>
-              element instanceof HTMLElement && element.getClientRects().length > 0,
-          )
-        : [];
-      const firstElement = focusableElements[0];
-      const lastElement = focusableElements[focusableElements.length - 1];
-      const focusIsOutsideDrawer = !drawer?.contains(document.activeElement);
-
-      if (!firstElement || !lastElement) {
-        event.preventDefault();
-        drawer?.focus();
-        return;
-      }
-      if (event.shiftKey && (document.activeElement === firstElement || focusIsOutsideDrawer)) {
-        event.preventDefault();
-        lastElement.focus();
-      } else if (!event.shiftKey && (document.activeElement === lastElement || focusIsOutsideDrawer)) {
-        event.preventDefault();
-        firstElement.focus();
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", handleKeyDown);
-      window.cancelAnimationFrame(focusFrame);
-      window.requestAnimationFrame(() => {
-        if (mobileMenuTriggerRef.current?.isConnected) {
-          mobileMenuTriggerRef.current.focus();
-        }
-      });
-    };
-  }, [mobileMenuOpen]);
-
   // Fetch the Banking & Forex hub FAQ pairs only when the hub is opened, then
   // let useSeoMeta rebuild the graph with the FAQPage node. Until it lands the
   // page keeps its breadcrumbs, and dist/banking.html already ships the static
@@ -1457,14 +1477,15 @@ export default function App() {
   let seoSchema: any = undefined;
   let seoBreadcrumbs: { name: string; url: string }[] = [];
   let seoImageUrl = `${SITE_ORIGIN}/og-image.jpg`;
-  const pageLanguage = lang === "bn" ? "bn-BD" : "en-BD";
+  let pageLanguage = lang === "bn" ? "bn-BD" : "en-BD";
 
   if (section === "home") {
-    if (!isBn) {
-      // Same array that renders the visible #home-faqs section below and the
-      // static FAQPage node in scripts/prerender.ts. See src/data/homeFaqs.ts.
-      seoSchema = generateFAQSchema(HOME_FAQS);
-    }
+    seoTitle = homePositioning.title;
+    seoDescription = homePositioning.description;
+    seoSchema = generateFAQSchema(getHomeFaqs(lang));
+    // Touched page node: the home profile is native en/bn, not the legacy
+    // en-BD default other FAQ schemas still use.
+    seoSchema["inLanguage"] = getPageLocaleProfile("/", lang).languageTag;
     seoBreadcrumbs = [
       { name: "Home", url: siteUrl("/", lang) }
     ];
@@ -1680,6 +1701,12 @@ export default function App() {
         ? "Paris Itinerary from Bangladesh: Landmarks & Planning | URAL"
         : activeDes.id === "new-york-guide"
         ? "New York City Itinerary from Bangladesh: Landmarks & Planning | URAL"
+        : activeDes.id === "kashmir-guide"
+        ? "Azad Kashmir Destination Guide from Bangladesh: Neelum Valley & Planning | URAL"
+        : activeDes.id === "japan-guide"
+        ? "Japan Tour Itinerary & Travel Plan from the UK | URAL"
+        : activeDes.id === "china-guide"
+        ? "China Travel Guide from the UK: Shanghai & Beijing | URAL"
         : `${activeDes.country} Tour Itinerary & Travel Plan from Bangladesh | URAL`;
       seoDescription = activeDes.id === "nepal-guide"
         ? "Plan a flexible Nepal trip around Kathmandu, nearby heritage sites and Pokhara. Check current entry, transport, access and cost details for your dates."
@@ -1699,6 +1726,12 @@ export default function App() {
         ? "Plan a flexible Paris itinerary around museums, landmarks and the Seine. Check current opening, ticket, transport and entry information for your dates."
         : activeDes.id === "new-york-guide"
         ? "Plan New York City around harbor sights, parks, museums and selected neighborhoods. Check current attraction, transport and entry information for your dates."
+        : activeDes.id === "kashmir-guide"
+        ? "Plan an Azad Kashmir trip focusing on the Neelum Valley, Muzaffarabad, and Rawalakot. Check current road conditions and Pakistan entry requirements for Bangladeshi passports."
+        : activeDes.id === "japan-guide"
+        ? "Plan a Japan trip from the UK covering Tokyo, Osaka and Kyoto. Check 90-day visa-free visits for British citizens, the JR Pass, and seasonal planning."
+        : activeDes.id === "china-guide"
+        ? "Plan a China trip from the UK covering Shanghai and Beijing. Check the visa-free entry for British passports, high-speed rail, and seasonal planning."
         : `Find tourist route plans, day-by-day itineraries, local transport guides, and estimated daily spends in BDT.`;
 
       let schemaObj: any = undefined;
@@ -1827,8 +1860,8 @@ export default function App() {
     const canonicalPost = BLOG_DATA.find(p => p.slug === activePost.slug) || activePost;
     const hubUrl = siteUrl("/blog", lang);
     if (isLanding) {
-      seoTitle = "Travel Guides, Umrah Preparation & Outbound Intelligence for Bangladesh (2026) | URAL Blog";
-      seoDescription = "Explore verified travel guides built for Bangladeshi travelers: DIY Umrah & Hajj preparation, dual-currency card endorsement, visa checklists, and family trip budgets in BDT.";
+      seoTitle = "URAL Travel Blog: Visa Checklists, Umrah & Trip Budget Guides";
+      seoDescription = "Practical travel guides for global travelers: visa checklists, DIY Umrah planning, destination itineraries and smart trip budgets — sourced, dated and updated by URAL editors.";
       seoSchema = collectionPageSchema({
         url: hubUrl,
         name: seoTitle,
@@ -1853,28 +1886,43 @@ export default function App() {
       seoDescription = bnPostSeo?.description || activePost.summary;
       seoImageUrl = postImgUrl;
 
+      const articleHeadline = bnPostSeo?.h1 || activePost.title;
+      const articleSectionLabel = activePost.category || "Bangladesh Outbound Travel Guides";
+      const articleAudience: "uk" | "bd" = !isBn && activePost.audience === "uk" ? "uk" : "bd";
+      if (articleAudience === "uk") pageLanguage = "en-GB";
       const articleNode = articleSchema({
         url: postUrl,
-        headline: bnPostSeo?.h1 || activePost.title,
+        headline: articleHeadline,
         description: bnPostSeo?.description || activePost.summary,
         slug: activePost.slug,
         datePublished: canonicalPost.date,
         dateModified: canonicalPost.updatedAt || canonicalPost.date,
         authorRaw: canonicalPost.author,
-        articleSection: activePost.category,
+        articleSection: articleSectionLabel,
         imageUrl: postImgUrl,
+        imageCaption: blogRouteMeta
+          ? blogRouteMeta.generateBlogCoverAltText({
+              title: articleHeadline,
+              category: articleSectionLabel,
+              slug: activePost.slug,
+              lang: isBn ? "bn" : "en",
+            })
+          : articleHeadline,
         inLanguage: pageLanguage,
+        audience: articleAudience,
       });
 
       const articleBodyForSchema = isBn
         ? activePost.content || ""
         : blogBodies?.[activePost.slug] || activePost.content || "";
       const structuredDataLocale = isBn ? "bn" : "en";
-      const visibleFaqSection = getVisibleBlogFaqSection(
-        activePost.slug,
-        articleBodyForSchema,
-        structuredDataLocale
-      );
+      const visibleFaqSection = blogRouteMeta
+        ? blogRouteMeta.getVisibleBlogFaqSection(
+            activePost.slug,
+            articleBodyForSchema,
+            structuredDataLocale
+          )
+        : null;
       const pageSchemaNodes: Record<string, unknown>[] = [articleNode];
 
       if (visibleFaqSection) {
@@ -1887,11 +1935,14 @@ export default function App() {
         );
       }
 
-      for (const howTo of getVisibleBlogHowTos(
-        activePost.slug,
-        articleBodyForSchema,
-        structuredDataLocale
-      )) {
+      const visibleHowTos = blogRouteMeta
+        ? blogRouteMeta.getVisibleBlogHowTos(
+            activePost.slug,
+            articleBodyForSchema,
+            structuredDataLocale
+          )
+        : [];
+      for (const howTo of visibleHowTos) {
         pageSchemaNodes.push(
           howToSchema({
             url: postUrl,
@@ -1977,25 +2028,47 @@ export default function App() {
       { name: "Home", url: siteUrl("/", lang) },
       { name: isBn ? "আমাদের সম্পর্কে" : "About", url: aboutUrl }
     ];
-  } else if (section === "experiences") {
-    const region = parameterId === "europe" ? "europe" : parameterId === "asia" ? "asia" : "all";
-    const experiencesUrl = siteUrl(parameterId ? `/experiences/${parameterId}` : "/experiences", lang);
-    if (region === "europe") {
-      seoTitle = "European Attraction Passes & Skip-the-Line Tickets (Tiqets) | URAL";
-      seoDescription = "Skip the line in Paris, London, Rome, Milan, and Venice with official Tiqets passes. Louvre, Eiffel Tower, Colosseum, Duomo, and more for Bangladeshi Schengen visa travelers.";
-    } else if (region === "asia") {
-      seoTitle = "Asian Attraction Passes & Tours (Klook) | URAL";
-      seoDescription = "Browse Klook activity listings in Dubai, Bangkok, Singapore, and Kuala Lumpur. Compare dates, inclusions, checkout totals, and booking terms before choosing.";
-    } else {
-      seoTitle = "Europe, UK, USA & Asian Attraction Passes (Tiqets & Klook Hub) | URAL";
-      seoDescription = "Compare official Tiqets attraction listings in Europe and New York with Klook activity listings in Dubai, Bangkok, Singapore, and Kuala Lumpur; check current dates and terms.";
-    }
-    // URAL refers travelers to partner booking sites; it does not sell these products.
-    // Do not emit Product/Offer data that presents URAL as the merchant.
+  } else if (section === "partners") {
+    const partnersUrl = siteUrl(PARTNERS_PATH, lang);
+    const partnersCopy = PARTNERS_META[isBn ? "bn" : "en"];
+    seoTitle = partnersCopy.seoTitle;
+    seoDescription = partnersCopy.seoDescription;
     seoBreadcrumbs = [
       { name: "Home", url: siteUrl("/", lang) },
-      { name: "Attractions & Passes", url: experiencesUrl }
+      { name: partnersCopy.breadcrumb, url: partnersUrl }
     ];
+  } else if (section === "visaAssistance") {
+    const visaAssistanceUrl = siteUrl(VISA_ASSISTANCE_PATH, lang);
+    const visaAssistanceCopy = VISA_ASSISTANCE_META[isBn ? "bn" : "en"];
+    seoTitle = visaAssistanceCopy.seoTitle;
+    seoDescription = visaAssistanceCopy.seoDescription;
+    seoBreadcrumbs = [
+      { name: "Home", url: siteUrl("/", lang) },
+      { name: visaAssistanceCopy.breadcrumb, url: visaAssistanceUrl },
+    ];
+  } else if (section === "experiences") {
+    const region = parameterId === "europe" ? "europe" : parameterId === "asia" ? "asia" : "all";
+    const experiencesHubUrl = siteUrl("/experiences", lang);
+    const experiencesUrl = siteUrl(region === "all" ? "/experiences" : `/experiences/${region}`, lang);
+    // Exact EN & BN title/description come from PRIORITY_SEO_COPY / BENGALI_SEO_COPY
+    // below via seoRoutePath ("/experiences", "/experiences/europe", "/experiences/asia").
+    seoBreadcrumbs =
+      region === "all"
+        ? [
+            { name: "Home", url: siteUrl("/", lang) },
+            { name: "Attractions & Passes", url: experiencesUrl },
+          ]
+        : [
+            { name: "Home", url: siteUrl("/", lang) },
+            { name: "Attractions & Passes", url: experiencesHubUrl },
+            {
+              name:
+                region === "europe"
+                  ? "Europe, UK & US Attraction Passes"
+                  : "Asia & Dubai Attraction Passes",
+              url: experiencesUrl,
+            },
+          ];
   } else if (section === "attractions") {
     const attractionsUrl = siteUrl("/attractions", lang);
     if (!parameterId) {
@@ -2059,6 +2132,25 @@ export default function App() {
       { name: "Home", url: siteUrl("/", lang) },
       { name: "Umrah & Hajj Hub", url: umrahUrl }
     ];
+  } else if (section === "ukUmrah") {
+    // /uk/umrah is English-only (the /uk hub has no /bn twin), so its meta and
+    // FAQPage markup stay English even on a /bn-locale visit.
+    const ukUmrahUrl = siteUrl("/uk/umrah", "en");
+    seoTitle = "Umrah & Hajj from the UK: GBP Costs, Flights & ATOL | URAL";
+    seoDescription = "Plan Umrah & Hajj from London, Manchester or Birmingham: UK-to-Saudi e-visa routes for British passports, dated non-stop fares in GBP, Makkah–Madinah hotel zones, and how to verify an ATOL-licensed operator.";
+    const ukUmrahFaqNode = generateFAQSchema(UK_UMRAH_FAQS, {
+      url: ukUmrahUrl,
+      name: "Umrah & Hajj Planning Hub from the United Kingdom (2026)",
+    }) as unknown as Record<string, unknown>;
+    ukUmrahFaqNode["@id"] = `${ukUmrahUrl}#faq`;
+    ukUmrahFaqNode["mainEntityOfPage"] = { "@id": `${ukUmrahUrl}#webpage` };
+    ukUmrahFaqNode["inLanguage"] = "en";
+    seoSchema = ukUmrahFaqNode;
+    seoBreadcrumbs = [
+      { name: "Home", url: siteUrl("/", "en") },
+      { name: "UK Travel", url: siteUrl("/uk", "en") },
+      { name: "Umrah & Hajj from the UK", url: ukUmrahUrl }
+    ];
   } else if (section === "banking") {
     const bankingUrl = siteUrl("/banking", lang);
     seoTitle = isBn
@@ -2089,6 +2181,23 @@ export default function App() {
     seoBreadcrumbs = [
       { name: "Home", url: siteUrl("/", lang) },
       { name: "Money & Banking Hub", url: bankingUrl }
+    ];
+  } else if (section === "resources") {
+    const resourcesUrl = siteUrl(OFFICIAL_RESOURCES_PATH, lang);
+    const resourcesCopy = OFFICIAL_RESOURCES_META[isBn ? "bn" : "en"];
+    seoTitle = resourcesCopy.seoTitle;
+    seoDescription = resourcesCopy.seoDescription;
+    seoBreadcrumbs = [
+      { name: "Home", url: siteUrl("/", lang) },
+      { name: resourcesCopy.breadcrumb, url: resourcesUrl }
+    ];
+  } else if (section === "glossary") {
+    const glossaryCopy = GLOSSARY_META[isBn ? "bn" : "en"];
+    seoTitle = glossaryCopy.seoTitle;
+    seoDescription = glossaryCopy.seoDescription;
+    seoBreadcrumbs = [
+      { name: "Home", url: siteUrl("/", lang) },
+      { name: glossaryCopy.breadcrumb, url: siteUrl(GLOSSARY_PATH, lang) }
     ];
   } else if (section === "preDeparture") {
     const preDepartureUrl = siteUrl("/pre-departure", lang);
@@ -2140,6 +2249,19 @@ export default function App() {
     ];
   }
 
+  if (section === "bangladesh") {
+    const hub = getDepartureHub("bangladesh");
+    if (hub) {
+      seoTitle = hub.copy[lang].title;
+      seoDescription = hub.copy[lang].description;
+      seoSchema = departureHubCollectionSchema(hub, lang);
+      seoBreadcrumbs = [
+        { name: "Home", url: siteUrl("/", lang) },
+        { name: hub.copy[lang].h1, url: siteUrl(hub.path, lang) },
+      ];
+    }
+  }
+
   if (section === "notFound") {
     seoTitle = "Page not found | URAL";
     seoDescription = "The requested URAL travel page could not be found. Browse the travel guides or return to the homepage.";
@@ -2147,6 +2269,7 @@ export default function App() {
 
   const seoRoutePath = (() => {
     if (section === "home") return "/";
+    if (section === "bangladesh") return "/bangladesh";
     if (["flights", "hotels", "visa", "destinations", "costs"].includes(section)) {
       return isLanding ? `/${section}` : `/${section}/${parameterId}`;
     }
@@ -2154,10 +2277,15 @@ export default function App() {
     if (section === "experiences") return parameterId ? `/experiences/${parameterId}` : "/experiences";
     if (section === "attractions") return isLanding ? "/attractions" : `/attractions/${parameterId}`;
     if (section === "umrah") return "/umrah";
+    if (section === "ukUmrah") return "/uk/umrah";
     if (section === "banking") return "/banking";
     if (section === "kkdayHotels") return "/kkday-hotels";
     if (section === "visaFree") return "/visa-free-countries";
     if (section === "preDeparture") return "/pre-departure";
+    if (section === "resources") return OFFICIAL_RESOURCES_PATH;
+    if (section === "glossary") return GLOSSARY_PATH;
+    if (section === "partners") return PARTNERS_PATH;
+    if (section === "visaAssistance") return VISA_ASSISTANCE_PATH;
     if (section === "sitemap") return "/sitemap";
     if (section === "privacy") return "/privacy";
     if (section === "tools") {
@@ -2170,21 +2298,23 @@ export default function App() {
   // Bengali pages must never fall back to the English copy tables: prefer the
   // hand-written BENGALI_SEO_COPY, then the generated /bn metadata from
   // bengaliContent (loaded lazily on /bn routes), then a compact fallback.
+  const resolveBengaliSeo = blogRouteMeta ? blogRouteMeta.getBengaliSeoCopy : getBengaliSeoCopy;
+  const resolveSeoCopy = blogRouteMeta ? blogRouteMeta.getSeoCopy : getSeoCopy;
   const sharedSeoCopy = isBn
     ? (() => {
         // Same precedence as scripts/prerender.ts: hand-written Bengali SERP
         // copy, then copy generated from the Bengali data, then a compact
         // fallback. Keeping the order identical is what guarantees the client
         // renders the same <title> the crawler already saw.
-        const bnHandWritten = getBengaliSeoCopy(seoRoutePath);
+        const bnHandWritten = resolveBengaliSeo(seoRoutePath);
         if (bnHandWritten) return bnHandWritten;
         const bnGenerated = bnContent?.getBengaliRouteSeo(seoRoutePath);
         if (bnGenerated) {
           return { title: bnGenerated.title, description: bnGenerated.description };
         }
-        return getSeoCopy(seoRoutePath, seoTitle, seoDescription, "bn");
+        return resolveSeoCopy(seoRoutePath, seoTitle, seoDescription, "bn");
       })()
-    : getSeoCopy(seoRoutePath, seoTitle, seoDescription);
+    : resolveSeoCopy(seoRoutePath, seoTitle, seoDescription);
   seoTitle = sharedSeoCopy.title;
   seoDescription = sharedSeoCopy.description;
 
@@ -2209,6 +2339,7 @@ export default function App() {
 
   if (isBn && seoBreadcrumbs.length > 0) {
     const bnLastLabel =
+      (section === "bangladesh" ? getDepartureHub("bangladesh")?.copy.bn.h1 : undefined) ??
       bnContent?.getBengaliRouteSeo(seoRoutePath)?.h1 ??
       seoTitle.replace(/\s*\|\s*URAL.*$/i, "").trim();
     const isBlogHubPage = section === "blog" && isLanding;
@@ -2226,6 +2357,8 @@ export default function App() {
   }
 
   // Call the hook at the top level
+  const isBlogArticleMetaPending =
+    section === "blog" && !isLanding && (!blogRouteMeta || (isBn && !bnContent));
   useSeoMeta({
     title: seoTitle,
     description: seoDescription,
@@ -2234,6 +2367,7 @@ export default function App() {
     imageUrl: seoImageUrl,
     inLanguage: pageLanguage,
     noindex: section === "notFound",
+    defer: isBlogArticleMetaPending,
   });
 
   // Helper that normalizes legacy query-string paths to clean path-based routes
@@ -2242,19 +2376,35 @@ export default function App() {
       const u = new URL(rawPath, SITE_ORIGIN);
       const p = u.pathname;
       const sp = u.searchParams;
-      if (p === "/blog/kkday-10-10-winter-sale-japan-tours-passes-guide") return "/experiences?region=asia";
-      if (p === "/bn/blog/kkday-10-10-winter-sale-japan-tours-passes-guide") return "/bn/experiences?region=asia";
+      if (p === "/blog/kkday-10-10-winter-sale-japan-tours-passes-guide") return "/experiences/asia";
+      if (p === "/bn/blog/kkday-10-10-winter-sale-japan-tours-passes-guide") return "/bn/experiences/asia";
       if (p === "/flights" && sp.get("route")) return `/flights/${sp.get("route")}`;
       if (p === "/hotels" && sp.get("city")) return `/hotels/${sp.get("city")}`;
       if (p === "/visa" && sp.get("country")) return `/visa/${sp.get("country")}`;
       if (p === "/destinations" && sp.get("country")) return `/destinations/${sp.get("country")}`;
       if (p === "/costs" && sp.get("country")) return `/costs/${sp.get("country")}`;
       if (p === "/blog" && sp.get("slug")) return `/blog/${sp.get("slug")}`;
-      if (p === "/tools") {
+      if (p === "/experiences" || p === "/bn/experiences") {
+        // Legacy ?region=west|asia links converge on /experiences/europe|asia
+        // while keeping ?city= filtering and any fragment intact.
+        const region = sp.get("region");
+        if (region === "west" || region === "europe" || region === "asia") {
+          const slug = region === "asia" ? "asia" : "europe";
+          sp.delete("region");
+          const q = sp.toString();
+          return `${p}/${slug}${q ? `?${q}` : ""}${u.hash}`;
+        }
+      }
+      if (p === "/tools" || p === "/bn/tools") {
         // Legacy ?tab= deep links converge on the canonical tool paths in-app
         // (functions/_middleware.js 301s the same hop at the edge).
         const toolPath = toolPathForTab(sp.get("tab"));
-        if (toolPath) return toolPath;
+        if (toolPath) {
+          sp.delete("tab");
+          const q = sp.toString();
+          const target = p.startsWith("/bn/") ? `/bn${toolPath}` : toolPath;
+          return `${target}${q ? `?${q}` : ""}${u.hash}`;
+        }
       }
       if (p === "/indexing") return "/sitemap";
       return u.pathname + u.search + u.hash;
@@ -2270,26 +2420,22 @@ export default function App() {
    * stable and switching languages twice can never produce /bn/bn/…
    * Query strings and hashes are preserved ("/experiences/europe").
    */
-  const toLocalePath = (path: string, target: Language): string => {
-    const match = String(path || "/").match(/^([^?#]*)([\s\S]*)$/);
-    const pathname = match?.[1] || "/";
-    const rest = match?.[2] || "";
-    const base = pathname.replace(/^\/bn(?=\/|$)/, "") || "/";
-    if (target === "en") return `${base}${rest}`;
-    return base === "/" ? `/bn${rest}` : `/bn${base}${rest}`;
-  };
+  const toLocalePath = navigationHref;
 
   /** Low-level history push — no locale awareness (see navigateTo). */
   const pushPath = (path: string) => {
     const cleanPath = normalizeRoutePath(path);
     if (typeof window !== "undefined") {
       window.history.pushState({}, "", cleanPath);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (!new URL(cleanPath, SITE_ORIGIN).hash) window.scrollTo({ top: 0, behavior: "smooth" });
     }
     setCurrentPath(cleanPath);
-    setMobileMenuOpen(false);
-    setDesktopMenuOpen(null);
   };
+
+  useEffect(() => {
+    if (lang !== locale) return;
+    return restoreNavigationFragment(currentPath);
+  }, [currentPath, lang, locale]);
 
   /**
    * Locale routing for links and navigation, with one rule that used to be
@@ -2316,6 +2462,19 @@ export default function App() {
   const navigateTo = (path: string) => {
     const normalized = normalizeRoutePath(path);
     pushPath(hasBengaliTarget(normalized) ? toLocalePath(normalized, "bn") : normalized);
+  };
+
+  // The gold button in the header is the site's primary conversion action: it
+  // closes the drawer (when it was used from there) and lands the visitor on the
+  // signup card with the cursor in the email field. The timing lives in
+  // `utils/signupCta.ts` so it can be tested; see that file for why the delay and
+  // `preventScroll` are both load-bearing.
+  const goToSignup = () => {
+    focusSitewideSignup({
+      // Defensive: if a future route stops rendering the card, send the visitor
+      // to the home page rather than leaving the click with no effect.
+      onMissing: () => navigateTo("/"),
+    });
   };
 
   const submitTopBarSearch = async (query: string): Promise<boolean> => {
@@ -2395,57 +2554,10 @@ export default function App() {
     return () => window.clearInterval(timer);
   }, []);
 
-  const routeViewContext: Record<string, any> = { BLOG_DATA, AuthorBioCard, InteractiveTools, TopicalAuthorityBlueprint, TravelEssentials, TravelpayoutsCustomWidget, TravelpayoutsEmbed, TravelpayoutsOnboarding, TravelpayoutsWidgetSkeleton, areTpScriptsReady, blogBodies, blogCategoryFilter, blogHeroBannerImg, blogSearchQuery, contactDestination, contactError, contactLoading, contactMessage, contactName, contactPhone, contactSubject, contactSubmitted, getBlogAeoSnippet50Words, getBlogCoverImage, getLocalizedRouteHref, getCountryCityName, getCountryCityWithIata, getCountryDestId, getCountryFlightId, getCountryHotelId, getCountryIata, getCountryVisaId, isAdmin, isBn, isLanding, lang, localizedBlogs, localizedCosts, localizedDestinations: DESTINATIONS_DATA, localizedFlights, localizedHajjFaqs, localizedHotels, localizedVisas, navigateTo, openPriceAlert, parameterId, section, setAffiliateToast, setAreTpScriptsReady, setBlogCategoryFilter, setBlogSearchQuery, setContactDestination, setContactError, setContactLoading, setContactMessage, setContactName, setContactPhone, setContactSubject, setContactSubmitted, triggerAffiliateToast };
+  const routeViewContext: Record<string, any> = { BLOG_DATA, AuthorBioCard, InteractiveTools, TopicalAuthorityBlueprint, TravelEssentials, TravelpayoutsCustomWidget, TravelpayoutsEmbed, TravelpayoutsOnboarding, TravelpayoutsWidgetSkeleton, areTpScriptsReady, blogBodies, blogCategoryFilter, blogHeroBannerImg, blogSearchQuery, contactDestination, contactError, contactLoading, contactMessage, contactName, contactPhone, contactSubject, contactSubmitted, getLocalizedRouteHref, getCountryCityName, getCountryCityWithIata, getCountryDestId, getCountryFlightId, getCountryHotelId, getCountryIata, getCountryVisaId, isAdmin, isBn, isLanding, lang, localizedBlogs, localizedCosts, localizedDestinations: DESTINATIONS_DATA, localizedFlights, localizedHajjFaqs, localizedHotels, localizedVisas, navigateTo, openPriceAlert, parameterId, section, setAffiliateToast, setAreTpScriptsReady, setBlogCategoryFilter, setBlogSearchQuery, setContactDestination, setContactError, setContactLoading, setContactMessage, setContactName, setContactPhone, setContactSubject, setContactSubmitted, triggerAffiliateToast };
 
-  return (
-    // `overflow-x-clip`, not `overflow-x-hidden`: the full-bleed (100vw) heroes
-    // eventually poke a few pixels past the right edge (100vw includes the
-    // classic scrollbar) and this box has to cut that. But `hidden` turns this
-    // element into a SCROLL CONTAINER (visible + hidden computes to auto), and a
-    // scroll container that never scrolls silently kills `position: sticky` on
-    // #sticky-site-header below it. `clip` cuts the overflow without creating a
-    // scrollport, so the header keeps sticking.
-    <div className="min-h-screen bg-brand-ivory text-slate-800 font-sans leading-relaxed selection:bg-brand-gold selection:text-brand-navy overflow-x-clip">
-      {siteSearchOpen && (
-        <React.Suspense fallback={null}>
-          <GlobalSiteSearch
-            isBn={isBn}
-            initialQuery={siteSearchInitialQuery}
-            onClose={closeSiteSearch}
-            navigateTo={navigateTo}
-            triggerRef={siteSearchTriggerRef}
-          />
-        </React.Suspense>
-      )}
-
-      {/* Reading progress bar — shown only on blog post pages */}
-      {section === "blog" && !isLanding && (
-        <div
-          className="fixed top-0 left-0 right-0 z-[60] h-0.5 bg-slate-200"
-          role="progressbar"
-          aria-valuenow={scrollProgress}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-label={isBn ? `পড়ার অগ্রগতি: ${scrollProgress}%` : `Reading progress: ${scrollProgress}%`}
-        >
-          <div
-            className="h-full bg-brand-gold transition-[width] duration-150 ease-linear"
-            style={{ width: `${scrollProgress}%` }}
-          />
-        </div>
-      )}
-
-      {/* 🟦 STICKY HEADER WRAPPER (Top Strip + Main Navbar) */}
-      <div id="sticky-site-header" className="sticky top-0 z-50 w-full shadow-lg">
-        
-        {/* Utility strip: true viewport-centered search with balanced outer utilities. */}
-        <div className="flex min-h-[68px] w-full items-center bg-brand-navy py-1 select-none md:min-h-12 md:py-0">
-          <div className="relative mx-auto flex w-full max-w-[1200px] flex-col gap-y-1 px-4 py-1 text-white/55 sm:px-6 md:h-12 md:flex-row md:items-center md:justify-between md:gap-y-0 md:py-0">
-            <span className="hidden truncate font-sans text-xs font-medium md:block">
-              {t.topStripTagline}
-            </span>
-            <div className="order-first flex w-full justify-center md:absolute md:left-1/2 md:top-1/2 md:order-none md:w-auto md:-translate-x-1/2 md:-translate-y-1/2">
-              {topBarSearchEnhanced ? (
+  const navigationModel = React.useMemo(() => buildNavigation(NAVIGATION_RECORDS, lang), [lang]);
+  const utilitySearch = (<>{topBarSearchEnhanced ? (
                 <React.Suspense fallback={
                   <TopBarSearchTrigger
                     isBn={isBn}
@@ -2476,1103 +2588,60 @@ export default function App() {
                   onActivate={() => setTopBarSearchEnhanced(true)}
                   onSubmitQuery={submitTopBarSearch}
                 />
-              )}
-            </div>
-            <div className="flex items-center justify-end gap-2 font-sans text-[11px] font-medium sm:gap-3 md:ml-auto">
-              <TopBarWhatsApp lang={lang} />
-              <span aria-hidden="true" className="h-3 w-px bg-white/20"></span>
-              <LanguageSwitcher
-                lang={lang}
-                onToggle={handleLangToggle}
-                enHref={localeHrefs.en}
-                bnHref={localeHrefs.bn}
-              />
-            </div>
-          </div>
+              )}</>);
+
+  return (
+    // `overflow-x-clip`, not `overflow-x-hidden`: the full-bleed (100vw) heroes
+    // eventually poke a few pixels past the right edge (100vw includes the
+    // classic scrollbar) and this box has to cut that. But `hidden` turns this
+    // element into a SCROLL CONTAINER (visible + hidden computes to auto), and a
+    // scroll container that never scrolls silently kills `position: sticky` on
+    // #sticky-site-header below it. `clip` cuts the overflow without creating a
+    // scrollport, so the header keeps sticking.
+    <div className="min-h-screen bg-brand-ivory text-slate-800 font-sans leading-relaxed selection:bg-brand-gold selection:text-brand-navy overflow-x-clip">
+      {siteSearchOpen && (
+        <React.Suspense fallback={null}>
+          <GlobalSiteSearch
+            isBn={isBn}
+            initialQuery={siteSearchInitialQuery}
+            onClose={closeSiteSearch}
+            navigateTo={navigateTo}
+            triggerRef={siteSearchOpenerRef}
+          />
+        </React.Suspense>
+      )}
+
+      {/* Reading progress bar — shown only on blog post pages */}
+      {section === "blog" && !isLanding && (
+        <div
+          className="fixed top-0 left-0 right-0 z-[60] h-0.5 bg-slate-200"
+          role="progressbar"
+          aria-valuenow={scrollProgress}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label={isBn ? `পড়ার অগ্রগতি: ${scrollProgress}%` : `Reading progress: ${scrollProgress}%`}
+        >
+          <div
+            className="h-full bg-brand-gold transition-[width] duration-150 ease-linear"
+            style={{ width: `${scrollProgress}%` }}
+          />
         </div>
+      )}
 
-        {/* 🟦 1. MAIN NAVBAR (Height: 64px, Background: #0B1426) */}
-        <header id="main-navbar-sticky" className="w-full bg-brand-navy text-white border-b border-white/8 h-16 flex items-center">
-          <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 flex items-center justify-between">
-            
-            {/* Logo Left + Precision Brand Slogan */}
-            <a
-              href={getLocalizedRouteHref("/")}
-              onClick={(event) => handleNavigationAnchorClick(event, "/")}
-              aria-label={isBn ? "URAL হোম পেজ" : "URAL home"}
-              className="flex flex-col items-start justify-center group shrink-0 py-1 focus-visible:outline-none"
-            >
-              <img
-                src="/assets/brand/svg/ural-wordmark-v1.svg"
-                alt="URAL"
-                width="98"
-                height="32"
-                className="h-7 sm:h-8 w-auto transition-opacity duration-200 group-hover:opacity-95"
-              />
-              <span className="text-[10px] sm:text-[10px] font-medium tracking-wide text-slate-300/90 group-hover:text-[#F6B73C] transition-colors leading-none mt-1 whitespace-nowrap">
-                {BRAND_TAGLINE}
-              </span>
-            </a>
-
-            {/* Navigation Centered — Streamlined High-Intent Information Architecture */}
-            <nav aria-label={isBn ? "প্রধান নেভিগেশন" : "Primary navigation"} className="hidden xl:flex items-center gap-3 xl:gap-4">
-              {/* 1. Home */}
-              <a
-                id="nav-home"
-                href={getLocalizedRouteHref("/")}
-                onClick={(event) => handleNavigationAnchorClick(event, "/")}
-                aria-current={section === "home" ? "page" : undefined}
-                className={`text-[13.5px] transition-colors duration-200 cursor-pointer font-medium hover:text-[#F6B73C] whitespace-nowrap py-3 ${
-                  section === "home" ? "text-[#F6B73C] font-semibold" : "text-slate-300"
-                }`}
-              >
-                {t.navHome}
-              </a>
-
-              {/* 2. Priority #1 Pillar: Umrah & Hajj */}
-              <a
-                id="nav-umrah"
-                href={getLocalizedRouteHref("/umrah")}
-                onClick={(event) => handleNavigationAnchorClick(event, "/umrah")}
-                aria-current={section === "umrah" ? "page" : undefined}
-                className={`text-[13.5px] transition-colors duration-200 cursor-pointer font-semibold hover:text-[#F6B73C] whitespace-nowrap flex items-center gap-1.5 py-3 ${
-                  section === "umrah" ? "text-[#F6B73C]" : "text-slate-200"
-                }`}
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#F6B73C]" aria-hidden="true" />
-                <span>{t.navUmrah}</span>
-              </a>
-
-              {/* 3. Flights */}
-              <a
-                id="nav-flights"
-                href={getLocalizedRouteHref("/flights")}
-                onClick={(event) => handleNavigationAnchorClick(event, "/flights")}
-                aria-current={section === "flights" ? "page" : undefined}
-                className={`text-[13.5px] transition-colors duration-200 cursor-pointer font-medium hover:text-[#F6B73C] whitespace-nowrap py-3 ${
-                  section === "flights" ? "text-[#F6B73C] font-semibold" : "text-slate-300"
-                }`}
-              >
-                {t.navFlights}
-              </a>
-
-              {/* 4. Hotels */}
-              <a
-                id="nav-hotels"
-                href={getLocalizedRouteHref("/hotels")}
-                onClick={(event) => handleNavigationAnchorClick(event, "/hotels")}
-                aria-current={section === "hotels" ? "page" : undefined}
-                className={`text-[13.5px] transition-colors duration-200 cursor-pointer font-medium hover:text-[#F6B73C] whitespace-nowrap py-3 ${
-                  section === "hotels" ? "text-[#F6B73C] font-semibold" : "text-slate-300"
-                }`}
-              >
-                {t.navHotels}
-              </a>
-
-              {/* 5. Visa Checklists */}
-              <a
-                id="nav-visa"
-                href={getLocalizedRouteHref("/visa")}
-                onClick={(event) => handleNavigationAnchorClick(event, "/visa")}
-                aria-current={section === "visa" ? "page" : undefined}
-                className={`text-[13.5px] transition-colors duration-200 cursor-pointer font-medium hover:text-[#F6B73C] whitespace-nowrap py-3 ${
-                  section === "visa" ? "text-[#F6B73C] font-semibold" : "text-slate-300"
-                }`}
-              >
-                {t.navVisa}
-              </a>
-
-              {/* 6. Destinations & Global Attractions Mega Menu */}
-              <div
-                ref={destinationsMenuRef}
-                className="relative"
-                onMouseEnter={() => {
-                  if (!toolsMenuRef.current?.contains(document.activeElement)) {
-                    setDesktopMenuOpen("destinations");
-                  }
-                }}
-                onMouseLeave={() => {
-                  if (!destinationsMenuRef.current?.contains(document.activeElement)) {
-                    setDesktopMenuOpen((current) => current === "destinations" ? null : current);
-                  }
-                }}
-                onFocusCapture={(event) => {
-                  const previousTarget = event.relatedTarget as Node | null;
-                  if (!previousTarget || !destinationsMenuRef.current?.contains(previousTarget)) {
-                    setDesktopMenuOpen("destinations");
-                  }
-                }}
-                onBlurCapture={(event) => {
-                  const nextTarget = event.relatedTarget as Node | null;
-                  if (!nextTarget || !destinationsMenuRef.current?.contains(nextTarget)) {
-                    setDesktopMenuOpen((current) => current === "destinations" ? null : current);
-                  }
-                }}
-                onKeyDown={(event) => {
-                  if (event.key === "Escape") {
-                    event.preventDefault();
-                    setDesktopMenuOpen(null);
-                    destinationsDisclosureRef.current?.focus();
-                  }
-                }}
-              >
-                <div className="flex items-center gap-0.5">
-                  <a
-                    id="nav-destinations-megamenu"
-                    href={getLocalizedRouteHref("/destinations")}
-                    onClick={(event) => handleNavigationAnchorClick(event, "/destinations")}
-                    aria-current={section === "destinations" || section === "experiences" || section === "attractions" ? "page" : undefined}
-                    className={`text-[13.5px] transition-colors duration-200 cursor-pointer font-medium hover:text-[#F6B73C] whitespace-nowrap py-3 ${
-                      section === "destinations" || section === "experiences" || section === "attractions"
-                        ? "text-[#F6B73C] font-semibold"
-                        : "text-slate-300"
-                    }`}
-                  >
-                    {t.navDestinations}
-                  </a>
-                  <button
-                    ref={destinationsDisclosureRef}
-                    type="button"
-                    aria-label={isBn ? "গন্তব্য মেনু খুলুন বা বন্ধ করুন" : "Toggle destinations menu"}
-                    aria-expanded={desktopMenuOpen === "destinations"}
-                    aria-controls="destinations-mega-panel"
-                    onClick={() => setDesktopMenuOpen((current) => current === "destinations" ? null : "destinations")}
-                    className="w-8 h-8 rounded-md flex items-center justify-center text-slate-300 hover:text-[#F6B73C] hover:bg-white/5 transition-colors cursor-pointer focus-visible:outline-none"
-                  >
-                    <ChevronDown
-                      size={13}
-                      aria-hidden="true"
-                      className={`transition-transform duration-150 ${desktopMenuOpen === "destinations" ? "rotate-180 text-[#F6B73C]" : ""}`}
-                    />
-                  </button>
-                </div>
-
-                <div
-                  id="destinations-mega-panel"
-                  role="region"
-                  aria-label={isBn ? "গন্তব্য ও অ্যাক্টিভিটি পাস" : "Destination and attraction guides"}
-                  aria-hidden={desktopMenuOpen !== "destinations"}
-                  className={`${desktopMenuOpen === "destinations" ? "visible opacity-100" : "invisible opacity-0 pointer-events-none"} transition-all duration-150 absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[780px] lg:w-[860px] z-50`}
-                >
-                  <div className="bg-brand-navy border border-white/15 rounded-3xl shadow-2xl p-6 grid grid-cols-12 gap-6 text-left">
-                    {/* Column 1: Asia & Middle East Pillars (4 Cols) */}
-                    <div className="col-span-4 space-y-3 border-r border-white/10 pr-5">
-                      <div className="space-y-0.5">
-                        <span className="text-[10px] font-mono text-[#F6B73C] font-bold uppercase tracking-wider block">
-                          {isBn ? "এশিয়া ও মধ্যপ্রাচ্য গাইড" : "Asia & Middle East Pillars"}
-                        </span>
-                        <span className="text-xs text-slate-400 block">
-                          {isBn ? "ভিসা + ফ্লাইট + BDT বাজেট গাইড" : "Full Visa, Flight & Hotel Guides"}
-                        </span>
-                      </div>
-
-                      <div className="space-y-1">
-                        {[
-                          {
-                            label: isBn ? "🇳🇵 নেপাল (কাঠমান্ডু ও পোখরা)" : "🇳🇵 Nepal (Kathmandu & Pokhara)",
-                            sub: isBn ? "ফ্রি SAARC অন-অ্যারাইভাল ভিসা" : "Free SAARC VOA · Check live fares",
-                            path: "/destinations/nepal-guide",
-                          },
-                          {
-                            label: isBn ? "🇹🇭 থাইল্যান্ড (ব্যাংকক ও ফুকেট)" : "🇹🇭 Thailand (Bangkok & Phuket)",
-                            sub: isBn ? "শপিং, হালাল ফুড ও আইল্যান্ড" : "Halal dining, shopping & islands",
-                            path: "/destinations/thailand-guide",
-                          },
-                          {
-                            label: isBn ? "🇲🇾 মালয়েশিয়া (কুয়ালালামপুর)" : "🇲🇾 Malaysia (KL & Genting)",
-                            sub: isBn ? "ই-ভিসা ও ফ্যামিলি হাব" : "Fast e-Visa · Family favorite",
-                            path: "/destinations/malaysia-guide",
-                          },
-                          {
-                            label: isBn ? "🇸🇬 সিঙ্গাপুর (মেরিনা বে ও সেন্টোসা)" : "🇸🇬 Singapore (Sentosa & Bugis)",
-                            sub: isBn ? "MRT গাইড ও থিম পার্ক" : "SimplyGo MRT & Universal Studios",
-                            path: "/destinations/singapore-guide",
-                          },
-                          {
-                            label: isBn ? "🇲🇻 মালদ্বীপ (মাফুশি ও রিসোর্ট)" : "🇲🇻 Maldives (Maafushi & Resorts)",
-                            sub: isBn ? "ফ্রি ভিসা · বাজেট ও ওয়াটার ভিলা" : "Free VOA · Local island & resorts",
-                            path: "/destinations/maldives-guide",
-                          },
-                          {
-                            label: isBn ? "🇦🇪 দুবাই ও আবুধাবি (UAE)" : "🇦🇪 Dubai & Abu Dhabi (UAE)",
-                            sub: isBn ? "ডেজার্ট সাফারি ও বুর্জ খলিফা" : "Desert Safari, Deira & Downtown",
-                            path: "/destinations/dubai-guide",
-                          },
-                        ].map((item, idx) => (
-                          <a
-                            key={idx}
-                            href={getLocalizedRouteHref(item.path)}
-                            onClick={(event) => handleNavigationAnchorClick(event, item.path)}
-                            aria-current={isCurrentNavigationPath(item.path) ? "page" : undefined}
-                            className={`w-full text-left px-3 py-2 rounded-xl hover:bg-white/8 transition-colors block cursor-pointer ${isCurrentNavigationPath(item.path) ? "bg-white/8 ring-1 ring-inset ring-[#F6B73C]/35" : ""}`}
-                          >
-                            <div className="text-xs font-semibold text-white">{item.label}</div>
-                            <div className="text-[11px] text-slate-400">{item.sub}</div>
-                          </a>
-                        ))}
-                      </div>
-
-                      <a
-                        href={getLocalizedRouteHref("/destinations")}
-                        onClick={(event) => handleNavigationAnchorClick(event, "/destinations")}
-                        aria-current={isCurrentNavigationPath("/destinations") ? "page" : undefined}
-                        className={`w-full text-left px-3 pt-1 text-xs font-semibold text-[#F6B73C] hover:underline cursor-pointer ${isCurrentNavigationPath("/destinations") ? "underline underline-offset-2" : ""}`}
-                      >
-                        {isBn ? "সবগুলো এশিয়ান গন্তব্য দেখুন →" : "View All Asian Destination Guides →"}
-                      </a>
-                    </div>
-
-                    {/* Column 2: Europe, UK & USA Hubs — Tiqets Official (4 Cols) */}
-                    <div className="col-span-4 space-y-3 border-r border-white/10 pr-5">
-                      <div className="space-y-0.5">
-                        <span className="text-[10px] font-mono text-[#F6B73C] font-bold uppercase tracking-wider block">
-                          {isBn ? "ইউরোপ, যুক্তরাজ্য ও আমেরিকা (Tiqets)" : "Europe, UK & USA (Tiqets)"}
-                        </span>
-                        <span className="text-xs text-slate-400 block">
-                          {isBn ? "স্কিপ-দ্য-লাইন মিউজিয়াম ও পাস" : "Skip-the-Line Passes & Bundles"}
-                        </span>
-                      </div>
-
-                      <div className="space-y-1.5">
-                        {[
-                          {
-                            label: isBn ? "🇫🇷 প্যারিস, ফ্রান্স (Paris)" : "🇫🇷 Paris, France (Schengen)",
-                            sub: isBn ? "লুভর, আইফেল টাওয়ার ও সেইন ক্রুজ" : "Louvre, Eiffel Tower & Seine Cruise",
-                            path: "/destinations/paris-guide",
-                          },
-                          {
-                            label: isBn ? "🇬🇧 লন্ডন, যুক্তরাজ্য (London)" : "🇬🇧 London, United Kingdom",
-                            sub: isBn ? "লন্ডন আই, টাওয়ার অব লন্ডন ও টেমস" : "Tower of London, Thames & London Eye",
-                            path: "/destinations/london-guide",
-                          },
-                          {
-                            label: isBn ? "🇮🇹 রোম, মিলান ও ভেনিস (Italy)" : "🇮🇹 Rome, Milan & Venice (Italy)",
-                            sub: isBn ? "কলোসিয়াম, দুওমো ও ভেনিস গন্ডোলা" : "Colosseum, Milan Duomo & Gondola",
-                            path: "/destinations/italy-guide",
-                          },
-                          {
-                            label: isBn ? "🇺🇸 নিউ ইয়র্ক সিটি (USA)" : "🇺🇸 New York City (USA)",
-                            sub: isBn ? "স্ট্যাচু অব লিবার্টি ও SUMMIT ডেক" : "Statue of Liberty, Harbor & SUMMIT",
-                            path: "/destinations/new-york-guide",
-                          },
-                        ].map((item, idx) => (
-                          <a
-                            key={idx}
-                            href={getLocalizedRouteHref(item.path)}
-                            onClick={(event) => handleNavigationAnchorClick(event, item.path)}
-                            aria-current={isCurrentNavigationPath(item.path) ? "page" : undefined}
-                            className={`w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/8 transition-colors block cursor-pointer ${isCurrentNavigationPath(item.path) ? "bg-white/8 ring-1 ring-inset ring-[#F6B73C]/35" : ""}`}
-                          >
-                            <div className="text-xs font-semibold text-white">{item.label}</div>
-                            <div className="text-[11px] text-slate-400">{item.sub}</div>
-                          </a>
-                        ))}
-                      </div>
-
-                      <a
-                        href={getLocalizedRouteHref("/experiences/europe")}
-                        onClick={(event) => handleNavigationAnchorClick(event, "/experiences/europe")}
-                        aria-current={isCurrentNavigationPath("/experiences/europe") ? "page" : undefined}
-                        className={`w-full text-left px-3 pt-1 text-xs font-semibold text-[#F6B73C] hover:underline cursor-pointer ${isCurrentNavigationPath("/experiences/europe") ? "underline underline-offset-2" : ""}`}
-                      >
-                        {isBn
-                          ? "ইউরোপ, UK ও USA-এর সব পাস দেখুন →"
-                          : "Browse Europe, UK & USA Hub →"}
-                      </a>
-
-                      <a
-                        href={getLocalizedRouteHref("/attractions")}
-                        onClick={(event) => handleNavigationAnchorClick(event, "/attractions")}
-                        aria-current={isCurrentNavigationPath("/attractions") ? "page" : undefined}
-                        className={`w-full text-left px-3 pt-1 text-xs font-semibold text-emerald-400 hover:underline cursor-pointer ${isCurrentNavigationPath("/attractions") ? "underline underline-offset-2" : ""}`}
-                      >
-                        {isBn
-                          ? "৫৯টি ইউরোপিয়ন আকর্ষণ দেখুন →"
-                          : "Browse 59 European Attractions →"}
-                      </a>
-                    </div>
-
-                    {/* Column 3: Asia Attractions (Klook) + KKday Promo (4 Cols) */}
-                    <div className="col-span-4 flex flex-col justify-between space-y-4">
-                      <div className="space-y-3">
-                        <div className="space-y-0.5">
-                          <span className="text-[10px] font-mono text-emerald-400 font-bold uppercase tracking-wider block">
-                            {isBn ? "এশিয়া ও দুবাই ডে-পাস (Klook)" : "Asia & Dubai Passes (Klook)"}
-                          </span>
-                          <span className="text-xs text-slate-400 block">
-                            {isBn
-                              ? "বাংলাদেশিদের শীর্ষ বুকিংকৃত আকর্ষণ"
-                              : "Top Residency Experiences"}
-                          </span>
-                        </div>
-
-                        <div className="space-y-1.5">
-                          {[
-                            {
-                              label: isBn ? "🇦🇪 দুবাই সাফারি ও বুর্জ খলিফা" : "🇦🇪 Dubai Safari & Burj Khalifa",
-                              sub: isBn ? "মিউজিয়াম অব দ্য ফিউচার ও ডিনার ক্রুজ" : "Museum of the Future + Red Dunes",
-                              path: "/experiences/asia",
-                            },
-                            {
-                              label: isBn ? "🇹🇭 ব্যাংকক সাফারি ওয়ার্ল্ড ও ক্রুজ" : "🇹🇭 Bangkok Safari World & Cruise",
-                              sub: isBn ? "হালাল চাও ফ্রায়া ডিনার ও স্কাইওয়াক" : "Halal Chao Phraya Cruise & SkyWalk",
-                              path: "/experiences/asia",
-                            },
-                            {
-                              label: isBn ? "🇸🇬 সিঙ্গাপুর ও গেন্টিং হাইল্যান্ডস" : "🇸🇬 Universal Studios & Genting",
-                              sub: isBn ? "গার্ডেন্স বাই দ্য বে ও কেবল কার" : "Gardens by the Bay & Awana SkyWay",
-                              path: "/experiences/asia",
-                            },
-                          ].map((item, idx) => (
-                            <a
-                              key={idx}
-                              href={getLocalizedRouteHref(item.path)}
-                              onClick={(event) => handleNavigationAnchorClick(event, item.path)}
-                              aria-current={isCurrentNavigationPath(item.path) ? "page" : undefined}
-                              className={`w-full text-left px-3 py-2 rounded-xl hover:bg-white/8 transition-colors block cursor-pointer ${isCurrentNavigationPath(item.path) ? "bg-white/8 ring-1 ring-inset ring-[#F6B73C]/35" : ""}`}
-                            >
-                              <div className="text-xs font-semibold text-white">{item.label}</div>
-                              <div className="text-[11px] text-slate-400">{item.sub}</div>
-                            </a>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Featured Callout Card inside Mega Menu.
-
-                          GATED ON THE PROMO'S OWN EXPIRY. The container was
-                          previously rendered unconditionally while only its
-                          *copy* was gated, so after 31 October 2026 the menu
-                          still carried a KKday card advertising a finished
-                          10.10 sale and duplicating Klook, which is the featured
-                          partner in the column beside it.
-
-                          KKday's functionality is untouched: the partner
-                          registry entry, the affiliate deep link, the
-                          /kkday-hotels page and the klook/kkdayHotels fallbacks
-                          all remain. Only this promotional placement is hidden.
-
-                          To run a future KKday campaign, set a new `expiresAt`
-                          (and matching copy) on KKDAY_PROMO and the card returns
-                          automatically. Do not re-add the markup ungated. */}
-                      {isPromoActive(KKDAY_PROMO.expiresAt) && (
-                      <div className="bg-white/6 border border-white/12 rounded-2xl p-3.5 space-y-2">
-                        <div className="flex items-center justify-between text-[11px] font-mono">
-                          <span className="text-cyan-300 font-bold inline-flex items-center gap-1.5">
-                            <span>{isBn ? "KKday ১০.১০ উইন্টার সেল (৩০% ছাড়)" : "KKday 10.10 Winter Sale (30% OFF)"}</span>
-                          </span>
-                          <span className="text-amber-300 font-semibold">30% Codes</span>
-                        </div>
-                        <p className="text-[11px] text-slate-300 leading-relaxed">
-                          {isBn
-                            ? "জাপান স্কি ট্যুর, থিম পার্ক ও এয়ারপোর্ট রেল পাসে ৩০% প্রোমো কোড (1010TOURS, 1010MOVE, 1010TIX)।"
-                            : "30% OFF promo codes for Japan ski tours, theme parks & airport express rail (1010TOURS, 1010MOVE, 1010TIX)."}
-                        </p>
-                        <div className="grid grid-cols-2 gap-2 pt-0.5">
-                          <a
-                            href={getLocalizedRouteHref("/experiences")}
-                            onClick={(event) => handleNavigationAnchorClick(event, "/experiences")}
-                            aria-current={isCurrentNavigationPath("/experiences") ? "page" : undefined}
-                            className={`bg-brand-gold hover:bg-brand-gold-dark text-brand-navy font-bold text-[11px] py-2 px-2.5 rounded-xl transition-colors cursor-pointer ${isCurrentNavigationPath("/experiences") ? "underline underline-offset-2" : ""}`}
-                          >
-                            {isBn ? "অ্যাক্টিভিটি হাব →" : "All Passes →"}
-                          </a>
-                          <a
-                            href={resolvePartnerUrl(AFFILIATE_LINKS.kkday)}
-                            target="_blank"
-                            rel="noopener noreferrer sponsored"
-                            className="bg-cyan-400 hover:bg-cyan-300 text-[#0B192C] font-bold text-[11px] py-2 px-2.5 rounded-xl transition-colors text-center"
-                          >
-                            {isBn ? "KKday ৩০% ডিল ↗" : "KKday 30% Sale ↗"}
-                          </a>
-                        </div>
-                      </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* 7. PRIMARY TOP-LEVEL BLOG LINK (Crawl Depth = 1 for Topical Authority) */}
-              <a
-                id="nav-blog"
-                href={getLocalizedRouteHref("/blog")}
-                onClick={(event) => handleNavigationAnchorClick(event, "/blog")}
-                aria-current={section === "blog" ? "page" : undefined}
-                className={`text-[13.5px] transition-colors duration-200 cursor-pointer font-medium hover:text-[#F6B73C] whitespace-nowrap py-3 ${
-                  section === "blog" ? "text-[#F6B73C] font-semibold" : "text-slate-300"
-                }`}
-              >
-                {t.navBlog}
-              </a>
-
-              {/* 8. COMPACT UTILITY MENU: TOOLS, BUDGETS & PRE-DEPARTURE HUB */}
-              <div
-                ref={toolsMenuRef}
-                className="relative"
-                onMouseEnter={() => {
-                  if (!destinationsMenuRef.current?.contains(document.activeElement)) {
-                    setDesktopMenuOpen("tools");
-                  }
-                }}
-                onMouseLeave={() => {
-                  if (!toolsMenuRef.current?.contains(document.activeElement)) {
-                    setDesktopMenuOpen((current) => current === "tools" ? null : current);
-                  }
-                }}
-                onFocusCapture={(event) => {
-                  const previousTarget = event.relatedTarget as Node | null;
-                  if (!previousTarget || !toolsMenuRef.current?.contains(previousTarget)) {
-                    setDesktopMenuOpen("tools");
-                  }
-                }}
-                onBlurCapture={(event) => {
-                  const nextTarget = event.relatedTarget as Node | null;
-                  if (!nextTarget || !toolsMenuRef.current?.contains(nextTarget)) {
-                    setDesktopMenuOpen((current) => current === "tools" ? null : current);
-                  }
-                }}
-                onKeyDown={(event) => {
-                  if (event.key === "Escape") {
-                    event.preventDefault();
-                    setDesktopMenuOpen(null);
-                    toolsDisclosureRef.current?.focus();
-                  }
-                }}
-              >
-                <div className="flex items-center gap-0.5">
-                  <a
-                    id="nav-tools-megamenu"
-                    href={getLocalizedRouteHref("/tools")}
-                    onClick={(event) => handleNavigationAnchorClick(event, "/tools")}
-                    aria-current={["costs", "tools", "contact", "sitemap", "banking"].includes(section) ? "page" : undefined}
-                    className={`text-[13.5px] transition-colors duration-200 cursor-pointer font-medium hover:text-[#F6B73C] whitespace-nowrap py-3 ${
-                      ["costs", "tools", "contact", "sitemap", "banking"].includes(section)
-                        ? "text-[#F6B73C] font-semibold"
-                        : "text-slate-300"
-                    }`}
-                  >
-                    {t.navTools}
-                  </a>
-                  <button
-                    ref={toolsDisclosureRef}
-                    type="button"
-                    aria-label={isBn ? "টুলস মেনু খুলুন বা বন্ধ করুন" : "Toggle tools menu"}
-                    aria-expanded={desktopMenuOpen === "tools"}
-                    aria-controls="tools-mega-panel"
-                    onClick={() => setDesktopMenuOpen((current) => current === "tools" ? null : "tools")}
-                    className="w-8 h-8 rounded-md flex items-center justify-center text-slate-300 hover:text-[#F6B73C] hover:bg-white/5 transition-colors cursor-pointer focus-visible:outline-none"
-                  >
-                    <ChevronDown
-                      size={13}
-                      aria-hidden="true"
-                      className={`transition-transform duration-150 ${desktopMenuOpen === "tools" ? "rotate-180 text-[#F6B73C]" : ""}`}
-                    />
-                  </button>
-                </div>
-
-                <div
-                  id="tools-mega-panel"
-                  role="region"
-                  aria-label={isBn ? "টুলস, বাজেট ও সাপোর্ট" : "Travel tools, budgets and support"}
-                  aria-hidden={desktopMenuOpen !== "tools"}
-                  className={`${desktopMenuOpen === "tools" ? "visible opacity-100" : "invisible opacity-0 pointer-events-none"} transition-all duration-150 absolute right-0 top-full pt-2 w-[340px] z-50`}
-                >
-                  <div className="bg-brand-navy border border-white/15 rounded-3xl shadow-2xl p-4 space-y-1.5 text-left">
-                    <span className="text-[10px] font-mono text-[#F6B73C] font-bold uppercase tracking-wider block px-2 pb-1">
-                      {isBn ? "ইন্টারেক্টিভ টুলস ও হেল্পলাইন" : "Calculators, Checklists & Support"}
-                    </span>
-
-                    {[
-                      {
-                        id: "costs",
-                        icon: BarChart3,
-                        label: isBn ? "ট্রিপ বাজেট গাইড" : "Trip Budget Guides",
-                        sub: isBn ? "৬টি গন্তব্যের কোটেশন ও খরচের খাত" : "Quote planning for six destinations",
-                        path: "/costs",
-                      },
-                      {
-                        id: "currency-converter",
-                        icon: DollarSign,
-                        label: isBn ? "কারেন্সি কনভার্টার" : "Currency Converter",
-                        sub: isBn ? "Provider ও তারিখসহ দৈনিক রেফারেন্স রেট" : "Daily reference rates with provider and date",
-                        path: "/tools/currency-converter",
-                      },
-                      {
-                        id: "budget-calculator",
-                        icon: Calculator,
-                        label: isBn ? "ট্রিপ কস্ট এস্টিমেটর" : "Trip Cost Estimator",
-                        sub: isBn ? "৬ গন্তব্য · কোটেশন, যাত্রী ও রুম-রাত" : "Six destinations · quotes, travellers & room-nights",
-                        path: "/tools/budget-calculator",
-                      },
-                      {
-                        id: "packing-checklist",
-                        icon: Check,
-                        label: isBn ? "স্মার্ট প্যাকিং চেকলিস্ট" : "Smart Packing Checklist",
-                        sub: isBn ? "কেবিন ওজন, তরল ও পাওয়ার ব্যাংক নিয়ম" : "Carry-on, 100ml liquids & power-bank rules",
-                        path: "/tools/packing-checklist",
-                      },
-                      {
-                        id: "airport-codes",
-                        icon: MapPin,
-                        label: isBn ? "এয়ারপোর্ট কোড ডিরেক্টরি (IATA)" : "IATA Airport Codes Directory",
-                        sub: isBn ? "DAC সহ বিশ্বব্যাপী কোড ও টার্মিনাল" : "DAC & worldwide codes with terminals",
-                        path: "/tools/airport-codes",
-                      },
-                      {
-                        id: "banking",
-                        icon: CreditCard,
-                        label: isBn ? "ডলার এনডোর্সমেন্ট ও ডুয়েল কারেন্সি কার্ড" : "Dollar Endorsement & Dual-Currency Cards",
-                        sub: isBn ? "USD 18,000 সীমা, $300 নিয়ম ও NOC" : "USD 18,000 ceiling, $300 rule & NOC",
-                        path: "/banking",
-                      },
-                      {
-                        id: "pre-departure",
-                        icon: Plane,
-                        label: isBn ? "প্রি-ডিপার্চার ও দূতাবাস হেল্পলাইন" : "Pre-Departure & Embassy Hub",
-                        sub: isBn ? "লাগেজ নিয়ম, জমজম ও জরুরি নাম্বার" : "DAC baggage, Zamzam & embassy contacts",
-                        path: "/pre-departure",
-                      },
-                      {
-                        id: "airhelp",
-                        icon: ShieldCheck,
-                        label: isBn ? "ফ্লাইট-সমস্যার দাবি যাচাই (AirHelp)" : "Flight Disruption Check (AirHelp)",
-                        sub: isBn ? "যোগ্যতা ঘটনার বিবরণের ওপর নির্ভর করে" : "Eligibility depends on case details",
-                        path: "/tools/flight-delay-claim",
-                      },
-                      {
-                        id: "contact",
-                        icon: MessageSquare,
-                        label: isBn ? "যোগাযোগ ও ভ্রমণ-সহায়তা" : "Contact & Trip Help",
-                        sub: isBn ? "WhatsApp-এ প্রশ্ন করুন" : "Ask a question on WhatsApp",
-                        path: "/contact",
-                      },
-                    ].map((toolItem) => {
-                      const IconComp = toolItem.icon;
-                      return (
-                        <a
-                          key={toolItem.id}
-                          href={getLocalizedRouteHref(toolItem.path)}
-                          onClick={(event) => handleNavigationAnchorClick(event, toolItem.path)}
-                          aria-current={isCurrentNavigationPath(toolItem.path) ? "page" : undefined}
-                          className={`w-full text-left px-3 py-2 rounded-xl hover:bg-white/8 transition-colors flex items-start gap-2.5 cursor-pointer ${isCurrentNavigationPath(toolItem.path) ? "bg-white/10 ring-1 ring-inset ring-[#F6B73C]/35" : ""}`}
-                        >
-                          <IconComp className="w-4 h-4 text-[#F6B73C] shrink-0 mt-0.5" />
-                          <div>
-                            <div className="text-xs font-semibold text-white">{toolItem.label}</div>
-                            <div className="text-[11px] text-slate-400">{toolItem.sub}</div>
-                          </div>
-                        </a>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-            </nav>
-
-            {/* Start Trip CTA Right */}
-            <div className="flex items-center gap-4">
-              <button
-                id="btn-start-trip-cta"
-                onClick={() => navigateTo("/destinations")}
-                className="hidden xl:block bg-[#F6B73C] text-brand-navy hover:bg-[#D4941A] font-bold text-sm rounded-full px-5 py-2 shadow-md transition-colors whitespace-nowrap cursor-pointer"
-              >
-                {t.startTripCta}
-              </button>
-
-              {/* Mobile Hamburger Menu Burger */}
-              <button
-                type="button"
-                id="mobile-menu-burger"
-                ref={mobileMenuTriggerRef}
-                aria-label={isBn ? "নেভিগেশন মেনু খুলুন" : "Open navigation menu"}
-                aria-expanded={mobileMenuOpen}
-                aria-controls="mobile-intent-drawer"
-                onClick={() => setMobileMenuOpen(true)}
-                className="xl:hidden w-11 h-11 rounded-xl flex flex-col items-center justify-center gap-1.5 hover:bg-white/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] cursor-pointer transition-colors"
-              >
-                <span className="w-5 h-[2px] bg-[#F6B73C] rounded-full transition-all"></span>
-                <span className="w-5 h-[2px] bg-[#F6B73C] rounded-full transition-all"></span>
-                <span className="w-5 h-[2px] bg-[#F6B73C] rounded-full transition-all"></span>
-              </button>
-            </div>
-          </div>
-
-          {/* Mobile Sliding Navigation Drawer — Grouped by User Intent with Collapsible Sub-Menus */}
-          {mobileMenuOpen && (
-            <div
-              id="mobile-intent-drawer"
-              role="dialog"
-              aria-modal="true"
-              aria-label={isBn ? "মোবাইল নেভিগেশন মেনু" : "Mobile navigation menu"}
-              className="fixed inset-0 z-50 xl:hidden"
-            >
-              {/* Semi-transparent backdrop with click-to-close */}
-              <div
-                className="fixed inset-0 bg-black/65 backdrop-blur-xs transition-opacity"
-                onClick={() => setMobileMenuOpen(false)}
-                aria-hidden="true"
-              />
-
-              {/* Sliding drawer from right */}
-              <div
-                ref={mobileDrawerPanelRef}
-                tabIndex={-1}
-                className="fixed top-0 right-0 h-full w-[340px] max-w-[90vw] bg-brand-navy shadow-2xl flex flex-col z-10 border-l border-white/10"
-              >
-                {/* Drawer Header */}
-                <div className="h-15 px-4 flex items-center justify-between border-b border-white/10 shrink-0">
-                  <div className="flex flex-col items-start gap-0.5">
-                    <img
-                      src="/assets/brand/svg/ural-wordmark-v1.svg"
-                      alt="URAL"
-                      width="70"
-                      height="24"
-                      className="h-6 w-auto"
-                    />
-                    <span className="text-[10px] text-slate-300 block">
-                      {BRAND_TAGLINE}
-                    </span>
-                  </div>
-                  <button
-                    ref={mobileMenuCloseRef}
-                    type="button"
-                    aria-label={isBn ? "মেনু বন্ধ করুন" : "Close navigation menu"}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="w-11 h-11 rounded-xl flex items-center justify-center text-[#F6B73C] hover:text-white hover:bg-white/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] transition-colors cursor-pointer"
-                  >
-                    <X size={20} />
-                  </button>
-                </div>
-
-                {/* Compact Pinned Top Shortcuts (Zero-Scroll High-Frequency Entry Points) */}
-                <div className="px-3.5 pt-3 pb-2.5 border-b border-white/8 grid grid-cols-2 gap-2 shrink-0">
-                  <button
-                    type="button"
-                    aria-current={section === "home" ? "page" : undefined}
-                    onClick={() => {
-                      navigateTo("/");
-                      setMobileMenuOpen(false);
-                    }}
-                    className={`min-h-[44px] px-3 py-2 rounded-xl text-left text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] ${
-                      section === "home"
-                        ? "bg-[#F6B73C]/15 text-[#F6B73C] border border-[#F6B73C]/40"
-                        : "bg-white/5 text-white/90 hover:bg-white/10 border border-white/8"
-                    }`}
-                  >
-                    <span>{t.navHome}</span>
-                    <ArrowRight size={12} className="opacity-70 shrink-0" />
-                  </button>
-
-                  <button
-                    type="button"
-                    aria-current={section === "umrah" ? "page" : undefined}
-                    onClick={() => {
-                      navigateTo("/umrah");
-                      setMobileMenuOpen(false);
-                    }}
-                    className={`min-h-[44px] px-3 py-2 rounded-xl text-left text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] ${
-                      section === "umrah"
-                        ? "bg-[#F6B73C] text-brand-navy"
-                        : "bg-[#F6B73C]/15 text-[#F6B73C] hover:bg-[#F6B73C]/25 border border-[#F6B73C]/35"
-                    }`}
-                  >
-                    <span className="truncate">{t.navUmrah}</span>
-                    <ArrowRight size={12} className="shrink-0" />
-                  </button>
-                </div>
-
-                {/* Collapsible User-Intent Accordion Navigation */}
-                <nav
-                  aria-label={isBn ? "প্রধান মোবাইল নেভিগেশন" : "Primary mobile navigation by intent"}
-                  className="flex-1 px-3.5 py-2.5 overflow-y-auto space-y-2"
-                >
-                  {([
-                    {
-                      id: "booking" as const,
-                      title: isBn ? "ফ্লাইট, হোটেল ও ভিসা বুকিং" : "Flights, Hotels & Visas",
-                      subtitle: isBn
-                        ? "ঢাকা রুট · হালাল হোটেল · ই-ভিসা চেকলিস্ট"
-                        : "Dhaka fares · Hotel zones · Visa rules",
-                      isActiveGroup: ["flights", "hotels", "visa", "umrah"].includes(section),
-                      primaryLinks: [
-                        {
-                          id: "flights",
-                          label: t.navFlights,
-                          meta: isBn ? "ঢাকা থেকে ৬টি প্রধান রুট" : "Compare Dhaka (DAC) routes",
-                          path: "/flights",
-                        },
-                        {
-                          id: "hotels",
-                          label: t.navHotels,
-                          meta: isBn ? "হালাল ও ফ্যামিলি জোন গাইড" : "Family & Halal hotel areas",
-                          path: "/hotels",
-                        },
-                        {
-                          id: "visa",
-                          label: t.navVisa,
-                          meta: isBn ? "অন-অ্যারাইভাল ও ই-ভিসা ধাপ" : "Free VOA & e-Visa checklists",
-                          path: "/visa",
-                        },
-                        {
-                          id: "umrah",
-                          label: isBn ? "ওমরাহ ও হজ প্ল্যানার ২০২৬" : "Umrah & Hajj 2026 Hub",
-                          meta: isBn ? "Nusuk অ্যাপ ও DIY খরচ" : "Nusuk permit & DIY cost",
-                          path: "/umrah",
-                        },
-                      ],
-                      quickChips: [
-                        { label: isBn ? "কাঠমান্ডু ফ্লাইট" : "Dhaka → KTM", path: "/flights/dhaka-kathmandu" },
-                        { label: isBn ? "ব্যাংকক ফ্লাইট" : "Dhaka → BKK", path: "/flights/dhaka-bangkok" },
-                        { label: isBn ? "থাইল্যান্ড ই-ভিসা" : "Thai e-Visa", path: "/visa/thailand-visa" },
-                        { label: isBn ? "মালয়েশিয়া ভিসা" : "Malaysia eVisa", path: "/visa/malaysia-visa" },
-                      ],
-                    },
-                    {
-                      id: "destinations" as const,
-                      title: isBn ? "গন্তব্য গাইড ও অ্যাক্টিভিটি পাস" : "Destinations & Attraction Passes",
-                      subtitle: isBn
-                        ? "এশিয়া গাইড · ইউরোপ, UK ও USA পাস"
-                        : "6 Asian hubs · Europe, UK & USA passes",
-                      isActiveGroup: ["destinations", "experiences", "attractions"].includes(section),
-                      primaryLinks: [
-                        {
-                          id: "destinations",
-                          label: t.navDestinations,
-                          meta: isBn ? "নেপাল, থাইল্যান্ড, মালয়েশিয়া ও দুবাই" : "Full country itineraries & tips",
-                          path: "/destinations",
-                        },
-                        {
-                          id: "experiences",
-                          label: t.navExperiences,
-                          meta: isBn ? "Tiqets ও Klook স্কিপ-দ্য-লাইন পাস" : "Tiqets & Klook skip-the-line passes",
-                          path: "/experiences",
-                        },
-                      ],
-                      quickChips: [
-                        { label: isBn ? "নেপাল গাইড" : "Nepal Guide", path: "/destinations/nepal-guide" },
-                        { label: isBn ? "থাইল্যান্ড" : "Thailand", path: "/destinations/thailand-guide" },
-                        { label: isBn ? "মালয়েশিয়া" : "Malaysia", path: "/destinations/malaysia-guide" },
-                        { label: isBn ? "সিঙ্গাপুর" : "Singapore", path: "/destinations/singapore-guide" },
-                        { label: isBn ? "মালদ্বীপ" : "Maldives", path: "/destinations/maldives-guide" },
-                        { label: isBn ? "দুবাই ও UAE" : "Dubai / UAE", path: "/destinations/dubai-guide" },
-                        { label: isBn ? "লন্ডন গাইড" : "London Guide", path: "/destinations/london-guide" },
-                        { label: isBn ? "ইতালি গাইড" : "Italy Guide", path: "/destinations/italy-guide" },
-                        { label: isBn ? "প্যারিস গাইড" : "Paris Guide", path: "/destinations/paris-guide" },
-                        { label: isBn ? "নিউ ইয়র্ক গাইড" : "New York Guide", path: "/destinations/new-york-guide" },
-                        { label: isBn ? "ইউরোপ ও UK অ্যাক্টিভিটি" : "Europe & UK Activities", path: "/experiences/europe" },
-                        { label: isBn ? "এশিয়া অ্যাক্টিভিটি" : "Asia Passes", path: "/experiences/asia" },
-                      ],
-                    },
-                    {
-                      id: "research" as const,
-                      title: isBn ? "ট্রাভেল ব্লগ ও BDT বাজেট হিসাব" : "Blog Guides & BDT Trip Budgets",
-                      subtitle: isBn
-                        ? "বিস্তারিত গাইড · ৫ দিনের খরচ"
-                        : "In-depth guides · 5-day BDT sheets",
-                      isActiveGroup: ["blog", "costs", "banking"].includes(section),
-                      primaryLinks: [
-                        {
-                          id: "blog",
-                          label: isBn ? "সবগুলো ট্রাভেল ব্লগ" : "All Travel Blog Guides",
-                          meta: isBn ? "ওমরাহ, কার্ড এন্ডোর্সমেন্ট ও ইমিগ্রেশন" : "Umrah, Card Endorsement & Visas",
-                          path: "/blog",
-                        },
-                        {
-                          id: "banking",
-                          label: isBn ? "ডলার এন্ডোর্সমেন্ট ও ব্যাংকিং হাব" : "Dollar Endorsement & Banking Hub",
-                          meta: isBn ? "USD 18,000 সীমা, $300 নিয়ম ও NOC" : "USD 18,000 ceiling, $300 rule & NOC",
-                          path: "/banking",
-                        },
-                        {
-                          id: "costs",
-                          label: t.navCosts,
-                          meta: isBn ? "বাজেট, মিড-রেঞ্জ ও ফ্যামিলি খরচ" : "3-tier cost matrices by country",
-                          path: "/costs",
-                        },
-                      ],
-                      quickChips: [
-                        {
-                          label: isBn ? "কার্ড এন্ডোর্সমেন্ট" : "Card Endorsement",
-                          path: "/blog/dual-currency-card-endorsement-bangladesh",
-                        },
-                        {
-                          label: isBn ? "ব্যাংকিং হাব" : "Banking Hub",
-                          path: "/banking",
-                        },
-                        {
-                          label: isBn ? "ঢাকা ইমিগ্রেশন" : "DAC Immigration",
-                          path: "/blog/dhaka-airport-outbound-immigration-checklist-noc-go",
-                        },
-                        {
-                          label: isBn ? "ব্যাংকক মেডিকেল" : "Medical Visa",
-                          path: "/blog/bumrungrad-bangkok-hospital-medical-checkup-visa-guide-bangladesh",
-                        },
-                        {
-                          label: isBn ? "ই-পাসপোর্ট গাইড" : "e-Passport Guide",
-                          path: "/blog/bangladesh-epassport-application-renewal-64-districts-fee-guide",
-                        },
-                      ],
-                    },
-                    {
-                      id: "tools" as const,
-                      title: isBn ? "এয়ারপোর্ট প্রস্তুতি, টুলস ও সাপোর্ট" : "Airport Readiness, Tools & Help",
-                      subtitle: isBn
-                        ? "কারেন্সি কনভার্টার · দূতাবাস · ফ্লাইট-সমস্যার গাইড"
-                        : "FX tool · DAC checklist · flight-disruption guide",
-                      isActiveGroup: ["tools", "sitemap", "preDeparture", "contact"].includes(section),
-                      primaryLinks: [
-                        {
-                          id: "tools",
-                          label: isBn ? "সব ট্রাভেল টুলস হাব" : "All Travel Tools Hub",
-                          meta: isBn ? "লাইভ BDT রেট, ক্যালকুলেটর ও চেকলিস্ট" : "FX, budget & checklist workspace",
-                          path: "/tools",
-                        },
-                        {
-                          id: "sitemap",
-                          label: isBn ? "ঢাকা এয়ারপোর্ট (DAC) ও দূতাবাস হাব" : "Pre-Departure & Embassy Hub",
-                          meta: isBn ? "লাগেজ নিয়ম, জমজম ও জরুরি নাম্বার" : "Baggage rules, Zamzam & embassies",
-                          path: "/pre-departure",
-                        },
-                        {
-                          id: "airhelp",
-                          label: isBn ? "ফ্লাইট-সমস্যার দাবি যাচাই (AirHelp)" : "Flight Disruption Check (AirHelp)",
-                          meta: isBn ? "যোগ্যতা ঘটনার বিবরণের ওপর নির্ভর করে" : "Eligibility depends on case details",
-                          path: "/tools/flight-delay-claim",
-                        },
-                        {
-                          id: "contact",
-                          label: t.navContact,
-                          meta: isBn ? "WhatsApp বা ইমেইলে প্রশ্ন করুন" : "Ask a question on WhatsApp",
-                          path: "/contact",
-                        },
-                      ],
-                      quickChips: [
-                        {
-                          label: isBn ? "কারেন্সি কনভার্টার" : "Currency Converter",
-                          path: "/tools/currency-converter",
-                        },
-                        {
-                          label: isBn ? "ট্রিপ কস্ট এস্টিমেটর" : "Trip Cost Estimator",
-                          path: "/tools/budget-calculator",
-                        },
-                        {
-                          label: isBn ? "প্যাকিং চেকলিস্ট" : "Packing Checklist",
-                          path: "/tools/packing-checklist",
-                        },
-                        {
-                          label: isBn ? "এয়ারপোর্ট কোড" : "Airport Codes",
-                          path: "/tools/airport-codes",
-                        },
-                      ],
-                    },
-                  ]).map((group) => {
-                    const isExpanded = expandedDrawerGroup === group.id;
-                    return (
-                      <div
-                        key={group.id}
-                        className={`rounded-2xl border transition-colors ${
-                          isExpanded
-                            ? "bg-white/[0.05] border-white/15"
-                            : group.isActiveGroup
-                            ? "bg-white/[0.03] border-[#F6B73C]/35"
-                            : "bg-white/[0.02] border-white/8"
-                        }`}
-                      >
-                        {/* Accordion Trigger Button */}
-                        <button
-                          type="button"
-                          id={`drawer-trigger-${group.id}`}
-                          aria-expanded={isExpanded}
-                          aria-controls={`drawer-panel-${group.id}`}
-                          onClick={() =>
-                            setExpandedDrawerGroup((prev) => (prev === group.id ? null : group.id))
-                          }
-                          className="w-full min-h-[52px] px-3.5 py-2.5 text-left flex items-center justify-between gap-2 cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C]"
-                        >
-                          <div className="min-w-0">
-                            <div className="flex items-center gap-2">
-                              <span
-                                className={`text-[13.5px] font-semibold leading-snug truncate ${
-                                  group.isActiveGroup || isExpanded ? "text-[#F6B73C]" : "text-white"
-                                }`}
-                              >
-                                {group.title}
-                              </span>
-                            </div>
-                            <span className="text-[11px] text-slate-400 block truncate mt-0.5">
-                              {group.subtitle}
-                            </span>
-                          </div>
-                          <ChevronDown
-                            size={16}
-                            className={`shrink-0 text-slate-400 transition-transform duration-200 ${
-                              isExpanded ? "rotate-180 text-[#F6B73C]" : ""
-                            }`}
-                          />
-                        </button>
-
-                        {/* Collapsible Sub-Menu Panel */}
-                        {isExpanded && (
-                          <div
-                            id={`drawer-panel-${group.id}`}
-                            role="region"
-                            aria-labelledby={`drawer-trigger-${group.id}`}
-                            className="px-2.5 pb-2.5 pt-1 border-t border-white/8 space-y-1.5"
-                          >
-                            <div className="space-y-1">
-                              {group.primaryLinks.map((link) => {
-                                const isCurrent =
-                                  section === link.id || isCurrentNavigationPath(link.path);
-                                return (
-                                  <button
-                                    key={link.path}
-                                    type="button"
-                                    aria-current={isCurrent ? "page" : undefined}
-                                    onClick={() => {
-                                      navigateTo(link.path);
-                                      setMobileMenuOpen(false);
-                                    }}
-                                    className={`w-full min-h-[44px] px-3 py-2 rounded-xl text-left flex items-center justify-between gap-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] ${
-                                      isCurrent
-                                        ? "bg-[#F6B73C]/15 text-[#F6B73C]"
-                                        : "hover:bg-white/8 text-white/90"
-                                    }`}
-                                  >
-                                    <div className="min-w-0">
-                                      <div className="text-xs font-semibold truncate">{link.label}</div>
-                                      <div className="text-[11px] text-slate-400 truncate">{link.meta}</div>
-                                    </div>
-                                    <ArrowRight
-                                      size={12}
-                                      className={isCurrent ? "text-[#F6B73C] shrink-0" : "text-slate-500 shrink-0"}
-                                    />
-                                  </button>
-                                );
-                              })}
-                            </div>
-
-                            {group.quickChips.length > 0 && (
-                              <div className="pt-1.5 border-t border-white/6">
-                                <div className="grid grid-cols-2 gap-1.5">
-                                  {group.quickChips.map((chip) => {
-                                    const isCurrent = isCurrentNavigationPath(chip.path);
-                                    return (
-                                      <button
-                                        key={chip.path}
-                                        type="button"
-                                        aria-current={isCurrent ? "page" : undefined}
-                                        onClick={() => {
-                                          navigateTo(chip.path);
-                                          setMobileMenuOpen(false);
-                                        }}
-                                        className={`min-h-[44px] px-2.5 py-1.5 rounded-lg border text-left text-[11px] font-medium truncate transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] ${
-                                          isCurrent
-                                            ? "bg-[#F6B73C]/15 border-[#F6B73C]/45 text-[#F6B73C]"
-                                            : "bg-slate-900/80 hover:bg-white/10 border-white/8 text-slate-200 hover:text-[#F6B73C]"
-                                        }`}
-                                      >
-                                        {chip.label}
-                                      </button>
-                                    );
-                                  })}
-                                </div>
-                              </div>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </nav>
-
-                {/* Drawer CTA Footer (Compact to preserve vertical viewport budget) */}
-                <div className="p-4 border-t border-white/10 bg-brand-navy space-y-2.5 shrink-0">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5">
-                      <a
-                        href={URAL_SOCIAL_LINKS.facebook}
-                        target="_blank"
-                        rel="me noopener noreferrer"
-                        aria-label="URAL on Facebook (@uraltravelbd)"
-                        title="Facebook (@uraltravelbd)"
-                        className="w-11 h-11 rounded-lg bg-white/8 hover:bg-[#F6B73C] text-slate-200 hover:text-brand-navy flex items-center justify-center transition-colors"
-                      >
-                        <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                          <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
-                        </svg>
-                      </a>
-                      <a
-                        href={URAL_SOCIAL_LINKS.instagram}
-                        target="_blank"
-                        rel="me noopener noreferrer"
-                        aria-label="URAL on Instagram (@uraltravelbd)"
-                        title="Instagram (@uraltravelbd)"
-                        className="w-11 h-11 rounded-lg bg-white/8 hover:bg-[#F6B73C] text-slate-200 hover:text-brand-navy flex items-center justify-center transition-colors"
-                      >
-                        <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                        </svg>
-                      </a>
-                      <a
-                        href={URAL_SOCIAL_LINKS.linkedin}
-                        target="_blank"
-                        rel="me noopener noreferrer"
-                        aria-label="URAL on LinkedIn"
-                        title="LinkedIn (URAL Travel Bangladesh)"
-                        className="w-11 h-11 rounded-lg bg-white/8 hover:bg-[#F6B73C] text-slate-200 hover:text-brand-navy flex items-center justify-center transition-colors"
-                      >
-                        <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                          <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-                        </svg>
-                      </a>
-                      <a
-                        href={URAL_SOCIAL_LINKS.tiktok}
-                        target="_blank"
-                        rel="me noopener noreferrer"
-                        aria-label="URAL on TikTok (@uraltravelbd)"
-                        title="TikTok (@uraltravelbd)"
-                        className="w-11 h-11 rounded-lg bg-white/8 hover:bg-[#F6B73C] text-slate-200 hover:text-brand-navy flex items-center justify-center transition-colors"
-                      >
-                        <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 3 15.66a6.34 6.34 0 0 0 10.82 4.5 6.3 6.3 0 0 0 1.86-4.49V8.75a8.28 8.28 0 0 0 4.91 1.6V6.9a4.83 4.83 0 0 1-1-.21z" />
-                        </svg>
-                      </a>
-                    </div>
-                    <LanguageSwitcher
-                      lang={lang}
-                      onToggle={handleLangToggle}
-                      enHref={localeHrefs.en}
-                      bnHref={localeHrefs.bn}
-                    />
-                  </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    <a
-                      href="https://wa.me/8801784385335?text=Hi%20URAL%2C%20I%20need%20travel%20assistance%21"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="min-h-[44px] bg-brand-emerald text-white font-bold text-xs px-3 rounded-xl flex items-center justify-center gap-1.5 shadow transition-colors"
-                    >
-                      <span>WhatsApp</span>
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        navigateTo("/destinations");
-                        setMobileMenuOpen(false);
-                      }}
-                      className="min-h-[44px] bg-[#F6B73C] text-brand-navy hover:bg-[#D4941A] font-bold text-xs px-3 rounded-xl shadow-md text-center transition-colors cursor-pointer"
-                    >
-                      {t.startTripCta}
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-        </header>
-
-      </div>
+      <SiteHeader
+        lang={lang}
+        currentPath={currentPath}
+        model={navigationModel}
+        getHref={getLocalizedRouteHref}
+        onNavigate={navigateTo}
+        onLanguageChange={handleLangToggle}
+        localeHrefs={localeHrefs}
+        utilitySearch={utilitySearch}
+        searchOpen={siteSearchOpen}
+        consentOpen={consentBannerVisible}
+        onRequestSearch={(trigger) => { siteSearchOpenerRef.current = trigger; openSiteSearch(); }}
+        onEmailUpdates={goToSignup}
+      />
 
       {/* ⚡ ACTIVE TEMPLATE RENDER */}
       {section === "home" && (
@@ -3660,23 +2729,12 @@ export default function App() {
               
 
               <h1 className="ural-page-title font-serif text-[clamp(2.3rem,6vw,4.5rem)] font-[900] leading-[1.1] tracking-tight text-white max-w-4xl drop-shadow text-center sm:text-left">
-                {isBn ? (
-                  <>
-                    যেকোনো স্থান থেকে ভ্রমণ <br />
-                    <span className="text-[#F6B73C]">পরিকল্পনা করুন স্মার্টভাবে</span>
-                  </>
-                ) : (
-                  <>
-                    Plan Your Trip <br />
-                    <span className="text-[#F6B73C]">From Anywhere</span>
-                  </>
-                )}
+                {homePositioning.h1Lines[0]} <br />
+                <span className="text-[#F6B73C]">{homePositioning.h1Lines[1]}</span>
               </h1>
               
               <p className="text-white/80 text-[1.1rem] sm:text-[1.2rem] leading-[1.60] max-w-2xl font-sans text-center sm:text-left">
-                {isBn
-                  ? "বাংলাদেশি ভ্রমণকারীদের জন্য তৈরি Flight, Hotel, Visa চেকলিস্ট, Hajj ও Umrah প্রস্তুতি এবং BDT বাজেট গাইড—সবকিছু এক জায়গায়।"
-                  : "Flights, hotels, visas, and destination guides — crafted specifically for Bangladeshi travelers. Your travel intelligence for the world."}
+                {homePositioning.subtitle}
               </p>
 
               {/* High-Intent Above-the-Fold Quick Action Bar */}
@@ -3713,57 +2771,10 @@ export default function App() {
                 </a>
               </div>
 
-              {/* Pill List of Expert Features */}
-              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 sm:gap-4 pt-4">
-                <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/10 bg-white/5 text-white/95 text-xs sm:text-sm font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#F6B73C]" />
-                  {isBn ? "যাচাইকৃত Visa ও Umrah গাইড" : "Expert Visa Guides"}
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/10 bg-white/5 text-white/95 text-xs sm:text-sm font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#F6B73C]" />
-                  {isBn ? "BDT বাজেট হিসাব" : "BDT Pricing"}
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/10 bg-white/5 text-white/95 text-xs sm:text-sm font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#F6B73C]" />
-                  {isBn ? "Halal খাবার ও হোটেল জোন" : "Halal-Friendly Picks"}
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/10 bg-white/5 text-white/95 text-xs sm:text-sm font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#F6B73C]" />
-                  {isBn ? "Dhaka (DAC) ফ্লাইট রুট" : "Dhaka Routes Focus"}
-                </span>
-              </div>
             </div>
           </div>
 
-          {/* Stats Bar Container (Full Width) */}
-          <div id="hero-stats-bar" className="stats-bar bg-brand-navy py-7 px-4 shadow-lg border-t border-b border-[#F6B73C]/20">
-            <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row items-center justify-around gap-6 md:gap-4 md:divide-x md:divide-white/10 text-center select-none">
-              <div className="flex-1 w-full space-y-1">
-                <div className="text-[#F6B73C] text-3xl font-extrabold leading-none">50+</div>
-                <div className="text-white/75 text-[12px] uppercase tracking-widest font-semibold font-sans">
-                  {isBn ? "ট্রাভেল ও Umrah গাইড" : "Travel Guides"}
-                </div>
-              </div>
-              <div className="flex-1 w-full space-y-1 md:pl-4">
-                <div className="text-[#F6B73C] text-3xl font-extrabold leading-none">15+</div>
-                <div className="text-white/75 text-[12px] uppercase tracking-widest font-semibold font-sans">
-                  {isBn ? "জনপ্রিয় গন্তব্য" : "Destinations Covered"}
-                </div>
-              </div>
-              <div className="flex-1 w-full space-y-1 md:pl-4">
-                <div className="text-[#F6B73C] text-3xl font-extrabold leading-none">100%</div>
-                <div className="text-white/75 text-[12px] uppercase tracking-widest font-semibold font-sans">
-                  {isBn ? "বাংলাদেশি পাসপোর্ট ফোকাস" : "BD Traveler Focus"}
-                </div>
-              </div>
-              <div className="flex-1 w-full space-y-1 md:pl-4">
-                <div className="text-[#F6B73C] text-3xl font-extrabold leading-none">Free</div>
-                <div className="text-white/75 text-[12px] uppercase tracking-widest font-semibold font-sans">
-                  {isBn ? "ফ্রি ট্রাভেল ইন্টেলিজেন্স" : "Travel Intelligence"}
-                </div>
-              </div>
-            </div>
-          </div>
+          <HomeGuideNavigation lang={lang} />
 
           {/* 🟦 SECTION 1.2: OFFICIAL BOOKING & TRAVEL INVENTORY PARTNERS MARQUEE (PALED STRIP DIRECTLY UNDER HERO) */}
           <div className="w-full bg-slate-50/85 border-b border-slate-200/80">
@@ -3782,6 +2793,28 @@ export default function App() {
         {isBn ? "মূল বিষয়বস্তুতে যান" : "Skip to main content"}
       </a>
       <main id="main-content" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        {/* A failed route chunk must not blank the page or take the navigation
+            with it: this keeps the shell and shows a reload prompt. `resetKey`
+            is the current path, so leaving the broken route clears the error. */}
+        <RouteErrorBoundary lang={lang} resetKey={currentPath}>
+
+        {/* -------------------------------------------------------------
+            🇬🇧 VIEW 01c: UK HUB
+        ------------------------------------------------------------- */}
+        {section === "uk" && (
+          <React.Suspense fallback={<div className="min-h-[44vh]" aria-hidden="true" />}>
+            <UkHubView />
+          </React.Suspense>
+        )}
+
+        {/* -------------------------------------------------------------
+            🇧🇩 VIEW 01b: BANGLADESH HUB
+        ------------------------------------------------------------- */}
+        {section === "bangladesh" && (
+          <React.Suspense fallback={<div className="min-h-[44vh]" aria-hidden="true" />}>
+            <BangladeshHubView lang={lang} />
+          </React.Suspense>
+        )}
 
         {/* -------------------------------------------------------------
             🏠 VIEW 1: HOME PAGE (CONVERSION HUB)
@@ -3829,6 +2862,11 @@ export default function App() {
                     >
                       <TravelpayoutsWidget
                         lang={lang}
+                        defaultOrigin={null}
+                        defaultDestination={null}
+                        showQuickRoutes={false}
+                        internationalAirportSuggestions
+                        compactSubmit
                         onOpenPriceAlert={openPriceAlert}
                       />
                     </React.Suspense>
@@ -3865,71 +2903,44 @@ export default function App() {
                   </button>
                 </div>
 
-              <section
-                id="airport-code-reference"
-                aria-labelledby="quick-airport-codes-title"
-                className="rounded-3xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-6"
-              >
-                <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-                  <div className="space-y-2">
-                    <div className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
-                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-brand-emerald">
-                        <Plane size={14} aria-hidden="true" />
-                      </span>
-                      <span>{isBn ? "দ্রুত IATA রেফারেন্স" : "Quick IATA reference"}</span>
-                    </div>
-                    <h3
-                      id="quick-airport-codes-title"
-                      className="ural-card-title font-serif text-lg font-black tracking-tight text-slate-900 sm:text-xl"
-                    >
-                      {isBn ? "এয়ারপোর্ট কোড এক নজরে" : "Quick Airport Code Reference"}
-                    </h3>
-                    <p className="max-w-2xl text-xs leading-relaxed text-slate-600">
-                      {isBn
-                        ? "ফ্লাইট খোঁজার সময় এই তিন-অক্ষরের IATA কোডগুলো ব্যবহার করুন।"
-                        : "Use these three-letter IATA codes when searching for your route."}
-                    </p>
-                  </div>
-                  <a
-                    href="/tools/airport-codes"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      navigateTo("/tools/airport-codes");
-                    }}
-                    className="inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-brand-navy transition-colors hover:border-brand-navy hover:bg-brand-navy hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] md:w-auto"
-                  >
-                    <span>
-                      {isBn
-                        ? "সম্পূর্ণ এয়ারপোর্ট ডিরেক্টরি ও অনুসন্ধান টুল খুলুন"
-                        : "Open Full Airport Directory & Tool"}
-                    </span>
-                    <ArrowRight size={14} aria-hidden="true" />
-                  </a>
-                </div>
-                <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
-                  {[
-                    { code: "DAC", en: "Dhaka", bn: "ঢাকা" },
-                    { code: "CGP", en: "Chattogram", bn: "চট্টগ্রাম" },
-                    { code: "ZYL", en: "Sylhet", bn: "সিলেট" },
-                    { code: "CXB", en: "Cox's Bazar", bn: "কক্সবাজার" },
-                    { code: "DXB", en: "Dubai", bn: "দুবাই" },
-                    { code: "JED", en: "Jeddah", bn: "জেদ্দা" },
-                  ].map((airport) => (
-                    <div
-                      key={airport.code}
-                      className="flex min-h-[68px] flex-col justify-center rounded-xl border border-slate-200/90 bg-slate-50/80 px-3 py-2.5"
-                    >
-                      <span className="font-mono text-base font-black tracking-wide text-brand-navy">
-                        {airport.code}
-                      </span>
-                      <span className="text-xs font-medium text-slate-600">
-                        {isBn ? airport.bn : airport.en}
-                      </span>
-                    </div>
-                  ))}
-                </div>
               </section>
-              </section>
+
+              {/* eVisas now sits directly below the flight search. The quick
+                  airport-code reference moved under the "Where Are You Flying
+                  Next?" cards below. A dimension-matched Suspense placeholder
+                  keeps downstream sections stable while the lazy chunk loads. */}
+              {Boolean(resolvePartnerUrl(AFFILIATE_LINKS.evisas)) && (
+                <React.Suspense
+                  fallback={
+                    <div aria-hidden="true" data-evisa-skeleton="" className="home-evisa home-evisa-skeleton">
+                      <div className="home-evisa-intro">
+                        <div className="home-evisa-skeleton-block home-evisa-skeleton-title" />
+                        <div className="home-evisa-skeleton-block home-evisa-skeleton-hook" />
+                        <div className="home-evisa-skeleton-block home-evisa-skeleton-body" />
+                      </div>
+                      <div className="home-evisa-layout">
+                        <div className="home-evisa-widget">
+                          {isBn && <div className="home-evisa-skeleton-block home-evisa-skeleton-note" />}
+                          <div
+                            className={
+                              hasConsent("marketing")
+                                ? "home-evisa-widget-slot home-evisa-widget-slot--live home-evisa-skeleton-block"
+                                : "home-evisa-consent"
+                            }
+                          />
+                        </div>
+                        <div className="home-evisa-ad">
+                          <div className="home-evisa-skeleton-block home-evisa-skeleton-square" />
+                          <div className="home-evisa-skeleton-block home-evisa-skeleton-caption" />
+                          <div className="home-evisa-skeleton-block home-evisa-skeleton-cta" />
+                        </div>
+                      </div>
+                    </div>
+                  }
+                >
+                  <EvisaHomeSection lang={isBn ? "bn" : "en"} />
+                </React.Suspense>
+              )}
             </div>
 
             {/* 🟦 SECTION 2: QUICK DESTINATION ENTRY */}
@@ -3940,7 +2951,7 @@ export default function App() {
                 <p className="text-xs text-slate-600 max-w-xl mx-auto">{t.destinationsSubtitle}</p>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 sm:gap-6">
                 {[
                   {
                     city: "Kathmandu",
@@ -4014,6 +3025,55 @@ export default function App() {
                     bgImg: dubaiDestImg,
                     alt: "Burj Khalifa rising above Dubai’s skyline at sunset.",
                   },
+                  {
+                    city: "London",
+                    country: "UK",
+                    tag: isBn
+                      ? "টেমস নদীর ধারের দর্শনীয় স্থান, ঐতিহাসিক যাদুঘর, এবং সেন্ট্রাল লন্ডনের সংস্কৃতি।"
+                      : "Thames river landmarks, historic museums, and the culture of Central London.",
+                    code: "london-guide",
+                    img: "🇬🇧",
+                    path: "/destinations/london-guide",
+                    bgImg: "/assets/images/destination_london_hero_20261101-1200.webp",
+                    alt: "Big Ben and the Palace of Westminster beside the River Thames at dusk.",
+                  },
+                  {
+                    city: "Azad Kashmir",
+                    country: "Pakistan",
+                    tag: isBn
+                      ? "নীলাম ভ্যালি, মুজাফফরাবাদ এবং রাওলাকোট ভ্রমণ গাইড। ঢাকা থেকে যাতায়াত ও পাকিস্তান ভিসা তথ্য।"
+                      : "Explore the Neelum Valley, Muzaffarabad and Rawalakot. Check Pakistan visa requirements and road access.",
+                    code: "kashmir-guide",
+                    img: "🇵🇰",
+                    path: "/destinations/kashmir-guide",
+                    bgImg: "/assets/images/destination_kashmir_hero_20261119-1200.webp",
+                    alt: "Stunning scenic landscape of Azad Kashmir, Pakistan.",
+                  },
+                  {
+                    city: "Tokyo",
+                    country: "Japan",
+                    tag: isBn
+                      ? "ব্রিটিশ সিটিজেন পাসপোর্টে আগাম ভিসা ছাড়া সর্বোচ্চ ৯০ দিনের ভ্রমণ। জিআর পাস, শিনকানসেন এবং ঋতু অনুযায়ী সেরি ব্লসামের সময়।"
+                      : "British citizens: up to 90 days without applying for a visa in advance. JR Pass, Shinkansen rail, and seasonal cherry blossom timing.",
+                    code: "japan-guide",
+                    img: "🇯🇵",
+                    path: "/destinations/japan-guide",
+                    bgImg: japanDestImg,
+                    alt: "AI-generated illustration inspired by Mount Fuji and Lake Kawaguchiko in spring.",
+                  },
+                  {
+                    city: "Shanghai",
+                    country: "China",
+                    tag: isBn
+                      ? "ব্রিটিশ পাসপোর্টে ভিসা-মুক্ত প্রবেশ (২০২৬ সালের ৩১ ডিসেম্বর পর্যন্ত)। শাংহাই ও বেইজিং, হাই-স্পিড রেল।"
+                      : "British passports: visa-free entry (running to 31 Dec 2028). Shanghai and Beijing, high-speed rail links.",
+                    code: "china-guide",
+                    img: "🇨🇳",
+                    path: "/destinations/china-guide",
+                    bgImg: chinaDestImg,
+                    alt: "Illustrative hotel guest room shown as a placeholder image for the China destination guide.",
+                  },
+
                 ].map((dest, idx) => (
                   <div 
                     key={idx}
@@ -4056,45 +3116,95 @@ export default function App() {
                   </div>
                 ))}
               </div>
-            </div>
 
-            {/* 🟦 SECTION 3: “PLAN YOUR TRIP” PATHWAY */}
-            <div className="ural-panel bg-slate-50 p-6 sm:p-8 border border-border-subtle shadow-sm flex flex-col lg:flex-row items-center justify-between gap-6 sm:gap-8">
-              <div className="max-w-2xl space-y-3">
-                <span className="text-[10px] font-mono font-bold text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full uppercase tracking-wider inline-block">
-                  {isBn ? "ঢাকা থেকে আপনার পরবর্তী সফর সাজান" : "Plan your next trip from Dhaka"}
-                </span>
-                <h2 className="ural-section-title font-serif text-2xl sm:text-3xl font-black text-brand-navy tracking-tight">
-                  {isBn ? "বুকিং করার আগে যা যা জানা প্রয়োজন" : "Everything You Need Before You Book"}
-                </h2>
-                <p className="text-xs text-slate-600 leading-relaxed font-sans">
-                  {isBn
-                    ? "কোথা থেকে শুরু করবেন ভাবছেন? প্রথমে ফ্লাইটের ভাড়া যাচাই করুন, এরপর পছন্দের এলাকায় হোটেল তুলনা করুন এবং আমাদের ভিসা গাইড দেখে প্রয়োজনীয় ডকুমেন্টগুলো গুছিয়ে নিন।"
-                    : "Not sure where to start? Check flight prices first, then compare hotels in the area you want to stay, and use our visa guide to know exactly what documents to prepare. No travel agent needed."}
-                </p>
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-3 shrink-0 w-full lg:w-auto">
-                <button 
-                  onClick={() => navigateTo("/flights")}
-                  className="bg-brand-navy text-white hover:bg-slate-800 font-bold text-xs py-3.5 px-6 rounded-xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
+              <div className="mt-12 flex justify-center">
+                <a
+                  href={siteUrl("/destinations", lang)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo(siteUrl("/destinations", lang));
+                  }}
+                  className="inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-brand-navy hover:bg-slate-800 text-white font-sans font-bold text-[15px] rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 border border-white/5"
                 >
-                  {isBn ? "সাশ্রয়ী Flight খুঁজুন →" : "Find Cheap Flights →"}
-                </button>
-                <button 
-                  onClick={() => navigateTo("/hotels")}
-                  className="bg-brand-navy text-white hover:bg-slate-800 font-bold text-xs py-3.5 px-6 rounded-xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
-                >
-                  {isBn ? "হোটেল তালিকা দেখুন →" : "Browse Hotel Listings →"}
-                </button>
-                <button 
-                  onClick={() => navigateTo("/blog")}
-                  className="bg-[#F6B73C] text-brand-navy hover:bg-[#ffc654] font-black text-xs py-3.5 px-6 rounded-xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
-                >
-                  {isBn ? "সব ট্রাভেল ব্লগ পড়ুন →" : "Browse Travel Guides →"}
-                </button>
+                  <Globe className="w-5 h-5 text-brand-gold" />
+                  <span>{isBn ? "সব গন্তব্যের গাইড দেখুন" : "Explore All Destination Guides"}</span>
+                </a>
               </div>
             </div>
+
+            {/* Quick airport-code reference now follows the destination cards. */}
+            <section
+              id="airport-code-reference"
+              aria-labelledby="quick-airport-codes-title"
+              className="rounded-3xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-6"
+            >
+              <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                <div className="space-y-2">
+                  <div className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-brand-emerald">
+                      <Plane size={14} aria-hidden="true" />
+                    </span>
+                    <span>{isBn ? "দ্রুত IATA রেফারেন্স" : "Quick IATA reference"}</span>
+                  </div>
+                  <h3
+                    id="quick-airport-codes-title"
+                    className="ural-card-title font-serif text-lg font-black tracking-tight text-slate-900 sm:text-xl"
+                  >
+                    {isBn ? "এয়ারপোর্ট কোড এক নজরে" : "Quick Airport Code Reference"}
+                  </h3>
+                  <p className="max-w-2xl text-xs leading-relaxed text-slate-600">
+                    {isBn
+                      ? "ফ্লাইট খোঁজার সময় এই তিন-অক্ষরের IATA কোডগুলো ব্যবহার করুন।"
+                      : "Use these three-letter IATA codes when searching for your route."}
+                  </p>
+                </div>
+                <a
+                  href="/tools/airport-codes"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo("/tools/airport-codes");
+                  }}
+                  className="inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-brand-navy transition-colors hover:border-brand-navy hover:bg-brand-navy hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] md:w-auto"
+                >
+                  <span>
+                    {isBn
+                      ? "সম্পূর্ণ এয়ারপোর্ট ডিরেক্টরি ও অনুসন্ধান টুল খুলুন"
+                      : "Open Full Airport Directory & Tool"}
+                  </span>
+                  <ArrowRight size={14} aria-hidden="true" />
+                </a>
+              </div>
+              <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+                {[
+                  { code: "DAC", en: "Dhaka", bn: "ঢাকা" },
+                  { code: "CGP", en: "Chattogram", bn: "চট্টগ্রাম" },
+                  { code: "ZYL", en: "Sylhet", bn: "সিলেট" },
+                  { code: "CXB", en: "Cox's Bazar", bn: "কক্সবাজার" },
+                  { code: "DXB", en: "Dubai", bn: "দুবাই" },
+                  { code: "JED", en: "Jeddah", bn: "জেদ্দা" },
+                ].map((airport) => (
+                  <div
+                    key={airport.code}
+                    className="flex min-h-[68px] flex-col justify-center rounded-xl border border-slate-200/90 bg-slate-50/80 px-3 py-2.5"
+                  >
+                    <span className="font-mono text-base font-black tracking-wide text-brand-navy">
+                      {airport.code}
+                    </span>
+                    <span className="text-xs font-medium text-slate-600">
+                      {isBn ? airport.bn : airport.en}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* 🟦 SECTION 3: "PLAN YOUR TRIP" PATHWAY — photographic cards */}
+            <React.Suspense fallback={null}>
+              <HomeEditorialCardsSection
+                lang={isBn ? "bn" : "en"}
+                onNavigate={navigateTo}
+              />
+            </React.Suspense>
 
             {/* 🟦 SECTION 4: HOTEL SEARCH ENTRY */}
             <div id="global-hotel-search" className="ural-panel relative overflow-hidden bg-white text-brand-navy p-6 sm:p-8 shadow-sm border border-border-subtle">
@@ -4453,6 +3563,15 @@ export default function App() {
         </React.Suspense>
       )}
 
+      {section === "ukUmrah" && (
+        <React.Suspense fallback={null}>
+          <UkUmrahLandingPage
+            onNavigate={navigateTo}
+            coverImage={umrahMakkahImg}
+          />
+        </React.Suspense>
+      )}
+
       {/* -------------------------------------------------------------
           VIEW 14: BANKING & FOREX CLUSTER HUB (/banking)
       ------------------------------------------------------------- */}
@@ -4474,6 +3593,36 @@ export default function App() {
             lang={lang}
             variant={section === "preDeparture" ? "pre-departure" : "sitemap"}
           />
+        </React.Suspense>
+      )}
+
+      {/* -------------------------------------------------------------
+          🏛️ OFFICIAL SOURCES DIRECTORY (/resources)
+      ------------------------------------------------------------- */}
+      {section === "resources" && (
+        <React.Suspense fallback={<div className="min-h-[44vh]" aria-hidden="true" />}>
+          <OfficialResourcesPage lang={lang} onNavigate={navigateTo} />
+        </React.Suspense>
+      )}
+
+      {/* Glossary (/glossary): plain meanings of the terms used across URAL. */}
+      {section === "glossary" && (
+        <React.Suspense fallback={<div className="min-h-[44vh]" aria-hidden="true" />}>
+          <GlossaryPage lang={lang} onNavigate={navigateTo} />
+        </React.Suspense>
+      )}
+
+      {/* Our Partners (/partners): who completes the bookings behind the links. */}
+      {section === "partners" && (
+        <React.Suspense fallback={<div className="min-h-[44vh]" aria-hidden="true" />}>
+          <PartnersPage lang={lang} onNavigate={navigateTo} />
+        </React.Suspense>
+      )}
+
+      {/* Visa Assistance (/visa-assistance): eVisas, and where URAL's role ends. */}
+      {section === "visaAssistance" && (
+        <React.Suspense fallback={<div className="min-h-[44vh]" aria-hidden="true" />}>
+          <VisaAssistancePage lang={lang} onNavigate={navigateTo} />
         </React.Suspense>
       )}
 
@@ -4511,11 +3660,15 @@ export default function App() {
                 </span>
                 <span aria-hidden="true">·</span>
                 <span>
-                  {isBn ? "বাংলাদেশি ভ্রমণকারীদের জন্য যাচাইকৃত গাইড (2026)" : "Verified Playbooks for Bangladeshi Travelers (2026)"}
+                  {section === "home"
+                    ? (isBn ? "বাংলাদেশ থেকে যাত্রার বিশেষ গাইড" : "Bangladesh departure expertise")
+                    : (isBn ? "বাংলাদেশি ভ্রমণকারীদের জন্য যাচাইকৃত গাইড (2026)" : "Verified Playbooks for Bangladeshi Travelers (2026)")}
                 </span>
               </div>
               <h2 className="ural-section-title font-serif text-2xl sm:text-3xl font-black text-brand-navy tracking-tight">
-                {isBn
+                {section === "home"
+                  ? (isBn ? "বাংলাদেশ থেকে যাত্রা: নির্বাচিত ট্রাভেল ও ওমরাহ গাইড" : "Travelling from Bangladesh: Selected Travel & Umrah Guides")
+                  : isBn
                   ? "বাংলাদেশি ভ্রমণকারীদের জন্য সবচেয়ে জরুরি ৪টি ট্রাভেল ও Umrah গাইড"
                   : "Essential Travel & Umrah Guides for Bangladeshi Flyers"}
               </h2>
@@ -4543,7 +3696,20 @@ export default function App() {
           {/* Strictly 4 Featured Blog Topics in a Single Row on Desktop (With Unique Image + 50-Word AEO Snippet + Read Full Blog Button) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {featuredGrowthTopics.map((topic) => {
-              const cardSnippet = getBlogAeoSnippet50Words(topic.slug, isBn, topic.excerpt);
+              const cardMeta = HOME_FEATURED_BLOG_META[topic.slug];
+              const cardSnippet = cardMeta
+                ? isBn
+                  ? cardMeta.snippetBn
+                  : cardMeta.snippetEn
+                : topic.excerpt;
+              const cardCover =
+                cardMeta?.coverImage ??
+                "/assets/images/blog_editorial_hero_banner_1790429994056-1200.webp";
+              const cardAlt = cardMeta
+                ? isBn
+                  ? cardMeta.altBn
+                  : cardMeta.altEn
+                : topic.title;
               return (
                 <article
                   key={topic.id}
@@ -4553,14 +3719,9 @@ export default function App() {
                   <div>
                     <div className="relative aspect-[16/10] w-full bg-slate-900 overflow-hidden">
                       <ResponsiveImage
-                        src={getBlogCoverImage(topic.slug)}
+                        src={cardCover}
                         sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
-                        alt={generateBlogCoverAltText({
-                          title: topic.title,
-                          category: topic.category,
-                          slug: topic.slug,
-                          lang: isBn ? "bn" : "en",
-                        })}
+                        alt={cardAlt}
                         loading="lazy"
                         fetchPriority="low"
                         decoding="async"
@@ -4610,12 +3771,12 @@ export default function App() {
           only copy and React removed it on mount, leaving the FAQPage node
           describing text that was no longer on the page.
       ------------------------------------------------------------- */}
-      {section === "home" && !isBn && (
+      {section === "home" && (
         <section aria-labelledby="home-faqs" className="mt-10 space-y-4">
           <h2 id="home-faqs" className="ural-section-title font-serif text-2xl font-black text-brand-navy sm:text-3xl">
-            {HOME_FAQ_HEADING}
+            {getHomeFaqHeading(lang)}
           </h2>
-          {HOME_FAQS.map((faq) => (
+          {getHomeFaqs(lang).map((faq) => (
             <div key={faq.question} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
               <h3 className="font-serif text-lg font-bold text-brand-navy">{faq.question}</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-700">{faq.answer}</p>
@@ -4624,6 +3785,7 @@ export default function App() {
         </section>
       )}
 
+        </RouteErrorBoundary>
       </main>
 
       {/* Shared sitewide subscription card: one email field, with distinct optional interests. */}
@@ -4666,9 +3828,13 @@ export default function App() {
                     ? "আপনার পছন্দের ট্রাভেল আপডেট"
                     : "Travel updates, your way"}
               </span>
+              {/* Focusable so the header's Sign Up button has somewhere to send
+                  people who already subscribed — by then the email field is gone.
+                  -1 keeps the heading out of the tab order. */}
               <h2
                 id="sitewide-subscription-title"
-                className="ural-section-title font-serif text-2xl font-black leading-tight text-white sm:text-3xl lg:text-4xl"
+                tabIndex={-1}
+                className="ural-section-title font-serif text-2xl font-black leading-tight text-white outline-none sm:text-3xl lg:text-4xl"
               >
                 {isBn ? "আপনি কোন আপডেট পেতে চান?" : "Choose the updates you want"}
               </h2>
@@ -4687,23 +3853,34 @@ export default function App() {
               >
                 <div className="space-y-1">
                   <p className="font-serif text-lg font-bold text-white">
-                    {hasFareAlertPreference && hasNewsletterPreference
+                    {subscriptionPending
                       ? isBn
-                        ? "দুই ধরনের আপডেটের জন্য আপনি সাবস্ক্রাইব করেছেন"
-                        : "You’re subscribed to both update types"
-                      : hasFareAlertPreference
+                        ? "প্রায় শেষ — আপনার ইনবক্স দেখুন"
+                        : "Almost there — check your inbox"
+                      : hasFareAlertPreference && hasNewsletterPreference
                         ? isBn
-                          ? "ফ্লাইট ভাড়া কমার অ্যালার্ট চালু হয়েছে"
-                          : "Dhaka fare-drop alerts are enabled"
-                        : hasNewsletterPreference
+                          ? "দুই ধরনের আপডেটের জন্য আপনি সাবস্ক্রাইব করেছেন"
+                          : "You’re subscribed to both update types"
+                        : hasFareAlertPreference
                           ? isBn
-                            ? "ট্রাভেল নিউজলেটার সাবস্ক্রিপশন চালু হয়েছে"
-                            : "The travel newsletter is enabled"
-                          : isBn
-                            ? "আপনার আগের সাবস্ক্রিপশন সক্রিয় আছে"
-                            : "Your existing subscription remains active"}
+                            ? "ফ্লাইট ভাড়া কমার অ্যালার্ট চালু হয়েছে"
+                            : "Dhaka fare-drop alerts are enabled"
+                          : hasNewsletterPreference
+                            ? isBn
+                              ? "ট্রাভেল নিউজলেটার সাবস্ক্রিপশন চালু হয়েছে"
+                              : "The travel newsletter is enabled"
+                            : isBn
+                              ? "আপনার আগের সাবস্ক্রিপশন সক্রিয় আছে"
+                              : "Your existing subscription remains active"}
                   </p>
                   <p className="break-all text-sm text-emerald-100">{userEmail}</p>
+                  {subscriptionPending && (
+                    <p className="mx-auto max-w-md text-sm text-emerald-100">
+                      {isBn
+                        ? "ওই ইমেইলের লিংকে ক্লিক করলেই আপডেট পাওয়া শুরু হবে। লিংক না পেলে স্প্যাম ফোল্ডার দেখুন, অথবা আবার সাবস্ক্রাইব করে নতুন লিংক নিন।"
+                        : "Click the link in that email and your updates begin. No link? Check your spam folder, or subscribe again for a fresh one."}
+                    </p>
+                  )}
                   {subscriptionId && (
                     <p className="font-mono text-[11px] text-emerald-200">ID: {subscriptionId}</p>
                   )}
@@ -4742,6 +3919,15 @@ export default function App() {
                 }}
                 className="mx-auto mt-7 max-w-2xl space-y-5"
               >
+                <input
+                  ref={newsletterHoneypotRef}
+                  type="text"
+                  name="_honey"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
                 <fieldset
                   aria-describedby={emailSubscribeError ? "sitewide-subscription-error" : undefined}
                   className="space-y-3"
@@ -4860,74 +4046,64 @@ export default function App() {
         </div>
       </section>
 
-      {/* 🔮 MASTER FOOTER BLOCK */}
-      <footer className="bg-brand-navy text-slate-300 pt-14 pb-10 px-4 sm:px-6 lg:px-8 border-t border-slate-800 text-xs">
-        <div className="max-w-7xl mx-auto space-y-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-6">
+      {/* MASTER FOOTER BLOCK — one fact per zone, no link in two zones:
+          band = "how to get help" (three channels, one row);
+          link grid = "find a page" (four columns, sixteen rows total);
+          bottom bar = "legal + trust" (one disclosure, copyright, utility row).
 
-          {/* SUPPORT BAND — one action, three ways to take it.
-              Previously the same phone number was printed twice in two
-              near-identical boxes (one `wa.me`, one `tel:`), which made two
-              rows of the footer carry one fact. The number now appears once;
-              tapping it calls, and WhatsApp and the form sit beside it.
+          The band's span classes are load-bearing: it is a child of the
+          12-column grid and must claim the full row
+          (`md:col-span-2 lg:col-span-12`); the four columns that follow sum
+          to exactly 12. verify-build.ts renders this footer and asserts both,
+          so the full-width band and the row arithmetic cannot drift. */}
+      <footer className="bg-brand-navy text-slate-300 pt-12 pb-8 px-4 sm:px-6 lg:px-8 border-t border-slate-800 text-xs">
+        <div className="max-w-7xl mx-auto space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
 
-              The span classes are load-bearing, not decoration. This band is a
-              child of the 12-column grid below it and sits ABOVE the five
-              columns, so it must claim the whole row: `md:col-span-2` on the
-              2-column tablet grid, `lg:col-span-12` on desktop. Without them
-              it takes a single 1/12 column (~90px), the copy wraps one word per
-              line, and the five columns that follow no longer fit in one row.
-              verify-build.ts renders this footer and asserts the spans, so the
-              "full width" band and its row arithmetic cannot drift again. */}
-          <div className="md:col-span-2 lg:col-span-12 rounded-2xl border border-slate-800 bg-slate-900/60 px-4 py-4 sm:px-6 sm:py-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-            <div className="space-y-1">
-              <span className="text-white font-bold uppercase text-xs tracking-[0.12em] block">
-                {isBn ? "সরাসরি যোগাযোগ" : "Talk to URAL"}
-              </span>
-              <p className="text-[11px] text-slate-400 leading-relaxed">
-                {isBn
-                  ? "প্রশ্নের জন্য WhatsApp · ভিসা ডকুমেন্ট, রুট ও ওমরাহ তথ্য"
-                  : "WhatsApp questions · visa documents, routes and Umrah information"}
-              </p>
+            {/* SUPPORT BAND — one row, three channels, phone number never printed */}
+            <div className="md:col-span-2 lg:col-span-12 rounded-2xl border border-slate-800 bg-slate-900/60 px-4 py-4 sm:px-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div className="space-y-1">
+                <span className="text-white font-bold uppercase text-xs tracking-[0.12em] block">
+                  {isBn ? "URAL-এর সাথে যোগাযোগ" : "Talk to URAL"}
+                </span>
+                <p className="text-[11px] text-slate-400">
+                  {isBn
+                    ? "WhatsApp-এ যোগাযোগ · ভিসা, রুটপথ ও ট্রিপ প্ল্যানিং"
+                    : "WhatsApp support · visas, routes and trip planning"}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href="https://wa.me/8801784385335?text=Hi%20URAL%2C%20I%20need%20travel%20assistance%21"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={isBn ? "URAL-কে WhatsApp-এ মেসেজ করুন" : "Message URAL on WhatsApp"}
+                  className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-brand-emerald/40 bg-brand-emerald/15 px-3.5 text-xs font-semibold text-emerald-300 hover:bg-brand-emerald/25 hover:text-white cursor-pointer"
+                >
+                  <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.665.988 3.3 1.488 5.35 1.489 5.513 0 10.002-4.486 10.005-9.999.001-2.671-1.037-5.182-2.924-7.071C17.192 1.685 14.685.648 12.012.648c-5.516 0-10.01 4.488-10.014 10.002-.001 1.902.48 3.712 1.404 5.385.98 1.775 2.417 3.303 4.166 4.395l-1.13 4.126 4.22-1.114z" />
+                  </svg>
+                  {isBn ? "হোয়াটসঅ্যাপ" : "WhatsApp"}
+                </a>
+                <a
+                  href={`mailto:${URAL_SUPPORT_EMAIL}`}
+                  className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-700 bg-slate-800/80 px-3.5 text-xs font-mono font-semibold text-slate-200 hover:border-slate-500 hover:text-white cursor-pointer"
+                >
+                  {URAL_SUPPORT_EMAIL}
+                </a>
+                <a
+                  href={getLocalizedRouteHref("/contact")}
+                  onClick={(event) => handleNavigationAnchorClick(event, "/contact")}
+                  className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[#F6B73C]/40 bg-[#F6B73C]/10 px-3.5 text-xs font-semibold text-[#F6B73C] hover:bg-[#F6B73C]/20 hover:text-white cursor-pointer"
+                >
+                  {isBn ? "যোগাযোগ ফর্ম" : "Contact form"}
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
             </div>
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-              <a
-                href="tel:+8801784385335"
-                aria-label={isBn ? "সরাসরি কল করুন: +880 1784-385335" : "Call URAL: +880 1784-385335"}
-                className="min-h-11 inline-flex items-center px-1 font-mono text-sm font-bold tracking-tight text-[#F6B73C] hover:text-white hover:underline"
-              >
-                +880 1784-385335
-              </a>
-              <a
-                href="https://wa.me/8801784385335?text=Hi%20URAL%2C%20I%20need%20travel%20assistance%21"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-11 inline-flex items-center gap-2 rounded-xl border border-brand-emerald/40 bg-brand-emerald/15 px-3.5 text-xs font-semibold text-emerald-300 hover:bg-brand-emerald/25 hover:text-white"
-              >
-                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.665.988 3.3 1.488 5.35 1.489 5.513 0 10.002-4.486 10.005-9.999.001-2.671-1.037-5.182-2.924-7.071C17.192 1.685 14.685.648 12.012.648c-5.516 0-10.01 4.488-10.014 10.002-.001 1.902.48 3.712 1.404 5.385.98 1.775 2.417 3.303 4.166 4.395l-1.13 4.126 4.22-1.114z" />
-                </svg>
-                {isBn ? "হোয়াটসঅ্যাপ" : "WhatsApp"}
-              </a>
-              <a
-                href={`mailto:${URAL_SUPPORT_EMAIL}`}
-                className="min-h-11 inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800/80 px-3.5 text-xs font-mono font-semibold text-slate-200 hover:border-[#F6B73C]/50 hover:text-white"
-              >
-                {URAL_SUPPORT_EMAIL}
-              </a>
-              <a
-                href={getLocalizedRouteHref("/contact")}
-                onClick={(event) => handleNavigationAnchorClick(event, "/contact")}
-                className="min-h-11 inline-flex items-center gap-2 rounded-xl border border-[#F6B73C]/40 bg-[#F6B73C]/10 px-3.5 text-xs font-semibold text-[#F6B73C] hover:bg-[#F6B73C]/20 hover:text-white"
-              >
-                {isBn ? "যোগাযোগ ফর্ম" : "Contact form"}
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
-            
-            {/* COLUMN 1 (3 Cols): Brand Lockup, Slogan & Social Media Community */}
-            <div className="lg:col-span-3 space-y-4">
+
+            {/* COLUMN 1 (4 of 12) — brand lockup, blurb, social, entity signal */}
+            <div className="lg:col-span-4 space-y-4">
               <div className="space-y-1.5">
                 <a
                   href={getLocalizedRouteHref("/")}
@@ -4948,16 +4124,16 @@ export default function App() {
                 </p>
               </div>
 
-              <p className="leading-relaxed text-slate-300 text-xs">
+              <p className="leading-relaxed">
                 {isBn
-                  ? "বাংলাদেশি ও গ্লোবাল ভ্রমণকারীদের জন্য নিরপেক্ষ ফ্লাইট ভাড়া তুলনা, ভেরিফায়েড হোটেল জোন, অফিসিয়াল ভিসা চেকলিস্ট, DIY ওমরাহ এবং BDT বাজেট প্ল্যানার।"
-                  : "Independent flight fare intelligence, verified hotel zones, step-by-step visa checklists, and BDT trip budgets built for Bangladeshi and global travelers."}
+                  ? "আন্তর্জাতিক ভ্রমণকারীদের জন্য স্বাধীন ফ্লাইট ভাড়া তুলনা, যাচাইকৃত হোটেল জোন, ধাপে ধাপে ভিসা চেকলিস্ট ও বাস্তবসম্মত ট্রিপ বাজেট — যুক্তরাজ্য থেকে শুরু।"
+                  : "Independent flight fare comparison, verified hotel zones, step-by-step visa checklists and practical trip budgets for international travelers — starting from the UK."}
               </p>
 
-              {/* Social Media Channels — Official Verified URAL Profiles */}
-              <div className="space-y-2 pt-1">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-slate-300 block">
-                  {isBn ? "সোশ্যাল মিডিয়ায় যুক্ত থাকুন (@uraltravelbd)" : "Follow URAL (@uraltravelbd)"}
+              {/* Social — @uraltravelbd branding, four active channels, 44px targets */}
+              <div className="space-y-2">
+                <span className="text-[11px] font-semibold text-slate-300 block">
+                  {isBn ? "URAL-কে ফলো করুন (@uraltravelbd)" : "Follow URAL (@uraltravelbd)"}
                 </span>
                 <div className="flex flex-wrap items-center gap-2">
                   {[
@@ -4977,12 +4153,12 @@ export default function App() {
                       rel: "me noopener noreferrer",
                       svg: (
                         <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.441 1.441 1.441c.795 0 1.439-.645 1.439-1.44s-.644-1.439-1.439-1.439z" />
                         </svg>
                       ),
                     },
                     {
-                      name: "LinkedIn (URAL Travel Bangladesh)",
+                      name: "LinkedIn (URAL Travel)",
                       href: URAL_SOCIAL_LINKS.linkedin,
                       rel: "me noopener noreferrer",
                       svg: (
@@ -5001,10 +4177,8 @@ export default function App() {
                         </svg>
                       ),
                     },
-                    // WhatsApp deliberately omitted from this row: it is a support
-                    // channel, not a social profile, and it already has its own
-                    // button in the support band above. Listing it twice was the
-                    // same duplication as the old twin phone rows.
+                    // WhatsApp is a support channel, not a social profile — it
+                    // has its own button in the support band above.
                   ].map((social) => (
                     <a
                       key={social.name}
@@ -5013,7 +4187,7 @@ export default function App() {
                       rel={social.rel}
                       aria-label={`URAL on ${social.name}`}
                       title={social.name}
-                      className="w-11 h-11 rounded-xl bg-slate-800/80 hover:bg-[#F6B73C] text-slate-300 hover:text-brand-navy border border-slate-700/70 hover:border-[#F6B73C] flex items-center justify-center transition-colors"
+                      className="w-11 h-11 rounded-xl bg-slate-800/80 hover:bg-[#F6B73C] text-slate-300 hover:text-brand-navy border border-slate-700/70 hover:border-[#F6B73C] flex items-center justify-center transition-colors cursor-pointer"
                     >
                       {social.svg}
                     </a>
@@ -5021,17 +4195,9 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Entity signal, in the identity cluster where "who we are" lives.
-                  Text only, deliberately:
-                  - The old badge hotlinked a PNG from upload.wikimedia.org, which
-                    put a third-party DNS lookup, TLS handshake and request on all
-                    175 pages for a 20px icon.
-                  - Wikimedia logos are trademarks whose use "may require
-                    permission", and a logo here would imply an association that
-                    does not exist. The entity is stated, not decorated.
-                  The machine-readable half of this claim is `sameAs` on the
-                  Organization node (src/utils/schema.ts) — that is what actually
-                  feeds the knowledge graph; this link is for readers. */}
+              {/* Entity signal: stated, not decorated (no third-party logo request).
+                  The machine-readable half is `sameAs` on the Organization schema
+                  node; this link is for readers. */}
               <a
                 href={URAL_WIKIDATA_ENTITY_URL}
                 target="_blank"
@@ -5046,87 +4212,152 @@ export default function App() {
                 <span aria-hidden="true">◈</span>
                 {isBn ? "Wikidata সত্তা Q141682382" : "Wikidata entity Q141682382"}
               </a>
-
-              {/* Affiliate disclosure, short form.
-                  The full legal statement lives in the bottom compliance bar.
-                  This one is deliberately a single scannable sentence: the
-                  brand column is the narrowest on the grid, so a 60-word
-                  paragraph here would stretch this column past every other and
-                  unbalance the 12-column layout. It also keeps the claim
-                  conspicuous next to the brand rather than only in 11px text
-                  at the very bottom of the page. */}
-              <p className="border-t border-slate-800/80 pt-3 text-[11px] leading-relaxed text-slate-400">
-                <strong className="font-semibold text-slate-300">
-                  {isBn ? "অ্যাফিলিয়েট ডিসক্লোজার:" : "Affiliate disclosure:"}
-                </strong>{" "}
-                {isBn
-                  ? "সাইটের কিছু আউটবাউন্ড লিংক অ্যাফিলিয়েট লিংক; আপনার অতিরিক্ত খরচ ছাড়াই আমরা কমিশন পেতে পারি — যা সব গাইড ফ্রি রাখে।"
-                  : "Some outbound links are affiliate links; we may earn a commission at no extra cost to you — which keeps every guide free."}
-              </p>
             </div>
 
-            {/* COLUMN 2 (2 Cols): Flights & Routes. Every column in this footer
-                now ends with one gold "everything" link — a consistent pattern
-                rather than two unrelated gold links in two columns. */}
-            <div className="lg:col-span-2 space-y-2.5">
+            {/* COLUMN 2 (3 of 12) — Explore: six discovery rows, one gold exit */}
+            <div className="lg:col-span-3 space-y-3">
               <span className="text-white font-bold uppercase text-xs tracking-[0.12em] block">
-                {isBn ? "ফ্লাইট রুট" : "Flight Routes"}
+                {isBn ? "এক্সপ্লোর" : "Explore"}
               </span>
-              <ul className="space-y-1.5 text-xs">
-                <li><a href={getLocalizedRouteHref("/flights/dhaka-kathmandu")} onClick={(event) => handleNavigationAnchorClick(event, "/flights/dhaka-kathmandu")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">Dhaka → Kathmandu (KTM)</a></li>
-                <li><a href={getLocalizedRouteHref("/flights/dhaka-bangkok")} onClick={(event) => handleNavigationAnchorClick(event, "/flights/dhaka-bangkok")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">Dhaka → Bangkok (BKK)</a></li>
-                <li><a href={getLocalizedRouteHref("/flights/dhaka-kuala-lumpur")} onClick={(event) => handleNavigationAnchorClick(event, "/flights/dhaka-kuala-lumpur")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">Dhaka → Kuala Lumpur (KUL)</a></li>
-                <li><a href={getLocalizedRouteHref("/flights/dhaka-singapore")} onClick={(event) => handleNavigationAnchorClick(event, "/flights/dhaka-singapore")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">Dhaka → Singapore (SIN)</a></li>
-                <li><a href={getLocalizedRouteHref("/flights/dhaka-maldives")} onClick={(event) => handleNavigationAnchorClick(event, "/flights/dhaka-maldives")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">Dhaka → Malé, Maldives (MLE)</a></li>
-                <li><a href={getLocalizedRouteHref("/flights/dhaka-dubai")} onClick={(event) => handleNavigationAnchorClick(event, "/flights/dhaka-dubai")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">Dhaka → Dubai (DXB)</a></li>
-                <li><a href={getLocalizedRouteHref("/umrah")} onClick={(event) => handleNavigationAnchorClick(event, "/umrah")} className="inline-block py-1 text-[#F6B73C] font-semibold hover:underline text-left cursor-pointer">{isBn ? "ঢাকা → জেদ্দা ও মদিনা (ওমরাহ)" : "Dhaka → Jeddah & Madinah (Umrah)"}</a></li>
-                <li><a href={getLocalizedRouteHref("/flights")} onClick={(event) => handleNavigationAnchorClick(event, "/flights")} className="inline-block py-1 text-[#F6B73C] font-semibold hover:underline text-left cursor-pointer">{isBn ? "সব ফ্লাইট রুট ও ভাড়া →" : "All flight routes & fares →"}</a></li>
+              <ul className="space-y-2">
+                <li>
+                  <a
+                    href={getLocalizedRouteHref("/flights")}
+                    onClick={(event) => handleNavigationAnchorClick(event, "/flights")}
+                    className="inline-block py-1 hover:text-white hover:underline cursor-pointer"
+                  >
+                    {isBn ? "ফ্লাইট রুট ও দাম" : "Flight routes & fares"}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={getLocalizedRouteHref("/hotels")}
+                    onClick={(event) => handleNavigationAnchorClick(event, "/hotels")}
+                    className="inline-block py-1 hover:text-white hover:underline cursor-pointer"
+                  >
+                    {isBn ? "হোটেল ও এলাকা" : "Hotels & areas"}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={getLocalizedRouteHref("/kkday-hotels")}
+                    onClick={(event) => handleNavigationAnchorClick(event, "/kkday-hotels")}
+                    className="inline-block py-1 hover:text-white hover:underline cursor-pointer"
+                  >
+                    {isBn ? "আরও হোটেল বিকল্প" : "More hotel options"}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={getLocalizedRouteHref("/experiences")}
+                    onClick={(event) => handleNavigationAnchorClick(event, "/experiences")}
+                    className="inline-block py-1 hover:text-white hover:underline cursor-pointer"
+                  >
+                    {navigationModel.primary.find(item => item.id === "activities")!.label}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={getLocalizedRouteHref("/attractions")}
+                    onClick={(event) => handleNavigationAnchorClick(event, "/attractions")}
+                    className="inline-block py-1 hover:text-white hover:underline cursor-pointer"
+                  >
+                    {navigationModel.menus.activities.groups.flatMap(group => group.items).find(item => item.path === "/attractions")!.label}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={getLocalizedRouteHref("/blog")}
+                    onClick={(event) => handleNavigationAnchorClick(event, "/blog")}
+                    className="inline-block py-1 text-[#F6B73C] font-semibold hover:text-white hover:underline cursor-pointer"
+                  >
+                    {isBn ? "সব ট্রাভেল গাইড →" : "All travel guides →"}
+                  </a>
+                </li>
               </ul>
             </div>
 
-            {/* COLUMN 3 (2 Cols): Visa & entry rules — the site's authority column. */}
-            <div className="lg:col-span-2 space-y-2.5">
+            {/* COLUMN 3 (2 of 12) — Visas & Planning: four rows, one gold exit */}
+            <div className="lg:col-span-2 space-y-3">
               <span className="text-white font-bold uppercase text-xs tracking-[0.12em] block">
-                {isBn ? "দেশ অনুযায়ী ভিসা গাইড" : "Visa Checklists"}
+                {isBn ? "ভিসা ও প্ল্যানিং" : "Visas & Planning"}
               </span>
-              <ul className="space-y-1.5 text-xs">
-                <li><a href={getLocalizedRouteHref("/visa-free-countries")} onClick={(event) => handleNavigationAnchorClick(event, "/visa-free-countries")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">{isBn ? "ভিসা ছাড়া যেসব দেশে যাওয়া যায় (২০২৬)" : "Visa-Free Countries (2026)"}</a></li>
-                <li><a href={getLocalizedRouteHref("/visa/nepal-visa")} onClick={(event) => handleNavigationAnchorClick(event, "/visa/nepal-visa")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">{isBn ? "Nepal ফ্রি Visa on Arrival" : "Nepal Free Visa on Arrival"}</a></li>
-                <li><a href={getLocalizedRouteHref("/visa/maldives-visa")} onClick={(event) => handleNavigationAnchorClick(event, "/visa/maldives-visa")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">{isBn ? "Maldives ফ্রি VOA + IMUGA" : "Maldives Free VOA + IMUGA"}</a></li>
-                <li><a href={getLocalizedRouteHref("/visa/thailand-visa")} onClick={(event) => handleNavigationAnchorClick(event, "/visa/thailand-visa")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">{isBn ? "Thailand অফিসিয়াল e-Visa" : "Thailand Official e-Visa"}</a></li>
-                <li><a href={getLocalizedRouteHref("/visa/malaysia-visa")} onClick={(event) => handleNavigationAnchorClick(event, "/visa/malaysia-visa")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">{isBn ? "Malaysia অনলাইন eVisa" : "Malaysia Online eVisa"}</a></li>
-                <li><a href={getLocalizedRouteHref("/visa/singapore-visa")} onClick={(event) => handleNavigationAnchorClick(event, "/visa/singapore-visa")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">{isBn ? "Singapore অনুমোদিত এজেন্ট ভিসা" : "Singapore Authorized Visa"}</a></li>
-                <li><a href={getLocalizedRouteHref("/visa/dubai-visa")} onClick={(event) => handleNavigationAnchorClick(event, "/visa/dubai-visa")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">{isBn ? "UAE Dubai ট্যুরিস্ট eVisa" : "UAE Dubai Tourist eVisa"}</a></li>
-                <li><a href={getLocalizedRouteHref("/visa")} onClick={(event) => handleNavigationAnchorClick(event, "/visa")} className="inline-block py-1 text-[#F6B73C] font-semibold hover:underline text-left cursor-pointer">{isBn ? "সব ভিসা গাইড →" : "All visa guides →"}</a></li>
+              <ul className="space-y-2">
+                <li>
+                  <a
+                    href={getLocalizedRouteHref("/visa-assistance")}
+                    onClick={(event) => handleNavigationAnchorClick(event, "/visa-assistance")}
+                    className="inline-block py-1 hover:text-white hover:underline cursor-pointer"
+                  >
+                    {navigationModel.menus.visas.groups.flatMap(group => group.items).find(item => item.path === "/visa-assistance")!.label}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={getLocalizedRouteHref(OFFICIAL_RESOURCES_PATH)}
+                    onClick={(event) => handleNavigationAnchorClick(event, OFFICIAL_RESOURCES_PATH)}
+                    className="inline-block py-1 hover:text-white hover:underline cursor-pointer"
+                  >
+                    {OFFICIAL_RESOURCES_META[isBn ? "bn" : "en"].navLabel}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={getLocalizedRouteHref("/tools")}
+                    onClick={(event) => handleNavigationAnchorClick(event, "/tools")}
+                    className="inline-block py-1 hover:text-white hover:underline cursor-pointer"
+                  >
+                    {isBn ? "প্ল্যানিং টুলস ও ট্রিপের খরচ" : "Planning tools & trip costs"}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={getLocalizedRouteHref("/visa")}
+                    onClick={(event) => handleNavigationAnchorClick(event, "/visa")}
+                    className="inline-block py-1 text-[#F6B73C] font-semibold hover:text-white hover:underline cursor-pointer"
+                  >
+                    {isBn ? "সব ভিসা গাইড →" : "All visa guides →"}
+                  </a>
+                </li>
               </ul>
             </div>
 
-            {/* COLUMN 4 (2 Cols): Plan Your Trip. Replaces the blog-directory link that
-                used to sit at the bottom of the visa column, and gives /costs, /hotels,
-                /destinations, /experiences and /tools their only footer entry. */}
-            <div className="lg:col-span-2 space-y-2.5">
+            {/* COLUMN 4 (3 of 12) — Hubs & Partners: UK hub + five earning partners,
+                partner-first labels, one word each, external arrows muted */}
+            <div className="lg:col-span-3 space-y-3">
               <span className="text-white font-bold uppercase text-xs tracking-[0.12em] block">
-                {isBn ? "ট্রিপ পরিকল্পনা" : "Plan Your Trip"}
+                {isBn ? "হাব ও পার্টনার" : "Hubs & Partners"}
               </span>
-              <ul className="space-y-1.5 text-xs">
-                <li><a href={getLocalizedRouteHref("/costs")} onClick={(event) => handleNavigationAnchorClick(event, "/costs")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">{isBn ? "ট্রিপের খরচ (BDT গাইড)" : "What a trip costs (BDT)"}</a></li>
-                <li><a href={getLocalizedRouteHref("/hotels")} onClick={(event) => handleNavigationAnchorClick(event, "/hotels")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">{isBn ? "হোটেল এলাকা ও জোন" : "Hotel areas & neighbourhoods"}</a></li>
-                <li><a href={getLocalizedRouteHref("/destinations")} onClick={(event) => handleNavigationAnchorClick(event, "/destinations")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">{isBn ? "দেশভিত্তিক ইটিনারারি" : "Country itineraries & tips"}</a></li>
-                <li><a href={getLocalizedRouteHref("/experiences")} onClick={(event) => handleNavigationAnchorClick(event, "/experiences")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">{isBn ? "অ্যাট্রাকশন পাস ও অভিজ্ঞতা" : "Attraction passes & experiences"}</a></li>
-                <li><a href={getLocalizedRouteHref("/tools")} onClick={(event) => handleNavigationAnchorClick(event, "/tools")} className="inline-block py-1 hover:text-white hover:underline text-left cursor-pointer">{isBn ? "ট্রাভেল ক্যালকুলেটর ও টুলস" : "Travel calculators & tools"}</a></li>
-                <li><a href={getLocalizedRouteHref("/blog")} onClick={(event) => handleNavigationAnchorClick(event, "/blog")} className="inline-block py-1 text-[#F6B73C] font-semibold hover:underline text-left cursor-pointer">{isBn ? "সব ট্রাভেল গাইড →" : "All travel guides →"}</a></li>
-              </ul>
-            </div>
-
-            {/* COLUMN 5 (3 Cols): Travel Services — one row per partner and per job.
-                Klook hotels now use the tracked hotel-collection deep link; tours
-                and activities keep the general Klook affiliate destination. Labels
-                distinguish the separate booking tasks. */}
-            <div className="lg:col-span-3 space-y-2.5">
-              <span className="text-white font-bold uppercase text-xs tracking-[0.12em] block">
-                {isBn ? "গ্লোবাল ট্রাভেল সার্ভিস" : "Travel Services"}
-              </span>
-              <ul className="space-y-1.5 text-xs">
+              <ul className="space-y-2">
+                <li>
+                  <a
+                    href={getLocalizedRouteHref("/uk")}
+                    onClick={(event) => handleNavigationAnchorClick(event, "/uk")}
+                    className="inline-block py-1 hover:text-white hover:underline cursor-pointer"
+                  >
+                    {isBn ? "UK ট্রাভেল হাব" : "UK Travel Hub"}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={getLocalizedRouteHref("/bangladesh")}
+                    onClick={(event) => handleNavigationAnchorClick(event, "/bangladesh")}
+                    className="inline-block py-1 hover:text-white hover:underline cursor-pointer"
+                  >
+                    {isBn ? "বাংলাদেশ ট্রাভেল হাব" : "Bangladesh Travel Hub"}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={resolvePartnerUrl(AFFILIATE_LINKS.evisas)}
+                    target="_blank"
+                    rel="noopener noreferrer sponsored"
+                    className="inline-flex items-center gap-1 py-1 hover:text-white hover:underline"
+                  >
+                    {isBn ? "eVisas · ভিসা সহায়তা" : "eVisas · visa help"}
+                    <span aria-hidden="true" className="text-slate-500">↗</span>
+                  </a>
+                </li>
                 <li>
                   <a
                     href={resolvePartnerUrl(AFFILIATE_LINKS.klookHotels)}
@@ -5134,7 +4365,7 @@ export default function App() {
                     rel="noopener noreferrer sponsored"
                     className="inline-flex items-center gap-1 py-1 hover:text-white hover:underline"
                   >
-                    {isBn ? "Klook-এর বাছাইকৃত হোটেল" : "Klook Curated Hotels"}
+                    {isBn ? "Klook · হোটেল" : "Klook · hotels"}
                     <span aria-hidden="true" className="text-slate-500">↗</span>
                   </a>
                 </li>
@@ -5145,7 +4376,7 @@ export default function App() {
                     rel="noopener noreferrer sponsored"
                     className="inline-flex items-center gap-1 py-1 hover:text-white hover:underline"
                   >
-                    {isBn ? "Klook ট্যুর ও অ্যাক্টিভিটি" : "Klook Tours & Activities"}
+                    {isBn ? "Klook · ট্যুর ও অ্যাক্টিভিটি" : "Klook · tours & activities"}
                     <span aria-hidden="true" className="text-slate-500">↗</span>
                   </a>
                 </li>
@@ -5156,18 +4387,7 @@ export default function App() {
                     rel="noopener noreferrer sponsored"
                     className="inline-flex items-center gap-1 py-1 hover:text-white hover:underline"
                   >
-                    {isBn ? "সিটিসিপ পাস" : "Sightseeing City Passes"}
-                    <span aria-hidden="true" className="text-slate-500">↗</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={resolvePartnerUrl(AFFILIATE_LINKS.tiqets)}
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
-                    className="inline-flex items-center gap-1 py-1 hover:text-white hover:underline"
-                  >
-                    {isBn ? "মিউজিয়াম ও অ্যাট্রাকশন টিকিট" : "Museum & Attraction Tickets"}
+                    {isBn ? "Go City · সিটি পাস" : "Go City · city passes"}
                     <span aria-hidden="true" className="text-slate-500">↗</span>
                   </a>
                 </li>
@@ -5178,115 +4398,74 @@ export default function App() {
                     rel="noopener noreferrer sponsored"
                     className="inline-flex items-center gap-1 py-1 hover:text-white hover:underline"
                   >
-                    {isBn ? "ট্রাভেল eSIM ডাটা" : "Travel eSIM Data"}
-                    <span aria-hidden="true" className="text-slate-500">↗</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={resolvePartnerUrl(AFFILIATE_LINKS.welcomePickups)}
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
-                    className="inline-flex items-center gap-1 py-1 hover:text-white hover:underline"
-                  >
-                    {isBn ? "এয়ারপোর্ট পিকআপ ও ট্রান্সফার" : "Airport Pickup & Transfers"}
-                    <span aria-hidden="true" className="text-slate-500">↗</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={resolvePartnerUrl(AFFILIATE_LINKS.airhelp)}
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
-                    className="inline-flex items-center gap-1 py-1 hover:text-white hover:underline"
-                  >
-                    {isBn ? "ফ্লাইট বিলম্ব ক্ষতিপূরণ" : "Flight Delay Compensation"}
+                    {isBn ? "Airalo · eSIM" : "Airalo · eSIM"}
                     <span aria-hidden="true" className="text-slate-500">↗</span>
                   </a>
                 </li>
               </ul>
-
-              {/* Free tools, not a paid partner: separated by a rule so it reads as
-                  URAL's own resource sitting below the commercial links. */}
-              <div className="border-t border-slate-800/80 pt-2.5 flex flex-wrap gap-x-4">
-                <a
-                  href={getLocalizedRouteHref("/pre-departure")}
-                  onClick={(event) => handleNavigationAnchorClick(event, "/pre-departure")}
-                  className="inline-block py-1 text-xs font-semibold text-[#F6B73C] hover:text-white hover:underline cursor-pointer"
-                >
-                  {isBn
-                    ? "ঢাকা এয়ারপোর্ট (DAC) প্রি-ডিপার্চার চেকলিস্ট →"
-                    : "Dhaka Airport (DAC) Pre-Departure Checklist →"}
-                </a>
-                <a
-                  href={getLocalizedRouteHref("/sitemap")}
-                  onClick={(event) => handleNavigationAnchorClick(event, "/sitemap")}
-                  className="inline-block py-1 text-xs font-semibold text-[#F6B73C] hover:text-white hover:underline cursor-pointer"
-                >
-                  {isBn ? "সব গাইড ডিরেক্টরি →" : "All Guides Directory →"}
-                </a>
-              </div>
             </div>
 
           </div>
 
-          {/* BOTTOM COMPLIANCE BAR: FTC / Partner Affiliate Disclosure & Copyright */}
-          <div className="pt-6 border-t border-slate-800/90 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 text-[11px] text-slate-400 leading-relaxed">
-            <p className="max-w-4xl">
-              {isBn ? (
-                <>
-                  <strong className="text-slate-300 font-semibold">অ্যাফিলিয়েট ও সম্পাদকীয় স্বচ্ছতা (Affiliate Disclosure):</strong>{" "}
-                  URAL কোনো প্রথাগত ট্রাভেল এজেন্সি নয়—এটি একটি স্বাধীন ট্রাভেল ইন্টেলিজেন্স প্ল্যাটফর্ম। আমাদের সাইটের কিছু আউটবাউন্ড লিংক ভেরিফায়েড আন্তর্জাতিক বুকিং পার্টনারদের (যেমন Travelpayouts, Klook, Go City, Tiqets, Airalo, Welcome Pickups ও AirHelp) সাথে যুক্ত। এসব লিংকের মাধ্যমে আপনি বুকিং সম্পন্ন করলে আপনার অতিরিক্ত কোনো খরচ ছাড়াই URAL সামান্য রেফারেল কমিশন পেতে পারে, যা আমাদের সব গাইড ও ক্যালকুলেটর ১০০% ফ্রি রাখতে সাহায্য করে।
-                </>
-              ) : (
-                <>
-                  <strong className="text-slate-300 font-semibold">Affiliate &amp; Editorial Disclosure:</strong>{" "}
-                  URAL is an independent travel intelligence system, not a traditional ticket-selling agency. Some outbound links on this site connect to verified global travel partners (including Travelpayouts, Klook, Go City, Tiqets, Airalo, Welcome Pickups, and AirHelp). When you book through these links, URAL may earn a referral commission at zero additional cost to you—keeping our visa checklists, BDT calculators, and travel guides 100% free.
-                </>
-              )}
-            </p>
-            <div className="shrink-0 flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4 font-mono text-[10px] text-slate-300">
+          {/* BOTTOM BAR — one disclosure sentence, copyright, utility row.
+              About/Partners labels come from the navigation model (already
+              natural in both languages); Sitemap/Privacy are footer literals. */}
+          <div className="border-t border-slate-800/90 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 text-[11px] leading-relaxed text-slate-400">
+            <div className="max-w-2xl space-y-2">
+              <p>
+                {isBn
+                  ? "অ্যাফিলিয়েট ডিসক্লোজার: সাইটের কিছু আউটবাউন্ড লিংক অ্যাফিলিয়েট লিংক; আপনি বুকিং করলে আমরা কোনো অতিরিক্ত খরচ ছাড়াই কমিশন পেতে পারি — এতেই আমাদের সব গাইড ফ্রি থাকে।"
+                  : "Affiliate disclosure: Some outbound links are affiliate links; we may earn a commission at no extra cost to you — which keeps every guide free."}
+              </p>
+              <p>
+                {isBn
+                  ? "© 2026 URAL ট্রাভেল ইন্টেলিজেন্স। সর্বস্বত্ব সংরক্ষিত।"
+                  : "© 2026 URAL Travel Intelligence. All rights reserved."}
+              </p>
+            </div>
+            <nav
+              aria-label={isBn ? "উপযোগী লিংক" : "Utility links"}
+              className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[11px] text-slate-400"
+            >
               <a
-                href={isBn ? "/bn/about" : "/about"}
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigateTo(isBn ? "/bn/about" : "/about");
-                }}
-                className="min-h-10 px-1 inline-flex items-center hover:text-white underline underline-offset-2 text-[#F6B73C] font-semibold cursor-pointer"
+                href={getLocalizedRouteHref("/about")}
+                onClick={(event) => handleNavigationAnchorClick(event, "/about")}
+                className="min-h-10 inline-flex items-center hover:text-white hover:underline cursor-pointer"
               >
-                {isBn ? "আমাদের সম্পর্কে" : "About"}
+                {navigationModel.utility.find(item => item.id === "about")!.label}
               </a>
-              <span className="hidden sm:inline">•</span>
               <a
-                href={isBn ? "/bn/privacy" : "/privacy"}
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigateTo(isBn ? "/bn/privacy" : "/privacy");
-                }}
-                className="min-h-10 px-1 inline-flex items-center hover:text-white underline underline-offset-2 text-[#F6B73C] font-semibold cursor-pointer"
+                href={getLocalizedRouteHref("/partners")}
+                onClick={(event) => handleNavigationAnchorClick(event, "/partners")}
+                className="min-h-10 inline-flex items-center hover:text-white hover:underline cursor-pointer"
               >
-                {isBn ? "গোপনীয়তা ও কুকি নীতিমালা" : "Privacy & Cookie Policy"}
+                {navigationModel.utility.find(item => item.id === "partners")!.label}
               </a>
-              <span className="hidden sm:inline">•</span>
+              <a
+                href={getLocalizedRouteHref("/sitemap")}
+                onClick={(event) => handleNavigationAnchorClick(event, "/sitemap")}
+                className="min-h-10 inline-flex items-center hover:text-white hover:underline cursor-pointer"
+              >
+                {isBn ? "সাইটম্যাপ" : "Sitemap"}
+              </a>
+              <a
+                href={getLocalizedRouteHref("/privacy")}
+                onClick={(event) => handleNavigationAnchorClick(event, "/privacy")}
+                className="min-h-10 inline-flex items-center hover:text-white hover:underline cursor-pointer"
+              >
+                {isBn ? "প্রাইভেসি ও কুকি" : "Privacy & Cookies"}
+              </a>
               {/* GDPR Art. 7(3): withdrawing consent must be as easy as giving it.
                   The banner listens for this event and reopens with the
                   per-category panel (see ConsentBanner.tsx). */}
               <button
                 type="button"
-                onClick={() =>
-                  window.dispatchEvent(new CustomEvent("ural:open-cookie-banner"))
-                }
-                className="min-h-10 px-1 inline-flex items-center hover:text-white underline underline-offset-2 text-[#F6B73C] font-semibold cursor-pointer"
+                onClick={openConsentPreferences}
+                className="min-h-10 px-1.5 inline-flex items-center hover:text-white hover:underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] cursor-pointer"
               >
                 {isBn ? "কুকি সেটিংস" : "Cookie settings"}
               </button>
-              <span className="hidden sm:inline">•</span>
-              <span>
-                {isBn
-                  ? "© 2026 URAL Travel Intelligence. সর্বস্বত্ব সংরক্ষিত।"
-                  : "© 2026 URAL Travel Intelligence. All rights reserved."}
-              </span>
-            </div>
+            </nav>
           </div>
         </div>
       </footer>
@@ -5322,8 +4501,17 @@ export default function App() {
         </React.Suspense>
       )}
 
-      {/* Google Consent Mode v2 Floating Cookie Consent Banner */}
-      <ConsentBanner onNavigate={navigateTo} lang={lang} />
+      {/* Google Consent Mode v2 Floating Cookie Consent Banner (code-split off LCP path) */}
+      {consentBannerMode !== "idle" && (
+        <React.Suspense fallback={null}>
+          <ConsentBanner
+            onNavigate={navigateTo}
+            lang={lang}
+            initialCustomize={consentBannerMode === "customize"}
+            onVisibilityChange={setConsentBannerVisible}
+          />
+        </React.Suspense>
+      )}
 
       {/* Back-to-top floating button — appears after 600px scroll */}
       <button

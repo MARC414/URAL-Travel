@@ -8,6 +8,9 @@
  * chunk into the entry bundle.
  */
 
+import { isEnglishOnlyBlogSlug } from "../data/englishOnlyBlogs";
+import { ENGLISH_ONLY_DESTINATION_SLUGS } from "../data/englishOnlyDestinations";
+
 /** Leading locale segment used by the Bengali surface ("/bn/umrah" mirrors "/umrah"). */
 export const BN_PREFIX = "/bn";
 
@@ -38,13 +41,15 @@ export const SITE_ORIGIN = "https://uraltravel.co.uk";
  * all. The prerender and the client both read it, so the menu can never offer a
  * link the build refused to publish.
  *
- * It is currently EMPTY: /destinations was the last deferred group, and all
- * destination guides now have Bengali copy. A route only
+ * It names /uk: the UK market hub is English-only by design, so it has no
+ * /bn/uk page. Without this entry the client offered a Bengali switcher link and
+ * a bn-bd hreflang that both pointed at a 404. The /destinations group that used
+ * to be listed here now has Bengali copy. A route only
  * gets a Bengali page when BOTH this gate is open AND the route has copy in
  * bengaliContent.ts (BENGALI_ROUTE_SEO or BENGALI_SEO_COPY), so lifting the
  * gate cannot publish an English-bodied bn-BD page.
  */
-export const DEFERRED_BN_GROUPS: readonly string[] = [];
+export const DEFERRED_BN_GROUPS: readonly string[] = ["/uk"];
 
 /** Normalises a path (or full URL) to its English base ("/bn/blog/x?y=1" → "/blog/x"). */
 export function toEnglishBasePath(path: string): string {
@@ -55,12 +60,33 @@ export function toEnglishBasePath(path: string): string {
   return normalized === "/" ? "/" : normalized.replace(/\/+$/, "");
 }
 
-/** True when a Bengali counterpart page can be generated for this English path. */
+/**
+ * True when a Bengali counterpart page can be generated for this English path.
+ *
+ * Two independent gates, both fail-closed:
+ *  1. `DEFERRED_BN_GROUPS` — whole route groups that are English-only.
+ *  2. `ENGLISH_ONLY_BLOG_SLUGS` — individual articles published without Bengali
+ *     copy. Their Bengali route is not built (the prerenderer derives routes
+ *     from `BENGALI_BLOG_OVERRIDES`), so this must return false or the language
+ *     switcher and the `hreflang` cluster would point at a 404. The list is
+ *     asserted against the Bengali data by `npm run test:blog-locale-gate`.
+ */
 export function hasBengaliCounterpart(path: string): boolean {
   const base = toEnglishBasePath(path);
-  return !DEFERRED_BN_GROUPS.some(
-    (group) => base === group || base.startsWith(`${group}/`)
-  );
+  if (
+    DEFERRED_BN_GROUPS.some(
+      (group) => base === group || base.startsWith(`${group}/`)
+    )
+  ) {
+    return false;
+  }
+  if (base.startsWith("/blog/")) {
+    return !isEnglishOnlyBlogSlug(base.slice("/blog/".length));
+  }
+  if (base.startsWith("/destinations/")) {
+    return !ENGLISH_ONLY_DESTINATION_SLUGS.includes(base.slice("/destinations/".length));
+  }
+  return true;
 }
 
 /** Builds the Bengali URL for an English path ("/umrah" → "/bn/umrah"). */
@@ -155,4 +181,9 @@ export const BN_BREADCRUMB_LABELS: Record<string, string> = {
   "Contact Us": "যোগাযোগ",
   "Attractions & Passes": "অভিজ্ঞতা ও টিকিট",
   "Privacy & Cookie Policy": "গোপনীয়তা ও কুকি নীতিমালা",
+  "Official Sources": "সরকারি সূত্র",
+  Glossary: "শব্দকোষ",
+  Partners: "পার্টনাররা",
+  About: "আমাদের সম্পর্কে",
+  "Visa assistance": "ভিসা সহায়তা",
 };

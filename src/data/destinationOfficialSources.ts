@@ -28,6 +28,13 @@ export const DESTINATION_FLIGHT_SEARCHES: Readonly<Record<string, DestinationFli
   },
   "paris-guide": { initialTo: "Paris (CDG)" },
   "new-york-guide": { initialTo: "New York (JFK)" },
+  "kashmir-guide": { initialTo: "Islamabad (ISB)" },
+  "japan-guide": { initialTo: "Tokyo (NRT)" },
+  "china-guide": {
+    initialTo: "Shanghai (PVG)",
+    noteEn: "China is a two-city guide covering Shanghai and Beijing. Change the arrival airport to match your route.",
+    noteBn: "চীন গাইডে শাংহাই ও বেইজিং—দুই শহর রয়েছে। আপনার রুট অনুযায়ী আগমনের বিমানবন্দর বদলে নিন।",
+  },
 };
 
 /**
@@ -173,6 +180,48 @@ export const DESTINATION_OFFICIAL_SOURCES: Readonly<Record<string, readonly Dest
       labelEn: "MTA: New York transit maps and service updates",
       labelBn: "MTA: নিউ ইয়র্কের ট্রানজিট ম্যাপ ও পরিষেবা আপডেট",
       url: "https://new.mta.info/",
+    },
+  ],
+  "kashmir-guide": [
+    {
+      category: "entry",
+      url: "https://visa.nadra.gov.pk/",
+      labelEn: "Pakistan Online Visa System (NADRA)",
+      labelBn: "পাকিস্তান অনলাইন ভিসা সিস্টেম (NADRA)",
+    },
+    {
+      category: "tourism",
+      url: "https://tourism.gov.pk/",
+      labelEn: "Pakistan Tourism Development Corporation",
+      labelBn: "পাকিস্তান পর্যটন উন্নয়ন কর্পোরেশন",
+    },
+  ],
+  "japan-guide": [
+    {
+      category: "entry",
+      labelEn: "GOV.UK: British citizens visiting Japan visa-free",
+      labelBn: "GOV.UK: ব্রিটিশ পাসপোর্ট হোল্ডারদের জাপান ভিসা-মুক্ত প্রবেশ",
+      url: "https://www.gov.uk/foreign-travel-advice/japan/entry-requirements",
+    },
+    {
+      category: "transport",
+      labelEn: "Japan Rail Pass: official JR Pass information and purchase",
+      labelBn: "জাপান রেল পাস: অফিশিয়াল জেআর পাস তথ্য ও কেনাকাটা",
+      url: "https://japanrailpass.net/en/purchase/price/",
+    },
+  ],
+  "china-guide": [
+    {
+      category: "entry",
+      labelEn: "GOV.UK: entry requirements for British citizens visiting China",
+      labelBn: "GOV.UK: চীন ভ্রমণে ব্রিটিশ পাসপোর্ট হোল্ডারদের প্রবেশের শর্ত",
+      url: "https://www.gov.uk/foreign-travel-advice/china/entry-requirements",
+    },
+    {
+      category: "transport",
+      labelEn: "China Railway (12306): official high-speed rail ticketing",
+      labelBn: "চীন রেল (12306): অফিশিয়াল হাই-স্পিড রেল টিকিটিং",
+      url: "https://www.12306.cn/",
     },
   ],
 };

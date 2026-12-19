@@ -394,6 +394,35 @@ establish new hotel facts.
   exemption is one named line in `scripts/verify-build.ts` with its reason, never
   inferred from a missing field.
 
+### eVisas assistance and advertising
+
+- `EvisaPanels.tsx` and `styles/evisa.css` use the existing navy, gold, type and
+  spacing conventions. eVisas is labelled as a private paid application service.
+- The homepage uses one prominent `EvisaHomeSection` directly below the flight
+  search: a 28–46px serif H2, a short hook and introduction, then the supplied
+  widget on the left and a native-size square creative on the right, with the
+  section's single partner button under that creative. Below 1024px they stack.
+  The quick airport-code reference moved below the destination cards; the old
+  horizontal ad and lower handoff card are removed.
+- One visual eVisas creative per selected page. Horizontal placements switch to
+  square below 768px; skyscrapers switch to square below 1024px. The 120×240
+  vertical belongs beside native assistance copy. Supplied artwork is not cropped
+  or stretched beyond its native dimensions.
+- Bengali placements use localized native copy with the same commercial action,
+  rather than embedding the untranslated English artwork. Programme pause hides
+  eVisas promotions while each guide's official-source section remains available.
+- Link emphasis follows its role, independently of `sponsored`: the official
+  Thai portal is primary and the passport-qualified eVisas alternative is a text
+  link. Every ad is labelled beside the creative ("Advertisement · Private, paid
+  visa service"); the commission statement lives in the sitewide footer and the
+  privacy policy rather than being repeated in each block.
+- The prerenderer uses the same components, including the homepage handoff.
+  The remote widget is marketing-consent gated, with a direct link retained in
+  the initial HTML. Bengali introduces the same English partner widget with
+  localized instructions; its square promotion uses Bengali native copy.
+  Placement scope and verification evidence live in
+  [the eVisas reference](docs/04-monetization/EVISAS.md).
+
 ### Article header and reading navigation
 
 - **Shared rendering:** `BlogArticleHeader.tsx` supplies the byline, canonical
@@ -448,9 +477,44 @@ establish new hotel facts.
   search widgets are the highest-risk surfaces.
 
 ### Navigation
-- Fixed navy bar, `backdrop-blur`, `rgba(11,20,38,0.9)`; Inter `text-sm`, weight 600.
-- Mobile treatment is the primary case — verify at 390px width, including the language
-  switcher and the search entry point.
+- **Local implementation, 19 November 2026; deployment requires separate owner approval.**
+  `SiteHeader.tsx` uses two sticky navy rows in the existing 1200px container with
+  24px side padding. Home and About Us stay visible at every breakpoint; the
+  desktop utility row also contains Partners, Contact, existing search, WhatsApp
+  and EN/বাংলা. The genuine wordmark and existing font files remain unchanged.
+- Seven primary tasks: Destinations, Things to Do, Flights, Hotels, Visa Guides,
+  Umrah & Hajj, Guides & Tools. Only the four grouped tasks have disclosures.
+  Inter/Noto Sans Bengali remains the UI face: 14px/600 links, 18px panel titles,
+  12px group labels and secondary descriptions. These approved navigation steps
+  supplement the general typography ramp; they are not a new editorial type system.
+- Destinations has four columns in **Middle East → Europe & UK → Asia → Americas**
+  order. Saudi Umrah/entry cross-links lead; London leads Europe & UK; Pakistan
+  links to the existing Azad Kashmir guide. Other panels have three columns.
+  The bilingual publication-aware records in `src/data/navigation.ts` supply
+  desktop, mobile and saved-HTML navigation; unpublished visas stay absent.
+- Desktop starts at 1280px. Narrower layouts use a 420px maximum drawer with
+  independently scrolling groups, localized names, visible focus, keyboard
+  containment and ≥44px touch controls. Native parent anchors and separate
+  disclosure buttons preserve modifier clicks. Escape, outside interaction,
+  route changes and breakpoint changes close navigation predictably; a
+  locale-only switch preserves the selected panel. Desktop panel surfaces are
+  capped to the remaining viewport and scroll internally, including native
+  no-JS disclosures; lower links must stay reachable in short desktop windows
+  such as 1280×600.
+- Gold marks active tasks and Email Updates/ইমেইল আপডেট, which focuses the
+  existing subscription card rather than implying an account. Consent and full
+  search take priority over navigation. Explicit first-party overlays carry
+  `data-ural-overlay`; unmarked third-party spillover remains suppressed.
+- The 112px two-row header uses a shared 120px jump offset on touched anchor
+  utilities. `StaticSiteNavigation.tsx` supplies native `<details>` and real
+  links without JavaScript, then React replaces the shell. Its directory link
+  is not a simulated search; interactive search/signup require JavaScript.
+- Fragment-bearing routing restores the real section after lazy/localized
+  rendering and font readiness instead of scrolling to page top. Locale switching
+  and Back preserve the query/fragment and section clearance; stale pending work
+  is cancelled.
+- This implementation preserves page bodies and existing commercial/footer
+  support blocks. It does not resolve wider catalogue, article or analytics debt.
 
 ## Do's and Don'ts
 

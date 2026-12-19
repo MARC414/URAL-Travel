@@ -115,6 +115,8 @@ export interface TripCostData {
   references: { name: string; nameBn: string; url: string }[];
 }
 
+export type EvisaCampaignKey = "uae" | "morocco" | "thailand" | "pakistan" | "uk" | "turkey" | "india";
+
 export interface BlogPost {
   id: string;
   slug: string;
@@ -127,7 +129,7 @@ export interface BlogPost {
   author: string;
   readTime: string;
   /** Article-specific references; category-level portal links are used when absent. */
-  references?: { name: string; nameBn: string; url: string }[];
+  references?: { name: string; nameBn?: string; url: string }[];
   /**
    * Long-form body. Optional on purpose: the 43 English bodies live in
    * `src/data/blogContent.ts` and are imported lazily on blog routes, so
@@ -155,9 +157,16 @@ export interface BlogPost {
    * Optional: absent means the panel does not render. Chosen by where the
    * reader is in the journey, never by what the article is about.
    */
+  audience?: "uk" | "bd";
   journeyStage?: "prepare" | "travel" | "perform" | "return";
   internalLinks: { text: string; path: string }[];
-  affiliateCTA?: { provider: "aviasales" | "klook" | "klookHotels" | "kkday" | "kkdayHotels" | "kiwitaxi" | "welcomePickups" | "airalo" | "qeeq" | "tiqets" | "airhelp" | "radicalStorage" | "yesim" | "kiwi" | "getTransfer" | "goCity"; headline: string; body: string };
+  affiliateCTA?: {
+    provider: "aviasales" | "klook" | "klookHotels" | "kkday" | "kkdayHotels" | "kiwitaxi" | "welcomePickups" | "airalo" | "qeeq" | "tiqets" | "airhelp" | "radicalStorage" | "yesim" | "kiwi" | "getTransfer" | "goCity" | "evisas";
+    headline: string;
+    body: string;
+    /** Optional eVisas destination campaign, copied from the partner dashboard. */
+    campaign?: EvisaCampaignKey;
+  };
   /**
    * In-article callout boxes injected at specific paragraph positions.
    * blockIdx = the index in the \n\n-split body array where the callout renders.

@@ -57,6 +57,9 @@ jobs:
       - name: Verify hosted flight-search handoffs and legacy redirects
         run: npm run test:flight-search
 
+      - name: Verify the flight widget's unselected-airport state after mount
+        run: npm run test:flight-widget-state
+
       - name: Verify quote-based Umrah budget
         run: npm run test:umrah-budget
 
@@ -66,10 +69,62 @@ jobs:
       - name: Verify tool-usage events exist and cannot carry reader data
         run: npm run test:tool-analytics
 
+      - name: Verify Trip Cost Estimator quote logic and totals
+        run: npm run test:trip-estimator
+
+      - name: Verify dated exchange-rate snapshots and converter rules
+        run: npm run test:rates
+
+      # Runs the endpoint itself with a stubbed fetch: who may post, the JSON-only
+      # rule, the measured body cap, the honeypot, and Turnstile failing open.
+      # verify-build.ts only reads these files as text, which is how the origin,
+      # honeypot, size-cap and fail-open defects survived review.
+      - name: Verify /api/contact refuses foreign, non-JSON and oversized submissions
+        run: npm run test:contact-endpoint
+
+      - name: Verify /api/subscribe carries the same transport rules and honeypot
+        run: npm run test:subscribe-endpoint
+
+      # Transport rules are not consent. This one runs both handlers against a
+      # stubbed Resend API and asserts a signup is stored unsubscribed, that only
+      # a validly signed link flips it, and that a failure is never reported as a
+      # confirmed subscription.
+      - name: Verify newsletter signups need a signed confirmation link
+        run: npm run test:subscribe-double-opt-in
+
+      # The boundary only renders when something has already failed, so it is
+      # never exercised by hand. This renders it in happy-dom and asserts the
+      # fallback appears, is localised, and clears on navigation.
+      - name: Verify a failed route chunk shows a message, not a blank page
+        run: npm run test:error-boundary
+
+      # The header's one conversion button. Its failure modes (drawer scroll
+      # lock, smooth-scroll cancellation, the already-subscribed panel) are all
+      # invisible in a diff.
+      - name: Verify the header Sign Up button reaches the signup card
+        run: npm run test:signup-cta
+
+      - name: Verify bilingual navigation membership and publication gates
+        run: npm run test:navigation
+
+      - name: Verify shared Bangladesh hub rendering and bilingual guide links
+        run: npm run test:departure-hubs
+
+      - name: Verify header disclosures, drawer focus and existing actions
+        run: npm run test:site-header
+
       - name: Verify the expired KKday menu card cannot render
         run: npm run test:kkday-card
-      - name: Visa-claim integrity
-        run: npm run test:visa-claims
+
+      - name: Verify promotional card rules and disclosures
+        run: npm run test:promo-cards
+
+      - name: Verify hotel destination routing and handoffs
+        run: npm run test:hotel-routing
+
+      - name: Verify stage-based Journey Help panel routing
+        run: npm run test:journey-help
+
       - name: WhatsApp answer-desk manual
         run: npm run test:answer-desk
       - name: Brand mark integrity
@@ -93,9 +148,6 @@ jobs:
       - name: Verify women-specific Umrah source boundaries and locale parity
         run: npm run test:women-umrah-guide
 
-      - name: Verify older-traveller assistance, Haram mobility and clinical boundaries
-        run: npm run test:elderly-umrah-guide
-
       - name: Verify Ihram and Miqat source boundaries and locale parity
         run: npm run test:ihram-miqat-guide
 
@@ -111,6 +163,12 @@ jobs:
       - name: Verify the Ziyarah pair against district, SPA, Visit Saudi and operator sources
         run: npm run test:ziyarah-guide
 
+      - name: Verify Tawaf and Sa'i guide ritual boundaries and locale parity
+        run: npm run test:tawaf-sai-guide
+
+      - name: Verify Hajj rites guide boundaries and locale parity
+        run: npm run test:hajj-rites
+
       - name: Type-check
         run: npm run lint
 
@@ -119,6 +177,79 @@ jobs:
 
       - name: Verify prerendered output
         run: npm run verify:build
+
+      # The three gates below exist because of specific shipped regressions:
+      # a Bengali body corrupted with other scripts (#176), a future publish date
+      # on a live page (#176), and an English-only article whose Bengali twin was
+      # assumed to exist (#180). They read dist/, so they run after the build.
+      - name: Verify Bengali copy uses only Bengali and Latin scripts
+        run: npm run test:bengali-script
+
+      - name: Verify no page publishes or modifies in the future
+        run: npm run test:published-dates
+
+      - name: Verify the English-only article contract against the Bengali data
+        run: npm run test:blog-locale-gate
+
+      # A deal table that hardcodes an end date goes stale the day after it, and
+      # an affiliate link that is not marked `sponsored` is an undisclosed paid
+      # placement. Both are checked against the built pages.
+      - name: Verify partner deal windows render from data, not prose
+        run: npm run test:bangkok-offers
+
+      - name: Verify every affiliate link is marked sponsored
+        run: npm run test:affiliate-rel
+
+      - name: Verify real Bangladesh hub files, metadata and guide destinations
+        run: npm run test:bangladesh-hub-build
+
+      - name: Verify international homepage copy and saved bilingual FAQ parity
+        run: npm run test:home-positioning
+
+      - name: Verify the /uk hub lists its own posts and claims no Bengali twin
+        run: npm run test:uk-hub
+
+      - name: Verify scoped locale profiles and reciprocal alternate sets
+        run: npm run test:page-locale
+
+      - name: Verify editorial card component
+        run: npm run test:editorial-card
+
+      - name: Verify photographic homepage cards and saved locales
+        run: npm run test:home-editorial-section
+
+      - name: Verify card reveal and reduced-motion behaviour
+        run: npm run test:home-card-reveal
+
+      - name: Verify hub discoverability across nav, footer, home and search
+        run: npm run test:discoverability
+
+      - name: Verify route preservation against the pre-international baseline
+        run: npm run test:route-preservation
+
+      - name: Visa-claim and built-HTML affiliate-disclosure integrity
+        run: npm run test:visa-claims
+
+      - name: Verify older-traveller assistance, Haram mobility and built HTML
+        run: npm run test:elderly-umrah-guide
+
+      - name: Verify share captions and inline citations in built output
+        run: npm run test:sharing-citations
+
+      - name: Verify Saudi Arabia visa page sources and built HTML
+        run: npm run test:visa-saudi-arabia
+
+      - name: Verify visa hub and country routing in built HTML
+        run: npm run test:visa-routing
+
+      - name: Verify flight route pages and links in built HTML
+        run: npm run test:flight-routes
+
+      - name: Verify the official sources directory lists only filed official sites
+        run: npm run test:official-sources
+
+      - name: Verify glossary terms are bilingual, sourced and free of fees
+        run: npm run test:glossary
 
       # Determinism guard for the 2026-10-02 fix: a build must not rewrite the
       # committed sitemap/RSS unless content genuinely changed (which requires a

@@ -66,10 +66,18 @@ test("the generic Sparkles glyph is not used anywhere in src", () => {
 
 test("no other generic 'magic accent' icon is imported as a brand stand-in", () => {
   // Wand2/WandSparkles/Stars are the same visual idea under different names.
+  // The rule is about *imports*: data strings in generated partner inventory
+  // (e.g. a Klook tour title containing "Stars") are not icons, so only the
+  // import/export-from clauses are inspected.
   const suspects = /\b(Wand2|WandSparkles|Stars)\b/;
-  const offenders = SOURCE_FILES.filter((file) =>
-    suspects.test(readFileSync(file, "utf8"))
-  ).map(rel);
+  const importClauses = /\b(?:import|export)\b[\s\S]*?from\s*["'][^"']*["']/g;
+  const offenders = SOURCE_FILES.filter((file) => {
+    const source = readFileSync(file, "utf8");
+    for (const match of source.matchAll(importClauses)) {
+      if (suspects.test(match[0])) return true;
+    }
+    return false;
+  }).map(rel);
   assert(offenders.length === 0, `generic accent icon found in: ${offenders.join(", ")}`);
 });
 

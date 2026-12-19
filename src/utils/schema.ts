@@ -1,4 +1,3 @@
-import { generateBlogCoverAltText } from "./blogAltText";
 import { getAuthorProfile } from "../data/authorProfiles";
 import { SITE_ORIGIN } from "./localeRoutes";
 
@@ -76,12 +75,17 @@ export function toIsoDate(
  * Parses the single-editor byline string "Farhan Momen (Founder & Travel
  * Editor)" into a Schema.org Person entity linked to the URAL Organization.
  */
-export function parseAuthor(authorRaw?: string, inLanguage = "en-BD") {
+export function parseAuthor(
+  authorRaw?: string,
+  inLanguage = "en-BD",
+  audience: "uk" | "bd" = "bd",
+) {
   const raw = (authorRaw || "Farhan Momen (Founder & Travel Editor)").trim();
   const match = raw.match(/^([^(]+?)(?:\s*\(([^)]+)\))?$/);
   const name = (match?.[1] || raw).trim();
   const jobTitle = (match?.[2] || "Founder & Travel Editor").trim();
   const profile = getAuthorProfile(name);
+  const isBengali = inLanguage.toLowerCase().startsWith("bn");
 
   return {
     "@type": "Person" as const,
@@ -93,14 +97,16 @@ export function parseAuthor(authorRaw?: string, inLanguage = "en-BD") {
           ...(profile.alternateNames.length > 0
             ? { alternateName: profile.alternateNames }
             : {}),
-          description: inLanguage.toLowerCase().startsWith("bn")
+          description: isBengali
             ? profile.bioBn
-            : profile.bioEn,
+            : audience === "uk"
+              ? profile.bioEnUk
+              : profile.bioEn,
           ...(profile.portfolioUrl ? { url: profile.portfolioUrl } : {}),
           ...(profile.sameAs.length > 0 ? { sameAs: profile.sameAs } : {}),
           subjectOf: profile.creativeWorks.map((work) => ({
             "@type": "CreativeWork" as const,
-            name: inLanguage.toLowerCase().startsWith("bn")
+            name: isBengali
               ? work.titleBn
               : work.titleEn,
             url: work.url,
@@ -280,7 +286,9 @@ export function articleSchema(options: {
   authorRaw?: string;
   articleSection?: string;
   imageUrl?: string;
+  imageCaption?: string;
   inLanguage?: string;
+  audience?: "uk" | "bd";
 }) {
   const {
     url,
@@ -292,7 +300,9 @@ export function articleSchema(options: {
     authorRaw,
     articleSection = "Bangladesh Outbound Travel Guides",
     imageUrl = `${BASE_URL}/img/blog/${slug}.jpg`,
+    imageCaption,
     inLanguage = "en-BD",
+    audience = "bd",
   } = options;
 
   const isoPub = toIsoDate(datePublished);
@@ -310,18 +320,40 @@ export function articleSchema(options: {
       url: imageUrl,
       width: 1200,
       height: 630,
-      caption: generateBlogCoverAltText({
-        title: headline,
-        category: articleSection,
-        slug,
-        lang: inLanguage?.startsWith("bn") ? "bn" : "en",
-      }),
+      caption: imageCaption || headline,
     },
     datePublished: isoPub,
     dateModified: isoMod,
-    author: parseAuthor(authorRaw, inLanguage),
+    author: parseAuthor(authorRaw, inLanguage, audience),
     publisher: { "@id": SITE_ORG_ID },
     articleSection,
+    inLanguage,
+  };
+}
+
+/**
+ * Builds the AboutPage + Person node for the editorial-standards page.
+ *
+ * The Organization is emitted once, in the site graph, so it is referenced by
+ * `@id` here rather than re-declared — re-declaring it on every AboutPage would
+ * make parsers treat the two Organization nodes as unrelated. `@id`-linking is
+ * the Schema.org way to say "the same thing".
+ */
+export function aboutPageSchema(options: {
+  url: string;
+  name: string;
+  description: string;
+  inLanguage?: string;
+}) {
+  const { url, name, description, inLanguage = "en-BD" } = options;
+  return {
+    "@type": "AboutPage",
+    "@id": `${url}#webpage`,
+    url,
+    name,
+    description,
+    isPartOf: { "@id": SITE_WEBSITE_ID },
+    about: { "@id": SITE_ORG_ID },
     inLanguage,
   };
 }

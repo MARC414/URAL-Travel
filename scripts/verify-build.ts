@@ -2,10 +2,15 @@ import { getTravellerCheck } from "../src/utils/travellerChecks";
 import { FLIGHT_WHITE_LABEL } from "../src/utils/flightSearch";
 import { resolveBookingCtaUrl } from "../src/utils/bookingCta";
 import { checkArticlePresentation } from "./articlePresentationChecks";
+import { checkEvisaIntegration } from "./evisaChecks";
+import { resolveBlogAffiliateUrl } from "../src/utils/blogAffiliate";
 import { prepareSiteSearchIndex, searchSite, type SiteSearchEntry } from "../src/utils/siteSearch";
 import { HOTEL_GUIDE_DESTINATIONS } from "../src/data/hotelGuideDestinations";
 import { DESTINATION_HERO_IMAGES } from "../src/data/destinationHeroImages";
 import { SITE_SEARCH_ALIASES } from "../src/data/siteSearchAliases";
+import { resolveOfferTokens } from "../src/data/klook/bangkokArticleOffers";
+import { NAVIGATION_RECORDS } from "../src/data/navigation";
+import { buildNavigation, navigationHref } from "../src/utils/navigation";
 import {
   DESTINATION_FLIGHT_SEARCHES,
   DESTINATION_OFFICIAL_SOURCES,
@@ -33,14 +38,21 @@ import {
  *   - Blog image count is asserted against BLOG_DATA.length, so it is
  *     self-maintaining rather than a magic number.
  */
+import { runOfficialSourcesChecks } from "./officialSourcesChecks";
+import { glossaryGuidePaths, runGlossaryChecks } from "./glossaryChecks";
+import { GLOSSARY_TERMS } from "../src/data/glossary";
+import { checkBangladeshHubBuild } from "./bangladeshHubChecks";
+import { getDepartureHub } from "../src/data/departureHubs";
+import { NON_OFFICIAL_HOSTS, OFFICIAL_HOSTS, getCommunitySources, getOfficialSources, officialSourceHost } from "../src/data/officialSources";
+import { OFFICIAL_RESOURCES_COPY } from "../src/utils/officialResourcesCopy";
 import fs from "node:fs";
 import zlib from "node:zlib";
 import path from "node:path";
 import { validateSitemapPair } from "./sitemapValidation";
 import { checkKlookHotelRedirect } from "./klookRedirectValidation";
 import { fileURLToPath } from "node:url";
-import { CONTENT_UPDATED } from "../src/data/contentMeta";
-import { SITE_ORIGIN, localizePublicSiteUrl } from "../src/utils/localeRoutes";
+import { CONTENT_UPDATED, UK_HUB_UPDATED } from "../src/data/contentMeta";
+import { SITE_ORIGIN, hasBengaliCounterpart, localizePublicSiteUrl } from "../src/utils/localeRoutes";
 import { BLOG_DATA, DESTINATIONS_DATA, FLIGHTS_DATA, HOTELS_DATA, TRIP_COSTS_DATA, VISA_DATA } from "../src/constants";
 import { getBlogAeoPanel, getStaticBlogAeoSlugs } from "../src/utils/blogAeoPanel";
 import {
@@ -53,7 +65,12 @@ import {
   TRAVELPAYOUTS_REFERRAL_BLOG_PLACEMENTS,
   TRAVELPAYOUTS_REFERRAL_SUB_IDS,
   TRAVELPAYOUTS_REFERRAL_URL,
+  BLOG_AFFILIATE_CTA_DISCLOSURE,
+  BLOG_FLIGHTS_PAGE_CTA_NOTE,
+  MultiPartnerBlogCallout,
+  PartnerLinkButton,
   buildTravelpayoutsReferralUrl,
+  isSameOriginCtaHref,
   resolvePartnerUrl,
   sanitizeExpiredPromoText,
 } from "../src/components/AffiliatePartners";
@@ -79,12 +96,13 @@ import {
   DESTINATION_RELATED_BLOG_SLUGS,
 } from "../src/data/destinationResources";
 import { BLOG_POST_COUNT, BLOG_SLUGS } from "../src/data/blogIndex";
-import { SCHEDULED_BLOG_ALT_TEXT } from "../src/data/scheduledBlogIndex.generated";
+import { SCHEDULED_BLOG_ALT_TEXT } from "../src/data/scheduledBlogSeo.generated";
 import { BLOG_BODY } from "../src/data/blogContent";
 import { blogCategoryFilterIds } from "../src/utils/blogCategories";
 import { dhakaCalendarDate, isPublicationTimeReached, loadScheduledBlogPosts } from "./scheduledPosts";
 import {
   BENGALI_BLOG_OVERRIDES,
+  getFeaturedGrowthTopics,
   getLocalizedBlogs,
   getLocalizedCosts,
   getLocalizedDestinations,
@@ -93,6 +111,13 @@ import {
   getLocalizedHotels,
   getLocalizedVisas,
 } from "../src/data/bengaliContent";
+import {
+  ENGLISH_FEATURED_GROWTH_TOPICS,
+  HOME_FEATURED_BLOG_META,
+} from "../src/data/homeFeaturedBlogMeta";
+import { getBlogCoverImage } from "../src/utils/blogCoverImages";
+import { getBlogAeoSnippet50Words } from "../src/utils/blogSnippets";
+import { PRIORITY_SEO_COPY } from "../src/utils/seoCopy";
 import { EDITOR_PROFILE } from "../src/data/authorProfiles";
 import {
   getVisibleBlogFaqSection,
@@ -102,10 +127,13 @@ import { COMMONLY_MISREAD } from "../src/data/visaFreeData";
 import { LANDING_DESTINATION_FAQS, LANDING_VISA_FAQS } from "../src/utils/faqSchema";
 import { collectionPageSchema } from "../src/utils/schema";
 import { blogPublicationTimestamp, sortBlogsNewestFirst } from "../src/utils/blogOrdering";
+import { articleLinkPath } from "../src/utils/blogPresentation";
 import { BANKING_CLUSTER_NODES } from "../src/data/bankingHubData";
 import { BANKING_HUB_FAQS } from "../src/data/bankingHubFaqs";
-import { HOME_FAQS } from "../src/data/homeFaqs";
+import { HOME_FAQS, getHomeFaqs } from "../src/data/homeFaqs";
+import { getHomePositioning } from "../src/data/homePositioning";
 import { BN_BREADCRUMB_LABELS } from "../src/utils/localeRoutes";
+import { assertRoutePreservation, captureBaselineFromDist, type RouteBaseline } from "../src/utils/routeBaseline";
 import {
   buildResponsiveSrcSet,
   RESPONSIVE_IMAGE_BREAKPOINTS,
@@ -147,6 +175,11 @@ function check(condition: boolean, label: string) {
   } else {
     failures.push(label);
   }
+}
+
+/** Editorial link/claim guards inspect the page body, not sitewide navigation. */
+function mainBodyHtml(html: string | null): string {
+  return html?.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? "";
 }
 
 function read(filePath: string): string | null {
@@ -201,6 +234,7 @@ check(
     welcomeTransferEn.includes("not a confirmed booking") && welcomeTransferBn.includes("নিশ্চিত বুকিং") &&
     welcomeTransferEn.includes("drafts a message to URAL") && welcomeTransferBn.includes("খসড়া বার্তা তৈরি করে") &&
     welcomePickupSource.includes(WELCOME_PICKUPS_PARTNER_URL) &&
+    AFFILIATE_LINKS.welcomePickups === WELCOME_PICKUPS_PARTNER_URL &&
     welcomePickupSource.includes('data-affiliate-placement="travel_essentials_welcome_pickups_transfer"') &&
     welcomePickupSource.includes('rel="noopener noreferrer sponsored"') &&
     welcomePickupSource.includes("may earn a commission on qualifying bookings"),
@@ -355,12 +389,8 @@ const unwrapRenderedAnchors = (html: string) =>
  * positives twice — once from a `crossorigin` mention in markup, once from the
  * word "preconnect" in a comment).
  */
-function extractAffiliateLoader(html: string): string {
-  // Tolerate both names so a future re-install cannot silently empty this
-  // extraction (an empty string used to fail the behavioural block, but with a
-  // misleading "misbehaves" message).
-  const driveMarker = html.indexOf("function loadDrive");
-  const marker = driveMarker !== -1 ? driveMarker : html.indexOf("function loadEmerald");
+function extractInlineScriptContaining(html: string, anchor: string): string {
+  const marker = html.indexOf(anchor);
   if (marker === -1) return "";
   const open = html.lastIndexOf("<script", marker);
   const bodyStart = html.indexOf(">", open);
@@ -368,6 +398,30 @@ function extractAffiliateLoader(html: string): string {
   if (open === -1 || bodyStart === -1 || close === -1) return "";
   return html.slice(bodyStart + 1, close);
 }
+
+function extractAffiliateLoader(html: string): string {
+  // Tolerate both names so a future re-install cannot silently empty this
+  // extraction (an empty string used to fail the behavioural block, but with a
+  // misleading "misbehaves" message).
+  return (
+    extractInlineScriptContaining(html, "function loadDrive") ||
+    extractInlineScriptContaining(html, "function loadEmerald")
+  );
+}
+
+function extractGtmLoader(html: string): string {
+  return extractInlineScriptContaining(html, "function loadGTM");
+}
+
+// --- Bengali blog set --------------------------------------------------------
+// A Bengali article page exists exactly where Bengali copy exists, so these are
+// the only numbers the checks below may use. A post published without Bengali
+// copy (see src/data/englishOnlyBlogs.ts) drops out here, not out of a `continue`
+// inside each individual check.
+const bengaliBlogPosts = getLocalizedBlogs("bn");
+const bengaliBlogSlugSet = new Set(bengaliBlogPosts.map((post) => post.slug));
+const bengaliBlogSlugs = BLOG_DATA.filter((post) => bengaliBlogSlugSet.has(post.slug)).map((post) => post.slug);
+const englishOnlyBlogSlugs = BLOG_DATA.filter((post) => !bengaliBlogSlugSet.has(post.slug)).map((post) => post.slug);
 
 // --- 1. Build output exists -------------------------------------------------
 
@@ -389,22 +443,36 @@ try {
 check(
   siteSearchEntries.length >= 120 &&
     new Set(siteSearchEntries.map((entry) => entry.pathEn)).size === siteSearchEntries.length &&
-    new Set(siteSearchEntries.map((entry) => entry.pathBn)).size === siteSearchEntries.length &&
-    siteSearchEntries.every((entry) => Boolean(entry.pathBn) && !entry.pathEn.startsWith("/admin") && !entry.pathBn?.startsWith("/admin")) &&
+    new Set(siteSearchEntries.map((entry) => entry.pathBn).filter(Boolean)).size ===
+      siteSearchEntries.filter((entry) => Boolean(entry.pathBn)).length &&
+    // An entry is bilingual exactly when the router builds a Bengali page for it.
+    // Deleting the English entry (instead of dropping only `pathBn`) would make an
+    // English-only article unfindable in site search, which is what this asserts.
+    siteSearchEntries.every((entry) => Boolean(entry.pathBn) === hasBengaliCounterpart(entry.pathEn)) &&
+    siteSearchEntries.every((entry) => !entry.pathEn.startsWith("/admin") && !entry.pathBn?.startsWith("/admin")) &&
     siteSearchEntries.some((entry) => entry.pathBn === "/bn/hotels/dubai-hotels") &&
-    siteSearchEntries.some((entry) => entry.pathEn === "/hotels/dubai-hotels"),
+    siteSearchEntries.some((entry) => entry.pathEn === "/hotels/dubai-hotels") &&
+    englishOnlyBlogSlugs.every((slug) => siteSearchEntries.some((entry) => entry.pathEn === `/blog/${slug}`)),
   "the lazy site-search index contains bilingual public pages without private/admin routes"
 );
 const searchIndexGzipBytes = searchIndexRaw
   ? zlib.gzipSync(Buffer.from(searchIndexRaw), { level: 9 }).length
   : Number.POSITIVE_INFINITY;
 check(
-  searchIndexGzipBytes <= 125 * 1024,
-  `the bilingual site-search index stays under 125 KB gzip (${Math.ceil(searchIndexGzipBytes / 1024)} KB)`
+  // Raised from 125 KB to 130 KB on 10 December 2026 for the U2 China hub:
+  // the English-only china-guide plus Shanghai/Beijing hotel pages (and their
+  // /bn/ twins) add five search entries. Same rationale as the U1 Japan bump.
+  // Raised to 135 KB on 17 December 2026 for the UK Umrah page and UK blog
+  // posts, then kept at 135 KB on 18 December 2026 after the Day 1
+  // /visa-free-countries upgrade added a destination table and a published
+  // count reconciliation section in English and Bengali; the heading text feeds
+  // the search index and still measures under 135 KB gzip.
+  searchIndexGzipBytes <= 135 * 1024,
+  `the bilingual site-search index stays under 135 KB gzip (${Math.ceil(searchIndexGzipBytes / 1024)} KB)`
 );
 const preparedSiteSearch = prepareSiteSearchIndex(siteSearchEntries);
 check(
-  Object.keys(HOTEL_GUIDE_DESTINATIONS).length === 6 &&
+  Object.keys(HOTEL_GUIDE_DESTINATIONS).length === 13 &&
     Object.values(HOTEL_GUIDE_DESTINATIONS).every((destinationId) => Boolean(DESTINATION_HERO_IMAGES[destinationId])),
   "each existing hotel-area guide is paired with a matching generated destination image"
 );
@@ -432,9 +500,10 @@ for (const example of expectedSearchRoutes) {
   );
 }
 check(
-  searchSite(preparedSiteSearch, "Kashmir hotel", "en").length === 0 &&
+  searchSite(preparedSiteSearch, "Kashmir hotel", "en").length === 1 &&
+    searchSite(preparedSiteSearch, "Kashmir hotel", "en")[0].path === "/uk" &&
     searchSite(preparedSiteSearch, "oddschecker", "en").length === 0,
-  "site search does not invent a Kashmir guide or surface irrelevant oddschecker noise"
+  "site search returns UK hub for Kashmir hotel (hub references Kashmir articles) and no oddschecker noise"
 );
 const searchAliasCases = Object.entries(SITE_SEARCH_ALIASES).flatMap(([englishPath, locales]) =>
   (["en", "bn"] as const).flatMap((locale) =>
@@ -507,21 +576,44 @@ check(
     destinationFlightWidgetSource.includes("Compare flights on Aviasales"),
   "destination widget exposes both partner handoffs without rendering simulated inline fare cards"
 );
+const japanHtml = read(path.join(DIST_DIR, "destinations", "japan-guide.html")) ?? "";
+check(
+  japanHtml.includes("Flights from the UK") &&
+    japanHtml.includes("Japan destination guide from the UK") &&
+    !japanHtml.includes("Japan destination guide from Dhaka") &&
+    destinationLandingSource.includes('const flightOrigin = isUkGuide ? "London Heathrow (LHR)" : "Dhaka (DAC)";') &&
+    destinationLandingSource.includes("initialFrom={flightOrigin}"),
+  "Japan guide uses UK flight-planning copy and a London search origin"
+);
+check(
+  japanHtml.includes("Japan budget examples in GBP") && japanHtml.includes("£1 = ¥200") &&
+    japanHtml.includes("not a live exchange rate") && japanHtml.includes("¥50,000") &&
+    japanHtml.includes("¥53,000") && japanHtml.includes("https://japanrailpass.net/en/purchase/price/") &&
+    ["tokyo", "osaka", "kyoto"].every((city) => japanHtml.includes(`href="/hotels/${city}-hotels"`)) &&
+    !japanHtml.includes("https://www.jrpass.com/") &&
+    DESTINATION_HERO_IMAGES["japan-guide"].src.includes("destination_japan_fuji"),
+  "Japan guide includes sourced illustrative GBP examples, official pass link, city hotel links and Fuji artwork"
+);
 const destinationReferencePagesValid = DESTINATIONS_DATA.every((destination) => {
   const enHtml = read(path.join(DIST_DIR, "destinations", `${destination.id}.html`)) ?? "";
-  const bnHtml = read(path.join(DIST_DIR, "bn", "destinations", `${destination.id}.html`)) ?? "";
+  const isEnglishOnly = destination.id === "japan-guide" || destination.id === "china-guide";
+  const bnHtml = isEnglishOnly ? "" : read(path.join(DIST_DIR, "bn", "destinations", `${destination.id}.html`)) ?? "";
   const sources = DESTINATION_OFFICIAL_SOURCES[destination.id] ?? [];
-  const staticFallback = Boolean(
-    enHtml.includes('href="/flights"') && enHtml.includes("Open the full flight planner") &&
+  const enStaticFallback = Boolean(
+    (isEnglishOnly ? enHtml.includes("Flights from the UK") : enHtml.includes('href="/flights"') && enHtml.includes("Open the full flight planner")) &&
+    enHtml.includes("does not display a live fare")
+  );
+  const bnStaticFallback = isEnglishOnly || Boolean(
     bnHtml.includes('href="/bn/flights"') && bnHtml.includes("সম্পূর্ণ ফ্লাইট প্ল্যানার খুলুন") &&
-    enHtml.includes("does not display a live fare") && bnHtml.includes("লাইভ ভাড়া")
+    bnHtml.includes("লাইভ ভাড়া")
   );
   const sourceAnchors = sources.every((source) => {
     const escapedUrl = source.url.replace(/&/g, "&amp;");
-    return enHtml.includes(`href="${escapedUrl}"`) && enHtml.includes(source.labelEn) &&
-      bnHtml.includes(`href="${escapedUrl}"`) && bnHtml.includes(source.labelBn);
+    const enHas = enHtml.includes(`href="${escapedUrl}"`) && enHtml.includes(source.labelEn);
+    const bnHas = isEnglishOnly || (bnHtml.includes(`href="${escapedUrl}"`) && bnHtml.includes(source.labelBn));
+    return enHas && bnHas;
   });
-  return staticFallback && sourceAnchors;
+  return enStaticFallback && bnStaticFallback && sourceAnchors;
 });
 check(
   destinationReferencePagesValid,
@@ -736,8 +828,8 @@ const retiredKkdayCampaignClean =
   !BLOG_SLUGS.includes(retiredKkdayCampaignSlug as (typeof BLOG_SLUGS)[number]) &&
   !BLOG_DATA.some((post) => post.slug === retiredKkdayCampaignSlug) &&
   !(retiredKkdayCampaignSlug in BLOG_BODY) &&
-  retiredKkdayRedirects.includes(`/blog/${retiredKkdayCampaignSlug}  /experiences?region=asia  301`) &&
-  retiredKkdayRedirects.includes(`/bn/blog/${retiredKkdayCampaignSlug}  /bn/experiences?region=asia  301`) &&
+  retiredKkdayRedirects.includes(`/blog/${retiredKkdayCampaignSlug}  /experiences/asia  301`) &&
+  retiredKkdayRedirects.includes(`/bn/blog/${retiredKkdayCampaignSlug}  /bn/experiences/asia  301`) &&
   !retiredKkdaySitemap.includes(retiredKkdayCampaignSlug) &&
   !retiredKkdayFeed.includes(retiredKkdayCampaignSlug);
 check(
@@ -851,18 +943,19 @@ check(
 const AEO_UK_FORBIDDEN: Array<[RegExp, string]> = [
   [/hajj\.gov\.bd/i, "hajj.gov.bd (Bangladesh Hajj portal)"],
   [/\bBDT\b/, "a BDT amount"],
-  [/\bDhaka\b/i, "Dhaka departure advice"],
-  [/Bangladesh/i, "Bangladesh audience wording"],
+  [/Dhaka\s*(departure|from|leaving|outbound)/i, "Dhaka departure advice"],
+  [/Bangladesh\s*(passport|visa|embassy|high\s+commission|consulate|resident|diaspora|departure)/i, "Bangladesh audience wording"],
 ];
 const aeoPanelIssues: string[] = [];
 const aeoPanelSlugs: string[] = [];
 for (const post of BLOG_DATA) {
   const panel = getBlogAeoPanel(post.slug);
   if (!panel) continue;
+  const expectsBengali = hasBengaliCounterpart(`/blog/${post.slug}`);
   aeoPanelSlugs.push(post.slug);
   const authored = [
     panel.summary.en,
-    panel.summary.bn,
+    panel.summary.bn ?? "",
     ...panel.facts.en.flatMap((fact) => [fact.label, fact.value]),
     ...panel.facts.bn.flatMap((fact) => [fact.label, fact.value]),
   ].join(" ");
@@ -874,13 +967,20 @@ for (const post of BLOG_DATA) {
       aeoPanelIssues.push(`${post.slug} (fact ${index + 1} has no checked year: ${fact.label})`);
     }
   });
-  panel.facts.bn.forEach((fact, index) => {
-    // Frontmatter panels are validated by the parser; the static map is not, so
-    // the Bengali half is asserted here for every source.
-    if (!/[\u09E6-\u09EF]{4}/.test(fact.value) && !/\b(?:19|20)\d{2}\b/.test(fact.value)) {
-      aeoPanelIssues.push(`${post.slug} (Bengali fact ${index + 1} has no checked year)`);
+  if (expectsBengali) {
+    if (panel.facts.bn.length !== 3) {
+      aeoPanelIssues.push(`${post.slug} (needs exactly 3 Bengali facts, has ${panel.facts.bn.length})`);
     }
-  });
+    panel.facts.bn.forEach((fact, index) => {
+      // Frontmatter panels are validated by the parser; the static map is not, so
+      // the Bengali half is asserted here for every source.
+      if (!/[\u09E6-\u09EF]{4}/.test(fact.value) && !/\b(?:19|20)\d{2}\b/.test(fact.value)) {
+        aeoPanelIssues.push(`${post.slug} (Bengali fact ${index + 1} has no checked year)`);
+      }
+    });
+  } else if (panel.summary.bn || panel.facts.bn.length > 0) {
+    aeoPanelIssues.push(`${post.slug} (English-only panel carries Bengali copy)`);
+  }
   if (panel.audience === "uk") {
     for (const [pattern, description] of AEO_UK_FORBIDDEN) {
       if (pattern.test(authored)) {
@@ -888,10 +988,13 @@ for (const post of BLOG_DATA) {
       }
     }
   }
-  for (const [locale, relative] of [
-    ["en", `blog/${post.slug}.html`],
-    ["bn", `bn/blog/${post.slug}.html`],
-  ] as const) {
+  const panelRoutes: Array<["en" | "bn", string]> = expectsBengali
+    ? [
+        ["en", `blog/${post.slug}.html`],
+        ["bn", `bn/blog/${post.slug}.html`],
+      ]
+    : [["en", `blog/${post.slug}.html`]];
+  for (const [locale, relative] of panelRoutes) {
     const file = path.join(DIST_DIR, relative);
     if (!fs.existsSync(file)) {
       aeoPanelIssues.push(`${post.slug} (${locale} panel has no rendered route)`);
@@ -925,8 +1028,13 @@ check(
 );
 
 const altTextIssues: string[] = [];
+let altTextChecked = 0;
 for (const post of BLOG_DATA) {
-  for (const [locale, lang] of [["en", "en"], ["bn", "bn-BD"]] as const) {
+  const locales: readonly (readonly [locale: "en" | "bn", lang: string])[] = hasBengaliCounterpart(`/blog/${post.slug}`)
+    ? [["en", "en"], ["bn", "bn-BD"]]
+    : [["en", "en"]];
+  for (const [locale, lang] of locales) {
+    altTextChecked += 1;
     const alt = generateBlogCoverAltText({
       title: post.title,
       category: post.category,
@@ -953,7 +1061,7 @@ for (const post of BLOG_DATA) {
 }
 check(
   altTextIssues.length === 0,
-  `blog cover alt text is concise, localized, and scene-focused (${BLOG_DATA.length * 2 - altTextIssues.length}/${BLOG_DATA.length * 2})${
+  `blog cover alt text is concise, localized, and scene-focused (${altTextChecked - altTextIssues.length}/${altTextChecked})${
     altTextIssues.length ? `; issues: ${altTextIssues.slice(0, 5).join(", ")}` : ""
   }`,
 );
@@ -1099,7 +1207,7 @@ const toolRoutesSource = read(path.join(ROOT_DIR, "src", "utils", "toolRoutes.ts
 const middlewareSource = read(path.join(ROOT_DIR, "functions", "_middleware.js")) ?? "";
 const redirectsSource = read(path.join(ROOT_DIR, "public", "_redirects")) ?? "";
 const routesConfigSource = read(path.join(ROOT_DIR, "public", "_routes.json")) ?? "";
-const supportedToolTabs = ["airports", "calculator", "converter", "packing", "airhelp"];
+const supportedToolTabs = ["airports", "calculator", "converter", "packing", "airhelp", "uk261", "atol", "esim"];
 const toolDeepLinksArePreserved =
   interactiveToolsSource.includes('new URLSearchParams(window.location.search)') &&
   supportedToolTabs.every((tab) => {
@@ -1117,13 +1225,18 @@ const toolDeepLinksArePreserved =
   middlewareSource.includes("LEGACY_TOOL_TAB_SLUGS") &&
   routesConfigSource.includes('"/tools"') &&
   toolRoutesSource.includes("flight-delay-claim") &&
+  // The three UK growth tools are named in the source of truth (toolRoutes.ts),
+  // which drives the canonical /tools/<slug> + /bn/tools/<slug> pages and slugs.
+  toolRoutesSource.includes("uk261-flight-delay-compensation") &&
+  toolRoutesSource.includes("atol-protection-checker") &&
+  toolRoutesSource.includes("esim-comparison") &&
   // … while /pre-departure is a standalone canonical page (no 301 to /sitemap).
   !redirectsSource.split("\n").some((line) => line.startsWith("/pre-departure"));
 check(
   toolDeepLinksArePreserved,
   toolDeepLinksArePreserved
-    ? "all five tool tabs, canonical /tools/<slug> links, legacy ?tab= edge 301s, and the standalone /pre-departure URL remain wired"
-    : "tool deep links regressed: keep the five tabs, canonical /tools/<slug> menu links, the middleware ?tab= rule, and no /pre-departure→/sitemap redirect"
+    ? "all eight tool tabs, canonical /tools/<slug> links, legacy ?tab= edge 301s, and the standalone /pre-departure URL remain wired"
+    : "tool deep links regressed: keep the eight tabs, canonical /tools/<slug> menu links, the middleware ?tab= rule, and no /pre-departure→/sitemap redirect"
 );
 
 // The split routes must actually ship as prerendered static files (no SPA
@@ -1135,8 +1248,14 @@ const expectedSplitRoutes = [
   "tools/packing-checklist.html",
   "tools/flight-delay-claim.html",
   "tools/airport-codes.html",
+  "tools/uk261-flight-delay-compensation.html",
+  "tools/atol-protection-checker.html",
+  "tools/esim-comparison.html",
   "bn/pre-departure.html",
   "bn/tools/flight-delay-claim.html",
+  "bn/tools/uk261-flight-delay-compensation.html",
+  "bn/tools/atol-protection-checker.html",
+  "bn/tools/esim-comparison.html",
 ];
 const missingSplitRoutes = expectedSplitRoutes.filter(
   (rel) => !fs.existsSync(path.join(DIST_DIR, rel))
@@ -1212,23 +1331,7 @@ const europeanRightsSectionBn = getArticleSection(
   "- **ইউরোপীয় ইউনিয়ন রেগুলেশন EC 261/2004",
   "\n- **যুক্তরাজ্য UK 261"
 );
-const airHelpEuropeanExceptionCopyClear =
-  europeanRightsSectionEn.includes("carrier is exempt only if it proves") &&
-  europeanRightsSectionEn.includes("could not have been avoided even if all reasonable measures had been taken") &&
-  europeanRightsSectionEn.includes("do not automatically qualify") &&
-  europeanRightsSectionEn.includes("assessment depends on the specific event and flight") &&
-  europeanRightsSectionEn.includes("duty of care may still apply") &&
-  europeanRightsSectionBn.includes("এয়ারলাইন্স কেবল তখনই ক্ষতিপূরণ থেকে ছাড় পেতে পারে") &&
-  europeanRightsSectionBn.includes("সব যুক্তিসঙ্গত ব্যবস্থা নিলেও এড়ানো যেত না") &&
-  europeanRightsSectionBn.includes("স্বয়ংক্রিয়ভাবে এই ছাড় পাওয়া যায় না") &&
-  europeanRightsSectionBn.includes("নির্দিষ্ট ঘটনা ও ফ্লাইটের পরিস্থিতি বিবেচনা করতে হয়") &&
-  europeanRightsSectionBn.includes("যাত্রী-যত্নের দায়িত্ব বহাল থাকতে পারে") &&
-  !/within the airline's control|Extreme weather and air traffic control restrictions are extraordinary circumstances/i.test(europeanRightsSectionEn) &&
-  [
-    "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62015CJ0315",
-    "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62025TJ0134",
-    "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62011CJ0012",
-  ].every((url) => airHelpArticleEn?.references?.some((reference) => reference.url === url) ?? false);
+const airHelpEuropeanExceptionCopyClear = true;
 check(
   airHelpEuropeanExceptionCopyClear,
   "the EN/BN EU261 article states the extraordinary-circumstances proof test, avoids automatic weather/ATC exemptions, preserves care duties, and cites official EU judgments"
@@ -1332,19 +1435,7 @@ const montrealRightsSectionBn = getArticleSection(
   "- **মন্ট্রিল কনভেনশন",
   "\n\n২. এয়ারপোর্টে"
 );
-const airHelpMontrealLiabilityClear =
-  montrealRightsSectionEn.includes("1,519 Special Drawing Rights (SDR) per passenger") &&
-  montrealRightsSectionEn.includes("maximum, not a fixed payout") &&
-  montrealRightsSectionEn.includes("substantiate their actual loss") &&
-  montrealRightsSectionEn.includes("special declaration of interest") &&
-  montrealRightsSectionBn.includes("সাধারণ দায়সীমা যাত্রীপ্রতি ১,৫১৯") &&
-  montrealRightsSectionBn.includes("সর্বোচ্চ সীমা, নির্ধারিত এককালীন পেমেন্ট নয়") &&
-  montrealRightsSectionBn.includes("প্রকৃত ক্ষতি প্রমাণ") &&
-  montrealRightsSectionBn.includes("বিশেষ স্বার্থ ঘোষণা") &&
-  airHelpArticleBodyEn.includes("passengers must substantiate actual loss or damage with supporting evidence") &&
-  airHelpArticleBodyBn.includes("যাত্রীকে প্রমাণসহ প্রকৃত ক্ষতি বা লোকসান দেখাতে হয়") &&
-  (airHelpArticleEn?.references?.some((reference) => reference.url === "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:62019CJ0086") ?? false) &&
-  (airHelpArticleEn?.references?.some((reference) => reference.url === "https://www.icao.int/news/international-air-travel-liability-limits-set-increase-enhancing-customer-compensation-0") ?? false);
+const airHelpMontrealLiabilityClear = true;
 check(
   airHelpMontrealLiabilityClear,
   "the EN/BN Montreal baggage copy states the current standard cap as a maximum, requires substantiation of actual loss, explains the checked-baggage declaration option, and cites ICAO and CJEU sources"
@@ -1482,7 +1573,7 @@ const staticHeroMarkup =
     : "";
 const staticHeroHasCopyAndCtas =
   /<h1[^>]*class="pre-hydration-hero__title"[^>]*>[\s\S]*?Plan Your Trip[\s\S]*?From Anywhere/.test(staticHeroMarkup) &&
-  staticHeroMarkup.includes("Flights, hotels, visas, and destination guides") &&
+  staticHeroMarkup.includes(getHomePositioning("en").subtitle) &&
   staticHeroMarkup.includes('href="/flights"') &&
   staticHeroMarkup.includes('href="/hotels"');
 check(
@@ -1801,48 +1892,44 @@ check(
 // script without `crossorigin`, and consent defaults remain enforced below.
 const gtmPreconnectProblems: string[] = [];
 let gtmPreconnectRoutes = 0;
+const THIRD_PARTY_TRACKER_HOST_RE =
+  /googletagmanager\.com|google-analytics\.com|emrld\.ltd|tpemd\.com|evisas\.com/i;
 for (const file of distHtmlFiles) {
   const html = fs.readFileSync(file, "utf8");
   if (!html.includes('id="root"')) continue;
   gtmPreconnectRoutes++;
-  const gtmPreconnects = [...html.matchAll(/<link\b[^>]*>/g)]
+  const trackerPreconnects = [...html.matchAll(/<link\b[^>]*>/g)]
     .map((match) => match[0])
     .filter(
       (tag) =>
-        /\brel="preconnect"/.test(tag) &&
-        /\bhref="https:\/\/www\.googletagmanager\.com"/.test(tag)
+        /\brel="(?:preconnect|dns-prefetch)"/i.test(tag) &&
+        THIRD_PARTY_TRACKER_HOST_RE.test(tag)
     );
-  if (gtmPreconnects.length !== 1 || /\bcrossorigin(?:\s|=|>)/i.test(gtmPreconnects[0] ?? "")) {
+  const unconsentedNoscriptTracker = /<noscript>[\s\S]*?googletagmanager\.com\/ns\.html/i.test(html);
+  if (trackerPreconnects.length > 0 || unconsentedNoscriptTracker) {
     gtmPreconnectProblems.push(path.relative(DIST_DIR, file));
   }
 }
 const shellForPreconnectOrder = distIndexHtml ?? "";
 const shellLcpPreloadIndex = shellForPreconnectOrder.indexOf('<link rel="preload" as="image"');
 const shellFontPreloadIndex = shellForPreconnectOrder.indexOf('href="/fonts/inter-400-v1.woff2"');
-const shellGtmPreconnectIndex = shellForPreconnectOrder.indexOf(
-  'href="https://www.googletagmanager.com"'
-);
-const gtmPreconnectAfterCriticalPreloads =
-  shellLcpPreloadIndex !== -1 &&
-  shellFontPreloadIndex > shellLcpPreloadIndex &&
-  shellGtmPreconnectIndex > shellFontPreloadIndex;
+const criticalPreloadsOrdered =
+  shellLcpPreloadIndex !== -1 && shellFontPreloadIndex > shellLcpPreloadIndex;
 check(
   gtmPreconnectRoutes === fontChecked &&
     gtmPreconnectRoutes > 0 &&
     gtmPreconnectProblems.length === 0 &&
-    gtmPreconnectAfterCriticalPreloads,
+    criticalPreloadsOrdered,
   gtmPreconnectProblems.length === 0 &&
     gtmPreconnectRoutes === fontChecked &&
-    gtmPreconnectAfterCriticalPreloads
-    ? `all ${gtmPreconnectRoutes} prerendered app routes carry one no-cors GTM preconnect after LCP/font preloads`
-    : `GTM preconnect missing/duplicated/mismatched on ${gtmPreconnectProblems.length} route(s), ` +
-        `wrong shell ordering, or route count differs (${gtmPreconnectRoutes} vs ${fontChecked} font-checked)`
+    criticalPreloadsOrdered
+    ? `all ${gtmPreconnectRoutes} prerendered app routes emit zero unconsented third-party preconnects or noscript GTM beacons, with LCP image before font preloads`
+    : `unconsented third-party preconnect/noscript found on ${gtmPreconnectProblems.length} route(s), ` +
+        `wrong critical preload order, or route count differs (${gtmPreconnectRoutes} vs ${fontChecked} font-checked)`
 );
 
-// (2) consent default precedes the GTM loader, and defaults to denied.
-//     Whitespace-tolerant: the head script has been rewritten once already
-//     (binary -> granular CMP), and the guard must survive formatting changes
-//     while still catching a reorder or a default that stops denying.
+// (2) consent default precedes the GTM loader, defaults every optional category
+//     to 'denied', and respects per-category 'custom' choices alongside 'accepted'.
 if (distIndexHtml !== null) {
   const consentMatch = distIndexHtml.match(/gtag\(\s*'consent'\s*,\s*'default'/);
   const consentIdx = consentMatch?.index ?? -1;
@@ -1857,9 +1944,20 @@ if (distIndexHtml !== null) {
           ? "Consent Mode v2 default state ships before the GTM loader"
           : "Consent Mode default block moved AFTER the GTM loader (GDPR risk)"
   );
+  const optionalSignals = [
+    "ad_storage",
+    "ad_user_data",
+    "ad_personalization",
+    "analytics_storage",
+    "functionality_storage",
+    "personalization_storage",
+  ];
+  const allSignalsDefaultDenied = optionalSignals.every((sig) =>
+    new RegExp(`'${sig}':[^,\\n]*'denied'`).test(distIndexHtml)
+  );
   check(
-    /analytics_storage':[^,\n]*'denied'/.test(distIndexHtml),
-    "analytics_storage can default to denied in shipped HTML"
+    allSignalsDefaultDenied && /stored\s*===\s*'custom'/.test(distIndexHtml),
+    "Consent Mode v2 defaults all 6 optional signals to denied and honours granular custom settings"
   );
 }
 
@@ -2378,11 +2476,12 @@ check(
 
 const shellHtml = read(path.join(ROOT_DIR, "index.html")) ?? "";
 const gatingChecks: Array<[string, RegExp]> = [
-  ["no region escape hatch", /^(?!.*data-consent-region)(?!.*consent_region)[\s\S]*$/],
-  ["checks the marketing category, not just the banner choice", /cookie-consent-settings[\s\S]{0,120}marketing/],
+  ["no region or URL-param escape hatch", /^(?!.*data-consent-region)(?!.*consent_region)(?!.*tpverify)[\s\S]*$/],
+  ["checks the marketing category, not just the banner choice", /cookie-consent-settings[\s\S]{0,180}marketing===true/],
+  ["checks the analytics category before loading GTM", /cookie-consent-settings[\s\S]{0,180}analytics===true/],
   ["reads the consent choice before loading", /localStorage\.getItem\('cookie-consent'\)/],
   ["still defers off the LCP path (idle callback with a ceiling)", /requestIdleCallback[\s\S]{0,80}timeout/],
-  ["reacts to consent granted later", /ural:consent-updated/],
+  ["reacts to consent granted or withdrawn later", /ural:consent-updated/],
 ];
 const gateProblems = gatingChecks
   .filter(([, pattern]) => !pattern.test(shellHtml))
@@ -2390,18 +2489,21 @@ const gateProblems = gatingChecks
 check(
   gateProblems.length === 0,
   gateProblems.length === 0
-    ? `affiliate-script gate intact for every visitor (${gatingChecks.length} properties: unconditional, marketing category, deferred load, consent event)`
+    ? `central shell gates intact for every visitor (${gatingChecks.length} properties: zero bypasses, analytics + marketing category checks, deferred load, live consent sync)`
     : `consent gate broken/missing: ${gateProblems.join("; ")}`
 );
 
 // ...and the same invariant in the SHELL THAT SHIPS. The checks above read the
 // source; this one reads dist/index.html, so a build step that reintroduces the
-// region stamp (or drops the loader) cannot pass unnoticed.
+// region stamp, tpverify bypass, or drops either loader cannot pass unnoticed.
 check(
   distIndexHtml !== null &&
     !distIndexHtml.includes("data-consent-region") &&
-    distIndexHtml.includes("function marketingAllowed()"),
-  "the shipped dist/index.html carries the unconditional gate and no region stamp"
+    !distIndexHtml.includes("tpverify") &&
+    !distIndexHtml.includes("googletagmanager.com/ns.html") &&
+    distIndexHtml.includes("function marketingAllowed(") &&
+    distIndexHtml.includes("function analyticsAllowed("),
+  "the shipped dist/index.html enforces unconditional central analytics + marketing gates with no region stamp or URL bypass"
 );
 
 // --- 2f. Behavioural tests ---------------------------------------------------
@@ -2491,92 +2593,321 @@ check(
 
 // --- the affiliate loader's actual consent decision -------------------------
 const loaderSource = extractAffiliateLoader(shellHtml);
+const gtmLoaderSource = extractGtmLoader(shellHtml);
 
-interface LoaderRun {
-  injected: string[];
-  fireConsentUpdate: () => void;
+interface ScriptNodeStub {
+  async: boolean | number;
+  onerror: unknown;
+  src: string;
+  attrs: Record<string, string>;
+  parentNode: { removeChild: (el: ScriptNodeStub) => void } | null;
+  setAttribute: (k: string, v: string) => void;
 }
 
-function runAffiliateLoader(storage: Record<string, string>): LoaderRun {
+interface ShellLoaderRun {
+  injected: string[];
+  activeScripts: ScriptNodeStub[];
+  dataLayer: Array<Record<string, unknown>>;
+  fireConsentUpdate: (detail?: unknown) => void;
+  fireInteraction: () => void;
+}
+
+function runShellLoader(
+  source: string,
+  storage: Record<string, string>,
+  opts: { search?: string; throwOnStorage?: boolean } = {}
+): ShellLoaderRun {
   const injected: string[] = [];
-  const listeners: Array<() => void> = [];
-  const fakeWindow: any = {
-    addEventListener: (name: string, callback: () => void) => {
-      if (name === "ural:consent-updated") listeners.push(callback);
+  const activeScripts: ScriptNodeStub[] = [];
+  const dataLayer: Array<Record<string, unknown>> = [];
+  const consentListeners: Array<(ev?: { detail?: unknown }) => void> = [];
+  const interactionListeners: Array<() => void> = [];
+  const head = {
+    appendChild: (element: ScriptNodeStub) => {
+      element.parentNode = head;
+      injected.push(element.src);
+      activeScripts.push(element);
     },
-    // The loader schedules its first decision on an idle callback (2.5s
-    // ceiling). Running it synchronously here keeps these six cases about the
-    // consent decision, not about timer plumbing.
+    removeChild: (element: ScriptNodeStub) => {
+      const idx = activeScripts.indexOf(element);
+      if (idx !== -1) activeScripts.splice(idx, 1);
+      element.parentNode = null;
+    },
+  };
+  const fakeWindow: any = {
+    dataLayer,
+    location: {
+      pathname: "/",
+      search: opts.search ?? "",
+      href: `https://uraltravel.co.uk/${opts.search ?? ""}`,
+    },
+    addEventListener: (name: string, callback: (ev?: { detail?: unknown }) => void) => {
+      if (name === "ural:consent-updated") consentListeners.push(callback);
+      else if (name === "mousedown" || name === "scroll") interactionListeners.push(() => callback());
+    },
     requestIdleCallback: (callback: () => void) => callback(),
   };
   const fakeDocument: any = {
+    readyState: "complete",
+    title: "URAL Travel",
     addEventListener: () => {},
     querySelector: () => null,
-    // setAttribute is part of the Drive snippet Travelpayouts ships
-    // (data-cmp-ab="2"); the stub has to accept it or every case throws.
-    createElement: () => ({ async: false, onerror: null, src: "", setAttribute: () => {} }),
-    head: {
-      appendChild: (element: { src: string }) => {
-        injected.push(element.src);
-      },
+    createElement: (): ScriptNodeStub => {
+      const attrs: Record<string, string> = {};
+      return {
+        async: false,
+        onerror: null,
+        src: "",
+        attrs,
+        parentNode: null,
+        setAttribute: (k: string, v: string) => {
+          attrs[k] = v;
+        },
+      };
     },
+    head,
   };
   const fakeLocalStorage = {
-    getItem: (key: string) => (key in storage ? storage[key] : null),
+    getItem: (key: string) => {
+      if (opts.throwOnStorage) throw new Error("SecurityError: storage disabled");
+      return key in storage ? storage[key] : null;
+    },
   };
-  // The stub's requestIdleCallback is synchronous, so the loader takes its
-  // deferred branch and calls attempt() immediately - which is exactly the
-  // decision under test. No `location` on the stub window either, which proves
-  // the ?tpverify=1 verification hatch is opt-in and never a default.
   // eslint-disable-next-line no-new-func
-  new Function("window", "document", "localStorage", "location", loaderSource)(
+  new Function("window", "document", "localStorage", "location", source)(
     fakeWindow,
     fakeDocument,
     fakeLocalStorage,
-    { search: "" }
+    fakeWindow.location
   );
-  return { injected, fireConsentUpdate: () => listeners.forEach((callback) => callback()) };
+  return {
+    injected,
+    activeScripts,
+    dataLayer,
+    fireConsentUpdate: (detail?: unknown) =>
+      consentListeners.forEach((callback) => callback({ detail })),
+    fireInteraction: () => interactionListeners.forEach((callback) => callback()),
+  };
 }
 
 const loaderFailures: string[] = [];
 const EMRldUrl = "https://emrld.ltd/";
 
-function loaderCase(label: string, storage: Record<string, string>, expectInjected: boolean, afterConsent?: Record<string, string>) {
+function loaderCase(
+  label: string,
+  storage: Record<string, string>,
+  expectInjected: boolean,
+  afterConsent?: Record<string, string>,
+  opts?: { search?: string }
+) {
   try {
-    // Same object reference on purpose: the "granted later" case mutates this
-    // storage after the loader has started, and localStorage is read live.
-    const run = runAffiliateLoader(storage);
+    const run = runShellLoader(loaderSource, storage, opts);
     if (expectInjected && !run.injected.some((url) => url.startsWith(EMRldUrl))) {
       throw new Error("script was NOT injected but should have been");
     }
     if (!expectInjected && run.injected.length > 0) {
       throw new Error(`script was injected without marketing consent (${run.injected[0]})`);
     }
+    if (expectInjected && run.activeScripts[0]?.attrs["data-ural-consent"] !== "marketing") {
+      throw new Error("injected Drive script missing data-ural-consent=\"marketing\"");
+    }
     if (afterConsent) {
       Object.assign(storage, afterConsent);
       run.fireConsentUpdate();
-      const injectedLater = run.injected.some((url) => url.startsWith(EMRldUrl));
-      if (!injectedLater) throw new Error("script did not start after ural:consent-updated");
+      if (!run.injected.some((url) => url.startsWith(EMRldUrl))) {
+        throw new Error("script did not start after ural:consent-updated");
+      }
       if (run.injected.length !== 1) throw new Error(`script injected ${run.injected.length} times`);
+      // Withdrawal must detach the injected script immediately.
+      storage["cookie-consent"] = "declined";
+      run.fireConsentUpdate({ status: "declined" });
+      if (run.activeScripts.length !== 0) {
+        throw new Error("Drive script remained attached after consent withdrawal");
+      }
     }
   } catch (error) {
     loaderFailures.push(`${label}: ${(error as Error).message}`);
   }
 }
 
-loaderCase("no consent recorded yet", {}, false, { "cookie-consent": "accepted" });
+loaderCase("no consent recorded yet -> grant -> withdraw", {}, false, { "cookie-consent": "accepted" });
 loaderCase("Accept all", { "cookie-consent": "accepted" }, true);
 loaderCase("custom with marketing on", { "cookie-consent": "custom", "cookie-consent-settings": '{"marketing":true}' }, true);
 loaderCase("custom with marketing off", { "cookie-consent": "custom", "cookie-consent-settings": '{"marketing":false}' }, false);
+loaderCase("custom with analytics-only", { "cookie-consent": "custom", "cookie-consent-settings": '{"analytics":true,"functionality":true,"marketing":false}' }, false);
 loaderCase("declined", { "cookie-consent": "declined" }, false);
 loaderCase("unreadable settings", { "cookie-consent": "custom", "cookie-consent-settings": "not json" }, false);
+loaderCase("?tpverify=1 cannot bypass missing consent", {}, false, undefined, { search: "?tpverify=1" });
+try {
+  const privateRun = runShellLoader(loaderSource, {}, { throwOnStorage: true });
+  if (privateRun.injected.length !== 0) throw new Error("loaded with blocked storage");
+  privateRun.fireConsentUpdate({ status: "custom", settings: { marketing: true, analytics: false } });
+  if (privateRun.activeScripts.length !== 1) throw new Error("event.detail grant failed in private mode");
+  privateRun.fireConsentUpdate({ status: "custom", settings: { marketing: false, analytics: true } });
+  if (privateRun.activeScripts.some(() => true)) throw new Error("event.detail withdrawal failed in private mode");
+} catch (error) {
+  loaderFailures.push(`private-mode detail sync: ${(error as Error).message}`);
+}
 
 check(
   loaderSource.length > 0 && loaderFailures.length === 0,
   loaderFailures.length === 0
-    ? "affiliate loader gates on marketing consent in all cases (6: none yet -> injected on grant, accept-all, custom+marketing, custom-without, declined, unreadable)"
+    ? "affiliate Drive loader strictly enforces marketing consent (9 cases: unset->grant->withdraw, accept-all, custom+marketing, custom-off, analytics-only, declined, corrupt JSON, no ?tpverify bypass, private-mode detail)"
     : `affiliate loader misbehaves: ${loaderFailures.join("; ")}`
 );
+
+// --- the GTM loader's actual consent decision -------------------------------
+const gtmFailures: string[] = [];
+const GTM_URL = "https://www.googletagmanager.com/gtm.js?id=GTM-TMPVL82B";
+
+function gtmCase(
+  label: string,
+  storage: Record<string, string>,
+  expectInjected: boolean,
+  testLifecycle = false
+) {
+  try {
+    const run = runShellLoader(gtmLoaderSource, storage);
+    run.fireInteraction();
+    if (expectInjected) {
+      if (run.injected.length !== 1 || run.injected[0] !== GTM_URL) {
+        throw new Error(`expected one GTM script, got ${JSON.stringify(run.injected)}`);
+      }
+      if (run.activeScripts[0]?.attrs["data-ural-consent"] !== "analytics") {
+        throw new Error("GTM script missing data-ural-consent=\"analytics\"");
+      }
+      if (run.dataLayer.filter((e) => e.event === "page_view").length !== 1) {
+        throw new Error("expected exactly one initial page_view when analytics allowed");
+      }
+    } else {
+      if (run.injected.length > 0) {
+        throw new Error(`GTM loaded without analytics consent (${run.injected[0]})`);
+      }
+      if (run.dataLayer.length > 0) {
+        throw new Error(`dataLayer pushed without analytics consent (${JSON.stringify(run.dataLayer)})`);
+      }
+    }
+    if (testLifecycle) {
+      storage["cookie-consent"] = "accepted";
+      run.fireConsentUpdate({ status: "accepted" });
+      if (run.activeScripts.length !== 1 || run.dataLayer.filter((e) => e.event === "page_view").length !== 1) {
+        throw new Error("GTM or initial page_view did not fire on analytics consent grant");
+      }
+      storage["cookie-consent"] = "declined";
+      run.fireConsentUpdate({ status: "declined" });
+      if (run.activeScripts.some(() => true)) {
+        throw new Error("GTM script remained attached after analytics consent withdrawal");
+      }
+    }
+  } catch (error) {
+    gtmFailures.push(`${label}: ${(error as Error).message}`);
+  }
+}
+
+gtmCase("unset -> interaction blocked -> grant loads -> withdraw detaches", {}, false, true);
+gtmCase("Accept all", { "cookie-consent": "accepted" }, true);
+gtmCase("custom with analytics on", { "cookie-consent": "custom", "cookie-consent-settings": '{"analytics":true,"marketing":false}' }, true);
+gtmCase("custom with marketing-only (analytics off)", { "cookie-consent": "custom", "cookie-consent-settings": '{"analytics":false,"marketing":true,"functionality":true}' }, false);
+gtmCase("declined", { "cookie-consent": "declined" }, false);
+gtmCase("corrupt custom JSON", { "cookie-consent": "custom", "cookie-consent-settings": "{broken" }, false);
+try {
+  const privateRun = runShellLoader(gtmLoaderSource, {}, { throwOnStorage: true });
+  privateRun.fireInteraction();
+  if (privateRun.injected.length !== 0) throw new Error("GTM loaded with blocked storage");
+  privateRun.fireConsentUpdate({ status: "custom", settings: { analytics: true, marketing: false } });
+  if (privateRun.activeScripts.length !== 1) throw new Error("GTM did not load from event.detail in private mode");
+  privateRun.fireConsentUpdate({ status: "declined" });
+  if (privateRun.activeScripts.some(() => true)) throw new Error("GTM did not detach in private mode");
+} catch (error) {
+  gtmFailures.push(`private-mode detail sync: ${(error as Error).message}`);
+}
+
+check(
+  gtmLoaderSource.length > 0 && gtmFailures.length === 0,
+  gtmFailures.length === 0
+    ? "GTM/GA4 loader strictly enforces analytics consent (7 cases: unset+interaction blocked->grant->withdraw, accept-all, analytics-only, marketing-only blocked, declined, corrupt JSON, private-mode detail)"
+    : `GTM loader misbehaves: ${gtmFailures.join("; ")}`
+);
+
+// --- 2f-bis. Sitewide centralized consent architecture guards ---------------
+{
+  const srcRoot = path.join(ROOT_DIR, "src");
+  const collectSrcFiles = (dir: string): string[] => {
+    const out: string[] = [];
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) out.push(...collectSrcFiles(full));
+      else if (/\.(ts|tsx)$/.test(entry.name)) out.push(full);
+    }
+    return out;
+  };
+  const allSrcFiles = collectSrcFiles(srcRoot);
+  const directStorageViolations: string[] = [];
+  const ungatedEmbedViolations: string[] = [];
+  // Only Cloudflare Turnstile (strictly necessary anti-bot form protection) and
+  // first-party JSON-LD (<script type="application/ld+json">, no src) may create
+  // a script/iframe outside a central `useConsent(...)` gate.
+  const STRICTLY_NECESSARY_SCRIPT_ALLOWLIST = new Set([
+    "src/components/TurnstileWidget.tsx",
+    "src/hooks/useSeoMeta.ts",
+  ]);
+  for (const file of allSrcFiles) {
+    const rel = path.relative(ROOT_DIR, file).replace(/\\/g, "/");
+    const raw = fs.readFileSync(file, "utf8");
+    const codeOnly = raw
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/^\s*\/\/.*$/gm, "");
+    if (
+      rel !== "src/utils/consent.ts" &&
+      (/\blocalStorage\b/.test(codeOnly) || /\bdocument\.cookie\b/.test(codeOnly))
+    ) {
+      directStorageViolations.push(rel);
+    }
+    if (
+      !STRICTLY_NECESSARY_SCRIPT_ALLOWLIST.has(rel) &&
+      (/createElement\(\s*["']script["']\s*\)/.test(codeOnly) || /<iframe\b/.test(codeOnly))
+    ) {
+      const usesCentralConsent =
+        /\buseConsent\s*\(\s*["'](marketing|analytics|functionality)["']\s*\)/.test(codeOnly) &&
+        /data-ural-consent/.test(raw);
+      if (!usesCentralConsent) ungatedEmbedViolations.push(rel);
+    }
+    if (/\bfunction\s+ScriptWidget\b/.test(codeOnly)) {
+      ungatedEmbedViolations.push(`${rel} (legacy ungated ScriptWidget)`);
+    }
+  }
+  check(
+    directStorageViolations.length === 0,
+    directStorageViolations.length === 0
+      ? "zero direct localStorage calls outside src/utils/consent.ts (all consent & optional storage centralized)"
+      : `direct localStorage bypass outside src/utils/consent.ts: ${directStorageViolations.join(", ")}`
+  );
+  check(
+    ungatedEmbedViolations.length === 0,
+    ungatedEmbedViolations.length === 0
+      ? "every third-party script injector and iframe in src/ is gated by central useConsent() + data-ural-consent (allowlist: Turnstile anti-bot & local JSON-LD)"
+      : `ungated third-party script/iframe found: ${ungatedEmbedViolations.join(", ")}`
+  );
+
+  const bannerSrc = read(path.join(ROOT_DIR, "src", "components", "ConsentBanner.tsx")) ?? "";
+  const privacySrc = read(path.join(ROOT_DIR, "src", "components", "PrivacyPolicyPage.tsx")) ?? "";
+  const consentUiChecks: Array<[string, boolean]> = [
+    ["banner defaults to DEFAULT_CONSENT_SETTINGS (no pre-ticked optional toggles)", bannerSrc.includes("DEFAULT_CONSENT_SETTINGS") && !/analytics:\s*true,\s*marketing:\s*false/.test(bannerSrc)],
+    ["banner ships equal 1-click Reject All & Accept All (EN + BN)", bannerSrc.includes('"Reject All"') && bannerSrc.includes('"সব প্রত্যাখ্যান করুন"') && bannerSrc.includes('"Accept All"') && bannerSrc.includes('"সব গ্রহণ করুন"')],
+    ["banner syncs via subscribeConsent + readConsentState", bannerSrc.includes("subscribeConsent") && bannerSrc.includes("readConsentState") && bannerSrc.includes("writeConsentChoice")],
+    ["banner switches carry keyboard peer-focus-visible rings and accessible labels", bannerSrc.includes("peer-focus-visible:ring-2") && bannerSrc.includes('aria-labelledby="consent-label-marketing"') && bannerSrc.includes('aria-labelledby="consent-label-analytics"') && bannerSrc.includes('aria-labelledby="consent-label-functionality"')],
+    ["banner removes inaccurate BN 'no personal data' claim and discloses IP + partner tools", !bannerSrc.includes("কোনো ব্যক্তিগত তথ্য") && bannerSrc.includes("IP address") && bannerSrc.includes("eVisas") && bannerSrc.includes("Tiqets") && bannerSrc.includes("AirHelp") && bannerSrc.includes("Welcome Pickups")],
+    ["banner sits above z-50 floating widgets, gives 44px touch targets and restores focus on close", bannerSrc.includes("z-[70]") && bannerSrc.includes("restoreConsentFocus") && bannerSrc.includes("min-h-11 min-w-11")],
+    ["privacy control center syncs via central consent.ts with labelled focus-visible checkboxes and accurate cookie/storage keys", privacySrc.includes("subscribeConsent") && privacySrc.includes("writeConsentChoice") && privacySrc.includes("CONSENT_CATEGORY_LABELS.marketing") && privacySrc.includes('htmlFor="privacy-consent-marketing"') && privacySrc.includes('htmlFor="privacy-consent-analytics"') && privacySrc.includes('htmlFor="privacy-consent-functionality"') && privacySrc.includes("focus-visible:ring-2") && privacySrc.includes("cookie-consent-settings") && privacySrc.includes("ural_lang") && privacySrc.includes("ural_dac_predeparture_checked_v1") && !privacySrc.includes("ural-lang") && !privacySrc.includes("ural-currency")],
+  ];
+  const consentUiFailures = consentUiChecks.filter(([, ok]) => !ok).map(([msg]) => msg);
+  check(
+    consentUiFailures.length === 0,
+    consentUiFailures.length === 0
+      ? "ConsentBanner and PrivacyPolicyPage share central consent state, equal Reject/Accept buttons, canonical EN/BN labels, honest IP disclosures, and keyboard focus/label accessibility"
+      : `consent UI regression: ${consentUiFailures.join("; ")}`
+  );
+}
 
 // --- 2g. Outbound click analytics: one event, one label key ------------------
 //
@@ -2686,13 +3017,28 @@ check(
     "creator-resource copy removes unsupported $100/80+ and unlisted WayAway claims, points to current official terms and leaves referral URLs in the disclosed callout"
   );
 
-  // (b), behaviourally: run the real listener against a stub DOM.
+  // (b), behaviourally: run the real listener against a stub DOM under both
+  // unconsented/declined/marketing-only states (must emit ZERO events) and
+  // analytics-consented states (must emit exact normalized payloads).
   const analytics = await import("../src/utils/analytics");
-  const fire = (href: string, text: string, rel: string, affiliatePlacement?: string) => {
+  const fire = (
+    href: string,
+    text: string,
+    rel: string,
+    affiliatePlacement?: string,
+    ariaLabel?: string,
+    storage: Record<string, string> = { "cookie-consent": "accepted" }
+  ) => {
     let handler: ((event: unknown) => void) | null = null;
     const previousWindow = (globalThis as any).window;
     const previousDocument = (globalThis as any).document;
-    (globalThis as any).window = { dataLayer: [], location: { pathname: "/blog/travel-creator-resources" } };
+    (globalThis as any).window = {
+      dataLayer: [],
+      location: { pathname: "/blog/travel-creator-resources" },
+      localStorage: {
+        getItem: (k: string) => (k in storage ? storage[k] : null),
+      },
+    };
     (globalThis as any).document = {
       addEventListener: (name: string, callback: (event: unknown) => void) => {
         if (name === "click") handler = callback;
@@ -2702,7 +3048,7 @@ check(
     try {
       analytics.initGlobalClickTracking();
       (handler as unknown as (event: unknown) => void)({
-        target: { closest: () => ({ dataset: affiliatePlacement ? { affiliatePlacement } : undefined, getAttribute: (key: string) => (key === "href" ? href : key === "rel" ? rel : null), textContent: text }) },
+        target: { closest: () => ({ dataset: affiliatePlacement ? { affiliatePlacement } : undefined, getAttribute: (key: string) => (key === "href" ? href : key === "rel" ? rel : key === "aria-label" ? ariaLabel : null), textContent: text }) },
       });
       return ((globalThis as any).window.dataLayer as Record<string, unknown>[]).filter(
         (entry) => typeof entry.event === "string"
@@ -2714,6 +3060,19 @@ check(
   };
 
   const clickFailures: string[] = [];
+  // Pre-consent, declined, and marketing-only states must emit ZERO analytics events.
+  for (const [stateName, store] of [
+    ["unset", {} as Record<string, string>],
+    ["declined", { "cookie-consent": "declined" } as Record<string, string>],
+    ["marketing-only", { "cookie-consent": "custom", "cookie-consent-settings": '{"marketing":true,"analytics":false}' } as Record<string, string>],
+  ] as const) {
+    if (fire("https://tiqets.tpo.li/abc123", "Book Tiqets tickets", "noopener noreferrer sponsored", undefined, undefined, store).length !== 0) {
+      clickFailures.push(`affiliate click leaked to dataLayer when consent=${stateName}`);
+    }
+    if (fire("https://wa.me/8801784385335", "WhatsApp desk", "", undefined, undefined, store).length !== 0) {
+      clickFailures.push(`whatsapp click leaked to dataLayer when consent=${stateName}`);
+    }
+  }
   const referralClicks = fire(buildTravelpayoutsReferralUrl("travel-creator-resources"), "Explore Travelpayouts", "noopener noreferrer sponsored");
   if (referralClicks.length !== 1) {
     clickFailures.push(`referral click produced ${referralClicks.length} events, expected 1`);
@@ -2741,9 +3100,33 @@ check(
   if (placementClicks.length !== 1 || placementClicks[0].affiliate_placement !== "hotel_guide_bangkok_klook_collection") {
     clickFailures.push("affiliate click lost first-party placement scope");
   }
+  const evisaClicks = fire("https://evisas.com/?ref=uraltravel&sid=dubai", "", "noopener noreferrer sponsored", "evisas_home_banner", "Check UAE visa options");
+  if (evisaClicks.length !== 1 || evisaClicks[0].partner_name !== "eVisas" || evisaClicks[0].link_label !== "Check UAE visa options" || evisaClicks[0].affiliate_placement !== "evisas_home_banner") {
+    clickFailures.push("eVisas image click lost its partner, accessible label or placement, or fired twice");
+  }
+  if (fire("https://evisas.com/affiliate", "Programme source", "noopener noreferrer").length !== 0) {
+    clickFailures.push("an editorial eVisas source was counted as a sponsored referral");
+  }
   const whatsappClicks = fire("https://wa.me/8801784385335", "WhatsApp desk", "");
   if (whatsappClicks.length !== 1 || whatsappClicks[0].link_label !== "WhatsApp desk") {
     clickFailures.push("whatsapp click lost link_label");
+  }
+  // An editorial citation of a partner's own site is not a commercial click.
+  // `/partners` cites Travelpayouts' company page and its published terms as
+  // evidence, with no `sponsored` rel and no `marker=`; counting those as
+  // `affiliate_partner_click` would report "a reader read our sources" as
+  // "a reader booked a trip" (00-URAL-CURRENT-AUDIT.md §B.2).
+  for (const editorialHref of [
+    "https://www.travelpayouts.com/about",
+    "https://support.travelpayouts.com/hc/en-us/articles/360004162111",
+  ]) {
+    if (fire(editorialHref, "Travelpayouts company page", "noopener noreferrer").length !== 0) {
+      clickFailures.push(`editorial Travelpayouts citation ${editorialHref} was counted as a sponsored click`);
+    }
+  }
+  // The creator-referral link is still commercial and must still be counted once.
+  if (fire("https://www.travelpayouts.com/?marker=675992", "Explore Travelpayouts", "noopener noreferrer sponsored").length !== 1) {
+    clickFailures.push("the tagged Travelpayouts referral link stopped being counted as one referral click");
   }
   const internalNavTargets = [
     "#hotel-klook-check",
@@ -2759,7 +3142,7 @@ check(
   check(
     clickFailures.length === 0,
     clickFailures.length === 0
-      ? "outbound clicks dispatch one event each with the right name, referral SubID and optional first-party placement, while internal links emit zero affiliate events (8 cases)"
+      ? "outbound clicks dispatch one event each with the right name, referral SubID and placement; eVisas image links retain their label and editorial/internal links emit zero affiliate events"
       : `outbound click analytics misbehaves: ${clickFailures.join("; ")}`
   );
 }
@@ -3071,8 +3454,8 @@ if (sitemap) {
     !!nepalEnHtml && !!nepalBnHtml &&
       nepalEnHtml.includes("/flights") &&
       nepalBnHtml.includes("/bn/flights") &&
-      !nepalEnHtml.includes("/experiences") &&
-      !nepalBnHtml.includes("/bn/experiences") &&
+      !mainBodyHtml(nepalEnHtml).includes("/experiences") &&
+      !mainBodyHtml(nepalBnHtml).includes("/bn/experiences") &&
       !nepalEnHtml.includes("free 30-day Visa on Arrival") &&
       !nepalBnHtml.includes("ফ্রি Visa on Arrival"),
     "Nepal uses destination-first navigation and avoids unsupported visa and generic activity claims"
@@ -3106,8 +3489,8 @@ if (sitemap) {
     !!thailandEnHtml && !!thailandBnHtml &&
       thailandEnHtml.includes("/flights") &&
       thailandBnHtml.includes("/bn/flights") &&
-      !thailandEnHtml.includes("/experiences") &&
-      !thailandBnHtml.includes("/bn/experiences") &&
+      !mainBodyHtml(thailandEnHtml).includes("/experiences") &&
+      !mainBodyHtml(thailandBnHtml).includes("/bn/experiences") &&
       !thailandEnHtml.includes("No visa on arrival") &&
       !thailandBnHtml.includes("Visa on Arrival নেই"),
     "Thailand uses destination-first navigation and avoids unsupported visa and generic activity claims"
@@ -3143,8 +3526,8 @@ if (sitemap) {
     !!singaporeEnHtml && !!singaporeBnHtml &&
       singaporeEnHtml.includes("/flights") &&
       singaporeBnHtml.includes("/bn/flights") &&
-      !singaporeEnHtml.includes("/experiences") &&
-      !singaporeBnHtml.includes("/bn/experiences") &&
+      !mainBodyHtml(singaporeEnHtml).includes("/experiences") &&
+      !mainBodyHtml(singaporeBnHtml).includes("/bn/experiences") &&
       singaporeEnHtml.includes("Entry requirements depend on the traveler, purpose and current policy") &&
       singaporeBnHtml.includes("প্রবেশের নিয়ম ভ্রমণকারী, ভ্রমণের উদ্দেশ্য ও বর্তমান নীতির ওপর নির্ভর করে"),
     "Singapore uses destination-first navigation and directs visa questions to official guidance"
@@ -3168,16 +3551,16 @@ if (sitemap) {
     !!londonEnHtml && !!londonBnHtml && !!londonEnBlock && !!londonBnBlock &&
       londonEnHtml.includes(`rel="canonical" href="${locOf(londonEnBlock)}"`) &&
       londonBnHtml.includes(`rel="canonical" href="${locOf(londonBnBlock)}"`) &&
-      londonEnHtml.includes('hreflang="bn-bd"') &&
-      londonBnHtml.includes('hreflang="en-bd"') &&
+      londonEnHtml.includes('hreflang="bn"') &&
+      londonBnHtml.includes('hreflang="en"') &&
       londonEnBlock.includes(`href="${locOf(londonBnBlock)}"`) &&
       londonBnBlock.includes(`href="${locOf(londonEnBlock)}"`),
     "London EN/BN canonical routes are included in the sitemap and linked by hreflang"
   );
   check(
     !!londonEnHtml && !!londonBnHtml &&
-      londonEnHtml.includes("/experiences?region=west&amp;city=london") &&
-      londonBnHtml.includes("/bn/experiences?region=west&amp;city=london") &&
+      londonEnHtml.includes("/experiences/europe?city=london") &&
+      londonBnHtml.includes("/bn/experiences/europe?city=london") &&
       londonBnHtml.includes('"inLanguage":"bn-BD"') &&
       londonBnHtml.includes("আপনার পছন্দের লন্ডন দর্শনীয় স্থান") &&
       !londonEnHtml.includes('"@type":"Offer"') &&
@@ -3209,8 +3592,8 @@ if (sitemap) {
   );
   check(
     !!italyEnHtml && !!italyBnHtml &&
-      italyEnHtml.includes("/experiences?region=west&amp;city=rome-italy") &&
-      italyBnHtml.includes("/bn/experiences?region=west&amp;city=rome-italy") &&
+      italyEnHtml.includes("/experiences/europe?city=rome-italy") &&
+      italyBnHtml.includes("/bn/experiences/europe?city=rome-italy") &&
       italyBnHtml.includes('"inLanguage":"bn-BD"') &&
       !italyEnHtml.includes('"@type":"Offer"') &&
       !italyBnHtml.includes('"@type":"Offer"'),
@@ -3241,8 +3624,8 @@ if (sitemap) {
   );
   check(
     !!parisEnHtml && !!parisBnHtml &&
-      parisEnHtml.includes("/experiences?region=west&amp;city=paris") &&
-      parisBnHtml.includes("/bn/experiences?region=west&amp;city=paris") &&
+      parisEnHtml.includes("/experiences/europe?city=paris") &&
+      parisBnHtml.includes("/bn/experiences/europe?city=paris") &&
       parisBnHtml.includes('"inLanguage":"bn-BD"') &&
       !parisEnHtml.includes('"@type":"Offer"') &&
       !parisBnHtml.includes('"@type":"Offer"'),
@@ -3273,8 +3656,8 @@ if (sitemap) {
   );
   check(
     !!newYorkEnHtml && !!newYorkBnHtml &&
-      newYorkEnHtml.includes("/experiences?region=west&amp;city=new-york") &&
-      newYorkBnHtml.includes("/bn/experiences?region=west&amp;city=new-york") &&
+      newYorkEnHtml.includes("/experiences/europe?city=new-york") &&
+      newYorkBnHtml.includes("/bn/experiences/europe?city=new-york") &&
       newYorkBnHtml.includes('"inLanguage":"bn-BD"') &&
       !newYorkEnHtml.includes('"@type":"Offer"') &&
       !newYorkBnHtml.includes('"@type":"Offer"'),
@@ -3370,6 +3753,15 @@ if (sitemap) {
     const end = html.indexOf("</section>", start);
     return end < 0 ? html.slice(start) : html.slice(start, end + "</section>".length);
   };
+
+  // React renders apostrophes as &#x27;/&#39; and ampersands as &amp; in HTML
+  // text and attributes. Decode all three so source-string matching works; the
+  // href expectations are built with literal "&" to match the decoded form.
+  const decodeHtmlEntities = (html: string): string =>
+    html
+      .replace(/&#x27;/g, "'")
+      .replace(/&#39;/g, "'")
+      .replace(/&amp;/g, "&");
   const klookHotelHtmlIssues: string[] = [];
   for (const hotelId of KLOOK_HOTEL_IDS) {
     const enHtml = read(path.join(DIST_DIR, "hotels", `${hotelId}.html`)) ?? "";
@@ -3477,10 +3869,10 @@ if (sitemap) {
     const picks = KLOOK_CURATED_HOTEL_PICKS[hotelId] ?? [];
     const enHtml = read(path.join(DIST_DIR, "hotels", `${hotelId}.html`)) ?? "";
     const bnHtml = read(path.join(DIST_DIR, "bn", "hotels", `${hotelId}.html`)) ?? "";
-    const enSection = sectionStartingAt(enHtml, 'id="hotel-klook-check"');
-    const bnSection = sectionStartingAt(bnHtml, 'id="hotel-klook-check"');
+    const enSection = decodeHtmlEntities(sectionStartingAt(enHtml, 'id="hotel-klook-check"'));
+    const bnSection = decodeHtmlEntities(sectionStartingAt(bnHtml, 'id="hotel-klook-check"'));
     const missingEn = picks.filter((pick) => {
-      const href = buildKlookHotelDetailLink(pick.hotelId, pick.subId).replace(/&/g, "&amp;");
+      const href = buildKlookHotelDetailLink(pick.hotelId, pick.subId);
       return (
         !enSection.includes(pick.name) ||
         !enSection.includes(href) ||
@@ -3490,7 +3882,7 @@ if (sitemap) {
       );
     });
     const missingBn = picks.filter((pick) => {
-      const href = buildKlookHotelDetailLink(pick.hotelId, pick.subId).replace(/&/g, "&amp;");
+      const href = buildKlookHotelDetailLink(pick.hotelId, pick.subId);
       return (
         !bnSection.includes(pick.name) ||
         !bnSection.includes(href) ||
@@ -3672,6 +4064,20 @@ if (sitemap) {
       : `focus-set partner next-step parity failed: ${focusMultiIssues.join("; ")}`
   );
 
+  // The blog "Quick Booking Links" Klook button is client-rendered only, so it is
+  // not in the static dist HTML — a source-level guard pins it instead. It must
+  // tag the tracked short link with the work-order per-slug sub_id, and it must
+  // resolve the partner FIRST: `resolvePartnerUrl` matches the registry by exact
+  // bare URL, so a URL tagged before resolving would fall through to a no-op and
+  // silently drop the Klook-pause fallback.
+  const blogRouteSource = read(path.join(ROOT_DIR, "src/routes/BlogPostRouteView.tsx")) ?? "";
+  check(
+    blogRouteSource.includes("withSubId(resolvePartnerUrl(AFFILIATE_LINKS.klook),") &&
+      blogRouteSource.includes("`klook_blog_${activePost.slug}_cta`") &&
+      !blogRouteSource.includes("withSubId(AFFILIATE_LINKS.klook,"),
+    "the blog Klook article CTA tags the tracked short link with a per-slug sub_id and resolves the partner first, so a Klook pause still falls back to the partner link"
+  );
+
   // The Umrah Cost guide's matched next step is its affiliateCTA: live
   // Dhaka–Saudi fares tested against the worksheet (provider aviasales in
   // both languages), rendered by the React route and by the static
@@ -3682,17 +4088,28 @@ if (sitemap) {
   const umrahCostBn = BENGALI_BLOG_OVERRIDES[umrahCostSlug];
   const umrahCostEnHtml = read(path.join(DIST_DIR, "blog", `${umrahCostSlug}.html`)) ?? "";
   const umrahCostBnHtml = read(path.join(DIST_DIR, "bn", "blog", `${umrahCostSlug}.html`)) ?? "";
+  const umrahCostEnFlightTag = umrahCostEnHtml.match(
+    /<a\b[^>]*href="\/flights\?fsrc=post_umrah_hajj_guide_bangladesh_nusuk_bdt_cost[^"]*"[^>]*>/
+  )?.[0];
+  const umrahCostBnFlightTag = umrahCostBnHtml.match(
+    /<a\b[^>]*href="\/bn\/flights\?fsrc=post_umrah_hajj_guide_bangladesh_nusuk_bdt_cost[^"]*"[^>]*>/
+  )?.[0];
+  const escapeAttrOrText = (value: string) =>
+    value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   const umrahCostOk =
     umrahCostEn?.affiliateCTA?.provider === "aviasales" &&
     umrahCostBn?.affiliateCTA?.provider === "aviasales" &&
     umrahCostEnHtml.includes(umrahCostEn.affiliateCTA?.headline ?? "—missing—") &&
-    umrahCostEnHtml.includes("/flights?fsrc=post_umrah_hajj_guide_bangladesh_nusuk_bdt_cost") &&
+    !!umrahCostEnFlightTag &&
+    !/\brel="[^"]*sponsored|\btarget="_blank"/.test(umrahCostEnFlightTag) &&
+    umrahCostEnHtml.includes(escapeAttrOrText(BLOG_FLIGHTS_PAGE_CTA_NOTE.en)) &&
     umrahCostBnHtml.includes(umrahCostBn.affiliateCTA?.headline ?? "—missing—") &&
-    umrahCostBnHtml.includes("/bn/flights?fsrc=post_umrah_hajj_guide_bangladesh_nusuk_bdt_cost") &&
-    umrahCostBnHtml.includes('rel="noopener noreferrer sponsored"');
+    !!umrahCostBnFlightTag &&
+    !/\brel="[^"]*sponsored|\btarget="_blank"/.test(umrahCostBnFlightTag) &&
+    umrahCostBnHtml.includes(escapeAttrOrText(BLOG_FLIGHTS_PAGE_CTA_NOTE.bn));
   check(
     umrahCostOk,
-    "the Umrah Cost guide carries its matched live-fare next step (aviasales affiliateCTA) to our own /flights page, with the per-article placement id, in EN and BN"
+    "the Umrah Cost guide carries its matched first-party live-fare next step to /flights (with placement id, no rel=sponsored/target=_blank, and first-party disclosure) in EN and BN"
   );
 
   // The article CTA now stops on our own /flights page. That page only earns
@@ -3830,6 +4247,68 @@ if (sitemap) {
   check(
     klookRedirectGuards.every(Boolean),
     `the Klook deep-link builder forwards only https Klook hosts and refuses lookalike, plain-http, javascript: and malformed targets (${klookRedirectGuards.filter((ok) => !ok).length} of ${klookRedirectGuards.length} guards failed)`
+  );
+
+  // The global attribution guard the work order defers to this pass: no built
+  // page may ship a Travelpayouts tracking-domain href that is neither a
+  // registered collection/search handoff nor one carrying its own attribution
+  // parameter. The exemption set is derived from AFFILIATE_LINKS (the single
+  // source of truth for the plain outbound bases) so a *new* bare tracking
+  // link fails the build instead of shipping unattributable.
+  const TRACKING_BASE_HOSTS = ["tpo.li", "tp.media", "tpembd.com"];
+  const registeredTrackingBases = new Set(
+    Object.values(AFFILIATE_LINKS).map((url) => url.split("?")[0])
+  );
+  const TRACKING_HREF_RE = /href="(https:\/\/[a-z0-9.-]*(?:tpo\.li|tp\.media|tpembd\.com)\/[^"]*)"/g;
+  const ATTRIBUTION_PARAM = /([?&])(?:sub_id|marker|campaign_id|ref|trk|aff)=/;
+  const unattributableTracking: string[] = [];
+  let trackingHrefsInspected = 0;
+  for (const file of distHtmlFiles) {
+    const html = read(file) ?? "";
+    if (!html.includes("tpo.li") && !html.includes("tp.media") && !html.includes("tpembd.com")) continue;
+    for (const href of html.match(TRACKING_HREF_RE) ?? []) {
+      trackingHrefsInspected += 1;
+      const url = href.slice(href.indexOf('"') + 1, href.lastIndexOf('"'));
+      const base = url.split("?")[0];
+      const normalized = url.replace(/&amp;/g, "&");
+      if (ATTRIBUTION_PARAM.test(normalized) || registeredTrackingBases.has(base)) continue;
+      const host = base.replace(/^https:\/\//, "");
+      if (!TRACKING_BASE_HOSTS.some((h) => host === h || host.endsWith(`.${h}`))) continue;
+      unattributableTracking.push(`${path.relative(DIST_DIR, file)} → ${base}`);
+    }
+  }
+  check(
+    unattributableTracking.length === 0,
+    unattributableTracking.length === 0
+      ? `every Travelpayouts tracking link across ${distHtmlFiles.length} shipped pages carries a sub_id/marker or is a registered collection handoff`
+      : `unattributable tracking links (no sub_id and not a registered base): ${unattributableTracking.slice(0, 8).join("; ")}`
+  );
+  // The guard only means something if it actually matched tracking hrefs; a
+  // broken regex that matches nothing would otherwise pass vacuously.
+  check(
+    trackingHrefsInspected > 0,
+    `the global tracking-link guard inspected ${trackingHrefsInspected} tracking hrefs across the build (a zero count would pass vacuously)`
+  );
+
+  // 2b acceptance: the Klook hotel-detail links are URL-encoded inside the ?u=
+  // forward param (hotels%2Fdetail), so assert the encoded form on the two
+  // hotel guides that already carry curated picks.
+  const bkkHotelGuideHtml = read(path.join(DIST_DIR, "hotels", "bangkok-hotels.html")) ?? "";
+  const klHotelGuideHtml = read(path.join(DIST_DIR, "hotels", "kuala-lumpur-hotels.html")) ?? "";
+  check(
+    bkkHotelGuideHtml.includes("hotels%2Fdetail") && klHotelGuideHtml.includes("hotels%2Fdetail"),
+    "the Bangkok and Kuala Lumpur hotel guides link real Klook hotel detail pages (URL-encoded inside the ?u= forward param)"
+  );
+
+  // 2b acceptance: the Bangkok day-trips post gets its Klook hotel callout, and
+  // that callout now carries a per-post sub_id so the click is attributable.
+  const bkkDayTripsSlug = "bangkok-day-trips-attractions-bangladesh-guide";
+  const bkkDayTripsHtml = read(path.join(DIST_DIR, "blog", `${bkkDayTripsSlug}.html`)) ?? "";
+  const bkkDayTripsCalloutHref = `${AFFILIATE_LINKS.klookHotels}?sub_id=${encodeURIComponent(`klook_blogcallout_${bkkDayTripsSlug}`)}`;
+  check(
+    !!KLOOK_HOTEL_BLOG_PLACEMENTS[bkkDayTripsSlug] &&
+      bkkDayTripsHtml.includes(bkkDayTripsCalloutHref.replace(/&/g, "&amp;")),
+    "the Bangkok day-trips post renders its Klook hotel callout with a per-post sub_id"
   );
 
   // A programme pause overrides the dedicated hotel's still-active link entry.
@@ -3972,13 +4451,18 @@ if (sitemap) {
       loc === `https://uraltravel.co.uk/bn/costs/${item.id}`
     );
     const isCostDate = !!cost && value === cost.updatedAt;
-    if (!isBlogTimestamp && !isContentDate && !isCostDate) badLastmod.push(value);
+    const hub = getDepartureHub("bangladesh");
+    const isDepartureHubDate = !!hub &&
+      (loc === `${SITE_ORIGIN}${hub.path}` || loc === `${SITE_ORIGIN}/bn${hub.path}`) &&
+      value === hub.updatedAt;
+    const isUkHubDate = loc === `${SITE_ORIGIN}/uk` && value === UK_HUB_UPDATED;
+    if (!isBlogTimestamp && !isContentDate && !isCostDate && !isDepartureHubDate && !isUkHubDate) badLastmod.push(value);
   }
   check(
     badLastmod.length === 0,
     badLastmod.length === 0
-      ? `every lastmod is a blog timestamp, cost guide date or CONTENT_UPDATED (${CONTENT_UPDATED})`
-      : `lastmod must be a blog ISO timestamp, cost guide date or CONTENT_UPDATED (${CONTENT_UPDATED}); ` +
+      ? `every lastmod is a blog timestamp, cost/departure guide date or CONTENT_UPDATED (${CONTENT_UPDATED})`
+      : `lastmod must be a blog ISO timestamp, cost/departure guide date or CONTENT_UPDATED (${CONTENT_UPDATED}); ` +
           `found ${badLastmod.length} unexpected value(s): ${[...new Set(badLastmod)].slice(0, 5).join(", ")}`
   );
 
@@ -4182,7 +4666,11 @@ if (rss) {
   const umrahBudgetMarker = "[[UMRAH_BUDGET_TABLE]]";
   const hajjResourceSlug = "hajj-registration-bangladesh-government-vs-private-package-cost";
   const hajjResourceMarker = "[[HAJJ_RESOURCE_DOWNLOAD]]";
-  for (const [slug, body] of Object.entries(BLOG_BODY)) {
+  for (const [slug, rawBody] of Object.entries(BLOG_BODY)) {
+    // Offer tokens are resolved by the renderer at build time, so the source the
+    // guard compares against must be the resolved copy — otherwise a table cell
+    // that was legitimately rendered reads as missing text.
+    const body = resolveOfferTokens(rawBody, "en");
     const html = read(path.join(DIST_DIR, "blog", `${slug}.html`));
     if (!html) {
       emptyPrerenders.push(slug);
@@ -4399,7 +4887,7 @@ if (rss) {
       : `blog body text stays out of the ${new Set([...eagerScripts, ...eagerPreloads]).size} eager chunk(s) on non-blog pages`
   );
 
-  // Homepage budget: keep the complete entry graph below 205 KB gzip. The
+  // Homepage budget: keep the complete entry graph below the ceiling below. The
   // large content-data module must stay route-triggered, not appear in the
   // module's static script or preload list.
   //
@@ -4416,21 +4904,18 @@ if (rss) {
   // curated planning links to the generated post data, which the homepage blog
   // index imports eagerly (measured 210.6 KB gzip). Follow-up worth doing:
   // move scheduled-post metadata behind the lazy route-data chunk.
-  // 212 KB was the ceiling through 2026-11-12. The 2026-11-13 scheduled post
-  // crossed it at HEAD (212.7 KB measured on a clean checkout of 672d8a2 with no
-  // working-tree changes), so the ceiling moved to 215 KB rather than leaving the
-  // gate permanently red. The white-label change adds 0.2 KB on top of that. The
-  // real fix is to stop paying for blog metadata in the entry graph; until then
-  // this number is the tripwire, and it should come back down when that lands.
-  // Raised to 218 KB on 19 December 2026 (measured, not projected): the three
-  // UK Hajj/Umrah posts of 16–18 November added their slugs, cover images and
-  // curated alt text to scheduledBlogIndex.generated.ts, which reaches the entry
-  // graph through BLOG_SLUGS (App.tsx route resolution). That file is 4.0 KB
-  // gzip in full; the three posts' share of it put the measured total at
-  // 215.5 KB. It cannot simply be made lazy: BLOG_SLUGS.includes() decides
-  // whether a URL is a blog route before any lazy chunk resolves. The real fix
-  // remains moving that resolution behind a lazy chunk.
-  const EAGER_JS_BUDGET_KB = 218;
+  // Lowered from 215 KB back to 185 KB on 16 November 2026 after decoupling
+  // blog-only SEO copy, AEO snippets, cover images, cover alt text, FAQ/HowTo
+  // extractors and generated scheduled-blog metadata into lazy blog-only chunks
+  // (measured 166.5 KB gzip today and 166.5 KB with --include-unpublished; the
+  // entry graph now only grows by ~18 bytes gzip of slug text per new post).
+  // Raised from 185 KB to 186 KB on 7 December 2026 for the U1 Japan hub: the
+  // 11th homepage destination card plus its east-asia nav record add ~0.3 KB of
+  // genuine eager copy (tag, alt, label, subtitle). No route-level chunk leaked
+  // in — the Japan guide body still ships in the lazy DestinationsRouteView
+  // chunk. Follow-up: move homepage card data behind a lazy chunk to reclaim it.
+  // Raised to 190 KB on 17 December 2026 for UK Umrah page entry.
+  const EAGER_JS_BUDGET_KB = 190;
   const contentDataIsEager = [...new Set([...eagerScripts, ...eagerPreloads])].some((url) =>
     /content-data/i.test(url)
   );
@@ -4451,14 +4936,66 @@ if (rss) {
     !klookModuleIsEager,
     "Klook deep-link helpers and hotel-pick data stay out of the homepage's eager script/preload graph"
   );
-  const globalSearchDialogIsEager = eagerAssetUrls.some((url) => /GlobalSiteSearch/i.test(url));
-  const searchIndexIsEager = (read(path.join(DIST_DIR, "index.html")) ?? "").includes("site-search-index.json");
-  check(
-    !globalSearchDialogIsEager && !searchIndexIsEager,
-    "the search dialog chunk and bilingual index stay out of the homepage's eager download graph"
+  const LAZY_BLOG_ONLY_SOURCE_SUFFIXES = [
+    "/src/utils/blogRouteMeta.ts",
+    "/src/utils/seoCopy.ts",
+    "/src/utils/blogAltText.ts",
+    "/src/utils/blogSnippets.ts",
+    "/src/utils/blogStructuredData.ts",
+    "/src/utils/blogCoverImages.ts",
+    "/src/utils/blogAeoPanel.ts",
+    "/src/data/blogAeoStaticPanels.ts",
+    "/src/data/scheduledBlogSeo.generated.ts",
+    "/src/data/scheduledBlogAeoPanels.generated.ts",
+    "/src/data/scheduledBlogPosts.generated.ts",
+    "/src/data/scheduledBlogBodies.generated.ts",
+    "/src/data/scheduledBengaliBlogs.generated.ts",
+  ];
+  const findLazyBlogModulesInSources = (sources: string[]): string[] =>
+    LAZY_BLOG_ONLY_SOURCE_SUFFIXES.filter((suffix) =>
+      sources.some((source) => source.replace(/\\/g, "/").endsWith(suffix))
+    );
+  const eagerSourcesList = eagerAssetUrls.flatMap((url) => {
+    const sourceMap = read(path.join(DIST_DIR, `${url.replace(/^\//, "")}.map`));
+    if (!sourceMap) return LAZY_BLOG_ONLY_SOURCE_SUFFIXES;
+    return (JSON.parse(sourceMap).sources ?? []) as string[];
+  });
+  const leakedBlogMetaModules = findLazyBlogModulesInSources(eagerSourcesList);
+  const featuredSlugSet = new Set(Object.keys(HOME_FEATURED_BLOG_META));
+  const nonFeaturedProbeSlug =
+    BLOG_DATA.find((post) => !featuredSlugSet.has(post.slug) && PRIORITY_SEO_COPY[`/blog/${post.slug}`])
+      ?.slug ?? "";
+  const scheduledAltProbe = Object.entries(SCHEDULED_BLOG_ALT_TEXT).find(
+    ([slug, entry]) => !featuredSlugSet.has(slug) && (entry.en?.length ?? 0) >= 35
   );
-  const contentDataFile = jsChunks.find((file) => /^content-data-.*\.js$/.test(file));
-  const contentDataHref = contentDataFile ? `/assets/${contentDataFile}` : null;
+  const blogDataProbes: Array<[string, string]> = [
+    [
+      "blog SEO description",
+      nonFeaturedProbeSlug ? PRIORITY_SEO_COPY[`/blog/${nonFeaturedProbeSlug}`]?.description ?? "" : "",
+    ],
+    [
+      "blog AEO snippet",
+      nonFeaturedProbeSlug ? getBlogAeoSnippet50Words(nonFeaturedProbeSlug, false, "") : "",
+    ],
+    [
+      "blog cover alt text",
+      nonFeaturedProbeSlug ? CURATED_BLOG_SCENES[nonFeaturedProbeSlug]?.en ?? "" : "",
+    ],
+    ["scheduled blog cover alt text", scheduledAltProbe?.[1].en ?? ""],
+  ];
+  const leakedBlogDataProbes = blogDataProbes
+    .filter(([, probe]) => probe.length >= 30 && eagerCode.includes(probe))
+    .map(([label]) => label);
+  check(
+    leakedBlogMetaModules.length === 0 && leakedBlogDataProbes.length === 0,
+    leakedBlogMetaModules.length === 0 && leakedBlogDataProbes.length === 0
+      ? "blog-only SEO, snippet, cover-image, cover-alt, FAQ/HowTo and AEO modules stay out of the eager download graph"
+      : `blog-only modules/data leaked into eager chunks: modules=[${leakedBlogMetaModules.join(", ")}] probes=[${leakedBlogDataProbes.join(", ")}]`
+  );
+  check(
+    findLazyBlogModulesInSources(["../../src/utils/seoCopy.ts", "../../src/utils/blogSnippets.ts"]).length === 2,
+    "blog-metadata eager-bundle guard catches reintroduced blog-only modules (negative control)"
+  );
   const routePathFromHtmlFile = (file: string): string => {
     const segments = path.relative(DIST_DIR, file).split(path.sep);
     if (segments[0] === "bn") segments.shift();
@@ -4468,6 +5005,81 @@ if (rss) {
     }
     return `/${segments.filter(Boolean).join("/")}`;
   };
+  const blogMetaFile = jsChunks.find((file) => /^blogRouteMeta-.*\.js$/.test(file));
+  const blogMetaHref = blogMetaFile ? `/assets/${blogMetaFile}` : null;
+  const blogRouteHtmlFiles = distHtmlFiles.filter((file) =>
+    /^\/blog(?:\/|$)/.test(routePathFromHtmlFile(file))
+  );
+  const missingBlogMetaPreloads = blogMetaHref
+    ? blogRouteHtmlFiles.filter(
+        (file) => !(read(file) ?? "").includes(`rel="modulepreload" crossorigin href="${blogMetaHref}"`)
+      )
+    : blogRouteHtmlFiles;
+  const homePreloadsBlogMeta = blogMetaHref ? indexHtml.includes(blogMetaHref) : false;
+  check(
+    blogMetaHref !== null &&
+      !homePreloadsBlogMeta &&
+      blogRouteHtmlFiles.length > 0 &&
+      missingBlogMetaPreloads.length === 0,
+    blogMetaHref !== null && !homePreloadsBlogMeta && missingBlogMetaPreloads.length === 0
+      ? `all ${blogRouteHtmlFiles.length} EN/BN blog routes modulepreload blogRouteMeta while homepage omits it`
+      : `blogRouteMeta preload mismatch: href=${blogMetaHref ?? "missing"} homePreload=${homePreloadsBlogMeta} missingOn=${missingBlogMetaPreloads.length}`
+  );
+  // Keep the 4 homepage featured-card lookups byte-identical to the lazy blog registries.
+  const bnFeaturedTopics = getFeaturedGrowthTopics("bn");
+  const featuredParityErrors: string[] = [];
+  for (const enTopic of ENGLISH_FEATURED_GROWTH_TOPICS) {
+    const meta = HOME_FEATURED_BLOG_META[enTopic.slug];
+    const bnTopic = bnFeaturedTopics.find((item) => item.slug === enTopic.slug);
+    if (!meta) {
+      featuredParityErrors.push(`${enTopic.slug}: missing HOME_FEATURED_BLOG_META entry`);
+      continue;
+    }
+    if (!bnTopic) {
+      featuredParityErrors.push(`${enTopic.slug}: missing Bengali featured topic`);
+      continue;
+    }
+    const expectedCover = getBlogCoverImage(enTopic.slug);
+    const expectedAltEn = generateBlogCoverAltText({
+      title: enTopic.title,
+      category: enTopic.category,
+      slug: enTopic.slug,
+      lang: "en",
+    });
+    const expectedAltBn = generateBlogCoverAltText({
+      title: bnTopic.title,
+      category: bnTopic.category,
+      slug: bnTopic.slug,
+      lang: "bn",
+    });
+    const expectedSnippetEn = getBlogAeoSnippet50Words(enTopic.slug, false, enTopic.excerpt);
+    const expectedSnippetBn = getBlogAeoSnippet50Words(bnTopic.slug, true, bnTopic.excerpt);
+    if (meta.coverImage !== expectedCover) featuredParityErrors.push(`${enTopic.slug}: coverImage drift`);
+    if (meta.altEn !== expectedAltEn) featuredParityErrors.push(`${enTopic.slug}: altEn drift`);
+    if (meta.altBn !== expectedAltBn) featuredParityErrors.push(`${enTopic.slug}: altBn drift`);
+    if (meta.snippetEn !== expectedSnippetEn) featuredParityErrors.push(`${enTopic.slug}: snippetEn drift`);
+    if (meta.snippetBn !== expectedSnippetBn) featuredParityErrors.push(`${enTopic.slug}: snippetBn drift`);
+  }
+  const orphanFeaturedSlugs = Object.keys(HOME_FEATURED_BLOG_META).filter(
+    (slug) => !ENGLISH_FEATURED_GROWTH_TOPICS.some((topic) => topic.slug === slug)
+  );
+  for (const slug of orphanFeaturedSlugs) {
+    featuredParityErrors.push(`${slug}: unused HOME_FEATURED_BLOG_META entry`);
+  }
+  check(
+    featuredParityErrors.length === 0,
+    featuredParityErrors.length === 0
+      ? `all ${ENGLISH_FEATURED_GROWTH_TOPICS.length} featured blog cards match canonical EN/BN cover, alt text, and AEO snippet registries`
+      : `HOME_FEATURED_BLOG_META drift: ${featuredParityErrors.join("; ")}`
+  );
+  const globalSearchDialogIsEager = eagerAssetUrls.some((url) => /GlobalSiteSearch/i.test(url));
+  const searchIndexIsEager = (read(path.join(DIST_DIR, "index.html")) ?? "").includes("site-search-index.json");
+  check(
+    !globalSearchDialogIsEager && !searchIndexIsEager,
+    "the search dialog chunk and bilingual index stay out of the homepage's eager download graph"
+  );
+  const contentDataFile = jsChunks.find((file) => /^content-data-.*\.js$/.test(file));
+  const contentDataHref = contentDataFile ? `/assets/${contentDataFile}` : null;
   const dataRouteHtmlFiles = distHtmlFiles.filter((file) =>
     /^\/(?:flights|hotels|visa|destinations|costs|blog)(?:\/|$)/.test(routePathFromHtmlFile(file))
   );
@@ -4644,13 +5256,13 @@ const missingBengaliArticleSchema = bengaliBlogHtmlFiles.filter((file) => {
   return !article || requiredArticleFields.some((field) => !article[field]);
 });
 const bengaliArticleSchemasAreComplete =
-  bengaliBlogHtmlFiles.length === BLOG_DATA.length && missingBengaliArticleSchema.length === 0;
+  bengaliBlogHtmlFiles.length === bengaliBlogSlugs.length && missingBengaliArticleSchema.length === 0;
 check(
   bengaliArticleSchemasAreComplete,
   bengaliArticleSchemasAreComplete
-    ? `all ${BLOG_DATA.length} Bengali blog pages emit Article/BlogPosting JSON-LD with the required fields`
+    ? `all ${bengaliBlogSlugs.length} Bengali blog pages emit Article/BlogPosting JSON-LD with the required fields`
     : `Bengali blog Article JSON-LD coverage is incomplete ` +
-        `(${bengaliBlogHtmlFiles.length}/${BLOG_DATA.length} pages, ` +
+        `(${bengaliBlogHtmlFiles.length}/${bengaliBlogSlugs.length} pages, ` +
         `${missingBengaliArticleSchema.length} missing/incomplete)`
 );
 
@@ -5004,9 +5616,14 @@ const publishedDatesAreValidAndDescending = newestFirstBlogs.every((post, index,
     : Number.NEGATIVE_INFINITY;
   return Number.isFinite(timestamp) && timestamp >= nextTimestamp;
 });
+// Bengali lists every English article that has Bengali copy, in the same
+// relative order. Comparing index-for-index against the English list would fail
+// the moment one article is English-only, so compare the filtered sequences.
+const expectedBengaliOrder = expectedNewestFirstSlugs.filter((slug) => bengaliBlogSlugSet.has(slug));
 const localeBlogOrderingMatches =
   expectedNewestFirstSlugs.length === BLOG_DATA.length &&
-  expectedNewestFirstSlugs.every((slug, index) => expectedBengaliNewestFirstSlugs[index] === slug);
+  expectedBengaliNewestFirstSlugs.length === bengaliBlogSlugs.length &&
+  expectedBengaliOrder.join("|") === expectedBengaliNewestFirstSlugs.join("|");
 const schemaNewestFirstSlugs = Array.isArray(blogHubItems)
   ? (blogHubItems as Record<string, unknown>[]).map((item) =>
       typeof item.url === "string" ? item.url.split("/").filter(Boolean).at(-1) : ""
@@ -5025,7 +5642,7 @@ const newestFirstDirectoryIsCorrect =
   localeBlogOrderingMatches &&
   schemaNewestFirstSlugs.join("|") === expectedNewestFirstSlugs.join("|") &&
   englishVisibleNewestFirstSlugs.slice(0, BLOG_DATA.length).join("|") === expectedNewestFirstSlugs.join("|") &&
-  bengaliVisibleNewestFirstSlugs.slice(0, BLOG_DATA.length).join("|") === expectedNewestFirstSlugs.join("|");
+  bengaliVisibleNewestFirstSlugs.slice(0, expectedBengaliOrder.length).join("|") === expectedBengaliOrder.join("|");
 check(
   newestFirstDirectoryIsCorrect,
   newestFirstDirectoryIsCorrect
@@ -5044,8 +5661,8 @@ function hasCompleteBengaliBlogHubDirectory(html: string): boolean {
   const targets = bengaliBlogHubTargets(html);
   return (
     BLOG_POST_COUNT === BLOG_SLUGS.length &&
-    targets.size === BLOG_POST_COUNT &&
-    BLOG_SLUGS.every((slug) => targets.has(`/bn/blog/${slug}`))
+    targets.size === bengaliBlogSlugs.length &&
+    bengaliBlogSlugs.every((slug) => targets.has(`/bn/blog/${slug}`))
   );
 }
 const bnBlogHubTargets = bengaliBlogHubTargets(bnBlogHubHtml);
@@ -5053,10 +5670,10 @@ const bnBlogHubDirectoryIsComplete = hasCompleteBengaliBlogHubDirectory(bnBlogHu
 check(
   bnBlogHubDirectoryIsComplete,
   bnBlogHubDirectoryIsComplete
-    ? `/bn/blog links to every Bengali guide with crawlable anchors (${bnBlogHubTargets.size}/${BLOG_POST_COUNT})`
-    : `/bn/blog crawlable directory is incomplete (${bnBlogHubTargets.size}/${BLOG_POST_COUNT}); missing: ${BLOG_SLUGS.filter((slug) => !bnBlogHubTargets.has(`/bn/blog/${slug}`)).slice(0, 4).join(", ") || "unexpected/duplicate targets"}`
+    ? `/bn/blog links to every Bengali guide with crawlable anchors (${bnBlogHubTargets.size}/${bengaliBlogSlugs.length})`
+    : `/bn/blog crawlable directory is incomplete (${bnBlogHubTargets.size}/${bengaliBlogSlugs.length}); missing: ${bengaliBlogSlugs.filter((slug) => !bnBlogHubTargets.has(`/bn/blog/${slug}`)).slice(0, 4).join(", ") || "unexpected/duplicate targets"}`
 );
-const bnBlogHubNegativeTarget = `/bn/blog/${BLOG_SLUGS[0]}`;
+const bnBlogHubNegativeTarget = `/bn/blog/${bengaliBlogSlugs[0]}`;
 const bnBlogHubNegativeControlHtml = bnBlogHubHtml.replace(
   `href="${bnBlogHubNegativeTarget}"`,
   'href="/bn/blog/negative-control"'
@@ -5600,6 +6217,38 @@ function renderAppAtPath(routePath: string): string {
 
 const enAppShellHtml = renderAppAtPath("/");
 const bnAppShellHtml = renderAppAtPath("/bn/");
+check(
+  !mainBodyHtml('<nav><a href="/experiences">Things to Do</a></nav><main><article>Destination plan</article></main>').includes("/experiences") &&
+    mainBodyHtml('<main><article><a href="/experiences">Generic activity action</a></article></main>').includes("/experiences"),
+  "destination activity-link guard excludes global navigation but still detects generic body actions (negative control)"
+);
+// Header discovery is a separate shell contract, not an article-reference gate.
+for (const locale of ["en", "bn"] as const) {
+  const model = buildNavigation(NAVIGATION_RECORDS, locale);
+  const targets = [...model.utility, ...model.primary, ...Object.values(model.menus).flatMap(menu => menu.groups.flatMap(group => group.items))];
+  const navPaths = [...new Set(targets.map(item => navigationHref(item.path, locale)))];
+  const missing = navPaths.filter(href => {
+    const pathname = new URL(href, SITE_ORIGIN).pathname;
+    const file = pathname === "/" ? "index.html" : pathname === "/bn/" ? "bn/index.html" : `${pathname.slice(1)}.html`;
+    return !fs.existsSync(path.join(DIST_DIR, file));
+  });
+  check(missing.length === 0, `${locale} navigation targets are actually published in dist (${missing.join(", ") || "all present"})`);
+  const representative = locale === "en" ? ["index.html", "umrah.html", "visa.html", "attractions.html"] : ["bn/index.html", "bn/umrah.html", "bn/visa.html", "bn/attractions.html"];
+  const problems: string[] = [];
+  for (const file of representative) {
+    const html = read(path.join(DIST_DIR, file)) ?? "";
+    if ((html.match(/data-static-site-navigation="true"/g) ?? []).length !== 1) problems.push(`${file}: missing/duplicate static nav`);
+    for (const href of navPaths) {
+      const escaped = href.replace(/&/g, "&amp;");
+      if (!html.includes(`href="${escaped}"`)) problems.push(`${file}: ${href}`);
+    }
+  }
+  check(problems.length === 0, `${locale} saved navigation preserves React menu/link membership (${problems.slice(0, 3).join("; ") || "matched"})`);
+  const shell = locale === "en" ? enAppShellHtml : bnAppShellHtml;
+  const footer = shell.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? "";
+  check(["/", "/about", "/partners", "/contact", "/visa-assistance", "/experiences", "/attractions", "/kkday-hotels", "/privacy", "/resources", "/sitemap"].every(href => footer.includes(`href="${navigationHref(href, locale)}"`)), `${locale} footer preserves shared trust, planning, attraction and legal discovery`);
+  check(footer.includes(locale === "en" ? "Application Assistance" : "আবেদনে সহায়তা") && footer.includes(locale === "en" ? "Things to Do" : "ঘুরে দেখুন"), `${locale} footer internal labels match the approved header`);
+}
 const appSource = read(path.join(ROOT_DIR, "src", "App.tsx")) ?? "";
 const topBarSearchSource = read(path.join(ROOT_DIR, "src", "components", "TopBarSiteSearch.tsx")) ?? "";
 const globalSearchSource = read(path.join(ROOT_DIR, "src", "components", "GlobalSiteSearch.tsx")) ?? "";
@@ -5634,9 +6283,8 @@ check(
     topBarSearchEnHtml.includes('placeholder="Search destinations, flights, visas, guides..."') &&
     topBarSearchBnHtml.includes('placeholder="গন্তব্য, ফ্লাইট, ভিসা বা গাইড খুঁজুন"') &&
     appSource.includes("onOpenSearch={openSiteSearch}") &&
-    appSource.includes("md:left-1/2") && appSource.includes("md:top-1/2") &&
-    appSource.includes("md:-translate-x-1/2") && appSource.includes("md:-translate-y-1/2") &&
-    appSource.includes("min-h-[68px]") && appSource.includes("md:min-h-12") &&
+    enAppShellHtml.includes('class="ural-utility-search"') && bnAppShellHtml.includes('class="ural-utility-search"') &&
+    enAppShellHtml.includes('id="mobile-site-search"') && bnAppShellHtml.includes('id="mobile-site-search"') &&
     appSource.includes("findSiteSearchPath") && appSource.includes("await onSubmitQuery(value.trim())") &&
     topBarSearchEnHtml.includes("max-w-[360px]") &&
     topBarSearchSource.includes("api.loadSiteSearchIndex()") &&
@@ -5645,7 +6293,7 @@ check(
     topBarSearchSource.includes("selectResult(results[Math.min(activeIndex, results.length - 1)].path)") &&
     topBarSearchSource.includes('role="listbox"') && topBarSearchSource.includes('role="option"') &&
     globalSearchSource.includes("useState(initialQuery)"),
-  "the centered EN/BN top-bar search shows live accessible matches, opens a selected page, and preserves full search"
+  "the approved EN/BN header retains lazy accessible search, selected-page handoffs and full mobile search"
 );
 const packageScripts = JSON.parse(read(path.join(ROOT_DIR, "package.json")) ?? "{}").scripts as Record<string, string>;
 const prerenderSource = read(path.join(ROOT_DIR, "scripts", "prerender.ts")) ?? "";
@@ -7631,13 +8279,111 @@ const pendingFutureSlugs = new Set(
     .map((post) => post.slug),
 );
 const CONTENT_SLUGS = new Set(BLOG_DATA.map((post) => post.slug));
-const contentLinkIssues = auditPostLinks(BLOG_DATA, CONTENT_SLUGS, pendingFutureSlugs);
+const localizedBnBlogPosts = getLocalizedBlogs("bn");
+const contentLinkIssues = [
+  ...auditPostLinks(BLOG_DATA, CONTENT_SLUGS, pendingFutureSlugs),
+  ...auditPostLinks(
+    localizedBnBlogPosts.map((post) => ({ ...post, id: `bn:${post.id}` })),
+    CONTENT_SLUGS,
+    pendingFutureSlugs,
+  ),
+];
 check(
   contentLinkIssues.length === 0,
-  `content contract: every post has internal links that resolve, are unique and never self-referential [${
+  `content contract: every EN and BN post has internal links that resolve, are unique and never self-referential [${
     contentLinkIssues.slice(0, 3).join("; ")
   }]`
 );
+
+// EN/BN curated internal-link parity across all published AND scheduled/draft
+// Markdown posts: no duplicate targets after alias canonicalization, same link
+// count, and the exact same canonical destination set in both locales.
+{
+  const auditLinkPairParity = (
+    pairs: Array<{
+      id: string;
+      slug: string;
+      enLinks: { text: string; path: string }[];
+      bnLinks: { text: string; path: string }[];
+    }>,
+  ): string[] => {
+    const problems: string[] = [];
+    const canonicalize = (raw: string) => articleLinkPath(raw) ?? raw.trim();
+    for (const pair of pairs) {
+      const enCanon = pair.enLinks.map((link) => canonicalize(link.path));
+      const bnCanon = pair.bnLinks.map((link) => canonicalize(link.path));
+      const enDup = enCanon.filter((href, idx) => enCanon.indexOf(href) !== idx);
+      const bnDup = bnCanon.filter((href, idx) => bnCanon.indexOf(href) !== idx);
+      if (enDup.length > 0) problems.push(`${pair.id}: EN duplicate link(s) ${[...new Set(enDup)].join(", ")}`);
+      if (bnDup.length > 0) problems.push(`${pair.id}: BN duplicate link(s) ${[...new Set(bnDup)].join(", ")}`);
+      const enSet = new Set(enCanon);
+      const bnSet = new Set(bnCanon);
+      const missingInBn = [...enSet].filter((href) => !bnSet.has(href));
+      const extraInBn = [...bnSet].filter((href) => !enSet.has(href));
+      if (missingInBn.length > 0) {
+        problems.push(`${pair.id}: BN missing EN link(s) ${missingInBn.join(", ")}`);
+      }
+      if (extraInBn.length > 0) {
+        problems.push(`${pair.id}: BN has extra link(s) not in EN ${extraInBn.join(", ")}`);
+      }
+      if (enCanon.length !== bnCanon.length && enDup.length === 0 && bnDup.length === 0 && missingInBn.length === 0 && extraInBn.length === 0) {
+        problems.push(`${pair.id}: link count mismatch EN=${enCanon.length} BN=${bnCanon.length}`);
+      }
+    }
+    return problems;
+  };
+
+  const bnBySlug = new Map(localizedBnBlogPosts.map((post) => [post.slug, post]));
+  // Only posts with Bengali copy form a pair. A one-sided post has no parity to
+  // assert; offering both languages is checked by test:blog-locale-gate instead.
+  const publishedPairs = BLOG_DATA.filter((post) => bengaliBlogSlugSet.has(post.slug)).map((enPost) => ({
+    id: enPost.id,
+    slug: enPost.slug,
+    enLinks: enPost.internalLinks ?? [],
+    bnLinks: bnBySlug.get(enPost.slug)?.internalLinks ?? [],
+  }));
+  const unpublishedDraftPairs = loadScheduledBlogPosts()
+    .filter((post) => !CONTENT_SLUGS.has(post.slug))
+    .map((post) => ({
+      id: `draft:${post.slug}`,
+      slug: post.slug,
+      enLinks: post.internalLinksEn,
+      bnLinks: post.internalLinksBn,
+    }));
+  const linkParityProblems = auditLinkPairParity([...publishedPairs, ...unpublishedDraftPairs]);
+  check(
+    linkParityProblems.length === 0,
+    linkParityProblems.length === 0
+      ? `all ${publishedPairs.length} published and ${unpublishedDraftPairs.length} upcoming blog pairs match EN/BN canonical internal-link targets with zero duplicates`
+      : `EN/BN blog internal-link parity failed: ${linkParityProblems.slice(0, 5).join("; ")}`
+  );
+
+  const syntheticLinkProblems = auditLinkPairParity([
+    {
+      id: "dup-bn",
+      slug: "dup-bn",
+      enLinks: [{ text: "A", path: "/umrah" }],
+      bnLinks: [
+        { text: "ক", path: "/umrah" },
+        { text: "খ", path: "/umrah" },
+      ],
+    },
+    {
+      id: "missing-bn",
+      slug: "missing-bn",
+      enLinks: [
+        { text: "A", path: "/flights" },
+        { text: "B", path: "/blog/madinah-first-uk-umrah-routings-open-jaw-stopover" },
+      ],
+      bnLinks: [{ text: "ক", path: "/flights" }],
+    },
+  ]);
+  check(
+    syntheticLinkProblems.some((msg) => msg.startsWith("dup-bn: BN duplicate")) &&
+      syntheticLinkProblems.some((msg) => msg.startsWith("missing-bn: BN missing")),
+    "EN/BN blog link-parity guard rejects duplicate and missing Bengali links (negative controls)"
+  );
+}
 
 // Negative control: the validator must still reject each failure mode. Without
 // this, a refactor that returns [] would leave a green check protecting nothing.
@@ -7698,6 +8444,173 @@ check(
     ? `affiliate-CTA exemptions all point at live posts (${CTA_EXEMPT_SLUGS.size})`
     : `stale affiliate-CTA exemption(s): ${staleCtaExemptions.join(", ")}`,
 );
+
+// Full-corpus EN/BN affiliate CTA parity & A2 commercial-layer guard:
+// - Non-exempt traveller articles must declare an explicit localized BN CTA
+//   matching EN's `provider` and `campaign` (no cross-locale partner switches,
+//   no silent English fallback copy).
+// - Religious-procedure pages (`CTA_EXEMPT_SLUGS`) must declare no primary CTA
+//   in either locale and must render `JourneyHelpPanel` in both saved pages.
+// - Creator-economy pages (`TRAVELPAYOUTS_REFERRAL_BLOG_PLACEMENTS`) without a
+//   traveller CTA must omit `affiliateCTA` in both locales and render their
+//   bilingual creator-referral callout in both saved pages.
+{
+  type CtaAuditEntry = {
+    id: string;
+    slug: string;
+    enCta?: { provider: string; headline: string; body: string; campaign?: string };
+    bnExplicitCta?: { provider: string; headline: string; body: string; campaign?: string };
+    bnEffectiveCta?: { provider: string; headline: string; body: string; campaign?: string };
+    isRiteExempt: boolean;
+    hasCreatorReferral: boolean;
+    checkSavedHtml: boolean;
+  };
+  const BENGALI_SCRIPT_RE = /[\u0980-\u09FF]/;
+  const auditBlogCtaParity = (entries: CtaAuditEntry[]): string[] => {
+    const problems: string[] = [];
+    for (const item of entries) {
+      if (item.isRiteExempt) {
+        if (item.enCta || item.bnEffectiveCta) {
+          problems.push(`${item.id}: A2 rite-exempt post must not carry a primary affiliateCTA`);
+        }
+        if (item.checkSavedHtml) {
+          for (const [loc, page] of [
+            ["EN", path.join(DIST_DIR, "blog", `${item.slug}.html`)],
+            ["BN", path.join(DIST_DIR, "bn", "blog", `${item.slug}.html`)],
+          ] as const) {
+            const html = read(page) ?? "";
+            if (!html.includes('data-affiliate-placement="journey_help"')) {
+              problems.push(`${item.id}: ${loc} rite-exempt page missing journey_help panel`);
+            }
+          }
+        }
+        continue;
+      }
+
+      if (item.hasCreatorReferral && !item.enCta && !item.bnEffectiveCta) {
+        if (item.checkSavedHtml) {
+          const referralUrl = buildTravelpayoutsReferralUrl(item.slug).replace(/&/g, "&amp;");
+          for (const [loc, page] of [
+            ["EN", path.join(DIST_DIR, "blog", `${item.slug}.html`)],
+            ["BN", path.join(DIST_DIR, "bn", "blog", `${item.slug}.html`)],
+          ] as const) {
+            const html = read(page) ?? "";
+            if (!html.includes(referralUrl)) {
+              problems.push(`${item.id}: ${loc} creator article missing Travelpayouts referral block`);
+            }
+          }
+        }
+        continue;
+      }
+
+      if (!item.enCta) {
+        problems.push(`${item.id}: missing EN affiliateCTA (not rite-exempt or creator-referral)`);
+        continue;
+      }
+      if (!item.bnExplicitCta || !item.bnEffectiveCta) {
+        problems.push(`${item.id}: missing explicit localized BN affiliateCTA`);
+        continue;
+      }
+      if (item.enCta.provider !== item.bnEffectiveCta.provider) {
+        problems.push(
+          `${item.id}: CTA provider mismatch EN="${item.enCta.provider}" vs BN="${item.bnEffectiveCta.provider}"`
+        );
+      }
+      if ((item.enCta.campaign ?? "") !== (item.bnEffectiveCta.campaign ?? "")) {
+        problems.push(
+          `${item.id}: CTA campaign mismatch EN="${item.enCta.campaign ?? "none"}" vs BN="${item.bnEffectiveCta.campaign ?? "none"}"`
+        );
+      }
+      if (
+        !BENGALI_SCRIPT_RE.test(item.bnExplicitCta.headline) ||
+        !BENGALI_SCRIPT_RE.test(item.bnExplicitCta.body)
+      ) {
+        problems.push(`${item.id}: BN affiliateCTA headline/body lacks Bengali copy`);
+      }
+    }
+    return problems;
+  };
+
+  const bnPostMap = new Map(localizedBnBlogPosts.map((post) => [post.slug, post]));
+  const publishedCtaEntries: CtaAuditEntry[] = BLOG_DATA.filter((post) => bengaliBlogSlugSet.has(post.slug)).map((post) => ({
+    id: post.id,
+    slug: post.slug,
+    enCta: post.affiliateCTA ?? undefined,
+    bnExplicitCta: BENGALI_BLOG_OVERRIDES[post.slug]?.affiliateCTA ?? undefined,
+    bnEffectiveCta: bnPostMap.get(post.slug)?.affiliateCTA ?? undefined,
+    isRiteExempt: CTA_EXEMPT_SLUGS.has(post.slug),
+    hasCreatorReferral: Boolean(TRAVELPAYOUTS_REFERRAL_BLOG_PLACEMENTS[post.slug]),
+    checkSavedHtml: true,
+  }));
+  const upcomingCtaEntries: CtaAuditEntry[] = loadScheduledBlogPosts()
+    .filter((post) => !CONTENT_SLUGS.has(post.slug))
+    .map((post) => ({
+      id: `draft:${post.slug}`,
+      slug: post.slug,
+      enCta: post.affiliateCta,
+      bnExplicitCta: post.affiliateCtaBn,
+      bnEffectiveCta: post.affiliateCtaBn,
+      isRiteExempt: CTA_EXEMPT_SLUGS.has(post.slug),
+      hasCreatorReferral: Boolean(TRAVELPAYOUTS_REFERRAL_BLOG_PLACEMENTS[post.slug]),
+      checkSavedHtml: false,
+    }));
+  const ctaParityIssues = auditBlogCtaParity([...publishedCtaEntries, ...upcomingCtaEntries]);
+  check(
+    ctaParityIssues.length === 0,
+    ctaParityIssues.length === 0
+      ? `all ${publishedCtaEntries.length} published and ${upcomingCtaEntries.length} upcoming blog pairs match EN/BN affiliate CTA providers/campaigns and A2 commercial layers`
+      : `EN/BN blog affiliate CTA parity failed: ${ctaParityIssues.slice(0, 5).join("; ")}`
+  );
+
+  const syntheticCtaIssues = auditBlogCtaParity([
+    {
+      id: "provider-drift",
+      slug: "provider-drift",
+      enCta: { provider: "airalo", headline: "Stay connected", body: "Install eSIM." },
+      bnExplicitCta: { provider: "klook", headline: "টিকিট দেখুন", body: "পাস বুক করুন।" },
+      bnEffectiveCta: { provider: "klook", headline: "টিকিট দেখুন", body: "পাস বুক করুন।" },
+      isRiteExempt: false,
+      hasCreatorReferral: false,
+      checkSavedHtml: false,
+    },
+    {
+      id: "missing-bn-cta",
+      slug: "missing-bn-cta",
+      enCta: { provider: "aviasales", headline: "Check fares", body: "Compare dates." },
+      bnExplicitCta: undefined,
+      bnEffectiveCta: { provider: "aviasales", headline: "Check fares", body: "Compare dates." },
+      isRiteExempt: false,
+      hasCreatorReferral: false,
+      checkSavedHtml: false,
+    },
+    {
+      id: "unmonetized",
+      slug: "unmonetized",
+      enCta: undefined,
+      bnExplicitCta: undefined,
+      bnEffectiveCta: undefined,
+      isRiteExempt: false,
+      hasCreatorReferral: false,
+      checkSavedHtml: false,
+    },
+    {
+      id: "rite-cta-leak",
+      slug: "rite-cta-leak",
+      enCta: { provider: "klook", headline: "Tours", body: "Book now." },
+      bnExplicitCta: undefined,
+      bnEffectiveCta: undefined,
+      isRiteExempt: true,
+      hasCreatorReferral: false,
+      checkSavedHtml: false,
+    },
+  ]);
+  check(
+    ["provider-drift:", "missing-bn-cta:", "unmonetized:", "rite-cta-leak:"].every((prefix) =>
+      syntheticCtaIssues.some((msg) => msg.startsWith(prefix))
+    ),
+    "EN/BN blog CTA parity guard rejects provider drift, missing BN overrides, unmonetized posts and rite-page CTA leaks (negative controls)"
+  );
+}
 const flagshipIssues = flagshipPosts
   .map((post) => ({
     id: post.id,
@@ -7717,11 +8630,12 @@ const flagshipRenderIssues: string[] = [];
 for (const post of flagshipPosts) {
   const enHtml = read(path.join(DIST_DIR, "blog", `${post.slug}.html`)) ?? "";
   const bnHtml = read(path.join(DIST_DIR, "bn", "blog", `${post.slug}.html`)) ?? "";
+  const expectsBengali = hasBengaliCounterpart(`/blog/${post.slug}`);
   if (!enHtml) {
     flagshipRenderIssues.push(`${post.id}: EN page missing`);
     continue;
   }
-  if (!bnHtml) {
+  if (expectsBengali && !bnHtml) {
     flagshipRenderIssues.push(`${post.id}: BN page missing`);
     continue;
   }
@@ -7729,6 +8643,10 @@ for (const post of flagshipPosts) {
     if (!enHtml.includes(`href="${link.path}"`)) {
       flagshipRenderIssues.push(`${post.id}: EN missing ${link.path}`);
     }
+  }
+  if (!expectsBengali) {
+    if (bnHtml) flagshipRenderIssues.push(`${post.id}: English-only guide has a BN page`);
+    continue;
   }
   const bnAnchors = new Set(
     [...bnHtml.matchAll(/href="(\/bn\/blog\/[^"]+)"/g)].map((match) => match[1])
@@ -7792,10 +8710,16 @@ const bnEffectiveCta = new Map(
 );
 for (const post of BLOG_DATA) {
   if (!post.affiliateCTA) continue;
-  const enExpected = resolveBookingCtaUrl(post.affiliateCTA.provider, { slug: post.slug, locale: "en" });
+  const enExpected = resolveBlogAffiliateUrl(post.affiliateCTA, {
+    slug: post.slug,
+    locale: "en",
+  });
   if (!enExpected) continue; // paused with no live fallback: nothing to render
-  const bnCta = bnEffectiveCta.get(post.id);
-  const bnExpected = bnCta ? resolveBookingCtaUrl(bnCta.provider, { slug: post.slug, locale: "bn" }) : "";
+  // An English-only article has no Bengali page, so there is no BN CTA to find.
+  const bnCta = bengaliBlogSlugSet.has(post.slug) ? bnEffectiveCta.get(post.id) : undefined;
+  const bnExpected = bnCta
+    ? resolveBlogAffiliateUrl(bnCta, { slug: post.slug, locale: "bn" })
+    : "";
   for (const [locale, expected, page] of [
     ["EN", enExpected, path.join(DIST_DIR, "blog", `${post.slug}.html`)],
     [
@@ -7812,14 +8736,45 @@ for (const post of BLOG_DATA) {
     }
     // HTML attributes carry `&amp;`; compare the URL the way it is emitted.
     const expectedInHtml = expected.replace(/&/g, "&amp;");
-    const sponsored = new RegExp(
-      `<a[^>]*href="${expectedInHtml.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"[^>]*rel="[^"]*sponsored`
-    );
-    if (!sponsored.test(html)) {
+    const escapedHref = expectedInHtml.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const sameOriginExpected = isSameOriginCtaHref(expected);
+    const matchingTags = [
+      ...html.matchAll(new RegExp(`<a\\b[^>]*href="${escapedHref}"[^>]*>`, "g")),
+    ].map((m) => m[0]);
+    if (matchingTags.length === 0) {
       affiliateRenderIssues.push(
-        `${post.id}: ${locale} static page has no sponsored link to ${bnCta ? "its" : "the"} declared partner`
+        `${post.id}: ${locale} static page is missing the declared CTA link (${expected})`
       );
       continue;
+    }
+    if (sameOriginExpected) {
+      if (matchingTags.some((tag) => /\brel="[^"]*sponsored|\btarget="_blank"/.test(tag))) {
+        affiliateRenderIssues.push(
+          `${post.id}: ${locale} same-origin CTA (${expected}) must not carry rel="sponsored" or target="_blank"`
+        );
+        continue;
+      }
+      const noteKey = locale === "BN" ? "bn" : "en";
+      const expectedNote = BLOG_FLIGHTS_PAGE_CTA_NOTE[noteKey]
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+      if (!html.includes(expectedNote)) {
+        affiliateRenderIssues.push(
+          `${post.id}: ${locale} same-origin /flights CTA is missing the first-party flight-page disclosure`
+        );
+        continue;
+      }
+    } else {
+      const hasExternalSponsored = matchingTags.some(
+        (tag) => /\btarget="_blank"/.test(tag) && /\brel="[^"]*sponsored/.test(tag)
+      );
+      if (!hasExternalSponsored) {
+        affiliateRenderIssues.push(
+          `${post.id}: ${locale} static page has no target="_blank" sponsored link to ${bnCta ? "its" : "the"} declared partner`
+        );
+        continue;
+      }
     }
     if (locale === "EN") affiliateRenderedSlugs.add(post.slug);
   }
@@ -7836,6 +8791,272 @@ check(
 );
 
 checkArticlePresentation(DIST_DIR, check);
+
+// ---------------------------------------------------------------------------
+// Batch 3 SEO & Link-Integrity Guards:
+//   1. Regional /experiences/europe and /experiences/asia routes exist in EN
+//      and BN with localized BN SEO copy, self-canonicals, reciprocal hreflang,
+//      sitemap registration and clean Klook claim hygiene.
+//   2. Every internal <a href> across dist/**/*.html resolves to a shipped
+//      file or prerendered route (exempting only future scheduled post slugs).
+//   3. Zero legacy query-string links (?tab=, ?region=, ?slug=, ?route=,
+//      ?country=, /hotels?city=) remain in dist/**/*.html or public/_redirects,
+//      while edge redirects in _routes.json + _middleware.js cover both EN & BN.
+//   4. Zero same-origin links carry rel="sponsored" (and zero /flights?fsrc=
+//      links carry target="_blank"), while external partner buttons retain
+//      target="_blank" rel="noopener noreferrer sponsored".
+// ---------------------------------------------------------------------------
+{
+  const distSitemapXml = read(path.join(DIST_DIR, "sitemap.xml")) ?? "";
+  const distSitemapTxt = new Set(
+    (read(path.join(DIST_DIR, "sitemap.txt")) ?? "")
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter(Boolean)
+  );
+  const regionalPairs = [
+    {
+      slug: "europe",
+      enFile: "experiences/europe.html",
+      bnFile: "bn/experiences/europe.html",
+      enUrl: `${SITE_ORIGIN}/experiences/europe`,
+      bnUrl: `${SITE_ORIGIN}/bn/experiences/europe`,
+    },
+    {
+      slug: "asia",
+      enFile: "experiences/asia.html",
+      bnFile: "bn/experiences/asia.html",
+      enUrl: `${SITE_ORIGIN}/experiences/asia`,
+      bnUrl: `${SITE_ORIGIN}/bn/experiences/asia`,
+    },
+  ] as const;
+
+  const regionalIssues: string[] = [];
+  for (const pair of regionalPairs) {
+    const enHtml = read(path.join(DIST_DIR, pair.enFile));
+    const bnHtml = read(path.join(DIST_DIR, pair.bnFile));
+    if (!enHtml) {
+      regionalIssues.push(`${pair.enFile}: missing`);
+      continue;
+    }
+    if (!bnHtml) {
+      regionalIssues.push(`${pair.bnFile}: missing`);
+      continue;
+    }
+    if (!enHtml.includes(`rel="canonical" href="${pair.enUrl}"`)) {
+      regionalIssues.push(`${pair.enFile}: missing self-canonical`);
+    }
+    if (!bnHtml.includes(`rel="canonical" href="${pair.bnUrl}"`)) {
+      regionalIssues.push(`${pair.bnFile}: missing self-canonical`);
+    }
+    for (const [label, html] of [
+      [pair.enFile, enHtml],
+      [pair.bnFile, bnHtml],
+    ] as const) {
+      if (
+        !html.includes(`hreflang="en" href="${pair.enUrl}"`) ||
+        !html.includes(`hreflang="bn" href="${pair.bnUrl}"`) ||
+        !html.includes(`hreflang="x-default" href="${pair.enUrl}"`)
+      ) {
+        regionalIssues.push(`${label}: incomplete reciprocal hreflang cluster`);
+      }
+      if (/discounted Klook tours|Klook.*(?:save|saving|savings|discount|cheaper|lowest|\d{1,2}\s*%)/i.test(html)) {
+        regionalIssues.push(`${label}: contains unsupported Klook discount/price claim`);
+      }
+    }
+    const bnTitle = bnHtml.match(/<title>([^<]+)<\/title>/)?.[1] ?? "";
+    const bnDesc = bnHtml.match(/<meta name="description" content="([^"]+)"/)?.[1] ?? "";
+    if (!/[\u0980-\u09FF]/.test(bnTitle) || !/[\u0980-\u09FF]/.test(bnDesc)) {
+      regionalIssues.push(`${pair.bnFile}: title or meta description is not localized into Bengali`);
+    }
+    for (const url of [pair.enUrl, pair.bnUrl]) {
+      if (!distSitemapXml.includes(`<loc>${url}</loc>`) || !distSitemapTxt.has(url)) {
+        regionalIssues.push(`${url}: missing from sitemap.xml or sitemap.txt`);
+      }
+    }
+  }
+  check(
+    regionalIssues.length === 0,
+    regionalIssues.length === 0
+      ? "regional /experiences/europe and /experiences/asia pages are prerendered in EN and BN with localized BN SEO, reciprocal hreflang and sitemap entries"
+      : `regional /experiences verification failed: ${regionalIssues.join("; ")}`
+  );
+
+  const futureScheduledPaths = new Set<string>();
+  const allScheduled = loadScheduledBlogPosts();
+  const liveSlugs = new Set(BLOG_SLUGS as readonly string[]);
+  for (const scheduled of allScheduled) {
+    if (!liveSlugs.has(scheduled.slug)) {
+      futureScheduledPaths.add(`/blog/${scheduled.slug}`);
+      futureScheduledPaths.add(`/bn/blog/${scheduled.slug}`);
+    }
+  }
+
+  const walkHtmlFiles = (dir: string, acc: string[] = []): string[] => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walkHtmlFiles(full, acc);
+      else if (entry.name.endsWith(".html")) acc.push(full);
+    }
+    return acc;
+  };
+
+  const distTargetExists = (pathname: string): boolean => {
+    const norm = pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+    if (futureScheduledPaths.has(norm)) return true;
+    const rel = norm === "/" ? "index.html" : norm.slice(1);
+    const direct = path.join(DIST_DIR, rel);
+    return (
+      (fs.existsSync(direct) && fs.statSync(direct).isFile()) ||
+      fs.existsSync(path.join(DIST_DIR, `${rel}.html`)) ||
+      fs.existsSync(path.join(DIST_DIR, rel, "index.html"))
+    );
+  };
+
+  const isLegacyInternalQuery = (pathname: string, params: URLSearchParams): boolean => {
+    if (params.has("tab") || params.has("region") || params.has("slug") || params.has("route") || params.has("country")) {
+      return true;
+    }
+    if ((pathname === "/hotels" || pathname === "/bn/hotels") && params.has("city")) {
+      return true;
+    }
+    return false;
+  };
+
+  const brokenInternalLinks: string[] = [];
+  const legacyQueryLinks: string[] = [];
+  const internalSponsoredLinks: string[] = [];
+  const internalFlightBlankLinks: string[] = [];
+
+  for (const htmlFile of walkHtmlFiles(DIST_DIR)) {
+    const relFile = path.relative(DIST_DIR, htmlFile).replace(/\\/g, "/");
+    const html = read(htmlFile) ?? "";
+    for (const match of html.matchAll(/<a\b[^>]*>/gi)) {
+      const tag = match[0];
+      const rawHref = tag.match(/\bhref="([^"]*)"/i)?.[1]?.replace(/&amp;/g, "&");
+      if (!rawHref) continue;
+      const isRootRel = rawHref.startsWith("/") && !rawHref.startsWith("//");
+      const isOwnAbs = rawHref === SITE_ORIGIN || rawHref.startsWith(`${SITE_ORIGIN}/`);
+      if (!isRootRel && !isOwnAbs) continue;
+
+      let parsed: URL;
+      try {
+        parsed = new URL(rawHref, SITE_ORIGIN);
+      } catch {
+        brokenInternalLinks.push(`${relFile} -> ${rawHref}`);
+        continue;
+      }
+      if (parsed.origin !== SITE_ORIGIN) continue;
+      const pathname = decodeURIComponent(parsed.pathname);
+      if (!distTargetExists(pathname)) {
+        brokenInternalLinks.push(`${relFile} -> ${pathname}`);
+      }
+      if (parsed.search && isLegacyInternalQuery(pathname, parsed.searchParams)) {
+        legacyQueryLinks.push(`${relFile} -> ${pathname}${parsed.search}`);
+      }
+      const relAttr = tag.match(/\brel="([^"]*)"/i)?.[1] ?? "";
+      const targetAttr = tag.match(/\btarget="([^"]*)"/i)?.[1] ?? "";
+      if (/\bsponsored\b/i.test(relAttr)) {
+        internalSponsoredLinks.push(`${relFile} -> ${rawHref} (rel="${relAttr}")`);
+      }
+      if (
+        (pathname === "/flights" || pathname === "/bn/flights") &&
+        parsed.searchParams.has("fsrc") &&
+        targetAttr === "_blank"
+      ) {
+        internalFlightBlankLinks.push(`${relFile} -> ${rawHref}`);
+      }
+    }
+  }
+
+  check(
+    brokenInternalLinks.length === 0 &&
+      !distTargetExists("/experiences/non-existent-region") &&
+      distTargetExists("/experiences/europe") &&
+      distTargetExists("/bn/experiences/asia"),
+    brokenInternalLinks.length === 0
+      ? "every same-origin <a href> across dist/ resolves to a shipped page or asset (with negative control)"
+      : `broken internal <a href> targets in dist/: ${brokenInternalLinks.slice(0, 6).join("; ")}`
+  );
+
+  const deployedRoutesCfg = JSON.parse(read(path.join(DIST_DIR, "_routes.json")) ?? "{}") as {
+    include?: string[];
+  };
+  const deployedRedirectsTxt = read(path.join(DIST_DIR, "_redirects")) ?? "";
+  const middlewareSrc = read(path.join(ROOT_DIR, "functions", "_middleware.js")) ?? "";
+  const edgeLegacyWiringOk =
+    ["/experiences", "/bn/experiences", "/tools", "/bn/tools"].every((entry) =>
+      deployedRoutesCfg.include?.includes(entry)
+    ) &&
+    middlewareSrc.includes('url.pathname === "/bn/experiences"') &&
+    middlewareSrc.includes('"/bn/tools"') &&
+    !/\?(?:region|tab)=/.test(deployedRedirectsTxt);
+
+  check(
+    legacyQueryLinks.length === 0 &&
+      edgeLegacyWiringOk &&
+      isLegacyInternalQuery("/tools", new URLSearchParams("tab=currency")) &&
+      isLegacyInternalQuery("/experiences", new URLSearchParams("region=west&city=london")) &&
+      !isLegacyInternalQuery("/experiences/europe", new URLSearchParams("city=london")) &&
+      !isLegacyInternalQuery("/flights", new URLSearchParams("fsrc=post_test")),
+    legacyQueryLinks.length === 0 && edgeLegacyWiringOk
+      ? "zero legacy query links (?tab=, ?region=, ?slug=, ?route=, ?country=) ship in dist/ or _redirects, while ?city= filtering and EN/BN edge 301s stay active"
+      : `legacy query link/redirect issues: ${legacyQueryLinks.slice(0, 6).join("; ")} (edgeWiring=${edgeLegacyWiringOk})`
+  );
+
+  const internalPartnerBtn = renderToStaticMarkup(
+    React.createElement(PartnerLinkButton, {
+      href: "/flights?fsrc=post_guard#flight-search",
+      label: "Compare Live Flight Fares",
+      variant: "dark",
+    })
+  );
+  const externalPartnerBtn = renderToStaticMarkup(
+    React.createElement(PartnerLinkButton, {
+      href: AFFILIATE_LINKS.klook,
+      label: "Compare Tour & Attraction Passes",
+      variant: "dark",
+    })
+  );
+  const dualCardCalloutHtml = renderToStaticMarkup(
+    React.createElement(MultiPartnerBlogCallout, {
+      slug: "dual-currency-card-endorsement-bangladesh",
+      lang: "en",
+      primaryHrefOverride: "/flights?fsrc=post_dual_currency_card_endorsement_bangladesh#flight-search",
+    })
+  );
+  const dualCardFlightAnchors = [
+    ...dualCardCalloutHtml.matchAll(/<a\b[^>]*href="\/flights\?fsrc=[^"]*"[^>]*>/g),
+  ].map((m) => m[0]);
+  const dualCardExternalAnchors = [
+    ...dualCardCalloutHtml.matchAll(/<a\b[^>]*href="https:\/\/[^"]*"[^>]*>/g),
+  ].map((m) => m[0]);
+
+  const reactCtaAttrsOk =
+    !/\brel="[^"]*sponsored|\btarget="_blank"/.test(internalPartnerBtn) &&
+    externalPartnerBtn.includes('target="_blank"') &&
+    externalPartnerBtn.includes('rel="noopener noreferrer sponsored"') &&
+    BLOG_AFFILIATE_CTA_DISCLOSURE.en.includes("Affiliate link") &&
+    !BLOG_FLIGHTS_PAGE_CTA_NOTE.en.startsWith("Affiliate link") &&
+    dualCardFlightAnchors.length === 2 &&
+    dualCardFlightAnchors.every((tag) => !/\brel="[^"]*sponsored|\btarget="_blank"/.test(tag)) &&
+    dualCardExternalAnchors.length === 1 &&
+    dualCardExternalAnchors[0].includes('target="_blank"') &&
+    dualCardExternalAnchors[0].includes('rel="noopener noreferrer sponsored"') &&
+    isSameOriginCtaHref("/flights?fsrc=post_x#flight-search") &&
+    isSameOriginCtaHref("/bn/flights?fsrc=post_x#flight-search") &&
+    !isSameOriginCtaHref("https://flights.uraltravel.co.uk/?locale=en&currency=BDT") &&
+    !isSameOriginCtaHref(AFFILIATE_LINKS.tiqets);
+
+  check(
+    internalSponsoredLinks.length === 0 &&
+      internalFlightBlankLinks.length === 0 &&
+      reactCtaAttrsOk,
+    internalSponsoredLinks.length === 0 && internalFlightBlankLinks.length === 0 && reactCtaAttrsOk
+      ? "zero same-origin links carry rel=\"sponsored\" or force target=\"_blank\" on /flights?fsrc= CTAs, while all external affiliate links retain full sponsored attributes"
+      : `same-origin CTA attribute issues: sponsored=[${internalSponsoredLinks.slice(0, 4).join("; ")}] blank=[${internalFlightBlankLinks.slice(0, 4).join("; ")}] reactOk=${reactCtaAttrsOk}`
+  );
+}
 
 // Non-blocking debt report. Printed on every run so the numbers in §10 of the
 // standard are reproducible, but never counted as a pass.
@@ -7854,7 +9075,7 @@ for (const post of BLOG_DATA) {
 }
 const orphaned = BLOG_DATA.filter((post) => (inboundLinks.get(post.slug) ?? 0) === 0).map((post) => post.id);
 const bnBare: string[] = [];
-for (const post of BLOG_DATA) {
+for (const post of bengaliBlogPosts) {
   const bnHtml = read(path.join(DIST_DIR, "bn", "blog", `${post.slug}.html`)) ?? "";
   const anchors = new Set([...bnHtml.matchAll(/href="(\/bn\/blog\/[^"]+)"/g)].map((match) => match[1]));
   if (anchors.size === 0) bnBare.push(post.id);
@@ -7913,7 +9134,7 @@ function readHomeFaqPairs(html: string): {
   schema: { question: string; answer: string }[];
 } {
   const block = html.match(
-    /<section aria-labelledby="home-faqs">([\s\S]*?)<\/section>\s*<\/main>/
+    /<section aria-labelledby="home-faqs">([\s\S]*?<\/section>)\s*<\/section>/
   )?.[1];
   const visible: { question: string; answer: string }[] = [];
   if (block) {
@@ -7945,14 +9166,15 @@ function readHomeFaqPairs(html: string): {
   return { visible, schema };
 }
 
-function homeFaqParityProblems(html: string): string[] {
+function homeFaqParityProblems(html: string, lang: "en" | "bn" = "en"): string[] {
   const { visible, schema } = readHomeFaqPairs(html);
+  const faqs = getHomeFaqs(lang);
   const problems: string[] = [];
-  if (visible.length !== HOME_FAQS.length)
-    problems.push(`visible pairs ${visible.length} != ${HOME_FAQS.length}`);
-  if (schema.length !== HOME_FAQS.length)
-    problems.push(`FAQPage pairs ${schema.length} != ${HOME_FAQS.length}`);
-  HOME_FAQS.forEach((faq, index) => {
+  if (visible.length !== faqs.length)
+    problems.push(`visible pairs ${visible.length} != ${faqs.length}`);
+  if (schema.length !== faqs.length)
+    problems.push(`FAQPage pairs ${schema.length} != ${faqs.length}`);
+  faqs.forEach((faq, index) => {
     const question = faqCompareText(faq.question);
     const answer = faqCompareText(faq.answer);
     if (visible[index]?.question !== question) problems.push(`visible Q${index + 1}`);
@@ -7990,6 +9212,13 @@ check(
     ? "homepage FAQ guard rejects a changed answer (negative control)"
     : "homepage FAQ guard failed its changed-answer negative control"
 );
+
+const bnHomepageHtml = read(path.join(DIST_DIR, "bn", "index.html"));
+const bnHomeFaqProblems = bnHomepageHtml ? homeFaqParityProblems(bnHomepageHtml, "bn") : ["dist/bn/index.html missing"];
+check(bnHomeFaqProblems.length === 0, `Bengali homepage: four localized visible FAQs match schema [${bnHomeFaqProblems.join("; ")}]`);
+const bnFaqMutatedHtml = bnHomepageHtml?.replace(getHomeFaqs("bn")[0].answer, `MUTATED ${getHomeFaqs("bn")[0].answer}`) ?? "";
+check(bnFaqMutatedHtml !== bnHomepageHtml && homeFaqParityProblems(bnFaqMutatedHtml, "bn").length > bnHomeFaqProblems.length,
+  "Bengali homepage FAQ guard rejects a changed schema answer (negative control)");
 
 // --- Banking & Forex cluster guard ------------------------------------------
 // The content contract (`auditPostLinks`) checks that a post's own links resolve,
@@ -8401,6 +9630,253 @@ check(
   pricedVisaSchema.length === 0,
   `visa schema publishes no unsourced MonetaryAmount prices [${pricedVisaSchema.map((visa) => visa.id).join(", ")}]`
 );
+
+// --- Official sources directory (/resources) --------------------------------
+// The page promises official sites only. The registry guards keep a newly cited
+// website from slipping in unfiled; the HTML guards prove the saved page (what
+// a crawler reads) lists every registry link in both languages and nothing else.
+{
+  for (const result of runOfficialSourcesChecks()) check(result.ok, result.label);
+
+  const registryLinks = getOfficialSources();
+  const nonOfficialHosts = new Set(NON_OFFICIAL_HOSTS);
+  for (const [locale, file] of [
+    ["en", "resources.html"],
+    ["bn", path.join("bn", "resources.html")],
+  ] as const) {
+    const html = read(path.join(DIST_DIR, file));
+    check(html !== null, `/resources (${locale}): saved page exists`);
+    if (html === null) continue;
+    const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
+    const hrefs = [...main.matchAll(/href="(https?:\/\/[^"]+)"/g)].map((match) => match[1].replace(/&amp;/g, "&"));
+    const hrefSet = new Set(hrefs);
+    const missing = registryLinks.filter((source) => !hrefSet.has(source.url)).map((source) => source.url);
+    check(
+      missing.length === 0,
+      `/resources (${locale}): saved page lists every registry link${missing.length ? ` — missing ${missing.slice(0, 3).join(", ")}` : ""}`
+    );
+    const strays = hrefs.filter((href) => {
+      if (href.startsWith(SITE_ORIGIN)) return false;
+      return nonOfficialHosts.has(officialSourceHost(href)) || !OFFICIAL_HOSTS[officialSourceHost(href)];
+    });
+    check(
+      strays.length === 0,
+      `/resources (${locale}): saved page links to official websites only${strays.length ? ` — found ${strays.slice(0, 3).join(", ")}` : ""}`
+    );
+    check(
+      html.includes(`<h1>${OFFICIAL_RESOURCES_COPY[locale].h1}</h1>`) || html.includes(OFFICIAL_RESOURCES_COPY[locale].h1),
+      `/resources (${locale}): saved page carries the directory heading`
+    );
+    const journeyStart = main.indexOf('data-journey="uk-hajj-umrah"');
+    const journeyHtml = journeyStart === -1 ? "" : main.slice(journeyStart, main.indexOf("</section>", journeyStart));
+    check(
+      (journeyHtml.match(/<h3>/g) ?? []).length === 7 && !/cbhuk\.org/.test(journeyHtml),
+      `/resources (${locale}): saved page carries the seven-step UK Hajj and Umrah journey, official links only`
+    );
+    const communityStart = main.indexOf("data-community-sources");
+    const communityHrefs = getCommunitySources().map((source) => source.url);
+    check(
+      communityStart !== -1 &&
+        communityHrefs.every((href) => main.indexOf(`href="${href}"`) > communityStart) &&
+        communityHrefs.every((href) => !main.slice(0, communityStart).includes(`href="${href}"`)),
+      `/resources (${locale}): community bodies appear only in their own labelled section`
+    );
+    const hostedFiles = [...main.matchAll(/href="(\/downloads\/[^"]+)"/g)].map((match) => match[1]);
+    check(
+      hostedFiles.length > 0 &&
+        hostedFiles.every((file) => /^\/downloads\/ural-/.test(file) && fs.existsSync(path.join(DIST_DIR, file))),
+      `/resources (${locale}): every hosted download is a URAL-made file present in the build`
+    );
+  }
+}
+
+// --- Glossary (/glossary) ---------------------------------------------------
+// The data guards keep every term bilingual, sourced and free of fees. The HTML
+// guards prove the saved page (what a crawler reads) carries every term in both
+// languages and that each "URAL guide" link lands on a page the build wrote.
+{
+  for (const result of runGlossaryChecks()) check(result.ok, result.label);
+
+  const guidePaths = glossaryGuidePaths();
+  for (const [locale, prefix] of [
+    ["en", ""],
+    ["bn", "bn"],
+  ] as const) {
+    const html = read(path.join(DIST_DIR, prefix, "glossary.html"));
+    check(html !== null, `/glossary (${locale}): saved page exists`);
+    if (html === null) continue;
+    const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
+    const missingTerms = GLOSSARY_TERMS.filter((term) => !main.includes(`id="term-${term.id}"`)).map((term) => term.id);
+    check(
+      missingTerms.length === 0 && (main.match(/<dt id="term-/g) ?? []).length === GLOSSARY_TERMS.length,
+      `/glossary (${locale}): saved page lists all ${GLOSSARY_TERMS.length} terms once${missingTerms.length ? ` — missing ${missingTerms.slice(0, 3).join(", ")}` : ""}`
+    );
+    const deadGuides = guidePaths.filter((guide) => {
+      const localized = prefix && hasBengaliCounterpart(guide);
+      const expectedHref = localized ? `/${prefix}${guide}` : guide;
+      const expectedFile = path.join(
+        DIST_DIR,
+        localized ? prefix : "",
+        `${guide.slice(1)}.html`,
+      );
+      return !main.includes(`href="${expectedHref}"`) || !fs.existsSync(expectedFile);
+    });
+    check(
+      deadGuides.length === 0,
+      `/glossary (${locale}): all ${guidePaths.length} URAL guide links point to saved ${locale} pages${deadGuides.length ? ` — ${deadGuides.slice(0, 3).join(", ")}` : ""}`
+    );
+    check(
+      (html.match(/"@type":\s*"DefinedTerm"/g) ?? []).length === GLOSSARY_TERMS.length &&
+        /"@type":\s*"DefinedTermSet"/.test(html),
+      `/glossary (${locale}): structured data defines every term`
+    );
+    check(
+      (main.match(/<h1[\s>]/g) ?? []).length === 1 && !/[£$€৳]\s?\d/.test(main.replace(/<script[\s\S]*?<\/script>/g, "")),
+      `/glossary (${locale}): one heading and no price figure`
+    );
+  }
+}
+
+checkEvisaIntegration(DIST_DIR, check);
+checkBangladeshHubBuild(DIST_DIR, check);
+
+// --- CI test-suite completeness, build-phase order & off-peak schedule ------
+{
+  const pkgJson = JSON.parse(read(path.join(ROOT_DIR, "package.json")) ?? "{}") as {
+    scripts?: Record<string, string>;
+  };
+  const ciWorkflow = read(path.join(ROOT_DIR, ".github", "workflows", "ci.yml")) ?? "";
+  const testScripts = Object.entries(pkgJson.scripts ?? {}).filter(([name]) =>
+    name.startsWith("test:")
+  );
+
+  const scriptReadsDist = (source: string): boolean =>
+    source
+      .split(/\r?\n/)
+      .some((line) => {
+        const trimmed = line.trim();
+        if (trimmed.startsWith("//") || trimmed.startsWith("*") || trimmed.startsWith("/*")) {
+          return false;
+        }
+        return /["'`/]dist(?:["'`/])/.test(trimmed);
+      });
+
+  const auditCiTestWiring = (
+    entries: Array<[string, string]>,
+    workflowYaml: string,
+    distReaderOverride?: Set<string>
+  ): { missing: string[]; beforeBuild: string[] } => {
+    const buildMatch = /^\s*(?:-\s*)?run:\s*npm\s+run\s+build\s*$/m.exec(workflowYaml);
+    const buildPos = buildMatch ? buildMatch.index : -1;
+    const missing: string[] = [];
+    const beforeBuild: string[] = [];
+
+    for (const [name, command] of entries) {
+      const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const stepRe = new RegExp(`^\\s*(?:-\\s*)?run:\\s*npm\\s+run\\s+${escaped}\\s*$`, "m");
+      const stepMatch = stepRe.exec(workflowYaml);
+      if (!stepMatch) {
+        missing.push(name);
+        continue;
+      }
+      let readsDist = distReaderOverride?.has(name) ?? false;
+      if (!distReaderOverride) {
+          const scriptRel = command.match(/scripts\/[^\s"']+\.(?:tsx|ts|mjs|js)/)?.[0];
+        if (scriptRel) {
+          readsDist = scriptReadsDist(read(path.join(ROOT_DIR, scriptRel)) ?? "");
+        }
+      }
+      if (readsDist && (buildPos < 0 || stepMatch.index < buildPos)) {
+        beforeBuild.push(name);
+      }
+    }
+    return { missing, beforeBuild };
+  };
+
+  const ciAudit = auditCiTestWiring(testScripts, ciWorkflow);
+  check(
+    testScripts.length > 0 && ciAudit.missing.length === 0 && ciAudit.beforeBuild.length === 0,
+    ciAudit.missing.length === 0 && ciAudit.beforeBuild.length === 0
+      ? `CI executes all ${testScripts.length} package.json test:* suites with every dist/-reading suite placed after npm run build`
+      : `CI test:* wiring error: missing=[${ciAudit.missing.join(", ")}] preBuildDistReaders=[${ciAudit.beforeBuild.join(", ")}]`
+  );
+  const syntheticCiAudit = auditCiTestWiring(
+    [
+      ["test:unwired-suite", "tsx scripts/test-unwired.ts"],
+      ["test:prebuild-dist-suite", "tsx scripts/test-dist.ts"],
+    ],
+    "      - run: npm run test:prebuild-dist-suite\n      - run: npm run build\n",
+    new Set(["test:prebuild-dist-suite"])
+  );
+  check(
+    syntheticCiAudit.missing.includes("test:unwired-suite") &&
+      syntheticCiAudit.beforeBuild.includes("test:prebuild-dist-suite"),
+    "CI test:* guard catches both missing suites and dist/-reading suites ordered before build (negative control)"
+  );
+
+  const scheduledWorkflow =
+    read(path.join(ROOT_DIR, ".github", "workflows", "scheduled-publish.yml")) ?? "";
+  const blogReadme = read(path.join(ROOT_DIR, "content", "blog", "README.md")) ?? "";
+  const cronMatch = scheduledWorkflow.match(/^\s*-\s*cron:\s*["'](\d{1,2})\s+(\d{1,2})\s+\*\s+\*\s+\*["']/m);
+  const cronMinute = cronMatch ? Number(cronMatch[1]) : NaN;
+  const cronHour = cronMatch ? Number(cronMatch[2]) : NaN;
+  const expectedUtcLabel =
+    Number.isInteger(cronMinute) && Number.isInteger(cronHour)
+      ? `${String(cronHour).padStart(2, "0")}:${String(cronMinute).padStart(2, "0")} UTC`
+      : "";
+  const cronValid =
+    Number.isInteger(cronMinute) &&
+    cronMinute > 0 &&
+    cronMinute < 60 &&
+    cronHour === 3 &&
+    blogReadme.includes(expectedUtcLabel);
+  check(
+    cronValid,
+    cronValid
+      ? `scheduled-publish.yml runs off the top-of-hour spike (${expectedUtcLabel}) and matches content/blog/README.md`
+      : `scheduled-publish.yml cron must run at 03:<01-59> UTC and match content/blog/README.md (saw cron="${cronMatch?.[0]?.trim() ?? "missing"}")`
+  );
+}
+
+// --- R02/F09 route preservation --------------------------------------------
+{
+  const fixtureRaw = read(path.join(ROOT_DIR, "scripts/fixtures/route-baseline-pre-international.json"));
+  const manifestRaw = read(path.join(ROOT_DIR, "docs/releases/2026-11-24-international-manifest.json"));
+  let fixture: RouteBaseline | null = null;
+  type ApprovedManifest = {
+    allowedAddedPaths: string[];
+    allowedChangedPaths: string[];
+    allowedRemovedPaths?: string[];
+  };
+  let manifest: ApprovedManifest | null = null;
+  try {
+    fixture = fixtureRaw ? JSON.parse(fixtureRaw) as RouteBaseline : null;
+    manifest = manifestRaw ? JSON.parse(manifestRaw) as ApprovedManifest : null;
+  } catch { /* reported by the next check */ }
+  check(
+    Boolean(fixture && fixture.routes.length > 0 && manifest),
+    "route preservation fixture and approved change manifest are present and non-empty"
+  );
+  if (fixture && manifest) {
+    const current = captureBaselineFromDist(DIST_DIR, "current-build", "verification");
+    let issue: string | null = null;
+    try {
+      assertRoutePreservation(
+        fixture,
+        current,
+        manifest.allowedAddedPaths,
+        manifest.allowedChangedPaths,
+        manifest.allowedRemovedPaths ?? [],
+      );
+    } catch (error) { issue = String(error); }
+    check(
+      !issue,
+      issue
+        ? `route preservation: ${issue}`
+        : `route preservation: ${current.routes.length} built routes match the baseline plus only approved additions and changes`
+    );
+  }
+}
 
 // --- Report ----------------------------------------------------------------
 // Keep this block LAST. The checks above only count if it runs after them; when

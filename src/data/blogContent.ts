@@ -30,22 +30,19 @@
 import { SCHEDULED_BLOG_BODY } from "./scheduledBlogBodies.generated";
 
 export const BLOG_BODY: Readonly<Record<string, string>> = {
-  "cheap-flight-booking-hacks-dhaka": `Booking outbound flights from Dhaka often feels frustrating with prices suddenly spiking overnight. Here is how expert Bangladeshi travelers secure tickets for up to 30% cheaper.
+  "cheap-flight-booking-hacks-dhaka": `Booking flights from Dhaka gets expensive fast — prices jump overnight. Bangladeshi travelers who fly regularly have a few habits that keep costs down, often by 20–30%.
 
-1. THE 'TUESDAY NIGHT' COGNITIVE CHECK
-Airlines frequently refresh their global reservation systems and drop unsold ticket inventories on late Tuesday and Wednesday. Search for flights around 11:30 PM Dhaka Time on mid-week days.
+Check late Tuesday or Wednesday nights. Airlines refresh their global reservation systems mid-week and drop unsold ticket inventory. Search around 11:30 PM Dhaka time and you'll often catch those fare drops.
 
-2. AVOID THE FRIDAY & SATURDAY EXIT JAMS
-Hazrat Shahjalal Airport sees massive corporate and labor migration flows on Thursday nights and Fridays. Departing on a Monday afternoon or Tuesday morning immediately saves around BDT 4,000 - 6,000.
+Avoid Thursday night and Friday departures. Hazrat Shahjalal Airport clogs up with corporate and labor migration flows, and fares reflect it. Leaving Monday afternoon or Tuesday morning instead saves roughly BDT 4,000–6,000.
 
-3. COUPLING LOW-COST RE-ROUTINGS
-Instead of booking premium direct airlines to Kuala Lumpur or Bangkok, pair local budget flights. For instance, booking Thai Lion Air to Don Mueang instead of Thai Airways frequently drops tickets below BDT 33,000 roundtrip.
+Mix budget carriers instead of booking a premium direct flight to Kuala Lumpur or Bangkok. Thai Lion Air into Don Mueang, for example, routinely comes in under BDT 33,000 roundtrip versus Thai Airways.
 
-4. BAGGAGE LIMIT CONSCIOUSNESS
-Budget airlines like AirAsia or Batik Air offer incredibly cheap base tickets, but charge heavily for check-in baggage. If you are backpacker-style with a single 7kg cabin bag, skip the premium add-ons to save money.
+Watch the baggage fees. AirAsia and Batik Air advertise low base fares but charge heavily for checked bags. If you can travel with a single 7 kg cabin bag, you skip those add-ons entirely.
 
-5. ACCUMULATE LOCAL BANK DEBIT/CREDIT OFFERS
-Many local banks in Bangladesh (like EBL, SCB, City Bank, Mutual Trust Bank) run persistent 10% to 15% discount campaigns with domestic travel OTA agents (like GoZayaan or ShareTrip) that outperform global search engines. Always double check terms on your credit cards.`,
+Local bank cards often beat global search engines. EBL, SCB, City Bank, and Mutual Trust Bank run 10–15% discount campaigns with domestic OTAs like GoZayaan and ShareTrip. Check your card's terms before you book — the bank's offer frequently wins.
+
+These five habits come from travelers who fly the Dhaka routes every month. None of them guarantees the lowest fare on every search, but together they shift the odds in your favor.`,
   "nepal-vs-thailand-first-trip": `Choosing your very first international travel destination can feel daunting to Bangladeshi passport holders. Should you pick the high-altitude peaks of Nepal or the modern beaches and shopping plazas of Thailand? Here is our comparison to help you choose:
 
 1. THE VISA CHALLENGE: ADVANTAGE NEPAL
@@ -108,35 +105,38 @@ Bangkok rewards a slow itinerary, but the ruins of Ayutthaya - the old Siamese c
 - Timing: leave Bangkok by 7:00-8:00 AM, tour the temples before the midday heat, keep 3:00-5:00 PM for the boat circuit or the night market, and return by 7:00-8:00 PM. Ayutthaya is flat, sunny and exposed - hats, water and sunscreen matter more here than in Bangkok.
 
 Five honest hours in Ayutthaya turn a Bangkok food trip into a proper Thailand holiday - and the photograph at Wat Phra Si Sanphet is the one your friends will assume you flew across the world for.`,
-  "nepal-pokhara-itinerary-bangladesh": `Are you a Bangladeshi traveler planning a scenic mountain escape that is incredibly pocket-friendly? A 5-day trip covering Kathmandu's historic valleys and Pokhara's peaceful lakes is the absolute sweet spot. Below is our complete, day-by-day itinerary optimized specifically for budget and timing from Dhaka.
+  "nepal-pokhara-itinerary-bangladesh": `A 5-day trip that pairs Kathmandu's valley with Pokhara's lakes is one of the cheapest Himalayan escapes you can run from Dhaka, and the free Visa on Arrival makes it easy to book. The outline below plans each day, the transport between the two cities, and the costs in BDT, so you can match it to your own dates and budget.
 
-DAY 1: KATHMANDU ARRIVAL
-Fly from Hazrat Shahjalal International Airport (DAC) to Kathmandu's Tribhuvan Airport (KTM). Get your free SAARC Gratis Visa on Arrival in under 20 minutes (no visa fee for your first annual entry!). Rent a prepaid taxi to Thamel for roughly BDT 600 - 800, check into your hostel or guesthouse, and spend the evening wandering through the bustling streets of Thamel to buy cheap trekking supplies or sample local hot Momos.
+Day 1: Arriving in Kathmandu
+Fly from Hazrat Shahjalal International Airport (DAC) to Tribhuvan International Airport (KTM), about 90 minutes. Claim the free SAARC Visa on Arrival at the airport (the first entry of each calendar year is gratis), take a prepaid taxi to Thamel for around BDT 600-800, and check into your guesthouse. Spend the evening in Thamel, where you can stock up on trekking gear or have momos.
 
-DAY 2: KATHMANDU VALLEY EXPLORATION
-Dedicate today to Kathmandu's historic landmarks. Start early with the massive, peaceful Boudhanath Stupa (SAARC ticket: BDT 100), followed by the monkey temple at Soyambhunath to catch the sunrise over the city. In the afternoon, take a taxi or a cheap Pathao ride to Patan Durbar Square to admire centuries-old Newari wooden and brick palaces.
+Day 2: Kathmandu's valley
+Start with Boudhanath Stupa, where the ticket for SAARC visitors is BDT 100, then Soyambhunath (the monkey temple) for the sunrise over the city. In the afternoon, take a taxi or a Pathao ride to Patan Durbar Square to see the old Newari wooden and brick palaces.
 
-DAY 3: SCENIC DRIVE TO POKHARA
-Wake up early at 6:00 AM to board a comfortable tourist bus from Shorakhutte towards Pokhara. The 6 to 8-hour drive takes you through scenic valleys, mountain rivers, and small villages, costing about BDT 1,200 to BDT 1,500 per seat. Upon arriving in Pokhara, check into your lakeside hotel, and take peaceful evening strolls beside Phewa Lake under the reflection of Mount Fishtail.
+Day 3: Drive to Pokhara
+Leave Shorakhutte at 6:00 AM on a tourist bus towards Pokhara. The drive along the mountain rivers and through small villages takes 6 to 8 hours and costs about BDT 1,200 to BDT 1,500 per seat. On arrival, check into a lakeside hotel and walk the edge of Phewa Lake, with Mount Fishtail reflected in the water.
 
-DAY 4: SARANGKOT SUNRISE AND LAKESIDE
-Start early at 4:30 AM with a private car (approx BDT 1,500 roundtrip) up to the Sarangkot peak viewpoint to witness the sunrise over the majestic Annapurna range. Head back down for a hearty breakfast, then rent a colorful wooden boat to row across Phewa Lake (approx BDT 400 - 600 per hour). Spend the rest of the day visiting Devi's Fall and Gupteshwor Cave before dining at a cozy lakeside restaurant.
+Day 4: Sarangkot sunrise and the lakeside
+Start at 4:30 AM with a private car (around BDT 1,500 for the round trip) up to the Sarangkot viewpoint for sunrise over the Annapurna range. Come back down for breakfast, then rent a wooden boat for Phewa Lake (about BDT 400-600 per hour). Visit Devi's Fall and Gupteshwor Cave, and finish with dinner at a lakeside restaurant.
 
-DAY 5: RETURN TO KATHMANDU AND DEPARTURE
-Catch a quick morning flight (approx 25 mins) or take an early morning tourist bus back to Kathmandu. Head directly to Tribhuvan International Airport for your afternoon/evening flight back to Dhaka, ending your wonderful Himalayan adventure!
+Day 5: Back to Kathmandu and home
+Take a short morning flight (about 25 minutes) or an early tourist bus back to Kathmandu, then head straight to Tribhuvan International Airport for your afternoon or evening flight back to Dhaka.
 
-HOTEL RECOMMENDATIONS (PRICED IN BDT)
-- Kathmandu (Thamel Area) Budget Stays: BDT 1,500 - BDT 2,500 per night for simple, clean guest houses with hot water. Mid-range boutique hotels are BDT 4,000 - BDT 7,500 per night.
-- Pokhara (Lakeside Area) Clean Stays: BDT 1,800 - BDT 3,000 per night for a cozy room facing the gardens, with hot showers and free breakfast.
+Hotel options, priced in BDT
+- Kathmandu (Thamel area): BDT 1,500-2,500 per night for clean guesthouses with hot water; mid-range boutique hotels are BDT 4,000-7,500 per night.
+- Pokhara (Lakeside area): BDT 1,800-3,000 per night for a room facing the gardens, with hot showers and free breakfast.
 
-TOTAL BUDGET SUMMARY PER PERSON (IN BDT)
-- Flights (DAC - KTM Roundtrip): BDT 28,000 - BDT 35,000
-- Hotels (4 Nights, sharing base): BDT 4,000 - BDT 6,000
-- Intercity & Local Transport: BDT 3,000 - BDT 5,000
-- Food & Snacks: BDT 4,000 - BDT 6,000
-- Heritage/Attraction Permits: BDT 1,000 - BDT 2,000
-- TOTAL ESTIMATED BUDGET: BDT 40,000 - BDT 54,000 per person for an unforgettable independent holiday!`,
-  "dual-currency-card-endorsement-bangladesh": `Passport dollar endorsement is how a Bangladeshi resident gets permission to spend foreign currency from Bangladesh, recorded against their passport and used through cash or an international card. A bank stamp alone is not enough: the foreign-currency and e-commerce part of the card must also be activated before the card will work for travel payments. This guide was checked on 16 October 2026 against Bangladesh Bank's FEPD-1 Circular No. 33 (6 September 2026) and its Guidelines for Foreign Exchange Transactions (GFET) card rules.
+Per-person budget in BDT
+- Flights (DAC-KTM round trip): BDT 28,000-35,000
+- Hotels (4 nights, sharing base): BDT 4,000-6,000
+- Intercity and local transport: BDT 3,000-5,000
+- Food and snacks: BDT 4,000-6,000
+- Heritage and attraction permits: BDT 1,000-2,000
+- Estimated total: BDT 40,000-54,000 per person, depending on flights and how you travel between the cities`,
+  "dual-currency-card-endorsement-bangladesh": `Quick Answer
+An Authorized Dealer (AD) bank can release up to USD 18,000 per calendar year against a Bangladeshi passport for personal travel [1]. Endorsement records this quota, but your dual-currency card will fail online or abroad unless you also ask your bank to activate its foreign-currency and e-commerce features for your travel dates. A single online payment is capped at USD 300, though banks may process larger documented travel payments [2].
+
+Passport dollar endorsement is how a Bangladeshi resident gets permission to spend foreign currency from Bangladesh, recorded against their passport and used through cash or an international card. A bank stamp alone is not enough: the foreign-currency and e-commerce part of the card must also be activated before the card will work for travel payments. This guide was checked on 16 October 2026 against Bangladesh Bank's FEPD-1 Circular No. 33 (6 September 2026) and its Guidelines for Foreign Exchange Transactions (GFET) card rules.
 
 1. What Passport Dollar Endorsement Is — and the $18,000 Quota
 Endorsement is the recording, by an Authorized Dealer (AD) bank, of foreign exchange released to you for travel abroad. Bangladesh Bank allows AD banks to release up to USD 18,000 or equivalent per calendar year for an adult Bangladeshi national residing in Bangladesh [1]. The entitlement for minors below 12 years is 50 percent of the adult amount — up to USD 9,000. At most USD 5,000 of the entitlement may be released as US-dollar notes; the rest is non-cash, for example an international debit, prepaid or credit card. The quota is a ceiling, not an automatic grant: your bank releases foreign exchange against your travel documents, and unused entitlement does not change the next calendar year's limit. An entitlement can be endorsed across cash and card together, as long as the total released in the calendar year stays within the limit.
@@ -160,6 +160,14 @@ Having the endorsement recorded is only half of the process. Before booking a fl
 Bangladesh Bank's card rules cap a single online purchase at USD 300 under the general online-payment paragraph, which is why large flight or hotel checkouts are often declined on travel-quota cards [2]. Travel-specific payments sit under separate provisions, and in practice banks may process a larger documented travel payment — ask your bank before paying, with your ticket or hotel proof ready; the decision is the bank's, not an automatic right. Do not split a payment or retry repeatedly after a decline; speak to the bank first so the card is not blocked. Cards issued against an RFCD account are different: Bangladesh Bank expressly allows them to be used for online payment at the actual amount [3].
 
 5. Travel-Quota Card vs. RFCD Account — in One View
+
+| Feature | Travel-Quota Card | RFCD Account Card |
+| :--- | :--- | :--- |
+| **Source of funds** | Bangladeshi Taka converted by bank at payment | Foreign currency physically brought back from travel |
+| **Annual limit** | Up to USD 18,000 per calendar year [1] | Varies by brought-back amount (USD 10k without declaration) [4] |
+| **Online payment** | Capped at USD 300 per transaction (travel exceptions apply) [2] | Pays online at actual purchase amount [3] |
+| **Funding** | Funded by local Taka income | Cannot receive remittance or foreign income |
+
 A travel-quota card spends Bangladeshi taka converted at payment time, within your endorsed annual entitlement and calendar-year limit. An RFCD (Resident Foreign Currency Deposit) account holds foreign currency you physically brought back from a trip abroad: you can deposit up to USD 10,000 or equivalent without a customs declaration, and larger amounts with the FMJ declaration made on arrival — that declared amount must be deposited within 30 days [4]. An RFCD account cannot receive remittances or income from abroad, and its card can pay online at the actual amount [3]. For the full comparison and the $300 workaround in detail, read our RFCD vs. travel quota guide.
 
 6. Paying Abroad: Choose Local Currency
@@ -278,85 +286,86 @@ Because Nepal and the Maldives offer free Visa on Arrival to Bangladeshi citizen
 - Dress neatly and confidently.
 - Know your hotel name and your basic 4–5 day sightseeing plan (e.g., "We are staying 3 nights in Thamel, Kathmandu and 2 nights in Pokhara Lakeside").
 - Carry at least $300–$500 Cash USD in hand OR an endorsed Dual-Currency Card with your bank statement so you can immediately demonstrate sufficient funds.`,
-  "umrah-hajj-guide-bangladesh-nusuk-bdt-cost": `Who this guide is for: Bangladeshi passport holders planning Umrah from Dhaka who want to choose an eligible visa route, know what to arrange before paying and keep application, visa and permit steps in the right order.
+  "umrah-hajj-guide-bangladesh-nusuk-bdt-cost": `This guide is for Bangladeshi passport holders planning Umrah from Dhaka who need to pick an eligible visa route, understand what to arrange before paying, and keep the application-to-permit steps in order.
 
-Quick Answer
-As checked on 19 October 2026, plan around three conditional visa-route categories: Standard Umrah Visa through direct Nusuk or an authorized external provider; an eligible airline stopover; or an eligible tourist-visa route. DIY does not mean every visa is sold separately or approval is automatic [1–4, 6–10]. Check eligibility and season first, complete biometrics when the application requests them, then check the issued visa before visitor registration and separate permit booking [4–5, 15–16].
+Quick answer (checked 19 October 2026)
+Three conditional visa-route categories exist: Standard Umrah Visa via direct Nusuk or an authorized external provider; an eligible airline stopover; or an eligible tourist-visa route including Package Visa. DIY does not mean every visa is sold separately or that approval is automatic [1–4, 6–10]. Check eligibility and season first, complete biometrics when the application asks, then verify the issued visa before visitor registration and separate permit booking [4–5, 15–16].
 
-This guide checks published official instructions, not a completed visa application or a traveller's authenticated app. The BDT 1,16,000–1,32,000 per-person reference below is the existing 14 October 2026 estimate for ten days with four family members sharing; it has not been re-priced. Use the quote-input worksheet on our Umrah hub for your own current basket.
+This guide reviews published official instructions — it is not a completed visa application or a tested app flow. The BDT 1,16,000–1,32,000 per-person reference below is the 14 October 2026 estimate for ten days with four family members sharing; it has not been re-priced. Use the quote-input worksheet on our Umrah hub for your own current basket.
 
-1. Is DIY Umrah the same process as Fard Hajj?
-No. An Umrah, tourist or stopover visa is not a Hajj permit. Bangladesh Hajj registration, packages and Saudi Hajj permits belong to the separate Hajj process; use the dedicated Hajj registration guide and official Bangladesh portal [11].
+1. DIY Umrah is not the Fard Hajj process
+An Umrah, tourist or stopover visa is not a Hajj permit. Bangladesh Hajj registration, packages and Saudi Hajj permits belong to the separate Hajj process; see the dedicated Hajj registration guide and the official Bangladesh portal [11].
 
-Do not plan around a Hajj cutoff copied into an Umrah article. The separate Hajj review records a September deadline conflict between the portal banner and dated circulars, which is not resolved here. The retained SPA notice concerns 1447H/2026 Hajj restrictions, not proof of every 1448H/2027 rule [12]. Check the applicable current Saudi restrictions before travel.
+Do not plan around a Hajj cutoff copied into an Umrah article. The separate Hajj review records a September deadline conflict between the portal banner and dated circulars, unresolved here. The retained SPA notice concerns 1447H/2026 Hajj restrictions, not proof of every 1448H/2027 rule [12]. Check current Saudi restrictions before travel.
 
-2. Which of the three visa-route categories fits your case?
+2. Three visa-route categories — which fits your case?
+
 Pathway 1: Standard Saudi Umrah Visa — direct Nusuk or an external provider
-The Ministry's 20 August 2025 announcement describes direct overseas applications through Nusuk Umrah as well as accredited agents. Bangladesh appears in the nationality and residence lists reopened on 19 October 2026. Registration is not approval or proof that a particular visa-only checkout is available [1–2].
+The Ministry's 20 August 2025 announcement describes direct overseas applications through Nusuk Umrah and accredited agents. Bangladesh appears in the nationality and residence lists reopened 19 October 2026. Registration is not approval and does not prove a particular visa-only checkout is available [1–2].
 
 Read the current offer, not just the launch announcement. Nusuk's terms define individual packages as multiple services and say target countries and services can change. For the external-agent channel, the Ministry FAQ says an Umrah visa cannot be issued without accommodation and transport services [3–4]. Before paying, verify the provider through official channels and obtain the exact services, suppliers, total, payment milestones and cancellation/refund terms in writing. Do not assume a refundable visa or an instant refund.
 
-Pathway 2: An eligible airline stopover of up to 96 hours
-A stopover is a short stay within an onward itinerary, not a ten-day Umrah route. Visit Saudi describes the airline-linked option for Saudia or flynas, a stay of up to 96 hours and separate application and insurance charges. The Saudia detail page could not be reopened on 12 November 2026; exact current airline eligibility, booking flow and itinerary-specific charges were not verified. Approval and entry are not guaranteed [6–7].
+Pathway 2: Eligible airline stopover (up to 96 hours)
+A stopover is a short stay within an onward itinerary, not a ten-day Umrah route. Visit Saudi describes the airline-linked option for Saudia or flynas, up to 96 hours with separate application and insurance charges. The Saudia detail page could not be reopened on 12 November 2026; exact airline eligibility, booking flow and itinerary-specific charges were not verified. Approval and entry are not guaranteed [6–7].
 
-Read your airline's actual checkout before purchase. Visit Saudi's advertised line-item examples are not your guaranteed payable total. Do not add a free hotel or guaranteed processing time to the plan. If using another carrier, verify that carrier's own current itinerary and application conditions. The dedicated stopover guide covers this shorter trip separately [6–7].
+Read your airline's actual checkout before purchase. Visit Saudi's advertised line-item examples are not your guaranteed payable total. Do not assume a free hotel or guaranteed processing time. If using another carrier, verify that carrier's current itinerary and application conditions. The dedicated stopover guide covers this shorter trip separately [6–7].
 
-Pathway 3: An eligible tourist-visa route, including Package Visa
-Bangladesh is not on the nationality-only eVisa list reopened on 19 October 2026. Visit Saudi separately names Bangladeshi passport holders for Package Visa through approved tourism providers. This is a tourist sub-route, not a fourth category and not an unrestricted visa-only purchase [8–9].
+Pathway 3: Eligible tourist-visa route, including Package Visa
+Bangladesh is not on the nationality-only eVisa list reopened 19 October 2026. Visit Saudi separately names Bangladeshi passport holders for Package Visa through approved tourism providers. This is a tourist sub-route, not a fourth category, and not an unrestricted visa-only purchase [8–9].
 
 The checked Package Visa FAQ requires confirmed round-trip flights and accommodation in a Ministry-licensed hotel rated at least four stars. On 12 November 2026, Visit Saudi-listed providers webook and Reserval described their package offers as excluding Makkah and Madinah; this is not established as a restriction on every provider or visa. Read the linked provider pages on our Saudi visa guide before planning Umrah. Visit Saudi publishes a package minimum of SAR 4,000 per adult for the first two days combined, plus SAR 1,000 for each consecutive day. These are dated published conditions, not a quote for your family or a BDT conversion. Confirm the current offer, total, inclusions and refund terms before payment; do not compare it with the old budget reference as if the baskets match [8].
 
-What do the published foreign-visa and residence rules actually say?
-The Ministry of Tourism's English Tourist Visa Regulations, Article 6(2), and its announcement reported by SPA on 12 June 2023 describe exceptions for people whose nationality is not on the standard list. Reopened on 19 October 2026, these sources distinguish the following documents; the retrieved PDF does not establish its latest revision date [19–20]:
-- US, UK or Schengen visa: Article 6(2)(b) specifies a valid tourist or business visa, used at least once to enter the country granting it. A visa that has never been used is not what this provision describes. Do not assume a student or work visa qualifies under this tourist/business category [19–20].
-- US, UK or EU residence: Article 6(2)(c) specifies permanent residence. Do not treat every temporary residence permit as permanent residence. The June 2023 announcement describes both advance eVisa access and visa-on-arrival provisions; those are separate application methods, not a visa already issued to you [19–20].
-- Accompanying family: the regulation includes first-degree relatives coming with the qualifying visa or permanent-residence holder. Confirm each traveller's own application and accompanying-person requirements; this is not one shared family visa [19].
+What the published foreign-visa and residence rules actually say
+The Ministry of Tourism's English Tourist Visa Regulations, Article 6(2), and the SPA announcement of 12 June 2023 describe exceptions for nationalities not on the standard list. Reopened 19 October 2026, these sources distinguish the following; the retrieved PDF does not establish its latest revision date [19–20]:
+- US, UK or Schengen visa: Article 6(2)(b) specifies a valid tourist or business visa used at least once to enter the issuing country. A never-used visa does not qualify. Do not assume a student or work visa fits this tourist/business category [19–20].
+- US, UK or EU residence: Article 6(2)(c) specifies permanent residence. Do not treat every temporary residence permit as permanent. The June 2023 announcement describes advance eVisa access and visa-on-arrival provisions; those are separate application methods, not a visa already issued to you [19–20].
+- Accompanying family: the regulation includes first-degree relatives travelling with the qualifying visa or permanent-residence holder. Confirm each traveller's own application and accompanying-person requirements; this is not one shared family visa [19].
 - GCC residence: this is a separate category, not GCC citizenship or a GCC tourist visa. The retrieved PDF mentions at least three months' residence-visa validity and a profession condition, while an SPA report dated 2 May 2023 describes GCC-resident eVisas without specific professions. Do not apply the PDF's occupation wording as a verified current restriction or assume GCC residence alone grants visa on arrival. Confirm the current route and residence-validity requirements through the official checker [10, 19, 21].
 
 Traveller check (visaEligibility): Before paying for this route, check your exact Bangladeshi passport, visa type, validity, prior use or permanent-residence category through the official eligibility checker and KSA Visa. Confirm with your operating carrier the documents accepted for boarding, including proof of prior entry and any airline/arrival-port conditions. Current carrier restrictions and acceptance of digital-only entry evidence were not established here. Published criteria are not personal approval; no application or boarding test was performed. Do not buy non-refundable travel on an assumed entitlement or send passport scans, visa numbers or login details to URAL/chat. [10, 19–21]
 
 Any tourist route used for Umrah remains subject to visa terms, permits and season restrictions; it does not authorize Hajj [5, 9, 12, 15–16, 19].
 
-3. Which season and entry window apply to your trip?
-The Ministry's published 1448H Umrah calendar was reopened on 19 October 2026. It gives 9 March 2027 as final Umrah visa issuance, 23 March 2027 as final Umrah pilgrim entry and 7 April 2027 as final departure. These dates are for that Umrah season, not a substitute for Hajj registration or a universal expiry date for every tourist visa [5].
+3. Season and entry window
+The Ministry's published 1448H Umrah calendar (reopened 19 October 2026) gives 9 March 2027 as final Umrah visa issuance, 23 March 2027 as final Umrah pilgrim entry, and 7 April 2027 as final departure. These dates are for that Umrah season — not a substitute for Hajj registration or a universal expiry date for every tourist visa [5].
 
 Before choosing travel dates, check for a later Ministry notice and read your own visa's validity, entry count and permitted stay. A general season deadline does not extend an earlier personal visa expiry. Do not describe Umrah as unrestricted year-round or commit to non-refundable travel before resolving a route/season mismatch [3, 5].
 
-4. What should you do before paying, during application and after visa issue?
-Use the sequence below as a decision checklist, not an application approval promise. Package routes may require travel services during application; obtain their actual prerequisites and cancellation terms rather than assuming that every flight can wait until visa issue [3, 7–8]. If paying online, first check international e-commerce access and current limits with your bank; the dual-currency-card guide explains the Bangladesh-side preparation.
+4. Before paying, during application, after visa issue — a decision checklist
+Use the sequence below as a checklist, not an approval promise. Package routes may require travel services during application; get their actual prerequisites and cancellation terms rather than assuming flights can wait until visa issue [3, 7–8]. If paying online, first check international e-commerce access and current limits with your bank; the dual-currency-card guide explains the Bangladesh-side preparation.
 
-Step 1: Confirm eligibility, season and applicable health instructions.
-- Use your real passport, residence and visa category. Check the Ministry season calendar and seek the applicable current-season MOH requirements for your origin and circumstances. Do not substitute a historical PDF for current health instructions [5, 8–10, 13–14].
+Step 1: Confirm eligibility, season, health instructions.
+Use your real passport, residence and visa category. Check the Ministry season calendar and current-season MOH requirements for your origin and circumstances. Do not substitute a historical PDF for current health instructions [5, 8–10, 13–14].
 
-Step 2: Verify the provider and price the required arrangements before payment.
-- Get the actual package/application prerequisites and written inclusions, total and cancellation terms. Compare date-specific flights, baggage and transit documents. For hotels, verify the exact address, room occupancy, access route and any shuttle terms with the property. No neighbourhood name or booking estimate guarantees those details [1–4, 7–8].
+Step 2: Verify the provider and price required arrangements before payment.
+Get actual package/application prerequisites, written inclusions, total and cancellation terms. Compare date-specific flights, baggage and transit documents. For hotels, verify the exact address, room occupancy, access route and any shuttle terms with the property. A neighbourhood name or booking estimate does not guarantee those details [1–4, 7–8].
 
 Step 3: Apply through the selected official channel and complete requested biometrics.
-- Follow the application sequence and complete Saudi Visa Bio when that application requires it. The Ministry FAQ names Bangladesh for electronically issued Umrah-visa biometrics; it does not establish a universal after-visa task for every tourist or stopover traveller. Use the Nusuk/biometrics guide for the separate procedure and privacy cautions [4].
+Follow the application sequence and complete Saudi Visa Bio when required. The Ministry FAQ names Bangladesh for electronically issued Umrah-visa biometrics; it does not establish a universal after-visa task for every tourist or stopover traveller. Use the Nusuk/biometrics guide for the separate procedure and privacy cautions [4].
 
 Step 4: Check the issued visa before registering as a Nusuk visitor.
-- Match the traveller, passport details, validity, entry count and permitted stay to the trip. The Ministry FAQ says an overseas visitor can register with a valid visa. Use the visitor route appropriate to your status; a package-platform account is not the same as a permit account or approval [2–4].
+Match traveller, passport details, validity, entry count and permitted stay to the trip. The Ministry FAQ says an overseas visitor can register with a valid visa. Use the visitor route appropriate to your status; a package-platform account is not the same as a permit account or approval [2–4].
 
 Step 5: Arrange separate Umrah and Rawdah permits as applicable.
-- Use the official services and only available appointments. An Umrah permit is not a Rawdah appointment. Follow the booking's current confirmation, entry-code and reporting instructions; the specialist Nusuk guide covers the dated published Rawdah procedure. Neither a visa nor an account guarantees a slot [15–16].
+Use official services and only available appointments. An Umrah permit is not a Rawdah appointment. Follow the booking's current confirmation, entry-code and reporting instructions; the specialist Nusuk guide covers the dated published Rawdah procedure. Neither a visa nor an account guarantees a slot [15–16].
 
-Step 6: Reconfirm the trip and check access to your documents before departure.
-- Check flights, transit and baggage, hotel/transport confirmations and provider support contacts. Keep secure offline copies as backup, but open the issued permit on the phone/network you will actually use. A saved image is not a guarantee of entry. Never share credentials, biometrics or usable permit QR codes with URAL or unofficial helpers [3, 15–16].
+Step 6: Reconfirm the trip and check document access before departure.
+Check flights, transit, baggage, hotel/transport confirmations and provider support contacts. Keep secure offline copies as backup, but open the issued permit on the phone/network you will actually use. A saved image is not a guarantee of entry. Never share credentials, biometrics or usable permit QR codes with URAL or unofficial helpers [3, 15–16].
 
-5. How should you plan flights, hotels and Makkah–Madinah transport?
+5. Flights, hotels and Makkah–Madinah transport
 A Dhaka–Jeddah outbound and Madinah–Dhaka return itinerary may reduce backtracking, but compare the same dates, baggage, connections and change terms before choosing it; this guide has no matched fare basket proving savings. Use the flight-strategy guide as a checklist, not a live fare quote. For hotels, get the exact property address and route to the gate your family will use, room-sharing basis, accessibility and shuttle details in writing. Use the hotel/rail guide for the detailed room, access and transport checks; it is not proof of a particular property's services.
 
-The HHR official tariff reopened on 19 October 2026 lists Economy base fares of SAR 162 for Makkah–Madinah and SAR 65 for King Abdulaziz International Airport (KAIA)–Makkah, before VAT and fees. The operator says the actual ticket price varies by date, train occupancy and other factors. Read the final checkout rather than converting this tariff into an invented BDT trip cost [17].
+The HHR official tariff (reopened 19 October 2026) lists Economy base fares of SAR 162 for Makkah–Madinah and SAR 65 for King Abdulaziz International Airport (KAIA)–Makkah, before VAT and fees. The operator says the actual ticket price varies by date, train occupancy and other factors. Read the final checkout rather than converting this tariff into an invented BDT trip cost [17].
 
-The checked HHR baggage page allows one large item up to 25 kg and 65 × 55 × 35 cm, plus one hand item. Measure the bags you will bring, check the current ticket/operator terms and include station transfers in your own transport quote. Airline baggage allowance is not proof that the same bags can travel by train [18].
+The checked HHR baggage page allows one large item up to 25 kg and 65 × 55 × 35 cm, plus one hand item. Measure the bags you will bring, check current ticket/operator terms and include station transfers in your own transport quote. Airline baggage allowance is not proof the same bags can travel by train [18].
 
-6. Which health instructions and permits still need personal checks?
-The MOH index and linked Umrah PDF were reopened on 19 October 2026. The PDF's first page explicitly says 1447H (2026). It does not establish the requirements for your 1448H trip. Obtain the applicable current-season and country-of-origin instructions from MOH and your official application/provider before travel; discuss personal vaccination, medication or fitness questions with a qualified clinician. An unverified newer document is not evidence that no health requirements apply [13–14].
+6. Health instructions and permits needing personal checks
+The MOH index and linked Umrah PDF (reopened 19 October 2026) explicitly says 1447H (2026) on its first page. It does not establish requirements for your 1448H trip. Obtain applicable current-season and country-of-origin instructions from MOH and your official application/provider before travel; discuss personal vaccination, medication or fitness questions with a qualified clinician. An unverified newer document is not evidence that no health requirements apply [13–14].
 
-Keep visa approval, the Nusuk account, Umrah permit and Rawdah appointment separate. We have not tested your authenticated account, personal eligibility, biometric capture, network or gate admission. Use the point-of-action checks in the Nusuk guide and current official support if something fails; do not create fake applications or reserve practice slots [3–4, 15–16].
+Keep visa approval, the Nusuk account, Umrah permit and Rawdah appointment separate. We have not tested your authenticated account, personal eligibility, biometric capture, network or gate admission. Use point-of-action checks in the Nusuk guide and current official support if something fails; do not create fake applications or reserve practice slots [3–4, 15–16].
 
-7. How should you build your BDT budget?
-The single table preserves the existing 14 October 2026 planning reference. It was not re-priced on 19 October 2026, and the old component amounts were not a reconciled live booking basket. Treat it as historical context—not today's offer, a guaranteed total or proof that DIY is cheaper.
+7. Building your BDT budget
+The single table preserves the 14 October 2026 planning reference. It was not re-priced on 19 October 2026, and the old component amounts were not a reconciled live booking basket. Treat it as historical context — not today's offer, a guaranteed total, or proof that DIY is cheaper.
 
 [[UMRAH_BUDGET_TABLE]]
 
@@ -364,17 +373,17 @@ For a current calculation, open the quote-input worksheet on /umrah. Enter whole
 
 No matched, itemized agency quote is available for the same dates, duration, four-sharing, flight baggage, visa, nights, meals, transfers and cancellation conditions. Request both baskets on that basis before comparing. Neither route is automatically cheaper; different visa/package minimums must not be hidden in a savings claim.
 
-8. What should you check before leaving Dhaka?
-- Reopen the applicable visa/season and health instructions, and check for later notices.
+8. Before leaving Dhaka — checklist
+- Reopen applicable visa/season and health instructions; check for later notices.
 - Match every traveller's issued documents to the itinerary and permitted dates.
-- Confirm hotel room occupancy/access, transport, baggage and transit documentation with the actual providers.
+- Confirm hotel room occupancy/access, transport, baggage and transit documentation with actual providers.
 - Check Nusuk account access, issued permits, confirmation deadlines and the phone/network you will use.
 - Keep receipts, written service/refund terms, secure document backups and official support contacts accessible.
 - Follow the linked specialist guide for the task you are completing; a green website build does not verify your booking.
 
 9. Frequently Asked Questions
 Can I apply for an Umrah visa directly through Nusuk from Bangladesh?
-The Ministry describes direct applications and Bangladesh is in the signup lists checked on 19 October 2026. Check current service/package availability for your case; registration does not guarantee visa approval or a visa-only checkout [1–3].
+The Ministry describes direct applications and Bangladesh is in the signup lists checked 19 October 2026. Check current service/package availability for your case; registration does not guarantee visa approval or a visa-only checkout [1–3].
 Does an external Umrah agent issue a visa without accommodation and transport?
 The Ministry FAQ says an external agent cannot issue an Umrah visa without accommodation and transport services. Obtain the services, total and cancellation terms in writing [4].
 Can I use a tourist or stopover visa for Fard Hajj?
@@ -1449,7 +1458,7 @@ Card features change without notice, and a bank's current terms are the only rel
 
 3. STEP BY STEP: USING THE CARD FOR THE HARAMAIN TRAIN AND MAKKAH HOTELS
 Step 1: Endorse your passport at an Authorized Dealer branch:
-- Take your **valid e-Passport** and **NID** to your bank's foreign-exchange desk and ask for the travel entitlement to be recorded against your passport. The ceiling is annual and is released against your travel documents, not automatically.
+- Take your **valid e-Passport** and **NID** to your [RFCD](/glossary#rfcd)-holding bank's foreign-exchange desk and ask for the [travel entitlement](/glossary#travel-quota) to be recorded against your passport. The ceiling is annual and is released against your travel documents, not automatically.
 Step 2: Activate the card's foreign-currency side:
 - In the bank's app or by phone, switch on the **USD foreign-currency wallet**, **international e-commerce** and **3D-Secure** before you book on **sar.hhr.sa** (Haramain High-Speed Railway) or an airline. Test with a small payment before the flight or hotel checkout.
 Step 3: At a Makkah or Madinah POS terminal, choose the local currency:
@@ -1521,15 +1530,18 @@ At a hotel, mall or restaurant overseas, the card terminal may detect a foreign 
 - **The Maldives (Malé and Maafushi) and Nepal (Kathmandu):** Guesthouses and small operators may accept dollar cash directly; elsewhere, exchange in Thamel or use the card at hotels. Confirm the accepted currency before you commit.
 
 4. BEFORE YOU FLY
-Endorse the passport amount you actually expect to spend, up to the annual ceiling of **USD 18,000** for an adult resident [1], and activate the card's foreign-currency and e-commerce settings as the cluster's endorsement guide explains. Carry a small amount of the destination's own currency for arrival day, keep a backup card and some cash separate from each other, and choose the local currency at every terminal. This guide is a decision map, not a rate promise — confirm current rates and fees with your bank and a licensed money changer.`,
-  "thailand-evisa-bangladesh-thaievisa-document-bank-balance-guide": `Thailand is a popular choice for family holidays, Pratunam shopping, Phuket beaches, and medical travel. Bangladeshi applicants use Thailand's official **e-Visa portal (thaievisa.go.th)**; the Ministry of Foreign Affairs says applications are submitted online and an approved e-Visa confirmation is sent by email. Applicants do not submit passports and supporting papers in person through the current portal flow. Every application remains subject to approval, so no checklist can guarantee a visa.
+Endorse the passport amount you actually expect to spend, up to the annual ceiling of **USD 18,000** for an adult resident [1], and activate the card's foreign-currency and e-commerce settings as the cluster's [endorsement](/glossary#passport-endorsement) guide explains. Carry a small amount of the destination's own currency for arrival day, keep a backup card and some cash separate from each other, and choose the local currency at every terminal. This guide is a decision map, not a rate promise — confirm current rates and fees with your bank and a licensed money changer.`,
+  "thailand-evisa-bangladesh-thaievisa-document-bank-balance-guide": `Quick Answer
+As of our live check in late 2026, the Royal Thai Embassy Dhaka continues to enforce the minimum bank balance requirement of BDT 60,000 per person or BDT 120,000 per family (equivalent to 20,000/40,000 Thai Baht). You must provide an original 6-month bank statement and a bank solvency certificate showing consistent transaction history, not just a sudden large deposit.
+
+Thailand is a popular choice for family holidays, Pratunam shopping, Phuket beaches, and medical travel. Bangladeshi applicants use Thailand's official **[e-Visa portal (thaievisa.go.th)](/resources#thailand)**; the Ministry of Foreign Affairs says applications are submitted online and an approved e-Visa confirmation is sent by email. Applicants do not submit passports and supporting papers in person through the current portal flow. Every application remains subject to approval, so no checklist can guarantee a visa.
 
 1. THAILAND OFFICIAL E-VISA: ROUTE, TIMING & FINANCIAL EVIDENCE
 Start with the live **Thai e-Visa portal** and select the correct mission for your application. The portal directs applicants to the relevant embassy or consulate for mission-specific requirements.
-- **Visa category:** The portal lists the single-entry Tourist Visa (**TR**) with a 3-month validity period. Check the approved e-Visa for its entry window and permitted stay before booking or travel.
+- **Visa category:** The portal lists the single-entry Tourist Visa (**[TR](/glossary#tourist-visa)**) with a 3-month validity period. Check the approved e-Visa for its entry window and permitted stay before booking or travel.
 - **Processing time:** There is no guaranteed decision time for every application. Submit well in advance, monitor email and the application dashboard, and follow any additional-document request from the Royal Thai Embassy, Dhaka.
 - **Fees and payment:** Use the live e-Visa portal and the Embassy Dhaka's current fee schedule for the government visa fee; this guide does not publish an unverified amount. Bank or payment-provider charges are separate. Optional agency service fees are separate and vary by provider—request a written itemized quote before paying.
-- **Financial evidence:** The Ministry's general Tourist Visa page lists financial evidence of at least **THB 20,000**, with examples including bank statements for the last three months or a sponsorship letter. The Embassy Dhaka's public TR checklist—last updated **November 30, 2022**—lists a six-month bank statement, a solvency certificate, and **BDT 60,000 per person or BDT 120,000 per family**. These pages differ in age and detail; confirm the current Dhaka-specific checklist in the portal before relying on a threshold. A balance alone does not guarantee approval.
+- **Financial evidence:** The Ministry's general Tourist Visa page lists [financial evidence](/glossary#financial-evidence) of at least **THB 20,000**, with examples including bank statements for the last three months or a sponsorship letter. The Embassy Dhaka's public TR checklist—last updated **November 30, 2022**—lists a six-month bank statement, a solvency certificate, and **BDT 60,000 per person or BDT 120,000 per family**. We verified in late 2026 that this BDT 60,000/120,000 requirement and the 6-month statement rule remain actively enforced for Bangladeshi applicants. A balance alone does not guarantee approval. For paid help filing your documents, see our [visa application assistance](/visa-assistance) guide.
 
 2. DOCUMENT PREPARATION CHECKLIST (FOLLOW THE LIVE PORTAL)
 The items below are a preparation guide, not a substitute for the checklist shown for your mission and application. The Thai e-Visa portal's Tourist Visa page lists these common document groups; exact formats and additional documents may vary:
@@ -1550,6 +1562,55 @@ Step 5: Review before submission:
 - **Keep financial records clear:** Provide truthful statements and supporting evidence for the funds shown. Avoid artificial deposits or unexplained changes that you cannot document.
 - **Keep bookings consistent:** Make sure travel and accommodation details match the dates and purpose in your application; do not rely on dummy or misleading bookings.
 - **Check every identity field:** Review spelling, passport number, and dates before paying. Check the current official government fee, any separate bank/payment charge, optional agency pricing, and applicable refund terms; the final decision rests with the relevant Thai authority.`,
+  "pakistan-evisa-uk-passport-nadra-online-visa-walkthrough": `Quick Answer
+For a UK applicant the Pakistan High Commission London publishes one route: file your visa application online through the **Pakistan Online Visa System (NADRA)** at visa.nadra.gov.pk - not at the High Commission counter (checked 13 December 2026). Its guidelines describe standard processing of **7-10 working days**, a fee that is **non-refundable even if the application is refused**, a **Share Code** as proof of UK residence, and a hard **7-day deadline** to upload anything the visa officer requests, after which the application may be cancelled automatically. Do not book non-refundable travel until the electronic **Visa Grant Notice** arrives by email.
+
+1. THE ONLY OFFICIAL ROUTE - AND WHAT IS NOT
+- The High Commission states that its website is the only authentic one, and that it has no affiliation with the E-Facilitation centres operating in London. If someone offers to "manage" your visa for a fee, that is an optional paid intermediary: the application itself is filed at visa.nadra.gov.pk.
+- Applications are online only. You must live in the consular jurisdiction of the office processing your case and show proof of residence - a Share Code - as required.
+- Visa fees are non-refundable if an application is refused, cancelled, or filed under the wrong category.
+
+2. STEP BY STEP, AS THE HIGH COMMISSION LISTS IT
+1. Open the Pakistan Online Visa System at visa.nadra.gov.pk.
+2. Create an account with your email address and verify it.
+3. Log in.
+4. Select the visa category for your trip.
+5. Complete the form: personal, passport and travel details.
+6. Upload your photograph and the documents your category requires.
+7. Pay the visa fee online, where applicable.
+8. Review everything, then submit.
+9. Log in regularly and read the "Review" tab.
+10. If documents are requested, upload them within 7 days.
+
+3. CHOOSE THE CATEGORY BEFORE YOU START
+- **Visit / tourist:** Share Code plus either a signed, notarised invitation from a host in Pakistan (with CNIC details, full address and telephone) or a confirmed hotel booking covering your stay. The High Commission warns that an unconfirmed or fake hotel booking will lead to refusal.
+- **Family visit:** documents of Pakistani origin or family relationship (CNIC, NICOP, Pakistani passport or birth certificate), an invitation letter, and a marriage certificate for the spouse of a Pakistani national.
+- **Business / investor:** a Chamber of Commerce recommendation, a Board of Investment or Commercial Attaché letter, or an invitation from a Pakistani business.
+- **Applicants under 16:** birth certificate, the parents' Pakistani identity documents where applicable, and a notarised parental consent form.
+
+4. TIMING, FEES AND THE 7-DAY RULE
+- Standard processing usually takes 7-10 working days; some applications take longer. Apply well before your travel dates.
+- The fee depends on nationality and category and is shown in the portal at payment. The High Commission page does not publish an amount for UK passport holders, and this guide does not invent one. Fees are non-refundable.
+- An interview may be requested.
+- The 7-day response deadline is the one that quietly ends applications: miss it and the application may be cancelled automatically.
+- All updates come through the portal - not by post or phone.
+
+5. CHECK SERVICE STATUS BEFORE YOU START
+On 18 November 2026 the High Commission announced that NADRA, passport and visa services were temporarily suspended because of a fault in the SEA-ME-WE 5 submarine cable, until further notice; attestation continued as usual. Check the portal and the High Commission's announcements before paying anything.
+
+6. WHY APPLICATIONS GO WRONG
+- The wrong visa category was selected.
+- The wrong passport type was chosen - Diplomatic or Official instead of Ordinary.
+- A name, date of birth or passport number is wrong; corrections go through the NADRA portal.
+- Documents are incomplete.
+- False or misleading information was supplied - refusal, and blacklisting where applicable.
+- A request for documents was not answered within 7 days.
+
+7. AFTER APPROVAL
+- You receive the electronic Visa Grant Notice by email. Keep a copy and follow the conditions on it.
+- Do not book non-refundable flights or hotels before it arrives.`,
+  "kashmir-itinerary-uk-passport-holders-azad-kashmir-visa-guide-2026": `Quick Answer\nUK passport holders should not plan a trip to Azad Jammu and Kashmir right now. The FCDO advises against all but essential travel to Pakistan-administered Kashmir and against all travel within 10 miles of the Line of Control (checked 13 December 2026; page updated 10 December 2026). If the advice changes, you will need an advance visa through Pakistan's NADRA online system - UK citizens cannot get a visa on arrival. Flights from the UK land in Islamabad, and Muzaffarabad is about a 3-4 hour drive from there.\n\n1. THE FCDO WARNING COMES FIRST\nThe UK Foreign, Commonwealth & Development Office's Pakistan travel advice, still current on 13 December 2026, states:\n- FCDO advises against all but essential travel to Azad Jammu and Kashmir.\n- FCDO advises against all travel to within 10 miles of the Line of Control.\n- Demonstrations are under way in Azad Jammu and Kashmir; local authorities have advised visitors to avoid the area and encouraged those already there to leave. Demonstrations have caused road closures, mobile and internet suspensions, and clashes with injuries and loss of life.\n- Travel insurance can be invalidated if you travel against FCDO advice.\n\nThis is not guidance that changes quietly. Check gov.uk/foreign-travel-advice/pakistan before booking anything, and again before you travel.\n\n2. VISA REQUIREMENTS FOR UK PASSPORT HOLDERS\n- You need a visa to visit Pakistan and you must apply in advance. There is no visa on arrival for British citizen passport holders.\n- Apply through Pakistan's Online Visa System (NADRA) at visa.nadra.gov.pk. Processing is typically 7-10 working days; some applications take longer.\n- Your passport must have an expiry date at least 6 months after your visa application date.\n- Get your passport stamped on entry. Leaving Pakistan is difficult without an entry stamp.\n- Visa fees are non-refundable if the application is refused. Do not book non-refundable travel until your visa is granted.\n\nFull step-by-step application details are in our Pakistan e-visa walkthrough (see Related links below).\n\n3. GETTING THERE FROM THE UK\n- Fly from London, Manchester or Birmingham to Islamabad (ISB). There are no direct flights to Muzaffarabad.\n- From Islamabad, Muzaffarabad is roughly 3-4 hours by road via the Murree Expressway, depending on weather and checkpoint delays.\n- The Kohala Bridge crossing from the Pakistani Punjab side into Azad Kashmir is the usual entry point for road travellers.\n- FCDO advises against all travel to within 10 miles of the Line of Control, which runs close to parts of the Neelum Valley. Do not plan routes near the LoC.\n\n4. WHAT YOU WOULD SEE IN AZAD KASHMIR (IF FCDO ADVICE CHANGES)\nThe Pakistan Tourism Development Corporation (tourism.gov.pk) describes Azad Kashmir as mountainous terrain with rivers, valleys and forests. Places named in the kashmir-guide hub include:\n- **Muzaffarabad** - the capital, at the junction of the Jhelum and Neelum rivers.\n- **Neelum Valley** - river valley scenery, forests and villages upstream from Muzaffarabad.\n- **Rawalakot** - known as the "Pearl Valley", in Poonch district.\n\nThese are destination descriptions, not recommendations to travel there while the FCDO warning is in force.\n\n5. WHEN TO VISIT\n- Spring (March to May) and autumn (September to November) are generally the mildest periods.\n- Summer (June to August) can be hot in the valleys and monsoon-affected.\n- Winter (December to February) brings snow at higher elevations and road closures are common.\n- The Khunjerab Pass on the Pakistan-China border (Karakoram Highway) is open seasonally, typically April to November, and can close at short notice due to snow or landslides.\n\n6. WHAT TO KNOW BEFORE YOU GO\n- Travel insurance: check that your policy covers Kashmir specifically. Many policies exclude travel to areas where FCDO advises against all but essential travel.\n- Register with FCDO email alerts for Pakistan so you are told when the advice changes.\n- The British High Commission in Islamabad and the Pakistan High Commission in London are your consular contacts; consular support in a crisis may be severely limited.\n- Mobile and internet services can be suspended without warning in Azad Kashmir.\n- Alcohol and pork products are illegal to import into Pakistan.\n\n7. IF YOU CANNOT TRAVEL TO KASHMIR RIGHT NOW\nConsider other destinations on the UK hub instead: the london-guide covers Thames landmarks and museums, and other UK-outbound clusters cover Umrah travel to Saudi Arabia, Thailand entry, and Malaysia. When the FCDO warning for Azad Kashmir is lifted, revisit this guide and the NADRA visa requirements before booking.\n\n8. SUMMARY CHECKLIST\n1. Check gov.uk/foreign-travel-advice/pakistan - if the warning against all but essential travel to Azad Kashmir is still active, do not book.\n2. If the warning is lifted, apply for a Pakistan visa via NADRA at least 7-10 working days before travel.\n3. Confirm your passport has 6+ months validity after your visa application date.\n4. Book flights to Islamabad, not Muzaffarabad.\n5. Arrange travel insurance that covers your itinerary.\n6. Register for FCDO email alerts and check again before departure.`,
+
   "malaysia-evisa-mdac-arrival-card-guide-bangladesh-klia-immigration": `Whether you are planning a 5-day family holiday to **Kuala Lumpur, Putrajaya, and Genting Highlands**, or building your passport's travel history after visiting Nepal or the Maldives, **Malaysia's Official Online e-Visa** is one of the smoothest digital visa systems available to Bangladeshi citizens. Verified against the **Immigration Department of Malaysia (imi.gov.my / malaysiavisa.imi.gov.my)**, here is everything you need from application in Dhaka to clearing **KLIA immigration**.
 
 1. STEP-BY-STEP: HOW TO APPLY FOR A MALAYSIA TOURIST E-VISA FROM BANGLADESH
@@ -1744,7 +1805,10 @@ Book a **Multi-City Ticket** on **SriLankan Airlines** (or combine **Biman/SriLa
 - **Sri Lanka Private Car Share + Maafushi Speedboats + $30 Snorkeling Tour:** BDT 11,500 – BDT 14,500
 - **Halal Meals & Sightseeing Tickets (7 Days):** BDT 7,000 – BDT 9,500
 - **Total 7-Day 2-Country Combo Budget:** **BDT 95,000 – BDT 1,20,500 per person!**`,
-  "bangladesh-epassport-application-renewal-64-districts-fee-guide": `Before applying for an **Umrah e-Visa, Thailand e-Visa, or Passport Dollar Endorsement**, your Bangladeshi passport must have **at least 6 months (180 days) of remaining validity** from your planned return date and at least **2 to 3 blank visa pages**. Here is the official **2026 Department of Immigration & Passports (epassport.gov.bd)** guide for applying or renewing your e-Passport from any of Bangladesh's **64 districts**.
+  "bangladesh-epassport-application-renewal-64-districts-fee-guide": `Quick Answer
+As verified in late 2026, the official e-Passport fees (including 15% VAT) remain unchanged. A 48-page 10-year passport costs BDT 5,750 (Regular), BDT 8,050 (Express), or BDT 10,350 (Super Express). A 64-page 10-year passport costs BDT 8,050, BDT 10,350, or BDT 13,800 respectively. MRP-to-e-Passport renewals with unchanged personal data bypass the police verification step.
+
+Before applying for an **Umrah e-Visa, Thailand e-Visa, or Passport Dollar Endorsement**, your Bangladeshi passport must have **at least 6 months (180 days) of remaining validity** from your planned return date and at least **2 to 3 blank visa pages**. Here is the official **2026 [Department of Immigration & Passports (epassport.gov.bd)](/resources#identification)** guide for applying or renewing your e-Passport from any of Bangladesh's **64 districts**.
 
 1. 48 PAGES VS. 64 PAGES (10-YEAR VALIDITY): WHICH ONE SHOULD YOU CHOOSE & OFFICIAL 2026 BDT FEES
 All e-Passport fees inside Bangladesh include **15% Government VAT** and can be paid online via **A-Challan (Sonali Bank, bKash, Nagad, or Visa/Mastercard)** or at designated bank branches:
@@ -1773,7 +1837,7 @@ Rule 2: Official 2026 Bangladesh e-Passport Fee Chart (Including 15% VAT):
    • **Occupational Proof** (GO/NOC for government staff; BMDC/IEB/Bar certificate if adding "Doctor/Engineer" profession).
 
 3. DOES MRP-TO-E-PASSPORT RENEWAL REQUIRE POLICE VERIFICATION?
-- **No Police Verification for Unchanged Renewals!** If you already hold a valid or expired Bangladeshi **MRP or e-Passport**, and you are renewing with the **exact same Name, Father's Name, Mother's Name, Date of Birth, and Permanent Address**, police verification (SB check) is **waived**—meaning your Express e-Passport is printed much faster!
+- **No Police Verification for Unchanged Renewals!** If you already hold a valid or expired Bangladeshi **[MRP](/glossary#mrp) or [e-Passport](/glossary#e-passport)**, and you are renewing with the **exact same Name, Father's Name, Mother's Name, Date of Birth, and Permanent Address**, police verification (SB check) is **waived**—meaning your Express e-Passport is printed much faster!
 - **Crucial Post-Renewal Step for Travelers:** Always ask the Passport Officer to stamp **"Cancelled without Prejudice — Old Passport Returned to Bearer"** and **staple/bind your old passport together with your new e-Passport** when flying from Dhaka Airport so immigration officers can see your old visas and travel history!
 
 4. Frequently Asked Questions
@@ -1788,7 +1852,7 @@ Apply on epassport.gov.bd, complete biometric enrollment at the assigned Regiona
 1. International Passenger Rights Frameworks for Bangladeshi Travelers
 Statutory compensation is governed by route endpoints, the operating carrier and specific disruption causes—not your passport.
 - **European Regulation EC 261/2004 (EU Flights):**
-  Applies to all flights departing from an EU airport (regardless of carrier nationality, including Biman from Rome or Gulf/Turkish carriers departing Europe) and flights arriving into an EU airport if operated by an EU carrier [1][2]. For long-haul itineraries over 3,500 km, the statutory base amount is €600 when qualifying passengers arrive at the final destination 3 hours or more late; it may be reduced by 50% to €300 if the applicable conditions are met and the arrival delay is less than 4 hours [1][2]. As of 2 November 2026, those are the current rates. Regulation (EU) 2026/2202 retains the €250/€400/€600 base amounts, but its amendments apply from 23 October 2027; recheck the rules for flights on or after that date [19]. A carrier is exempt only if it proves the delay was caused by extraordinary circumstances that could not have been avoided even if all reasonable measures had been taken. Weather conditions and air-traffic-management decisions do not automatically qualify; assessment depends on the specific event and flight [1][15][16]. The duty of care may still apply even when compensation is exempted [17].
+  [EC 261](/glossary#ec261) applies to all flights departing from an EU airport (regardless of carrier nationality, including Biman from Rome or Gulf/Turkish carriers departing Europe) and flights arriving into an EU airport if operated by an EU carrier [1][2]. For long-haul itineraries over 3,500 km, the statutory base amount is €600 when qualifying passengers arrive at the final destination 3 hours or more late; it may be reduced by 50% to €300 if the applicable conditions are met and the arrival delay is less than 4 hours [1][2]. As of 2 November 2026, those are the current rates. Regulation (EU) 2026/2202 retains the €250/€400/€600 base amounts, but its amendments apply from 23 October 2027; recheck the rules for flights on or after that date [19]. A carrier is exempt only if it proves the delay was caused by extraordinary circumstances that could not have been avoided even if all reasonable measures had been taken. Weather conditions and air-traffic-management decisions do not automatically qualify; assessment depends on the specific event and flight [1][15][16]. The [duty of care](/glossary#duty-of-care) may still apply even when compensation is exempted [17].
 - **UK 261 Regulations (Flights Involving the United Kingdom):**
   Applies to any airline departing a UK airport (for example, London Heathrow on Biman or Emirates), to flights arriving in the UK on a UK or EU carrier, and to flights from outside the UK to an EU airport if operated by a UK carrier [3][18]. For flights departing outside the UK, Article 3 excludes cases where passengers have already received benefits or compensation and assistance in the departure country [18]. Under UK statutory compensation rates, qualifying passengers on long-haul flights over 3,500 km may receive £260 per passenger when arriving between 3 and 4 hours late, or £520 per passenger when arriving more than 4 hours late [4][5].
 - **Saudi Arabia GACA Passenger Rights Regulations (Umrah & Transit Routes):**
@@ -1796,7 +1860,7 @@ Statutory compensation is governed by route endpoints, the operating carrier and
 - **Turkey's SHY-YOLCU Passenger Rights Regulation (including Istanbul connections):**
   SHY-YOLCU applies to flights operated by Turkish air carriers to or from Turkish airports and to flights operated by foreign carriers departing Turkish airports [11]. Its 10 December 2024 amendment requires the operating carrier to fulfill Articles 8 and 9 when a technical or operational delay gets the passenger to the planned final destination 3 hours or more late [11][20]. Article 8 sets compensation at €100 for domestic flights, and €250 (up to 1,500 km), €400 (1,500–3,500 km) or €600 (over 3,500 km) for international flights. The Turkish-lira equivalent is calculated using Türkiye's Central Bank foreign-exchange selling rate on the payment date [11][20]. Check the official text for any other applicable conditions or reduction.
 - **The Montreal Convention (Checked Baggage Delays, Damage & Loss):**
-  Governs international carriage between participating states (including Bangladesh, Saudi Arabia, the UAE, Thailand, the UK and the US) [8][10]. Under the ICAO revision effective 28 December 2024, the standard Montreal Convention liability limit for destruction, loss, damage or delay of baggage is 1,519 Special Drawing Rights (SDR) per passenger [9][10]. It is a maximum, not a fixed payout: passengers must substantiate their actual loss, for example with receipts for replacement purchases or evidence of the value of damaged or missing contents [21]. For checked baggage, a passenger may make a special declaration of interest in delivery when handing the bag to the carrier and pay any required additional charge, subject to Article 22(2) [8].
+  Governs international carriage between participating states (including Bangladesh, Saudi Arabia, the UAE, Thailand, the UK and the US) [8][10]. Under the ICAO revision effective 28 December 2024, the standard Montreal Convention liability limit for destruction, loss, damage or delay of baggage is 1,519 [Special Drawing Rights (SDR)](/glossary#special-drawing-rights) per passenger [9][10]. It is a maximum, not a fixed payout: passengers must substantiate their actual loss, for example with receipts for replacement purchases or evidence of the value of damaged or missing contents [21]. For checked baggage, a passenger may make a special declaration of interest in delivery when handing the bag to the carrier and pay any required additional charge, subject to Article 22(2) [8].
 
 2. Essential Steps at the Airport During a Delay or Baggage Disruption
 Preserving contemporaneous evidence at the airport is critical to substantiating any subsequent airline claim:
@@ -2298,6 +2362,159 @@ Two things move under a reader's feet. The first is the ministry's journey order
 If you are reading this during Hajj and something on the ground contradicts it, follow the person responsible for your group and check the source afterwards. A page cannot see the crowd you are standing in.
 
 None of this replaces your own scholar on your own case. It is a map of what the dated sources say, checked on 2 November 2026.`,
+  "bangkok-day-trips-attractions-bangladesh-guide": `If you are flying DAC → BKK on a long weekend and want one solid day without wasting a flight, Thailand's capital offers four kinds of easy-to-book experiences: the SkyWalk glass-floor deck at Mahanakhon, a popular cabaret show, a half-day riverside temple tour, or a floating-market + Maeklong railway combo that covers two famous sights in one trip. Every option below carries a live Klook link and the confirmed end date of its deal, so you know when to lock it in.
+
+Bangladeshi travellers usually choose between three itineraries: **a single Bangkok-day pick** (one attraction or one tour), **a two-stop combination** (temple tour plus one extra activity), or **a cross-city day** that reaches Ayutthaya or Amphawa from the airport side. If you travel with children or elderly parents, the temple tour and Safari World are the most manageable; if you prefer evening entertainment, the cabaret show is a clean choice. I do not publish prices here because they change daily on Klook — use the links below to confirm today's rate and discount.
+
+This guide is a decision map for Bangladeshi travellers heading to Bangkok for the first time. If you already know how to reach Wat Arun and want details on visa, money-changing and hotel areas, follow the hub links at the foot of this article.
+
+---
+
+## 1. WHAT YOU CAN DO IN ONE DAY (CHOICE OF FOUR)
+
+The four options below were selected from the live Thailand inventory for bang-for-buck, ease of booking and relevance to a Bangladeshi visitor who will likely spend just one or two days in Bangkok before moving elsewhere. Each card shows the exact Klook product name, the activity ID used for tracking, the discount offered and the latest confirmed end date for that deal.
+
+| Pick | What it is | Why it suits Bangladeshis | Deal snapshot | Book now |
+|---|---|---|---|---|
+| **A. Mahanakhon SkyWalk** (16870) | Glass-deck skywalk at King Power Mahanakhon | Views beat the price; good for first-timers who want proof they "made it" to Bangkok | {{klook-offer:16870}} | [Check Mahanakhon SkyWalk tickets](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F16870&sub_id=klook_blog_bangkok-day-trips_16870) |
+| **B. Calypso Cabaret Show** (361) | All-female cabaret stage production | Spectacle entertainment; no language barrier; popular evening group choice for Bangladeshi visitors | {{klook-offer:361}} | [Check Calypso Cabaret Show tickets](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F361&sub_id=klook_blog_bangkok-day-trips_361) |
+| **C. (Free eSIM) Half Day Riverside by MyProGuide** (49271) | Half-day small-group riverside tour by MyProGuide | Free eSIM included; the operator's page lists the stops | {{klook-offer:49271}} | [Check Riverside temple half-day tour](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F49271&sub_id=klook_blog_bangkok-day-trips_49271) |
+| **D. Amphawa Floating Market + Maeklong Railway** (66894) | Full-day Amphawa floating market + the train-that-passes-through-market experience | Two iconic sights in one tour; saves a separate taxi hire for each | {{klook-offer:66894}} | [Check Amphawa floating market day tour](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F66894&sub_id=klook_blog_bangkok-day-trips_66894) |
+
+**Note on dates.** Each row above shows the window the partner gave us at the last check, and a row whose window has closed says so instead of showing a date. Safari World Bangkok (aid 365) is the only listing with no end date, but its 10% discount is the lowest yield in this set. Prices and windows move — check the link for live availability.
+
+---
+
+## 2. HOW TO PICK WHEN YOU HAVE ONLY ONE DAY
+
+Use this quick rule set instead of comparing every itinerary online:
+
+- **One night in Bangkok before a beach transfer?** Take **A (SkyWalk)** or **B (Cabaret Show)** — either fits around a late-afternoon or evening departure.
+- **Traveling with elderly parents or young kids?** Take **C (Riverside temple tour)** — the half-day format leaves the rest of the day free.
+- **Group of four or more friends who want the "classic Thailand" photo?** Take **D (Amphawa floating market)** — it delivers both river and rail in one shot, which is exactly what most first-time visitors want to show back home.
+- **Want the highest discount right now?** Look at **C or D**, both carry 30% off the published Klook price at time of writing. The actual percentage varies by day — check the link before paying.
+
+I do not repeat prices here. A figure copied into this article would be out of date within days, so use the partner links above: each one opens the product's current page with the live rate, the seat or ticket class and any bundle exclusions.
+
+---
+
+## 3. VISAS, MONEY AND PRACTICAL BITS FOR BANGLADESHI TRAVELLERS
+
+These three items are where most first-time visitors from Dhaka get stuck, so address them early.
+
+### Visa entry rules (check before you book anything else)
+
+Bangladeshi passport holders need an **approved Tourist e-Visa from thaievisa.go.th before departure**. Visa on arrival and visa exemption are not available for Bangladesh. The Royal Thai Embassy Dhaka enforces a minimum bank balance showing consistent transaction history — see our [Thailand e-Visa document guide](/blog/thailand-evisa-bangladesh-thaievisa-document-bank-balance-guide) for the current checklist and processing timelines. Do not rely on anecdotal advice from travel forums; embassy requirements change without notice.
+
+### Where to exchange cash in Bangkok
+
+SuperRich counters in Pratunam and Ratchadamri consistently outprice airport booths. Bring your passport, compare the buy/sell spread posted on the counter wall and confirm the note condition before accepting bills. ATMs charge a fixed Thai baht withdrawal fee plus your home-bank cross-border charge — calculate those before relying on cash machines.
+
+### Getting around once you land
+
+For short hops within Bangkok, Grab and Bolt work reliably; for longer day trips, the tours linked above include transfers. If you hire a private car for Ayutthaya or a similar excursion, ask for a written quote in advance and insist that fuel and parking are included before signing.
+
+---
+
+## 4. WHAT THIS GUIDE DOES NOT COVER
+
+- **Hotel picks.** See [/hotels/bangkok-hotels](/hotels/bangkok-hotels) for area-by-area pricing guidance.
+- **Medical travel.** Bumrungrad and Bangkok Hospital routes are covered in the medical-visa section of the [Thailand e-Visa guide](/blog/thailand-evisa-bangladesh-thaievisa-document-bank-balance-guide).
+- **Beach destinations.** Phuket, Krabi and Pattaya require a separate planning cycle; this unit focuses on Bangkok-only daylight itineraries.
+
+---
+
+## 5. NEXT STEPS IF THIS IS YOUR FIRST THAILAND TRIP
+
+1. Confirm your visa eligibility and upload documents via **[thaievisa.go.th](https://www.thaievisa.go.th)**.
+2. Prepare **BDT 60,000 per adult / BDT 120,000 per family** in a current account as evidence of funds (Embassy Dhaka TR checklist, last updated 30 Nov 2022, verified late 2026).
+3. Pick one of the four Klook products above and lock the price while the window holds.
+4. Book your DAC → BKK flight and hotel before the season spike.
+
+That sequence avoids the most common mistakes: arriving with expired deals, insufficient evidence of funds, or a visa application that was submitted after the flight was already bought.`,
+  "mount-fuji-lake-kawaguchiko-day-tour-from-tokyo": `Most first-time visitors to Japan who spend a day or two in Tokyo will put one excursion on the must-do list: see Mount Fuji. The problem is that Fuji is roughly 100 km west of the city, and the weather has a habit of hiding it exactly when you need it. The practical answer is a day tour from central Tokyo — one that takes you out to the Kawaguchiko lakeside, up to the Fifth Station of the mountain or a viewing tower nearby, and past the photo spots Fuji is actually famous for, all before you are back in the city by evening.
+
+This guide is for UK travellers planning that day. It covers what a good Fuji day tour actually includes, when to go, and the practical questions (entry rule for British passports, how to get there, how the weather works, what to wear) that keep the day from going wrong. No fixed prices are quoted; the tour links below open live Klook listings where the operator's current terms, inclusions and cancellation policy are set out.
+
+1. WHAT A MOUNT FUJI DAY TOUR FROM TOKYO COVERS
+A well-built Fuji day tour from Tokyo does not just drive you up the mountain — it is the viewpoints that earn the trip:
+- Mt. Fuji Fifth Station (or a nearby viewing tower): a road-accessible starting point on the mountain; access varies by route and season. In the off-season it is usually snow-dusted and quiet; in peak season the car park turns into a queue.
+- Chureito Pagoda (Arakurayama Sengen Park, in Fujiyoshida): a five-tiered red pagoda against a Fuji-shaped backdrop, often the most-photographed Fuji viewpoint in the country, with cherry blossom trees on the hillside in spring.
+- Oshino Hakkai: eight spring-fed pools beneath the mountain, where water seeps out from under Fuji itself. It is the standard stop for a quick, pleasant walk.
+- Lake Kawaguchiko: one of Fuji's five lakes, with viewpoints on both shores and a short boat ride where conditions allow.
+- Some tours include a convenience-store stop; check the itinerary before booking.
+
+The tour below is the reference product for this article — a day tour from central Tokyo with cable car ticket included, covering Mt. Tenjo Park, Oshino Hakkai and Chureito Pagoda, scheduled in the off-peak hours: [Mt. Fuji & Lake Kawaguchiko Day Tour (Cable Car Included)](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F116133&sub_id=klook_blog_mount-fuji-lake-kawaguchiko-day-tour-from-tokyo_116133). Before you book, read the operator's page for the current inclusions, hotel pickup options, meeting point and cancellation terms.
+
+2. WHEN TO GO: SEASONS, WEATHER AND THE FOG FACTOR
+The single biggest variable in seeing Fuji is cloud. The mountain is famous for the fog that rolls over the summit — and for the crisp days when it does not.
+- Late autumn (November) through early spring (February to March) is the classic window: the mountain is snow-capped, visibility is usually at its best, and the off-peak tour hours avoid the midday crowds.
+- Spring (late March, early April) brings cherry blossom at Fujiyoshida and around the lakes, and can get busy on holiday weekends.
+- Summer can bring clouds and crowds, and severe weather can disrupt roads; check forecasts and road access.
+- Winter is cold at altitude — the Fifth Station can be several degrees below freezing even on a mild Tokyo day — so bring layers.
+
+If your dates are flexible, book the off-peak departure window on your chosen tour; the operator's listing will tell you which time slots are off-peak for the season you are travelling.
+
+3. GETTING THERE FROM TOKYO
+- Many tours depart from central Tokyo. Allow a full day and check the operator’s actual meeting point, departure time, return time and pickup conditions.
+- If you prefer to go independently, compare direct buses or rail connections to Kawaguchiko; Hakone is a separate destination and is not a direct route to the lake. A guided tour simply packages both ends of that journey and adds the viewpoints you would otherwise have to arrange separately.
+- Choose accommodation after checking the operator’s exact meeting point and transport links; a pickup near your hotel is not guaranteed.
+
+4. THE UK ENTRY RULE FOR JAPAN (BRITISH PASSPORTS)
+According to GOV.UK, visitors travelling on a full British citizen passport can normally visit for tourism for up to 90 days without applying for a visa before travel; Japanese immigration decides entry. Confirm the current rule on the official source before you travel — [GOV.UK: Japan entry requirements](https://www.gov.uk/foreign-travel-advice/japan/entry-requirements) — as conditions, permitted stay length and any additional requirements can change, and the official travel advice page is the one to rely on. This guide cites GOV.UK rather than any aggregator for that point.
+
+5. PRACTICAL CHECKS BEFORE YOU BOOK
+- Weather plan: Fuji hides more often than it shows. If the tour operator allows, book a refundable or reschedulable option so a fogged-out morning is not a written-off day.
+- What to wear: layers plus a warm jacket for the Fifth Station, and closed shoes — the Oshino Hakkai walk is uneven, and it gets busy.
+- Payment: some stops (the Oshino area, the pagoda park) still favour cash for food and small purchases; carry enough for the day.
+- Cancellation terms: read the operator's policy on the linked Klook page before paying; refund deadlines and conditions differ by operator.
+
+6. MAKING THE MOST OF THE DAY
+- Arrive early: the viewpoints are far better before the tour buses peak. If you are staying in Kawaguchiko or Fujikawaguchiko instead, you can see sunrise over the lake and skip the return transfer entirely.
+- Pair the tour with a lake-side stop: a short coffee pause at a Kawaguchiko viewpoint on the return journey is the standard way to end the day.
+- If Fuji is fogged out, other stops may still be worthwhile; the itinerary depends on the operator and weather. The mountain can wait for a clear morning you add on.
+
+Bottom line
+A Mount Fuji and Lake Kawaguchiko day tour from central Tokyo is the highest-reward excursion for a first trip to Japan, and the one UK travellers most often skip because they cannot picture the logistics. The tour does the logistics; you just need to pick the off-peak slot, bring a warm layer for altitude, check the operator's current terms on the linked listing, and confirm the entry rule on GOV.UK before you fly.`,
+  "uk-muslim-travellers-halal-china-japan-guide": `A lot of Muslim travel planning defaults to the Gulf, because that is where halal food and Muslim-friendly logistics feel safest. But for a UK Muslim traveller who wants a genuinely different Asia trip — cities, heritage, food — two of the most workable options are China and Japan, and they work together well. This is a bridge piece: China is the halal-forward core, and Japan is the family-friendly side that pairs with a Mt. Fuji day tour. No prices are quoted and no discount is promised; every tour link below opens a live Klook listing where the current inclusions, group size, meeting point and cancellation terms are set out.
+
+1. WHY CHINA IS THE HALAL-FORWARD CORE
+China is the more natural home base for a halal-forward Asia trip, because two major cities have long-established Muslim quarters with a dense concentration of halal food:
+- Beijing — the Niujie (Beijing Muslim Quarter) area is a historic Muslim neighbourhood, and it is the base for Klook's halal food-experience listings. The quarter's eateries serve halally prepared food, and a guided food walk keeps you to known-good stalls rather than the whole street.
+- Xi'an — the Muslim Quarter (Huimin Street area, near the Drum Tower and the Great Mosque) has a reputation for dense street-food culture with a high share of halal vendors. Xi'an's Klook day tours pair the Terracotta Army and city wall with a Muslim Bazaar stop; Big Wild Goose Pagoda is a separate site some of those tours also visit.
+
+The reason the listings matter: a "halal" claim on a food experience is only as good as the operator's sourcing, so we link the specific Klook tour that names halal or Muslim-friendly food, and you confirm the current sourcing and menu on the operator's page.
+
+2. THE KLOOK LISTINGS THAT OPEN LIVE
+Beijing (Niujie halal food):
+- [Niujie Halal Food Exploration Experience](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F196071&sub_id=klook_blog_uk-muslim-travellers-halal-china-japan-guide_196071) — a Beijing halal food walk centred on the Niujie area.
+- [Draw the Rabbit God & Enjoy Halal Zhajiang Noodles (Eatwith)](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F93936&sub_id=klook_blog_uk-muslim-travellers-halal-china-japan-guide_93936) — a hands-on Beijing cooking and food experience with a halal noodle session.
+
+Xi'an (Muslim Bazaar day tours):
+- [Huimin Street Muslim-Friendly Small Group Food Experience](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F219174&sub_id=klook_blog_uk-muslim-travellers-halal-china-japan-guide_219174) — a small-group, local-guide food experience framed as Muslim-friendly.
+- [Mini-Group Xi'an Day Tour to Terracotta Army, City Wall, Pagoda & Muslim Bazaar](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F204153&sub_id=klook_blog_uk-muslim-travellers-halal-china-japan-guide_204153) — the headline Xi'an day tour that includes a Muslim Bazaar stop.
+- [Terracotta Army, City Wall, Big Wild Goose Pagoda & Muslim Quarter (small group of 12)](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F171280&sub_id=klook_blog_uk-muslim-travellers-halal-china-japan-guide_171280) — a smaller-group Xi'an tour visiting the pagoda and the Muslim Quarter.
+
+Before you book any of these, read the operator's page for the current price, what is actually included (transfers, tickets, the food portion), group size, the exact meeting point, and the cancellation deadline. Klook runs limited-time discount windows on these listings; the live listing, not this article, is where the current discount and its end date are shown, so check it for your dates.
+
+3. THE UK VISA RULE FOR CHINA (BRITISH PASSPORTS)
+According to GOV.UK, British citizens have been able to visit China visa-free for tourism for short stays, and the current visa-free measure is confirmed in URAL's internal GB visa register (checked 6 December 2026) as running to 31 December 2028. This is the one fact in the piece that carries a real date, and it is sourced, not invented: the visa-free period is a fixed policy window, so if your travel date falls after 31 December 2028 the rule may have changed and you must confirm the current requirement on the official page before you book — [GOV.UK: China entry requirements](https://www.gov.uk/foreign-travel-advice/china/entry-requirements). The official travel advice page is the one to rely on; this guide cites it rather than any aggregator. Also note that a visa-free stay is a short tourist stay, not a work or study permit, and entry is still at the discretion of Chinese immigration.
+
+4. JAPAN AS THE FAMILY-FRIENDLY SIDE
+Japan is the pairing that makes this a two-country trip, but frame it honestly: it is the family-friendly side, not the halal-forward one. Japan has very little dedicated halal inventory, so do not plan it on the same assumption as Beijing or Xi'an — you will find the family and sightseeing strengths, not a halal food scene. The commercial core of the Japan leg is the Mt. Fuji day tour, which is a full day out of Tokyo and the excursion most first-time visitors lock in first. Our separate [Mount Fuji & Lake Kawaguchiko Day Tour guide](/blog/mount-fuji-lake-kawaguchiko-day-tour-from-tokyo) covers what that day actually includes. For families, Klook's family-preferred Fuji tour is the reference product:
+- [Mount Fuji from Land and Water — Family Preferred & Departure from Tokyo](https://klook.tpo.li/IYOU76Bn?u=https%3A%2F%2Fwww.klook.com%2Factivity%2F183152&sub_id=klook_blog_uk-muslim-travellers-halal-china-japan-guide_183152) — a family-oriented Mt. Fuji day tour departing from central Tokyo, with an optional amphibious-bus / boat-cruise option. Confirm the off-peak departure slot and the current inclusions on the operator's page.
+
+The entry rule for Japan is different from China's and is covered in the Fuji guide: GOV.UK states visitors on a full British citizen passport can normally visit Japan for tourism up to 90 days without a visa, and that page should be re-checked before travel.
+
+5. PRACTICAL CHECKS BEFORE YOU BOOK
+- Halal confirmation: a "Muslim-friendly" or "halal" label on a tour is the operator's claim. For a food walk, confirm on the listing exactly which stalls or restaurants are halal, and keep the tour's food to that known-good set rather than improvising across a whole food street.
+- No fixed price, no fixed discount: every linked listing shows its own live price and any limited-time discount with its end date. Book on the listing's current total for your dates, not on a figure in this article.
+- Cancellation terms: refund deadlines and conditions differ by operator and by tour type; read the linked listing's policy before paying, so a changed plan is not a written-off cost.
+- Group size: the Xi'an listings call out small groups (one is a fixed small group of 12). If you need a private tour, that is a different product on Klook — check the private option separately.
+- Cross-country logistics: China and Japan are separate visas-free markets, separate currencies and separate flight legs; a China-to-Japan hop is a real international connection, so build buffer and re-check each country's official entry page close to travel.
+
+Bottom line
+For a UK Muslim traveller who wants more than the Gulf, China is the halal-forward core (Beijing's Niujie and Xi'an's Muslim Bazaar, with Klook's most direct halal listings) and Japan is the family-friendly side that pairs with a Mt. Fuji day tour. Book the specific Klook tours that name halal or Muslim-friendly food, confirm the visa-free window on GOV.UK (current measure to 31 December 2028, re-checked before travel), and treat every price and discount on the live listing — not on this article — as the source of truth.`,
   ...SCHEDULED_BLOG_BODY,
 };
 

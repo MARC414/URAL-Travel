@@ -2,6 +2,9 @@ import React, { useState } from "react";
 import { CheckSquare, Check, Plane, Search, Copy, Send, ArrowRight } from "lucide-react";
 import { AscentMark } from "./AscentMark";
 import { AirHelpWidget } from "./AirHelpWidget";
+import { UkFlightCompensator } from "./UkFlightCompensator";
+import { UkAtolChecker } from "./UkAtolChecker";
+import { UkEsimComparator } from "./UkEsimComparator";
 import { trackWhatsAppInquiry } from "../utils/analytics";
 import { checklistProgress } from "../utils/checklistProgress";
 import { trackToolOpen, trackToolResult, type ToolId } from "../utils/toolAnalytics";
@@ -60,7 +63,7 @@ const AIRPORTS_DIRECTORY: AirportItem[] = [
   { code: "IST", city: "Istanbul", name: "Istanbul Airport", country: "Turkey", category: "global", airlines: "Turkish Airlines, Biman" },
 ];
 
-type ActiveTool = "converter" | "calculator" | "packing" | "airhelp" | "airports";
+type ActiveTool = "converter" | "calculator" | "packing" | "airhelp" | "airports" | "uk261" | "atol" | "esim";
 
 interface InteractiveToolsProps {
   /**
@@ -79,7 +82,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
       const tab = params.get("tab");
-      if (tab === "airhelp" || tab === "converter" || tab === "calculator" || tab === "packing" || tab === "airports") {
+      if (tab === "airhelp" || tab === "converter" || tab === "calculator" || tab === "packing" || tab === "airports" || tab === "uk261" || tab === "atol" || tab === "esim") {
         return tab;
       }
     }
@@ -90,7 +93,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
     if (typeof window === "undefined" || initialTool) return;
     const params = new URLSearchParams(window.location.search);
     const tab = params.get("tab");
-    if (tab === "airhelp" || tab === "converter" || tab === "calculator" || tab === "packing" || tab === "airports") {
+    if (tab === "airhelp" || tab === "converter" || tab === "calculator" || tab === "packing" || tab === "airports" || tab === "uk261" || tab === "atol" || tab === "esim") {
       setActiveTool(tab);
     }
   }, [typeof window !== "undefined" ? window.location.search : "", initialTool]);
@@ -112,6 +115,9 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
     packing: "packing-checklist",
     airports: "airport-codes",
     airhelp: "flight-delay-claim",
+    uk261: "uk261-compensator",
+    atol: "atol-checker",
+    esim: "esim-comparator",
   };
   React.useEffect(() => {
     const tool = TOOL_ID_BY_TAB[activeTool];
@@ -155,8 +161,8 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
   // WhatsApp Inquiry Generator State
-  const [inquiryOrigin, setInquiryOrigin] = useState("DAC");
-  const [inquiryDestination, setInquiryDestination] = useState("DXB");
+  const [inquiryOrigin, setInquiryOrigin] = useState("");
+  const [inquiryDestination, setInquiryDestination] = useState("");
   const [inquiryDate, setInquiryDate] = useState("");
   const [inquiryReturnDate, setInquiryReturnDate] = useState("");
   const [inquiryPassengers, setInquiryPassengers] = useState("1 Adult");
@@ -187,8 +193,12 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
   const generateWhatsAppInquiryUrl = () => {
     const originItem = AIRPORTS_DIRECTORY.find((a) => a.code === inquiryOrigin);
     const destItem = AIRPORTS_DIRECTORY.find((a) => a.code === inquiryDestination);
-    const originLabel = originItem ? `${originItem.city} (${originItem.code})` : inquiryOrigin;
-    const destLabel = destItem ? `${destItem.city} (${destItem.code})` : inquiryDestination;
+    const originLabel = originItem
+      ? `${originItem.city} (${originItem.code})`
+      : inquiryOrigin || "any origin";
+    const destLabel = destItem
+      ? `${destItem.city} (${destItem.code})`
+      : inquiryDestination || "any destination";
 
     const message = [
       `Assalamu Alaikum URAL, I have a question about a flight route:`,
@@ -275,6 +285,39 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
           >
             {isBn ? "ফ্লাইট-সমস্যার দাবি যাচাই (AirHelp)" : "Flight Disruption Check (AirHelp)"}
           </button>
+          <button
+            id="tool-nav-uk261"
+            type="button"
+            aria-pressed={activeTool === "uk261"}
+            onClick={() => setActiveTool("uk261")}
+            className={`min-h-11 px-2 py-2 rounded-md font-semibold leading-tight text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] sm:px-3 ${
+              activeTool === "uk261" ? "bg-[#F6B73C] text-brand-navy shadow-sm" : "text-slate-300 hover:text-white"
+            }`}
+          >
+            {isBn ? "ইউকে ইউরোপ দেরি ক্ষতিপূরণ (UK261)" : "UK/EU Delay Compensation (UK261)"}
+          </button>
+          <button
+            id="tool-nav-atol"
+            type="button"
+            aria-pressed={activeTool === "atol"}
+            onClick={() => setActiveTool("atol")}
+            className={`min-h-11 px-2 py-2 rounded-md font-semibold leading-tight text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] sm:px-3 ${
+              activeTool === "atol" ? "bg-[#F6B73C] text-brand-navy shadow-sm" : "text-slate-300 hover:text-white"
+            }`}
+          >
+            {isBn ? "এটোল সুরক্ষা যাচাই (ATOL)" : "ATOL Protection Check"}
+          </button>
+          <button
+            id="tool-nav-esim"
+            type="button"
+            aria-pressed={activeTool === "esim"}
+            onClick={() => setActiveTool("esim")}
+            className={`min-h-11 px-2 py-2 rounded-md font-semibold leading-tight text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] sm:px-3 ${
+              activeTool === "esim" ? "bg-[#F6B73C] text-brand-navy shadow-sm" : "text-slate-300 hover:text-white"
+            }`}
+          >
+            {isBn ? "ইসিম ও রোএমিং তুলনা" : "eSIM & Roaming"}
+          </button>
         </div>
       </div>
 
@@ -356,6 +399,27 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
           </div>
         )}
 
+        {/* TOOL 7: UK/EU REGULATION 261/2004 DELAY COMPENSATION STARTING POINT */}
+        {activeTool === "uk261" && (
+          <div className="animate-fade-in">
+            <UkFlightCompensator />
+          </div>
+        )}
+
+        {/* TOOL 8: ATOL PACKAGE-PROTECTION CHECKER */}
+        {activeTool === "atol" && (
+          <div className="animate-fade-in">
+            <UkAtolChecker />
+          </div>
+        )}
+
+        {/* TOOL 9: eSIM / ROAMING COMPARATOR */}
+        {activeTool === "esim" && (
+          <div className="animate-fade-in">
+            <UkEsimComparator />
+          </div>
+        )}
+
         {/* TOOL 6: IATA AIRPORT CODES & WHATSAPP FLIGHT INQUIRY GENERATOR */}
         {activeTool === "airports" && (
           <div className="space-y-8 animate-fade-in">
@@ -402,6 +466,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
                     onChange={(e) => setInquiryOrigin(e.target.value)}
                     className="w-full min-h-11 bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#F6B73C]"
                   >
+                    <option value="">Select origin (optional)</option>
                     <optgroup label="Bangladesh Hubs">
                       <option value="DAC">DAC — Dhaka (Hazrat Shahjalal)</option>
                       <option value="CGP">CGP — Chattogram (Shah Amanat)</option>
@@ -428,6 +493,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
                     onChange={(e) => setInquiryDestination(e.target.value)}
                     className="w-full min-h-11 bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#F6B73C]"
                   >
+                    <option value="">Select destination (optional)</option>
                     <optgroup label="Middle East">
                       <option value="DXB">DXB — Dubai International, UAE</option>
                       <option value="SHJ">SHJ — Sharjah (Air Arabia Hub)</option>
@@ -512,7 +578,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
                 <span className="text-[11px] text-slate-400">
-                  Ready to send via WhatsApp: <strong className="text-white font-mono">{inquiryOrigin} ➔ {inquiryDestination}</strong> ({inquiryDate || "Flexible date"})
+                  Ready to send via WhatsApp: <strong className="text-white font-mono">{inquiryOrigin || "any origin"} → {inquiryDestination || "any destination"}</strong> ({inquiryDate || "Flexible date"})
                 </span>
                 <a
                   href={generateWhatsAppInquiryUrl()}

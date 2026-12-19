@@ -1,4 +1,7 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   dhakaCalendarDate,
   formatBengaliPublishDate,
@@ -6,6 +9,7 @@ import {
   getPostsDueForPublishing,
   isPostIncludedInBuild,
   loadScheduledBlogPosts,
+  resolveScheduledAffiliateCtaPair,
 } from "./scheduledPosts";
 
 const nowAtDhakaEarlyMorning = new Date("2026-10-14T21:01:00.000Z");
@@ -36,6 +40,20 @@ assert.equal(getPostsDueForPublishing(dueFixtures, nowAtPublish, true).length, 2
 
 const repoPosts = loadScheduledBlogPosts();
 assert.ok(repoPosts.length >= 4, "the retained articles must stay in content/blog");
+
+const ukHubPost = repoPosts.find((post) => post.slug === "umrah-hajj-guide-united-kingdom-2026");
+assert.ok(ukHubPost, "the UK Umrah pillar must remain in content/blog");
+assert.equal(ukHubPost.englishOnly, true, "the UK hub must be declared English-only");
+assert.equal(ukHubPost.bengaliBody, "", "the UK hub must carry no Bengali body section");
+assert.equal(ukHubPost.titleBn, "", "the UK hub must carry no Bengali title");
+assert.equal(ukHubPost.summaryBn, "", "the UK hub must carry no Bengali summary");
+assert.equal(ukHubPost.categoryBn, "", "the UK hub must carry no Bengali category");
+assert.equal(ukHubPost.authorBn, "", "the UK hub must carry no Bengali author metadata");
+assert.equal(ukHubPost.readTimeBn, "", "the UK hub must carry no Bengali read-time metadata");
+assert.equal(ukHubPost.internalLinksBn.length, 0, "the UK hub must carry no Bengali internal links");
+assert.ok(ukHubPost.englishBody.includes("## Can I go to Umrah from the UK?"));
+assert.ok(ukHubPost.englishBody.includes("Frequently Asked Questions"));
+assert.doesNotMatch(ukHubPost.englishBody, /[\u0980-\u09FF]/, "the UK hub body must contain no Bengali letters");
 for (const retainedSlug of [
   "coxs-bazar-travel-guide-flights-train-hotels-costs-bangladesh",
   "kathmandu-to-coxs-bazar-flights-route-status-booking",
@@ -281,3 +299,131 @@ function sitemapFor(posts: { slug: string; present: boolean }[], outage = false)
 }
 
 console.log("Scheduled blog live-sitemap self-heal (check once, publish only the missing, no repeat rebuilds) all pass.");
+
+// Scheduled eVisas destination-campaign validation and generated-module ignore guard.
+{
+  const paired = resolveScheduledAffiliateCtaPair(
+    {
+      affiliateCtaProvider: "evisas",
+      affiliateCtaHeadline: "Check UAE tourist eVisa options",
+      affiliateCtaBody: "Review eligibility and official terms before applying.",
+      affiliateCtaCampaign: "uae",
+      affiliateCtaBnProvider: "evisas",
+      affiliateCtaBnHeadline: "UAE ট্যুরিস্ট ই-ভিসার সুযোগ দেখুন",
+      affiliateCtaBnBody: "আবেদনের আগে যোগ্যতা ও সরকারি শর্ত যাচাই করুন।",
+    },
+    "fixture.md",
+  );
+  assert.equal(paired.affiliateCta?.campaign, "uae");
+  assert.equal(paired.affiliateCtaBn?.campaign, "uae", "BN inherits EN eVisas campaign automatically");
+
+  const accountLevel = resolveScheduledAffiliateCtaPair(
+    {
+      affiliateCtaProvider: "evisas",
+      affiliateCtaHeadline: "Check visa options",
+      affiliateCtaBody: "Verify official conditions first.",
+    },
+    "fixture.md",
+  );
+  assert.equal(accountLevel.affiliateCta?.campaign, undefined);
+
+  assert.throws(
+    () =>
+      resolveScheduledAffiliateCtaPair(
+        {
+          affiliateCtaProvider: "klook",
+          affiliateCtaHeadline: "Klook headline",
+          affiliateCtaBody: "Klook body",
+          affiliateCtaCampaign: "uae",
+        },
+        "fixture.md",
+      ),
+    /only when affiliateCtaProvider is "evisas"/,
+  );
+  assert.throws(
+    () =>
+      resolveScheduledAffiliateCtaPair(
+        {
+          affiliateCtaProvider: "evisas",
+          affiliateCtaHeadline: "eVisas headline",
+          affiliateCtaBody: "eVisas body",
+          affiliateCtaCampaign: "mars",
+        },
+        "fixture.md",
+      ),
+    /uae, morocco, thailand/,
+  );
+  assert.throws(
+    () =>
+      resolveScheduledAffiliateCtaPair(
+        {
+          affiliateCtaProvider: "evisas",
+          affiliateCtaHeadline: "UAE headline",
+          affiliateCtaBody: "UAE body",
+          affiliateCtaCampaign: "uae",
+          affiliateCtaBnProvider: "evisas",
+          affiliateCtaBnHeadline: "মরক্কো শিরোনাম",
+          affiliateCtaBnBody: "মরক্কো বিবরণ",
+          affiliateCtaBnCampaign: "morocco",
+        },
+        "fixture.md",
+      ),
+    /must match affiliateCtaCampaign/,
+  );
+  assert.throws(
+    () =>
+      resolveScheduledAffiliateCtaPair(
+        {
+          affiliateCtaProvider: "airalo",
+          affiliateCtaHeadline: "Stay connected",
+          affiliateCtaBody: "Install an eSIM before boarding.",
+          affiliateCtaBnProvider: "klook",
+          affiliateCtaBnHeadline: "ভিন্ন পার্টনার",
+          affiliateCtaBnBody: "বাংলা সংস্করণে আলাদা পার্টনার দেওয়া যাবে না।",
+        },
+        "fixture.md",
+      ),
+    /must match affiliateCtaProvider/,
+  );
+  assert.throws(
+    () =>
+      resolveScheduledAffiliateCtaPair(
+        { affiliateCtaCampaign: "thailand" },
+        "fixture.md",
+      ),
+    /requires affiliateCtaProvider/,
+  );
+
+  const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+  const gitignore = fs.readFileSync(path.join(rootDir, ".gitignore"), "utf8");
+  for (const generated of [
+    "src/data/scheduledBlogIndex.generated.ts",
+    "src/data/scheduledBlogAeoPanels.generated.ts",
+    "src/data/scheduledBlogPosts.generated.ts",
+    "src/data/scheduledBlogBodies.generated.ts",
+    "src/data/scheduledBengaliBlogs.generated.ts",
+    "src/data/scheduledBlogSeo.generated.ts",
+  ]) {
+    assert.ok(gitignore.includes(generated), `.gitignore must ignore ${generated}`);
+  }
+}
+console.log("Scheduled eVisas campaign frontmatter & generated-module .gitignore guards pass.");
+
+// Owner-authorised UK fraud publication: retain the source's five cases while
+// correcting the payment qualifications in both locales.
+const fraudPost = repoPosts.find(post => post.slug === "uk-hajj-umrah-fraud-guide");
+assert.ok(fraudPost);
+assert.equal(fraudPost.status, "scheduled");
+assert.equal(fraudPost.publishDate, "2026-11-26");
+assert.equal(fraudPost.category, "Hajj & Umrah");
+assert.equal(fraudPost.journeyStage, "prepare");
+assert.equal(fraudPost.coverImage, "home_application_help");
+assert.ok(fraudPost.references.length >= 10);
+assert.deepEqual(fraudPost.internalLinksEn.map(x => x.path), fraudPost.internalLinksBn.map(x => x.path));
+assert.equal((fraudPost.englishBody.match(/^### /gm) ?? []).length, 8);
+assert.equal((fraudPost.bengaliBody.match(/^### /gm) ?? []).length, 8);
+assert.match(fraudPost.englishBody, /not the size of the deposit/);
+assert.match(fraudPost.bengaliBody, /ডিপোজিটের অঙ্ক এই সীমা নির্ধারণ করে না/);
+assert.match(fraudPost.englishBody, /civil dispute/);
+assert.doesNotMatch(fraudPost.englishBody, /\[\d+\]|H1:|Newly Imported Sources|£988,743/);
+console.log("UK fraud guide publication and bilingual recovery qualifications pass.");

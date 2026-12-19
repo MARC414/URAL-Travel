@@ -1,19 +1,21 @@
 /**
  * URAL Travel Intelligence — Analytics & Event Tracking Engine
  * Dispatches structured events to window.dataLayer for Google Tag Manager (GTM-TMPVL82B)
- * and Google Analytics 4 (GA4).
+ * and Google Analytics 4 (GA4), strictly gated on central `analytics` consent.
  */
+
+import { hasConsent } from "./consent";
 
 declare global {
   interface Window {
-    dataLayer?: Record<string, unknown>[];
+    dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
   }
 }
 
-/** Push a clean event to GTM dataLayer */
+/** Push a clean event to GTM dataLayer only when central analytics consent is active. */
 export function pushDataLayerEvent(event: string, data: Record<string, unknown> = {}) {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined" || !hasConsent("analytics")) return;
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({
     event,
@@ -22,8 +24,9 @@ export function pushDataLayerEvent(event: string, data: Record<string, unknown> 
   });
 }
 
-/** Track virtual pageview for SPA route transitions */
+/** Track virtual pageview for SPA route transitions (only when analytics consent is active). */
 export function trackPageView(pagePath: string, pageTitle: string, canonicalUrl: string) {
+  if (typeof window === "undefined" || !hasConsent("analytics")) return;
   pushDataLayerEvent("virtual_page_view", {
     page_path: pagePath,
     page_title: pageTitle,
@@ -31,7 +34,7 @@ export function trackPageView(pagePath: string, pageTitle: string, canonicalUrl:
   });
 
   // Keep compatibility if gtag is shimmed in GTM or loaded elsewhere
-  if (typeof window !== "undefined" && typeof window.gtag === "function") {
+  if (typeof window.gtag === "function") {
     try {
       window.gtag("event", "page_view", {
         page_path: pagePath,
@@ -59,6 +62,17 @@ export function trackPageView(pagePath: string, pageTitle: string, canonicalUrl:
  * `*.tpo.li`, `tp.media`, `tpemd.com` and the brands' own domains, while every
  * referral surface is on `travelpayouts.com` itself (docs, brands directory,
  * program landing pages) plus `?marker=` for attribution.
+ *
+ * WHY `travelpayouts` IS NOT IN `PARTNER_DOMAINS`
+ * ----------------------------------------------
+ * It used to be, on the reasoning that anything on the platform is commercial.
+ * That made every *editorial citation* of the platform commercial too: `/partners`
+ * cites the company's own about page and its published terms as the evidence
+ * behind the dated facts it prints, and those clicks were reported as
+ * `affiliate_partner_click` — "a reader read our sources" counted as "a reader
+ * booked a trip" (00-URAL-CURRENT-AUDIT.md §B.2, which records this exact
+ * misclassification). The platform's own pages are now editorial unless they
+ * carry `marker=` (referral, handled above) or `rel="sponsored"`.
  */
 export function isTravelpayoutsReferralUrl(url: string): boolean {
   if (!url) return false;
@@ -99,12 +113,17 @@ const PARTNER_DOMAINS: Array<[string, string]> = [
   ["welcomepickups", "Welcome Pickups"],
   ["tpo.li", "Travelpayouts Partner"],
   ["tp.media", "Travelpayouts Partner"],
-  ["travelpayouts", "Travelpayouts Partner"],
 ];
 
 /** Known partner identification from URL */
 export function identifyPartnerFromUrl(url: string): string {
   const lower = url.toLowerCase();
+  try {
+    const host = new URL(url).hostname.toLowerCase();
+    if (host === "evisas.com" || host === "www.evisas.com") return "eVisas";
+  } catch {
+    // Relative editorial links are handled by the existing same-origin filter.
+  }
   if (isTravelpayoutsReferralUrl(url)) return "Travelpayouts (creator referral)";
   for (const [token, name] of PARTNER_DOMAINS) {
     if (lower.includes(token)) return name;
@@ -171,7 +190,7 @@ export function initGlobalClickTracking(): () => void {
 
     const href = target.getAttribute("href") || "";
     const rel = target.getAttribute("rel") || "";
-    const text = (target.textContent || "").trim().slice(0, 100);
+    const text = ((target.textContent || "").trim() || target.getAttribute("aria-label") || "").slice(0, 100);
     // Stable first-party link placement. This scopes our click event only; it is
     // not appended to the partner URL and does not establish partner-side attribution.
     const affiliatePlacement = target.dataset?.affiliatePlacement || "";
@@ -200,9 +219,17 @@ export function initGlobalClickTracking(): () => void {
     if (host === "uraltravel.co.uk" && pathname !== "/travelpayouts-wl.html") return;
 
     // 2. Affiliate / Sponsored link detection
+    // Fallback for markup that predates the shared predicate in
+    // src/utils/affiliateLinks.ts: a partner brand only counts when the URL
+    // carries our attribution, so an editorial source like
+    // `https://evisas.com/affiliate` is not reported as a sponsored referral.
+    const carriesAttribution =
+      ["ref", "marker", "sub_id", "campaign_id", "trk", "aff"].some((param) =>
+        new URL(href, "https://uraltravel.co.uk").searchParams.has(param)
+      );
     const isAffiliateDomain =
       pathname === "/travelpayouts-wl.html" ||
-      PARTNER_DOMAINS.some(([token]) => host.includes(token));
+      (carriesAttribution && PARTNER_DOMAINS.some(([token]) => host.includes(token)));
 
     // 3. Travelpayouts CREATOR REFERRAL - checked BEFORE the affiliate branch,
     //    because these links are also `rel="sponsored"` and also contain the

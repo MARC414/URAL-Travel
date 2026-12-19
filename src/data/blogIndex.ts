@@ -35,6 +35,8 @@ export const BLOG_SLUGS = [
   "shariah-compliant-islamic-dual-currency-cards-bangladesh-umrah",
   "rfcd-account-vs-travel-quota-bangladesh-300-dollar-limit-fix",
   "cash-sar-usd-vs-dual-currency-card-dcc-fee-money-exchange-guide",
+  "pakistan-evisa-uk-passport-nadra-online-visa-walkthrough",
+  "kashmir-itinerary-uk-passport-holders-azad-kashmir-visa-guide-2026",
   "thailand-evisa-bangladesh-thaievisa-document-bank-balance-guide",
   "malaysia-evisa-mdac-arrival-card-guide-bangladesh-klia-immigration",
   "fresh-bangladeshi-passport-travel-history-ladder-nepal-maldives-malaysia",
@@ -53,6 +55,9 @@ export const BLOG_SLUGS = [
   "dhaka-kolkata-train-bus-benapole-border-bdt-cost-guide",
   "tawaf-sai-seven-circuits-step-by-step-guide",
   "hajj-rites-mina-arafah-muzdalifah-day-by-day",
+  "bangkok-day-trips-attractions-bangladesh-guide",
+  "mount-fuji-lake-kawaguchiko-day-tour-from-tokyo",
+  "uk-muslim-travellers-halal-china-japan-guide",
   ...SCHEDULED_BLOG_SLUGS,
 ] as const;
 

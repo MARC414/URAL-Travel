@@ -1,0 +1,49 @@
+/**
+ * GENERATED FILE -- do not edit by hand.
+ *
+ * Source: Klook affiliate partner workbooks held in `data/partners/klook/` (gitignored, never
+ * served). Regenerate with `python scripts/klook/parse-workbook.py`, then run
+ * `npm run verify:klook`.
+ *
+ * Snapshot checked on 2026-12-02. Every window below was live on that date; rows that had
+ * already expired, or that gave no end date, were dropped at generation time rather than shipped
+ * and hidden at render time.
+ *
+ * Nothing imports this module yet. Stage 2 work units E1-E9 decide what a page shows; these files
+ * only record what the partner actually supplied.
+ */
+
+
+import type { KlookHotel, KlookOffer } from "../types";
+
+export const UK_OFFERS: readonly KlookOffer[] = [
+  {aid: "92619", name: "Alnwick Castle and the Borders Day Tour from Edinburgh", destination: "uk", city: "", kind: "tour", campaign: "year-end-tours", discount: "20% OFF", discountPercent: 20, startsOn: "2026-11-26", endsOn: "2026-12-31", marketRule: { type: "all" }, url: "https://www.klook.com/activity/92619", otherCampaigns: [], placementCount: 1},
+  {aid: "227845", name: "Castles, West Highlands & Loch Lomond Day Tour from Edinburgh", destination: "uk", city: "", kind: "tour", campaign: "year-end-tours", discount: "20% OFF", discountPercent: 20, startsOn: "2026-11-26", endsOn: "2026-12-31", marketRule: { type: "all" }, url: "https://www.klook.com/activity/227845", otherCampaigns: [], placementCount: 1},
+  {aid: "92888", name: "Day Isle of Skye, Loch Ness & Inverness Tour from Edinburgh", destination: "uk", city: "", kind: "tour", campaign: "year-end-tours", discount: "20% OFF", discountPercent: 20, startsOn: "2026-11-26", endsOn: "2026-12-31", marketRule: { type: "all" }, url: "https://www.klook.com/activity/92888", otherCampaigns: [], placementCount: 1},
+  {aid: "96043", name: "Glenfinnan, Fort William & Glencoe Adventure Tour from Glasgow", destination: "uk", city: "", kind: "tour", campaign: "year-end-tours", discount: "20% OFF", discountPercent: 20, startsOn: "2026-11-26", endsOn: "2026-12-31", marketRule: { type: "all" }, url: "https://www.klook.com/activity/96043", otherCampaigns: [], placementCount: 1},
+  {aid: "95401", name: "Glenfinnan, Glencoe & Scottish Highlands Tour from Edinburgh", destination: "uk", city: "", kind: "tour", campaign: "year-end-tours", discount: "20% OFF", discountPercent: 20, startsOn: "2026-11-26", endsOn: "2026-12-31", marketRule: { type: "all" }, url: "https://www.klook.com/activity/95401", otherCampaigns: [], placementCount: 1},
+  {aid: "115814", name: "Harry Potter tour with optional ride in London", destination: "uk", city: "London", kind: "tour", campaign: "year-end-tours", discount: "30% OFF", discountPercent: 30, startsOn: "2026-11-26", endsOn: "2026-12-31", marketRule: { type: "all" }, url: "https://www.klook.com/activity/115814", otherCampaigns: [], placementCount: 1},
+  {aid: "115813", name: "Harry Potter Walking Tour in Edinburgh", destination: "uk", city: "Edinburgh", kind: "tour", campaign: "year-end-tours", discount: "30% OFF", discountPercent: 30, startsOn: "2026-11-26", endsOn: "2026-12-31", marketRule: { type: "all" }, url: "https://www.klook.com/activity/115813", otherCampaigns: [], placementCount: 1},
+  {aid: "115815", name: "Harry Potter Walking Tour in York", destination: "uk", city: "York", kind: "tour", campaign: "year-end-tours", discount: "30% OFF", discountPercent: 30, startsOn: "2026-11-26", endsOn: "2026-12-31", marketRule: { type: "all" }, url: "https://www.klook.com/activity/115815", otherCampaigns: [], placementCount: 1},
+  {aid: "94659", name: "Isle of Skye and Eilean Donan Castle Day Tour from Inverness", destination: "uk", city: "", kind: "tour", campaign: "year-end-tours", discount: "20% OFF", discountPercent: 20, startsOn: "2026-11-26", endsOn: "2026-12-31", marketRule: { type: "all" }, url: "https://www.klook.com/activity/94659", otherCampaigns: [], placementCount: 1},
+  {aid: "135275", name: "Kelpies, Stirling, and Loch Lomond Tour from Glasgow", destination: "uk", city: "", kind: "tour", campaign: "year-end-tours", discount: "20% OFF", discountPercent: 20, startsOn: "2026-11-26", endsOn: "2026-12-31", marketRule: { type: "all" }, url: "https://www.klook.com/activity/135275", otherCampaigns: [], placementCount: 1},
+  {aid: "160749", name: "Loch Lomond, Stirling Castle and The Kelpies Day Tour from Edinburgh", destination: "uk", city: "", kind: "tour", campaign: "year-end-tours", discount: "20% OFF", discountPercent: 20, startsOn: "2026-11-26", endsOn: "2026-12-31", marketRule: { type: "all" }, url: "https://www.klook.com/activity/160749", otherCampaigns: [], placementCount: 1},
+  {aid: "92791", name: "Loch Ness & The Scottish Highlands Day Tour", destination: "uk", city: "", kind: "tour", campaign: "year-end-tours", discount: "20% OFF", discountPercent: 20, startsOn: "2026-11-26", endsOn: "2026-12-31", marketRule: { type: "all" }, url: "https://www.klook.com/activity/92791", otherCampaigns: [], placementCount: 1},
+  {aid: "135189", name: "Loch Ness and Scottish Highlands Tour from Glasgow", destination: "uk", city: "", kind: "tour", campaign: "year-end-tours", discount: "20% OFF", discountPercent: 20, startsOn: "2026-11-26", endsOn: "2026-12-31", marketRule: { type: "all" }, url: "https://www.klook.com/activity/135189", otherCampaigns: [], placementCount: 1},
+  {aid: "130376", name: "Loch Ness and the Highlands Tour from Inverness", destination: "uk", city: "", kind: "tour", campaign: "year-end-tours", discount: "20% OFF", discountPercent: 20, startsOn: "2026-11-26", endsOn: "2026-12-31", marketRule: { type: "all" }, url: "https://www.klook.com/activity/130376", otherCampaigns: [], placementCount: 1},
+  {aid: "95806", name: "Loch Ness, Glencoe, and the Highlands Day Tour from Glasgow", destination: "uk", city: "", kind: "tour", campaign: "year-end-tours", discount: "20% OFF", discountPercent: 20, startsOn: "2026-11-26", endsOn: "2026-12-31", marketRule: { type: "all" }, url: "https://www.klook.com/activity/95806", otherCampaigns: [], placementCount: 1},
+  {aid: "94625", name: "Loch Ness, Whisky and Outlander Day Tour from Inverness", destination: "uk", city: "", kind: "tour", campaign: "year-end-tours", discount: "20% OFF", discountPercent: 20, startsOn: "2026-11-26", endsOn: "2026-12-31", marketRule: { type: "all" }, url: "https://www.klook.com/activity/94625", otherCampaigns: [], placementCount: 1},
+  {aid: "116553", name: "London Cheese Tour", destination: "uk", city: "London", kind: "tour", campaign: "year-end-tours", discount: "30% OFF", discountPercent: 30, startsOn: "2026-11-26", endsOn: "2026-12-31", marketRule: { type: "all" }, url: "https://www.klook.com/activity/116553", otherCampaigns: [], placementCount: 1},
+  {aid: "3586", name: "London Evening Sightseeing Tour", destination: "uk", city: "", kind: "tour", campaign: "year-end-tours", discount: "20% OFF", discountPercent: 20, startsOn: "2026-11-26", endsOn: "2026-12-31", marketRule: { type: "all" }, url: "https://www.klook.com/activity/3586", otherCampaigns: [], placementCount: 1},
+  {aid: "100761", name: "London Harry Potter 2.5-Hour Self-Guided Walking Tour", destination: "uk", city: "", kind: "tour", campaign: "year-end-tours", discount: "30% OFF", discountPercent: 30, startsOn: "2026-11-26", endsOn: "2026-12-31", marketRule: { type: "all" }, url: "https://www.klook.com/activity/100761", otherCampaigns: [], placementCount: 1},
+  {aid: "101595", name: "London Sightseeing Cruise on the River Thames", destination: "uk", city: "", kind: "tour", campaign: "year-end-tours", discount: "20% OFF", discountPercent: 20, startsOn: "2026-11-26", endsOn: "2026-12-31", marketRule: { type: "all" }, url: "https://www.klook.com/activity/101595", otherCampaigns: [], placementCount: 1},
+  {aid: "13338", name: "London Thames River Cruise by Uber Boat", destination: "uk", city: "", kind: "tour", campaign: "year-end-tours", discount: "20% OFF", discountPercent: 20, startsOn: "2026-11-26", endsOn: "2026-12-31", marketRule: { type: "all" }, url: "https://www.klook.com/activity/13338", otherCampaigns: [], placementCount: 1},
+  {aid: "92660", name: "Outlander Explorer Day Tour from Edinburgh", destination: "uk", city: "", kind: "tour", campaign: "year-end-tours", discount: "20% OFF", discountPercent: 20, startsOn: "2026-11-26", endsOn: "2026-12-31", marketRule: { type: "all" }, url: "https://www.klook.com/activity/92660", otherCampaigns: [], placementCount: 1},
+  {aid: "95395", name: "The Edinburgh Haunted Vaults Tour", destination: "uk", city: "", kind: "tour", campaign: "year-end-tours", discount: "20% OFF", discountPercent: 20, startsOn: "2026-11-26", endsOn: "2026-12-31", marketRule: { type: "all" }, url: "https://www.klook.com/activity/95395", otherCampaigns: [], placementCount: 1},
+  {aid: "95364", name: "The Edinburgh Terror Tour", destination: "uk", city: "", kind: "tour", campaign: "year-end-tours", discount: "20% OFF", discountPercent: 20, startsOn: "2026-11-26", endsOn: "2026-12-31", marketRule: { type: "all" }, url: "https://www.klook.com/activity/95364", otherCampaigns: [], placementCount: 1},
+  {aid: "22625", name: "The Isle of Skye & Eilean Donan Castle Tour from Inverness", destination: "uk", city: "", kind: "tour", campaign: "year-end-tours", discount: "20% OFF", discountPercent: 20, startsOn: "2026-11-26", endsOn: "2026-12-31", marketRule: { type: "all" }, url: "https://www.klook.com/activity/22625", otherCampaigns: [], placementCount: 1},
+  {aid: "159943", name: "Tour for Muggles in London", destination: "uk", city: "London", kind: "tour", campaign: "year-end-tours", discount: "30% OFF", discountPercent: 30, startsOn: "2026-11-26", endsOn: "2026-12-31", marketRule: { type: "all" }, url: "https://www.klook.com/activity/159943", otherCampaigns: [], placementCount: 1},
+];
+
+export const UK_HOTELS: readonly KlookHotel[] = [
+];

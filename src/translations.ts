@@ -19,7 +19,7 @@ export const translations = {
     navTools: "Tools",
     navBlog: "Blog",
     navContact: "Contact",
-    startTripCta: "Start Trip",
+    signUpCta: "Email Updates",
 
     // Hero Section
     heroBadge: "🇧🇩 Trusted Travel Companion for Bangladeshis",
@@ -39,7 +39,7 @@ export const translations = {
     // Destinations Section
     destinationsBadge: "Popular destinations from Bangladesh",
     destinationsTitle: "Where Are You Flying Next?",
-    destinationsSubtitle: "Pick a destination to see flights, visa requirements, hotel guides, and a full trip budget — all in BDT.",
+    destinationsSubtitle: "Pick a destination to see flights, visa requirements, hotel guides, and a full trip budget.",
 
     // Hotels Section
     hotelsBadge: "Verified Hotel Deals",
@@ -75,7 +75,7 @@ export const translations = {
     navTools: "টুলস",
     navBlog: "ব্লগ",
     navContact: "যোগাযোগ",
-    startTripCta: "ট্যুর শুরু করুন",
+    signUpCta: "ইমেইল আপডেট",
 
     // Hero Section
     heroBadge: "🇧🇩 বাংলাদেশি পর্যটকদের বিশ্বস্ত ভ্রমণ সহযোগী",

@@ -135,6 +135,24 @@ Madinah-first is often sold as a gentler sequence, and it is. But the practical 
 
 That means: no travelling in ihram, no changing in an airport washroom, and no risk of drifting past the point while a driver stays silent. The full rule set, including the Gulf-hub case, is in [where and when to enter ihram](/blog/wearing-ihram-dhaka-airport-vs-transit-flight-miqat-rules) — this page only prices the choice.
 
+---
+
+## Your Traveller Checklist — before you book
+
+| ✅ | What to do | Where / How |
+|---|---|---|
+| 1 | **Decide how many times you'll unpack** — that chooses the routing | Jeddah return = 2 transfers; Madinah-first/open-jaw = 1 transfer |
+| 2 | **Price all three shapes** for your exact dates | [/flights](/flights) — Jeddah-in, Madinah-first, open-jaw |
+| 3 | Add **Haramain train cost (SAR 120–200 each way)** to Jeddah return total | 2h20 on rails, 4.5–5.5h door-to-door, 1 bag ≤25 kg |
+| 4 | Check **arrival hour** — pre-dawn arrival = no hotel room, Haram between prayers | Mid-morning Jeddah non-stop may beat Madinah connection landing at 04:05 |
+| 5 | If Madinah-first: read [ihram guide](/blog/wearing-ihram-dhaka-airport-vs-transit-flight-miqat-rules) — enter at Dhul Hulayfah, not in air | No travelling in ihram; avoids airport washroom change |
+| 6 | Check **hub entry rules** if you want a stopover night | Turkey: visa-free 90/180, passport 150 days; UAE: free on arrival 90/180; Qatar: 24h transit limit |
+| 7 | Check **Hajj-season flight restriction** if dates touch Hajj | FCDO: non-Hajj visitors may be stopped from flying to JED/MED/TIF |
+| 8 | **MenACWY certificate** dated **≥10 days before arrival** | UK travel clinic |
+| 9 | **Insurance** covering travel against current FCDO advisory | Read policy wording before paying |
+
+---
+
 ## 4. The fares, dated
 
 Every figure is KAYAK's route page on **14 November 2026**, economy, one adult, no checked bag. They are live counters for specific dates, not quotes.
@@ -201,6 +219,12 @@ One constraint applies to the rail option specifically: if your ticket lands at 
 - If you are going Madinah-first, read [the ihram guide](/blog/wearing-ihram-dhaka-airport-vs-transit-flight-miqat-rules) before you book anything.
 - Check any hub's entry rules on gov.uk before planning a stopover night — a 24-hour transit limit and a free visa on arrival are very different nights.
 - If your dates sit near Hajj, confirm the flight restriction with the airline in writing.
+
+---
+
+## Your next action
+
+**[Price the open-jaw before you accept the return →](/flights)** — Search Jeddah-in or Madinah-out on your own dates, and compare that total with a return plus the Haramain train. The routing that wins is the one that costs least door to door, not the one with the smallest headline fare.
 
 11. Frequently Asked Questions
 

@@ -12,6 +12,7 @@ import {
   REMOTE_VISA_FREE,
   REMOTE_VOA,
   USABLE_NOW,
+  VISA_COUNT_RECONCILIATION,
   VISA_FREE_FAQS,
 } from "../data/visaFreeData";
 
@@ -21,6 +22,7 @@ const JUMP_LINKS = [
   { id: "answer", en: "Quick answer", bn: "সংক্ষিপ্ত উত্তর" },
   { id: "usable", en: "Use it from Dhaka", bn: "ঢাকা থেকে যেগুলো সম্ভব" },
   { id: "remote", en: "The rest of the list", bn: "বাকি তালিকা" },
+  { id: "counts", en: "Why counts differ", bn: "সংখ্যা কেন আলাদা" },
   { id: "misread", en: "Assumed easy, isn't", bn: "সহজ ভাবা হলেও নয়" },
   { id: "carry", en: "Always carry", bn: "সবসময় সঙ্গে রাখুন" },
   { id: "faq", en: "Questions", bn: "প্রশ্নোত্তর" },
@@ -47,6 +49,122 @@ function EntryBadge({ entry, label }: { entry: string; label?: string }) {
     >
       {label ?? entry}
     </span>
+  );
+}
+
+const TABLE_ROWS = [...USABLE_NOW, ...COMMONLY_MISREAD];
+
+const TH_CLASS =
+  "px-3 py-2.5 font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500";
+const TD_CLASS = "px-3 py-3 text-sm leading-relaxed text-slate-700";
+
+/**
+ * The comparison table the page was missing. Every cell comes from the same
+ * `VisaFreeEntry` the cards render, so the table and the cards cannot disagree.
+ * The source column is deliberately the long published string, not a short
+ * label: a table of visa rules without a named source is the thing this page
+ * exists to replace.
+ */
+function DestinationTable({ isBn }: { isBn: boolean }) {
+  const pick = <T,>(english: T, bengali: T): T => (isBn ? bengali : english);
+  return (
+    <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+      <table className="w-full min-w-[780px] border-collapse text-left">
+        <caption className="sr-only">
+          {isBn
+            ? "বাংলাদেশি পাসপোর্টে প্রবেশের নিয়ম, গন্তব্য অনুযায়ী"
+            : "Entry rules for a Bangladeshi passport, by destination"}
+        </caption>
+        <thead className="bg-bg-subtle">
+          <tr>
+            {[
+              isBn ? "দেশ" : "Country",
+              isBn ? "প্রবেশের ধরন" : "Entry",
+              isBn ? "সর্বোচ্চ অবস্থান" : "Max stay",
+              isBn ? "খরচ" : "Cost",
+              isBn ? "ঢাকা থেকে" : "From Dhaka",
+              isBn ? "সূত্র" : "Source",
+            ].map((label) => (
+              <th key={label} scope="col" className={TH_CLASS}>
+                {label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-slate-200">
+          {TABLE_ROWS.map((entry) => (
+            <tr key={entry.country} className="align-top">
+              <th scope="row" className={`${TD_CLASS} font-semibold text-slate-900`}>
+                <span aria-hidden="true" className="mr-1.5">
+                  {entry.flag}
+                </span>
+                {pick(entry.country, entry.bn.country)}
+              </th>
+              <td className={TD_CLASS}>
+                <EntryBadge entry={entry.entry} label={pick(entry.entry, entry.bn.entry)} />
+              </td>
+              <td className={`${TD_CLASS} whitespace-nowrap font-mono text-xs`}>
+                {pick(entry.maxStay, entry.bn.maxStay)}
+              </td>
+              <td className={TD_CLASS}>{pick(entry.cost, entry.bn.cost)}</td>
+              <td className={`${TD_CLASS} text-xs`}>{pick(entry.reach, entry.bn.reach)}</td>
+              <td className={`${TD_CLASS} text-xs text-slate-500`}>
+                {pick(entry.source, entry.bn.source)}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/**
+ * The reconciliation table. It explains why the same question produces six
+ * different published answers. It names no publisher: the argument is about the
+ * definition, and naming a domain would invite a fight instead of settling one.
+ */
+function CountReconciliationTable({ isBn }: { isBn: boolean }) {
+  const pick = <T,>(english: T, bengali: T): T => (isBn ? bengali : english);
+  return (
+    <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+      <table className="w-full min-w-[640px] border-collapse text-left">
+        <caption className="sr-only">
+          {isBn
+            ? "একই প্রশ্নে প্রকাশিত ভিন্ন সংখ্যা এবং তার কারণ"
+            : "Published visa-free counts and why they differ"}
+        </caption>
+        <thead className="bg-bg-subtle">
+          <tr>
+            <th scope="col" className={TH_CLASS}>
+              {isBn ? "প্রকাশিত সংখ্যা" : "Figure you will see"}
+            </th>
+            <th scope="col" className={TH_CLASS}>
+              {isBn ? "কী গোনা হয়" : "What it counts"}
+            </th>
+            <th scope="col" className={TH_CLASS}>
+              {isBn ? "কেন আলাদা" : "Why it differs"}
+            </th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-slate-200">
+          {VISA_COUNT_RECONCILIATION.map((row) => (
+            <tr key={row.figure} className="align-top">
+              <th
+                scope="row"
+                className={`${TD_CLASS} whitespace-nowrap font-mono text-base font-bold text-slate-900`}
+              >
+                {pick(row.figure, row.figureBn)}
+              </th>
+              <td className={`${TD_CLASS} font-semibold text-slate-800`}>
+                {pick(row.counts, row.countsBn)}
+              </td>
+              <td className={TD_CLASS}>{pick(row.why, row.whyBn)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -95,18 +213,28 @@ export default function VisaFreeCountriesRouteView({ context }: RouteViewProps) 
         </QuickAnswer>
       </section>
 
+      <p className="max-w-3xl text-sm leading-relaxed text-slate-600">
+        {isBn
+          ? "এই পাতাটি বাংলাদেশি পাসপোর্টধারী ভ্রমণার্থীর জন্য, যিনি ঢাকা থেকে যাচ্ছেন। দ্বিতীয় পাসপোর্ট, বৈধ রেসিডেন্স পারমিট বা আমেরিকা, ব্রিটেন, শেনজেন অঞ্চল বা উপসাগরীয় দেশের বৈধ ভিসা থাকলে নিয়ম বদলাতে পারে।"
+          : "This page is for a Bangladeshi passport holder travelling from Dhaka. The rules change if you hold a second passport, a residence permit, or a valid US, UK, Schengen or Gulf visa."}
+      </p>
+
       {/* ── 1. Usable now ────────────────────────────────────────────────── */}
       <section id="usable" className="scroll-mt-24 space-y-5">
         <div className="space-y-2">
           <h2 className="ural-section-title font-serif text-2xl font-bold text-slate-900">
-            {isBn ? "১. ঢাকা থেকে সত্যিই ব্যবহার করা যায়" : "1. The ones you can actually use from Dhaka"}
+            {isBn
+              ? "ঢাকা থেকে কোন গন্তব্যগুলো সত্যিই ব্যবহার করা যায়?"
+              : "Which destinations can you actually use from Dhaka?"}
           </h2>
           <p className="max-w-3xl text-sm leading-relaxed text-slate-600">
             {isBn
-              ? "তিনটিই সরাসরি ফ্লাইটে যাওয়া যায়, আর কোনোটিতেই দূতাবাসে যেতে হয় না।"
-              : "All three have direct flights from Dhaka, and none require a visit to an embassy."}
+              ? "নিচের সারণিতে তিনটি ব্যবহারযোগ্য গন্তব্য এবং যেগুলো সহজ ভাবা হয় কিন্তু নয় — দুটোই একসঙ্গে আছে। প্রতিটি সারির সূত্র ও যাচাইয়ের তারিখ দেওয়া। তিনটিতেই ঢাকা থেকে সরাসরি ফ্লাইট আছে, আর কোনোটিতেই দূতাবাসে যেতে হয় না।"
+              : "The table below puts the three usable destinations next to the ones people assume are easy. Every row carries its own source. All three usable destinations have direct flights from Dhaka, and none require a visit to an embassy."}
           </p>
         </div>
+
+        <DestinationTable isBn={isBn} />
 
         <div className="space-y-4">
           {USABLE_NOW.map((entry) => (
@@ -196,7 +324,9 @@ export default function VisaFreeCountriesRouteView({ context }: RouteViewProps) 
       <section id="remote" className="scroll-mt-24 space-y-5">
         <div className="space-y-2">
           <h2 className="ural-section-title font-serif text-2xl font-bold text-slate-900">
-            {isBn ? "২. তালিকার বাকি অংশ — এবং কেন সেটি বিভ্রান্তিকর" : "2. The rest of the list \u2014 and why it misleads"}
+            {isBn
+              ? "কেন ভিসা-মুক্ত তালিকার বাকি অংশটি বিভ্রান্তিকর?"
+              : "Why does the rest of the visa-free list mislead?"}
           </h2>
           <p className="max-w-3xl text-sm leading-relaxed text-slate-600">
             {isBn
@@ -249,13 +379,37 @@ export default function VisaFreeCountriesRouteView({ context }: RouteViewProps) 
         </div>
       </section>
 
+      {/* ── 2b. Why the counts differ ───────────────────────────────────── */}
+      <section id="counts" className="scroll-mt-24 space-y-5">
+        <div className="space-y-2">
+          <h2 className="ural-section-title font-serif text-2xl font-bold text-slate-900">
+            {isBn
+              ? "একই প্রশ্নে প্রকাশিত সংখ্যাগুলো কেন আলাদা?"
+              : "Why do the published counts differ?"}
+          </h2>
+          <p className="max-w-3xl text-sm leading-relaxed text-slate-600">
+            {isBn
+              ? "একই প্রশ্নের উত্তরে অনলাইনে ১৬, ১৭, ৩৫, ৩৭, ৪৯ ও ৭০ — সবগুলোই দেখা যায়। কোনোটিই নিছক ভুল নয়; প্রতিটি আলাদা প্রশ্নের উত্তর দিচ্ছে। নিচের সারণি দেখায় কোন সংখ্যা কী গোনে, আর কেন সেটি এই পাতার ৩৫ থেকে আলাদা।"
+              : "Search the same question and you will find 16, 17, 35, 37, 49 and 70. None of them is simply wrong; each answers a slightly different question. The table shows what each figure counts and why it differs from the 35 used here."}
+          </p>
+        </div>
+
+        <CountReconciliationTable isBn={isBn} />
+
+        <p className="max-w-3xl text-xs leading-relaxed text-slate-500">
+          {isBn
+            ? "সংখ্যাগুলো ১৫ ডিসেম্বর ২০২৬-এ প্রকাশিত পাতাগুলো থেকে নেওয়া দাবি — যাচাই করা গণনা নয়। এই পাতার নিজের সংখ্যা হেনলি পাসপোর্ট সূচকের জুলাই ২০২৬ সংস্করণ অনুযায়ী ৩৫, আর ঢাকা থেকে বাস্তবে ব্যবহারযোগ্য সংখ্যা তিন।"
+            : "The figures were recorded from published pages on 15 December 2026. They are claims, not verified counts. This page's own figure is 35 under the July 2026 Henley Passport Index definition; the number you can actually use from Dhaka is three."}
+        </p>
+      </section>
+
       {/* ── 3. Commonly misread ──────────────────────────────────────────── */}
       <section id="misread" className="scroll-mt-24 space-y-5">
         <div className="space-y-2">
           <h2 className="ural-section-title font-serif text-2xl font-bold text-slate-900">
             {isBn
-              ? "৩. যেগুলো সহজ ভাবা হয়, কিন্তু সহজ নয়"
-              : "3. The ones people assume are easy \u2014 and aren't"}
+              ? "কোন দেশগুলো সহজ ভাবা হয়, কিন্তু সহজ নয়?"
+              : "Which countries do people assume are easy, but are not?"}
           </h2>
           <p className="max-w-3xl text-sm leading-relaxed text-slate-600">
             {isBn
@@ -294,7 +448,9 @@ export default function VisaFreeCountriesRouteView({ context }: RouteViewProps) 
       {/* ── 4. Always carry ──────────────────────────────────────────────── */}
       <section id="carry" className="scroll-mt-24 space-y-5">
         <h2 className="ural-section-title font-serif text-2xl font-bold text-slate-900">
-          {isBn ? "৪. গন্তব্য যেটিই হোক, সঙ্গে রাখুন" : "4. Whatever the destination, carry these"}
+          {isBn
+            ? "গন্তব্য যেটিই হোক, সঙ্গে কী রাখা উচিত?"
+            : "What should you carry, whatever the destination?"}
         </h2>
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {ALWAYS_CARRY.map((row) => (
@@ -316,7 +472,7 @@ export default function VisaFreeCountriesRouteView({ context }: RouteViewProps) 
       {/* ── 5. FAQ ───────────────────────────────────────────────────────── */}
       <section id="faq" className="scroll-mt-24 space-y-4">
         <h2 className="ural-section-title font-serif text-2xl font-bold text-slate-900">
-          {isBn ? "৫. সাধারণ প্রশ্ন" : "5. Common questions"}
+          {isBn ? "আরও কী জানতে চান ভ্রমণার্থীরা?" : "What else do travellers ask?"}
         </h2>
         <div className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white">
           {VISA_FREE_FAQS.map((faq) => (

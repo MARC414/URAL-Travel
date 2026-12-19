@@ -1,83 +1,69 @@
 ---
 slug: umrah-hajj-guide-united-kingdom-2026
 status: scheduled
+englishOnly: true
 publishDate: "2026-11-12"
 title: "Umrah and Hajj from the UK: Visas, Nusuk and ATOL (2026)"
-titleBn: "যুক্তরাজ্য থেকে ওমরাহ ও হজ্জ (২০২৬): ভিসা, নুসুক ও এটিওএল"
-summary: "Checked 12 November 2026: three online routes cover Umrah from a British passport — an ETA, an e-visa or an electronic visa waiver — while Hajj needs its own visa. The Nusuk permit is a separate step, MenACWY must be given at least 10 days before arrival, and Hajj 2027 has no announced dates or UK registration window yet. Flights leave Heathrow, Manchester and Birmingham; ATOL protects your money if an operator fails, not your health; and the FCDO currently advises against all but essential travel to most of Saudi Arabia, warning that insurance may be void if you travel anyway."
-summaryBn: "১২ নভেম্বর ২০২৬-এ যাচাই করা: ব্রিটিশ পাসপোর্টে ওমরাহর জন্য তিনটি অনলাইন রুট — ইটিএ, ই-ভিসা বা ইলেকট্রনিক ভিসা ওয়েভার — আর হজ্জের জন্য আলাদা ভিসা লাগে। নুসুক পারমিট আলাদা ধাপ, মেনিঙ্গোকক্যাল ACWY টিকা আগমনের অন্তত ১০ দিন আগে, আর হজ্জ ২০২৭-এর কোনো তারিখ বা যুক্তরাজ্য নিবন্ধন উইন্ডো এখনো ঘোষণা হয়নি। ফ্লাইট ছাড়ে হিথরো, ম্যানচেস্টার ও বার্মিংহাম থেকে; এটিওএল অপারেটর বন্ধ হলে আপনার টাকা রক্ষা করে, স্বাস্থ্য নয়; আর এফসিডিও বর্তমানে সৌদি আরবের বেশিরভাগ অঞ্চলে অতিজরুরি নয় সকল ভ্রমণের বিরুদ্ধে, এবং পরামর্শের বিরুদ্ধে গেলে বীমা বাতিল হতে পারে বলে সতর্ক করে।"
+summary: "Checked 18 December 2026: a British citizen passport can perform Umrah outside Hajj season on an ETA, e-visa or visa waiver, with a Nusuk permit, six months' passport validity and an ACWY certificate dated at least 10 days before arrival; Hajj needs its own visa. UK operators advertised seven-night packages from under £450 to £1,195 per person, varying by occupancy, hotel grade, airport, season and inclusions. The FCDO advises against all but essential travel to the rest of Saudi Arabia."
 category: Hajj & Umrah
-categoryBn: হজ্জ ও ওমরাহ
 journeyStage: prepare
 author: Farhan Momen (Founder & Travel Editor)
-authorBn: ফারহান মোমেন (ফাউন্ডার ও ট্রাভেল এডিটর)
 readTime: 8 min read
-readTimeBn: ৮ মিনিট পঠন
-updatedAt: "2026-11-12"
+updatedAt: "2026-12-18"
 coverImage: uk_umrah_hajj_guide_20261112
 coverAltEn: A family with suitcases walks through a sunlit airport departures hall at dawn.
-coverAltBn: রোদে আলোকিত এয়ারপোর্ট প্রস্থান হল দিয়ে সামানসহ হাঁটছে একটি পরিবার।
 seoTitle: "Umrah and Hajj from the UK (2026): Visas, Nusuk & ATOL"
-seoDescription: "Which passport governs your Saudi visa, how Nusuk permits work, ATOL checks and the current FCDO advice — planning Umrah or Hajj from the UK in 2026."
-seoTitleBn: "যুক্তরাজ্য থেকে ওমরাহ ও হজ্জ (২০২৬): ভিসা, নুসুক ও এটিওএল"
-seoDescriptionBn: "কোন পাসপোর্টে সৌদি ভিসা কোনটি, নুসুক পারমিট কীভাবে কাজ করে, এটিওএল যাচাই আর বর্তমান এফসিডিও পরামর্শ — ২০২৬ সালে যুক্তরাজ্য থেকে ওমরাহ বা হজ্জ পরিকল্পনা।"
-snippet: "Three online routes — an ETA, an e-visa or a waiver — cover Umrah from a British passport, yet the FCDO currently advises against all but essential travel to most of Saudi Arabia and warns that insurance could be invalidated if you travel against it. This guide walks through the visa choices, the Nusuk permit step, Hajj 2027's announcement status, UK flights from Heathrow, Manchester and Birmingham, ATOL protection and a dated GBP cost snapshot."
-snippetBn: "ব্রিটিশ পাসপোর্টে ওমরাহ তিনটি অনলাইন রুটে — ইটিএ, ই-ভিসা বা ওয়েভার — সম্ভব, তবে এফসিডিও বর্তমানে সৌদি আরবের বেশিরভাগ অঞ্চলে অতিজরুরি নয় সকল ভ্রমণের বিরুদ্ধে পরামর্শ দেয় এবং পরামর্শের বিরুদ্ধে গেলে বীমা বাতিল হতে পারে বলে সতর্ক করে। এই গাইডে ভিসার পছন্দ, নুসুক পারমিটের ধাপ, হজ্জ ২০২৭ ঘোষণার অবস্থা, হিথরো-ম্যানচেস্টার-বার্মিংহাম থেকে ফ্লাইট, এটিওএল সুরক্ষা আর তারিখসহ জিবিপি খরচের স্ন্যাপশট।"
-faqHeadingEn: "7. Frequently Asked Questions"
-faqHeadingBn: "৭. সচরাচর জিজ্ঞাসা"
+seoDescription: "Umrah and Hajj from the UK: British passport visa routes, Nusuk permit, Hajj 2027 registration dates, dated cost benchmarks, ATOL checks and current FCDO advice (checked 18 December 2026)."
+snippet: "A British citizen passport can perform Umrah outside Hajj season on an ETA, e-visa or visa waiver, with a Nusuk permit and an ACWY certificate dated at least 10 days before arrival. This guide covers Hajj 2027 registration dates, dated UK cost benchmarks, flights from Heathrow, Manchester and Birmingham, ATOL protection and the current FCDO advice."
+faqHeadingEn: "Frequently Asked Questions"
 audience: uk
 audienceLabelEn: UK travellers
-audienceLabelBn: যুক্তরাজ্যের ভ্রমণকারীদের
-aeoSummary: "From the UK, Umrah outside Hajj season runs on three British passport routes — ETA, e-visa or visa waiver — and every traveller needs a Nusuk permit and an ACWY certificate dated at least 10 days before arrival. Hajj is separate: place only through Nusuk Hajj, and no 2027 dates have been published. Flights are nonstop only from Heathrow and Manchester to Jeddah, and no UK airport flies nonstop to Madinah. The FCDO still advises against all but essential travel to most of Saudi Arabia, and insurance may be invalid if you travel against that advice."
-aeoSummaryBn: "যুক্তরাজ্য থেকে হজ্জ মৌসুমের বাইরে ওমরাহ চলে ব্রিটিশ পাসপোর্টের তিনটি রুটে — ইটিএ, ই-ভিসা বা ভিসা ওয়েভার — আর প্রত্যেকেরই লাগে নুসুক পারমিট এবং পৌঁছানোর অন্তত ১০ দিন আগের এসিডব্লিউওয়াই সার্টিফিকেট। হজ্জ আলাদা: জায়গা শুধু নুসুক হজ্জ দিয়ে, আর ২০২৭-এর কোনো তারিখ এখনো প্রকাশিত হয়নি। নন-স্টপ ফ্লাইট শুধু হিথরো ও ম্যানচেস্টার থেকে জেদ্দার; মদিনার জন্য যুক্তরাজ্যের কোনো বিমানবন্দর থেকে নন-স্টপ নেই। এফসিডিও এখনো সৌদি আরবের বেশিরভাগ অংশে অতিজরুরি নয় এমন ভ্রমণের বিরুদ্ধে পরামর্শ দেয়, আর সেই পরামর্শের বিরুদ্ধে গেলে বিমা বাতিল হতে পারে।"
+aeoSummary: "Checked 18 December 2026. From the UK, a British citizen passport can perform Umrah outside Hajj season on an ETA, e-visa or electronic visa waiver, with a Nusuk permit, at least six months' passport validity and an ACWY certificate dated at least 10 days before arrival; Hajj needs a separate visa. Hajj 2027 registration is open on Nusuk Hajj for serviced countries including the United Kingdom, with packages due to become viewable on 24 December 2026 and bookings opening on 9 January 2027; only Nusuk Hajj can sell a place. UK operators advertised seven-night Umrah package lead-ins from under £450 to £1,195 per person, while dated return flights started at £347 from Birmingham and £377 from Heathrow or Manchester with stops. The FCDO advises against all but essential travel to the rest of Saudi Arabia and warns insurance may be invalidated."
 aeoFacts:
   - label: British passport routes
-    labelBn: ব্রিটিশ পাসপোর্টের রুট
-    value: ETA, e-visa or visa waiver cover Umrah outside Hajj season — checked 14 Nov 2026
-    valueBn: ইটিএ, ই-ভিসা বা ভিসা ওয়েভার হজ্জ মৌসুমের বাইরের ওমরাহ কভার করে — ১৪ নভেম্বর ২০২৬-এ যাচাই
-  - label: Hajj 2027
-    labelBn: হজ্জ ২০২৭
-    value: No dates published; 1448H licensing applications open at haj.gov.sa — checked 14 Nov 2026
-    valueBn: তারিখ প্রকাশিত হয়নি; ১৪৪৮ হিজরি মৌসুমের লাইসেন্সিং আবেদন haj.gov.sa-তে খোলা — ১৪ নভেম্বর ২০২৬-এ যাচাই
+    value: ETA, e-visa or visa waiver cover Umrah outside Hajj season; Nusuk permit and ACWY 10 days before arrival — checked 18 December 2026
+  - label: Hajj 2027 registration
+    value: Open on Nusuk Hajj; packages viewable from 24 December 2026 and bookings from 9 January 2027; Hajj projected 14–19 May 2027 — checked 18 December 2026
   - label: Current FCDO position
-    labelBn: এফসিডিওর বর্তমান অবস্থান
-    value: Against all but essential travel to most of Saudi Arabia; insurance may be void — checked 14 Nov 2026
-    valueBn: সৌদি আরবের বেশিরভাগ অংশে অতিজরুরি নয় ভ্রমণের বিরুদ্ধে; বিমা বাতিল হতে পারে — ১৪ নভেম্বর ২০২৬-এ যাচাই
+    value: Against all but essential travel to the rest of Saudi Arabia; insurance may be invalidated — still current at 17 December 2026
 references:
-  - name: "UK FCDO — Saudi Arabia travel advice (still current at 11 November 2026)"
-    nameBn: "যুক্তরাজ্য এফসিডিও — সৌদি আরব ভ্রমণ পরামর্শ (১১ নভেম্বর ২০২৬ পর্যন্ত সচল)"
+  - name: "UK FCDO — Saudi Arabia travel advice (still current at 17 December 2026; updated 15 December 2026)"
     url: "https://www.gov.uk/foreign-travel-advice/saudi-arabia"
-  - name: "UK FCDO — Saudi Arabia entry requirements: ETA, e-visa and visa waiver"
-    nameBn: "যুক্তরাজ্য এফসিডিও — সৌদি আরবে প্রবেশের শর্ত: ইটিএ, ই-ভিসা ও ভিসা ওয়েভার"
+  - name: "UK FCDO — Saudi Arabia entry requirements: ETA, e-visa and visa waiver (checked 18 December 2026)"
     url: "https://www.gov.uk/foreign-travel-advice/saudi-arabia/entry-requirements"
-  - name: "UK FCDO — Saudi Arabia pilgrimage guidance (Nusuk, ATOL, vaccines)"
-    nameBn: "যুক্তরাজ্য এফসিডিও — সৌদি আরব তীর্থযাত্রা পরামর্শ (নুসুক, এটিওএল, টিকা)"
+  - name: "UK FCDO — Saudi Arabia pilgrimage guidance: Nusuk, ATOL and vaccines (checked 18 December 2026)"
     url: "https://www.gov.uk/foreign-travel-advice/saudi-arabia/pilgrimage"
-  - name: "Saudi eVisa official portal — eligibility list and application"
-    nameBn: "সৌদি ই-ভিসার অফিসিয়াল পোর্টাল — যোগ্যতার তালিকা ও আবেদন"
+  - name: "Saudi eVisa official portal — eligible countries and application (checked 18 December 2026)"
     url: "https://visa.visitsaudi.com/"
-  - name: "Nusuk — official platform of the Ministry of Hajj and Umrah (permits)"
-    nameBn: "নুসুক — হজ্জ ও ওমরাহ মন্ত্রণালয়ের অফিসিয়াল প্ল্যাটফর্ম (পারমিট)"
+  - name: "Nusuk — official platform of the Ministry of Hajj and Umrah, permits (checked 18 December 2026)"
     url: "https://www.nusuk.sa/"
-  - name: "Saudi Ministry of Hajj and Umrah — official portal (1448 AH season licensing)"
-    nameBn: "সৌদি হজ্জ ও ওমরাহ মন্ত্রণালয় — অফিসিয়াল পোর্টাল (১৪৪৮ হিজরি মৌসুমের লাইসেন্সিং)"
-    url: "https://haj.gov.sa/en"
-  - name: "ATOL — official check service for flight-inclusive package protection"
-    nameBn: "এটিওএল — ফ্লাইটসহ প্যাকেজ সুরক্ষার অফিসিয়াল যাচাই সেবা"
+  - name: "Nusuk Hajj — serviced countries for 1448H–2027G (checked 18 December 2026)"
+    url: "https://hajj.nusuk.sa/ServicedCountries"
+  - name: "Nusuk Hajj — packages and categories page (checked 18 December 2026)"
+    url: "https://hajj.nusuk.sa/PackagesCategories"
+  - name: "Saudi Pilgrim Experience Program (PEP) — Ministry of Hajj and Umrah opens 1448 AH registration via Nusuk Hajj (1 December 2026)"
+    url: "https://pep.gov.sa/en/news/1059"
+  - name: "ATOL — official check service for flight-inclusive package protection (checked 18 December 2026)"
     url: "https://www.atol.org/"
-  - name: "British Airways — Saudi Arabia destination page (London Heathrow flight times)"
-    nameBn: "ব্রিটিশ এয়ারওয়েজ — সৌদি আরব গন্তব্য পেজ (লন্ডন হিথরো ফ্লাইট সময়)"
-    url: "https://www.britishairways.com/content/en/us/flights/saudi-arabia"
-  - name: "SAUDIA — official route network (London, Manchester, Birmingham)"
-    nameBn: "সৌদিয়া — অফিসিয়াল রুট নেটওয়ার্ক (লন্ডন, ম্যানচেস্টার, বার্মিংহাম)"
-    url: "https://www.saudia.com/pages/travel-with-saudia/where-we-fly/our-network"
+  - name: "KAYAK — London Heathrow to Jeddah route page, fares and non-stop data (checked 18 December 2026)"
+    url: "https://www.kayak.co.uk/flight-routes/London-LHR/Jeddah-JED"
+  - name: "KAYAK — Manchester to Jeddah route page (checked 18 December 2026)"
+    url: "https://www.kayak.co.uk/flight-routes/Manchester-MAN/Jeddah-JED"
+  - name: "KAYAK — Birmingham to Jeddah route page (checked 18 December 2026)"
+    url: "https://www.kayak.co.uk/flight-routes/Birmingham-BHX/Jeddah-JED"
+  - name: "KAYAK — London Heathrow to Medina route page (checked 18 December 2026)"
+    url: "https://www.kayak.co.uk/flight-routes/London-LHR/Medina-MED"
 internalLinksEn:
-  - text: "The DIY Umrah planning hub and budget calculator"
-    path: /umrah
+  - text: "The UK travel hub: visas, flights and Umrah planning checks"
+    path: /uk
   - text: "Hajj and Umrah accommodation: choosing where you sleep"
     path: /blog/hajj-umrah-accommodation-guide-makkah-madinah
   - text: "Nusuk hotel BRN and Rawdah permits: what actually opens the gate"
     path: /blog/nusuk-hotel-brn-rawdah-gate-guide
+  - text: "A British passport and the three Umrah entry routes, step by step"
+    path: /blog/uk-passport-umrah-visa-eta-evisa-waiver-step-by-step
+  - text: "UK to Saudi flights: which routes are non-stop and what they cost"
+    path: /blog/uk-to-saudi-flights-umrah-direct-or-connecting
   - text: "Makkah to Madinah: Haramain train, VIP bus or private van"
     path: /blog/makkah-to-madinah-haramain-train-vs-bus-taxi
   - text: "UK packages: ATOL cover and operator checks before you pay"
@@ -90,49 +76,75 @@ internalLinksEn:
     path: /blog/madinah-first-uk-umrah-routings-open-jaw-stopover
   - text: "Search live hotel rates in Makkah and Madinah"
     path: /hotels
-  - text: "Compare UK routes and fare options"
-    path: /flights
-internalLinksBn:
-  - text: "DIY ওমরাহ প্ল্যানিং হাব ও বাজেট ক্যালকুলেটর"
-    path: /umrah
-  - text: "হজ্জ ও ওমরাহর আবাসন: কোথায় ঘুমাবেন তা কীভাবে ঠিক করবেন"
-    path: /blog/hajj-umrah-accommodation-guide-makkah-madinah
-  - text: "নুসুক হোটেল BRN ও রওদা পারমিট: গেট আসলে কীসে খোলে"
-    path: /blog/nusuk-hotel-brn-rawdah-gate-guide
-  - text: "মক্কা থেকে মদিনা: হারামাইন ট্রেন, ভিআইপি বাস নাকি প্রাইভেট ভ্যান"
-    path: /blog/makkah-to-madinah-haramain-train-vs-bus-taxi
-  - text: "যুক্তরাজ্যের প্যাকেজ: এটিওএল সুরক্ষা ও অপারেটর যাচাই"
-    path: /blog/uk-umrah-packages-atol-operator-checks
-  - text: "যুক্তরাজ্য থেকে হজ্জ ২০২৭: তারিখ, নুসুক হজ্জ নিবন্ধন ও খরচ"
-    path: /blog/hajj-2027-uk-dates-nusuk-registration-cost
-  - text: "রমজান ওমরাহ ২০২৭: তারিখ, যাচাই করা ভাড়া ও শেষ দশ রাত"
-    path: /blog/ramadan-umrah-2027-uk-dates-fares-last-ten-nights
-  - text: "আগে মদিনা নাকি আগে জেদ্দা: তিন রুটের তুলনা"
-    path: /blog/madinah-first-uk-umrah-routings-open-jaw-stopover
-  - text: "মক্কা ও মদিনার লাইভ হোটেল ভাড়া"
-    path: /hotels
-  - text: "যুক্তরাজ্যের রুট ও ভাড়ার তুলনা"
-    path: /flights
+  - text: "Check official UK Hajj and Umrah sources"
+    path: /resources#uk-hajj-umrah
 affiliateCtaProvider: aviasales
 affiliateCtaHeadline: "Compare live fares for your own dates"
 affiliateCtaBody: "Search current fares from London, Manchester and Birmingham to Jeddah and Madinah for the dates you actually plan to travel, then confirm any package booking is ATOL-protected before you pay."
-affiliateCtaBnProvider: aviasales
-affiliateCtaBnHeadline: "নিজের তারিখে লাইভ ভাড়া মেলান"
-affiliateCtaBnBody: "যে তারিখে সত্যিই ভ্রমণ করবেন সেই তারিখে লন্ডন, ম্যানচেস্টার ও বার্মিংহাম থেকে জেদ্দা ও মদিনার চলতি ভাড়া খুঁজুন, তারপর যেকোনো প্যাকেজ বুকিং ATOL-এর সঙ্গে মিলিয়ে দেখুন।"
 ---
 
-## The short answer
+## Can I go to Umrah from the UK?
 
-Umrah and Hajj from the UK come down to three moves — visa, permit, booking — and two facts: **which passport you travel on**, and **what the FCDO currently advises about travelling to Saudi Arabia**.
+**Yes — on a British citizen passport, outside Hajj season, with the right entry permission, a Nusuk permit and a MenACWY certificate dated at least 10 days before arrival.** Travel eligibility is separate from UK government advice: on 17 December 2026 the FCDO still advised against all travel within 10km of the Yemen border and against all but essential travel to the rest of Saudi Arabia, and warned that travel insurance could be invalidated if you travel against that advice.
 
-- **British citizen passport:** three online routes cover Umrah outside the Hajj season — an ETA, an e-visa, or an electronic visa waiver (UK FCDO, checked 11 November 2026); Hajj always needs its own visa.
-- **Other passports:** the official eVisa portal publishes the eligible countries; for any passport not on that list, the instruction is to contact the nearest Saudi Arabia Embassy (checked 12 November 2026).
-- **Everyone:** the Umrah permit comes through Nusuk, the Ministry's platform, and MenACWY is required at least 10 days before arrival (UK FCDO).
-- **Before you pay:** the FCDO currently advises against all but essential travel to most of Saudi Arabia, and warns insurance could be invalidated if you travel against its advice (checked 11 November 2026).
+**Who this is for:** British citizen passport holders living in the UK who are planning Umrah or Hajj, whether independently or through a UK operator.
+
+**When this advice changes:** If you hold a different passport, live outside the UK, plan to travel during Hajj season, or the FCDO changes its Saudi Arabia advisory. Re-check the official pages before you pay.
+
+- **British citizen passport:** three online routes cover Umrah outside the Hajj season — an ETA, an e-visa, or an electronic visa waiver (UK FCDO, checked 18 December 2026); Hajj always needs its own visa.
+- **Other passports:** the official eVisa portal listed 72 eligible countries on 18 December 2026, including the United Kingdom. For a passport not on that list, the instruction is to contact the nearest Saudi Arabia Embassy.
+- **Everyone:** the Umrah permit comes through Nusuk, the Ministry's platform, and MenACWY is required at least 10 days before arrival (UK FCDO, checked 18 December 2026).
+- **Before you pay:** read the FCDO advisory of the day and your insurance wording; if a policy excludes travel against advice, cover may be void.
+
+## How much does Umrah from the UK cost?
+
+There is **no official average price**. The figures below are dated benchmarks checked on **18 December 2026**: advertised package lead-ins and live flight-search returns. They are not quotes, not URAL prices, and not like-for-like totals.
+
+| Cost line | Dated evidence — checked 18 December 2026 | Source | What changes the number |
+| --- | --- | --- | --- |
+| 7-night package, advertised lead-in | From under £450 to £1,195 per person | UK operator websites seen in live search, 18 Dec 2026 | Occupancy (often quad), star rating, airport, dates, flights, visa, transfers, taxes and inclusions. A lead-in is not a quote. |
+| Heathrow–Jeddah return flight | Cheapest £377 with stops; typical £514–£753; cheapest direct £673 | KAYAK route page, 18 Dec 2026 | Airfare only: hotel, transfers, food, visa, ACWY and insurance are extra. |
+| Manchester–Jeddah return flight | Cheapest £377 with stops; typical £474–£707; cheapest direct £512 | KAYAK route page, 18 Dec 2026 | Airfare only: the same exclusions apply. |
+| Birmingham–Jeddah return flight | No non-stop; cheapest £347 with one stop via Istanbul; typical £477–£697 | KAYAK route page, 18 Dec 2026 | Connection time, baggage and airport transfers. |
+| Heathrow–Madinah return flight | No non-stop; cheapest £394 with three stops; typical £513–£708 | KAYAK route page, 18 Dec 2026 | Long connection; check total journey time, not just the fare. |
+| Entry permission: ETA, e-visa or visa waiver | Fee shown at application on the official portal; the FCDO publishes no static fee | FCDO entry requirements and Saudi eVisa portal, 18 Dec 2026 | Agent service fees are extra; e-visa includes insurance up to SAR 100,000, while ETA and waiver include none. |
+| MenACWY certificate | Clinic quote at booking | UK travel clinic | Must be dated at least 10 days before arrival. |
+| Nusuk Umrah permit | Required; booked on the official Nusuk platform | Nusuk and FCDO, 18 Dec 2026 | No published package price; do not pay an unofficial permit seller. |
+| ATOL protection | Certificate issued on payment for a flight-inclusive UK package | ATOL and FCDO, 18 Dec 2026 | Financial protection only; it is not health or cancellation insurance. |
+
+**Why the range is so wide.** A seven-night lead-in can look cheaper than another operator's quote because it assumes four people sharing a room, a lower star rating, a particular airport, off-peak dates, or leaves out a transfer or tax. Ask every operator for the same departure airport, dates, room occupancy and inclusion list.
+
+### What is the cheapest way to do Umrah from the UK?
+
+There is no official cheapest price. On 18 December 2026 the lowest dated entry points were a £347 return from Birmingham with one stop and £377 returns from Heathrow or Manchester with stops, before hotel, visa and ground costs; advertised seven-night package lead-ins started under £450 per person. A short, fixed-date trip can be cheaper as a lead-in package if you accept the stated occupancy and hotel; a longer or flexible trip may be cheaper booked separately. Compare the full total on identical dates, not a package headline against a flight-only fare.
+
+### Do 10 or 14 nights cost proportionally more?
+
+No official average exists for 10 or 14 nights, and the 18 December 2026 search found no comparable dated UK package benchmark for those lengths. Flights and entry permission are largely fixed; each extra night adds hotel, food and possibly transfers.
+
+| Stay length | What the 18 December 2026 evidence shows | How to price it |
+| --- | --- | --- |
+| 7 nights | Advertised package lead-ins from under £450 to £1,195 per person; return flights from £347 (Birmingham, one stop) or £377 (Heathrow or Manchester, with stops) | Compare an itemised package quote with a DIY total for the same dates |
+| 10 nights | No official average or comparable dated package benchmark found | Add three hotel nights, meals and any transfers to a 7-night benchmark; ask for a written quote |
+| 14 nights | No official average or comparable dated package benchmark found | Add seven hotel nights to a 7-night benchmark; check hotel and flight prices directly |
+
+## What must you check before you book?
+
+| ✅ | What to do | Where / How |
+|---|---|---|
+| 1 | Confirm which visa route your passport qualifies for | British citizen → [FCDO three routes](#which-saudi-visa-route-applies); other passports → [eVisa portal](https://visa.visitsaudi.com/) |
+| 2 | Check passport has **6+ months** validity after arrival | Blank pages too |
+| 3 | Book **MenACWY** vaccine so certificate is dated **≥10 days before arrival** | UK travel clinic — quote at booking |
+| 4 | Create Nusuk account and **book Umrah permit** for your dates | [nusuk.sa](https://www.nusuk.sa/) — permit is what the Haram checks |
+| 5 | If buying a package: **ATOL number** → check on [atol.org](https://www.atol.org/); certificate must arrive **with payment** | ATOL = financial protection if operator fails; not insurance |
+| 6 | Read your **insurance wording against the FCDO advisory of the day** | If policy excludes travel against advice, cover is void |
+| 7 | Re-check **FCDO page** and **airline timetable** on the day you book | Both are live documents |
+
+---
 
 ## Which Saudi visa route applies?
 
-The FCDO's entry-requirements page covers the full **British citizen passport** route from the UK — three online options:
+The FCDO's entry-requirements page covers the full **British citizen passport** route from the UK — three online options (still current at 17 December 2026; checked 18 December 2026):
 
 | Route | Valid for | Total stay | Health cover | Apply at |
 | --- | --- | --- | --- | --- |
@@ -142,51 +154,50 @@ The FCDO's entry-requirements page covers the full **British citizen passport** 
 
 All three cover **Umrah outside the Hajj season**; none covers Hajj — that needs a separate visa. Passport validity: at least **6 months** after arrival.
 
-The table is the **British citizen passport** track. If you hold a different passport, do not take an agency's summary as the rule: the official eVisa portal publishes the list of eligible countries, and for every passport not on it the instruction — from the portal and from the FCDO — is to contact the nearest Saudi Arabia Embassy. Verify in the live application before paying (checked 12 November 2026).
+The table is the **British citizen passport** track. If you hold a different passport, do not take an agency's summary as the rule: the official eVisa portal publishes the list of eligible countries, and for any passport not on it the instruction — from the portal and from the FCDO — is to contact the nearest Saudi Arabia Embassy. Verify in the live application before paying (checked 18 December 2026).
 
 ## Can you do Umrah on each route?
 
 Yes — on all three routes, **outside the Hajj season**, on the same three conditions:
 
-1. **Book the Umrah permit on Nusuk.** Nusuk is the Ministry's official platform and Umrah permit booking is one of its published services (checked 11 November 2026). The visa gets you in; the permit is what the Haram entry checks.
+1. **Book the Umrah permit on Nusuk.** Nusuk is the Ministry's official platform and Umrah permit booking is one of its published services (checked 18 December 2026). The visa gets you in; the permit is what the Haram entry checks.
 2. **Carry the MenACWY certificate.** A valid quadrivalent meningococcal vaccination certificate is required for Hajj and Umrah pilgrims **at least 10 days before arrival** (UK FCDO).
 3. **Check your insurance against the current advice** — e-visa cover stops at SAR 100,000, and cover could be invalidated if you travel against FCDO advice (see below).
 
-Around Hajj the rules tighten: Saudi authorities have stopped non-Hajj visitors flying to Jeddah, Madinah and Taif, and a Hajj visa may be needed just to board (UK FCDO, checked 11 November 2026).
+Around Hajj the rules tighten: Saudi authorities restrict non-Hajj visitors flying to Jeddah, Madinah and Taif during the Hajj season, and a Hajj visa may be needed to board (UK FCDO, checked 18 December 2026).
 
 ## Is Hajj 2027 open yet?
 
-**Not yet — checked 11 November 2026.** Neither the Ministry of Hajj and Umrah's portal (haj.gov.sa) nor Nusuk has published Hajj 2027 ritual dates or a UK registration window. What the Ministry has published is the supply side: **applications are open for licensing foreign pilgrim service companies for the 1448 AH Hajj season** (haj.gov.sa, checked 11 November 2026).
+**Registration is open, but package prices are not yet live — checked 18 December 2026.** The Ministry of Hajj and Umrah opened registration for the 1448 AH (2027) Hajj season on Nusuk Hajj on **1 December 2026** (Saudi Pilgrim Experience Program, 1 December 2026). The United Kingdom appears on Nusuk Hajj's 1448H–2027G serviced-country list (checked 18 December 2026). Nusuk Hajj's published timetable says packages and digital wallets are due to be available on 15 Rajab 1448 AH — **24 December 2026** — and package bookings open on 1 Shaban 1448 AH — **9 January 2027** (Umm al-Qura calendar conversion; confirm any change on Nusuk Hajj).
+
+Hajj 2027 is **projected for 14–19 May 2027** (Arafah 15 May, Eid al-Adha 16 May) on the Umm al-Qura calendar, subject to Saudi crescent confirmation.
 
 Two rules do not change while you wait:
 
-- **Hajj places are booked only through the official Nusuk Hajj platform** — the FCDO states this directly; it is the best guard against Hajj fraud.
-- **A tourist visa, e-visa or ETA is not a Hajj visa.** When they appear on haj.gov.sa and Nusuk, treat any operator-quoted date as an estimate until then.
+- **Only Nusuk Hajj can register, book and take payment for a Hajj place** (PEP, 1 December 2026; FCDO). It is the best guard against Hajj fraud.
+- **A tourist visa, e-visa or ETA is not a Hajj visa.** Treat any operator-quoted "confirmed place" before package booking opens on Nusuk Hajj as a red flag.
+
+For the dated projection and Nusuk steps, see [Hajj 2027 from the UK: dates, Nusuk Hajj registration and what it costs](/blog/hajj-2027-uk-dates-nusuk-registration-cost). For Ramadan timing, see [Ramadan Umrah 2027: dates, dated fares and the last ten nights](/blog/ramadan-umrah-2027-uk-dates-fares-last-ten-nights). The [ATOL and operator checks guide](/blog/uk-umrah-packages-atol-operator-checks) is the read to have open before you pay any deposit.
 
 ## How do you fly from the UK?
 
-Confirmed on the airlines' own pages, checked 11 November 2026:
+Non-stop flights from the UK for Umrah are from Heathrow and Manchester to Jeddah. Birmingham has no non-stop to Jeddah, and Heathrow has no non-stop to Madinah (KAYAK route pages, checked 18 December 2026). The route pages show daily direct SAUDIA service averaging about **6 hours 6 minutes** from Heathrow and **6 hours 28 minutes** from Manchester; timetables change seasonally, so confirm on the airline's own site when you book.
 
-- **British Airways:** London Heathrow–Jeddah direct in about **6 hours 15 minutes** (BA's Saudi Arabia page); BA's press room dates the current year-round Jeddah service from **4 November 2024**, launched as **four flights a week** from Heathrow Terminal 5.
-- **SAUDIA:** **London, Manchester and Birmingham** in its network alongside Jeddah and Al Madinah, operating from **Heathrow Terminal 4** (official network page).
-
-Timetables change seasonally; this guide does not assert Madinah (MED) nonstop options — re-check on the airline's own site when you book. Fares for those routes, with the dates they were checked, sit in the budget snapshot below. For the airport-by-airport picture — what is genuinely nonstop, what only connects, and the Hajj-season rule that can stop you boarding — read [the UK–Saudi flights guide](/blog/uk-to-saudi-flights-umrah-direct-or-connecting).
+For the airport-by-airport picture — what is genuinely non-stop, what only connects, and the Hajj-season rule that can stop you boarding — read [the UK–Saudi flights guide](/blog/uk-to-saudi-flights-umrah-direct-or-connecting). Dated fare benchmarks for Heathrow, Manchester, Birmingham and Madinah are in the cost table above.
 
 ## Is your booking protected — and what does the current advice change?
 
-**ATOL is your financial seatbelt, not your insurance.** If a package includes a flight, ATOL protects the money you pay a UK travel company — separate from travel insurance. Get an **ATOL Certificate as soon as you pay** (atol.org, checked 11 November 2026); the FCDO adds: ATOL-protected operator, credit card where possible, written terms, every transaction kept.
+**ATOL is your financial seatbelt, not your insurance.** If a package includes a flight, ATOL protects the money you pay a UK travel company — separate from travel insurance. Get an **ATOL Certificate as soon as you pay** (atol.org, checked 18 December 2026); the FCDO adds: ATOL-protected operator, credit card where possible, written terms, every transaction kept.
 
-**Read the current advisory twice.** At check time (11 November 2026; page last updated 27 October 2026) the FCDO advises:
+**Read the current advisory twice.** At check time (still current at 17 December 2026; page last updated 15 December 2026) the FCDO advises:
 
 - against **all travel within 10km of the Yemen border**;
 - against **all but essential travel to the rest of Saudi Arabia**;
-- notes that King Khalid International Airport was struck on **10 October 2026** and that airports remain at risk of further attacks, with disruption and cancellations "very likely".
+- and reports Houthi attacks on Saudi Arabia since **13 July 2026**; King Khalid International Airport was struck on **10 October 2026**, killing 14 people and injuring more than 300, and the FCDO warns that airports remain at risk of further attacks, with disruption and cancellations "very likely".
 
 The line for your wallet: **"Your travel insurance could be invalidated if you travel against advice from the FCDO."** Read your policy wording against the current FCDO page before any deposit — if cover excludes travel against advice, you carry the risk yourself.
 
-Consular fallback: British Consulate General Jeddah **+966 11 481 9100**; a lost passport during Hajj means an Emergency Travel Document — **£125**, allow processing time (UK FCDO).
-
-## What to check before you pay
+## What should you check before you pay?
 
 In order — each line is a source you can open:
 
@@ -200,89 +211,18 @@ In order — each line is a source you can open:
 
 For the stay itself — zones, gates, lead times — [the Makkah and Madinah accommodation guide](/blog/hajj-umrah-accommodation-guide-makkah-madinah) is the deep dive.
 
-**GBP budget snapshot — checked 12 November 2026.** Dated figures only — rows with no official price say so:
+---
 
-| Item | Where the figure comes from | Status |
-| --- | --- | --- |
-| Visa route fee (ETA / e-visa / waiver) | Fee shown at application on official portals; the FCDO publishes none | No static fee page exists |
-| Return flights (LHR / MAN → JED) | KAYAK GBP fare search | From £347 (LHR) / £326 (MAN) return, 1 stop; direct £669 / £515 |
-| MenACWY vaccination | UK travel clinic | Price varies — quote at booking |
-| Umrah package / hotel | ATOL-protected operator or Nusuk-approved booking | No official price — operator quote; ATOL certificate on payment |
+## What should you do next?
 
-7. Frequently Asked Questions
-Can you perform Umrah on a Saudi ETA, e-visa or visa waiver from the UK?
-Yes — all three cover Umrah outside the Hajj season. You still book the permit through Nusuk and need MenACWY at least 10 days before arrival; none covers Hajj, which needs its own Nusuk Hajj visa (UK FCDO, checked 11 November 2026).
-Does holding a non-British passport change the route?
-Yes. The three routes above are the British citizen passport track. The official eVisa portal publishes which countries are eligible; for every passport not on that list the instruction is to contact the nearest Saudi Arabia Embassy. Check the live list before paying any agent (checked 12 November 2026).
-Is Hajj 2027 registration open for UK pilgrims?
-Not as of 11 November 2026 — neither the Ministry nor Nusuk has published Hajj 2027 dates or a UK registration window. Licensing for foreign pilgrim service companies is open for the 1448 AH season; when registration opens it will be through Nusuk Hajj, the only channel the FCDO recognises.
-Does the e-visa's included health insurance mean you do not need travel insurance?
-No. The e-visa includes cover up to SAR 100,000 and the FCDO advises more — and currently against all but essential travel to most of Saudi Arabia, warning cover could be invalidated if you travel against advice. Read your policy against the FCDO page before you pay (checked 11 November 2026).
-How do you check that an Umrah booking company is protected?
-Ask for the ATOL number and check it on atol.org; the certificate arrives as soon as you pay. The FCDO adds: ATOL-protected operator, credit card, written terms, every transaction kept (checked 11 November 2026).
+**[Compare live fares for your dates →](/uk)** — Search current fares from London, Manchester and Birmingham to Jeddah and Madinah for the dates you actually plan to travel, then confirm any package booking is ATOL-protected before you pay.
 
-<!-- lang:bn -->
-
-## সংক্ষেপে উত্তর
-
-যুক্তরাজ্য থেকে ওমরাহ ও হজ্জের পরিকল্পনা তিনটি ধাপে — ভিসা, পারমিট, বুকিং — এবং সিদ্ধান্ত দুটো বিষয় থেকে আসে: কোন পাসপোর্টে ভ্রমণ করছেন, আর সৌদি আরব নিয়ে এফসিডিওর বর্তমান পরামর্শ কী (১১ নভেম্বর ২০২৬-এ যাচাই করা)।
-
-- **ব্রিটিশ নাগরিক পাসপোর্ট:** হজ্জ মৌসুমের বাইরে ওমরাহর জন্য তিনটি অনলাইন রুট — ইটিএ, ই-ভিসা বা ইলেকট্রনিক ভিসা ওয়েভার; হজ্জের জন্য আলাদা ভিসা বাধ্যতামূলক (এফসিডিও)।
-- **অন্য পাসপোর্ট:** অফিসিয়াল ই-ভিসা পোর্টালে যোগ্য দেশের তালিকা প্রকাশিত; তালিকায় না থাকা পাসপোর্টের জন্য নির্দেশ এক — নিকটতম সৌদি দূতাবাসে যোগাযোগ করুন (১২ নভেম্বর ২০২৬-এ যাচাই করা)।
-- **সবার জন্য:** ওমরাহ পারমিট নুসুকের মাধ্যমে; মেনিঙ্গোকক্যাল ACWY টিকা আগমনের অন্তত 10 দিন আগে (এফসিডিও)।
-- **মূল্য দেওয়ার আগে:** এফসিডিও বর্তমানে সৌদি আরবের বেশিরভাগ অঞ্চলে অতিজরুরি নয় সকল ভ্রমণের বিরুদ্ধে সতর্ক করেছে; পরামর্শের বিরুদ্ধে গেলে ভ্রমণবীমা বাতিল হতে পারে।
-
-## কোন ভিসা রুট আপনার জন্য?
-
-এফসিডিওর প্রবেশ-শর্তের পাতাটি ব্রিটিশ নাগরিক পাসপোর্টের জন্য লেখা — তিনটি অনলাইন রুট:
-
-| রুট | কতদিন কার্যকর | মোট অবস্থান | স্বাস্থ্য বীমা | আবেদন কোথায় |
-| --- | --- | --- | --- | --- |
-| ইটিএ | ইস্যু থেকে 730 দিন, একাধিক প্রবেশ | মোট 180 দিন | অন্তর্ভুক্ত নয় | ksavisa.sa, ভ্রমণের আগে |
-| ই-ভিসা | ইস্যু থেকে 365 দিন, একাধিক প্রবেশ | মোট 90 দিন | অন্তর্ভুক্ত, SAR 100,000 পর্যন্ত | visa.visitsaudi.com, বা আগমনে |
-| ইলেকট্রনিক ভিসা ওয়েভার | একক প্রবেশ | 180 দিন পর্যন্ত | অন্তর্ভুক্ত নয় | visa.mofa.gov.sa, ফ্লাইটের অন্তত 48 ঘণ্টা আগে (বা 90 দিন আগে পর্যন্ত); ফ্লাইটের তথ্য লাগে |
-
-তিনটিই **হজ্জ মৌসুমের বাইরে** ওমরাহ কভার করে; কোনোটিই হজ্জ কভার করে না — তার জন্য আলাদা ভিসা। পাসপোর্টের মেয়াদ আগমনের পর অন্তত **6 মাস** থাকতে হবে।
-
-উপরের ছকটি **ব্রিটিশ নাগরিক পাসপোর্টের** রুট। অন্য পাসপোর্ট হলে এজেন্সির সারসংক্ষেপকে নিয়ম ধরে নেবেন না: অফিসিয়াল ই-ভিসা পোর্টালে যোগ্য দেশের তালিকা প্রকাশিত, আর তালিকায় না থাকা প্রতিটি পাসপোর্টের জন্য পোর্টাল ও এফসিডিওর নির্দেশ এক — নিকটতম সৌদি দূতাবাসে যোগাযোগ করুন। টাকা দেওয়ার আগে লাইভ আবেদনে যাচাই করুন (১২ নভেম্বর ২০২৬-এ যাচাই করা)।
-
-## প্রতিটি রুটে ওমরাহ কি হয়?
-
-হ্যাঁ — হজ্জ মৌসুমের বাইরে তিনটি রুটেই। শর্ত তিনটি: নুসুকে ওমরাহ পারমিট বুক করা, ACWY টিকা আগমনের 10 দিন আগে কার্যকর, আর বীমা ও তৎকালীন এফসিডিও পরামর্শ মিলিয়ে দেখা। হজ্জ মৌসুমে জেদ্দা, মদিনা ও তায়েফে অহজ যাত্রীদের উড়ান বন্ধ হতে পারে; বোর্ডিংয়ে হজ্জ ভিসা লাগতে পারে (এফসিডিও, ১১ নভেম্বর ২০২৬-এ যাচাই করা)।
-
-## হজ্জ ২০২৭ কি খোলা?
-
-১১ নভেম্বর ২০২৬ পর্যন্ত হজ্জ ২০২৭ কোনো তারিখ বা যুক্তরাজ্য নিবন্ধন উইন্ডো প্রকাশ করা হয়নি। যা প্রকাশিত হলো হজ্জ মৌসুমের প্রস্তুতির দিক থেকে: ১৪৪৮ হিজরি মৌসুমে বিদেশী তীর্থযাত্রা সেবা কোম্পানির লাইসেন্সিং আবেদন খোলা (haj.gov.sa, ১১ নভেম্বর ২০২৬-এ যাচাই করা)। হজ্জের স্থান শুধু অফিসিয়াল নুসুক হজ্জ প্ল্যাটফর্মেই বুক হয় (এফসিডিও); পর্যটক ভিসা বা ই-ভিসা হজ্জ ভিসা নয়।
-
-## যুক্তরাজ্য থেকে কীভাবে উড়বেন
-
-ব্রিটিশ এয়ারওয়েজ: লন্ডন হিথরো–জেদ্দা সরাসরি প্রায় 6 ঘণ্টা 15 মিনিট; বর্তমান বছরজুড়ে জেদ্দা পরিষেবা 4 নভেম্বর 2024 থেকে, শুরুতে সপ্তাহে 4 ফ্লাইট, হিথরো টার্মিনাল 5। সৌদিয়া: লন্ডন, ম্যানচেস্টার ও বার্মিংহাম নেটওয়ার্কে, হিথরো টার্মিনাল 4 থেকে। সময়সূচি মৌসুমভেদে বদলায় — বুকিংয়ের দিনে এয়ারলাইনের নিজস্ব সাইটে যাচাই করুন। এই রুটগুলোর ভাড়া, যাচাইয়ের তারিখসহ, নিচের বাজেট স্ন্যাপশটে আছে। কোন বিমানবন্দর থেকে সত্যিই নন-স্টপ, কোনটা শুধু কানেক্টিং, আর হজ্জ মৌসুমে কোন নিয়মে বোর্ডিং আটকে যায় — বিস্তারিত [যুক্তরাজ্য থেকে সৌদি ফ্লাইট গাইডে](/blog/uk-to-saudi-flights-umrah-direct-or-connecting)।
-
-## সুরক্ষা ও বর্তমান পরামর্শ
-
-ATOL হলো অর্থসুরক্ষা, বীমা নয় — ফ্লাইটসহ প্যাকেজে টাকা দেওয়ার সঙ্গে সঙ্গে ATOL সার্টিফিকেট পাওয়া উচিত, নম্বর atol.org-এ যাচাই করুন। এফসিডিও বলে: ওমরাহ বুকিং ATOL-সুরক্ষিত অপারেটরের কাছে, ক্রেডিট কার্ডে, লিখিত শর্তসহ। বর্তমান পরামর্শ (১১ নভেম্বর ২০২৬; পাতাটি সর্বশেষ আপডেট 27 অক্টোবর 2026): ইয়েমেন সীমান্যের 10 কিমি ভিতরে সকল ভ্রমণ নিষেধ; বাকি সৌদি আরবে অতিজরুরি নয় সকল ভ্রমণের বিরুদ্ধে পরামর্শ; কিং খালিদ আন্তর্জাতিক বিমানবন্দরে 10 অক্টোবর 2026 হামলা হয়েছে, বিমানবন্দরে আরও হামলার ঝুঁকি বলে এফসিডিও সতর্ক। বীমার নীতিমালা এফসিডিও পাতার সঙ্গে মিলিয়ে দেখুন; জরুরি সহায়তায় ব্রিটিশ কনস্যুলেট জেদ্দা +966 11 481 9100; পাসপোর্ট হারালে জরুরি ট্রাভেল ডকুমেন্ট (ETD) £125, প্রসেসিং সময় আগে রাখুন (UK FCDO)।
-
-## মূল্য দেওয়ার আগে
-
-পাসপোর্টের মেয়াদ, ভিসা রুট, ACWY, নুসুক পারমিট, ATOL নম্বর, বীমা ও এফসিডিও পাতা, তারপর এয়ারলাইনের সময়সূচি — এই ক্রমে যাচাই করুন। নুসুক পারমিট যে BRN-এ যুক্ত হয়, সেই শৃঙ্খল দেখুন [নুসুক BRN ও রওদা পারমিট শৃঙ্খল](/blog/nusuk-hotel-brn-rawdah-gate-guide); থাকার জায়গার জোন, গেট ও সময় নিয়ে গভীর গাইড [মক্কা ও মদিনার আবাসন গাইড](/blog/hajj-umrah-accommodation-guide-makkah-madinah); ব্রিটিশ পাসপোর্টের তিনটি রুটের ধাপে ধাপে ব্যাখ্যা [পাসপোর্ট ও ভিসা গাইডে](/blog/uk-passport-umrah-visa-eta-evisa-waiver-step-by-step); প্যাকেজে গেলে [এটিওএল ও অপারেটর যাচাই](/blog/uk-umrah-packages-atol-operator-checks)।
-
-**জিবিপি বাজেট স্ন্যাপশট — ১২ নভেম্বর ২০২৬-এ যাচাই।** শুধু তারিখসহ অঙ্ক; যেখানে অফিসিয়াল দাম নেই, সেখানে তা-ই লেখা:
-
-| খরচ | অঙ্কের উৎস | অবস্থা |
-| --- | --- | --- |
-| ভিসার ফি (ইটিএ / ই-ভিসা / ওয়েভার) | আবেদনের সময় অফিসিয়াল পোর্টালে দেখানো হয়; এফসিডিও কোনো অঙ্ক প্রকাশ করে না | স্থির ফি-পাতা নেই |
-| ফেরত ফ্লাইট (হিথরো / ম্যানচেস্টার → জেদ্দা) | KAYAK জিবিপি ভাড়া সার্চ | হিথরো থেকে £347 থেকে (১ স্টপ), সরাসরি £669; ম্যানচেস্টার থেকে £326, সরাসরি £515 |
-| মেনিঙ্গোকক্যাল ACWY টিকা | যুক্তরাজ্যের ট্রাভেল ক্লিনিক | দাম বদলায় — বুকিংয়ের সময় কোটেশন |
-| ওমরাহ প্যাকেজ / হোটেল | ATOL-সুরক্ষিত অপারেটর বা নুসুক-অনুমোদিত বুকিং | অফিসিয়াল দাম নেই — অপারেটরের কোটেশন; পেমেন্টে ATOL সার্টিফিকেট |
-
-৭. সচরাচর জিজ্ঞাসা
-সৌদি আরব কি এখন স্বাভাবিক পর্যটন নির্দেশনায় ফিরছে?
-না — ১১ নভেম্বর ২০২৬-এ যাচাই করা হিসেবে এফসিডিও ইয়েমেন সীমান্যের 10 কিমি ভিতরে সকল ভ্রমণের বিরুদ্ধে এবং বাকি সৌদি আরবে অতিজরুরি নয় সকল ভ্রমণের বিরুদ্ধে পরামর্শ দেয়; পরামর্শের বিরুদ্ধে গেলে ভ্রমণবীমা বাতিল হতে পারে।
-ব্রিটিশ ছাড়া অন্য পাসপোর্টে কি রুট বদলায়?
-হ্যাঁ। উপরের তিনটি রুট ব্রিটিশ নাগরিক পাসপোর্টের। অফিসিয়াল ই-ভিসা পোর্টালে যোগ্য দেশের তালিকা প্রকাশিত; তালিকায় না থাকা পাসপোর্টের জন্য নির্দেশ — নিকটতম সৌদি দূতাবাসে যোগাযোগ। এজেন্টকে টাকা দেওয়ার আগে লাইভ তালিকা দেখুন (১২ নভেম্বর ২০২৬-এ যাচাই করা)।
-হজ্জের জন্য একেবারে খোলা ফেরার টিকিট কি চলবে?
-না। এফসিডিও বলে, অনিশ্চিত অবধির টিকিট বিনা হজ্জ ভিসায় বোর্ডিং বা প্রবেশে সমস্যা তৈরি করতে পারে — হজ্জের ফিরতি নিশ্চিত করেই বুক করুন (১১ নভেম্বর ২০২৬-এ যাচাই করা)।
-হজ্জ ২০২৭ কি এখনো খোলেনি?
-তারিখ এখনো প্রকাশ পায়নি — ১১ নভেম্বর ২০২৬ পর্যন্ত হজ্জ ২০২৭-এর কোনো অফিসিয়াল তারিখ বা যুক্তরাজ্য নিবন্ধন উইন্ডো পাওয়া যায়নি; এখন খোলা হলো ১৪৪৮ হিজরি মৌসুমের লাইসেন্সিং আবেদন (haj.gov.sa), আর হজ্জ বুকিং শুধু নুসুকেই।
-সৌদি আরব ভ্রমণে বীমা কি প্রয়োজন?
-ই-ভিসায় SAR 100,000 পর্যন্ত স্বাস্থ্য বীমা অন্তর্ভুক্ত; এফসিডিও এর চেয়ে বেশি বীমার পরামর্শ দেয় এবং পরামর্শের বিরুদ্ধে গেলে নীতিমালা মতে বীমা বাতিল হতে পারে — বুকিংয়ের আগে নীতির শর্ত ও এফসিডিও পাতা মিলিয়ে দেখুন (১১ নভেম্বর ২০২৬-এ যাচাই করা)।
+Frequently Asked Questions
+Do you need a visa agent to perform Umrah from the UK?
+No. A British citizen passport holder can apply through the official Saudi routes — ETA, e-visa or electronic visa waiver — and book the Nusuk permit directly. An agent can charge a service fee on top of the official fee and cannot guarantee approval; check the official portal and the FCDO entry requirements before paying anyone (checked 18 December 2026).
+Can you do Umrah without a package — and is DIY cheaper than an ATOL-protected package?
+Yes. You can book flights, hotel, transfers and the Nusuk permit separately. ATOL applies only when a UK company sells you a flight-inclusive package, so a DIY trip has no ATOL cover. Which is cheaper depends on your dates, airport, occupancy and hotel: on 18 December 2026, advertised seven-night package lead-ins started under £450 per person, while the cheapest returns were £347–£377 before hotel, visa, ACWY, transfers and food. Compare a written quote with a DIY total for the same dates.
+Is the health insurance included with the Saudi e-visa enough?
+No. The e-visa includes health insurance up to SAR 100,000, but the FCDO advises more cover and warns that insurance could be invalidated if you travel against its advice. Read your policy wording against the current FCDO advisory before you pay (checked 18 December 2026).
+What should you do if your British passport is lost in Saudi Arabia?
+Contact the British Consulate General in Jeddah on +966 11 481 9100, or the FCDO on +44 20 7008 5000. The FCDO says an emergency travel document costs £125 and needs processing time, so keep copies of your passport and visa and allow time before your flight (checked 18 December 2026).

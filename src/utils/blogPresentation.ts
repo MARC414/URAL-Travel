@@ -4,6 +4,7 @@ import { SITE_ORIGIN, hasBengaliCounterpart, toBengaliPath } from "./localeRoute
 import { toolPathForTab } from "./toolRoutes";
 
 export type ArticleLocale = "en" | "bn";
+export type ArticleAudience = "uk" | "bd";
 
 export const ARTICLE_RELATED_LIMIT = 3;
 
@@ -14,6 +15,31 @@ export const ARTICLE_PLANNING_HUBS = [
   { path: "/destinations", en: "Explore destination itineraries from Bangladesh", bn: "বাংলাদেশ থেকে ভ্রমণের দিনভিত্তিক পরিকল্পনা দেখুন" },
   { path: "/costs", en: "Plan an international trip budget in BDT", bn: "আন্তর্জাতিক ভ্রমণের BDT বাজেট সাজান" },
 ] as const;
+
+/**
+ * UK-reader planning hubs. The shared hub list above is written for a
+ * Bangladesh departure (Dhaka, BDT, Bangladeshi passports); printing it inside
+ * a UK-market article sends the reader into another market's funnel. Same page
+ * for both renderers, so the saved HTML and hydrated React agree.
+ */
+export const ARTICLE_PLANNING_HUBS_UK = [
+  { path: "/uk", en: "Open the UK travel planning hub" },
+  { path: "/resources#uk-hajj-umrah", en: "Check official UK Hajj and Umrah sources" },
+  { path: "/hotels", en: "Compare hotel areas and stays by destination" },
+  { path: "/glossary", en: "Look up Hajj, Umrah and visa terms in plain English" },
+  { path: "/blog", en: "Browse all URAL travel guides" },
+] as const;
+
+export function getArticlePlanningHubs(
+  locale: ArticleLocale,
+  audience: ArticleAudience = "bd",
+): { path: string; text: string }[] {
+  const hubs = locale === "en" && audience === "uk" ? ARTICLE_PLANNING_HUBS_UK : ARTICLE_PLANNING_HUBS;
+  return hubs.map((hub) => ({
+    path: hub.path,
+    text: "bn" in hub && locale === "bn" ? hub.bn : hub.en,
+  }));
+}
 
 /** Keep a planning link's selected tool, filters and fragment in both renderers. */
 export function articleLinkPath(rawPath: string): string | null {
@@ -31,6 +57,16 @@ export function articleLinkPath(rawPath: string): string | null {
     if (toolPath) {
       url.pathname = toolPath;
       url.searchParams.delete("tab");
+    }
+  }
+  if (url.pathname === "/experiences") {
+    const region = url.searchParams.get("region");
+    if (region === "west" || region === "europe") {
+      url.pathname = "/experiences/europe";
+      url.searchParams.delete("region");
+    } else if (region === "asia") {
+      url.pathname = "/experiences/asia";
+      url.searchParams.delete("region");
     }
   }
   if (url.pathname === "/indexing") url.pathname = "/sitemap";

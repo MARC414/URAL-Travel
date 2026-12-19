@@ -1,10 +1,3 @@
-export {
-  cleanBlogTitleForAlt,
-  generateBlogCoverAltText,
-  getBlogImageAltText,
-  type BlogCoverAltTextInput,
-} from "./blogAltText";
-
 /**
  * Shared image metadata for optimized responsive site photography.
  *
@@ -16,6 +9,12 @@ export {
  * missing, so the next photo cannot ship without one.
  */
 export const RESPONSIVE_IMAGE_HEIGHTS: Readonly<Record<string, number>> = {
+  "home_visa_checklist": 900,
+  "home_application_help": 675,
+  "home_trip_budget": 789,
+  "home_flights_gate": 800,
+  "about_hero_concourse_20261117": 670,
+  "about_mid_desk_20261117": 896,
   "airport_departure_board_delay_claim_1790520824658": 670,
   "destination_dubai_hero_20261101": 670,
   "destination_italy_hero_20261101": 670,
@@ -24,6 +23,8 @@ export const RESPONSIVE_IMAGE_HEIGHTS: Readonly<Record<string, number>> = {
   "destination_maldives_hero_20261101": 670,
   "destination_nepal_hero_20261101": 670,
   "destination_new_york_hero_20261101": 670,
+  "destination_kashmir_hero_20261119": 670,
+  "destination_japan_fuji": 670,
   "destination_paris_hero_20261101": 670,
   "destination_singapore_hero_20261101": 670,
   "destination_thailand_hero_20261101": 670,
@@ -92,10 +93,13 @@ export const RESPONSIVE_IMAGE_HEIGHTS: Readonly<Record<string, number>> = {
   "hajj_2027_uk_20261116": 800,
   "uk_saudi_flights_20261114": 800,
   "uk_umrah_visa_20261114": 800,
+  "uk_hub_hero_20261214": 675,
   "nusuk_gate_permit_20261108": 800,
   "ural_hero_bg_1781543111624": 670,
   "visa_changi_immigration_20261101": 670,
   "visa_directory_hero_20261112": 500,
+  "partners_hero_20261117": 675,
+  "visas_hero_20261117": 675,
   "zamzam_ajwa_dates_1790484440926": 896,
 };
 

@@ -113,6 +113,22 @@ affiliateCtaBnBody: "নুসুকের নোটিফিকেশন, প�
 
 That leaves two rules that matter more than any price. **No agent can sell you a 2027 place today**, because the places have not been created yet; and **registering does not mean you are accepted** — the platform says so in its own help centre. What you can do now is the passport, the vaccine timing and the money, and each of those is dated below.
 
+---
+
+## Your Traveller Checklist — what you can fix this week
+
+| ✅ | What to do | Where / How |
+|---|---|---|
+| 1 | Check passport expires **after 6 November 2027** (6 months after arrival) | Renew now, not in March |
+| 2 | Schedule **MenACWY vaccine** for **late April 2027** (≥10 days before arrival) | Calendar it now — not the week before flying |
+| 3 | Create **dedicated savings pot** for the package | Write down what you can afford before packages appear |
+| 4 | **Subscribe to Nusuk Hajj updates** — don't create account until 1448 season opens | [hajj.nusuk.sa](https://hajj.nusuk.sa/) |
+| 5 | Watch **haj.gov.sa** and **Nusuk Hajj** for 1448 country list + package opening | Confirm UK is on the 1448 list when published |
+| 6 | Compare any UK quote against [live departures](/flights) + [non-stop routes guide](/blog/uk-to-saudi-flights-umrah-direct-or-connecting) | Have your own dated number before anyone quotes you |
+| 7 | Read [the rites day-by-day](/blog/hajj-rites-mina-arafah-muzdalifah-day-by-day) | So the package's day count means something |
+
+---
+
 ## 2. The dates, day by day
 
 | Hijri date | Expected | What pilgrims do |
@@ -240,6 +256,12 @@ Only one row on that table is fixed, and it is not yours to control: the crescen
 - Write down what you can afford before you see a package, so the category chooses itself.
 - Compare any UK quote against [live departures from Heathrow, Manchester and Birmingham](/flights) and against [which UK airports actually fly non-stop to Jeddah](/blog/uk-to-saudi-flights-umrah-direct-or-connecting).
 - Read [the rites, day by day](/blog/hajj-rites-mina-arafah-muzdalifah-day-by-day) so the package's day count means something.
+
+---
+
+## Your next action
+
+**[Watch for the 1448 country list →](https://hajj.nusuk.sa/ServicedCountries)** — Subscribe to Nusuk Hajj updates now. When the 1448 serviced-country list publishes, confirm the UK is on it before doing anything else.
 
 14. Frequently Asked Questions
 

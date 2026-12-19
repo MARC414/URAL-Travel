@@ -372,6 +372,74 @@ export const ALWAYS_CARRY: { item: string; detail: string; itemBn: string; detai
   },
 ];;
 
+/**
+ * Why the published visa-free counts disagree.
+ *
+ * These are claims recorded from published pages on 15 December 2026, not
+ * verified counts. The table exists to explain the disagreement, not to crown a
+ * winner: each figure answers a slightly different question. No publisher is
+ * named on the page, because the point is the definition, not the domain.
+ */
+export interface VisaCountClaim {
+  figure: string;
+  counts: string;
+  why: string;
+  figureBn: string;
+  countsBn: string;
+  whyBn: string;
+}
+
+export const VISA_COUNT_RECONCILIATION: VisaCountClaim[] = [
+  {
+    figure: "16",
+    counts: "Strict visa-free entry only",
+    why: "Excludes visa on arrival and ETA, which are the two routes most Bangladeshi travellers actually use.",
+    figureBn: "১৬",
+    countsBn: "শুধু কঠোরভাবে ভিসা-মুক্ত",
+    whyBn: "ভিসা অন অ্যারাইভাল ও ETA বাদ, অথচ বাংলাদেশি ভ্রমণার্থীরা বাস্তবে এ দুটোই বেশি ব্যবহার করেন।",
+  },
+  {
+    figure: "17",
+    counts: "Visa-free plus some visa on arrival",
+    why: "A different index edition and a different definition of what counts as visa-free.",
+    figureBn: "১৭",
+    countsBn: "ভিসা-মুক্ত এবং কিছু ভিসা অন অ্যারাইভাল",
+    whyBn: "ভিন্ন সূচক সংস্করণ, আর ভিসা-মুক্তের ভিন্ন সংজ্ঞা।",
+  },
+  {
+    figure: "35",
+    counts: "Visa-free + visa on arrival + ETA",
+    why: "The definition this page uses, from the July 2026 Henley Passport Index edition.",
+    figureBn: "৩৫",
+    countsBn: "ভিসা-মুক্ত + ভিসা অন অ্যারাইভাল + ETA",
+    whyBn: "এই পাতায় ব্যবহৃত সংজ্ঞা, হেনলি পাসপোর্ট সূচকের জুলাই ২০২৬ সংস্করণ।",
+  },
+  {
+    figure: "37",
+    counts: "A news summary of an index",
+    why: "Secondary reporting of a number, not the index itself, so the edition and the definition are lost.",
+    figureBn: "৩৭",
+    countsBn: "কোনো সূচকের সংবাদ সারাংশ",
+    whyBn: "সংখ্যাটি মাধ্যমিক প্রতিবেদন, মূল সূচক নয়, তাই সংস্করণ ও সংজ্ঞা হারিয়ে যায়।",
+  },
+  {
+    figure: "49",
+    counts: "Includes e-Visa",
+    why: "An e-Visa needs an application and approval before departure, so it is not visa-free entry.",
+    figureBn: "৪৯",
+    countsBn: "ই-ভিসা ধরা হয়েছে",
+    whyBn: "ই-ভিসার জন্য উড়ার আগে আবেদন ও অনুমোদন লাগে, তাই এটি ভিসা-মুক্ত প্রবেশ নয়।",
+  },
+  {
+    figure: "70",
+    counts: "\"Without an embassy visa\"",
+    why: "Counts visa on arrival, ETA and e-Visa together, which answers a different question.",
+    figureBn: "৭০",
+    countsBn: "\"দূতাবাসের ভিসা ছাড়া\"",
+    whyBn: "ভিসা অন অ্যারাইভাল, ETA ও ই-ভিসা একসঙ্গে গোনে, যা ভিন্ন প্রশ্নের উত্তর।",
+  },
+];
+
 export interface VisaFreeFaq {
   question: string;
   answer: string;

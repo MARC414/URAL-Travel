@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./styles/hotel-partner.css";
+@import "./styles/evisa.css";
 
 /* === FULL-BLEED HEROES: NO HORIZONTAL SCROLLBAR === */
 /*
@@ -139,6 +140,7 @@ html {
      navy, unusable for text. This shade is 5.93:1 on white / 5.26:1 on ivory. */
   --color-brand-gold-ink: #8A5A00;
   --color-brand-gold-light: #FDF0CC;
+--color-brand-gold-bright: #FFD783; /* gold highlight on navy surfaces (EditorialPageHero) */
 
   --color-navy-deepest: #0B1426;
   --color-navy-dark: #0B1426;
@@ -178,6 +180,12 @@ html {
 [data-blog-article-header][data-article-locale="bn"] .ural-page-title {
   line-height: 1.45;
   letter-spacing: normal;
+}
+
+/* /resources header: same reason as the article header above. */
+[data-resources-header] .ural-page-title {
+  font-size: clamp(1.625rem, 1.25rem + 1.6vw, 2.5rem);
+  line-height: 1.18;
 }
 
 .ural-section-title {
@@ -343,13 +351,6 @@ html {
   animation: heroEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* === STATS BAR === */
-.stats-bar {
-  background: rgba(11, 20, 38, 0.92);
-  backdrop-filter: blur(8px);
-  border-top: 1px solid rgba(246, 183, 60, 0.2);
-}
-
 /* ==========================================================================
    BROWSER SURFACES
    ==========================================================================
@@ -449,7 +450,7 @@ html {
    SAFETY VALVE: PREVENT UNSTYLED THIRD-PARTY WIDGET ELEMENTS (CALENDARS/TIMEPICKERS)
    FROM SPILLING IN-FLOW BELOW THE FOOTER
    ========================================================================== */
-body > :not(#root):not(script):not(style) {
+body > :not(#root):not(script):not(style):not([data-ural-overlay]) {
   display: none;
   position: absolute;
   pointer-events: none;
@@ -469,7 +470,7 @@ body > :not(#root):not(script):not(style) {
   [role="complementary"],
   .lg\:sticky,
   #mobile-intent-drawer,
-  .stats-bar,
+  [data-ural-overlay],
   .consent-banner,
   .affiliate-toast,
   .back-to-top,
@@ -545,6 +546,84 @@ body > :not(#root):not(script):not(style) {
     border: 1px solid #ccc;
     padding: 1rem;
     page-break-inside: avoid;
+  }
+}
+
+/* "Save as PDF" on /resources: print one section only. The page marks the
+   section with data-print-target and puts .ural-print-target on <body>; every
+   element that is not the section, inside it, or an ancestor of it is dropped. */
+[data-print-only] {
+  display: none;
+}
+
+@media print {
+  body.ural-print-target *:not([data-print-target]):not([data-print-target] *):not(:has([data-print-target])) {
+    display: none !important;
+  }
+
+  body.ural-print-target [data-print-target] [data-print-hide] {
+    display: none !important;
+  }
+
+  body.ural-print-target [data-print-target] [data-print-only] {
+    display: block !important;
+  }
+
+  body.ural-print-target [data-print-target] * {
+    background: white !important;
+    color: black !important;
+  }
+
+  /* One plain column: title, then the full address on its own line. */
+  body.ural-print-target [data-print-target] .grid,
+  body.ural-print-target [data-print-target] .flex,
+  body.ural-print-target [data-print-target] a {
+    display: block !important;
+  }
+
+  body.ural-print-target [data-print-target] a[href]::after {
+    display: block;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+
+  body.ural-print-target [data-print-target] svg {
+    display: none !important;
+  }
+
+  body.ural-print-target [data-print-target] :is(li, article, a, div, ol, ul, h2, h3, h4, p) {
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  body.ural-print-target [data-print-target] :is(h2, h3, h4) {
+    margin-top: 10pt !important;
+  }
+
+  body.ural-print-target [data-print-target] li {
+    padding: 3pt 0 !important;
+    break-inside: avoid;
+  }
+
+  /* Step number and step name share one line. */
+  body.ural-print-target [data-print-target] [data-print-inline] {
+    display: inline !important;
+  }
+
+  /* The step number is followed by a full stop and a space: "1. Book". */
+  body.ural-print-target [data-print-target] span[data-print-inline][aria-hidden="true"]::after {
+    content: ". ";
+  }
+
+  body.ural-print-target [data-print-target] ol > li {
+    padding-top: 10pt !important;
+  }
+
+  body.ural-print-target [data-print-target] details > summary {
+    display: none !important;
   }
 }
 
@@ -624,4 +703,126 @@ footer ul li a[href] {
 
 #trip-cost-estimator aside select:focus-visible {
   outline-color: var(--color-brand-gold);
+}
+
+/* Approved two-row navigation: scoped to the shell, not editorial page styling. */
+:root { --ural-header-offset: 7.5rem; }
+.ural-site-header { background: var(--color-brand-navy); color: var(--color-brand-ivory); font-family: var(--font-sans); border-bottom: 1px solid rgb(245 241 232 / 15%); }
+.ural-site-header [hidden], .ural-drawer [hidden] { display: none !important; }
+.ural-header-container { max-width: 1200px; margin-inline: auto; padding-inline: 24px; }
+.ural-utility-row { border-bottom: 1px solid rgb(245 241 232 / 8%); }
+.ural-utility-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 48px; }
+.ural-utility-links, .ural-utility-controls { display: flex; align-items: center; gap: 24px; }
+.ural-utility-controls { gap: 16px; }
+.ural-utility-link { display: flex; align-items: center; min-height: 44px; font-size: 14px; color: rgb(245 241 232 / 80%); }
+.ural-utility-link:hover, .ural-utility-link[aria-current="page"] { color: var(--color-brand-gold); }
+.ural-utility-search { width: 300px; flex: 0 1 300px; }
+.ural-utility-search form { max-width: 100%; border-radius: 9999px; }
+.ural-header-help a { min-height: 44px; padding: 8px 0; background: transparent; border: 0; font-size: 12px; white-space: nowrap; }
+.ural-header-help a span:last-child { display: none; }
+.ural-header-help a svg { fill: none; }
+.ural-site-header [hrefLang], .ural-drawer [hrefLang] { min-width: 44px; min-height: 32px; justify-content: center; font-size: 12px; border-radius: 16px; }
+.ural-utility-controls > div:last-child, .ural-drawer-controls > div { border-radius: 9999px; padding: 3px; }
+.ural-primary-inner { position: relative; display: flex; align-items: center; gap: 20px; min-height: 64px; }
+.ural-header-brand { display: flex; flex-direction: column; gap: 3px; width: 146px; flex: none; padding-block: 6px; }
+.ural-header-brand img { width: 98px; height: 34px; object-fit: contain; object-position: left; }
+.ural-header-brand span { font-size: 10px; line-height: 1.2; white-space: nowrap; color: rgb(245 241 232 / 80%); }
+.ural-primary-nav { display: flex; align-items: center; justify-content: center; flex: 1; min-width: 0; gap: 12px; }
+.ural-primary-item { display: flex; align-items: center; min-height: 64px; border-bottom: 2px solid transparent; }
+.ural-primary-item > a { display: flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.ural-primary-item > a:hover, .ural-primary-item.is-active > a { color: var(--color-brand-gold); }
+.ural-primary-item.is-active { border-bottom-color: var(--color-brand-gold); }
+.ural-disclosure { width: 28px; min-height: 44px; display: flex; align-items: center; justify-content: center; color: rgb(245 241 232 / 80%); border-radius: 6px; }
+.ural-disclosure:hover { background: rgb(245 241 232 / 8%); color: var(--color-brand-gold); }
+.ural-disclosure[aria-expanded="true"] svg, .ural-drawer-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.ural-email-cta { flex: none; min-height: 40px; padding: 10px 16px; border-radius: 9999px; background: var(--color-brand-gold); color: var(--color-brand-navy); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.ural-email-cta:hover { background: var(--color-brand-gold-dark); }
+.ural-mobile-actions { display: none; align-items: center; gap: 8px; }
+.ural-header-icon { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 10px; border-radius: 10px; color: inherit; }
+.ural-header-icon:hover { background: rgb(245 241 232 / 8%); }
+.ural-mega-panel { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); padding-top: 8px; width: min(1056px, calc(100vw - 48px)); z-index: 60; text-align: left; }
+.ural-mega-surface { background: var(--color-brand-navy); border: 1px solid rgb(245 241 232 / 15%); border-radius: 20px; box-shadow: 0 18px 40px rgb(11 20 38 / 24%); max-height: calc(100dvh - var(--ural-header-offset) - 8px); overflow-y: auto; overscroll-behavior: contain; scrollbar-color: var(--color-brand-emerald) var(--color-brand-navy); }
+.ural-mega-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 28px 20px; border-bottom: 1px solid rgb(245 241 232 / 10%); }
+.ural-mega-head h2 { font-family: var(--font-sans); color: var(--color-brand-ivory); font-size: 18px; font-weight: 600; line-height: 1.4; margin: 0 0 4px; }
+.ural-mega-head p { font-size: 12px; color: rgb(245 241 232 / 80%); margin: 0; }
+.ural-menu-all { display: flex; align-items: center; gap: 8px; color: var(--color-brand-gold); font-size: 12px; font-weight: 600; min-height: 44px; }
+.ural-menu-all:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ural-mega-head .ural-menu-all { white-space: nowrap; }
+.ural-mega-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 24px 20px 20px; }
+.ural-mega-columns-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ural-mega-column { padding-inline: 16px; }
+.ural-mega-column + .ural-mega-column { border-left: 1px solid rgb(245 241 232 / 10%); }
+/* Compact single-menu panel (Umrah & Hajj): a narrow vertical link list with no
+   head block and no "see everything" arrow — sized to its content, not the
+   full-width mega surface the other menus use. */
+.ural-mega-panel.ural-mega-panel-compact { width: auto; }
+.ural-mega-surface.ural-mega-surface-compact { min-width: 232px; padding: 10px; }
+.ural-mega-compact-links { display: flex; flex-direction: column; gap: 4px; }
+.ural-mega-compact-link { min-height: 44px; display: flex; align-items: center; }
+.ural-mega-column h3, .ural-drawer-group h3 { font-family: var(--font-sans); font-size: 12px; line-height: 1.6; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--color-brand-gold); margin: 0 8px 12px; }
+.ural-mega-column ul, .ural-drawer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.ural-navigation-link { display: block; min-height: 52px; padding: 8px; border-radius: 10px; text-underline-offset: 3px; }
+.ural-navigation-link:hover, .ural-navigation-link[aria-current="page"] { background: rgb(245 241 232 / 7%); }
+.ural-navigation-link:hover .ural-navigation-title { text-decoration: underline; }
+.ural-navigation-title { display: block; font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--color-brand-ivory); }
+.ural-navigation-subtitle { display: block; font-size: 12px; line-height: 1.6; margin-top: 2px; color: rgb(245 241 232 / 80%); }
+.ural-utility-link .ural-navigation-title { font: inherit; color: inherit; }
+.ural-static-directory { align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 8px 12px; border-radius: 9999px; background: rgb(245 241 232 / 8%); color: rgb(245 241 232 / 80%); font-size: 12px; display: flex; }
+.ural-static-language a { display: flex; align-items: center; padding: 4px 8px; }
+.ural-static-disclosure summary, .ural-static-mobile-navigation summary { list-style: none; cursor: pointer; }
+.ural-static-disclosure summary::-webkit-details-marker, .ural-static-mobile-navigation summary::-webkit-details-marker { display: none; }
+.ural-static-disclosure summary:focus-visible, .ural-static-mobile-navigation summary:focus-visible { outline: 2px solid var(--color-brand-gold); outline-offset: 3px; }
+.ural-static-disclosure[open] > summary svg, .ural-static-mobile-content details[open] > summary svg { transform: rotate(180deg); }
+.ural-static-mobile-navigation { display: none; }
+.ural-static-mobile-content { position: absolute; top: 100%; right: 0; width: min(420px, 100vw); max-height: calc(100dvh - 112px); padding: 8px 24px 24px; overflow-y: auto; overscroll-behavior: contain; background: var(--color-brand-navy); border: 1px solid rgb(245 241 232 / 15%); border-radius: 0 0 20px 20px; }
+.ural-static-mobile-content ul { list-style: none; margin: 0; padding: 0; }
+.ural-drawer-overlay { position: fixed; inset: 0; z-index: 60; background: rgb(11 20 38 / 58%); display: flex; justify-content: flex-end; }
+.ural-drawer { width: min(420px, 100vw); height: 100dvh; display: flex; flex-direction: column; background: var(--color-brand-navy); color: var(--color-brand-ivory); font-family: var(--font-sans); box-shadow: -12px 0 32px rgb(11 20 38 / 24%); }
+.ural-drawer-top { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; gap: 12px; border-bottom: 1px solid rgb(245 241 232 / 15%); }
+.ural-drawer-top img { width: 90px; height: 32px; }
+.ural-drawer-controls { display: flex; align-items: center; gap: 8px; }
+.ural-drawer-content { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 8px 24px 24px; scrollbar-color: var(--color-brand-emerald) var(--color-brand-navy); }
+.ural-drawer-trust { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid rgb(245 241 232 / 15%); }
+.ural-drawer-section, .ural-drawer-direct { border-bottom: 1px solid rgb(245 241 232 / 15%); }
+.ural-drawer-toggle, .ural-drawer-direct { display: flex; align-items: center; justify-content: space-between; min-height: 56px; width: 100%; gap: 12px; font-size: 16px; font-weight: 600; text-align: left; }
+.ural-drawer-toggle[aria-expanded="true"], .ural-drawer-direct[aria-current="page"] { color: var(--color-brand-gold); }
+.ural-drawer-group { padding-bottom: 16px; }
+.ural-drawer-group h3 { margin-top: 20px; margin-bottom: 8px; color: rgb(245 241 232 / 80%); }
+.ural-drawer-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 24px; border-top: 1px solid rgb(245 241 232 / 15%); }
+.ural-drawer-foot .ural-email-cta { min-height: 44px; }
+.ural-site-header a, .ural-site-header button, .ural-drawer a, .ural-drawer button { cursor: pointer; transition: color .15s, background-color .15s, border-color .15s; text-underline-offset: 3px; }
+.ural-site-header ::selection, .ural-drawer ::selection { background: var(--color-brand-gold); color: var(--color-brand-navy); }
+.ural-site-header input { caret-color: var(--color-brand-gold); }
+html[lang^="bn"] .ural-mega-column h3, html[lang^="bn"] .ural-drawer-group h3 { letter-spacing: 0; text-transform: none; }
+html[lang^="bn"] .ural-navigation-title { line-height: 1.7; }
+/* Existing in-page anchor utilities must clear both 48px + 64px rows. */
+[id][class*="scroll-mt-"], .ural-guide-jump-target, #travel-intelligence-panel, #interactive-tools-panel { scroll-margin-top: var(--ural-header-offset); }
+@media (max-width: 1279px) {
+  .ural-primary-nav, .ural-desktop-email, .ural-desktop-trust, .ural-utility-search, .ural-mega-panel { display: none; }
+  .ural-mobile-actions { display: flex; }
+  .ural-static-mobile-navigation { display: block; }
+  .ural-primary-inner { justify-content: space-between; }
+  .ural-header-brand { width: auto; }
+  .ural-utility-inner { gap: 12px; }
+  .ural-utility-links { gap: 16px; }
+  .ural-utility-link { font-size: 12px; }
+  .ural-utility-controls { gap: 0; }
+  .ural-site-header [hrefLang], .ural-drawer [hrefLang] { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ural-site-header *, .ural-drawer * { transition: none !important; }
+}
+
+/* Homepage cards are always visible by default. Reveal is enhancement only. */
+@keyframes home-card-reveal {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-home-editorial-cards] [data-card-revealed="true"] {
+    animation: home-card-reveal 400ms ease-out both;
+  }
+  [data-home-editorial-cards] [data-editorial-card]:focus-within {
+    animation: none;
+  }
 }
