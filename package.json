@@ -76,7 +76,9 @@
     "test:bengali-script": "tsx scripts/test-bengali-script.ts",
     "test:published-dates": "tsx scripts/test-published-dates.ts",
     "test:bangkok-offers": "tsx scripts/test-bangkok-offers.ts",
-    "test:affiliate-rel": "tsx scripts/test-affiliate-rel.ts"
+    "test:affiliate-rel": "tsx scripts/test-affiliate-rel.ts",
+    "preflight": "tsx scripts/preflight.ts",
+    "preflight:fast": "tsx scripts/preflight.ts --fast"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.14",
