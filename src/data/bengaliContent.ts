@@ -3111,6 +3111,7 @@ RFCD card কি POS বা ATM limit-ও সরিয়ে দেয়?
       },
     ],
     internalLinks: [
+      { text: "সশুল্ক ভিসা সেবায় টাকা দেওয়া কি লাভজনক? eVisas কী কভার করে আর কী ফেরত দেয় না", path: "/blog/evisas-service-review-worth-paying-2026" },
       { text: "ঢাকা–ব্যাংকক রুট ও লাইভ ভাড়া যাচাই", path: "/flights/dhaka-bangkok" },
       { text: "ব্যাংককে হোটেল এলাকা ও বুকিং যাচাই", path: "/hotels/bangkok-hotels" },
       { text: "Thailand ভিসা চেকলিস্ট ও ফি ক্যালকুলেটর", path: "/visa/thailand-visa" },

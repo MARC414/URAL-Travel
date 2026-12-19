@@ -336,6 +336,10 @@ export const EVISAS_BLOG_PLACEMENTS: Partial<Record<string, { campaign: EvisaCam
   "abu-dhabi-sheikh-zayed-mosque-day-trip-from-dubai-guide": { campaign: "uae", banner: "skyscraper" },
   "chattogram-to-dubai-middle-east-direct-flights-cgp-dxb-biman-flydubai": { campaign: "uae", banner: "skyscraper" },
   "thailand-evisa-bangladesh-thaievisa-document-bank-balance-guide": { campaign: "thailand" },
+  // The explainer names eVisas and compares it with the official route, so it takes
+  // a text placement with no banner: a visual ad on the article that discloses the
+  // service would argue against itself.
+  "evisas-service-review-worth-paying-2026": { campaign: "uae" },
   "halal-food-guide-bangkok-bangladesh": { campaign: "thailand" },
   "nepal-vs-thailand-first-trip": { campaign: "thailand" },
 };

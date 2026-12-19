@@ -75,6 +75,8 @@ internalLinksEn:
     path: /blog/nusuk-hotel-brn-rawdah-gate-guide
   - text: "Where to stay in Madinah and which gate you will use"
     path: /blog/where-to-stay-madinah-markazia-gate-guide
+  - text: "Is a paid visa service worth it? What eVisas covers and what it never refunds"
+    path: /blog/evisas-service-review-worth-paying-2026
   - text: "Plan the Umrah trip and the budget basis"
     path: /umrah
   - text: "Saudi Arabia visa guide: documents and application steps"
@@ -88,6 +90,8 @@ internalLinksBn:
     path: /blog/ramadan-umrah-2027-uk-dates-fares-last-ten-nights
   - text: "যুক্তরাজ্যের ওমরাহ প্যাকেজ: এটিওএল ও বারোটি অপারেটর যাচাই"
     path: /blog/uk-umrah-packages-atol-operator-checks
+  - text: "সশুল্ক ভিসা সেবায় টাকা দেওয়া কি লাভজনক? eVisas কী কভার করে আর কী ফেরত দেয় না"
+    path: /blog/evisas-service-review-worth-paying-2026
   - text: "নুসুক হোটেল BRN ও রওদা পারমিটের ধাপ"
     path: /blog/nusuk-hotel-brn-rawdah-gate-guide
   - text: "মদিনায় কোথায় থাকবেন, কোন গেট ব্যবহার করবেন"

@@ -3000,6 +3000,7 @@ export const BLOG_DATA: BlogPost[] = [
     ],
     internalLinks: [
       { text: "Thailand Visa Checklist & Fee Calculator", path: "/visa/thailand-visa" },
+      { text: "Is a paid visa service worth it? What eVisas covers and what it never refunds", path: "/blog/evisas-service-review-worth-paying-2026" },
       { text: "Where to Eat Halal Food in Bangkok (Pratunam & Sukhumvit)", path: "/blog/halal-food-guide-bangkok-bangladesh" },
       { text: "Dhaka Airport Outbound Immigration 5-Document Checklist", path: "/blog/dhaka-airport-outbound-immigration-checklist-noc-go" },
       { text: "Thailand 5-Day Trip Budget in BDT", path: "/costs/thailand-costs" },
