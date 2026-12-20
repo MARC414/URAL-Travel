@@ -28,7 +28,7 @@ Ordered by: money first, then live accuracy risk, then cluster depth.
 | # | Item | State checked 20 Dec | Why now |
 |---|---|---|---|
 | 1 | `/visa/dubai-visa` deep upgrade: question H2s, fee table, 6+ FAQs, eVisas panel | **Done 20 Dec 2026** — 7 FAQs (up from 3), 5 keyFacts, fee field carries no undated figure, eVisas panel already wired in `evisaProgram.ts` (`getUaePanel`) | The cluster's money page is its weakest page. eVisas offers 12 UAE packages from USD 322 |
-| 2 | UAE cluster pillar page | Does not exist | Nothing owns "UAE visa Bangladesh" as a hub |
+| 2 | UAE cluster pillar page | **Done 21 Dec 2026** — `/blog/uae-visa-bangladesh-reconciliation-2026` reconciles u.ae (no AED fee), the eVisas bundle (USD 322), budget guides and Reddit; 6 FAQs, 3 AEO facts, 4 curated links, FAQPage schema in both locales. Claims fetched from u.ae + GOV.UK 20 Dec 2026 | Nothing owned "UAE visa Bangladesh" as a hub |
 | 3 | Emirates ID explainer | **0 mentions sitewide** | Core UAE entity, entirely absent |
 | 4 | Golden Visa explainer | **0 mentions sitewide** | High-intent UAE search, entirely absent |
 | 5 | Abu Dhabi vs Dubai comparison | Abu Dhabi day-trip post only | Second city, no comparison page |
@@ -97,3 +97,4 @@ Ordered by: money first, then live accuracy risk, then cluster depth.
 ## Log
 
 - **20 Dec 2026** — Plan written. Audited every item against the tree; all seven pending items confirmed still open. UAE visa page confirmed to have no eVisas panel despite 12 packages.
+- **21 Dec 2026** — Tier 1 #2 shipped: `/blog/uae-visa-bangladesh-reconciliation-2026` (bilingual). Pillar is a site article, not a hub, per `13-CONTENT-UPGRADE-PLAN` §4. u.ae and GOV.UK claims re-fetched 20 Dec 2026; the under-25 age rule was dropped from the sourced claims because u.ae does not state it. Next in queue: Tier 1 #3 Emirates ID explainer, then #4 Golden Visa.
