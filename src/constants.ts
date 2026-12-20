@@ -736,7 +736,7 @@ export const VISA_DATA: VisaGuide[] = [
     id: "dubai-visa",
     country: "UAE",
     requirementType: "e-Visa",
-    costBdt: "Confirm the current government and sponsor/agency charges with the airline, approved agent or GDRFA/ICP channel before paying. The total depends on visa type, validity and provider.",
+    costBdt: "No official UAE visa fee is published on u.ae, so this page quotes none. Confirm the current government charge with ICP or GDRFA Dubai, and treat any agency or airline service charge as a separate, provider-set amount.",
     processingTime: "3 - 5 Business Days",
     documentChecklist: [
       {
@@ -757,25 +757,42 @@ export const VISA_DATA: VisaGuide[] = [
       "Wait for security clearances. UAE authorities verify applicant profiles. Processing duration is typically 72 to 120 working hours.",
       "Receive your approved high-security eVisa PDF. Print a color copy to present during exit check-in at Dhaka (DAC) and entry borders in Dubai (DXB)."
     ],
-    quickAnswer: "Bangladeshi citizens apply for a tourist eVisa through a registered travel partner, airline (Emirates, flydubai, Air Arabia), or an approved Dhaka-based agent using the official UAE GDRFA/ICP portal channel. Visas are processed within published working days without needing passport submission at an embassy. Confirm the current government fee, agency service charge and required bank evidence before paying; no application is guaranteed approval.",
+    quickAnswer: "Bangladeshi citizens apply for a tourist eVisa through a registered travel partner, airline (Emirates, flydubai, Air Arabia), or an approved Dhaka-based agent using the official UAE GDRFA/ICP portal channel. UAE embassies do not issue tourist visas. Visas are processed within published working days without needing passport submission at an embassy. No official AED fee is published on u.ae, so confirm the government charge with ICP or GDRFA Dubai before paying; no application is guaranteed approval.",
     keyFacts: [
       { label: "Visa Mechanism", value: "Electronic Sponsor-based eVisa" },
       { label: "Standard Processing", value: "3 to 5 business days" },
-      { label: "Fee check", value: "Confirm current government and agency charges" },
-      { label: "Approval Security Check", value: "Standard profile reviews apply" }
+      { label: "Where to apply", value: "ICP or GDRFA Dubai — UAE embassies do not issue tourist visas" },
+      { label: "Longest option", value: "Five-year multiple entry, 90 days per visit, USD 4,000 balance required" },
+      { label: "Fee check", value: "No official AED fee published; confirm at application" }
     ],
     faqs: [
       {
-        question: "Is there an age restriction for single tourist visas to Dubai?",
-        answer: "Yes, single male travelers under the age of 25-30 may face tighter criteria are required to apply with families or provide proof of active local employment / business ownership in Bangladesh."
+        question: "Do UAE embassies issue tourist visas for Bangladeshi passport holders?",
+        answer: "No. u.ae states that UAE embassies do not issue tourist visas. A Bangladeshi tourist applies online through ICP or GDRFA Dubai, or through an airline, licensed agent or hotel that files the application for them."
       },
       {
         question: "How do I get a UAE visit visa for Bangladeshi passport holders?",
-        answer: "Bangladeshi tourists need a sponsored e-Visa before travel: apply through an airline, hotel, or licensed travel agent in Bangladesh who files with the UAE immigration portal. Approval and processing time are not guaranteed; apply well before the trip date and carry the printed approval."
+        answer: "Bangladeshi tourists need a sponsored e-Visa before travel: apply through an airline, hotel, or licensed travel agent in Bangladesh who files with the UAE immigration portal, or directly at ICP or GDRFA Dubai. Approval and processing time are not guaranteed; apply well before the trip date and carry the printed approval."
       },
       {
         question: "Which documents and sponsor details does a UAE visit visa application need?",
-        answer: "Typical requirements are a passport valid for at least six months, a passport-style photograph, confirmed return flight and accommodation details, and the sponsor’s file reference from the applying agent. Requirements differ by entry route and applicant profile; confirm the current list with your sponsor before submission."
+        answer: "Typical requirements are a passport valid for at least six months, a passport-style photograph, confirmed return flight and accommodation details, and the sponsor's file reference from the applying agent. Requirements differ by entry route and applicant profile; confirm the current list with your sponsor before submission."
+      },
+      {
+        question: "What does a UAE tourist visa cost?",
+        answer: "u.ae publishes no AED amount, so no fee is quoted here. Confirm the government charge with ICP or GDRFA Dubai before paying. Any airline, agent or hotel adds its own service charge, which is separate and provider-set. For a comparison point, eVisas listed the UAE from USD 322 for a Bangladeshi passport on 20 December 2026."
+      },
+      {
+        question: "Is there a longer UAE visa than a standard tourist visa?",
+        answer: "Yes. u.ae describes a multiple-entry visa valid for five years, with 90 days per visit and one extension of 90 days, open to all nationalities. It requires a bank balance of USD 4,000 or equivalent over six months, UAE-valid health insurance lasting 180 days, and an onward or return ticket. Confirm the current conditions before relying on them."
+      },
+      {
+        question: "Is there an age restriction for single tourist visas to Dubai?",
+        answer: "Yes. Single male travellers under the age of 25-30 may face tighter criteria and are often asked to apply with family or show proof of active employment or business ownership in Bangladesh. The threshold varies by sponsor, so confirm it with the agent filing your application."
+      },
+      {
+        question: "Can a GCC resident apply for a separate UAE visa?",
+        answer: "u.ae describes an eVisa for GCC residents with an entry permit valid 30 days from issue, a 30-day stay extendable once, GCC residency valid at least one year from arrival, a passport valid six months, and a profession on the approved list. Check the approved-list requirement before applying."
       },
     ],
     schemaMarkup: {

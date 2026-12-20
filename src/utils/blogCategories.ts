@@ -82,6 +82,14 @@ export const BLOG_CATEGORY_GROUPINGS: Readonly<Record<string, readonly string[]>
     "ভ্রমণ টিপস",
     "ট্রাভেল টিপস",
   ],
+  // The "Family & Budget" tab has no grouping of its own, so without this entry
+  // every post labelled "Budget & Planning" was reachable only through "All
+  // Guides". Group the budget-planning labels here.
+  "Family & Budget": [
+    "Family & Budget",
+    "Budget & Planning",
+    "বাজেট ও পরিকল্পনা",
+  ],
 };
 
 /** True when a post's category is shown under the given filter tab. */

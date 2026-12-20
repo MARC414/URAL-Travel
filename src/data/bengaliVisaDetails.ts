@@ -79,8 +79,8 @@ export const BENGALI_VISA_DETAILS: Record<string, Partial<VisaGuide>> = {
   "dubai-visa": {
     costBdt: "Airline, অনুমোদিত agent বা GDRFA/ICP চ্যানেলে সরকারি ফি ও sponsor/agency charge আলাদা করে নিশ্চিত করুন। Visa type ও provider অনুযায়ী মোট অঙ্ক বদলায়।",
     processingTime: "সময় আবেদন ও চ্যানেলভেদে বদলায়। সংশ্লিষ্ট provider-এর বর্তমান ধারণা নিন; অনুমোদন বা নির্দিষ্ট সময় নিশ্চিত নয়।",
-    quickAnswer: "বাংলাদেশি পর্যটকদের UAE প্রবেশের জন্য প্রযোজ্য ভিসাপথ আগেই যাচাই করতে হবে। Airline, hotel বা অনুমোদিত provider-এর মাধ্যমে আবেদন করলে sponsor ও সরকারি চ্যানেল নিশ্চিত করুন। সরকার ও provider-এর ফি আলাদা করে দেখুন; নথি, processing ও অনুমোদন নিশ্চিত নয়।",
-    keyFacts: [ { label: "আবেদনপথ", value: "Sponsor-ভিত্তিক electronic visa; নিজের পথ যাচাই করুন" }, { label: "Processing", value: "Provider-এর বর্তমান নির্দেশনা দেখুন; নিশ্চিত নয়" }, { label: "ফি", value: "সরকারি ও agency charge আলাদা নিশ্চিত করুন" }, { label: "Approval", value: "কর্তৃপক্ষ applicant profile যাচাই করে" } ],
+    quickAnswer: "বাংলাদেশি নাগরিকরা নিবন্ধিত travel partner, airline (Emirates, flydubai, Air Arabia) বা অনুমোদিত ঢাকাভিত্তিক agent-এর মাধ্যমে সরকারি UAE GDRFA/ICP portal চ্যানেলে tourist eVisa-র আবেদন করেন। UAE দূতাবাস tourist visa দেয় না। eVisa প্রকাশিত কার্যদিবসের মধ্যে প্রক্রিয়া হয়, দূতাবাসে passport জমা দিতে হয় না। u.ae-তে কোনো সরকারি AED ফি প্রকাশিত নেই, তাই payment-এর আগে ICP বা GDRFA Dubai-র কাছে সরকারি charge নিশ্চিত করুন; কোনো আবেদনই অনুমোদনের নিশ্চয়তা নয়।",
+    keyFacts: [ { label: "Visa Mechanism", value: "Electronic Sponsor-based eVisa" }, { label: "Standard Processing", value: "৩ থেকে ৫ কার্যদিবস" }, { label: "আবেদন কোথায়", value: "ICP বা GDRFA Dubai — UAE দূতাবাস tourist visa দেয় না" }, { label: "দীর্ঘতম অপশন", value: "পাঁচ বছরের multiple entry, প্রতি ভিজিটে ৯০ দিন, USD 4,000 ব্যালেন্স লাগে" }, { label: "ফি যাচাই", value: "সরকারি AED ফি প্রকাশিত নেই; আবেদনের সময় নিশ্চিত করুন" } ],
     documentChecklist: [{ category: "Electronic scan ও অন্যান্য নথি", items: [
       "অন্তত ছয় মাস বৈধ passport-এর bio-page-এর পরিষ্কার রঙিন scan; বর্তমান শর্ত মিলিয়ে নিন।",
       "সাদা background-এর passport photo; provider-এর বর্তমান size ও specification নিশ্চিত করুন।",
@@ -94,6 +94,15 @@ export const BENGALI_VISA_DETAILS: Record<string, Partial<VisaGuide>> = {
       "Provider সংশ্লিষ্ট GDRFA বা ICP portal-এ আবেদন জমা দেওয়ার পদ্ধতি ও আপনার application reference নিশ্চিত করুন।",
       "Security review-এর অপেক্ষায় থাকুন; প্রক্রিয়াকরণের সময় ও approval নিশ্চিত নয়। অতিরিক্ত নথির নির্দেশনা অনুসরণ করুন।",
       "অনুমোদন পেলে eVisa-র তথ্য মিলিয়ে airline ও border-এর বর্তমান নির্দেশনা অনুযায়ী copy সঙ্গে রাখুন।",
+    ],
+    faqs: [
+      { question: "UAE দূতাবাস কি বাংলাদেশি পাসপোর্টধারীদের tourist visa দেয়?", answer: "না। u.ae-তে বলা আছে UAE দূতাবাস tourist visa দেয় না। বাংলাদেশি পর্যটক ICP বা GDRFA Dubai-র মাধ্যমে অনলাইনে আবেদন করেন, অথবা কোনো airline, লাইসেন্সধারী agent বা hotel তার হয়ে আবেদন জমা দেয়।" },
+      { question: "বাংলাদেশি পাসপোর্টধারীদের কীভাবে UAE ভিজিট ভিসা পাওয়া যায়?", answer: "বাংলাদেশি পর্যটকদের যাত্রার আগে স্পনসরড e-Visa লাগে: বাংলাদেশের কোনো airline, hotel বা লাইসেন্সধারী travel agent-এর মাধ্যমে আবেদন করুন, যারা UAE immigration portal-এ ফাইল করে, অথবা সরাসরি ICP বা GDRFA Dubai-তে। অনুমোদন ও প্রসেসিং সময় নিশ্চিত নয়; যাত্রার তারিখের অনেক আগে আবেদন করুন এবং প্রিন্টআউট সঙ্গে রাখুন।" },
+      { question: "UAE ভিজিট ভিসার আবেদনে কোন ডকুমেন্ট ও স্পনসর তথ্য লাগে?", answer: "সাধারণ চাহিদা: কমপক্ষে ছয় মাস বৈধ passport, passport-size ছবি, নিশ্চিত return flight ও থাকার বিবরণ, এবং আবেদনকারী agent-এর sponsor ফাইল reference। Entry route ও আবেদনকারীর profile অনুযায়ী শর্ত ভিন্ন হয়; জমার আগে sponsor-এর কাছে চলতি তালিকা নিশ্চিত করুন।" },
+      { question: "UAE tourist visa-র খরচ কত?", answer: "u.ae কোনো AED অঙ্ক প্রকাশ করে না, তাই এখানে কোনো ফি দেওয়া হয়নি। Payment-এর আগে ICP বা GDRFA Dubai-র কাছে সরকারি charge নিশ্চিত করুন। কোনো airline, agent বা hotel নিজের service charge যোগ করে, যা আলাদা ও provider-নির্ধারিত। তুলনার জন্য eVisas ২০ ডিসেম্বর ২০২৬-এ বাংলাদেশি পাসপোর্টের জন্য UAE-র দাম USD 322 থেকে দেখিয়েছিল।" },
+      { question: "সাধারণ tourist visa-র চেয়ে দীর্ঘ কোনো UAE ভিসা আছে?", answer: "হ্যাঁ। u.ae একটি multiple-entry visa বর্ণনা করে, যা পাঁচ বছর বৈধ, প্রতি ভিজিটে ৯০ দিন এবং একবার ৯০ দিন বাড়ানো যায়, সব জাতীয়তার জন্য উন্মুক্ত। এতে ছয় মাসে USD 4,000 বা সমমানের ব্যালেন্স, ১৮০ দিনের UAE-বৈধ health insurance এবং onward বা return ticket লাগে। নির্ভর করার আগে চলতি শর্ত নিশ্চিত করুন।" },
+      { question: "দুবাইয়ে একক tourist visa-তে বয়সের কোনো সীমা আছে কি?", answer: "হ্যাঁ। ২৫-৩০ বছরের কম একক পুরুষ ভ্রমণকারীদের ক্ষেত্রে শর্ত কড়া হতে পারে এবং প্রায়ই পরিবারের সঙ্গে আবেদন করতে বা বাংলাদেশে সক্রিয় চাকরি বা ব্যবসার মালিকানার প্রমাণ দিতে বলা হয়। এই সীমা sponsor অনুযায়ী বদলায়, তাই আবেদন ফাইল করা agent-এর কাছে নিশ্চিত করুন।" },
+      { question: "GCC resident কি আলাদা UAE ভিসার জন্য আবেদন করতে পারেন?", answer: "u.ae GCC resident-দের জন্য একটি eVisa বর্ণনা করে: entry permit ইস্যুর তারিখ থেকে ৩০ দিন বৈধ, ৩০ দিনের stay একবার বাড়ানো যায়, আগমনের সময় কমপক্ষে এক বছর GCC residency, ছয় মাস বৈধ passport এবং অনুমোদিত তালিকায় একটি profession। আবেদনের আগে অনুমোদিত-তালিকার শর্ত যাচাই করুন।" },
     ],
   },
   "singapore-visa": {
