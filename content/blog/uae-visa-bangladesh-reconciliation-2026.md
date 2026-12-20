@@ -83,15 +83,11 @@ internalLinksBn:
 
 ## Can I get a UAE visa as a Bangladeshi passport holder?
 
-Yes, and it is routine. A Bangladeshi passport holder needs a sponsored tourist e-Visa before travel. You apply through a UAE airline, a hotel, or a licensed agent, or directly at ICP or GDRFA Dubai. It is not an embassy application and not a visa on arrival.
-
-If you have read that "Bangladeshis can just get a visa at the airport" or that a Dubai trip is "free to enter", both are wrong for this passport. The UAE embassy cannot help you, and the government publishes no fee.
+Yes, and it is routine. A Bangladeshi passport holder needs a sponsored tourist e-Visa before travel, applied for through a UAE airline, a hotel, or a licensed agent, or directly at ICP or GDRFA Dubai. It is not an embassy application and not a visa on arrival. If you have read that a visa is issued at the airport or is "free to enter", both are wrong for this passport: the UAE embassy cannot help you, and the government publishes no fee.
 
 ## Who actually issues the UAE tourist visa?
 
-u.ae is explicit. The UAE's embassies do not issue tourist visas. Applications go online through the Federal Authority for Identity, Citizenship, Customs and Port Security (ICP) or the General Directorate of Identity and Foreigners Affairs — Dubai (GDRFA Dubai). You can also apply through a UAE airline, a licensed travel agent, or a hotel, which files on your behalf.
-
-The channel changes what you pay and what you must show:
+u.ae is explicit: the UAE's embassies do not issue tourist visas. Applications go online through the Federal Authority for Identity, Citizenship, Customs and Port Security (ICP) or the General Directorate of Identity and Foreigners Affairs — Dubai (GDRFA Dubai). You can also apply through a UAE airline, a licensed travel agent, or a hotel, which files on your behalf. The channel changes what you pay and what you must show:
 
 | Route | Who files | What it costs you | What you must prove |
 |---|---|---|---|
@@ -100,11 +96,11 @@ The channel changes what you pay and what you must show:
 | Licensed agent in Bangladesh | The agent | Agent service charge, provider-set | Documents the agent requests, plus a sponsor reference |
 | Hotel | The hotel | Hotel-visa charge | A reservation kept with that hotel |
 
-The caveat that catches people: an airline visa usually obliges you to fly with that airline, and an agent or hotel may require you to buy the ticket or keep the room through them. Confirm that condition before you pay, not after.
+The caveat that catches people: an airline visa usually obliges you to fly with that airline, and an agent or hotel may require you to buy the ticket or keep the room through them. Confirm that before you pay, not after.
 
 ## Which documents pass, and which are refused?
 
-The government page names the legal documents but not the bank evidence that agents ask for. That is where most refusals start. A clean six-month bank statement does not on its own prove a trip you can afford.
+The government page names the legal documents but not the bank evidence agents ask for — which is where most refusals start. A clean six-month statement does not on its own prove a trip you can afford.
 
 | What you are asked for | What it means | What gets it refused |
 |---|---|---|
@@ -115,11 +111,11 @@ The government page names the legal documents but not the bank evidence that age
 | Six-month bank statement | Evidence you can fund the trip | A large credit deposited days before the statement |
 | Sponsor reference | The agent or airline's file number | A booking with no sponsor, or a fake reference |
 
-The single most common reason a strong-looking statement fails is a loan or transfer credited shortly before the statement date. The authority and the agent can see the timing even when the balance looks healthy. If the trip is weeks away, build the balance over months, not days.
+The most common reason a strong-looking statement fails is a loan or transfer credited shortly before the statement date. The authority and the agent see the timing even when the balance looks healthy. If the trip is weeks away, build the balance over months, not days.
 
 ## Why the published advice disagrees
 
-Four sources answer "how much does a UAE visa cost?" and none gives the same number, because each counts something different. Read them side by side instead of trusting any one.
+Four sources answer "how much does a UAE visa cost?" and none gives the same number, because each counts something different. Read them side by side:
 
 | Source | What it publishes | What it counts | Why it differs |
 |---|---|---|---|
@@ -128,24 +124,24 @@ Four sources answer "how much does a UAE visa cost?" and none gives the same num
 | Budget guides | A BDT band for "the visa" | The whole trip, or one agent's charge | They fold flights, hotel and agent fees into one line |
 | Reddit posts | A price a friend paid | One applicant, one date, one agent | No source, no date, and no way to check it |
 
-So "USD 322" and "no fee published" are both true. One is a private bundle, the other is the government's silence. The reconciliation is to treat the government charge as something you confirm with ICP or GDRFA, and any airline or agent figure as a separate, provider-set amount on top.
+So "USD 322" and "no fee published" are both true: one is a private bundle, the other the government's silence. Treat the government charge as something you confirm with ICP or GDRFA, and any airline or agent figure as a separate, provider-set amount on top.
 
 ## Is there a longer UAE visa?
 
-Yes. u.ae describes a five-year multiple-entry tourist visa, open to all nationalities. It allows 90 days per visit, extendable by 90 days, with a few conditions that are stricter than a standard trip:
+Yes. u.ae describes a five-year multiple-entry tourist visa, open to all nationalities: 90 days per visit, extendable by 90 days. It is self-sponsored, not filed by an airline, and its conditions are stricter than a standard trip:
 
 - A bank balance of USD 4,000 or the equivalent, held over the last six months
 - UAE-valid health insurance for 180 days
 - A ticket showing a continuing or return journey
 
-This is a self-sponsored option, not one an airline files for you. The USD 4,000 is the figure u.ae states, and it is checked against your statement, so it cannot be a last-minute credit.
+The USD 4,000 is the figure u.ae states, and it is checked against your statement, so it cannot be a last-minute credit.
 
 ## What happens next
 
-1. Decide the route: direct at ICP or GDRFA Dubai, or through an airline, agent, or hotel. The route sets your documents and your cost.
-2. Confirm the current government charge with ICP or GDRFA, and get any airline or agent charge in writing before you pay.
-3. Build the bank evidence over months, keep the return ticket and the hotel reservation active, and use a studio photo.
-4. Keep the printed approval and apply well before the trip date. Processing and approval are never guaranteed.
+1. Pick the route: direct at ICP or GDRFA Dubai, or through an airline, agent, or hotel. The route sets your documents and your cost.
+2. Confirm the government charge with ICP or GDRFA, and get any airline or agent charge in writing before you pay.
+3. Build the bank evidence over months, keep the return ticket and hotel reservation active, and use a studio photo.
+4. Apply well before the trip and carry the printed approval. Processing and approval are never guaranteed.
 
 Then read the full checklist before you submit.
 
