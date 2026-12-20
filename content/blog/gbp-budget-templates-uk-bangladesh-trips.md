@@ -124,7 +124,7 @@ affiliateCtaBnBody: "বাংলাদেশের জন্য (এবং ২�
 | 3 | **Visa**: Bangladesh e-visa from UK (BRP as residence proof) | [UK visa logistics guide](/blog/uk-visa-logistics-bangladeshi-passport-brp-evidence) |
 | 4 | **Travel insurance**: UK annual multi-trip covering Bangladesh (check FCDO) | Your provider |
 | 5 | **Money**: Wise/Remitly for GBP→BDT; carry some GBP cash for emergencies | [Wise affiliate link](#) |
-| 6 | **Zakat**: calculate 2.5% on qualifying assets; pay before/during trip | [UK Gov zakat guidance](https://www.gov.uk/government/publications/zakat-guidance-for-taxpayers) |
+| 6 | **Zakat**: calculate 2.5% on qualifying assets; pay before/during trip | UK Gov zakat guidance (linked below) |
 | 7 | **Remittance**: budget family support separately from daily spend | Bangladesh Bank stats |
 | 8 | **Contingency**: add 10% on subtotal — emergencies, price shifts | Built into template |
 | 9 | **Track daily**: use the spreadsheet; update each evening | Template below |
@@ -256,7 +256,7 @@ What if I stay with family (no hotel cost)?
 Set Hotel **Qty = 0** or **Unit Cost = 0**. Increase Meals slightly (you may eat out more). Contingency auto-adjusts.
 
 How do I calculate zakat accurately?
-Use the [UK Gov zakat guidance](https://www.gov.uk/government/publications/zakat-guidance-for-taxpayers) or a UK-based zakat calculator (e.g., NZF, Muslim Aid). Assets: cash, gold/silver, investments, business stock, money owed to you — held ≥1 lunar year. Nisab ≈ £400–£500 (check current gold price).
+Use the UK Gov zakat guidance (gov.uk) or a UK-based zakat calculator (e.g., NZF, Muslim Aid). Assets: cash, gold/silver, investments, business stock, money owed to you — held ≥1 lunar year. Nisab ≈ £400–£500 (check current gold price).
 
 Can I pay zakat in Bangladesh during my trip?
 Yes. Many UK-resident Bangladeshis pay zakat directly to family/villages/madrassas in Bangladesh. Keep records (receipt, photos, names) for your own files.
@@ -297,7 +297,7 @@ Yes. UK annual multi-trip policies often cover Bangladesh, but **check FCDO advi
 | ৩ | **ভিসা**: UK থেকে বাংলাদেশ ই-ভিসা (BRP বাসিন্দগির প্রুফ) | [UK ভিসা লজিস্টিক্স গাইড](/blog/uk-visa-logistics-bangladeshi-passport-brp-evidence) |
 | ৪ | **ভ্রমণবীমা**: UK বার্ষিক মাল্টি-ট্রিপ বাংলাদেশ কভার করে (FCDO চেক) | আপনার প্রোভাইডার |
 | ৫ | **টাকা**: Wise/Remitly জিবিপি→বিডিটি; জরুরির জন্য কিছু জিবিপি ক্যাশ রাখুন | [Wise এফিলিয়েট লিংক](#) |
-| ৬ | **যাকাত**: ২.৫% ক্যালকুলেট করুন যোগ্য অ্যাসেটে; ট্রিপের আগে/সময়ে দিন | [UK Gov যাকাত গাইড](https://www.gov.uk/government/publications/zakat-guidance-for-taxpayers) |
+| ৬ | **যাকাত**: ২.৫% ক্যালকুলেট করুন যোগ্য অ্যাসেটে; ট্রিপের আগে/সময়ে দিন | UK Gov যাকাত গাইড (নিচে লিংক) |
 | ৭ | **রেমিট্যান্স**: পারিবারিক সাপোর্ট আলাদা বাজেট করুন দৈনিক খরচ থেকে | বাংলাদেশ ব্যাংক পরিসংখ্যান |
 | ৮ | **কন্টিনজেন্সি**: সাবটোটালের ১০% যোগ করুন — জরুরি, দাম বদল | টেমপ্লেটে বিল্ট-ইন |
 | ৯ | **দৈনিক ট্র্যাক**: স্প্রেডশিট ব্যবহার করুন; সন্ধ্যায় আপডেট করুন | নিচের টেমপ্লেট |
@@ -429,7 +429,7 @@ TOTAL,,=SUM(F2:F20),,,=F21,"Grand total (excl. zakat/remittance if 0)",14-Nov-20
 Hotel **Qty = 0** বা **Unit Cost = 0** সেট করুন। Meals একটু বাড়ান (বাইরে খেতে পারেন বেশি)। কন্টিনজেন্সি অটো অ্যাডজাস্ট হবে।
 
 যাকত সঠিক কীভাবে ক্যালকুলেট করব?
-[UK Gov যাকাত গাইড](https://www.gov.uk/government/publications/zakat-guidance-for-taxpayers) বা UK-ভিত্তিক যাকাত ক্যালকুলেটর (যেমন NZF, Muslim Aid) ব্যবহার করুন। অ্যাসেট: ক্যাশ, সোনা/চাঁদি, ইনভেস্টমেন্ট, ব্যবসার স্টক, আপনার ভারা টাকা — ১ চন্দ্র বর্ষ ধরে থাকলে। নিসাব ≈ £৪০০–৫০০ (কারেন্ট সোনার দাম চেক করুন)।
+UK Gov যাকাত গাইড (gov.uk) বা UK-ভিত্তিক যাকাত ক্যালকুলেটর (যেমন NZF, Muslim Aid) ব্যবহার করুন। অ্যাসেট: ক্যাশ, সোনা/চাঁদি, ইনভেস্টমেন্ট, ব্যবসার স্টক, আপনার ভারা টাকা — ১ চন্দ্র বর্ষ ধরে থাকলে। নিসাব ≈ £৪০০–৫০০ (কারেন্ট সোনার দাম চেক করুন)।
 
 ট্রিপের সময় বাংলাদেশে যাকাত দিতে পারব?
 হ্যাঁ। অনেক UK-বাসিন্দা বাংলাদেশি সরাসরি পরিবার/গ্রাম/মাদ্রাসায় যাকাত দেন। আপনার রেকর্ডের জন্য প্রুফ রাখুন (রসিদ, ফটো, নাম)।

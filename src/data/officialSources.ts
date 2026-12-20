@@ -367,6 +367,9 @@ export const NON_OFFICIAL_HOSTS: readonly string[] = [
   "packageumrah.co.uk", "reserval.com", "roaming.grameenphone.com", "siblbd.com",
   "webook.com", "yesim.app", "gigsky.com", "ziyarago.com", "thefabryk.com", "toptravelsights.com",
   "klook.com", "superrich.co.th",
+  // commercial fare search, cost-of-living data and remittance services,
+  // not government or issuing authorities
+  "skyscanner.net", "numbeo.com", "wise.com",
   // Private paid visa-assistance service, not a government or issuing authority.
   "evisas.com",
   // Visa application outsourcer acting for governments; a commercial company,

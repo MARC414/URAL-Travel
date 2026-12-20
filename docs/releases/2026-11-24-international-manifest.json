@@ -44,7 +44,9 @@
     "/blog/uk-visa-logistics-bangladeshi-passport-brp-evidence",
     "/bn/blog/uk-visa-logistics-bangladeshi-passport-brp-evidence",
     "/blog/evisas-service-review-worth-paying-2026",
-    "/bn/blog/evisas-service-review-worth-paying-2026"
+    "/bn/blog/evisas-service-review-worth-paying-2026",
+    "/blog/gbp-budget-templates-uk-bangladesh-trips",
+    "/bn/blog/gbp-budget-templates-uk-bangladesh-trips"
   ],
   "allowedRemovedPaths": [
     "/bn/blog/umrah-hajj-guide-united-kingdom-2026",
@@ -88,6 +90,9 @@
     "/bn/blog/madinah-first-uk-umrah-routings-open-jaw-stopover",
     "/bn/hotels",
     "/bn/visa",
+    "/visa/dubai-visa",
+    "/visa",
+    "/bn/visa/dubai-visa",
     "/bn/contact",
     "/blog/nepal-vs-thailand-first-trip",
     "/blog/hotel-savings-guide-bangkok-kl-dubai",
@@ -230,6 +235,9 @@
     "/bn/blog/bangkok-day-trips-attractions-bangladesh-guide": "Owner-approved E1 publication of the Bangkok day-trips guide, bilingual.",
     "/bn/hotels": "Bengali FAQ prose rewritten (src/utils/bn-faq-schema.ts): machine-translated sentences replaced with readable Bengali; facts unchanged. Owner-approved 3 Dec 2026.",
     "/bn/visa": "Bengali FAQ prose rewritten (src/utils/bn-faq-schema.ts): Thai TR visa balance figures kept (BDT 60,000 / 120,000, 30 Nov 2022 checklist); surrounding prose repaired. Owner-approved 3 Dec 2026.",
+    "/visa/dubai-visa": "UAE guide upgraded: seven FAQs, official u.ae facts, fee field left without an undated figure, and Bengali parity in BENGALI_VISA_DETAILS. Owner-directed UAE cluster work, 20 Dec 2026.",
+    "/visa": "UAE cluster: /visa hub renders VISA_DATA, so the dubai-visa FAQ/keyFacts/fee changes alter the hub body.",
+    "/bn/visa/dubai-visa": "UAE cluster: the /bn/visa/dubai-visa twin carries the new Bengali FAQ parity.",
     "/bn/contact": "Bengali FAQ prose rewritten (src/utils/bn-faq-schema.ts): helpline number and 15-30 minute response promise kept; surrounding prose repaired. Owner-approved 3 Dec 2026.",
     "/blog/cheap-flight-booking-hacks-dhaka": "3 Dec 2026: renderer-wide link compliance and attribution — affiliate links now carry rel=sponsored (previously only the marker=675992 link did) and the article CTA carries sub_id=<provider>_blog_<slug>. Copy unchanged. Owner-approved.",
     "/blog/nepal-vs-thailand-first-trip": "3 Dec 2026: renderer-wide link compliance and attribution — affiliate links now carry rel=sponsored (previously only the marker=675992 link did) and the article CTA carries sub_id=<provider>_blog_<slug>. Copy unchanged. Owner-approved.",
@@ -322,7 +330,9 @@
     "/blog/uk-visa-logistics-bangladeshi-passport-brp-evidence": "Owner-authored UK guide published from the scheduled queue on 18 December 2026; route was absent from the pre-international baseline, as with the other UK growth guides.",
     "/bn/blog/uk-visa-logistics-bangladeshi-passport-brp-evidence": "Owner-authored UK guide published from the scheduled queue on 18 December 2026; route was absent from the pre-international baseline, as with the other UK growth guides.",
     "/blog/evisas-service-review-worth-paying-2026": "Owner-authored eVisas explainer published 19 December 2026; route was absent from the pre-international baseline.",
-    "/bn/blog/evisas-service-review-worth-paying-2026": "Owner-authored eVisas explainer published 19 December 2026; route was absent from the pre-international baseline."
+    "/bn/blog/evisas-service-review-worth-paying-2026": "Owner-authored eVisas explainer published 19 December 2026; route was absent from the pre-international baseline.",
+    "/blog/gbp-budget-templates-uk-bangladesh-trips": "UK-cluster GBP budget-template post (dated 14 Nov 2026 snapshot, scheduled 20 Dec 2026) was published after the F09 baseline without manifest registration; its paths are approved as added routes now. Pre-existing verify:build failures, 20 Dec 2026.",
+    "/bn/blog/gbp-budget-templates-uk-bangladesh-trips": "UK-cluster GBP budget-template post (dated 14 Nov 2026 snapshot, scheduled 20 Dec 2026) was published after the F09 baseline without manifest registration; its paths are approved as added routes now. Pre-existing verify:build failures, 20 Dec 2026."
   },
   "batches": {
     "2026-12-03-affiliate-disclosure-and-attribution": {
