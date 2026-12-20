@@ -48,7 +48,9 @@
     "/blog/gbp-budget-templates-uk-bangladesh-trips",
     "/bn/blog/gbp-budget-templates-uk-bangladesh-trips",
     "/blog/uae-visa-bangladesh-reconciliation-2026",
-    "/bn/blog/uae-visa-bangladesh-reconciliation-2026"
+    "/bn/blog/uae-visa-bangladesh-reconciliation-2026",
+    "/blog/abu-dhabi-vs-dubai-which-to-visit-2026",
+    "/bn/blog/abu-dhabi-vs-dubai-which-to-visit-2026"
   ],
   "allowedRemovedPaths": [
     "/bn/blog/umrah-hajj-guide-united-kingdom-2026",
@@ -336,7 +338,9 @@
     "/blog/gbp-budget-templates-uk-bangladesh-trips": "UK-cluster GBP budget-template post (dated 14 Nov 2026 snapshot, scheduled 20 Dec 2026) was published after the F09 baseline without manifest registration; its paths are approved as added routes now. Pre-existing verify:build failures, 20 Dec 2026.",
     "/bn/blog/gbp-budget-templates-uk-bangladesh-trips": "UK-cluster GBP budget-template post (dated 14 Nov 2026 snapshot, scheduled 20 Dec 2026) was published after the F09 baseline without manifest registration; its paths are approved as added routes now. Pre-existing verify:build failures, 20 Dec 2026.",
     "/blog/uae-visa-bangladesh-reconciliation-2026": "UAE cluster pillar reconciliation article, published after the F09 baseline. 20 Dec 2026.",
-    "/bn/blog/uae-visa-bangladesh-reconciliation-2026": "Bengali parity for the UAE cluster pillar reconciliation article. 20 Dec 2026."
+    "/bn/blog/uae-visa-bangladesh-reconciliation-2026": "Bengali parity for the UAE cluster pillar reconciliation article. 20 Dec 2026.",
+    "/blog/abu-dhabi-vs-dubai-which-to-visit-2026": "UAE cluster item 5: Abu Dhabi vs Dubai comparison, published after the F09 baseline. 21 Dec 2026.",
+    "/bn/blog/abu-dhabi-vs-dubai-which-to-visit-2026": "UAE cluster item 5: Abu Dhabi vs Dubai comparison, published after the F09 baseline. 21 Dec 2026."
   },
   "batches": {
     "2026-12-03-affiliate-disclosure-and-attribution": {
