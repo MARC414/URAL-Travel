@@ -12,7 +12,7 @@ author: Farhan Momen (Founder & Travel Editor)
 authorBn: ফারহান মোমেন (ফাউন্ডার ও ট্রাভেল এডিটর)
 readTime: 8 min read
 readTimeBn: ৮ মিনিট পঠন
-updatedAt: "2026-11-14"
+updatedAt: "2026-12-24"
 publishDate: "2026-11-15"
 coverImage: uk_umrah_visa_20261114
 coverAltEn: "A navy passport, a blank vaccination card, glasses and a pen on a sunlit wooden desk beside an open travel folder."
@@ -162,6 +162,20 @@ Practical reading: going **more than once** over two years is what the ETA's 730
 
 What sinks applications is boring: a name that does not match the passport, a passport expiring inside six months of arrival, and a travel date inside the Hajj window that the visa type does not cover.
 
+## 3b. What does each route cost, and what is the £35?
+
+The honest answer, checked **24 December 2026**: the FCDO's entry-requirements page, the source this article is built on, **publishes no fee at all** for the ETA, the e-visa or the waiver. It states the validity, the entry count, the insurance position and the application timing — not the price. So this section can tell you what the fee is *not*, and nothing more without a source.
+
+**The £35 is not a Saudi government fee.** It is the all-in price UK visa agents advertise. The Saudi fee pages that would settle the split — the ETA detail page on ksavisa.sa and the Tourist Visa and Electronic Visa Waiver pages on mofa.gov.sa — did not respond when checked on 24 December 2026, so this article does not repeat the SAR amounts circulating in agent posts. A fee you cannot check against the issuing authority is not a fee you should budget from.
+
+| Route | Validity and stay (FCDO) | Insurance (FCDO) | Fee |
+|---|---|---|---|
+| ETA | 730 days, 180 days in total | Not included | Not published by the FCDO |
+| e-visa | 365 days, 90 days in total | Included to SAR 100,000 | Not published by the FCDO |
+| Electronic visa waiver | One entry, up to 180 days | Not included | Not published by the FCDO |
+
+**What to do instead of trusting an agent's number.** Apply on the official portal for your route (section 2) and read the fee at the payment step, where the issuing authority states it. If an agent's quote is much higher than that figure, the gap is their service charge, and section 3's timing rules are what you are really paying them to get right — not a discount.
+
 ## 4. Passport rules that fail applications
 
 - **Six months after arrival.** Not after departure from the UK — after the date you land. Check the expiry before you shop for anything else.
@@ -235,6 +249,12 @@ No. Hajj places are booked only through the official Nusuk Hajj platform, and a 
 I have a Bangladeshi passport and a UK BRP. Which rules apply?
 Not the FCDO page's, which covers British citizen passports and directs others to the Saudi Embassy in the UK. E-visa eligibility is nationality-based and Bangladesh is not listed — confirm your own case with the embassy or in the live application before paying an agent.
 
+How much does a 1-month Umrah visa cost?
+The FCDO entry-requirements page publishes no fee for the ETA, e-visa or visa waiver, so this site quotes none (checked 24 December 2026). The £35 UK agents advertise is an all-in service price, not the Saudi government charge; read the fee at the payment step on the official portal, where the issuing authority states it.
+
+Is the £35 I see online the official fee?
+No. It is a commercial all-in price. The official portals for the three routes are ksavisa.sa (ETA), visa.visitsaudi.com (e-visa) and mofa.gov.sa (waiver); the fee they charge is the one that counts, and the FCDO does not publish it.
+
 <!-- lang:bn -->
 
 ## ১. সংক্ষেপে উত্তর
@@ -274,6 +294,20 @@ Not the FCDO page's, which covers British citizen passports and directs others t
 **ইলেকট্রনিক ভিসা ওয়েভার (visa.mofa.gov.sa)।** **ফ্লাইটের অন্তত ৪৮ ঘণ্টা আগে**, বা **৯০ দিন** আগে পর্যন্ত আবেদন করুন, আর **ফ্লাইটের তথ্য** দিন। এই একমাত্র রুটে সময়সীমা স্পষ্ট আর এন্ট্রি একটি — তাই ট্রিপ বাতিল হয়ে আবার বুক করলে নতুন ওয়েভার লাগতে পারে।
 
 তিন ক্ষেত্রেই আবেদন আটকে যায় তুচ্ছ কারণে: পাসপোর্টের সঙ্গে নামের অমিল, পৌঁছানোর ছয় মাসের ভেতরে পাসপোর্টের মেয়াদ শেষ, আর হজ্জের সময়ে এমন ভিসা নিয়ে যাত্রা যা ওই সফরের জন্য বৈধ নয়।
+
+## ৩খ. প্রতিটি রুটের খরচ কত, আর £৩৫ আসলে কী?
+
+সৎ উত্তর, ২৪ ডিসেম্বর ২০২৬-এ যাচাই: এফসিডিওর প্রবেশ-শর্ত পৃষ্ঠা — যা এই নিবন্ধের ভিত্তি — ইটিএ, ই-ভিসা বা ওয়েভারের জন্য **কোনো ফিই প্রকাশ করে না**। এতে মেয়াদ, এন্ট্রি সংখ্যা, বিমার অবস্থান আর আবেদনের সময় আছে — মূল্য নেই। তাই এই অংশটি আপনাকে বলতে পারে ফি কী নয়, আর উৎস ছাড়া এর বেশি কিছু নয়।
+
+**£৩৫ কোনো সৌদি সরকারি ফি নয়।** এটি যুক্তরাজ্যের ভিসা এজেন্টরা বিজ্ঞাপন দেওয়া সর্বাত্মক দাম। যে সৌদি ফি-পৃষ্ঠাগুলো এই ভাগটা ঠিক করতে পারে — ksavisa.sa-র ইটিএ পৃষ্ঠা এবং mofa.gov.sa-র ট্যুরিস্ট ভিসা ও ইলেকট্রনিক ভিসা ওয়েভার পৃষ্ঠা — ২৪ ডিসেম্বর ২০২৬-এ যাচাইয়ে সাড়া দেয়নি, তাই এই নিবন্ধ এজেন্ট পোস্টে ঘোরা SAR অঙ্ক পুনরাবৃত্তি করে না। ইস্যুিং কর্তৃপক্ষের সঙ্গে মেলানো যায় না, এমন ফি থেকে বাজেট করা উচিত নয়।
+
+| রুট | মেয়াদ ও থাকার সময় (এফসিডিও) | বিমা (এফসিডিও) | ফি |
+|---|---|---|---|
+| ইটিএ | ৭৩০ দিন, মোট ১৮০ দিন | নেই | এফসিডিও প্রকাশ করে না |
+| ই-ভিসা | ৩৬৫ দিন, মোট ৯০ দিন | ১ লাখ রিয়াল পর্যন্ত | এফসিডিও প্রকাশ করে না |
+| ইলেকট্রনিক ভিসা ওয়েভার | এক এন্ট্রি, ১৮০ দিন পর্যন্ত | নেই | এফসিডিও প্রকাশ করে না |
+
+**এজেন্টের অঙ্কে না ভরসা করে কী করবেন।** আপনার রুটের সরকারি পোর্টালে (অংশ ২) আবেদন করুন আর পেমেন্ট ধাপে ফি পড়ুন, যেখানে ইস্যুিং কর্তৃপক্ষ তা বলে। এজেন্টের কোট ওই অঙ্কের চেয়ে অনেক বেশি হলে ব্যবধানটা তাদের সেবা-চার্জ, আর অংশ ৩-এর সময়নিয়মগুলোই আসলে যা ঠিক করতে আপনি তাদের টাকা দিচ্ছেন — কোনো ছাড় নয়।
 
 ## ৪. যে পাসপোর্ট নিয়মে আবেদন আটকে যায়
 
@@ -341,3 +375,9 @@ Not the FCDO page's, which covers British citizen passports and directs others t
 
 আমার বাংলাদেশি পাসপোর্ট আর যুক্তরাজ্যের BRP আছে। কোন নিয়ম প্রযোজ্য?
 এফসিডিও পেজের নিয়মগুলো নয় — সেটি ব্রিটিশ নাগরিক পাসপোর্টের জন্য লেখা, আর অন্যদের যুক্তরাজ্যের সৌদি দূতাবাসে যেতে বলে। ই-ভিসার যোগ্যতা-তালিকা জাতীয়তাভিত্তিক, আর বাংলাদেশ সেখানে নেই — তাই কোনো এজেন্টকে টাকা দেওয়ার আগে দূতাবাসে বা লাইভ আবেদনে নিজের যোগ্যতা নিশ্চিত করুন।
+
+এক মাসের ওমরাহ ভিসার খরচ কত?
+এফসিডিওর প্রবেশ-শর্ত পৃষ্ঠা ইটিএ, ই-ভিসা বা ভিসা ওয়েভারের কোনো ফিই প্রকাশ করে না, তাই এই সাইট কোনোটিই উদ্ধৃত করে না (২৪ ডিসেম্বর ২০২৬-এ যাচাই)। যুক্তরাজ্যের এজেন্টরা যে £৩৫ বিজ্ঞাপন দেয় তা সর্বাত্মক সেবা-দাম, সৌদি সরকারি চার্জ নয়; সরকারি পোর্টালের পেমেন্ট ধাপে ফি পড়ুন, যেখানে ইস্যুিং কর্তৃপক্ষ তা বলে।
+
+অনলাইনে যে £৩৫ দেখি, সেটি কি সরকারি ফি?
+না। এটি একটি বাণিজ্যিক সর্বাত্মক দাম। তিনটি রুটের সরকারি পোর্টাল হলো ksavisa.sa (ইটিএ), visa.visitsaudi.com (ই-ভিসা) আর mofa.gov.sa (ওয়েভার); তারা যে ফি নেয় সেটিই আসল, আর এফসিডিও সেটি প্রকাশ করে না।

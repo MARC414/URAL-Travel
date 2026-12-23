@@ -29,9 +29,9 @@ Ordered by: money first, then live accuracy risk, then cluster depth.
 |---|---|---|---|
 | 1 | `/visa/dubai-visa` deep upgrade: question H2s, fee table, 6+ FAQs, eVisas panel | **Done 20 Dec 2026** — 7 FAQs (up from 3), 5 keyFacts, fee field carries no undated figure, eVisas panel already wired in `evisaProgram.ts` (`getUaePanel`) | The cluster's money page is its weakest page. eVisas offers 12 UAE packages from USD 322 |
 | 2 | UAE cluster pillar page | **Done 21 Dec 2026** — `/blog/uae-visa-bangladesh-reconciliation-2026` reconciles u.ae (no AED fee), the eVisas bundle (USD 322), budget guides and Reddit; 6 FAQs, 3 AEO facts, 4 curated links, FAQPage schema in both locales. Claims fetched from u.ae + GOV.UK 20 Dec 2026 | Nothing owned "UAE visa Bangladesh" as a hub |
-| 3 | Emirates ID explainer | **0 mentions sitewide** | Core UAE entity, entirely absent |
-| 4 | Golden Visa explainer | **0 mentions sitewide** | High-intent UAE search, entirely absent |
-| 5 | Abu Dhabi vs Dubai comparison | Abu Dhabi day-trip post only | Second city, no comparison page |
+| 3 | Emirates ID explainer | **Dropped 23 Dec 2026** — u.ae publishes no new-card fee and no validity, deferring both to ICP, whose service pages could not be read | Unsourceable as an explainer. Re-open only if an ICP page is supplied |
+| 4 | Golden Visa explainer | **Done 24 Dec 2026** — `/blog/uae-golden-visa-bangladesh-guide-2026`, built from u.ae (updated 28 Jul 2026): 5 categories, durations, the AED 2m / AED 250,000 figures, and an explicit "no fee published" reconciliation. PR #206-era branch `content/fix-halal-london`; scheduled for 24 Dec | High-intent UAE search, entirely absent |
+| 5 | Abu Dhabi vs Dubai comparison | **Done 21 Dec 2026** — `/blog/abu-dhabi-vs-dubai-which-to-visit-2026`, PR #206 | Second city, no comparison page |
 
 ### Tier 2 — Live accuracy risk (unsupported claims shipping now)
 
@@ -98,3 +98,7 @@ Ordered by: money first, then live accuracy risk, then cluster depth.
 
 - **20 Dec 2026** — Plan written. Audited every item against the tree; all seven pending items confirmed still open. UAE visa page confirmed to have no eVisas panel despite 12 packages.
 - **21 Dec 2026** — Tier 1 #2 shipped: `/blog/uae-visa-bangladesh-reconciliation-2026` (bilingual). Pillar is a site article, not a hub, per `13-CONTENT-UPGRADE-PLAN` §4. u.ae and GOV.UK claims re-fetched 20 Dec 2026; the under-25 age rule was dropped from the sourced claims because u.ae does not state it. Next in queue: Tier 1 #3 Emirates ID explainer, then #4 Golden Visa.
+- **21 Dec 2026** — Tier 1 #5 shipped: `/blog/abu-dhabi-vs-dubai-which-to-visit-2026` (bilingual), PR #206.
+- **23 Dec 2026** — Tier 1 #3 Emirates ID **dropped**: u.ae publishes no new-card fee and no validity, and the ICP service pages could not be read. Tier 1 #4 Golden Visa found sourceable (u.ae, updated 28 Jul 2026).
+- **23 Dec 2026** — Fixed the `halal-london-city-guide` build debt (day 1 of `17-CONTENT-CALENDAR-REDDIT-PAA-2026-12-23.md`): five hosts registered, `City Guides` tab added, both routes in the manifest, search-index cap raised to 140 KB. verify:build 664/664 on `content/fix-halal-london`.
+- **24 Dec 2026** — Tier 1 #4 Golden Visa shipped: `/blog/uae-golden-visa-bangladesh-guide-2026`, built only from u.ae (updated 28 Jul 2026), with an explicit "no fee published" reconciliation table. Same branch, `content/fix-halal-london`, scheduled for 24 Dec.

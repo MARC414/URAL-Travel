@@ -1,0 +1,214 @@
+# 17 — Content calendar: Reddit + Google query binding (23 December 2026)
+
+**Lifecycle: ACTIVE — days 1–3 shipped on `content/fix-halal-london`.**
+
+**Why this file exists.** [`13-CONTENT-UPGRADE-PLAN-REDDIT-AUTHORITY.md`](13-CONTENT-UPGRADE-PLAN-REDDIT-AUTHORITY.md)
+(harvest method, question bank) and [`14-GOOGLE-QUERY-BINDING-UK-UMRAH.md`](14-GOOGLE-QUERY-BINDING-UK-UMRAH.md)
+(the owner-supplied UK "People also ask" set bound to 12 URLs) are the strategy. Both stopped short of a
+date. [`16-CONTENT-BACKLOG-2026-12-20.md`](16-CONTENT-BACKLOG-2026-12-20.md) holds the ordered queue but
+has no dates. This file merges the three into one dated sequence.
+
+**Authority:** subordinate to `AGENTS.md`, the [acceptance contract](10-CONTENT-UPGRADE-STANDARD.md),
+the [publication standard](11-PUBLICATION-STANDARD-V2.md) and docs 13–14. The owner's direction
+(20 Dec 2026) is unchanged: **UAE is the cluster**, across BD and UK.
+
+---
+
+## 0. State on 24 December 2026
+
+| Fact | Where it came from |
+|---|---|
+| **Day 1 done.** `halal-london-city-guide`'s five build failures are fixed: five hosts registered, `City Guides` tab added, both routes in the release manifest, search-index cap raised 135→140 KB. `verify:build` 664/664 | Branch `content/fix-halal-london`, commit `470f554` |
+| **Day 2 done.** `/blog/uae-golden-visa-bangladesh-guide-2026` published, bilingual, built only from u.ae (updated 28 Jul 2026) | Commit `4dd3a36` |
+| **Day 3 done.** The UK visa fee section and two FAQs added, bilingual; the SAR amounts deliberately not published | Commit `4dd3a36` |
+| **The PAA sprint (doc 14) stopped after Day 2.** Day 3 (UK visa) was due 20 Dec and shipped 24 Dec | Doc 14 §8; commit `4dd3a36` |
+| **Google and Reddit are unreachable from this environment.** `reddit.com` returns 403/000; WebSearch returns empty | Direct request, 23 Dec |
+| **The owner supplied a research PDF on 23 Dec** covering Saudi fees, UK package quotes, Malaysia, Thailand, the ihram clothing question, Pakistan and Bangladesh dual currency | `C:\Users\HP\Downloads\The official Saudi visa fee pages…pdf` |
+| **The PDF's Saudi fee pages did not respond** when checked 24 Dec: `ksavisa.sa` and `mofa.gov.sa` both returned 000, `visa.visitsaudi.com` returned 403. GOV.UK's entry-requirements page publishes no fee at all | Direct request, 24 Dec |
+| **Golden Visa is sourceable.** u.ae's page (updated 28 Jul 2026) publishes categories, durations, and the AED 2m / AED 250,000 figures | Fetched 24 Dec |
+| **The long-term UAE residence family is open.** Green visa, Blue visa, jobseeker, retirement, remote-work residence: 0 mentions sitewide; every u.ae page returns 200 | `grep` over `src/`; probe 24 Dec |
+
+**What this means.** The bottleneck is no longer topics. It is that the only fee evidence for the Saudi
+routes comes from a document whose own sources will not load, so the honest publication is "the FCDO
+publishes no fee; read it at the payment step" — which is what day 3 now says.
+
+---
+
+## 1. The list, in publishing order
+
+**28 days, 28 items: 11 site articles and 17 upgrades.** One item per day, following the doc 13 §7.1
+cadence rule: if a day slips, the order holds and the rest shifts; never compress two days into one.
+
+`M` = market. `Src` = the source for the title. `Gate` = what must be true before the day can run.
+
+### Week 1 — Unblock and correct (23–29 Dec)
+
+| Day | Date | Type | Item | M | Src | Gate | State |
+|---|---|---|---|---|---|---|---|
+| 1 | 23 Dec | Fix | `halal-london-city-guide` — five build failures | UK | Build output | None | **Done** `470f554` |
+| 2 | 24 Dec | New | **UAE Golden Visa for Bangladeshi passport holders** → `/blog/uae-golden-visa-bangladesh-guide-2026` | BD | u.ae 28 Jul 2026 + backlog #4 | None | **Done** `4dd3a36` |
+| 3 | 25 Dec | Upgrade | UK visa: fee section + 2 FAQs, ETA vs e-Visa vs waiver | UK | PAA 1, 4 + owner PDF | None | **Done** `4dd3a36` |
+| 4 | 26 Dec | Upgrade | UK–Saudi flights: "Birmingham to Jeddah", no non-stop | UK | Related 16, 23 | None | Open |
+| 5 | 27 Dec | Upgrade | Ramadan Umrah 2027: off-peak baseline | UK | Related 19, 21, 22 + owner PDF (3 dated quotes) | None — the PDF supplies the quotes | Open |
+| 6 | 28 Dec | Upgrade | Malaysia eVisa: replace the BDT figures with RM105 + RM20, the dated Dhaka checklist, and the VDR answer | BD | Owner PDF + backlog #8 | **Unblocked by the PDF** | Open |
+| 7 | 29 Dec | Upgrade | Thailand e-Visa: remove "actively enforced"; add the THB 20,000/BDT 60,000 table, the business-account rule and the group rule | BD | Owner PDF + backlog #6 | **Unblocked by the PDF** | Open |
+
+### Week 2 — UAE depth and BD rescue (30 Dec – 5 Jan)
+
+| Day | Date | Type | Item | M | Src | Gate |
+|---|---|---|---|---|---|---|
+| 8 | 30 Dec | Upgrade | Madinah-first routings: Birmingham-origin line + airport summary table | UK | Related 16, 23 | None |
+| 9 | 31 Dec | New | **UAE Green Visa and remote-work residence for Bangladeshis** → `/blog/uae-green-visa-freelancers-bangladesh-2027` | BD | u.ae Green-visa + remote-work pages | None — pages return 200 |
+| 10 | 1 Jan | New | `/visa/sri-lanka-visa`. eVisas: from $129; GOV.UK confirms ETAs are free, 30 days | BD | Backlog #9 | None |
+| 11 | 2 Jan | Upgrade | `/visa-free-countries`: "how many" reconciliation, Sri Lanka and UAE-visa-on-arrival headings, transit section | BD | r/PassportPorn, r/travel, GSC 37 impressions / 0 clicks | None |
+| 12 | 3 Jan | Upgrade | UK fraud guide: generic named-agent vetting checklist, no brand page | UK | PAA 6, related 18 | None |
+| 13 | 4 Jan | New | `/visa/kenya-visa`. eVisas: from $79, eTA required | BD | Backlog #10 | None |
+| 14 | 5 Jan | Upgrade | Thailand Bengali parity: identical tables, FAQ and sources | BD | Backlog #7 | Same as day 7 |
+
+### Week 3 — UAE family, UK support pages (6–12 Jan)
+
+| Day | Date | Type | Item | M | Src | Gate |
+|---|---|---|---|---|---|---|
+| 15 | 6 Jan | Upgrade | Hajj 2027 UK: one "Hajj is not Umrah" boundary line, link the 2027 page | UK | Related 19, 21, 22 | None |
+| 16 | 7 Jan | New | **UAE jobseeker and retirement visas** → `/blog/uae-jobseeker-retirement-visa-bangladesh-2027` | BD | u.ae jobseeker + retirement pages | None — pages return 200 |
+| 17 | 8 Jan | Upgrade | Family/elderly hotels: package vs DIY table, quad-room check | UK | PAA 20 | None |
+| 18 | 9 Jan | New | `/visa/cambodia-visa`. eVisas: from $99 | BD | Backlog #11 | None |
+| 19 | 10 Jan | Upgrade | Women's Umrah: direct "can I wear a bra?" answer + clothing table | UK | PAA 3 + **owner PDF (Saudi Ministry of Hajj Women's Guide)** | **Unblocked by the PDF** |
+| 20 | 11 Jan | Upgrade | `/visa/dubai-visa`: add the long-term residence section linking the four UAE posts | BD | This calendar | None |
+| 21 | 12 Jan | New | **UAE Blue Visa: the 10-year residence for sustainability leaders** | BD | u.ae Blue-visa page | None — page returns 200 |
+
+### Week 4 — Wave 2 and UK backlog (13–19 Jan)
+
+| Day | Date | Type | Item | M | Src | Gate |
+|---|---|---|---|---|---|---|
+| 22 | 13 Jan | Upgrade | Ihram/miqat: women's-clothing row, link the women's guide | BD | PAA 3 + owner PDF | **Unblocked by the PDF** |
+| 23 | 14 Jan | New | Egypt destination + visa page. UK needs a visa; eVisas $99 | UK | Backlog #12 | None |
+| 24 | 15 Jan | Upgrade | Pakistan eVisa: VPA end-date/exit permit, foreign spouse and children | PK | Owner PDF (High Commission London, NADRA, exit permit) | **Unblocked by the PDF** |
+| 25 | 16 Jan | Upgrade | Dual-currency endorsement: four-card table, student eligibility, the USD 18,000 claim | BD | Owner PDF (FEPD-1 Circular No. 40, 30 Sep 2026) | **Unblocked by the PDF** |
+| 26 | 17 Jan | Upgrade | Accommodation guide: all-inclusive vs room-only table | UK | Related 20, 24 | None |
+| 27 | 18 Jan | Upgrade | Singapore visa: agent vs local contact table, balance requirement | BD | Search | None |
+| 28 | 19 Jan | Upgrade | UK visa guide: apply the owner's English-only decision | UK | Owner, 19 Dec | None |
+
+**After day 28.** Doc 13 §6.3–6.5 and the remaining question-bank sections feed the next 28 days.
+Re-plan at day 21 with real data.
+
+---
+
+## 2. What the owner's 23 December PDF changed
+
+The PDF answered seven of the eight items this calendar had listed as blocked. It is a research
+document, not a primary screenshot, so each figure still needs the page it names.
+
+| Calendar item | Was | Now |
+|---|---|---|
+| Saudi visa fees (day 3) | No fee source | PDF gives SAR 50 ETA, SAR 379 e-Visa, SAR 254 eVW — **but its own sources would not load on 24 Dec**, so day 3 publishes "the FCDO states no fee" instead |
+| UK 7-night package quotes (day 5) | No dated quotes | Three dated quotes: Ahad £543 quad, Islamic Travel £929, Rawdha £860 quad |
+| Malaysia (day 6) | Blocked | RM105 + RM20, the Dhaka checklist dated 1 Apr 2022, VDR explained |
+| Thailand (days 7, 14) | Blocked | THB 20,000/BDT 60,000, the business-account and group rules, and the honest note that the Dhaka page carries no visible date |
+| Ihram clothing (days 19, 22) | No scholarly source | Saudi Ministry of Hajj and Umrah, Women's Guide for Hajj and Umrah |
+| Pakistan (day 24) | Blocked | High Commission London, NADRA categories, VPA and exit permit |
+| Dual currency (day 25) | Blocked | FEPD-1 Circular No. 40, 30 Sep 2026, USD 18,000 annual travel quota |
+| UAE PAA evidence | Owner had to paste | **Partly solved, 24 Dec.** The owner did not paste PAA boxes; instead the autocomplete and search routes below were worked out, and the harvested query set is recorded in §2b. Days 9–21 are now built on observed queries rather than my guesses |
+
+**One caution recorded.** The PDF is prose a research process wrote, and at least one of its own
+citations could not be opened from here. Every figure must be checked against the page it names before
+it is published, and where the page will not load, the article says so rather than repeating the number.
+
+---
+
+## 2b. The UAE query evidence harvested on 24 December 2026
+
+**What could and could not be reached, so the record is honest about its own basis:**
+
+| Route | Result |
+|---|---|
+| Google "People also ask" boxes | **Not reachable.** A PAA box is rendered into the results page; there is no endpoint that returns one |
+| Google autocomplete | **Works.** `suggestqueries.google.com/complete/search?client=firefox&hl=en&q=…` returns the live suggestion list |
+| DuckDuckGo HTML results | **Works, then throttles.** `html.duckduckgo.com/html/?q=…` returns organic results, including Reddit thread titles, but begins returning HTTP 202 after about six queries |
+| `reddit.com` directly | **Blocked.** 403 on `.json`, no response on `old.reddit.com` |
+| `alsoasked.com` | **No usable API.** The page is JavaScript-rendered |
+| `icp.gov.ae` and `gdrfad.gov.ae` | **Reachable but empty.** Both return 200 and serve a shell with no fee data, so the ICP fee is still unpublished as far as this site can see |
+
+**Method.** Autocomplete is Google's own view of what people type after a seed phrase, ordered by
+prominence. It is weaker evidence than a PAA box — it records what is *searched*, not what Google
+*chose to answer* — but it is real, it is live, and it is repeatable. It is recorded here as
+**observed query evidence, weaker than the owner-supplied PAA set in doc 14**, and the articles built
+from it say "checked" on the date, not "Google answers".
+
+### The harvested set
+
+**Golden Visa (day 2, published):** `golden visa uae requirements` · `golden visa uae price` ·
+`golden visa uae eligibility` · `golden visa uae benefits` · `golden visa uae student` ·
+`golden visa uae salary requirements` · `golden visa uae university list` · `golden visa uae meaning` ·
+`uae golden visa price for bangladeshi` · `how much does uae golden visa cost` · `uae golden visa fee`
+
+**Green Visa (day 9):** `uae green visa cost` · `uae green visa eligibility` · `uae green visa benefits` ·
+`uae green visa requirements` · `uae green visa application` · `uae green visa salary requirement` ·
+`uae 5 year green visa requirements` · `uae green visa rules` · `uae green visa 2025 eligibility requirements`
+
+**Jobseeker visa (day 16):** `uae jobseeker visa requirements` · `uae jobseeker visa cost` ·
+`uae jobseeker visa application` · `uae job seeker visa apply online` · `uae job seeker visa official website`
+
+**Retirement visa (day 16):** `uae retirement visa requirements` · `uae retirement visa benefits` ·
+`uae retirement visa conditions` · `uae retirement visa eligibility` · `uae retirement visa cost`
+
+**Blue Visa (day 21):** `uae blue visa requirements` · `uae blue visa eligibility` ·
+`uae blue visa vs golden visa` · `uae blue visa benefits` · `uae blue visa application` ·
+`uae blue visa for environmental experts` · `uae blue visa nomination request` · `uae blue visa cost`
+
+**Bangladesh-side UAE searches (the pillar and `/visa/dubai-visa`):**
+`uae visa for bangladeshi open or not` · `uae visa for bangladeshi 2026` · `uae visa for bangladeshi today news` ·
+`uae visa for bangladeshi update` · `dubai visa for bangladeshi open now` · `dubai visa for bangladeshi passport from uk` ·
+`dubai visa on arrival for bangladeshi passport holder` · `dubai transit visa on arrival for bangladeshi passport holder` ·
+`do bangladeshi need visa for dubai` · `can bangladeshi get uae visa` · `how to get uae visa from bangladesh`
+
+**Abu Dhabi vs Dubai (day 20):** `abu dhabi vs dubai which is better` · `abu dhabi vs dubai to live`.
+The autocomplete set for this seed is dominated by cricket scores, which is why the published article is a
+decision piece rather than a comparison table — the commercial intent sits in "which is better", not "vs".
+
+### Reddit thread titles seen through DuckDuckGo before it throttled
+
+Recorded as titles only, because the threads themselves could not be opened:
+
+- r/dubai — "Golden Visa - Step By Step Guide", "Why WOULD you get a golden visa?", "Got my golden visa.",
+  "Golden Visa rejection twice — what to do?", "Golden visa rejected unfairly",
+  "Golden Visa — University Student Rejected"
+- r/UAE — "Golden Visa Requirements (Dubai)"
+- r/abudhabi — "Golden Visa in Abu Dhabi"
+- r/dubai — "UAE green visa", "Anyone have any experience with the green visa?", "UAE Green Visa — Self Employed Category"
+- r/UAE — "Green visa", "What is a UAE green visa?"
+
+**What these titles establish, and what they do not.** They establish that the live conversation is about
+**rejection and self-employed eligibility**, not about definitions — the same finding as doc 13 §2.1. They
+do not give the thread text, so no comment, quote or anecdote from them may be cited. The two rejection
+titles are the reason day 2's article carries a "why do the guides disagree" section rather than a fee table.
+
+### What is still missing, and what would close it
+
+| Gap | What closes it |
+|---|---|
+| Real PAA boxes for the five UAE seeds | The owner pastes them, as they did for UK Umrah on 18 Dec |
+| The ICP Golden Visa fee | A screenshot of the ICP service page, or a PDF of it — the page is JavaScript-only |
+| Reddit thread bodies | Thread URLs or pasted text, since Reddit is blocked from here |
+
+---
+
+## 3. Decisions this calendar asks of the owner
+
+| # | Decision | Recommendation |
+|---|---|---|
+| 1 | Approve the five new UAE titles (days 2, 9, 16, 21, and the day-20 section) as hypotheses | **Yes.** Every one has a live u.ae page; day 2 is already published on that basis |
+| 2 | Publish the PDF's SAR fee figures once the official pages can be opened | **Yes, only then.** Not before |
+| 3 | Harness PAA boxes for the UAE cluster the way the UK Umrah set was supplied | **Yes.** It is the only way days 9–21 stop being hypotheses |
+| 4 | Day 19 (women's clothing): the Saudi Ministry guide is now in hand | **Proceed.** Cite it as official guidance, not a fatwa |
+| 5 | Any item moved to a different day? | Keep the order; shift the column |
+
+---
+
+## 4. Hard stops (inherited, not new)
+
+The ten in doc 14 §11 apply unchanged. Three that bite this calendar:
+
+- No undated money figure (day 2's AED 2 million carries "u.ae, updated 28 Jul 2026").
+- No figure from a page that will not open on the day of publication (day 3's SAR amounts).
+- No deployment without owner approval.
