@@ -189,7 +189,12 @@
     "/visa-free-countries",
     "/bn/visa-free-countries",
     "/bn/umrah",
-    "/bn/glossary"
+    "/bn/glossary",
+    "/destinations/malaysia-guide",
+    "/blog/fresh-bangladeshi-passport-travel-history-ladder-nepal-maldives-malaysia",
+    "/bn/blog/fresh-bangladeshi-passport-travel-history-ladder-nepal-maldives-malaysia",
+    "/blog/evisas-service-review-worth-paying-2026",
+    "/bn/blog/evisas-service-review-worth-paying-2026"
   ],
   "reasons": {
     "/bangladesh": "F01/F02 published EN departure hub.",
@@ -337,8 +342,8 @@
     "/bn/glossary": "Owner correction (18 December 2026): the Bengali glossary's Travel advice term now links to the English-only UK Umrah hub at its English URL instead of the removed Bengali route. All other term links are unchanged.",
     "/blog/uk-visa-logistics-bangladeshi-passport-brp-evidence": "Owner-authored UK guide published from the scheduled queue on 18 December 2026; route was absent from the pre-international baseline, as with the other UK growth guides.",
     "/bn/blog/uk-visa-logistics-bangladeshi-passport-brp-evidence": "Owner-authored UK guide published from the scheduled queue on 18 December 2026; route was absent from the pre-international baseline, as with the other UK growth guides.",
-    "/blog/evisas-service-review-worth-paying-2026": "Owner-authored eVisas explainer published 19 December 2026; route was absent from the pre-international baseline.",
-    "/bn/blog/evisas-service-review-worth-paying-2026": "Owner-authored eVisas explainer published 19 December 2026; route was absent from the pre-international baseline.",
+    "/blog/evisas-service-review-worth-paying-2026": "Owner direction (24 December 2026): the eVisas coverage section now states plainly that Malaysia and Thailand are not on the provider's Bangladeshi-passport destination list (checked 15 November 2026), and points those readers to thaievisa.go.th and malaysiavisa.imi.gov.my instead. This keeps the affiliate explanation honest where the partner cannot serve the reader's passport. Body text changed only; route, canonical, title and H1 are unchanged.",
+    "/bn/blog/evisas-service-review-worth-paying-2026": "Owner direction (24 December 2026): the eVisas coverage section now states plainly that Malaysia and Thailand are not on the provider's Bangladeshi-passport destination list (checked 15 November 2026), and points those readers to thaievisa.go.th and malaysiavisa.imi.gov.my instead. This keeps the affiliate explanation honest where the partner cannot serve the reader's passport. Body text changed only; route, canonical, title and H1 are unchanged.",
     "/blog/gbp-budget-templates-uk-bangladesh-trips": "UK-cluster GBP budget-template post (dated 14 Nov 2026 snapshot, scheduled 20 Dec 2026) was published after the F09 baseline without manifest registration; its paths are approved as added routes now. Pre-existing verify:build failures, 20 Dec 2026.",
     "/bn/blog/gbp-budget-templates-uk-bangladesh-trips": "UK-cluster GBP budget-template post (dated 14 Nov 2026 snapshot, scheduled 20 Dec 2026) was published after the F09 baseline without manifest registration; its paths are approved as added routes now. Pre-existing verify:build failures, 20 Dec 2026.",
     "/blog/uae-visa-bangladesh-reconciliation-2026": "UAE cluster pillar reconciliation article, published after the F09 baseline. 20 Dec 2026.",
@@ -348,7 +353,10 @@
     "/blog/halal-london-city-guide": "Owner-authored Halal London city guide, published 22 December 2026; route was absent from the pre-international baseline.",
     "/bn/blog/halal-london-city-guide": "Owner-authored Halal London city guide, published 22 December 2026; route was absent from the pre-international baseline.",
     "/blog/uae-golden-visa-bangladesh-guide-2026": "UAE Golden visa explainer for Bangladeshi passport holders, scheduled 24 December 2026; route was absent from the pre-international baseline.",
-    "/bn/blog/uae-golden-visa-bangladesh-guide-2026": "UAE Golden visa explainer for Bangladeshi passport holders, scheduled 24 December 2026; route was absent from the pre-international baseline."
+    "/bn/blog/uae-golden-visa-bangladesh-guide-2026": "UAE Golden visa explainer for Bangladeshi passport holders, scheduled 24 December 2026; route was absent from the pre-international baseline.",
+    "/destinations/malaysia-guide": "Content backlog Tier 2 item 8 (24 December 2026): the Malaysia visa fee claim was corrected. The guide no longer publishes the unsourced BDT 3,800-4,200 fee or the BDT 80,000-2,00,000 balance threshold; it now cites the IMI fee page (RM105.00 processing plus a nationality-based visa fee, checked 24 December 2026). Body text changed only; route, canonical, title and H1 are unchanged.",
+    "/blog/fresh-bangladeshi-passport-travel-history-ladder-nepal-maldives-malaysia": "Content backlog Tier 2 item 8 (24 December 2026): the Malaysia visa-fee claims in the travel-history ladder were removed. The article no longer states an unsourced BDT 3,800-4,200 fee or a BDT 1,20,000-1,80,000 balance threshold for Malaysia. Body text changed only; route, canonical, title and H1 are unchanged.",
+    "/bn/blog/fresh-bangladeshi-passport-travel-history-ladder-nepal-maldives-malaysia": "Content backlog Tier 2 item 8 (24 December 2026): the Malaysia visa-fee claims in the travel-history ladder were removed. The article no longer states an unsourced BDT 3,800-4,200 fee or a BDT 1,20,000-1,80,000 balance threshold for Malaysia. Body text changed only; route, canonical, title and H1 are unchanged."
   },
   "batches": {
     "2026-12-03-affiliate-disclosure-and-attribution": {

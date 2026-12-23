@@ -1117,7 +1117,7 @@ export const DESTINATIONS_DATA: DestinationGuide[] = [
       },
       {
         question: "Do Bangladeshi citizens need a visa for Malaysia, and how is it applied for?",
-        answer: "Yes, an eVisa is required. The application goes entirely online at malaysiavisa.imi.gov.my - there is no embassy appointment and no physical passport drop-off. You upload high-resolution bio-data page scans, professional passport photos, and bank statements for the last 3 months. Total cost comes to roughly BDT 3,800 to 4,200. The department publishes 2 to 7 working days for processing, excluding weekends, public holidays and any query stage, and advises applying at least 14 days before departure (checked 6 November 2026)."
+        answer: "Yes, an eVisa is required. The application goes entirely online at malaysiavisa.imi.gov.my - there is no embassy appointment and no physical passport drop-off. You upload high-resolution bio-data page scans, professional passport photos, and bank statements for the last 3 months. The IMI fee page (checked 24 December 2026) shows a processing charge of RM105.00, a separate visa fee set by nationality, and a convenience charge of 0.8% for e-commerce and Mastercard payment or 1.7% for an e-wallet. The page does not state the Bangladeshi nationality rate, so check your own total on the portal at the payment step. The department publishes 2 to 7 working days for processing, excluding weekends, public holidays and any query stage, and advises applying at least 14 days before departure (checked 6 November 2026)."
       }
     ],
     schemaMarkup: {

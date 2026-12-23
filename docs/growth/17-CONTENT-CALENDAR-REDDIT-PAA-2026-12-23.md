@@ -27,6 +27,9 @@ the [publication standard](11-PUBLICATION-STANDARD-V2.md) and docs 13–14. The 
 | **The PDF's Saudi fee pages did not respond** when checked 24 Dec: `ksavisa.sa` and `mofa.gov.sa` both returned 000, `visa.visitsaudi.com` returned 403. GOV.UK's entry-requirements page publishes no fee at all | Direct request, 24 Dec |
 | **Golden Visa is sourceable.** u.ae's page (updated 28 Jul 2026) publishes categories, durations, and the AED 2m / AED 250,000 figures | Fetched 24 Dec |
 | **The long-term UAE residence family is open.** Green visa, Blue visa, jobseeker, retirement, remote-work residence: 0 mentions sitewide; every u.ae page returns 200 | `grep` over `src/`; probe 24 Dec |
+| **Days 6 and 7 shipped early (24 Dec).** Both articles corrected against the live official pages, not the PDF: Thailand's unsourced "verified in late 2026 / actively enforced" sentence is gone, and Malaysia's unsourced BDT 3,800–4,200 fee and BDT 80,000–2,00,000 threshold are gone from every page that carried them | Commits on `content/fix-halal-london` |
+| **The PDF's Malaysia fee figure does not survive checking.** It states RM105 + RM20 = RM125 and attributes RM20 to the IMI fee page. That page (fetched 24 Dec) shows RM105.00 and a tiered convenience charge (0.8% e-commerce/Mastercard, 1.7% e-wallet) but **no RM20 and no nationality rate for Bangladesh**, so the articles publish RM105 and send the reader to the portal for the total | `malaysiavisa.imi.gov.my/assets/faq/fee-charges.html`, fetched 24 Dec |
+| **The PDF's Thai loan/FDR/DPS exclusion could not be verified.** It cites a separate "mandatory-requirements notice" that could not be located, and the Dhaka tourist-visa page does not carry it, so that paragraph was removed rather than published on the PDF's word alone | Dhaka page fetched 24 Dec; notice not found |
 
 **What this means.** The bottleneck is no longer topics. It is that the only fee evidence for the Saudi
 routes comes from a document whose own sources will not load, so the honest publication is "the FCDO
@@ -50,8 +53,8 @@ cadence rule: if a day slips, the order holds and the rest shifts; never compres
 | 3 | 25 Dec | Upgrade | UK visa: fee section + 2 FAQs, ETA vs e-Visa vs waiver | UK | PAA 1, 4 + owner PDF | None | **Done** `4dd3a36` |
 | 4 | 26 Dec | Upgrade | UK–Saudi flights: "Birmingham to Jeddah", no non-stop | UK | Related 16, 23 | None | Open |
 | 5 | 27 Dec | Upgrade | Ramadan Umrah 2027: off-peak baseline | UK | Related 19, 21, 22 + owner PDF (3 dated quotes) | None — the PDF supplies the quotes | Open |
-| 6 | 28 Dec | Upgrade | Malaysia eVisa: replace the BDT figures with RM105 + RM20, the dated Dhaka checklist, and the VDR answer | BD | Owner PDF + backlog #8 | **Unblocked by the PDF** | Open |
-| 7 | 29 Dec | Upgrade | Thailand e-Visa: remove "actively enforced"; add the THB 20,000/BDT 60,000 table, the business-account rule and the group rule | BD | Owner PDF + backlog #6 | **Unblocked by the PDF** | Open |
+| 6 | 28 Dec | Upgrade | Malaysia eVisa: replace the BDT figures with the dated IMI fee, the dated Dhaka checklist, and the VDR answer | BD | IMI fee page + Dhaka checklist (both checked 24 Dec) + backlog #8 | None | **Done early, 24 Dec** |
+| 7 | 29 Dec | Upgrade | Thailand e-Visa: remove "actively enforced"; add the verified financial-evidence table, the business-account rule and the group rule | BD | Dhaka embassy page (checked 24 Dec) + backlog #6 | None | **Done early, 24 Dec** |
 
 ### Week 2 — UAE depth and BD rescue (30 Dec – 5 Jan)
 
@@ -103,8 +106,8 @@ document, not a primary screenshot, so each figure still needs the page it names
 |---|---|---|
 | Saudi visa fees (day 3) | No fee source | PDF gives SAR 50 ETA, SAR 379 e-Visa, SAR 254 eVW — **but its own sources would not load on 24 Dec**, so day 3 publishes "the FCDO states no fee" instead |
 | UK 7-night package quotes (day 5) | No dated quotes | Three dated quotes: Ahad £543 quad, Islamic Travel £929, Rawdha £860 quad |
-| Malaysia (day 6) | Blocked | RM105 + RM20, the Dhaka checklist dated 1 Apr 2022, VDR explained |
-| Thailand (days 7, 14) | Blocked | THB 20,000/BDT 60,000, the business-account and group rules, and the honest note that the Dhaka page carries no visible date |
+| Malaysia (day 6) | Blocked | **Partly.** RM105 verified on the IMI fee page 24 Dec; the PDF's RM20 could not be verified there, so it is not published. The Dhaka checklist (1 Apr 2022) and the VDR explanation are published |
+| Thailand (days 7, 14) | Blocked | **Mostly.** THB 20,000/40,000 and BDT 60,000/120,000, the business-account and group rules, and the no-visible-date note are all verified on the Dhaka page and published 24 Dec. The PDF's loan/FDR/DPS exclusion was **not** on that page, so it is not published |
 | Ihram clothing (days 19, 22) | No scholarly source | Saudi Ministry of Hajj and Umrah, Women's Guide for Hajj and Umrah |
 | Pakistan (day 24) | Blocked | High Commission London, NADRA categories, VPA and exit permit |
 | Dual currency (day 25) | Blocked | FEPD-1 Circular No. 40, 30 Sep 2026, USD 18,000 annual travel quota |
