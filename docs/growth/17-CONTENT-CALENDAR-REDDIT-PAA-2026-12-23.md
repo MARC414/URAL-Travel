@@ -108,11 +108,88 @@ document, not a primary screenshot, so each figure still needs the page it names
 | Ihram clothing (days 19, 22) | No scholarly source | Saudi Ministry of Hajj and Umrah, Women's Guide for Hajj and Umrah |
 | Pakistan (day 24) | Blocked | High Commission London, NADRA categories, VPA and exit permit |
 | Dual currency (day 25) | Blocked | FEPD-1 Circular No. 40, 30 Sep 2026, USD 18,000 annual travel quota |
-| UAE PAA evidence | Owner had to paste | Not supplied; the five UAE titles remain hypotheses until the owner pastes the boxes |
+| UAE PAA evidence | Owner had to paste | **Partly solved, 24 Dec.** The owner did not paste PAA boxes; instead the autocomplete and search routes below were worked out, and the harvested query set is recorded in §2b. Days 9–21 are now built on observed queries rather than my guesses |
 
 **One caution recorded.** The PDF is prose a research process wrote, and at least one of its own
 citations could not be opened from here. Every figure must be checked against the page it names before
 it is published, and where the page will not load, the article says so rather than repeating the number.
+
+---
+
+## 2b. The UAE query evidence harvested on 24 December 2026
+
+**What could and could not be reached, so the record is honest about its own basis:**
+
+| Route | Result |
+|---|---|
+| Google "People also ask" boxes | **Not reachable.** A PAA box is rendered into the results page; there is no endpoint that returns one |
+| Google autocomplete | **Works.** `suggestqueries.google.com/complete/search?client=firefox&hl=en&q=…` returns the live suggestion list |
+| DuckDuckGo HTML results | **Works, then throttles.** `html.duckduckgo.com/html/?q=…` returns organic results, including Reddit thread titles, but begins returning HTTP 202 after about six queries |
+| `reddit.com` directly | **Blocked.** 403 on `.json`, no response on `old.reddit.com` |
+| `alsoasked.com` | **No usable API.** The page is JavaScript-rendered |
+| `icp.gov.ae` and `gdrfad.gov.ae` | **Reachable but empty.** Both return 200 and serve a shell with no fee data, so the ICP fee is still unpublished as far as this site can see |
+
+**Method.** Autocomplete is Google's own view of what people type after a seed phrase, ordered by
+prominence. It is weaker evidence than a PAA box — it records what is *searched*, not what Google
+*chose to answer* — but it is real, it is live, and it is repeatable. It is recorded here as
+**observed query evidence, weaker than the owner-supplied PAA set in doc 14**, and the articles built
+from it say "checked" on the date, not "Google answers".
+
+### The harvested set
+
+**Golden Visa (day 2, published):** `golden visa uae requirements` · `golden visa uae price` ·
+`golden visa uae eligibility` · `golden visa uae benefits` · `golden visa uae student` ·
+`golden visa uae salary requirements` · `golden visa uae university list` · `golden visa uae meaning` ·
+`uae golden visa price for bangladeshi` · `how much does uae golden visa cost` · `uae golden visa fee`
+
+**Green Visa (day 9):** `uae green visa cost` · `uae green visa eligibility` · `uae green visa benefits` ·
+`uae green visa requirements` · `uae green visa application` · `uae green visa salary requirement` ·
+`uae 5 year green visa requirements` · `uae green visa rules` · `uae green visa 2025 eligibility requirements`
+
+**Jobseeker visa (day 16):** `uae jobseeker visa requirements` · `uae jobseeker visa cost` ·
+`uae jobseeker visa application` · `uae job seeker visa apply online` · `uae job seeker visa official website`
+
+**Retirement visa (day 16):** `uae retirement visa requirements` · `uae retirement visa benefits` ·
+`uae retirement visa conditions` · `uae retirement visa eligibility` · `uae retirement visa cost`
+
+**Blue Visa (day 21):** `uae blue visa requirements` · `uae blue visa eligibility` ·
+`uae blue visa vs golden visa` · `uae blue visa benefits` · `uae blue visa application` ·
+`uae blue visa for environmental experts` · `uae blue visa nomination request` · `uae blue visa cost`
+
+**Bangladesh-side UAE searches (the pillar and `/visa/dubai-visa`):**
+`uae visa for bangladeshi open or not` · `uae visa for bangladeshi 2026` · `uae visa for bangladeshi today news` ·
+`uae visa for bangladeshi update` · `dubai visa for bangladeshi open now` · `dubai visa for bangladeshi passport from uk` ·
+`dubai visa on arrival for bangladeshi passport holder` · `dubai transit visa on arrival for bangladeshi passport holder` ·
+`do bangladeshi need visa for dubai` · `can bangladeshi get uae visa` · `how to get uae visa from bangladesh`
+
+**Abu Dhabi vs Dubai (day 20):** `abu dhabi vs dubai which is better` · `abu dhabi vs dubai to live`.
+The autocomplete set for this seed is dominated by cricket scores, which is why the published article is a
+decision piece rather than a comparison table — the commercial intent sits in "which is better", not "vs".
+
+### Reddit thread titles seen through DuckDuckGo before it throttled
+
+Recorded as titles only, because the threads themselves could not be opened:
+
+- r/dubai — "Golden Visa - Step By Step Guide", "Why WOULD you get a golden visa?", "Got my golden visa.",
+  "Golden Visa rejection twice — what to do?", "Golden visa rejected unfairly",
+  "Golden Visa — University Student Rejected"
+- r/UAE — "Golden Visa Requirements (Dubai)"
+- r/abudhabi — "Golden Visa in Abu Dhabi"
+- r/dubai — "UAE green visa", "Anyone have any experience with the green visa?", "UAE Green Visa — Self Employed Category"
+- r/UAE — "Green visa", "What is a UAE green visa?"
+
+**What these titles establish, and what they do not.** They establish that the live conversation is about
+**rejection and self-employed eligibility**, not about definitions — the same finding as doc 13 §2.1. They
+do not give the thread text, so no comment, quote or anecdote from them may be cited. The two rejection
+titles are the reason day 2's article carries a "why do the guides disagree" section rather than a fee table.
+
+### What is still missing, and what would close it
+
+| Gap | What closes it |
+|---|---|
+| Real PAA boxes for the five UAE seeds | The owner pastes them, as they did for UK Umrah on 18 Dec |
+| The ICP Golden Visa fee | A screenshot of the ICP service page, or a PDF of it — the page is JavaScript-only |
+| Reddit thread bodies | Thread URLs or pasted text, since Reddit is blocked from here |
 
 ---
 
