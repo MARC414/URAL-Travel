@@ -57,6 +57,10 @@ html {
   /* === SECTION PADDING === */
   --section-py: 5rem;      /* 80px vertical padding for all sections */
   --section-py-sm: 3rem;   /* 48px for smaller sections */
+  /* 128px (80px mobile) for the one major break per page. Declared in the
+     24 Dec 2026 design system v2; applied in Phase 1, alongside the 56px
+     mobile value for --section-py. DESIGN.md -> Layout. */
+  --section-py-lg: 8rem;
   --route-stack-gap: 2.5rem; /* 40px between major route sections */
   --route-stack-gap-mobile: 1.75rem; /* 28px on small screens */
   --container-px: 1.5rem;  /* Side padding on mobile */
@@ -141,6 +145,19 @@ html {
   --color-brand-gold-ink: #8A5A00;
   --color-brand-gold-light: #FDF0CC;
 --color-brand-gold-bright: #FFD783; /* gold highlight on navy surfaces (EditorialPageHero) */
+
+  /* St George's red — the red of the flag of England (Pantone 186 C family).
+     Gold highlights; red verifies. Red is the editor's pen and the wax seal, never
+     a second action colour. Measured on the WCAG 2.x formula:
+       #CE1124  5.63:1 white / 4.99:1 ivory / 3.27:1 navy (shapes and >=24px text only)
+       #B01020  7.14:1 white / 6.33:1 ivory  -> all red TEXT on light surfaces
+       #FF8A8A  8.10:1 navy                  -> red TEXT on navy
+     Red never sits on gold. Full rules: DESIGN.md "The Red Ink Rule". */
+  --color-brand-red: #CE1124;
+  --color-brand-red-dark: #A50D1C;
+  --color-brand-red-ink: #B01020;
+  --color-brand-red-soft: #FBE3E5;
+  --color-brand-red-on-navy: #FF8A8A;
 
   --color-navy-deepest: #0B1426;
   --color-navy-dark: #0B1426;

@@ -1,5 +1,10 @@
 # Spacing audit — URAL
 
+> **24 December 2026 — re-measured.** The live home page's section gaps run from 291px
+> to 1,888px, so the "consistent rhythm" finding below does not hold on the rendered
+> pages. `DESIGN.md` → Layout now names three section-rhythm tokens (80/56, 48/40,
+> 128/80) and no others. See `10-deep-audit-2026-12-24.md` § 4.B.
+
 ## Declared scale (src/index.css)
 - `--section-py: 5rem` (80 px) — all sections
 - `--section-py-sm: 3rem` (48 px) — smaller sections

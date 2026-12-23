@@ -1,0 +1,7785 @@
+{
+ "home:d": {
+  "title": "Travel Intelligence: Global Flights, Hotels & eVisas | URAL",
+  "vw": 1440,
+  "docW": 1440,
+  "docH": 12148,
+  "overflowX": false,
+  "bgBody": "rgb(245, 241, 232)",
+  "header": {
+   "h": 114,
+   "pos": "sticky",
+   "bg": "rgb(11, 20, 38)"
+  },
+  "h1": [
+   {
+    "t": "Plan Your Trip From Anywhere",
+    "fs": "40px",
+    "fw": "800",
+    "ff": "Source Serif 4",
+    "color": "rgb(255, 255, 255)",
+    "r": {
+     "x": 112,
+     "y": 447,
+     "w": 309,
+     "h": 96
+    }
+   }
+  ],
+  "h2s": [
+   {
+    "t": "Search Flights",
+    "fs": "30px",
+    "fw": "800",
+    "r": {
+     "x": 112,
+     "y": 1470,
+     "w": 768,
+     "h": 41
+    }
+   },
+   {
+    "t": "Apply for your visa with eVisas",
+    "fs": "46px",
+    "fw": "800",
+    "r": {
+     "x": 161,
+     "y": 2664,
+     "w": 832,
+     "h": 54
+    }
+   },
+   {
+    "t": "Where Are You Flying Next?",
+    "fs": "30px",
+    "fw": "800",
+    "r": {
+     "x": 112,
+     "y": 3348,
+     "w": 1216,
+     "h": 41
+    }
+   },
+   {
+    "t": "Before you book: visa, costs and flights",
+    "fs": "30px",
+    "fw": "800",
+    "r": {
+     "x": 112,
+     "y": 5076,
+     "w": 1216,
+     "h": 41
+    }
+   }
+  ],
+  "heroBlockH": null,
+  "heroImg": null,
+  "foldText": "FLIGHT SEARCH | Search Flights | Choose your route, dates and preferred currency to compare flight options. | Initializing Travelpayouts live fares... | Looking for the lowest fare?Tracking flight prices from Dhaka? Get instant WhatsApp alerts when airlines launch p",
+  "secs": [
+   {
+    "cls": "scroll-mt-24 space-y-5 sm:space-y-6",
+    "h": 1153,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "home-evisa",
+    "h": 643,
+    "pt": "48px",
+    "pb": "48px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "rounded-3xl border border-slate-200/90 bg-whi",
+    "h": 227,
+    "pt": "24px",
+    "pb": "24px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "ural-section w-full py-6 sm:py-8",
+    "h": 623,
+    "pt": "32px",
+    "pb": "32px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "ural-panel bg-white border border-border-subt",
+    "h": 720,
+    "pt": "28px",
+    "pb": "28px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "w-full space-y-4 rounded-xl border border-sla",
+    "h": 412,
+    "pt": "20px",
+    "pb": "20px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "mt-16 pt-12 border-t border-slate-200/80 spac",
+    "h": 738,
+    "pt": "48px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "mt-10 space-y-4",
+    "h": 682,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "gaps": [
+   1888,
+   1403,
+   291,
+   686,
+   905,
+   784,
+   393,
+   1135,
+   360,
+   778
+  ],
+  "tabRows": {
+   "flex items-center gap-1 p-1 bg-slate-100 rounded-xl overflow": {
+    "n": 4,
+    "wrap": "nowrap",
+    "overflowX": "auto",
+    "scrollW": 520,
+    "clientW": 520,
+    "clipped": false,
+    "rowH": 40,
+    "distinctTops": 1,
+    "maxLines": 2,
+    "sample": [
+     {
+      "t": "Airport Pickups",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgb(11, 20, 38)"
+     },
+     {
+      "t": "Tours & Passes",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "t": "Travel eSIM",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "t": "Car Rental",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+     }
+    ]
+   }
+  },
+  "cta": [
+   {
+    "t": "Set WhatsApp Fare Alert",
+    "tag": "BUTTON",
+    "h": 44,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Cookie preferences",
+    "tag": "BUTTON",
+    "h": 44,
+    "fs": "14px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(11, 20, 38)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Open the checker on eVisas (opens ",
+    "tag": "A",
+    "h": 44,
+    "fs": "14px",
+    "fw": "700",
+    "bg": "rgb(246, 183, 60)",
+    "color": "rgb(11, 20, 38)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Explore All Destination Guides",
+    "tag": "A",
+    "h": 56,
+    "fs": "15px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "3.35544e+07px",
+    "fold": false
+   },
+   {
+    "t": "Open Full Airport Directory & Tool",
+    "tag": "A",
+    "h": 44,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "oklch(0.984 0.003 247.858)",
+    "color": "rgb(11, 20, 38)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Visa & entry rules Check the visa ",
+    "tag": "A",
+    "h": 217,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Application help Get help with the",
+    "tag": "A",
+    "h": 217,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Trip budget Build your trip budget",
+    "tag": "A",
+    "h": 194,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Flights Compare flights from your ",
+    "tag": "A",
+    "h": 194,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Airport Pickups",
+    "tag": "BUTTON",
+    "h": 32,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Welcome Pickups",
+    "tag": "BUTTON",
+    "h": 28,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(11, 20, 38)",
+    "br": "10px",
+    "fold": false
+   },
+   {
+    "t": "Show official partner widget",
+    "tag": "BUTTON",
+    "h": 40,
+    "fs": "11px",
+    "fw": "600",
+    "bg": "oklch(0.968 0.007 247.896)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "10px",
+    "fold": false
+   },
+   {
+    "t": "Search Welcome Pickups",
+    "tag": "A",
+    "h": 44,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(246, 183, 60)",
+    "color": "rgb(11, 20, 38)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Ask URAL about transfer options",
+    "tag": "A",
+    "h": 44,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Open Currency Converter",
+    "tag": "A",
+    "h": 44,
+    "fs": "14px",
+    "fw": "600",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Open Trip Cost Estimator",
+    "tag": "A",
+    "h": 44,
+    "fs": "14px",
+    "fw": "600",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "4.6 Excellent · 238 reviews",
+    "tag": "A",
+    "h": 68,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.05)",
+    "color": "rgb(255, 255, 255)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "\"Though initially skeptical, I too",
+    "tag": "A",
+    "h": 224,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.04)",
+    "color": "rgb(255, 255, 255)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "Very happy blogger! As an emerging",
+    "tag": "A",
+    "h": 215,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "Top Quality, Actual Payouts — High",
+    "tag": "A",
+    "h": 215,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "The Best Affiliate Program for Tra",
+    "tag": "A",
+    "h": 215,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "An Affiliate Platform for Content ",
+    "tag": "A",
+    "h": 195,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "The Best Affiliate Platform You ca",
+    "tag": "A",
+    "h": 195,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "Great Platform and Supportive Cust",
+    "tag": "A",
+    "h": 195,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "Read All 238 Reviews on Trustpilot",
+    "tag": "A",
+    "h": 40,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   }
+  ],
+  "inlineLinks": [],
+  "imgInfo": {
+   "n": 19,
+   "lazy": 19,
+   "big": 0,
+   "sample": [
+    {
+     "alt": "Check visa options with eVisas — paid applica",
+     "w": 250,
+     "h": 250,
+     "fit": "fill",
+     "br": "6px"
+    },
+    {
+     "alt": "Boudhanath Stupa in Kathmandu at sunset.",
+     "w": 286,
+     "h": 358,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "Wat Arun on Bangkok’s Chao Phraya River at su",
+     "w": 286,
+     "h": 358,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "Petronas Twin Towers in the Kuala Lumpur skyl",
+     "w": 286,
+     "h": 358,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "Gardens by the Bay Supertrees against Singapo",
+     "w": 286,
+     "h": 358,
+     "fit": "cover",
+     "br": "0px"
+    }
+   ]
+  },
+  "linkCount": 27,
+  "mainTextLen": 12830
+ },
+ "destinations:d": {
+  "title": "Destination Guides from Bangladesh | URAL",
+  "vw": 1440,
+  "docW": 1440,
+  "docH": 4375,
+  "overflowX": false,
+  "bgBody": "rgb(245, 241, 232)",
+  "header": {
+   "h": 114,
+   "pos": "sticky",
+   "bg": "rgb(11, 20, 38)"
+  },
+  "h1": [
+   {
+    "t": "Destination Guides from Bangladesh",
+    "fs": "40px",
+    "fw": "800",
+    "ff": "Source Serif 4",
+    "color": "oklch(0.208 0.042 265.755)",
+    "r": {
+     "x": 112,
+     "y": 190,
+     "w": 768,
+     "h": 48
+    }
+   }
+  ],
+  "h2s": [
+   {
+    "t": "Nepal Destination Guide from Bangladesh: Kathmandu & Pokhara",
+    "fs": "20px",
+    "fw": "700",
+    "r": {
+     "x": 132,
+     "y": 502,
+     "w": 252,
+     "h": 84
+    }
+   },
+   {
+    "t": "Bangkok Destination Guide from Bangladesh: Four-Day Plan",
+    "fs": "20px",
+    "fw": "700",
+    "r": {
+     "x": 440,
+     "y": 502,
+     "w": 252,
+     "h": 84
+    }
+   },
+   {
+    "t": "Kuala Lumpur Decoded: Skyscrapers, Green Parks, and Street Feasts",
+    "fs": "20px",
+    "fw": "700",
+    "r": {
+     "x": 748,
+     "y": 502,
+     "w": 252,
+     "h": 84
+    }
+   },
+   {
+    "t": "Dubai Destination Guide from Bangladesh: A Flexible Four-Day Plan",
+    "fs": "20px",
+    "fw": "700",
+    "r": {
+     "x": 1056,
+     "y": 502,
+     "w": 252,
+     "h": 84
+    }
+   }
+  ],
+  "heroBlockH": null,
+  "heroImg": null,
+  "foldText": "PLAN A TRIP FROM BANGLADESH | Destination Guides from Bangladesh | Browse our existing destination guides for itinerary outlines, local transport context and practical next steps. Each guide is a starting point to adapt to your dates and needs. | Nepal | Nepal Dest",
+  "secs": [
+   {
+    "cls": "",
+    "h": 1702,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "mt-16 pt-12 border-t border-slate-200/80 spac",
+    "h": 738,
+    "pt": "48px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "gaps": [
+   156,
+   1730,
+   180
+  ],
+  "tabRows": {},
+  "cta": [
+   {
+    "t": "Nepal Nepal Destination Guide from",
+    "tag": "A",
+    "h": 400,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": true
+   },
+   {
+    "t": "Thailand Bangkok Destination Guide",
+    "tag": "A",
+    "h": 400,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": true
+   },
+   {
+    "t": "Malaysia Kuala Lumpur Decoded: Sky",
+    "tag": "A",
+    "h": 400,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": true
+   },
+   {
+    "t": "UAE Dubai Destination Guide from B",
+    "tag": "A",
+    "h": 400,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": true
+   },
+   {
+    "t": "Singapore Singapore Destination Gu",
+    "tag": "A",
+    "h": 428,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": true
+   },
+   {
+    "t": "Maldives Maldives Destination Guid",
+    "tag": "A",
+    "h": 428,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": true
+   },
+   {
+    "t": "London, United Kingdom London Dest",
+    "tag": "A",
+    "h": 428,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": true
+   },
+   {
+    "t": "Rome, Milan & Venice, Italy Italy ",
+    "tag": "A",
+    "h": 428,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": true
+   },
+   {
+    "t": "Paris, France Paris Itinerary from",
+    "tag": "A",
+    "h": 428,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "New York City, USA New York City I",
+    "tag": "A",
+    "h": 428,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "Pakistan Azad Kashmir Destination ",
+    "tag": "A",
+    "h": 428,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "Japan Japan Destination Guide from",
+    "tag": "A",
+    "h": 428,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "China China Destination Guide from",
+    "tag": "A",
+    "h": 400,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "View All Blogs",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   }
+  ],
+  "inlineLinks": [],
+  "imgInfo": {
+   "n": 17,
+   "lazy": 16,
+   "big": 0,
+   "sample": [
+    {
+     "alt": "The Annapurna Himalayan range above Phewa Lak",
+     "w": 292,
+     "h": 164,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "Wat Arun beside the Chao Phraya River at suns",
+     "w": 292,
+     "h": 164,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The illuminated Petronas Twin Towers over Kua",
+     "w": 292,
+     "h": 164,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The Burj Khalifa and Downtown Dubai reflected",
+     "w": 292,
+     "h": 164,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "Marina Bay Sands and Singapore's waterfront s",
+     "w": 292,
+     "h": 164,
+     "fit": "cover",
+     "br": "0px"
+    }
+   ]
+  },
+  "linkCount": 17,
+  "mainTextLen": 8049
+ },
+ "visa:d": {
+  "title": "Visa Guides for Bangladeshi Citizens | URAL",
+  "vw": 1440,
+  "docW": 1440,
+  "docH": 5555,
+  "overflowX": false,
+  "bgBody": "rgb(245, 241, 232)",
+  "header": {
+   "h": 114,
+   "pos": "sticky",
+   "bg": "rgb(11, 20, 38)"
+  },
+  "h1": [
+   {
+    "t": "Visa Guides & Travel Document Checklists",
+    "fs": "40px",
+    "fw": "800",
+    "ff": "Source Serif 4",
+    "color": "rgb(255, 255, 255)",
+    "r": {
+     "x": 160,
+     "y": 258,
+     "w": 672,
+     "h": 96
+    }
+   }
+  ],
+  "h2s": [
+   {
+    "t": "Where are you travelling?",
+    "fs": "30px",
+    "fw": "800",
+    "r": {
+     "x": 112,
+     "y": 562,
+     "w": 768,
+     "h": 41
+    }
+   },
+   {
+    "t": "Before you apply",
+    "fs": "30px",
+    "fw": "800",
+    "r": {
+     "x": 112,
+     "y": 2597,
+     "w": 896,
+     "h": 41
+    }
+   },
+   {
+    "t": "Visa questions before you go",
+    "fs": "30px",
+    "fw": "800",
+    "r": {
+     "x": 112,
+     "y": 2892,
+     "w": 896,
+     "h": 41
+    }
+   },
+   {
+    "t": "Plan the rest of your trip",
+    "fs": "20px",
+    "fw": "800",
+    "r": {
+     "x": 112,
+     "y": 3280,
+     "w": 1216,
+     "h": 27
+    }
+   }
+  ],
+  "heroBlockH": null,
+  "heroImg": null,
+  "foldText": "FOR BANGLADESHI PASSPORT HOLDERS | Visa Guides & Travel Document Checklists | Understand entry routes, documents and application steps for your destination. Rules can change, so check current official instructions before applying. | THE VISA DIRECTORY | Where are ",
+  "secs": [
+   {
+    "cls": "space-y-7",
+    "h": 1724,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "max-w-4xl space-y-4 border-t border-slate-200",
+    "h": 231,
+    "pt": "36px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "max-w-4xl space-y-5 border-t border-slate-200",
+    "h": 329,
+    "pt": "36px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "mt-16 pt-12 border-t border-slate-200/80 spac",
+    "h": 738,
+    "pt": "48px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "gaps": [
+   372,
+   1788,
+   239,
+   295,
+   392,
+   159
+  ],
+  "tabRows": {},
+  "cta": [
+   {
+    "t": "Nepal visa guide Explore the Nepal",
+    "tag": "A",
+    "h": 505,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": true
+   },
+   {
+    "t": "Thailand visa guide Prepare for Th",
+    "tag": "A",
+    "h": 505,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": true
+   },
+   {
+    "t": "Malaysia visa guide Understand the",
+    "tag": "A",
+    "h": 505,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": true
+   },
+   {
+    "t": "UAE visa guide Review UAE tourist ",
+    "tag": "A",
+    "h": 505,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "Singapore visa guide Plan for Sing",
+    "tag": "A",
+    "h": 505,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "Maldives visa guide Prepare for Ma",
+    "tag": "A",
+    "h": 505,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "Saudi Arabia visa guide Explore Sa",
+    "tag": "A",
+    "h": 505,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "View All Blogs",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   }
+  ],
+  "inlineLinks": [],
+  "imgInfo": {
+   "n": 13,
+   "lazy": 12,
+   "big": 9,
+   "sample": [
+    {
+     "alt": "AI-generated illustration of travel documents",
+     "w": 1216,
+     "h": 308,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The Annapurna Himalayan range above Phewa Lak",
+     "w": 389,
+     "h": 219,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "Wat Arun beside the Chao Phraya River at suns",
+     "w": 389,
+     "h": 219,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The illuminated Petronas Twin Towers over Kua",
+     "w": 389,
+     "h": 219,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The Burj Khalifa and Downtown Dubai reflected",
+     "w": 389,
+     "h": 219,
+     "fit": "cover",
+     "br": "0px"
+    }
+   ]
+  },
+  "linkCount": 13,
+  "mainTextLen": 5796
+ },
+ "experiences:d": {
+  "title": "Attraction & Activity Guides for Bangladesh Travelers | URAL",
+  "vw": 1440,
+  "docW": 1440,
+  "docH": 11103,
+  "overflowX": false,
+  "bgBody": "rgb(245, 241, 232)",
+  "header": {
+   "h": 114,
+   "pos": "sticky",
+   "bg": "rgb(11, 20, 38)"
+  },
+  "h1": [
+   {
+    "t": "Europe, UK, USA & Asian Attraction Passes — Skip the Line",
+    "fs": "40px",
+    "fw": "800",
+    "ff": "Source Serif 4",
+    "color": "rgb(255, 255, 255)",
+    "r": {
+     "x": 160,
+     "y": 250,
+     "w": 640,
+     "h": 96
+    }
+   }
+  ],
+  "h2s": [
+   {
+    "t": "Calculate Full-Day City Bundle",
+    "fs": "18px",
+    "fw": "800",
+    "r": {
+     "x": 856,
+     "y": 252,
+     "w": 262,
+     "h": 24
+    }
+   },
+   {
+    "t": "Paris",
+    "fs": "30px",
+    "fw": "800",
+    "r": {
+     "x": 152,
+     "y": 1934,
+     "w": 518,
+     "h": 41
+    }
+   },
+   {
+    "t": "London",
+    "fs": "30px",
+    "fw": "800",
+    "r": {
+     "x": 152,
+     "y": 2619,
+     "w": 501,
+     "h": 41
+    }
+   },
+   {
+    "t": "Rome, Milan & Venice",
+    "fs": "30px",
+    "fw": "800",
+    "r": {
+     "x": 152,
+     "y": 3303,
+     "w": 531,
+     "h": 41
+    }
+   }
+  ],
+  "heroBlockH": null,
+  "heroImg": null,
+  "foldText": "Official Skip-the-Line Partner Hub | · | Tiqets (Europe, UK & USA) | · | Klook (Asia & Middle East) | Europe, UK, USA & Asian Attraction Passes — Skip the Line | Pre-book timed-entry passes for Paris, London, Rome, Milan, Venice, and New York via Tiqets, or compare Klook",
+  "secs": [
+   {
+    "cls": "bg-gradient-to-br from-[#0B192C] via-brand-na",
+    "h": 430,
+    "pt": "40px",
+    "pb": "40px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "bg-white border border-slate-200 rounded-3xl ",
+    "h": 636,
+    "pt": "40px",
+    "pb": "40px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "bg-white border border-slate-200 rounded-3xl ",
+    "h": 636,
+    "pt": "40px",
+    "pb": "40px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "bg-white border border-slate-200 rounded-3xl ",
+    "h": 612,
+    "pt": "40px",
+    "pb": "40px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "bg-white border border-slate-200 rounded-3xl ",
+    "h": 632,
+    "pt": "40px",
+    "pb": "40px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "bg-white border border-slate-200 rounded-3xl ",
+    "h": 632,
+    "pt": "40px",
+    "pb": "40px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "bg-white border border-slate-200 rounded-3xl ",
+    "h": 656,
+    "pt": "40px",
+    "pb": "40px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "bg-white border border-slate-200 rounded-3xl ",
+    "h": 656,
+    "pt": "40px",
+    "pb": "40px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "mt-16 pt-12 border-t border-slate-200/80 spac",
+    "h": 738,
+    "pt": "48px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "gaps": [
+   542,
+   116,
+   192,
+   486,
+   374,
+   4805,
+   301,
+   295,
+   273,
+   464,
+   945
+  ],
+  "tabRows": {
+   "flex items-center gap-1.5 p-1.5 bg-slate-200/75 rounded-xl o": {
+    "n": 3,
+    "wrap": "nowrap",
+    "overflowX": "auto",
+    "scrollW": 674,
+    "clientW": 559,
+    "clipped": true,
+    "rowH": 44,
+    "distinctTops": 1,
+    "maxLines": 1,
+    "sample": [
+     {
+      "t": "All Global Hubs (7 Cit",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgb(11, 20, 38)"
+     },
+     {
+      "t": "Europe, UK & USA — Tiq",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "t": "Asia & Middle East — K",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+     }
+    ]
+   },
+   "flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0": {
+    "n": 8,
+    "wrap": "nowrap",
+    "overflowX": "auto",
+    "scrollW": 775,
+    "clientW": 641,
+    "clipped": true,
+    "rowH": 28,
+    "distinctTops": 1,
+    "maxLines": 1,
+    "sample": [
+     {
+      "t": "All Cities",
+      "h": 28,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "oklch(0.208 0.042 265.755)"
+     },
+     {
+      "t": "Paris",
+      "h": 28,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "t": "London",
+      "h": 28,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "t": "Rome",
+      "h": 28,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgb(255, 255, 255)"
+     }
+    ]
+   }
+  },
+  "cta": [
+   {
+    "t": "Explore Europe, UK & USA on Tiqets",
+    "tag": "A",
+    "h": 40,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(246, 183, 60)",
+    "color": "rgb(11, 20, 38)",
+    "br": "20px",
+    "fold": true
+   },
+   {
+    "t": "Browse Klook hotel collection",
+    "tag": "A",
+    "h": 40,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "oklch(0.279 0.041 260.031)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": true
+   },
+   {
+    "t": "Klook Tours & Activities",
+    "tag": "A",
+    "h": 40,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "oklch(0.372 0.044 257.287)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": true
+   },
+   {
+    "t": "Go City All-Inclusive & Explorer P",
+    "tag": "A",
+    "h": 40,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "oklab(0.828 0.018348 0.188107 / 0.15)",
+    "color": "rgb(246, 183, 60)",
+    "br": "20px",
+    "fold": true
+   },
+   {
+    "t": "Check Paris Slots on Tiqets",
+    "tag": "A",
+    "h": 40,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(246, 183, 60)",
+    "color": "rgb(11, 20, 38)",
+    "br": "20px",
+    "fold": true
+   },
+   {
+    "t": "All Global Hubs (7 Cities)",
+    "tag": "A",
+    "h": 32,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "16px",
+    "fold": true
+   },
+   {
+    "t": "All Cities",
+    "tag": "BUTTON",
+    "h": 28,
+    "fs": "12px",
+    "fw": "500",
+    "bg": "oklch(0.208 0.042 265.755)",
+    "color": "rgb(255, 255, 255)",
+    "br": "16px",
+    "fold": true
+   },
+   {
+    "t": "Paris",
+    "tag": "BUTTON",
+    "h": 28,
+    "fs": "12px",
+    "fw": "500",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "16px",
+    "fold": true
+   },
+   {
+    "t": "London",
+    "tag": "BUTTON",
+    "h": 28,
+    "fs": "12px",
+    "fw": "500",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "16px",
+    "fold": true
+   },
+   {
+    "t": "Rome",
+    "tag": "BUTTON",
+    "h": 28,
+    "fs": "12px",
+    "fw": "500",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "16px",
+    "fold": true
+   },
+   {
+    "t": "New York City",
+    "tag": "BUTTON",
+    "h": 28,
+    "fs": "12px",
+    "fw": "500",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "16px",
+    "fold": true
+   },
+   {
+    "t": "Dubai & Abu Dhabi",
+    "tag": "BUTTON",
+    "h": 28,
+    "fs": "12px",
+    "fw": "500",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "16px",
+    "fold": true
+   },
+   {
+    "t": "Bangkok",
+    "tag": "BUTTON",
+    "h": 28,
+    "fs": "12px",
+    "fw": "500",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "16px",
+    "fold": true
+   },
+   {
+    "t": "Singapore & Kuala Lumpur",
+    "tag": "BUTTON",
+    "h": 28,
+    "fs": "12px",
+    "fw": "500",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "16px",
+    "fold": true
+   },
+   {
+    "t": "Browse Attractions Hub →",
+    "tag": "A",
+    "h": 40,
+    "fs": "14px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": true
+   },
+   {
+    "t": "Compare Tours & Tickets on KKday",
+    "tag": "A",
+    "h": 48,
+    "fs": "14px",
+    "fw": "700",
+    "bg": "oklch(0.789 0.154 211.53)",
+    "color": "rgb(11, 25, 44)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Open in Tiqets",
+    "tag": "A",
+    "h": 32,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(246, 183, 60)",
+    "color": "rgb(11, 20, 38)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Cookie preferences",
+    "tag": "BUTTON",
+    "h": 44,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Open Tiqets directly",
+    "tag": "A",
+    "h": 44,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(246, 183, 60)",
+    "color": "rgb(11, 20, 38)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Go City Paris All-Inclusive & Expl",
+    "tag": "A",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "oklch(0.987 0.022 95.277)",
+    "color": "rgb(11, 20, 38)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Browse All Paris Passes on Tiqets",
+    "tag": "A",
+    "h": 36,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Book Instant Pass on Tiqets",
+    "tag": "A",
+    "h": 36,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(11, 20, 38)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Book Instant Pass on Tiqets",
+    "tag": "A",
+    "h": 36,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(11, 20, 38)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Book Instant Pass on Tiqets",
+    "tag": "A",
+    "h": 36,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(11, 20, 38)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Reserve on Tiqets",
+    "tag": "A",
+    "h": 32,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(246, 183, 60)",
+    "color": "rgb(11, 20, 38)",
+    "br": "20px",
+    "fold": false
+   }
+  ],
+  "inlineLinks": [
+   {
+    "t": "reserve a verified Radical Sto",
+    "deco": "underline",
+    "color": "rgb(11, 20, 38)",
+    "fw": "600",
+    "underlineOffset": "3px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "t": "bundle 3 to 10+ top landmarks ",
+    "deco": "underline",
+    "color": "rgb(11, 20, 38)",
+    "fw": "600",
+    "underlineOffset": "3px",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "imgInfo": {
+   "n": 4,
+   "lazy": 4,
+   "big": 0,
+   "sample": [
+    {
+     "alt": "Pilgrims circle the Kaaba beneath Makkah Cloc",
+     "w": 289,
+     "h": 181,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "A passport, boarding passes, and payment card",
+     "w": 289,
+     "h": 181,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The Petronas Twin Towers rise over Kuala Lump",
+     "w": 289,
+     "h": 181,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "A passenger jet flies above a sea of clouds i",
+     "w": 289,
+     "h": 181,
+     "fit": "cover",
+     "br": "0px"
+    }
+   ]
+  },
+  "linkCount": 63,
+  "mainTextLen": 16880
+ },
+ "blog:d": {
+  "title": "URAL Travel Blog: Visa Checklists, Umrah & Trip Budget Guides",
+  "vw": 1440,
+  "docW": 1440,
+  "docH": 9422,
+  "overflowX": false,
+  "bgBody": "rgb(245, 241, 232)",
+  "header": {
+   "h": 114,
+   "pos": "sticky",
+   "bg": "rgb(11, 20, 38)"
+  },
+  "h1": [
+   {
+    "t": "URAL Travel Blog: Visa Checklists, Umrah & Trip Budget Guides",
+    "fs": "40px",
+    "fw": "800",
+    "ff": "Source Serif 4",
+    "color": "rgb(255, 255, 255)",
+    "r": {
+     "x": 112,
+     "y": 210,
+     "w": 896,
+     "h": 96
+    }
+   }
+  ],
+  "h2s": [
+   {
+    "t": "Halal London City Guide (2026): Prayer, Food, Family-Friendly Hubs & L",
+    "fs": "22px",
+    "fw": "700",
+    "r": {
+     "x": 136,
+     "y": 933,
+     "w": 339,
+     "h": 89
+    }
+   },
+   {
+    "t": "Abu Dhabi or Dubai: which should a first-time visitor to the UAE choos",
+    "fs": "22px",
+    "fw": "700",
+    "r": {
+     "x": 551,
+     "y": 933,
+     "w": 339,
+     "h": 208
+    }
+   },
+   {
+    "t": "GBP Budget Templates for UK→Bangladesh Trips (2026): Flights, Stay, Gi",
+    "fs": "22px",
+    "fw": "700",
+    "r": {
+     "x": 965,
+     "y": 933,
+     "w": 339,
+     "h": 119
+    }
+   },
+   {
+    "t": "Can I get a UAE visa as a Bangladeshi passport holder? What passes, wh",
+    "fs": "22px",
+    "fw": "700",
+    "r": {
+     "x": 136,
+     "y": 1828,
+     "w": 339,
+     "h": 178
+    }
+   }
+  ],
+  "heroBlockH": 376,
+  "heroImg": true,
+  "foldText": "URAL Travel Blog: Visa Checklists, Umrah & Trip Budget Guides | Step-by-step editorial playbooks for international travelers—visa checklists, DIY Umrah with the Nusuk app, flight and hotel comparisons, and destination budgets, all researched and dated by URAL e",
+  "secs": [
+   {
+    "cls": "w-screen relative left-1/2 -translate-x-1/2 -",
+    "h": 376,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgb(11, 20, 38)"
+   },
+   {
+    "cls": "ural-panel bg-white border border-border-subt",
+    "h": 692,
+    "pt": "28px",
+    "pb": "28px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "w-full space-y-4 rounded-xl border border-sla",
+    "h": 412,
+    "pt": "20px",
+    "pb": "20px",
+    "bg": "rgb(255, 255, 255)"
+   }
+  ],
+  "gaps": [
+   424,
+   102,
+   4134
+  ],
+  "tabRows": {
+   "flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 p-1.5": {
+    "n": 9,
+    "wrap": "nowrap",
+    "overflowX": "auto",
+    "scrollW": 1308,
+    "clientW": 912,
+    "clipped": true,
+    "rowH": 38,
+    "distinctTops": 1,
+    "maxLines": 1,
+    "sample": [
+     {
+      "t": "All Guides",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgb(11, 20, 38)"
+     },
+     {
+      "t": "Hajj & Umrah",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "t": "Ziyarah & Stopovers",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "t": "Visa & Immigration",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+     }
+    ]
+   },
+   "flex items-center gap-1 p-1 bg-slate-100 rounded-xl overflow": {
+    "n": 4,
+    "wrap": "nowrap",
+    "overflowX": "auto",
+    "scrollW": 520,
+    "clientW": 520,
+    "clipped": false,
+    "rowH": 40,
+    "distinctTops": 1,
+    "maxLines": 2,
+    "sample": [
+     {
+      "t": "Airport Pickups",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgb(11, 20, 38)"
+     },
+     {
+      "t": "Tours & Passes",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "t": "Travel eSIM",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "t": "Car Rental",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+     }
+    ]
+   }
+  },
+  "cta": [
+   {
+    "t": "All Guides",
+    "tag": "BUTTON",
+    "h": 32,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "16px",
+    "fold": true
+   },
+   {
+    "t": "← Previous",
+    "tag": "BUTTON",
+    "h": 32,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "1",
+    "tag": "BUTTON",
+    "h": 38,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "2",
+    "tag": "BUTTON",
+    "h": 38,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "3",
+    "tag": "BUTTON",
+    "h": 38,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "4",
+    "tag": "BUTTON",
+    "h": 38,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "5",
+    "tag": "BUTTON",
+    "h": 38,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "6",
+    "tag": "BUTTON",
+    "h": 38,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Next →",
+    "tag": "BUTTON",
+    "h": 32,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Airport Pickups",
+    "tag": "BUTTON",
+    "h": 32,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Welcome Pickups",
+    "tag": "BUTTON",
+    "h": 28,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(11, 20, 38)",
+    "br": "10px",
+    "fold": false
+   },
+   {
+    "t": "Show official partner widget",
+    "tag": "BUTTON",
+    "h": 40,
+    "fs": "11px",
+    "fw": "600",
+    "bg": "oklch(0.968 0.007 247.896)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "10px",
+    "fold": false
+   },
+   {
+    "t": "Search Welcome Pickups",
+    "tag": "A",
+    "h": 44,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(246, 183, 60)",
+    "color": "rgb(11, 20, 38)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Ask URAL about transfer options",
+    "tag": "A",
+    "h": 44,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "16px",
+    "fold": false
+   }
+  ],
+  "inlineLinks": [],
+  "imgInfo": {
+   "n": 16,
+   "lazy": 15,
+   "big": 16,
+   "sample": [
+    {
+     "alt": "Travelers in an airport lounge with an airpla",
+     "w": 1440,
+     "h": 376,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The London skyline at dusk with Big Ben and t",
+     "w": 387,
+     "h": 242,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The Dubai skyline at twilight, with the Burj ",
+     "w": 387,
+     "h": 242,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "A budget spreadsheet on a laptop showing trav",
+     "w": 387,
+     "h": 242,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The Dubai skyline with the Burj Khalifa under",
+     "w": 387,
+     "h": 242,
+     "fit": "cover",
+     "br": "0px"
+    }
+   ]
+  },
+  "linkCount": 23,
+  "mainTextLen": 13177
+ },
+ "flights:d": {
+  "title": "Flights from Dhaka: Routes, Fares & Airlines | URAL",
+  "vw": 1440,
+  "docW": 1440,
+  "docH": 5955,
+  "overflowX": false,
+  "bgBody": "rgb(245, 241, 232)",
+  "header": {
+   "h": 114,
+   "pos": "sticky",
+   "bg": "rgb(11, 20, 38)"
+  },
+  "h1": [
+   {
+    "t": "International Flights from Dhaka: Routes, Fares & Airlines",
+    "fs": "40px",
+    "fw": "800",
+    "ff": "Source Serif 4",
+    "color": "rgb(255, 255, 255)",
+    "r": {
+     "x": 148,
+     "y": 242,
+     "w": 513,
+     "h": 144
+    }
+   }
+  ],
+  "h2s": [
+   {
+    "t": "Flight route guides",
+    "fs": "18px",
+    "fw": "800",
+    "r": {
+     "x": 112,
+     "y": 1712,
+     "w": 1216,
+     "h": 24
+    }
+   },
+   {
+    "t": "Possible nonstop routes from Dhaka (DAC)",
+    "fs": "18px",
+    "fw": "800",
+    "r": {
+     "x": 112,
+     "y": 2450,
+     "w": 1216,
+     "h": 24
+    }
+   },
+   {
+    "t": "How to compare international flights from Bangladesh",
+    "fs": "18px",
+    "fw": "800",
+    "r": {
+     "x": 112,
+     "y": 2931,
+     "w": 1216,
+     "h": 24
+    }
+   },
+   {
+    "t": "Continue planning your trip",
+    "fs": "18px",
+    "fw": "800",
+    "r": {
+     "x": 112,
+     "y": 3253,
+     "w": 1216,
+     "h": 24
+    }
+   }
+  ],
+  "heroBlockH": 395,
+  "heroImg": true,
+  "foldText": "FLIGHT GUIDES FROM DHAKA | International Flights from Dhaka: Routes, Fares & Airlines | Search any route worldwide with the live flight search. The curated guides below cover popular flights from Dhaka, with journey times and airlines to compare before you check ",
+  "secs": [
+   {
+    "cls": "space-y-6",
+    "h": 3582,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "overflow-hidden rounded-3xl border border-sla",
+    "h": 395,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgb(11, 20, 38)"
+   },
+   {
+    "cls": "space-y-3",
+    "h": 457,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "space-y-3",
+    "h": 299,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "space-y-3",
+    "h": 112,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "space-y-2",
+    "h": 354,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "mt-16 pt-12 border-t border-slate-200/80 spac",
+    "h": 738,
+    "pt": "48px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "gaps": [
+   3646
+  ],
+  "tabRows": {},
+  "cta": [
+   {
+    "t": "Compare Multi-City Fares on Kiwi.c",
+    "tag": "A",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(246, 183, 60)",
+    "color": "rgb(11, 20, 38)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Dhaka → Kathmandu Nonstop may be a",
+    "tag": "A",
+    "h": 126,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Dhaka → Bangkok Nonstop may be ava",
+    "tag": "A",
+    "h": 126,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Dhaka → Kuala Lumpur Nonstop may b",
+    "tag": "A",
+    "h": 126,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Dhaka → Dubai Nonstop may be avail",
+    "tag": "A",
+    "h": 126,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Dhaka → Singapore Nonstop may be a",
+    "tag": "A",
+    "h": 126,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Dhaka → Malé Nonstop may be availa",
+    "tag": "A",
+    "h": 126,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Dhaka → Los Angeles Check connecti",
+    "tag": "A",
+    "h": 126,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Dhaka → Madinah Nonstop may be ava",
+    "tag": "A",
+    "h": 126,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Dhaka → Islamabad Check connection",
+    "tag": "A",
+    "h": 126,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "View All Blogs",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   }
+  ],
+  "inlineLinks": [
+   {
+    "t": "open-jaw ticket guide",
+    "deco": "underline",
+    "color": "rgb(11, 20, 38)",
+    "fw": "400",
+    "underlineOffset": "3px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "t": "DIY Umrah planner",
+    "deco": "underline",
+    "color": "rgb(11, 20, 38)",
+    "fw": "400",
+    "underlineOffset": "3px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "t": "Dhaka to Los Angeles",
+    "deco": "underline",
+    "color": "rgb(11, 20, 38)",
+    "fw": "400",
+    "underlineOffset": "3px",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "imgInfo": {
+   "n": 5,
+   "lazy": 4,
+   "big": 1,
+   "sample": [
+    {
+     "alt": "Wooden sailboat deck above a sea of sunset cl",
+     "w": 547,
+     "h": 395,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "Pilgrims circle the Kaaba beneath Makkah Cloc",
+     "w": 289,
+     "h": 181,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "A passport, boarding passes, and payment card",
+     "w": 289,
+     "h": 181,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The Petronas Twin Towers rise over Kuala Lump",
+     "w": 289,
+     "h": 181,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "A passenger jet flies above a sea of clouds i",
+     "w": 289,
+     "h": 181,
+     "fit": "cover",
+     "br": "0px"
+    }
+   ]
+  },
+  "linkCount": 26,
+  "mainTextLen": 5989
+ },
+ "hotels:d": {
+  "title": "Hotel Area Guides for Bangladesh Travelers | URAL",
+  "vw": 1440,
+  "docW": 1440,
+  "docH": 6454,
+  "overflowX": false,
+  "bgBody": "rgb(245, 241, 232)",
+  "header": {
+   "h": 114,
+   "pos": "sticky",
+   "bg": "rgb(11, 20, 38)"
+  },
+  "h1": [
+   {
+    "t": "Hotel Area Guides for Trips from Bangladesh",
+    "fs": "40px",
+    "fw": "800",
+    "ff": "Source Serif 4",
+    "color": "rgb(255, 255, 255)",
+    "r": {
+     "x": 160,
+     "y": 258,
+     "w": 672,
+     "h": 96
+    }
+   }
+  ],
+  "h2s": [
+   {
+    "t": "Where would you like to stay?",
+    "fs": "30px",
+    "fw": "800",
+    "r": {
+     "x": 112,
+     "y": 562,
+     "w": 768,
+     "h": 41
+    }
+   },
+   {
+    "t": "A practical booking checklist",
+    "fs": "30px",
+    "fw": "800",
+    "r": {
+     "x": 112,
+     "y": 3557,
+     "w": 896,
+     "h": 41
+    }
+   },
+   {
+    "t": "A little help before you book",
+    "fs": "30px",
+    "fw": "800",
+    "r": {
+     "x": 112,
+     "y": 3791,
+     "w": 896,
+     "h": 41
+    }
+   },
+   {
+    "t": "Plan the rest of your trip",
+    "fs": "20px",
+    "fw": "800",
+    "r": {
+     "x": 112,
+     "y": 4180,
+     "w": 1216,
+     "h": 27
+    }
+   }
+  ],
+  "heroBlockH": null,
+  "heroImg": null,
+  "foldText": "STAY A LITTLE SMARTER | Hotel Area Guides for Trips from Bangladesh | A good stay starts with the right location. Compare neighborhoods, find a base that suits your trip and know what to check before booking. | THE STAY DIRECTORY | Where would you like to stay? | E",
+  "secs": [
+   {
+    "cls": "space-y-7",
+    "h": 2923,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "max-w-4xl space-y-4 border-t border-slate-200",
+    "h": 171,
+    "pt": "36px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "max-w-4xl space-y-5 border-t border-slate-200",
+    "h": 329,
+    "pt": "36px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "mt-16 pt-12 border-t border-slate-200/80 spac",
+    "h": 738,
+    "pt": "48px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "gaps": [
+   372,
+   2987,
+   234,
+   393,
+   159
+  ],
+  "tabRows": {},
+  "cta": [
+   {
+    "t": "NEPAL Where to stay in Kathmandu C",
+    "tag": "A",
+    "h": 533,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": true
+   },
+   {
+    "t": "THAILAND Where to stay in Bangkok ",
+    "tag": "A",
+    "h": 533,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": true
+   },
+   {
+    "t": "MALAYSIA Where to stay in Kuala Lu",
+    "tag": "A",
+    "h": 533,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": true
+   },
+   {
+    "t": "UAE Where to stay in Dubai Plan yo",
+    "tag": "A",
+    "h": 556,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "SINGAPORE Where to stay in Singapo",
+    "tag": "A",
+    "h": 556,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "MALDIVES Where to stay in Malé & M",
+    "tag": "A",
+    "h": 556,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "JAPAN Where to stay in Tokyo For T",
+    "tag": "A",
+    "h": 533,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "JAPAN Where to stay in Osaka For O",
+    "tag": "A",
+    "h": 533,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "JAPAN Where to stay in Kyoto For K",
+    "tag": "A",
+    "h": 533,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "CHINA Where to stay in Shanghai Fo",
+    "tag": "A",
+    "h": 533,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "CHINA Where to stay in Beijing For",
+    "tag": "A",
+    "h": 533,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "CHINA Where to stay in Shenzhen Fo",
+    "tag": "A",
+    "h": 533,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "CHINA Where to stay in Zhuhai For ",
+    "tag": "A",
+    "h": 510,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "View All Blogs",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   }
+  ],
+  "inlineLinks": [],
+  "imgInfo": {
+   "n": 18,
+   "lazy": 17,
+   "big": 14,
+   "sample": [
+    {
+     "alt": "AI-generated illustration of a calm hotel roo",
+     "w": 1216,
+     "h": 308,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "Illustration inspired by Kathmandu's Boudhana",
+     "w": 389,
+     "h": 219,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "Wat Arun beside the Chao Phraya River at suns",
+     "w": 389,
+     "h": 219,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The illuminated Petronas Twin Towers over Kua",
+     "w": 389,
+     "h": 219,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The Burj Khalifa and Downtown Dubai reflected",
+     "w": 389,
+     "h": 219,
+     "fit": "cover",
+     "br": "0px"
+    }
+   ]
+  },
+  "linkCount": 17,
+  "mainTextLen": 7674
+ },
+ "tools:d": {
+  "title": "Travel Tools: Trip Cost Estimator, Currency & Checklists | URAL",
+  "vw": 1440,
+  "docW": 1440,
+  "docH": 7812,
+  "overflowX": false,
+  "bgBody": "rgb(245, 241, 232)",
+  "header": {
+   "h": 114,
+   "pos": "sticky",
+   "bg": "rgb(11, 20, 38)"
+  },
+  "h1": [
+   {
+    "t": "Travel Tools",
+    "fs": "40px",
+    "fw": "800",
+    "ff": "Source Serif 4",
+    "color": "oklch(0.208 0.042 265.755)",
+    "r": {
+     "x": 112,
+     "y": 162,
+     "w": 1216,
+     "h": 48
+    }
+   }
+  ],
+  "h2s": [
+   {
+    "t": "URAL Travel Tools",
+    "fs": "18px",
+    "fw": "800",
+    "r": {
+     "x": 136,
+     "y": 340,
+     "w": 186,
+     "h": 24
+    }
+   },
+   {
+    "t": "Trip Cost Estimator",
+    "fs": "20px",
+    "fw": "700",
+    "r": {
+     "x": 144,
+     "y": 528,
+     "w": 1152,
+     "h": 28
+    }
+   },
+   {
+    "t": "Book Your Trip",
+    "fs": "20px",
+    "fw": "800",
+    "r": {
+     "x": 136,
+     "y": 2130,
+     "w": 1168,
+     "h": 27
+    }
+   },
+   {
+    "t": "Essential Travel Insights",
+    "fs": "20px",
+    "fw": "800",
+    "r": {
+     "x": 176,
+     "y": 4790,
+     "w": 234,
+     "h": 27
+    }
+   }
+  ],
+  "heroBlockH": null,
+  "heroImg": null,
+  "foldText": "Travel Tools | Quote-based trip estimates, dated currency conversion, airport codes and a packing checklist. | URAL Travel Tools | Airport Codes (IATA) | Trip Cost Estimator | Currency Converter | Packing Checklist | Flight Disruption Check (AirHelp) | UK/EU Delay Compensat",
+  "secs": [
+   {
+    "cls": "scroll-mt-40 space-y-6",
+    "h": 1506,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "w-full rounded-xl border border-slate-200/80 ",
+    "h": 182,
+    "pt": "20px",
+    "pb": "20px",
+    "bg": "oklab(0.984 -0.00113071 -0.00277876 / 0.8)"
+   },
+   {
+    "cls": "w-full space-y-3.5 overflow-hidden rounded-xl",
+    "h": 406,
+    "pt": "20px",
+    "pb": "20px",
+    "bg": "oklab(0.984 -0.00113071 -0.00277876 / 0.8)"
+   },
+   {
+    "cls": "mt-16 pt-12 border-t border-slate-200/80 spac",
+    "h": 738,
+    "pt": "48px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "gaps": [
+   162,
+   1782,
+   2659,
+   899
+  ],
+  "tabRows": {},
+  "cta": [
+   {
+    "t": "Trip Cost Estimator",
+    "tag": "BUTTON",
+    "h": 44,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(246, 183, 60)",
+    "color": "rgb(11, 20, 38)",
+    "br": "10px",
+    "fold": true
+   },
+   {
+    "t": "Calculate trip cost",
+    "tag": "BUTTON",
+    "h": 44,
+    "fs": "14px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Open flight search",
+    "tag": "A",
+    "h": 44,
+    "fs": "14px",
+    "fw": "700",
+    "bg": "rgb(15, 74, 63)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Browse Klook hotel collection",
+    "tag": "A",
+    "h": 44,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(246, 183, 60)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Explore Tours & Passes",
+    "tag": "A",
+    "h": 44,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(246, 183, 60)",
+    "color": "rgb(11, 20, 38)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Browse Airalo plans",
+    "tag": "A",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "oklch(0.208 0.042 265.755)",
+    "color": "rgb(255, 255, 255)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Browse Yesim plans",
+    "tag": "A",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(246, 183, 60)",
+    "color": "rgb(11, 20, 38)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "See Yesim offer",
+    "tag": "A",
+    "h": 44,
+    "fs": "14px",
+    "fw": "700",
+    "bg": "rgb(246, 183, 60)",
+    "color": "rgb(11, 20, 38)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "View All Blogs",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   }
+  ],
+  "inlineLinks": [
+   {
+    "t": "Look up an airport code",
+    "deco": "underline",
+    "color": "oklch(0.446 0.043 257.281)",
+    "fw": "400",
+    "underlineOffset": "3px",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "imgInfo": {
+   "n": 5,
+   "lazy": 4,
+   "big": 0,
+   "sample": [
+    {
+     "alt": "",
+     "w": 20,
+     "h": 20,
+     "fit": "contain",
+     "br": "0px"
+    },
+    {
+     "alt": "Pilgrims circle the Kaaba beneath Makkah Cloc",
+     "w": 289,
+     "h": 181,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "A passport, boarding passes, and payment card",
+     "w": 289,
+     "h": 181,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The Petronas Twin Towers rise over Kuala Lump",
+     "w": 289,
+     "h": 181,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "A passenger jet flies above a sea of clouds i",
+     "w": 289,
+     "h": 181,
+     "fit": "cover",
+     "br": "0px"
+    }
+   ]
+  },
+  "linkCount": 9,
+  "mainTextLen": 7387
+ },
+ "costs:d": {
+  "title": "Trip Budget Guides: Six Destinations & Quote Planning | URAL",
+  "vw": 1440,
+  "docW": 1440,
+  "docH": 8166,
+  "overflowX": false,
+  "bgBody": "rgb(245, 241, 232)",
+  "header": {
+   "h": 114,
+   "pos": "sticky",
+   "bg": "rgb(11, 20, 38)"
+  },
+  "h1": [
+   {
+    "t": "Nepal Trip Budget Planning",
+    "fs": "40px",
+    "fw": "800",
+    "ff": "Source Serif 4",
+    "color": "oklch(0.208 0.042 265.755)",
+    "r": {
+     "x": 440,
+     "y": 162,
+     "w": 888,
+     "h": 48
+    }
+   }
+  ],
+  "h2s": [
+   {
+    "t": "What to quote and how to count it",
+    "fs": "24px",
+    "fw": "800",
+    "r": {
+     "x": 440,
+     "y": 454,
+     "w": 888,
+     "h": 32
+    }
+   },
+   {
+    "t": "When comparing travel dates",
+    "fs": "24px",
+    "fw": "800",
+    "r": {
+     "x": 440,
+     "y": 1361,
+     "w": 659,
+     "h": 32
+    }
+   },
+   {
+    "t": "Quote comparison tips",
+    "fs": "24px",
+    "fw": "800",
+    "r": {
+     "x": 440,
+     "y": 1491,
+     "w": 659,
+     "h": 32
+    }
+   },
+   {
+    "t": "Plan the rest of this trip",
+    "fs": "20px",
+    "fw": "800",
+    "r": {
+     "x": 440,
+     "y": 1710,
+     "w": 888,
+     "h": 27
+    }
+   }
+  ],
+  "heroBlockH": null,
+  "heroImg": null,
+  "foldText": "All budget guides | Nepal | Thailand | Malaysia | Dubai, UAE | Singapore | Maldives | Nepal Trip Budget Planning | QUICK ANSWER | Build your Nepal budget from return-flight quotes, each hotel stay, Kathmandu–Pokhara transport and the places you plan to visit. Keep room-nights",
+  "secs": [
+   {
+    "cls": "scroll-mt-24 space-y-4",
+    "h": 867,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "scroll-mt-24 max-w-prose space-y-3",
+    "h": 90,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "scroll-mt-24 max-w-prose space-y-3",
+    "h": 159,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "scroll-mt-24 space-y-4 border-y border-slate-",
+    "h": 142,
+    "pt": "20px",
+    "pb": "20px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "scroll-mt-40 space-y-6",
+    "h": 1545,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "space-y-4 border-t border-slate-200 pt-6",
+    "h": 182,
+    "pt": "24px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "scroll-mt-24 space-y-4",
+    "h": 254,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "scroll-mt-24 space-y-3 border-t border-slate-",
+    "h": 182,
+    "pt": "24px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "space-y-4 border-t border-slate-200 pt-6",
+    "h": 1767,
+    "pt": "24px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "ural-panel bg-white border border-border-subt",
+    "h": 781,
+    "pt": "28px",
+    "pb": "28px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "w-full space-y-4 rounded-xl border border-sla",
+    "h": 449,
+    "pt": "20px",
+    "pb": "20px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "mt-16 pt-12 border-t border-slate-200/80 spac",
+    "h": 738,
+    "pt": "48px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "gaps": [
+   5856
+  ],
+  "tabRows": {
+   "flex items-center gap-1 p-1 bg-slate-100 rounded-xl overflow": {
+    "n": 4,
+    "wrap": "nowrap",
+    "overflowX": "auto",
+    "scrollW": 520,
+    "clientW": 520,
+    "clipped": false,
+    "rowH": 40,
+    "distinctTops": 1,
+    "maxLines": 2,
+    "sample": [
+     {
+      "t": "Airport Pickups",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgb(11, 20, 38)"
+     },
+     {
+      "t": "Tours & Passes",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "t": "Travel eSIM",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "t": "Car Rental",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+     }
+    ]
+   }
+  },
+  "cta": [
+   {
+    "t": "Nepal",
+    "tag": "A",
+    "h": 44,
+    "fs": "14px",
+    "fw": "600",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": true
+   },
+   {
+    "t": "Thailand",
+    "tag": "A",
+    "h": 44,
+    "fs": "14px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "20px",
+    "fold": true
+   },
+   {
+    "t": "Malaysia",
+    "tag": "A",
+    "h": 44,
+    "fs": "14px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "20px",
+    "fold": true
+   },
+   {
+    "t": "Dubai, UAE",
+    "tag": "A",
+    "h": 44,
+    "fs": "14px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "20px",
+    "fold": true
+   },
+   {
+    "t": "Singapore",
+    "tag": "A",
+    "h": 44,
+    "fs": "14px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "20px",
+    "fold": true
+   },
+   {
+    "t": "Maldives",
+    "tag": "A",
+    "h": 44,
+    "fs": "14px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "20px",
+    "fold": true
+   },
+   {
+    "t": "Calculate trip cost",
+    "tag": "BUTTON",
+    "h": 44,
+    "fs": "14px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Open flight search",
+    "tag": "A",
+    "h": 44,
+    "fs": "14px",
+    "fw": "700",
+    "bg": "rgb(15, 74, 63)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Airport Pickups",
+    "tag": "BUTTON",
+    "h": 32,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Welcome Pickups",
+    "tag": "BUTTON",
+    "h": 28,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(11, 20, 38)",
+    "br": "10px",
+    "fold": false
+   },
+   {
+    "t": "Show official partner widget",
+    "tag": "BUTTON",
+    "h": 40,
+    "fs": "11px",
+    "fw": "600",
+    "bg": "oklch(0.968 0.007 247.896)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "10px",
+    "fold": false
+   },
+   {
+    "t": "Search Welcome Pickups",
+    "tag": "A",
+    "h": 44,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(246, 183, 60)",
+    "color": "rgb(11, 20, 38)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Ask URAL about transfer options",
+    "tag": "A",
+    "h": 44,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "View All Blogs",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   }
+  ],
+  "inlineLinks": [
+   {
+    "t": "Rates By Exchange Rate API",
+    "deco": "underline",
+    "color": "oklch(0.446 0.043 257.281)",
+    "fw": "400",
+    "underlineOffset": "3px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "t": "card endorsement steps",
+    "deco": "underline",
+    "color": "rgb(15, 74, 63)",
+    "fw": "600",
+    "underlineOffset": "3px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "t": "Look up an airport code",
+    "deco": "underline",
+    "color": "oklch(0.446 0.043 257.281)",
+    "fw": "400",
+    "underlineOffset": "3px",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "imgInfo": {
+   "n": 4,
+   "lazy": 4,
+   "big": 0,
+   "sample": [
+    {
+     "alt": "Pilgrims circle the Kaaba beneath Makkah Cloc",
+     "w": 289,
+     "h": 181,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "A passport, boarding passes, and payment card",
+     "w": 289,
+     "h": 181,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The Petronas Twin Towers rise over Kuala Lump",
+     "w": 289,
+     "h": 181,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "A passenger jet flies above a sea of clouds i",
+     "w": 289,
+     "h": 181,
+     "fit": "cover",
+     "br": "0px"
+    }
+   ]
+  },
+  "linkCount": 30,
+  "mainTextLen": 9073
+ },
+ "contact:d": {
+  "title": "Contact URAL — Travel Information Desk in Dhaka | URAL",
+  "vw": 1440,
+  "docW": 1440,
+  "docH": 4457,
+  "overflowX": false,
+  "bgBody": "rgb(245, 241, 232)",
+  "header": {
+   "h": 114,
+   "pos": "sticky",
+   "bg": "rgb(11, 20, 38)"
+  },
+  "h1": [
+   {
+    "t": "Contact URAL — Travel Information Desk (+8801784385335)",
+    "fs": "40px",
+    "fw": "800",
+    "ff": "Source Serif 4",
+    "color": "rgb(255, 255, 255)",
+    "r": {
+     "x": 160,
+     "y": 254,
+     "w": 672,
+     "h": 144
+    }
+   }
+  ],
+  "h2s": [
+   {
+    "t": "Send an Interactive Travel Inquiry",
+    "fs": "20px",
+    "fw": "800",
+    "r": {
+     "x": 144,
+     "y": 596,
+     "w": 659,
+     "h": 27
+    }
+   },
+   {
+    "t": "Why Contact URAL Directly?",
+    "fs": "18px",
+    "fw": "800",
+    "r": {
+     "x": 859,
+     "y": 652,
+     "w": 413,
+     "h": 24
+    }
+   },
+   {
+    "t": "Start Direct Chat",
+    "fs": "18px",
+    "fw": "800",
+    "r": {
+     "x": 204,
+     "y": 1211,
+     "w": 480,
+     "h": 24
+    }
+   },
+   {
+    "t": "Direct Mobile Support",
+    "fs": "18px",
+    "fw": "800",
+    "r": {
+     "x": 824,
+     "y": 1211,
+     "w": 480,
+     "h": 24
+    }
+   }
+  ],
+  "heroBlockH": null,
+  "heroImg": null,
+  "foldText": "DIRECT ASSISTANCE HOTLINE | Contact URAL — Travel Information Desk (+8801784385335) | Questions about routes, visa requirements or trip planning? Call, message on WhatsApp, or use the form below. We explain your options and link the official source or the provide",
+  "secs": [
+   {
+    "cls": "mt-16 pt-12 border-t border-slate-200/80 spac",
+    "h": 738,
+    "pt": "48px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "gaps": [
+   402,
+   599,
+   225,
+   922
+  ],
+  "tabRows": {},
+  "cta": [
+   {
+    "t": "SUBMIT TRAVEL INQUIRY →",
+    "tag": "BUTTON",
+    "h": 44,
+    "fs": "12px",
+    "fw": "900",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(246, 183, 60)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Facebook",
+    "tag": "A",
+    "h": 31,
+    "fs": "11px",
+    "fw": "600",
+    "bg": "oklch(0.984 0.003 247.858)",
+    "color": "rgb(11, 20, 38)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Instagram",
+    "tag": "A",
+    "h": 31,
+    "fs": "11px",
+    "fw": "600",
+    "bg": "oklch(0.984 0.003 247.858)",
+    "color": "rgb(11, 20, 38)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "LinkedIn",
+    "tag": "A",
+    "h": 31,
+    "fs": "11px",
+    "fw": "600",
+    "bg": "oklch(0.984 0.003 247.858)",
+    "color": "rgb(11, 20, 38)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "TikTok",
+    "tag": "A",
+    "h": 31,
+    "fs": "11px",
+    "fw": "600",
+    "bg": "oklch(0.984 0.003 247.858)",
+    "color": "rgb(11, 20, 38)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Chat on WhatsApp (+8801784385335)",
+    "tag": "A",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(15, 74, 63)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Call Directly (+8801784385335)",
+    "tag": "A",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "View All Blogs",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   }
+  ],
+  "inlineLinks": [],
+  "imgInfo": {
+   "n": 5,
+   "lazy": 4,
+   "big": 1,
+   "sample": [
+    {
+     "alt": "A URAL support agent wearing a headset at her",
+     "w": 1216,
+     "h": 362,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "Pilgrims circle the Kaaba beneath Makkah Cloc",
+     "w": 289,
+     "h": 181,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "A passport, boarding passes, and payment card",
+     "w": 289,
+     "h": 181,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The Petronas Twin Towers rise over Kuala Lump",
+     "w": 289,
+     "h": 181,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "A passenger jet flies above a sea of clouds i",
+     "w": 289,
+     "h": 181,
+     "fit": "cover",
+     "br": "0px"
+    }
+   ]
+  },
+  "linkCount": 8,
+  "mainTextLen": 5150
+ },
+ "home:m": {
+  "title": "Travel Intelligence: Global Flights, Hotels & eVisas | URAL",
+  "vw": 390,
+  "docW": 390,
+  "docH": 24348,
+  "overflowX": false,
+  "bgBody": "rgb(245, 241, 232)",
+  "header": {
+   "h": 116,
+   "pos": "sticky",
+   "bg": "rgb(11, 20, 38)"
+  },
+  "h1": [
+   {
+    "t": "Plan Your Trip From Anywhere",
+    "fs": "40px",
+    "fw": "800",
+    "ff": "Source Serif 4",
+    "color": "rgb(255, 255, 255)",
+    "r": {
+     "x": 40,
+     "y": 379,
+     "w": 309,
+     "h": 96
+    }
+   }
+  ],
+  "h2s": [
+   {
+    "t": "Search Flights",
+    "fs": "24px",
+    "fw": "800",
+    "r": {
+     "x": 16,
+     "y": 1507,
+     "w": 358,
+     "h": 32
+    }
+   },
+   {
+    "t": "Apply for your visa with eVisas",
+    "fs": "28px",
+    "fw": "800",
+    "r": {
+     "x": 37,
+     "y": 3500,
+     "w": 316,
+     "h": 66
+    }
+   },
+   {
+    "t": "Where Are You Flying Next?",
+    "fs": "24px",
+    "fw": "800",
+    "r": {
+     "x": 16,
+     "y": 4525,
+     "w": 358,
+     "h": 32
+    }
+   },
+   {
+    "t": "Before you book: visa, costs and flights",
+    "fs": "24px",
+    "fw": "800",
+    "r": {
+     "x": 16,
+     "y": 9936,
+     "w": 358,
+     "h": 65
+    }
+   }
+  ],
+  "heroBlockH": null,
+  "heroImg": null,
+  "foldText": "FLIGHT SEARCH | Search Flights | Choose your route, dates and preferred currency to compare flight options. | Initializing Travelpayouts live fares... | Looking for the lowest fare? | Tracking flight prices from Dhaka? Get instant WhatsApp alerts when airlines launch ",
+  "secs": [
+   {
+    "cls": "scroll-mt-24 space-y-5 sm:space-y-6",
+    "h": 1984,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "home-evisa",
+    "h": 973,
+    "pt": "20px",
+    "pb": "20px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "rounded-3xl border border-slate-200/90 bg-whi",
+    "h": 443,
+    "pt": "16px",
+    "pb": "16px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "ural-section w-full py-6 sm:py-8",
+    "h": 1170,
+    "pt": "24px",
+    "pb": "24px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "ural-panel bg-white border border-border-subt",
+    "h": 1448,
+    "pt": "20px",
+    "pb": "20px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "w-full space-y-4 rounded-xl border border-sla",
+    "h": 903,
+    "pt": "16px",
+    "pb": "16px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "mt-16 pt-12 border-t border-slate-200/80 spac",
+    "h": 2365,
+    "pt": "48px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "mt-10 space-y-4",
+    "h": 1422,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "gaps": [
+   3028,
+   4894,
+   491,
+   1218,
+   1302,
+   1496,
+   867,
+   2365,
+   670,
+   2405
+  ],
+  "tabRows": {
+   "flex items-center gap-1 p-1 bg-slate-100 rounded-xl overflow": {
+    "n": 4,
+    "wrap": "nowrap",
+    "overflowX": "auto",
+    "scrollW": 520,
+    "clientW": 318,
+    "clipped": true,
+    "rowH": 40,
+    "distinctTops": 1,
+    "maxLines": 2,
+    "sample": [
+     {
+      "t": "Airport Pickups",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgb(11, 20, 38)"
+     },
+     {
+      "t": "Tours & Passes",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "t": "Travel eSIM",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "t": "Car Rental",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+     }
+    ]
+   }
+  },
+  "cta": [
+   {
+    "t": "Set WhatsApp Fare Alert",
+    "tag": "BUTTON",
+    "h": 44,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Cookie preferences",
+    "tag": "BUTTON",
+    "h": 44,
+    "fs": "14px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(11, 20, 38)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Open the checker on eVisas (opens ",
+    "tag": "A",
+    "h": 44,
+    "fs": "14px",
+    "fw": "700",
+    "bg": "rgb(246, 183, 60)",
+    "color": "rgb(11, 20, 38)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Explore All Destination Guides",
+    "tag": "A",
+    "h": 56,
+    "fs": "15px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "3.35544e+07px",
+    "fold": false
+   },
+   {
+    "t": "Open Full Airport Directory & Tool",
+    "tag": "A",
+    "h": 44,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "oklch(0.984 0.003 247.858)",
+    "color": "rgb(11, 20, 38)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Visa & entry rules Check the visa ",
+    "tag": "A",
+    "h": 234,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Application help Get help with the",
+    "tag": "A",
+    "h": 257,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Trip budget Build your trip budget",
+    "tag": "A",
+    "h": 186,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Flights Compare flights from your ",
+    "tag": "A",
+    "h": 234,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Airport Pickups",
+    "tag": "BUTTON",
+    "h": 32,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Welcome Pickups",
+    "tag": "BUTTON",
+    "h": 28,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(11, 20, 38)",
+    "br": "10px",
+    "fold": false
+   },
+   {
+    "t": "Show official partner widget",
+    "tag": "BUTTON",
+    "h": 40,
+    "fs": "11px",
+    "fw": "600",
+    "bg": "oklch(0.968 0.007 247.896)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "10px",
+    "fold": false
+   },
+   {
+    "t": "Search Welcome Pickups",
+    "tag": "A",
+    "h": 44,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(246, 183, 60)",
+    "color": "rgb(11, 20, 38)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Ask URAL about transfer options",
+    "tag": "A",
+    "h": 44,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Open Currency Converter",
+    "tag": "A",
+    "h": 44,
+    "fs": "14px",
+    "fw": "600",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Open Trip Cost Estimator",
+    "tag": "A",
+    "h": 44,
+    "fs": "14px",
+    "fw": "600",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "4.6 Excellent · 238 reviews",
+    "tag": "A",
+    "h": 68,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.05)",
+    "color": "rgb(255, 255, 255)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "\"Though initially skeptical, I too",
+    "tag": "A",
+    "h": 396,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.04)",
+    "color": "rgb(255, 255, 255)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "Very happy blogger! As an emerging",
+    "tag": "A",
+    "h": 215,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "Top Quality, Actual Payouts — High",
+    "tag": "A",
+    "h": 214,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "The Best Affiliate Program for Tra",
+    "tag": "A",
+    "h": 215,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "An Affiliate Platform for Content ",
+    "tag": "A",
+    "h": 215,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "The Best Affiliate Platform You ca",
+    "tag": "A",
+    "h": 215,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "Great Platform and Supportive Cust",
+    "tag": "A",
+    "h": 214,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "Read All 238 Reviews on Trustpilot",
+    "tag": "A",
+    "h": 40,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   }
+  ],
+  "inlineLinks": [],
+  "imgInfo": {
+   "n": 19,
+   "lazy": 19,
+   "big": 14,
+   "sample": [
+    {
+     "alt": "Check visa options with eVisas — paid applica",
+     "w": 250,
+     "h": 250,
+     "fit": "fill",
+     "br": "6px"
+    },
+    {
+     "alt": "Boudhanath Stupa in Kathmandu at sunset.",
+     "w": 358,
+     "h": 448,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "Wat Arun on Bangkok’s Chao Phraya River at su",
+     "w": 358,
+     "h": 448,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "Petronas Twin Towers in the Kuala Lumpur skyl",
+     "w": 358,
+     "h": 448,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "Gardens by the Bay Supertrees against Singapo",
+     "w": 358,
+     "h": 448,
+     "fit": "cover",
+     "br": "0px"
+    }
+   ]
+  },
+  "linkCount": 27,
+  "mainTextLen": 12831
+ },
+ "destinations:m": {
+  "title": "Destination Guides from Bangladesh | URAL",
+  "vw": 390,
+  "docW": 390,
+  "docH": 11418,
+  "overflowX": false,
+  "bgBody": "rgb(245, 241, 232)",
+  "header": {
+   "h": 116,
+   "pos": "sticky",
+   "bg": "rgb(11, 20, 38)"
+  },
+  "h1": [
+   {
+    "t": "Destination Guides from Bangladesh",
+    "fs": "40px",
+    "fw": "800",
+    "ff": "Source Serif 4",
+    "color": "oklch(0.208 0.042 265.755)",
+    "r": {
+     "x": 16,
+     "y": 184,
+     "w": 358,
+     "h": 144
+    }
+   }
+  ],
+  "h2s": [
+   {
+    "t": "Nepal Destination Guide from Bangladesh: Kathmandu & Pokhara",
+    "fs": "20px",
+    "fw": "700",
+    "r": {
+     "x": 32,
+     "y": 664,
+     "w": 326,
+     "h": 84
+    }
+   },
+   {
+    "t": "Bangkok Destination Guide from Bangladesh: Four-Day Plan",
+    "fs": "20px",
+    "fw": "700",
+    "r": {
+     "x": 32,
+     "y": 1109,
+     "w": 326,
+     "h": 56
+    }
+   },
+   {
+    "t": "Kuala Lumpur Decoded: Skyscrapers, Green Parks, and Street Feasts",
+    "fs": "20px",
+    "fw": "700",
+    "r": {
+     "x": 32,
+     "y": 1526,
+     "w": 326,
+     "h": 84
+    }
+   },
+   {
+    "t": "Dubai Destination Guide from Bangladesh: A Flexible Four-Day Plan",
+    "fs": "20px",
+    "fw": "700",
+    "r": {
+     "x": 32,
+     "y": 1970,
+     "w": 326,
+     "h": 84
+    }
+   }
+  ],
+  "heroBlockH": null,
+  "heroImg": null,
+  "foldText": "PLAN A TRIP FROM BANGLADESH | Destination Guides from Bangladesh | Browse our existing destination guides for itinerary outlines, local transport context and practical next steps. Each guide is a starting point to adapt to your dates and needs. | Nepal | Nepal Dest",
+  "secs": [
+   {
+    "cls": "",
+    "h": 5652,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "mt-16 pt-12 border-t border-slate-200/80 spac",
+    "h": 2356,
+    "pt": "48px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "gaps": [
+   291,
+   5680,
+   216
+  ],
+  "tabRows": {},
+  "cta": [
+   {
+    "t": "Nepal Nepal Destination Guide from",
+    "tag": "A",
+    "h": 429,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": true
+   },
+   {
+    "t": "Thailand Bangkok Destination Guide",
+    "tag": "A",
+    "h": 401,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "Malaysia Kuala Lumpur Decoded: Sky",
+    "tag": "A",
+    "h": 429,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "UAE Dubai Destination Guide from B",
+    "tag": "A",
+    "h": 429,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "Singapore Singapore Destination Gu",
+    "tag": "A",
+    "h": 429,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "Maldives Maldives Destination Guid",
+    "tag": "A",
+    "h": 429,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "London, United Kingdom London Dest",
+    "tag": "A",
+    "h": 429,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "Rome, Milan & Venice, Italy Italy ",
+    "tag": "A",
+    "h": 401,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "Paris, France Paris Itinerary from",
+    "tag": "A",
+    "h": 429,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "New York City, USA New York City I",
+    "tag": "A",
+    "h": 429,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "Pakistan Azad Kashmir Destination ",
+    "tag": "A",
+    "h": 429,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "Japan Japan Destination Guide from",
+    "tag": "A",
+    "h": 401,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "China China Destination Guide from",
+    "tag": "A",
+    "h": 401,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "View All Blogs",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   }
+  ],
+  "inlineLinks": [],
+  "imgInfo": {
+   "n": 17,
+   "lazy": 16,
+   "big": 17,
+   "sample": [
+    {
+     "alt": "The Annapurna Himalayan range above Phewa Lak",
+     "w": 358,
+     "h": 201,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "Wat Arun beside the Chao Phraya River at suns",
+     "w": 358,
+     "h": 201,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The illuminated Petronas Twin Towers over Kua",
+     "w": 358,
+     "h": 201,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The Burj Khalifa and Downtown Dubai reflected",
+     "w": 358,
+     "h": 201,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "Marina Bay Sands and Singapore's waterfront s",
+     "w": 358,
+     "h": 201,
+     "fit": "cover",
+     "br": "0px"
+    }
+   ]
+  },
+  "linkCount": 17,
+  "mainTextLen": 8049
+ },
+ "visa:m": {
+  "title": "Visa Guides for Bangladeshi Citizens | URAL",
+  "vw": 390,
+  "docW": 390,
+  "docH": 10741,
+  "overflowX": false,
+  "bgBody": "rgb(245, 241, 232)",
+  "header": {
+   "h": 116,
+   "pos": "sticky",
+   "bg": "rgb(11, 20, 38)"
+  },
+  "h1": [
+   {
+    "t": "Visa Guides & Travel Document Checklists",
+    "fs": "40px",
+    "fw": "800",
+    "ff": "Source Serif 4",
+    "color": "rgb(255, 255, 255)",
+    "r": {
+     "x": 40,
+     "y": 228,
+     "w": 310,
+     "h": 192
+    }
+   }
+  ],
+  "h2s": [
+   {
+    "t": "Where are you travelling?",
+    "fs": "24px",
+    "fw": "800",
+    "r": {
+     "x": 16,
+     "y": 627,
+     "w": 358,
+     "h": 32
+    }
+   },
+   {
+    "t": "Before you apply",
+    "fs": "24px",
+    "fw": "800",
+    "r": {
+     "x": 16,
+     "y": 4728,
+     "w": 358,
+     "h": 32
+    }
+   },
+   {
+    "t": "Visa questions before you go",
+    "fs": "24px",
+    "fw": "800",
+    "r": {
+     "x": 16,
+     "y": 5064,
+     "w": 358,
+     "h": 32
+    }
+   },
+   {
+    "t": "Plan the rest of your trip",
+    "fs": "20px",
+    "fw": "800",
+    "r": {
+     "x": 16,
+     "y": 5507,
+     "w": 358,
+     "h": 27
+    }
+   }
+  ],
+  "heroBlockH": null,
+  "heroImg": null,
+  "foldText": "FOR BANGLADESHI PASSPORT HOLDERS | Visa Guides & Travel Document Checklists | Understand entry routes, documents and application steps for your destination. Rules can change, so check current official instructions before applying. | THE VISA DIRECTORY | Where are ",
+  "secs": [
+   {
+    "cls": "space-y-7",
+    "h": 3692,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "max-w-4xl space-y-4 border-t border-slate-200",
+    "h": 289,
+    "pt": "36px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "max-w-4xl space-y-5 border-t border-slate-200",
+    "h": 398,
+    "pt": "36px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "mt-16 pt-12 border-t border-slate-200/80 spac",
+    "h": 2356,
+    "pt": "48px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "gaps": [
+   443,
+   3740,
+   353,
+   336,
+   447,
+   191
+  ],
+  "tabRows": {},
+  "cta": [
+   {
+    "t": "Nepal visa guide Explore the Nepal",
+    "tag": "A",
+    "h": 480,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": true
+   },
+   {
+    "t": "Thailand visa guide Prepare for Th",
+    "tag": "A",
+    "h": 502,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "Malaysia visa guide Understand the",
+    "tag": "A",
+    "h": 480,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "UAE visa guide Review UAE tourist ",
+    "tag": "A",
+    "h": 480,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "Singapore visa guide Plan for Sing",
+    "tag": "A",
+    "h": 480,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "Maldives visa guide Prepare for Ma",
+    "tag": "A",
+    "h": 502,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "Saudi Arabia visa guide Explore Sa",
+    "tag": "A",
+    "h": 480,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "View All Blogs",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   }
+  ],
+  "inlineLinks": [],
+  "imgInfo": {
+   "n": 13,
+   "lazy": 12,
+   "big": 12,
+   "sample": [
+    {
+     "alt": "AI-generated illustration of travel documents",
+     "w": 358,
+     "h": 395,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The Annapurna Himalayan range above Phewa Lak",
+     "w": 358,
+     "h": 201,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "Wat Arun beside the Chao Phraya River at suns",
+     "w": 358,
+     "h": 201,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The illuminated Petronas Twin Towers over Kua",
+     "w": 358,
+     "h": 201,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The Burj Khalifa and Downtown Dubai reflected",
+     "w": 358,
+     "h": 201,
+     "fit": "cover",
+     "br": "0px"
+    }
+   ]
+  },
+  "linkCount": 13,
+  "mainTextLen": 5796
+ },
+ "experiences:m": {
+  "title": "Attraction & Activity Guides for Bangladesh Travelers | URAL",
+  "vw": 390,
+  "docW": 390,
+  "docH": 22786,
+  "overflowX": false,
+  "bgBody": "rgb(245, 241, 232)",
+  "header": {
+   "h": 116,
+   "pos": "sticky",
+   "bg": "rgb(11, 20, 38)"
+  },
+  "h1": [
+   {
+    "t": "Europe, UK, USA & Asian Attraction Passes — Skip the Line",
+    "fs": "40px",
+    "fw": "800",
+    "ff": "Source Serif 4",
+    "color": "rgb(255, 255, 255)",
+    "r": {
+     "x": 40,
+     "y": 260,
+     "w": 310,
+     "h": 240
+    }
+   }
+  ],
+  "h2s": [
+   {
+    "t": "Calculate Full-Day City Bundle",
+    "fs": "16px",
+    "fw": "800",
+    "r": {
+     "x": 64,
+     "y": 1018,
+     "w": 233,
+     "h": 22
+    }
+   },
+   {
+    "t": "Paris",
+    "fs": "24px",
+    "fw": "800",
+    "r": {
+     "x": 40,
+     "y": 3425,
+     "w": 310,
+     "h": 32
+    }
+   },
+   {
+    "t": "London",
+    "fs": "24px",
+    "fw": "800",
+    "r": {
+     "x": 40,
+     "y": 4875,
+     "w": 310,
+     "h": 32
+    }
+   },
+   {
+    "t": "Rome, Milan & Venice",
+    "fs": "24px",
+    "fw": "800",
+    "r": {
+     "x": 40,
+     "y": 6325,
+     "w": 310,
+     "h": 32
+    }
+   }
+  ],
+  "heroBlockH": null,
+  "heroImg": null,
+  "foldText": "Official Skip-the-Line Partner Hub | · | Tiqets (Europe, UK & USA) | · | Klook (Asia & Middle East) | Europe, UK, USA & Asian Attraction Passes — Skip the Line | Pre-book timed-entry passes for Paris, London, Rome, Milan, Venice, and New York via Tiqets, or compare Klook",
+  "secs": [
+   {
+    "cls": "bg-gradient-to-br from-[#0B192C] via-brand-na",
+    "h": 729,
+    "pt": "24px",
+    "pb": "24px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "bg-white border border-slate-200 rounded-3xl ",
+    "h": 1402,
+    "pt": "24px",
+    "pb": "24px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "bg-white border border-slate-200 rounded-3xl ",
+    "h": 1402,
+    "pt": "24px",
+    "pb": "24px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "bg-white border border-slate-200 rounded-3xl ",
+    "h": 1424,
+    "pt": "24px",
+    "pb": "24px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "bg-white border border-slate-200 rounded-3xl ",
+    "h": 1424,
+    "pt": "24px",
+    "pb": "24px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "bg-white border border-slate-200 rounded-3xl ",
+    "h": 1381,
+    "pt": "24px",
+    "pb": "24px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "bg-white border border-slate-200 rounded-3xl ",
+    "h": 1470,
+    "pt": "24px",
+    "pb": "24px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "bg-white border border-slate-200 rounded-3xl ",
+    "h": 1524,
+    "pt": "24px",
+    "pb": "24px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "mt-16 pt-12 border-t border-slate-200/80 spac",
+    "h": 2356,
+    "pt": "48px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "gaps": [
+   1335,
+   164,
+   283,
+   785,
+   632,
+   10370,
+   494,
+   547,
+   403,
+   795,
+   1747
+  ],
+  "tabRows": {
+   "flex items-center gap-1.5 p-1.5 bg-slate-200/75 rounded-xl o": {
+    "n": 3,
+    "wrap": "nowrap",
+    "overflowX": "auto",
+    "scrollW": 674,
+    "clientW": 358,
+    "clipped": true,
+    "rowH": 44,
+    "distinctTops": 1,
+    "maxLines": 1,
+    "sample": [
+     {
+      "t": "All Global Hubs (7 Cit",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgb(11, 20, 38)"
+     },
+     {
+      "t": "Europe, UK & USA — Tiq",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "t": "Asia & Middle East — K",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+     }
+    ]
+   },
+   "flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0": {
+    "n": 8,
+    "wrap": "nowrap",
+    "overflowX": "auto",
+    "scrollW": 775,
+    "clientW": 358,
+    "clipped": true,
+    "rowH": 32,
+    "distinctTops": 1,
+    "maxLines": 1,
+    "sample": [
+     {
+      "t": "All Cities",
+      "h": 28,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "oklch(0.208 0.042 265.755)"
+     },
+     {
+      "t": "Paris",
+      "h": 28,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "t": "London",
+      "h": 28,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "t": "Rome",
+      "h": 28,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgb(255, 255, 255)"
+     }
+    ]
+   }
+  },
+  "cta": [
+   {
+    "t": "Explore Europe, UK & USA on Tiqets",
+    "tag": "A",
+    "h": 40,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(246, 183, 60)",
+    "color": "rgb(11, 20, 38)",
+    "br": "20px",
+    "fold": true
+   },
+   {
+    "t": "Browse Klook hotel collection",
+    "tag": "A",
+    "h": 40,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "oklch(0.279 0.041 260.031)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": true
+   },
+   {
+    "t": "Klook Tours & Activities",
+    "tag": "A",
+    "h": 40,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "oklch(0.372 0.044 257.287)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": true
+   },
+   {
+    "t": "Go City All-Inclusive & Explorer P",
+    "tag": "A",
+    "h": 40,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "oklab(0.828 0.018348 0.188107 / 0.15)",
+    "color": "rgb(246, 183, 60)",
+    "br": "20px",
+    "fold": true
+   },
+   {
+    "t": "Check Paris Slots on Tiqets",
+    "tag": "A",
+    "h": 40,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(246, 183, 60)",
+    "color": "rgb(11, 20, 38)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "All Global Hubs (7 Cities)",
+    "tag": "A",
+    "h": 32,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "All Cities",
+    "tag": "BUTTON",
+    "h": 28,
+    "fs": "12px",
+    "fw": "500",
+    "bg": "oklch(0.208 0.042 265.755)",
+    "color": "rgb(255, 255, 255)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Paris",
+    "tag": "BUTTON",
+    "h": 28,
+    "fs": "12px",
+    "fw": "500",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "London",
+    "tag": "BUTTON",
+    "h": 28,
+    "fs": "12px",
+    "fw": "500",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Rome",
+    "tag": "BUTTON",
+    "h": 28,
+    "fs": "12px",
+    "fw": "500",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "New York City",
+    "tag": "BUTTON",
+    "h": 28,
+    "fs": "12px",
+    "fw": "500",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Dubai & Abu Dhabi",
+    "tag": "BUTTON",
+    "h": 28,
+    "fs": "12px",
+    "fw": "500",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Bangkok",
+    "tag": "BUTTON",
+    "h": 28,
+    "fs": "12px",
+    "fw": "500",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Singapore & Kuala Lumpur",
+    "tag": "BUTTON",
+    "h": 28,
+    "fs": "12px",
+    "fw": "500",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Browse Attractions Hub →",
+    "tag": "A",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Compare Tours & Tickets on KKday",
+    "tag": "A",
+    "h": 44,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "oklch(0.789 0.154 211.53)",
+    "color": "rgb(11, 25, 44)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Open in Tiqets",
+    "tag": "A",
+    "h": 32,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(246, 183, 60)",
+    "color": "rgb(11, 20, 38)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Cookie preferences",
+    "tag": "BUTTON",
+    "h": 44,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Open Tiqets directly",
+    "tag": "A",
+    "h": 44,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(246, 183, 60)",
+    "color": "rgb(11, 20, 38)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Go City Paris All-Inclusive & Expl",
+    "tag": "A",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "oklch(0.987 0.022 95.277)",
+    "color": "rgb(11, 20, 38)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Browse All Paris Passes on Tiqets",
+    "tag": "A",
+    "h": 36,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Book Instant Pass on Tiqets",
+    "tag": "A",
+    "h": 36,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(11, 20, 38)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Book Instant Pass on Tiqets",
+    "tag": "A",
+    "h": 36,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(11, 20, 38)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Book Instant Pass on Tiqets",
+    "tag": "A",
+    "h": 36,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(11, 20, 38)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Reserve on Tiqets",
+    "tag": "A",
+    "h": 32,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(246, 183, 60)",
+    "color": "rgb(11, 20, 38)",
+    "br": "20px",
+    "fold": false
+   }
+  ],
+  "inlineLinks": [
+   {
+    "t": "reserve a verified Radical Sto",
+    "deco": "underline",
+    "color": "rgb(11, 20, 38)",
+    "fw": "600",
+    "underlineOffset": "3px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "t": "bundle 3 to 10+ top landmarks ",
+    "deco": "underline",
+    "color": "rgb(11, 20, 38)",
+    "fw": "600",
+    "underlineOffset": "3px",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "imgInfo": {
+   "n": 4,
+   "lazy": 4,
+   "big": 4,
+   "sample": [
+    {
+     "alt": "Pilgrims circle the Kaaba beneath Makkah Cloc",
+     "w": 358,
+     "h": 224,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "A passport, boarding passes, and payment card",
+     "w": 358,
+     "h": 224,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The Petronas Twin Towers rise over Kuala Lump",
+     "w": 358,
+     "h": 224,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "A passenger jet flies above a sea of clouds i",
+     "w": 358,
+     "h": 224,
+     "fit": "cover",
+     "br": "0px"
+    }
+   ]
+  },
+  "linkCount": 63,
+  "mainTextLen": 16880
+ },
+ "blog:m": {
+  "title": "URAL Travel Blog: Visa Checklists, Umrah & Trip Budget Guides",
+  "vw": 390,
+  "docW": 390,
+  "docH": 21072,
+  "overflowX": false,
+  "bgBody": "rgb(245, 241, 232)",
+  "header": {
+   "h": 116,
+   "pos": "sticky",
+   "bg": "rgb(11, 20, 38)"
+  },
+  "h1": [
+   {
+    "t": "URAL Travel Blog: Visa Checklists, Umrah & Trip Budget Guides",
+    "fs": "40px",
+    "fw": "800",
+    "ff": "Source Serif 4",
+    "color": "rgb(255, 255, 255)",
+    "r": {
+     "x": 16,
+     "y": 172,
+     "w": 358,
+     "h": 192
+    }
+   }
+  ],
+  "h2s": [
+   {
+    "t": "Halal London City Guide (2026): Prayer, Food, Family-Friendly Hubs & L",
+    "fs": "20px",
+    "fw": "700",
+    "r": {
+     "x": 40,
+     "y": 993,
+     "w": 310,
+     "h": 81
+    }
+   },
+   {
+    "t": "Abu Dhabi or Dubai: which should a first-time visitor to the UAE choos",
+    "fs": "20px",
+    "fw": "700",
+    "r": {
+     "x": 40,
+     "y": 1604,
+     "w": 310,
+     "h": 189
+    }
+   },
+   {
+    "t": "GBP Budget Templates for UK→Bangladesh Trips (2026): Flights, Stay, Gi",
+    "fs": "20px",
+    "fw": "700",
+    "r": {
+     "x": 40,
+     "y": 2461,
+     "w": 310,
+     "h": 108
+    }
+   },
+   {
+    "t": "Can I get a UAE visa as a Bangladeshi passport holder? What passes, wh",
+    "fs": "20px",
+    "fw": "700",
+    "r": {
+     "x": 40,
+     "y": 3146,
+     "w": 310,
+     "h": 162
+    }
+   }
+  ],
+  "heroBlockH": 395,
+  "heroImg": true,
+  "foldText": "URAL Travel Blog: Visa Checklists, Umrah & Trip Budget Guides | Step-by-step editorial playbooks for international travelers—visa checklists, DIY Umrah with the Nusuk app, flight and hotel comparisons, and destination budgets, all researched and dated by URAL e",
+  "secs": [
+   {
+    "cls": "w-screen relative left-1/2 -translate-x-1/2 -",
+    "h": 395,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgb(11, 20, 38)"
+   },
+   {
+    "cls": "ural-panel bg-white border border-border-subt",
+    "h": 1412,
+    "pt": "20px",
+    "pb": "20px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "w-full space-y-4 rounded-xl border border-sla",
+    "h": 883,
+    "pt": "16px",
+    "pb": "16px",
+    "bg": "rgb(255, 255, 255)"
+   }
+  ],
+  "gaps": [
+   443,
+   158,
+   11142
+  ],
+  "tabRows": {
+   "flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 p-1.5": {
+    "n": 9,
+    "wrap": "nowrap",
+    "overflowX": "auto",
+    "scrollW": 1308,
+    "clientW": 358,
+    "clipped": true,
+    "rowH": 42,
+    "distinctTops": 1,
+    "maxLines": 1,
+    "sample": [
+     {
+      "t": "All Guides",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgb(11, 20, 38)"
+     },
+     {
+      "t": "Hajj & Umrah",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "t": "Ziyarah & Stopovers",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "t": "Visa & Immigration",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+     }
+    ]
+   },
+   "flex items-center gap-1 p-1 bg-slate-100 rounded-xl overflow": {
+    "n": 4,
+    "wrap": "nowrap",
+    "overflowX": "auto",
+    "scrollW": 520,
+    "clientW": 318,
+    "clipped": true,
+    "rowH": 40,
+    "distinctTops": 1,
+    "maxLines": 2,
+    "sample": [
+     {
+      "t": "Airport Pickups",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgb(11, 20, 38)"
+     },
+     {
+      "t": "Tours & Passes",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "t": "Travel eSIM",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "t": "Car Rental",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+     }
+    ]
+   }
+  },
+  "cta": [
+   {
+    "t": "All Guides",
+    "tag": "BUTTON",
+    "h": 32,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "16px",
+    "fold": true
+   },
+   {
+    "t": "← Previous",
+    "tag": "BUTTON",
+    "h": 32,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "1",
+    "tag": "BUTTON",
+    "h": 38,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "2",
+    "tag": "BUTTON",
+    "h": 38,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "3",
+    "tag": "BUTTON",
+    "h": 38,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "4",
+    "tag": "BUTTON",
+    "h": 38,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "5",
+    "tag": "BUTTON",
+    "h": 38,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "6",
+    "tag": "BUTTON",
+    "h": 38,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Next →",
+    "tag": "BUTTON",
+    "h": 32,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Airport Pickups",
+    "tag": "BUTTON",
+    "h": 32,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Welcome Pickups",
+    "tag": "BUTTON",
+    "h": 28,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(11, 20, 38)",
+    "br": "10px",
+    "fold": false
+   },
+   {
+    "t": "Show official partner widget",
+    "tag": "BUTTON",
+    "h": 40,
+    "fs": "11px",
+    "fw": "600",
+    "bg": "oklch(0.968 0.007 247.896)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "10px",
+    "fold": false
+   },
+   {
+    "t": "Search Welcome Pickups",
+    "tag": "A",
+    "h": 44,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(246, 183, 60)",
+    "color": "rgb(11, 20, 38)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Ask URAL about transfer options",
+    "tag": "A",
+    "h": 44,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "16px",
+    "fold": false
+   }
+  ],
+  "inlineLinks": [],
+  "imgInfo": {
+   "n": 16,
+   "lazy": 15,
+   "big": 16,
+   "sample": [
+    {
+     "alt": "Travelers in an airport lounge with an airpla",
+     "w": 390,
+     "h": 395,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The London skyline at dusk with Big Ben and t",
+     "w": 358,
+     "h": 224,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The Dubai skyline at twilight, with the Burj ",
+     "w": 358,
+     "h": 224,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "A budget spreadsheet on a laptop showing trav",
+     "w": 358,
+     "h": 224,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The Dubai skyline with the Burj Khalifa under",
+     "w": 358,
+     "h": 224,
+     "fit": "cover",
+     "br": "0px"
+    }
+   ]
+  },
+  "linkCount": 23,
+  "mainTextLen": 13177
+ },
+ "flights:m": {
+  "title": "Flights from Dhaka: Routes, Fares & Airlines | URAL",
+  "vw": 390,
+  "docW": 390,
+  "docH": 11132,
+  "overflowX": false,
+  "bgBody": "rgb(245, 241, 232)",
+  "header": {
+   "h": 116,
+   "pos": "sticky",
+   "bg": "rgb(11, 20, 38)"
+  },
+  "h1": [
+   {
+    "t": "International Flights from Dhaka: Routes, Fares & Airlines",
+    "fs": "40px",
+    "fw": "800",
+    "ff": "Source Serif 4",
+    "color": "rgb(255, 255, 255)",
+    "r": {
+     "x": 40,
+     "y": 434,
+     "w": 310,
+     "h": 192
+    }
+   }
+  ],
+  "h2s": [
+   {
+    "t": "Flight route guides",
+    "fs": "18px",
+    "fw": "800",
+    "r": {
+     "x": 16,
+     "y": 2812,
+     "w": 358,
+     "h": 24
+    }
+   },
+   {
+    "t": "Possible nonstop routes from Dhaka (DAC)",
+    "fs": "18px",
+    "fw": "800",
+    "r": {
+     "x": 16,
+     "y": 4102,
+     "w": 358,
+     "h": 49
+    }
+   },
+   {
+    "t": "How to compare international flights from Bangladesh",
+    "fs": "18px",
+    "fw": "800",
+    "r": {
+     "x": 16,
+     "y": 4758,
+     "w": 358,
+     "h": 49
+    }
+   },
+   {
+    "t": "Continue planning your trip",
+    "fs": "18px",
+    "fw": "800",
+    "r": {
+     "x": 16,
+     "y": 5264,
+     "w": 358,
+     "h": 24
+    }
+   }
+  ],
+  "heroBlockH": 670,
+  "heroImg": true,
+  "foldText": "FLIGHT GUIDES FROM DHAKA | International Flights from Dhaka: Routes, Fares & Airlines | Search any route worldwide with the live flight search. The curated guides below cover popular flights from Dhaka, with journey times and airlines to compare before you check ",
+  "secs": [
+   {
+    "cls": "space-y-6",
+    "h": 5837,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "overflow-hidden rounded-3xl border border-sla",
+    "h": 670,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgb(11, 20, 38)"
+   },
+   {
+    "cls": "space-y-3",
+    "h": 632,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "space-y-3",
+    "h": 482,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "space-y-3",
+    "h": 196,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "space-y-2",
+    "h": 509,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "mt-16 pt-12 border-t border-slate-200/80 spac",
+    "h": 2356,
+    "pt": "48px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "gaps": [
+   5901
+  ],
+  "tabRows": {},
+  "cta": [
+   {
+    "t": "Compare Multi-City Fares on Kiwi.c",
+    "tag": "A",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(246, 183, 60)",
+    "color": "rgb(11, 20, 38)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Dhaka → Kathmandu Nonstop may be a",
+    "tag": "A",
+    "h": 126,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Dhaka → Bangkok Nonstop may be ava",
+    "tag": "A",
+    "h": 126,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Dhaka → Kuala Lumpur Nonstop may b",
+    "tag": "A",
+    "h": 126,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Dhaka → Dubai Nonstop may be avail",
+    "tag": "A",
+    "h": 126,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Dhaka → Singapore Nonstop may be a",
+    "tag": "A",
+    "h": 126,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Dhaka → Malé Nonstop may be availa",
+    "tag": "A",
+    "h": 126,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Dhaka → Los Angeles Check connecti",
+    "tag": "A",
+    "h": 126,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Dhaka → Madinah Nonstop may be ava",
+    "tag": "A",
+    "h": 126,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Dhaka → Islamabad Check connection",
+    "tag": "A",
+    "h": 126,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "View All Blogs",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   }
+  ],
+  "inlineLinks": [
+   {
+    "t": "open-jaw ticket guide",
+    "deco": "underline",
+    "color": "rgb(11, 20, 38)",
+    "fw": "400",
+    "underlineOffset": "3px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "t": "DIY Umrah planner",
+    "deco": "underline",
+    "color": "rgb(11, 20, 38)",
+    "fw": "400",
+    "underlineOffset": "3px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "t": "Dhaka to Los Angeles",
+    "deco": "underline",
+    "color": "rgb(11, 20, 38)",
+    "fw": "400",
+    "underlineOffset": "3px",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "imgInfo": {
+   "n": 5,
+   "lazy": 4,
+   "big": 5,
+   "sample": [
+    {
+     "alt": "Wooden sailboat deck above a sea of sunset cl",
+     "w": 358,
+     "h": 210,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "Pilgrims circle the Kaaba beneath Makkah Cloc",
+     "w": 358,
+     "h": 224,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "A passport, boarding passes, and payment card",
+     "w": 358,
+     "h": 224,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The Petronas Twin Towers rise over Kuala Lump",
+     "w": 358,
+     "h": 224,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "A passenger jet flies above a sea of clouds i",
+     "w": 358,
+     "h": 224,
+     "fit": "cover",
+     "br": "0px"
+    }
+   ]
+  },
+  "linkCount": 26,
+  "mainTextLen": 5989
+ },
+ "hotels:m": {
+  "title": "Hotel Area Guides for Bangladesh Travelers | URAL",
+  "vw": 390,
+  "docW": 390,
+  "docH": 13663,
+  "overflowX": false,
+  "bgBody": "rgb(245, 241, 232)",
+  "header": {
+   "h": 116,
+   "pos": "sticky",
+   "bg": "rgb(11, 20, 38)"
+  },
+  "h1": [
+   {
+    "t": "Hotel Area Guides for Trips from Bangladesh",
+    "fs": "40px",
+    "fw": "800",
+    "ff": "Source Serif 4",
+    "color": "rgb(255, 255, 255)",
+    "r": {
+     "x": 40,
+     "y": 228,
+     "w": 310,
+     "h": 192
+    }
+   }
+  ],
+  "h2s": [
+   {
+    "t": "Where would you like to stay?",
+    "fs": "24px",
+    "fw": "800",
+    "r": {
+     "x": 16,
+     "y": 627,
+     "w": 358,
+     "h": 32
+    }
+   },
+   {
+    "t": "A practical booking checklist",
+    "fs": "24px",
+    "fw": "800",
+    "r": {
+     "x": 16,
+     "y": 7741,
+     "w": 358,
+     "h": 32
+    }
+   },
+   {
+    "t": "A little help before you book",
+    "fs": "24px",
+    "fw": "800",
+    "r": {
+     "x": 16,
+     "y": 8009,
+     "w": 358,
+     "h": 32
+    }
+   },
+   {
+    "t": "Plan the rest of your trip",
+    "fs": "20px",
+    "fw": "800",
+    "r": {
+     "x": 16,
+     "y": 8429,
+     "w": 358,
+     "h": 27
+    }
+   }
+  ],
+  "heroBlockH": null,
+  "heroImg": null,
+  "foldText": "STAY A LITTLE SMARTER | Hotel Area Guides for Trips from Bangladesh | A good stay starts with the right location. Compare neighborhoods, find a base that suits your trip and know what to check before booking. | THE STAY DIRECTORY | Where would you like to stay? | E",
+  "secs": [
+   {
+    "cls": "space-y-7",
+    "h": 7058,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "max-w-4xl space-y-4 border-t border-slate-200",
+    "h": 221,
+    "pt": "36px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "max-w-4xl space-y-5 border-t border-slate-200",
+    "h": 376,
+    "pt": "36px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "mt-16 pt-12 border-t border-slate-200/80 spac",
+    "h": 2356,
+    "pt": "48px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "gaps": [
+   443,
+   7106,
+   268,
+   424,
+   191
+  ],
+  "tabRows": {},
+  "cta": [
+   {
+    "t": "NEPAL Where to stay in Kathmandu C",
+    "tag": "A",
+    "h": 508,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": true
+   },
+   {
+    "t": "THAILAND Where to stay in Bangkok ",
+    "tag": "A",
+    "h": 508,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "MALAYSIA Where to stay in Kuala Lu",
+    "tag": "A",
+    "h": 508,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "UAE Where to stay in Dubai Plan yo",
+    "tag": "A",
+    "h": 508,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "SINGAPORE Where to stay in Singapo",
+    "tag": "A",
+    "h": 508,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "MALDIVES Where to stay in Malé & M",
+    "tag": "A",
+    "h": 557,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "JAPAN Where to stay in Tokyo For T",
+    "tag": "A",
+    "h": 508,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "JAPAN Where to stay in Osaka For O",
+    "tag": "A",
+    "h": 508,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "JAPAN Where to stay in Kyoto For K",
+    "tag": "A",
+    "h": 508,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "CHINA Where to stay in Shanghai Fo",
+    "tag": "A",
+    "h": 530,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "CHINA Where to stay in Beijing For",
+    "tag": "A",
+    "h": 508,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "CHINA Where to stay in Shenzhen Fo",
+    "tag": "A",
+    "h": 485,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "CHINA Where to stay in Zhuhai For ",
+    "tag": "A",
+    "h": 485,
+    "fs": "16px",
+    "fw": "400",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "24px",
+    "fold": false
+   },
+   {
+    "t": "View All Blogs",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   }
+  ],
+  "inlineLinks": [],
+  "imgInfo": {
+   "n": 18,
+   "lazy": 17,
+   "big": 18,
+   "sample": [
+    {
+     "alt": "AI-generated illustration of a calm hotel roo",
+     "w": 358,
+     "h": 395,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "Illustration inspired by Kathmandu's Boudhana",
+     "w": 358,
+     "h": 201,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "Wat Arun beside the Chao Phraya River at suns",
+     "w": 358,
+     "h": 201,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The illuminated Petronas Twin Towers over Kua",
+     "w": 358,
+     "h": 201,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The Burj Khalifa and Downtown Dubai reflected",
+     "w": 358,
+     "h": 201,
+     "fit": "cover",
+     "br": "0px"
+    }
+   ]
+  },
+  "linkCount": 17,
+  "mainTextLen": 7674
+ },
+ "tools:m": {
+  "title": "Travel Tools: Trip Cost Estimator, Currency & Checklists | URAL",
+  "vw": 390,
+  "docW": 390,
+  "docH": 14186,
+  "overflowX": false,
+  "bgBody": "rgb(245, 241, 232)",
+  "header": {
+   "h": 116,
+   "pos": "sticky",
+   "bg": "rgb(11, 20, 38)"
+  },
+  "h1": [
+   {
+    "t": "Travel Tools",
+    "fs": "40px",
+    "fw": "800",
+    "ff": "Source Serif 4",
+    "color": "oklch(0.208 0.042 265.755)",
+    "r": {
+     "x": 16,
+     "y": 156,
+     "w": 358,
+     "h": 48
+    }
+   }
+  ],
+  "h2s": [
+   {
+    "t": "URAL Travel Tools",
+    "fs": "18px",
+    "fw": "800",
+    "r": {
+     "x": 32,
+     "y": 322,
+     "w": 186,
+     "h": 24
+    }
+   },
+   {
+    "t": "Trip Cost Estimator",
+    "fs": "20px",
+    "fw": "700",
+    "r": {
+     "x": 32,
+     "y": 592,
+     "w": 326,
+     "h": 28
+    }
+   },
+   {
+    "t": "Book Your Trip",
+    "fs": "20px",
+    "fw": "800",
+    "r": {
+     "x": 40,
+     "y": 3491,
+     "w": 310,
+     "h": 27
+    }
+   },
+   {
+    "t": "Essential Travel Insights",
+    "fs": "20px",
+    "fw": "800",
+    "r": {
+     "x": 80,
+     "y": 7678,
+     "w": 234,
+     "h": 27
+    }
+   }
+  ],
+  "heroBlockH": null,
+  "heroImg": null,
+  "foldText": "Travel Tools | Quote-based trip estimates, dated currency conversion, airport codes and a packing checklist. | URAL Travel Tools | Airport Codes (IATA) | Trip Cost Estimator | Currency Converter | Packing Checklist | Flight Disruption Check (AirHelp) | UK/EU Delay Compensat",
+  "secs": [
+   {
+    "cls": "scroll-mt-40 space-y-6",
+    "h": 2831,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "w-full rounded-xl border border-slate-200/80 ",
+    "h": 316,
+    "pt": "16px",
+    "pb": "16px",
+    "bg": "oklab(0.984 -0.00113071 -0.00277876 / 0.8)"
+   },
+   {
+    "cls": "w-full space-y-3.5 overflow-hidden rounded-xl",
+    "h": 685,
+    "pt": "16px",
+    "pb": "16px",
+    "bg": "oklab(0.984 -0.00113071 -0.00277876 / 0.8)"
+   },
+   {
+    "cls": "mt-16 pt-12 border-t border-slate-200/80 spac",
+    "h": 2356,
+    "pt": "48px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "gaps": [
+   150,
+   3161,
+   4186,
+   1458
+  ],
+  "tabRows": {},
+  "cta": [
+   {
+    "t": "Trip Cost Estimator",
+    "tag": "BUTTON",
+    "h": 44,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(246, 183, 60)",
+    "color": "rgb(11, 20, 38)",
+    "br": "10px",
+    "fold": true
+   },
+   {
+    "t": "Calculate trip cost",
+    "tag": "BUTTON",
+    "h": 44,
+    "fs": "14px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Open flight search",
+    "tag": "A",
+    "h": 44,
+    "fs": "14px",
+    "fw": "700",
+    "bg": "rgb(15, 74, 63)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Browse Klook hotel collection",
+    "tag": "A",
+    "h": 44,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(246, 183, 60)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Explore Tours & Passes",
+    "tag": "A",
+    "h": 44,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(246, 183, 60)",
+    "color": "rgb(11, 20, 38)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Browse Airalo plans",
+    "tag": "A",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "oklch(0.208 0.042 265.755)",
+    "color": "rgb(255, 255, 255)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Browse Yesim plans",
+    "tag": "A",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(246, 183, 60)",
+    "color": "rgb(11, 20, 38)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "See Yesim offer",
+    "tag": "A",
+    "h": 44,
+    "fs": "14px",
+    "fw": "700",
+    "bg": "rgb(246, 183, 60)",
+    "color": "rgb(11, 20, 38)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "View All Blogs",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   }
+  ],
+  "inlineLinks": [
+   {
+    "t": "Look up an airport code",
+    "deco": "underline",
+    "color": "oklch(0.446 0.043 257.281)",
+    "fw": "400",
+    "underlineOffset": "3px",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "imgInfo": {
+   "n": 5,
+   "lazy": 4,
+   "big": 4,
+   "sample": [
+    {
+     "alt": "",
+     "w": 20,
+     "h": 20,
+     "fit": "contain",
+     "br": "0px"
+    },
+    {
+     "alt": "Pilgrims circle the Kaaba beneath Makkah Cloc",
+     "w": 358,
+     "h": 224,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "A passport, boarding passes, and payment card",
+     "w": 358,
+     "h": 224,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The Petronas Twin Towers rise over Kuala Lump",
+     "w": 358,
+     "h": 224,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "A passenger jet flies above a sea of clouds i",
+     "w": 358,
+     "h": 224,
+     "fit": "cover",
+     "br": "0px"
+    }
+   ]
+  },
+  "linkCount": 9,
+  "mainTextLen": 7371
+ },
+ "costs:m": {
+  "title": "Trip Budget Guides: Six Destinations & Quote Planning | URAL",
+  "vw": 390,
+  "docW": 390,
+  "docH": 14830,
+  "overflowX": false,
+  "bgBody": "rgb(245, 241, 232)",
+  "header": {
+   "h": 116,
+   "pos": "sticky",
+   "bg": "rgb(11, 20, 38)"
+  },
+  "h1": [
+   {
+    "t": "Nepal Trip Budget Planning",
+    "fs": "40px",
+    "fw": "800",
+    "ff": "Source Serif 4",
+    "color": "oklch(0.208 0.042 265.755)",
+    "r": {
+     "x": 16,
+     "y": 536,
+     "w": 358,
+     "h": 96
+    }
+   }
+  ],
+  "h2s": [
+   {
+    "t": "What to quote and how to count it",
+    "fs": "24px",
+    "fw": "800",
+    "r": {
+     "x": 16,
+     "y": 942,
+     "w": 358,
+     "h": 65
+    }
+   },
+   {
+    "t": "When comparing travel dates",
+    "fs": "24px",
+    "fw": "800",
+    "r": {
+     "x": 16,
+     "y": 2307,
+     "w": 358,
+     "h": 32
+    }
+   },
+   {
+    "t": "Quote comparison tips",
+    "fs": "24px",
+    "fw": "800",
+    "r": {
+     "x": 16,
+     "y": 2470,
+     "w": 358,
+     "h": 32
+    }
+   },
+   {
+    "t": "Plan the rest of this trip",
+    "fs": "20px",
+    "fw": "800",
+    "r": {
+     "x": 16,
+     "y": 2746,
+     "w": 358,
+     "h": 27
+    }
+   }
+  ],
+  "heroBlockH": null,
+  "heroImg": null,
+  "foldText": "All budget guides | Nepal | Thailand | Malaysia | Dubai, UAE | Singapore | Maldives | Nepal Trip Budget Planning | QUICK ANSWER | Build your Nepal budget from return-flight quotes, each hotel stay, Kathmandu–Pokhara transport and the places you plan to visit. Keep room-nights",
+  "secs": [
+   {
+    "cls": "scroll-mt-24 space-y-4",
+    "h": 1337,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "scroll-mt-24 max-w-prose space-y-3",
+    "h": 135,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "scroll-mt-24 max-w-prose space-y-3",
+    "h": 228,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "scroll-mt-24 space-y-4 border-y border-slate-",
+    "h": 201,
+    "pt": "20px",
+    "pb": "20px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "scroll-mt-40 space-y-6",
+    "h": 2750,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "space-y-4 border-t border-slate-200 pt-6",
+    "h": 307,
+    "pt": "24px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "scroll-mt-24 space-y-4",
+    "h": 254,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "scroll-mt-24 space-y-3 border-t border-slate-",
+    "h": 205,
+    "pt": "24px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "space-y-4 border-t border-slate-200 pt-6",
+    "h": 3105,
+    "pt": "24px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "cls": "ural-panel bg-white border border-border-subt",
+    "h": 1372,
+    "pt": "20px",
+    "pb": "20px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "w-full space-y-4 rounded-xl border border-sla",
+    "h": 883,
+    "pt": "16px",
+    "pb": "16px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "mt-16 pt-12 border-t border-slate-200/80 spac",
+    "h": 2356,
+    "pt": "48px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "gaps": [
+   380,
+   9219
+  ],
+  "tabRows": {
+   "flex items-center gap-1 p-1 bg-slate-100 rounded-xl overflow": {
+    "n": 4,
+    "wrap": "nowrap",
+    "overflowX": "auto",
+    "scrollW": 520,
+    "clientW": 318,
+    "clipped": true,
+    "rowH": 40,
+    "distinctTops": 1,
+    "maxLines": 2,
+    "sample": [
+     {
+      "t": "Airport Pickups",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgb(11, 20, 38)"
+     },
+     {
+      "t": "Tours & Passes",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "t": "Travel eSIM",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "t": "Car Rental",
+      "h": 32,
+      "fs": "12px",
+      "br": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+     }
+    ]
+   }
+  },
+  "cta": [
+   {
+    "t": "Nepal",
+    "tag": "A",
+    "h": 44,
+    "fs": "14px",
+    "fw": "600",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": true
+   },
+   {
+    "t": "Thailand",
+    "tag": "A",
+    "h": 44,
+    "fs": "14px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "20px",
+    "fold": true
+   },
+   {
+    "t": "Malaysia",
+    "tag": "A",
+    "h": 44,
+    "fs": "14px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "20px",
+    "fold": true
+   },
+   {
+    "t": "Dubai, UAE",
+    "tag": "A",
+    "h": 44,
+    "fs": "14px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "20px",
+    "fold": true
+   },
+   {
+    "t": "Singapore",
+    "tag": "A",
+    "h": 44,
+    "fs": "14px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "20px",
+    "fold": true
+   },
+   {
+    "t": "Maldives",
+    "tag": "A",
+    "h": 44,
+    "fs": "14px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "20px",
+    "fold": true
+   },
+   {
+    "t": "Calculate trip cost",
+    "tag": "BUTTON",
+    "h": 44,
+    "fs": "14px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Open flight search",
+    "tag": "A",
+    "h": 44,
+    "fs": "14px",
+    "fw": "700",
+    "bg": "rgb(15, 74, 63)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Airport Pickups",
+    "tag": "BUTTON",
+    "h": 32,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Welcome Pickups",
+    "tag": "BUTTON",
+    "h": 28,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(11, 20, 38)",
+    "br": "10px",
+    "fold": false
+   },
+   {
+    "t": "Show official partner widget",
+    "tag": "BUTTON",
+    "h": 40,
+    "fs": "11px",
+    "fw": "600",
+    "bg": "oklch(0.968 0.007 247.896)",
+    "color": "oklch(0.372 0.044 257.287)",
+    "br": "10px",
+    "fold": false
+   },
+   {
+    "t": "Search Welcome Pickups",
+    "tag": "A",
+    "h": 44,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(246, 183, 60)",
+    "color": "rgb(11, 20, 38)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Ask URAL about transfer options",
+    "tag": "A",
+    "h": 44,
+    "fs": "12px",
+    "fw": "600",
+    "bg": "rgb(255, 255, 255)",
+    "color": "oklch(0.279 0.041 260.031)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "View All Blogs",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   }
+  ],
+  "inlineLinks": [
+   {
+    "t": "Rates By Exchange Rate API",
+    "deco": "underline",
+    "color": "oklch(0.446 0.043 257.281)",
+    "fw": "400",
+    "underlineOffset": "3px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "t": "card endorsement steps",
+    "deco": "underline",
+    "color": "rgb(15, 74, 63)",
+    "fw": "600",
+    "underlineOffset": "3px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "t": "Look up an airport code",
+    "deco": "underline",
+    "color": "oklch(0.446 0.043 257.281)",
+    "fw": "400",
+    "underlineOffset": "3px",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "imgInfo": {
+   "n": 4,
+   "lazy": 4,
+   "big": 4,
+   "sample": [
+    {
+     "alt": "Pilgrims circle the Kaaba beneath Makkah Cloc",
+     "w": 358,
+     "h": 224,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "A passport, boarding passes, and payment card",
+     "w": 358,
+     "h": 224,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The Petronas Twin Towers rise over Kuala Lump",
+     "w": 358,
+     "h": 224,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "A passenger jet flies above a sea of clouds i",
+     "w": 358,
+     "h": 224,
+     "fit": "cover",
+     "br": "0px"
+    }
+   ]
+  },
+  "linkCount": 30,
+  "mainTextLen": 9073
+ },
+ "contact:m": {
+  "title": "Contact URAL — Travel Information Desk in Dhaka | URAL",
+  "vw": 390,
+  "docW": 390,
+  "docH": 9341,
+  "overflowX": false,
+  "bgBody": "rgb(245, 241, 232)",
+  "header": {
+   "h": 116,
+   "pos": "sticky",
+   "bg": "rgb(11, 20, 38)"
+  },
+  "h1": [
+   {
+    "t": "Contact URAL — Travel Information Desk (+8801784385335)",
+    "fs": "40px",
+    "fw": "800",
+    "ff": "Source Serif 4",
+    "color": "rgb(255, 255, 255)",
+    "r": {
+     "x": 48,
+     "y": 232,
+     "w": 294,
+     "h": 240
+    }
+   }
+  ],
+  "h2s": [
+   {
+    "t": "Send an Interactive Travel Inquiry",
+    "fs": "20px",
+    "fw": "800",
+    "r": {
+     "x": 40,
+     "y": 693,
+     "w": 310,
+     "h": 54
+    }
+   },
+   {
+    "t": "Why Contact URAL Directly?",
+    "fs": "18px",
+    "fw": "800",
+    "r": {
+     "x": 64,
+     "y": 1475,
+     "w": 262,
+     "h": 24
+    }
+   },
+   {
+    "t": "Start Direct Chat",
+    "fs": "18px",
+    "fw": "800",
+    "r": {
+     "x": 108,
+     "y": 2188,
+     "w": 242,
+     "h": 24
+    }
+   },
+   {
+    "t": "Direct Mobile Support",
+    "fs": "18px",
+    "fw": "800",
+    "r": {
+     "x": 108,
+     "y": 2448,
+     "w": 242,
+     "h": 24
+    }
+   }
+  ],
+  "heroBlockH": null,
+  "heroImg": null,
+  "foldText": "DIRECT ASSISTANCE HOTLINE | Contact URAL — Travel Information Desk (+8801784385335) | Questions about routes, visa requirements or trip planning? Call, message on WhatsApp, or use the form below. We explain your options and link the official source or the provide",
+  "secs": [
+   {
+    "cls": "mt-16 pt-12 border-t border-slate-200/80 spac",
+    "h": 2356,
+    "pt": "48px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "gaps": [
+   513,
+   1471,
+   491,
+   1635
+  ],
+  "tabRows": {},
+  "cta": [
+   {
+    "t": "SUBMIT TRAVEL INQUIRY →",
+    "tag": "BUTTON",
+    "h": 44,
+    "fs": "12px",
+    "fw": "900",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(246, 183, 60)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Facebook",
+    "tag": "A",
+    "h": 31,
+    "fs": "11px",
+    "fw": "600",
+    "bg": "oklch(0.984 0.003 247.858)",
+    "color": "rgb(11, 20, 38)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Instagram",
+    "tag": "A",
+    "h": 31,
+    "fs": "11px",
+    "fw": "600",
+    "bg": "oklch(0.984 0.003 247.858)",
+    "color": "rgb(11, 20, 38)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "LinkedIn",
+    "tag": "A",
+    "h": 31,
+    "fs": "11px",
+    "fw": "600",
+    "bg": "oklch(0.984 0.003 247.858)",
+    "color": "rgb(11, 20, 38)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "TikTok",
+    "tag": "A",
+    "h": 31,
+    "fs": "11px",
+    "fw": "600",
+    "bg": "oklch(0.984 0.003 247.858)",
+    "color": "rgb(11, 20, 38)",
+    "br": "16px",
+    "fold": false
+   },
+   {
+    "t": "Chat on WhatsApp (+8801784385335)",
+    "tag": "A",
+    "h": 52,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(15, 74, 63)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Call Directly (+8801784385335)",
+    "tag": "A",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "View All Blogs",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   },
+   {
+    "t": "Read Full Blog",
+    "tag": "BUTTON",
+    "h": 36,
+    "fs": "12px",
+    "fw": "700",
+    "bg": "rgb(11, 20, 38)",
+    "color": "rgb(255, 255, 255)",
+    "br": "20px",
+    "fold": false
+   }
+  ],
+  "inlineLinks": [],
+  "imgInfo": {
+   "n": 5,
+   "lazy": 4,
+   "big": 5,
+   "sample": [
+    {
+     "alt": "A URAL support agent wearing a headset at her",
+     "w": 358,
+     "h": 485,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "Pilgrims circle the Kaaba beneath Makkah Cloc",
+     "w": 358,
+     "h": 224,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "A passport, boarding passes, and payment card",
+     "w": 358,
+     "h": 224,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "The Petronas Twin Towers rise over Kuala Lump",
+     "w": 358,
+     "h": 224,
+     "fit": "cover",
+     "br": "0px"
+    },
+    {
+     "alt": "A passenger jet flies above a sea of clouds i",
+     "w": 358,
+     "h": 224,
+     "fit": "cover",
+     "br": "0px"
+    }
+   ]
+  },
+  "linkCount": 8,
+  "mainTextLen": 5150
+ }
+}

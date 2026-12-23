@@ -15,6 +15,11 @@ colors:
   gold-dark: "#D4941A"
   gold-ink: "#8A5A00"
   gold-light: "#FDF0CC"
+  red: "#CE1124"
+  red-dark: "#A50D1C"
+  red-ink: "#B01020"
+  red-soft: "#FBE3E5"
+  red-on-navy: "#FF8A8A"
   surface-white: "#FFFFFF"
   surface-soft: "#F1F5F9"
   text-secondary: "#475569"
@@ -25,58 +30,52 @@ colors:
 typography:
   display:
     fontFamily: "Source Serif 4, Georgia, Cambria, Times New Roman, serif"
-    fontSize: "1.875rem"
-    fontWeight: 900
-    lineHeight: 1.35
-    letterSpacing: "-0.02em"
+    fontSize: "2rem"
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: "-0.01em"
   page-title:
     fontFamily: "Source Serif 4, Georgia, Cambria, Times New Roman, serif"
-    fontSize: "2.25rem"
-    fontWeight: 800
-    lineHeight: 1.2
-    letterSpacing: "-0.02em"
+    fontSize: "clamp(1.75rem, 1.5rem + 1.4vw, 2.5rem)"
+    fontWeight: 700
+    lineHeight: 1.15
+    letterSpacing: "-0.01em"
   hero:
     fontFamily: "Inter, Noto Sans Bengali, sans-serif"
-    fontSize: "clamp(2.3rem, 6vw, 4.5rem)"
+    fontSize: "clamp(2.25rem, 6vw, 4.5rem)"
     fontWeight: 900
-    lineHeight: 1.1
-    letterSpacing: "-0.025em"
+    lineHeight: 1.08
+    letterSpacing: "-0.02em"
   body:
     fontFamily: "Inter, Noto Sans Bengali, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
-    lineHeight: 1.5
+    lineHeight: 1.6
     letterSpacing: "0"
   label:
     fontFamily: "Inter, Noto Sans Bengali, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 600
-    lineHeight: 1.2
+    lineHeight: 1.5
+    letterSpacing: "0"
+  eyebrow:
+    fontFamily: "Inter, Noto Sans Bengali, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 600
+    lineHeight: 1.5
     letterSpacing: "0.12em"
-  label-micro:
-    fontFamily: "Inter, Noto Sans Bengali, sans-serif"
-    fontSize: "0.6875rem"
-    fontWeight: 700
-    lineHeight: 1.2
-    letterSpacing: "0.1em"
-  label-micro-sm:
-    fontFamily: "Inter, Noto Sans Bengali, sans-serif"
-    fontSize: "0.625rem"
-    fontWeight: 700
-    lineHeight: 1.2
-    letterSpacing: "0.1em"
   data:
     fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
     fontSize: "0.75rem"
-    fontWeight: 700
-    lineHeight: 1.2
-    letterSpacing: "0.06em"
+    fontWeight: 600
+    lineHeight: 1.5
+    letterSpacing: "0.02em"
 rounded:
   sm: "6px"
   md: "10px"
+  button: "12px"
   lg: "16px"
-  xl: "20px"
-  xl2: "24px"
+  xl: "24px"
   full: "9999px"
 spacing:
   xs: "4px"
@@ -86,18 +85,19 @@ spacing:
   xl: "40px"
   section: "80px"
   section-sm: "48px"
+  section-lg: "128px"
   container-max: "1200px"
 components:
   button-primary:
     backgroundColor: "{colors.gold}"
     textColor: "{colors.navy}"
-    rounded: "{rounded.xl}"
+    rounded: "{rounded.button}"
     padding: "14px 24px"
   button-secondary:
     backgroundColor: "{colors.surface-white}"
     textColor: "{colors.navy}"
-    rounded: "{rounded.xl}"
-    padding: "14px 24px"
+    rounded: "{rounded.button}"
+    padding: "12px 20px"
   card:
     backgroundColor: "{colors.surface-white}"
     textColor: "{colors.navy}"
@@ -134,6 +134,12 @@ long-form text comfortable, and gold used as a *highlighter* — small, warm, de
 never as a large fill. Emerald is the quieter brand voice; it carries trust marks,
 verified states and section identity.
 
+Beside gold sits **St George's red** `#CE1124` — the red of the flag of England. Gold
+highlights; red verifies. Red is the editor's pen and the wax seal: prose links, the
+Checked Stamp, one cross rule per page and a deadline strip where a dated rule requires
+it. It is never a second action colour. Gold stays the one colour that means "do this".
+The full system is in [`docs/design/11-design-strategy-2026-12-24.md`](docs/design/11-design-strategy-2026-12-24.md) § 3.
+
 Two typefaces carry two jobs, and this split is the point of the system:
 
 - **Inter** is the product's voice — UI, body copy, navigation, every control.
@@ -159,6 +165,12 @@ in code review and only appears on real devices.
 ### Secondary
 - **Emerald** `#0F4A3F` — brand trust voice. Section eyebrows, verified/checked marks,
   quiet authority where gold would be too loud.
+- **Red** `#CE1124` — the flag red. Marks that something is *verified* or *required*.
+  Tokens: `red` (`#CE1124`) for seals, rules, icons, large marks and red fills with
+  white text; `red-dark` (`#A50D1C`) for hover/pressed on red fills only; `red-ink`
+  (`#B01020`) for **all red text on light surfaces**; `red-soft` (`#FBE3E5`) for
+  deadline-strip surfaces; `red-on-navy` (`#FF8A8A`) for red text on navy. Red takes
+  3–4% of a page, never becomes a primary button, and never sits directly on gold.
 
 ### Neutral
 - **Ivory** `#F5F1E8` — the warm light surface, used sparingly (alternate sections).
@@ -170,6 +182,22 @@ in code review and only appears on real devices.
 - **The Gold Ink Rule.** `#F6B73C` is 1.79:1 on white and `#D4941A` only 2.61:1 — neither
   is legible as text. Any gold-toned *text* on a light surface must use **gold-ink
   `#8A5A00`** (5.93:1 on white, 5.26:1 on ivory). This token exists for this reason only.
+- **The Red Ink Rule.** `#CE1124` is 5.63:1 on white and 4.99:1 on ivory, and only
+  3.27:1 on navy. Red text on a light surface uses **red-ink `#B01020`** (7.14:1 on
+  white, 6.33:1 on ivory); `#CE1124` is used as text only at 24px and above. On navy,
+  raw red is a shape (borders, the cross, icons — 3.27:1 clears the 3:1 non-text bar)
+  and red *text* uses **red-on-navy `#FF8A8A`** (8.10:1). Red never sits on gold.
+- **Gold highlights; red verifies.** Gold is the one action colour. Red has exactly two
+  meanings — *verified* (prose links, the Checked Stamp, the Cross Rule) and *required /
+  due* (dated deadlines, form errors). Nothing decorative is red, and a red fill is
+  never a primary button. One red device per viewport.
+- **The Red Pen Rule.** Inline links inside prose are red-ink, weight 500, underlined at
+  4px offset (underline 1.5px, 2px on hover), visited stays red. Links in navigation,
+  footer and cards are never red. Red is never the only signal for a link — the
+  underline is always present.
+- **The St George Rule.** The red cross is an editorial mark drawn inside the Checked
+  Stamp and the Cross Rule divider. It is not a flag, not a badge, not a Union Jack and
+  not a country marker anywhere in the layout.
 - **The Taka Rule.** ৳ (U+09F3) renders on English pages and is deliberately excluded from
   every web-font `unicode-range` — it falls back to the system font. Adding it back pulls
   57 KiB of Bengali onto English routes. Guarded by `scripts/verify-build.ts`.
@@ -180,35 +208,52 @@ in code review and only appears on real devices.
 
 ### Hierarchy
 
-| Role | Face | Size | Weight | Tracking | Used for |
-|---|---|---|---|---|---|
-| Display | Source Serif 4 | 1.875rem (`text-3xl`) | 900 | −0.02em | Section headings |
-| Page title | Source Serif 4 | 2.25rem (`text-4xl`) | 800 | −0.02em | Route H1s |
-| Hero | Inter | `clamp(2.3rem, 6vw, 4.5rem)` | 900 | −0.025em | Homepage H1 |
-| Body | Inter | 1rem | 400 | 0 | Prose |
-| Label | Inter | 0.75rem (12px) | 600 | 0.12em | Section eyebrows, field labels |
-| Label micro | Inter | 0.6875rem (11px) | 700 | 0.1em | Metadata, pill text, table hints |
-| Label micro-sm | Inter | 0.625rem (10px) | 700 | 0.1em | Chip text, dense table metadata |
-| Data | system mono | 0.75rem | 700 | 0.06em | Airport codes, prices, dates, counts |
+The 24 December 2026 ruling replaces the old 10px floor. Eight steps, nothing below 12px.
 
-> **Micro type — the floor is 10px.** There are exactly two micro steps and nothing in the
-> system sits below `label-micro-sm`:
+| Step | Face | Size | Weight | Line height | Tracking | Used for |
+|---|---|---|---|---|---|---|
+| Meta | Inter | 0.75rem (12px) | 500–600 | 1.5 | 0 | Labels, chips, table notes, stamp, tab labels, counts |
+| Eyebrow | Inter | 0.75rem (12px) | 600 | 1.5 | 0.12em | The one uppercase page eyebrow |
+| Caption | Inter | 0.875rem (14px) | 400 | 1.5 | 0 | Secondary prose, card excerpts, form hints |
+| Body | Inter | 1rem (16px) | 400 | 1.6 | 0 | Prose, navigation, controls |
+| Body-lg | Inter | 1.125rem (18px) | 400 | 1.55 | 0 | Lead paragraphs, QuickAnswer body |
+| Card title | Inter / Source Serif 4 | 1.25rem (20px) | 600 / 700 | 1.35 | 0 | Card and list titles |
+| Section | Source Serif 4 | `clamp(1.5rem, 1.25rem + 1vw, 2rem)` (24–32px) | 700 | 1.2 | −0.01em | Section headings (H2) |
+| Page title | Source Serif 4 | `clamp(1.75rem, 1.5rem + 1.4vw, 2.5rem)` (28–40px) | 700 | 1.15 | −0.01em | Route H1 |
+| Hero | Inter | `clamp(2.25rem, 6vw, 4.5rem)` (36–72px) | 900 | 1.08 | −0.02em | Homepage H1 only |
+| Data | system mono | 0.75rem (12px) | 600 | 1.5 | 0.02em | Airport codes, prices, dates, counts |
+
+> **The 12px floor — the old micro steps are abolished.** `label-micro` (11px) and
+> `label-micro-sm` (10px) are retired. **Nothing in the system sits below 12px**, and
+> `text-[10px]` / `text-[11px]` / `text-[9px]` are defects, not steps. On 24 December
+> 2026 the source held 442 arbitrary sub-12px usages across 56 files (270 at 11px, 169
+> at 10px, 3 at 11.5px), and 60% of home-page text was ≤12px with 79 elements at exactly
+> 10px. That is the measurement the floor answers; it is not a stylistic preference.
 >
-> | Step | Size | Approx. usages |
+> | Step | Before | Now |
 > |---|---|---|
-> | `label-micro` | 11px | ~189 |
-> | `label-micro-sm` | 10px | ~185 |
+> | `label-micro` | 11px | **12px** — merge into Meta (`text-xs`, weight 600) |
+> | `label-micro-sm` | 10px | **retired** — Meta at 12px |
 >
-> **A 9px step used to exist (37 usages, 14 of them on the destinations guide) and was
-> raised to 10px.** 9px uppercase tracked text is not reliably readable for this audience,
-> who read on mid-range Android screens; it was below the floor this system holds.
+> Why 12 and not 14: 12px is the practical minimum for Inter 400–600 on a mid-range
+> Android at 1× and it is Unslop's "small labels, meta, counts" line; 14px as the floor
+> would inflate pages that are already 28 mobile screens long or force content cuts.
+> Raising type is not the same as adding words.
 >
-> **9px is therefore a defect, not a step.** Sizes still off this ramp (13.5px, 14.5px,
-> 15px and similar one-offs) are genuine drift and should be normalised as they are touched.
-> Prefer letting spacing and weight carry hierarchy over shrinking type.
+> **Tracking and case.** Letter spacing is 0 below 16px, −0.01em from 28px, −0.02em from
+> 40px, −0.03em only at 56px+. Uppercase is limited to the one page eyebrow and the
+> QuickAnswer label: tags, table heads, metadata, chips and buttons are sentence case.
+> Bengali never takes tracking or uppercase (`letter-spacing: normal`), headings use
+> `line-height: 1.45`, body 1.65–1.75.
+>
+> **Weights.** Serif section headings and page H1 are **700**; the hero is **800**
+> (Inter 900 only on the homepage hero); Inter headings are **600**. Black (900) is
+> retired on desktop headings. This is a recorded waiver of Unslop's 400–500 default —
+> see `docs/design/README.md`.
 
-Heading roles are **not** font-size-only: `text-2xl sm:text-3xl` is the standard section
-heading step. A single heading at a different size in the same run is a defect, not a
+Heading roles are **not** font-size-only: `text-2xl sm:text-3xl` remains the standard
+section heading step for existing pages, and pages are normalised to the table above as
+they are touched. A single heading at a different size in the same run is a defect, not a
 variation — the invalid class `sm:text-3.5xl` once shrank one homepage section by 20%
 against its siblings while type-checking cleanly.
 
@@ -245,17 +290,32 @@ against its siblings while type-checking cleanly.
 ## Layout
 
 - Container max `1200px`; mobile side padding `24px`.
-- Section rhythm: `80px` vertical on desktop, `48px` on smaller sections, `40px` between
-  major route sections (`28px` on small screens).
+- **Section rhythm is three tokens and no others:** `--section-py` 80px desktop / 56px
+  mobile; `--section-py-sm` 48px / 40px; `--section-py-lg` 128px / 80px for the one
+  major break per page (for example between the hero and the first working section).
+  The old 40px/28px route-stack gap remains only between stacked widgets inside one
+  section. No section invents its own vertical padding (`py-6 sm:py-8`, `p-6`,
+  `space-y-N` on top-level blocks all map to a token). The 24 December audit measured
+  home section gaps from 291px to 1,888px; that spread is the thing this rule closes.
 - Backgrounds alternate to separate sections; the navy hero and footer bracket the page.
-- Prose measure is constrained to roughly 65–75ch in article bodies. Long-form guides
-  breathe; dense search/tool surfaces stay spatially predictable.
+- Prose measure is constrained to roughly 65–75ch in article bodies. Card excerpts
+  clamp to two lines; body paragraphs never run past 75ch. Long-form guides breathe;
+  dense search/tool surfaces stay spatially predictable.
+- Gaps group, borders separate only when grouping failed. Card padding `20px` desktop /
+  `16px` mobile; label→title 8px, title→excerpt 8px, excerpt→meta 12px.
+- Grids have no single-item last row at ≥1024px: 13 items in four columns becomes 12 plus
+  a full-width featured card, or three columns of five.
 - Homepage hero is left-aligned from `sm:` up, centred below it.
 
 ## Elevation & Depth
 
-- Cards lift on hover (`translateY(-3px)`) with a soft offset shadow
-  `0 12px 32px rgba(11,20,38,0.08)`.
+- Cards lift on hover (`translateY(-2px)`) with **one** soft offset shadow
+  `0 12px 32px rgba(11,20,38,0.10)` — the only floating shadow in the system.
+- **Three shadows, total:** flat (no shadow — the default for bordered cards), card
+  `0 1px 2px rgba(11,20,38,0.05)`, float `0 12px 32px rgba(11,20,38,0.10)` for drawers,
+  popovers and card hover only. **No shadow on chips, tabs, inputs or anything inside a
+  card.** The 24 December audit found 34 distinct shadow declarations, many of them
+  `shadow-xs` on tab chips; that is the drift this rule removes.
 - **Shadows carry an offset and a soft blur.** A zero-offset coloured halo is decoration,
   not depth — the gold CTA glow was replaced with a downward-offset, blurred shadow in
   brand gold at low alpha.
@@ -281,19 +341,27 @@ against its siblings while type-checking cleanly.
 
 ## Shapes
 
-Radius scale: `6 / 10 / 16 / 20 / 24 / 9999px`. Cards use `lg` (16px); large panels and the
-hero search widget use `xl`–`2xl`; pills and chips use `full`. Icon tiles avoid the
-`24px`-square-plus-rounded-corners default. **Corner radius is a deliberate signal:
-a square box is a pull quote or a table marker; a rounded box with a thick side stripe is
+Radius scale: `6 / 10 / 12 / 16 / 24 / 9999px`. Chips, tags and tiny controls `6px`;
+inputs, tabs and secondary buttons `10px`; primary buttons `12px`; cards `16px`; large
+panels and the hero search widget `24px`; status badges `full` only. The old 20px step
+and `rounded-3xl` cards are retired — the audit found six radii and several
+`rounded-2xl`/`rounded-3xl` cards doing the same job. Nested radius is
+`inner = outer − padding`, never below 4px. **Corner radius is a deliberate signal: a
+square box is a pull quote or a table marker; a rounded box with a thick side stripe is
 not used anywhere in this system.**
 
 ## Components
 
 ### Buttons
-- **Primary:** gold fill, navy text, `rounded-xl`, `font-black`, `14px 24px`. Hover deepens
-  to `gold-dark` with a slightly stronger offset shadow.
-- **Secondary:** white/transparent fill with a visible border, navy or white text; on navy,
-  `white/10` fill with a `white/30` border.
+- **One primary action per screen.** A screen is the first viewport: inside it there is
+  **one** gold-filled or navy-filled button. Everything else is secondary (outlined) or
+  a text action. On `/tools`, the tool the reader came for is the primary.
+- **Primary:** gold fill, navy text, `rounded` 12px, `font-bold` (700), min-height 48px
+  (44px mobile), horizontal padding 20–24px, label 14px. Hover deepens to `gold-dark`
+  with the float shadow; pressed `gold-dark`; focus 2px `gold-dark` ring, 2px offset.
+- **Secondary:** white/transparent fill with a 1px `border-default` outline, navy text;
+  on navy, `white/10` fill with a `white/30` border. Min-height 44px, label 14px/600.
+- **Text action:** 14px/600 with an arrow, 44px tap height, no fill.
 - **Minimum height 48px** on the primary hero action.
 
 ### Chips / Badges
@@ -302,12 +370,75 @@ not used anywhere in this system.**
 - Badges are **labels, not sentences** — keep them under six words.
 
 ### Cards / Containers
-- **Corner Style:** `rounded-lg` (16px) standard, `rounded-xl` panels.
+- **Corner Style:** `rounded-lg` (16px) standard, `rounded-xl` (24px) panels.
 - **Background:** white on soft-white sections; `bg-brand-navy/5` for inset callouts.
-- **Shadow Strategy:** see Elevation. Flat at rest, soft offset lift on hover.
+- **Shadow Strategy:** see Elevation. Flat at rest (border-defined), soft offset lift on hover only.
 - **Border:** `border-subtle` `#E2E8F0` where a boundary is needed. **Never a thick
   coloured side stripe** — see Do's and Don'ts.
-- **Internal Padding:** `20px` card, `24px` panel, scaled down on mobile.
+- **Internal Padding:** `20px` card, `24px` panel, `16px` card on mobile.
+- **Card contents, in order:** meta row 12px (sentence case, no uppercase) → title 20px
+  with **2-line clamp** → excerpt 14px/400 `text-secondary` with **2-line clamp**
+  (≤ 18 words) → optional one fact line 12px (e.g. a checked date). The whole card is
+  one anchor; the title underlines on hover. The audit measured `/blog` cards at
+  708–866px tall with 7-line headings; the clamps are what close that.
+- **Card heights in a row differ by no more than one text line.** If a clamp is not
+  enough, the card title is too long — shorten the card title, not the guide's H1.
+
+### FilterTabs (filter strips)
+
+One component, one look — replaces the four clipped `overflow-x-auto` strips the audit
+found on `/blog` (9 tabs, 1,308px in a 912px box), the two `/experiences` strips and
+the home "Travel Essentials" strip.
+
+- **Container:** single row, `gap: 4px`, `padding: 4px`, radius 12px, background
+  `surface-soft`, 1px `border-subtle` hairline, no shadow.
+- **Tab:** height 36px (40px if it is the page's main navigation), padding 0 14px,
+  label 13px/600, sentence case, tracking 0, radius 8px. Rest: transparent,
+  `text-secondary`. Hover: white fill, navy text. Active: `brand-navy` fill, white text.
+  Pressed: `brand-navy/90`. Focus: 2px `brand-gold-dark` ring, 2px offset.
+- **Overflow affordance is mandatory:** when the row is wider than its box, the right
+  edge fades (32px to the container background) and a 32px chevron button ("More
+  topics") scrolls one tab width; the fade disappears at the end. On touch, edge fade
+  only with `scroll-snap-type: x proximity`. A clipped strip with no fade or arrow is
+  a defect.
+- **Never wrap to two rows and never shrink a label to fit.** If more than six tabs
+  cannot fit at 390px, use a select for that surface.
+- **Markup:** `role="tablist"`, tabs `role="tab"` with `aria-selected` and
+  `aria-controls`; the panel is `role="tabpanel"` `tabindex="0"`. Arrow keys move
+  between tabs. Shared as `FilterTabs`; counts may follow the label at 12px/500.
+- **Design/audit record:** `docs/design/11-design-strategy-2026-12-24.md` § 6.2.
+
+### The Checked Stamp
+
+- **Purpose:** makes the dated-source claim visible. It is URAL's signature element and
+  replaces the invisible "last updated" line.
+- **Form:** 28×28px square, radius 2px, 1.5px `red-ink` border with a 14px St George
+  cross drawn in `--color-brand-red` inside; beside it a 12px/600 sentence-case line:
+  `Checked 24 November 2026 · 3 sources`. On navy: gold border, `red-on-navy` cross and
+  text. Minimum 32px height as a whole control.
+- **Data rule:** the date is the page's real `updatedAt` and the count is its real
+  reference count. **No page gets a stamp without both values from data.** If the count
+  is zero, omit the count — never write a number. Undated pages do not get a stamp.
+- **Behaviour:** a button with `aria-expanded` that reveals the page's source list, or
+  an anchor to the sources section where one exists.
+- **Placement:** directly after the QuickAnswer on guide pages; under the H1 on hubs
+  and visa pages. **One per page.**
+
+### Deadline strip
+
+- `red-soft` surface, 2px `red` top rule (a left stripe is refused), a small calendar
+  mark, `red-ink` 14px/600 text in the shape "eVisa required · apply 7 days before
+  departure". Used only where a sourced dated rule genuinely constrains action, and
+  never on the same viewport as the Checked Stamp or the Cross Rule.
+
+### Cross Rule and Next step
+
+- A 1px `border-subtle` full-width hairline broken near the left by a 14px red cross;
+  it marks the transition from "the answer" to the "Next step" block. **At most once
+  per page.**
+- The Next step block is one recommendation (a guide or a tool) with the reason in one
+  line — this is where the reader is inspired, after being answered. It is the place
+  for one secondary action, never a second primary.
 
 ### QuickAnswer (AEO answer block)
 - **Purpose:** the direct, extractable answer to the page's core question. It appears
@@ -470,11 +601,21 @@ establish new hotel facts.
   an explicit new-tab link and keeps the flight-planner return link localized.
 
 ### Inputs / Fields
-- **Style:** white fill, `border-default` `#CBD5E1`, `rounded-md`/`rounded-lg`.
+- **Style:** white fill, `border-default` `#CBD5E1`, `rounded-md` 10px. Label 12px/600
+  sentence case; hint 14px; error `red-ink` text with a `red` border, never red alone
+  (the message says what is wrong).
 - **Focus:** visible ring in brand gold or navy at 2–3px with offset. Never remove outline
   without an equivalent.
 - **Disabled / error:** must be defined wherever a field exists; the flight and hotel
   search widgets are the highest-risk surfaces.
+
+### Prose links
+- Inline links inside guide prose, quick answers and FAQ answers are `brand-red-ink`,
+  weight 500, underlined at 4px offset (underline 1.5px, 2px on hover); hover
+  `red-dark`; visited stays red. The underline is always present — colour is never the
+  only signal.
+- Links in navigation, footer, cards and tabs are never red. Link text is descriptive
+  ("Thailand e-Visa fee page", not "click here").
 
 ### Navigation
 - **Local implementation, 19 November 2026; deployment requires separate owner approval.**
@@ -520,8 +661,13 @@ establish new hotel facts.
 
 ### Do:
 - **Do** answer the reader's question before presenting any affiliate CTA.
+- **Do** put one primary action in each viewport; gold or navy fill only for that one.
+- **Do** use red-ink for prose links and the Checked Stamp, and only those two ideas.
+- **Do** keep type at 12px or above, sentence case, tracking 0 below 16px.
+- **Do** let gaps and the three section rhythm tokens group the page; clamp card
+  titles and excerpts to two lines.
 - **Do** text a date, price or code with `tabular-nums` so digits keep their column.
-- **Do** use the navy/ivory/gold/emerald tokens from `@theme`; if a value is genuinely
+- **Do** use the navy/ivory/gold/emerald/red tokens from `@theme`; if a value is genuinely
   missing, add a token rather than a hex literal.
 - **Do** ship a font file before naming it in `--font-*`, and keep
   `index.html`'s critical CSS and `public/fonts/fonts.css` in sync.
@@ -537,20 +683,33 @@ establish new hotel facts.
 - **Don't** name a font family that has no file in `public/fonts/`. This is the defect that
   made 205 headings render in an accidental typeface.
 - **Don't** put gold `#F6B73C` or `#D4941A` text on a light surface — use `gold-ink`.
+- **Don't** put red on gold, gold on red, or raw `#CE1124` as small text; on navy, red
+  text is `red-on-navy`. Red is never a primary button, never decorative, and never a
+  second action colour.
+- **Don't** use the St George's cross as a flag, badge, Union Jack or country marker —
+  it is an editorial mark inside the stamp and the divider only.
 - **Don't** use a thick coloured `border-left`/`border-right` on a rounded card, list item
   or callout. It is the most recognisable AI-generated-UI tell; the quick-answer blocks use
-  a tinted surface with a label instead.
+  a tinted surface with a label instead. The deadline strip uses a top rule for the same
+  reason.
+- **Don't** ship a horizontally clipped filter strip without an edge fade and a scroll
+  control; use FilterTabs.
+- **Don't** let a card be taller than its neighbours because the excerpt was not clamped.
 - **Don't** set grey text on navy or on any coloured ground — tint from the surface colour.
 - **Don't** use monospace for decorative labels, or as a costume for "technical".
 - **Don't** let an emoji stand in for an icon. Emoji render as a different picture in every
   OS and font stack; use Lucide (already bundled) or an authored SVG, one stroke weight.
 - **Don't** write `opacity: 0` as a resting state for animated content — a blocked stylesheet
   then hides it permanently. Use `animation-fill-mode: both`.
-- **Don't** set type below 10px.
+- **Don't** set type below 12px. `text-[10px]` and `text-[11px]` are defects, not steps.
+- **Don't** add uppercase tracking to anything but the page eyebrow and the QuickAnswer
+  label, and never to Bengali.
+- **Don't** use `transition-all`; name the property and keep the duration at 200ms or less.
 - **Don't** add another staggered entrance animation per hero element, and never bounce or
   elastic easing.
 - **Don't** add gradient text, glass/blur as decoration, or a zero-offset coloured halo.
-- **Don't** fabricate flight schedules, statistics, testimonials or savings claims.
+- **Don't** fabricate flight schedules, statistics, testimonials, savings claims — or a
+  "Checked" date for a page that has no dated, sourced content.
 - **Don't** restyle third-party review or affiliate widgets as URAL's own content.
 - **Don't** use `sm:text-3.5xl`-style invented class names — verify a class exists in the
   built CSS before relying on it.
