@@ -467,8 +467,13 @@ check(
   // /visa-free-countries upgrade added a destination table and a published
   // count reconciliation section in English and Bengali; the heading text feeds
   // the search index and still measures under 135 KB gzip.
-  searchIndexGzipBytes <= 135 * 1024,
-  `the bilingual site-search index stays under 135 KB gzip (${Math.ceil(searchIndexGzipBytes / 1024)} KB)`
+  // Raised to 140 KB on 23 December 2026 for the Halal London city guide and
+  // the two new UAE posts (pillar + Abu Dhabi vs Dubai), which added six
+  // search entries at 137 KB measured; per-entry text is already capped at
+  // 1200 chars per locale in scripts/prerender.ts, so growth from here is
+  // structural (new routes), not prose.
+  searchIndexGzipBytes <= 140 * 1024,
+  `the bilingual site-search index stays under 140 KB gzip (${Math.ceil(searchIndexGzipBytes / 1024)} KB)`
 );
 const preparedSiteSearch = prepareSiteSearchIndex(siteSearchEntries);
 check(
