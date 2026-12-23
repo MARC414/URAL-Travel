@@ -16,6 +16,8 @@ Any Hallmark Floor finding that contradicts `DESIGN.md` is waived **on record**,
 | Date | Gate | Reason |
 |---|---|---|
 | 2026-10-13 | impeccable `overused-font` (Inter) | Inter is self-hosted, subsetted, metric-matched to Noto Sans Bengali via `size-adjust`; load-bearing for bilingual layout. See `DESIGN.md` → Typography. |
+| 2026-12-24 | unslop "headings 400–500" | Source Serif 4 section headings and page H1 stay at 700, hero at 800, Inter headings at 600. The editorial voice is the brand; a bold serif at 24–40px reads as a masthead. Black (900) is retired on desktop headings. See `docs/design/11-design-strategy-2026-12-24.md` § 4.5. |
+| 2026-12-24 | unslop "letter-spacing 0 under 16px" (partly waived) | Kept: tracking is 0 below 16px. The single page eyebrow keeps `0.12em` (existing owner rule, `07-labels.md`); it is capped at **one per page**, not per section. |
 | (planned) | Hallmark Floor 13 (~80 words/screen) | Does not apply to Read-mode pages (long-form guides). Enforced on Persuade/Operate surfaces only. |
 | (planned) | Hallmark Floor 12/44b (hero fits 1280×800) | Homepage hero is excluded from redesign by owner decision. Applies to money-page heroes only. |
 
@@ -25,4 +27,6 @@ Any Hallmark Floor finding that contradicts `DESIGN.md` is waived **on record**,
 - Nothing deploys or merges to `main` without explicit owner instruction.
 
 ## Status
-Tier 0 foundation: steps 1–4 complete (docs created). Step 5 (baseline capture) pending tooling (puppeteer).
+Tier 0 foundation: steps 1–4 complete (docs created). Step 5 (baseline capture) was completed by the 24 December 2026 deep audit — see `10-deep-audit-2026-12-24.md` and `evidence/2026-12-24/`.
+
+**24 December 2026 — design system v2 (Phase 0, docs + tokens only).** `DESIGN.md` now carries the St George's red family, the 12px type floor, the eight-step scale, the three section-rhythm tokens, the three-shadow limit, the collapsed radius scale, and the new component specs (FilterTabs, Checked Stamp, Cross Rule, Deadline strip, one primary action per screen, prose links). New tokens are in `src/index.css` `@theme`; nothing consumes them until Phase 1. `03-spacing.md` and `04-type-scale.md` are re-measured and superseded where they disagree by `10-deep-audit-2026-12-24.md`. Execution order: `11-design-strategy-2026-12-24.md` § 11.

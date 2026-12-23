@@ -1,0 +1,2997 @@
+{
+ "home:d": {
+  "url": "https://uraltravel.co.uk/",
+  "vw": 1440,
+  "vh": 900,
+  "header": {
+   "r": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 114
+   },
+   "pos": "sticky",
+   "kids": [
+    {
+     "tag": "DIV",
+     "cls": "ural-utility-row",
+     "r": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 49
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "tag": "DIV",
+     "cls": "ural-header-container ural-utility-inner",
+     "r": {
+      "x": 120,
+      "y": 0,
+      "w": 1200,
+      "h": 48
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "tag": "HEADER",
+     "cls": "ural-primary-row",
+     "r": {
+      "x": 0,
+      "y": 49,
+      "w": 1440,
+      "h": 64
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ]
+  },
+  "firstBlocks": [
+   {
+    "tag": "DIV",
+    "cls": "space-y-12 sm:space-y-14 lg:space-y-16",
+    "r": {
+     "x": 112,
+     "y": 1434,
+     "w": 1216,
+     "h": 7782
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": true,
+    "imgBg": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "space-y-6 sm:space-y-7",
+    "r": {
+     "x": 112,
+     "y": 1434,
+     "w": 1216,
+     "h": 1824
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": true,
+    "imgBg": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "scroll-mt-24 space-y-6",
+    "r": {
+     "x": 112,
+     "y": 3322,
+     "w": 1216,
+     "h": 1339
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": true,
+    "imgBg": "none"
+   },
+   {
+    "tag": "SECTION",
+    "cls": "rounded-3xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-6",
+    "r": {
+     "x": 112,
+     "y": 4725,
+     "w": 1216,
+     "h": 227
+    },
+    "bg": "rgb(255, 255, 255)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "SECTION",
+    "cls": "ural-section w-full py-6 sm:py-8",
+    "r": {
+     "x": 112,
+     "y": 5016,
+     "w": 1216,
+     "h": 623
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": true,
+    "imgBg": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "ural-panel relative overflow-hidden bg-white text-brand-navy p-6 sm:p-",
+    "r": {
+     "x": 112,
+     "y": 5702,
+     "w": 1216,
+     "h": 841
+    },
+    "bg": "rgb(255, 255, 255)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "SECTION",
+    "cls": "ural-panel bg-white border border-border-subtle p-5 sm:p-7 shadow-xs s",
+    "r": {
+     "x": 112,
+     "y": 6607,
+     "w": 1216,
+     "h": 720
+    },
+    "bg": "rgb(255, 255, 255)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "ural-panel bg-slate-50 border border-border-subtle p-6 sm:p-8 space-y-",
+    "r": {
+     "x": 112,
+     "y": 7391,
+     "w": 1216,
+     "h": 330
+    },
+    "bg": "oklch(0.984 0.003 247.858)",
+    "hasImg": false,
+    "imgBg": "none"
+   }
+  ],
+  "cardRows": [
+   {
+    "top": 2869,
+    "n": 1,
+    "heights": [
+     250
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 250,
+     "w": 250,
+     "t": "",
+     "br": "6px",
+     "shadow": "none"
+    }
+   },
+   {
+    "top": 5175,
+    "n": 2,
+    "heights": [
+     217,
+     217
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 217,
+     "w": 598,
+     "t": "Visa & entry rules Check the visa before",
+     "br": "16px",
+     "shadow": "none"
+    }
+   },
+   {
+    "top": 5412,
+    "n": 2,
+    "heights": [
+     194,
+     194
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 194,
+     "w": 598,
+     "t": "Trip budget Build your trip budget Use y",
+     "br": "16px",
+     "shadow": "none"
+    }
+   },
+   {
+    "top": 8017,
+    "n": 1,
+    "heights": [
+     224
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 224,
+     "w": 1120,
+     "t": "\"Though initially skeptical, I took a ch",
+     "br": "24px",
+     "shadow": "none"
+    }
+   },
+   {
+    "top": 8313,
+    "n": 3,
+    "heights": [
+     215,
+     215,
+     215
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 215,
+     "w": 392,
+     "t": "Very happy blogger! As an emerging blogg",
+     "br": "24px",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0"
+    }
+   },
+   {
+    "top": 8547,
+    "n": 3,
+    "heights": [
+     195,
+     195,
+     195
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 195,
+     "w": 392,
+     "t": "An Affiliate Platform for Content Creato",
+     "br": "24px",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0"
+    }
+   }
+  ],
+  "tabRows": [
+   {
+    "cls": "flex items-center gap-1 p-1 bg-slate-100 rounded-xl overflow-x-auto sh",
+    "clientW": 520,
+    "scrollW": 520,
+    "clipped": false,
+    "h": 40,
+    "tabs": [
+     {
+      "t": "Airport Pickups",
+      "w": 139,
+      "h": 32,
+      "lines": 2,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     },
+     {
+      "t": "Tours & Passes",
+      "w": 136,
+      "h": 32,
+      "lines": 2,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     },
+     {
+      "t": "Travel eSIM",
+      "w": 116,
+      "h": 32,
+      "lines": 2,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     },
+     {
+      "t": "Car Rental",
+      "w": 108,
+      "h": 32,
+      "lines": 2,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     }
+    ]
+   }
+  ],
+  "pCount": 57,
+  "pWidths": [
+   672,
+   690,
+   448,
+   576,
+   230,
+   371,
+   1216,
+   577,
+   319,
+   552,
+   888,
+   1120
+  ],
+  "pCharsMax": 480,
+  "pLong": [
+   {
+    "w": 1120,
+    "fs": "12px",
+    "lh": "19.5px",
+    "chars": 307
+   },
+   {
+    "w": 1056,
+    "fs": "18px",
+    "lh": "29.25px",
+    "chars": 262
+   },
+   {
+    "w": 257,
+    "fs": "12px",
+    "lh": "19.5px",
+    "chars": 331
+   }
+  ]
+ },
+ "destinations:d": {
+  "url": "https://uraltravel.co.uk/destinations",
+  "vw": 1440,
+  "vh": 900,
+  "header": {
+   "r": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 114
+   },
+   "pos": "sticky",
+   "kids": [
+    {
+     "tag": "DIV",
+     "cls": "ural-utility-row",
+     "r": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 49
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "tag": "DIV",
+     "cls": "ural-header-container ural-utility-inner",
+     "r": {
+      "x": 120,
+      "y": 0,
+      "w": 1200,
+      "h": 48
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "tag": "HEADER",
+     "cls": "ural-primary-row",
+     "r": {
+      "x": 0,
+      "y": 49,
+      "w": 1440,
+      "h": 64
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ]
+  },
+  "firstBlocks": [
+   {
+    "tag": "MAIN",
+    "cls": "space-y-7",
+    "r": {
+     "x": 112,
+     "y": 162,
+     "w": 1216,
+     "h": 2002
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": true,
+    "imgBg": "none"
+   },
+   {
+    "tag": "HEADER",
+    "cls": "max-w-3xl space-y-3",
+    "r": {
+     "x": 112,
+     "y": 162,
+     "w": 768,
+     "h": 128
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "SECTION",
+    "cls": "",
+    "r": {
+     "x": 112,
+     "y": 318,
+     "w": 1216,
+     "h": 1702
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": true,
+    "imgBg": "none"
+   },
+   {
+    "tag": "NAV",
+    "cls": "rounded-2xl border border-slate-200 bg-white p-4 sm:p-5",
+    "r": {
+     "x": 112,
+     "y": 2048,
+     "w": 1216,
+     "h": 116
+    },
+    "bg": "rgb(255, 255, 255)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "SECTION",
+    "cls": "mt-16 pt-12 border-t border-slate-200/80 space-y-6",
+    "r": {
+     "x": 112,
+     "y": 2228,
+     "w": 1216,
+     "h": 738
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": true,
+    "imgBg": "none"
+   }
+  ],
+  "cardRows": [
+   {
+    "top": 318,
+    "n": 4,
+    "heights": [
+     400,
+     400,
+     400,
+     400
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 400,
+     "w": 292,
+     "t": "Nepal Nepal Destination Guide from Bangl",
+     "br": "24px",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0"
+    }
+   },
+   {
+    "top": 734,
+    "n": 4,
+    "heights": [
+     428,
+     428,
+     428,
+     428
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 428,
+     "w": 292,
+     "t": "Singapore Singapore Destination Guide fr",
+     "br": "24px",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0"
+    }
+   },
+   {
+    "top": 1177,
+    "n": 4,
+    "heights": [
+     428,
+     428,
+     428,
+     428
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 428,
+     "w": 292,
+     "t": "Paris, France Paris Itinerary from Bangl",
+     "br": "24px",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0"
+    }
+   },
+   {
+    "top": 1621,
+    "n": 1,
+    "heights": [
+     400
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 400,
+     "w": 292,
+     "t": "China China Destination Guide from the U",
+     "br": "24px",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0"
+    }
+   }
+  ],
+  "tabRows": [],
+  "pCount": 20,
+  "pWidths": [
+   768,
+   672,
+   252,
+   257
+  ],
+  "pCharsMax": 483,
+  "pLong": [
+   {
+    "w": 252,
+    "fs": "14px",
+    "lh": "22.75px",
+    "chars": 317
+   },
+   {
+    "w": 252,
+    "fs": "14px",
+    "lh": "22.75px",
+    "chars": 483
+   },
+   {
+    "w": 252,
+    "fs": "14px",
+    "lh": "22.75px",
+    "chars": 362
+   }
+  ]
+ },
+ "visa:d": {
+  "url": "https://uraltravel.co.uk/visa",
+  "vw": 1440,
+  "vh": 900,
+  "header": {
+   "r": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 114
+   },
+   "pos": "sticky",
+   "kids": [
+    {
+     "tag": "DIV",
+     "cls": "ural-utility-row",
+     "r": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 49
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "tag": "DIV",
+     "cls": "ural-header-container ural-utility-inner",
+     "r": {
+      "x": 120,
+      "y": 0,
+      "w": 1200,
+      "h": 48
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "tag": "HEADER",
+     "cls": "ural-primary-row",
+     "r": {
+      "x": 0,
+      "y": 49,
+      "w": 1440,
+      "h": 64
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ]
+  },
+  "firstBlocks": [
+   {
+    "tag": "DIV",
+    "cls": "space-y-12 sm:space-y-16",
+    "r": {
+     "x": 112,
+     "y": 162,
+     "w": 1216,
+     "h": 3181
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": true,
+    "imgBg": "none"
+   },
+   {
+    "tag": "HEADER",
+    "cls": "relative overflow-hidden rounded-3xl border border-slate-800 bg-brand-",
+    "r": {
+     "x": 112,
+     "y": 162,
+     "w": 1216,
+     "h": 308
+    },
+    "bg": "rgb(11, 20, 38)",
+    "hasImg": true,
+    "imgBg": "none"
+   },
+   {
+    "tag": "SECTION",
+    "cls": "space-y-7",
+    "r": {
+     "x": 112,
+     "y": 534,
+     "w": 1216,
+     "h": 1724
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": true,
+    "imgBg": "none"
+   },
+   {
+    "tag": "FIGURE",
+    "cls": "evisa-banner evisa-banner--horizontal",
+    "r": {
+     "x": 400,
+     "y": 2322,
+     "w": 640,
+     "h": 175
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": true,
+    "imgBg": "none"
+   },
+   {
+    "tag": "SECTION",
+    "cls": "max-w-4xl space-y-4 border-t border-slate-200 pt-9",
+    "r": {
+     "x": 112,
+     "y": 2561,
+     "w": 896,
+     "h": 231
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "SECTION",
+    "cls": "max-w-4xl space-y-5 border-t border-slate-200 pt-9",
+    "r": {
+     "x": 112,
+     "y": 2856,
+     "w": 896,
+     "h": 329
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "NAV",
+    "cls": "border-t border-slate-200 pt-8",
+    "r": {
+     "x": 112,
+     "y": 3248,
+     "w": 1216,
+     "h": 95
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "SECTION",
+    "cls": "mt-16 pt-12 border-t border-slate-200/80 space-y-6",
+    "r": {
+     "x": 112,
+     "y": 3407,
+     "w": 1216,
+     "h": 738
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": true,
+    "imgBg": "none"
+   }
+  ],
+  "cardRows": [
+   {
+    "top": 695,
+    "n": 3,
+    "heights": [
+     505,
+     505,
+     505
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 505,
+     "w": 389,
+     "t": "Nepal visa guide Explore the Nepal entry",
+     "br": "24px",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0"
+    }
+   },
+   {
+    "top": 1224,
+    "n": 3,
+    "heights": [
+     505,
+     505,
+     505
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 505,
+     "w": 389,
+     "t": "UAE visa guide Review UAE tourist visa a",
+     "br": "24px",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0"
+    }
+   },
+   {
+    "top": 1753,
+    "n": 1,
+    "heights": [
+     505
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 505,
+     "w": 389,
+     "t": "Saudi Arabia visa guide Explore Saudi vi",
+     "br": "24px",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0"
+    }
+   }
+  ],
+  "tabRows": [],
+  "pCount": 23,
+  "pWidths": [
+   672,
+   768,
+   341,
+   640,
+   896,
+   577,
+   257
+  ],
+  "pCharsMax": 372,
+  "pLong": [
+   {
+    "w": 341,
+    "fs": "14px",
+    "lh": "22.75px",
+    "chars": 301
+   },
+   {
+    "w": 341,
+    "fs": "14px",
+    "lh": "22.75px",
+    "chars": 309
+   },
+   {
+    "w": 341,
+    "fs": "14px",
+    "lh": "22.75px",
+    "chars": 301
+   }
+  ]
+ },
+ "blog:d": {
+  "url": "https://uraltravel.co.uk/blog",
+  "vw": 1440,
+  "vh": 900,
+  "header": {
+   "r": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 114
+   },
+   "pos": "sticky",
+   "kids": [
+    {
+     "tag": "DIV",
+     "cls": "ural-utility-row",
+     "r": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 49
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "tag": "DIV",
+     "cls": "ural-header-container ural-utility-inner",
+     "r": {
+      "x": 120,
+      "y": 0,
+      "w": 1200,
+      "h": 48
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "tag": "HEADER",
+     "cls": "ural-primary-row",
+     "r": {
+      "x": 0,
+      "y": 49,
+      "w": 1440,
+      "h": 64
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ]
+  },
+  "firstBlocks": [
+   {
+    "tag": "DIV",
+    "cls": "space-y-12 animate-fade-in",
+    "r": {
+     "x": 112,
+     "y": 114,
+     "w": 1216,
+     "h": 7867
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": true,
+    "imgBg": "none"
+   },
+   {
+    "tag": "SECTION",
+    "cls": "w-screen relative left-1/2 -translate-x-1/2 -mt-10 sm:-mt-12 bg-brand-",
+    "r": {
+     "x": 0,
+     "y": 114,
+     "w": 1440,
+     "h": 376
+    },
+    "bg": "rgb(11, 20, 38)",
+    "hasImg": true,
+    "imgBg": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "scroll-mt-24 space-y-4",
+    "r": {
+     "x": 112,
+     "y": 538,
+     "w": 1216,
+     "h": 54
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "space-y-8",
+    "r": {
+     "x": 112,
+     "y": 640,
+     "w": 1216,
+     "h": 4086
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": true,
+    "imgBg": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "pt-8 border-t border-slate-200 space-y-8",
+    "r": {
+     "x": 112,
+     "y": 4774,
+     "w": 1216,
+     "h": 3207
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": false,
+    "imgBg": "none"
+   }
+  ],
+  "cardRows": [
+   {
+    "top": 640,
+    "n": 3,
+    "heights": [
+     866,
+     866,
+     866
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 866,
+     "w": 387,
+     "t": "City Guides 8 min read December 22, 2026",
+     "br": "24px",
+     "shadow": "none"
+    }
+   },
+   {
+    "top": 1534,
+    "n": 3,
+    "heights": [
+     814,
+     814,
+     814
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 814,
+     "w": 387,
+     "t": "Visa & Immigration 9 min read December 2",
+     "br": "24px",
+     "shadow": "none"
+    }
+   },
+   {
+    "top": 2376,
+    "n": 3,
+    "heights": [
+     708,
+     708,
+     708
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 708,
+     "w": 387,
+     "t": "Cheap Flight Tips 10 min read December 1",
+     "br": "24px",
+     "shadow": "none"
+    }
+   },
+   {
+    "top": 3111,
+    "n": 3,
+    "heights": [
+     708,
+     708,
+     708
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 708,
+     "w": 387,
+     "t": "Travel Tips 7 min read December 9, 2026 ",
+     "br": "24px",
+     "shadow": "none"
+    }
+   },
+   {
+    "top": 3847,
+    "n": 3,
+    "heights": [
+     800,
+     800,
+     800
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 800,
+     "w": 387,
+     "t": "Hajj & Umrah 13 min read November 26, 20",
+     "br": "24px",
+     "shadow": "none"
+    }
+   }
+  ],
+  "tabRows": [
+   {
+    "cls": "flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 p-1.5 bg-slate-",
+    "clientW": 912,
+    "scrollW": 1308,
+    "clipped": true,
+    "h": 38,
+    "tabs": [
+     {
+      "t": "All Guides",
+      "w": 87,
+      "h": 32,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     },
+     {
+      "t": "Hajj & Umrah",
+      "w": 103,
+      "h": 32,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     },
+     {
+      "t": "Ziyarah & Stopovers",
+      "w": 145,
+      "h": 32,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     },
+     {
+      "t": "Visa & Immigration",
+      "w": 137,
+      "h": 32,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     },
+     {
+      "t": "Card Endorsement & BDT",
+      "w": 175,
+      "h": 32,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     },
+     {
+      "t": "Family & Budget Trips",
+      "w": 155,
+      "h": 32,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     },
+     {
+      "t": "Travel Creator Economy",
+      "w": 168,
+      "h": 32,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     },
+     {
+      "t": "Flights, Hotels & Halal Fo",
+      "w": 186,
+      "h": 32,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     },
+     {
+      "t": "Travel Tips",
+      "w": 92,
+      "h": 32,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     }
+    ]
+   },
+   {
+    "cls": "flex items-center gap-1 p-1 bg-slate-100 rounded-xl overflow-x-auto sh",
+    "clientW": 520,
+    "scrollW": 520,
+    "clipped": false,
+    "h": 40,
+    "tabs": [
+     {
+      "t": "Airport Pickups",
+      "w": 139,
+      "h": 32,
+      "lines": 2,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     },
+     {
+      "t": "Tours & Passes",
+      "w": 136,
+      "h": 32,
+      "lines": 2,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     },
+     {
+      "t": "Travel eSIM",
+      "w": 116,
+      "h": 32,
+      "lines": 2,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     },
+     {
+      "t": "Car Rental",
+      "w": 108,
+      "h": 32,
+      "lines": 2,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     }
+    ]
+   }
+  ],
+  "pCount": 23,
+  "pWidths": [
+   768,
+   339,
+   911,
+   552,
+   888,
+   1120,
+   1168,
+   1042
+  ],
+  "pCharsMax": 664,
+  "pLong": [
+   {
+    "w": 339,
+    "fs": "14px",
+    "lh": "23.1px",
+    "chars": 449
+   },
+   {
+    "w": 339,
+    "fs": "14px",
+    "lh": "23.1px",
+    "chars": 385
+   },
+   {
+    "w": 339,
+    "fs": "14px",
+    "lh": "23.1px",
+    "chars": 499
+   }
+  ]
+ },
+ "experiences:d": {
+  "url": "https://uraltravel.co.uk/experiences",
+  "vw": 1440,
+  "vh": 900,
+  "header": {
+   "r": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 114
+   },
+   "pos": "sticky",
+   "kids": [
+    {
+     "tag": "DIV",
+     "cls": "ural-utility-row",
+     "r": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 49
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "tag": "DIV",
+     "cls": "ural-header-container ural-utility-inner",
+     "r": {
+      "x": 120,
+      "y": 0,
+      "w": 1200,
+      "h": 48
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "tag": "HEADER",
+     "cls": "ural-primary-row",
+     "r": {
+      "x": 0,
+      "y": 49,
+      "w": 1440,
+      "h": 64
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ]
+  },
+  "firstBlocks": [
+   {
+    "tag": "DIV",
+    "cls": "space-y-14 animate-fade-in",
+    "r": {
+     "x": 112,
+     "y": 162,
+     "w": 1216,
+     "h": 8729
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "bg-brand-navy text-white rounded-3xl p-6 sm:p-10 lg:p-12 border border",
+    "r": {
+     "x": 112,
+     "y": 162,
+     "w": 1216,
+     "h": 486
+    },
+    "bg": "rgb(11, 20, 38)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "space-y-4",
+    "r": {
+     "x": 112,
+     "y": 704,
+     "w": 1216,
+     "h": 60
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "bg-emerald-50 border border-emerald-200 rounded-2xl p-6 sm:p-8 flex fl",
+    "r": {
+     "x": 112,
+     "y": 820,
+     "w": 1216,
+     "h": 136
+    },
+    "bg": "oklch(0.979 0.021 166.113)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "SECTION",
+    "cls": "bg-gradient-to-br from-[#0B192C] via-brand-navy to-[#0F2942] text-whit",
+    "r": {
+     "x": 112,
+     "y": 1012,
+     "w": 1216,
+     "h": 430
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": false,
+    "imgBg": "linear-gradient(to right bottom in oklab, rgb(11, 25, 44) 0%, rgb(11, 20, 38) 50%, rgb(15,"
+   },
+   {
+    "tag": "DIV",
+    "cls": "w-full bg-white rounded-2xl border border-slate-200/90 shadow-sm overf",
+    "r": {
+     "x": 112,
+     "y": 1498,
+     "w": 1216,
+     "h": 351
+    },
+    "bg": "rgb(255, 255, 255)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "space-y-12",
+    "r": {
+     "x": 112,
+     "y": 1872,
+     "w": 1216,
+     "h": 4749
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "bg-brand-navy text-white rounded-3xl p-6 sm:p-10 border border-slate-8",
+    "r": {
+     "x": 112,
+     "y": 6677,
+     "w": 1216,
+     "h": 245
+    },
+    "bg": "rgb(11, 20, 38)",
+    "hasImg": false,
+    "imgBg": "none"
+   }
+  ],
+  "cardRows": [],
+  "tabRows": [
+   {
+    "cls": "flex items-center gap-1.5 p-1.5 bg-slate-200/75 rounded-xl overflow-x-",
+    "clientW": 559,
+    "scrollW": 674,
+    "clipped": true,
+    "h": 44,
+    "tabs": [
+     {
+      "t": "All Global Hubs (7 Cities)",
+      "w": 176,
+      "h": 32,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 16px"
+     },
+     {
+      "t": "Europe, UK & USA — Tiqets ",
+      "w": 211,
+      "h": 32,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 16px"
+     },
+     {
+      "t": "Asia & Middle East — Klook",
+      "w": 262,
+      "h": 32,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 16px"
+     }
+    ]
+   },
+   {
+    "cls": "flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0",
+    "clientW": 641,
+    "scrollW": 775,
+    "clipped": true,
+    "h": 28,
+    "tabs": [
+     {
+      "t": "All Cities",
+      "w": 74,
+      "h": 28,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "6px 12px"
+     },
+     {
+      "t": "Paris",
+      "w": 52,
+      "h": 28,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "6px 12px"
+     },
+     {
+      "t": "London",
+      "w": 67,
+      "h": 28,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "6px 12px"
+     },
+     {
+      "t": "Rome",
+      "w": 56,
+      "h": 28,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "6px 12px"
+     },
+     {
+      "t": "New York City",
+      "w": 105,
+      "h": 28,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "6px 12px"
+     },
+     {
+      "t": "Dubai & Abu Dhabi",
+      "w": 131,
+      "h": 28,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "6px 12px"
+     },
+     {
+      "t": "Bangkok",
+      "w": 73,
+      "h": 28,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "6px 12px"
+     },
+     {
+      "t": "Singapore & Kuala Lumpur",
+      "w": 175,
+      "h": 28,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "6px 12px"
+     }
+    ]
+   }
+  ],
+  "pCount": 50,
+  "pWidths": [
+   640,
+   691,
+   747,
+   602,
+   1090,
+   518,
+   323,
+   501,
+   531,
+   508,
+   517,
+   572
+  ],
+  "pCharsMax": 472,
+  "pLong": [
+   {
+    "w": 747,
+    "fs": "14px",
+    "lh": "22.75px",
+    "chars": 279
+   },
+   {
+    "w": 1168,
+    "fs": "13.5px",
+    "lh": "21.9375px",
+    "chars": 472
+   },
+   {
+    "w": 257,
+    "fs": "12px",
+    "lh": "19.5px",
+    "chars": 331
+   }
+  ]
+ },
+ "home:m": {
+  "url": "https://uraltravel.co.uk/",
+  "vw": 390,
+  "vh": 844,
+  "header": {
+   "r": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 116
+   },
+   "pos": "sticky",
+   "kids": [
+    {
+     "tag": "DIV",
+     "cls": "ural-utility-row",
+     "r": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 51
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "tag": "DIV",
+     "cls": "ural-header-container ural-utility-inner",
+     "r": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 50
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "tag": "HEADER",
+     "cls": "ural-primary-row",
+     "r": {
+      "x": 0,
+      "y": 51,
+      "w": 390,
+      "h": 64
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ]
+  },
+  "firstBlocks": [
+   {
+    "tag": "DIV",
+    "cls": "space-y-12 sm:space-y-14 lg:space-y-16",
+    "r": {
+     "x": 16,
+     "y": 1471,
+     "w": 358,
+     "h": 16267
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": true,
+    "imgBg": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "space-y-6 sm:space-y-7",
+    "r": {
+     "x": 16,
+     "y": 1471,
+     "w": 358,
+     "h": 2981
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": true,
+    "imgBg": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "scroll-mt-24 space-y-6",
+    "r": {
+     "x": 16,
+     "y": 4499,
+     "w": 358,
+     "h": 4846
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": true,
+    "imgBg": "none"
+   },
+   {
+    "tag": "SECTION",
+    "cls": "rounded-3xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-6",
+    "r": {
+     "x": 16,
+     "y": 9393,
+     "w": 358,
+     "h": 443
+    },
+    "bg": "rgb(255, 255, 255)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "SECTION",
+    "cls": "ural-section w-full py-6 sm:py-8",
+    "r": {
+     "x": 16,
+     "y": 9884,
+     "w": 358,
+     "h": 1170
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": true,
+    "imgBg": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "ural-panel relative overflow-hidden bg-white text-brand-navy p-6 sm:p-",
+    "r": {
+     "x": 16,
+     "y": 11102,
+     "w": 358,
+     "h": 1253
+    },
+    "bg": "rgb(255, 255, 255)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "SECTION",
+    "cls": "ural-panel bg-white border border-border-subtle p-5 sm:p-7 shadow-xs s",
+    "r": {
+     "x": 16,
+     "y": 12404,
+     "w": 358,
+     "h": 1448
+    },
+    "bg": "rgb(255, 255, 255)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "ural-panel bg-slate-50 border border-border-subtle p-6 sm:p-8 space-y-",
+    "r": {
+     "x": 16,
+     "y": 13900,
+     "w": 358,
+     "h": 820
+    },
+    "bg": "oklch(0.984 0.003 247.858)",
+    "hasImg": false,
+    "imgBg": "none"
+   }
+  ],
+  "cardRows": [
+   {
+    "top": 4094,
+    "n": 1,
+    "heights": [
+     250
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 250,
+     "w": 250,
+     "t": "",
+     "br": "6px",
+     "shadow": "none"
+    }
+   },
+   {
+    "top": 10060,
+    "n": 1,
+    "heights": [
+     234
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 234,
+     "w": 358,
+     "t": "Visa & entry rules Check the visa before",
+     "br": "16px",
+     "shadow": "none"
+    }
+   },
+   {
+    "top": 10314,
+    "n": 1,
+    "heights": [
+     257
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 257,
+     "w": 358,
+     "t": "Application help Get help with the appli",
+     "br": "16px",
+     "shadow": "none"
+    }
+   },
+   {
+    "top": 10590,
+    "n": 1,
+    "heights": [
+     186
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 186,
+     "w": 358,
+     "t": "Trip budget Build your trip budget Use y",
+     "br": "16px",
+     "shadow": "none"
+    }
+   },
+   {
+    "top": 10796,
+    "n": 1,
+    "heights": [
+     234
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 234,
+     "w": 358,
+     "t": "Flights Compare flights from your city B",
+     "br": "16px",
+     "shadow": "none"
+    }
+   },
+   {
+    "top": 15133,
+    "n": 1,
+    "heights": [
+     396
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 396,
+     "w": 294,
+     "t": "\"Though initially skeptical, I took a ch",
+     "br": "24px",
+     "shadow": "none"
+    }
+   }
+  ],
+  "tabRows": [
+   {
+    "cls": "flex items-center gap-1 p-1 bg-slate-100 rounded-xl overflow-x-auto sh",
+    "clientW": 318,
+    "scrollW": 520,
+    "clipped": true,
+    "h": 40,
+    "tabs": [
+     {
+      "t": "Airport Pickups",
+      "w": 139,
+      "h": 32,
+      "lines": 2,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     },
+     {
+      "t": "Tours & Passes",
+      "w": 136,
+      "h": 32,
+      "lines": 2,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     },
+     {
+      "t": "Travel eSIM",
+      "w": 116,
+      "h": 32,
+      "lines": 2,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     },
+     {
+      "t": "Car Rental",
+      "w": 108,
+      "h": 32,
+      "lines": 2,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     }
+    ]
+   }
+  ],
+  "pCount": 57,
+  "pWidths": [
+   358,
+   316,
+   274,
+   302,
+   326,
+   226,
+   286,
+   240,
+   294,
+   270,
+   246,
+   318
+  ],
+  "pCharsMax": 480,
+  "pLong": [
+   {
+    "w": 286,
+    "fs": "12px",
+    "lh": "19.5px",
+    "chars": 307
+   },
+   {
+    "w": 246,
+    "fs": "16px",
+    "lh": "26px",
+    "chars": 262
+   },
+   {
+    "w": 326,
+    "fs": "12px",
+    "lh": "19.5px",
+    "chars": 331
+   }
+  ]
+ },
+ "destinations:m": {
+  "url": "https://uraltravel.co.uk/destinations",
+  "vw": 390,
+  "vh": 844,
+  "header": {
+   "r": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 116
+   },
+   "pos": "sticky",
+   "kids": [
+    {
+     "tag": "DIV",
+     "cls": "ural-utility-row",
+     "r": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 51
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "tag": "DIV",
+     "cls": "ural-header-container ural-utility-inner",
+     "r": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 50
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "tag": "HEADER",
+     "cls": "ural-primary-row",
+     "r": {
+      "x": 0,
+      "y": 51,
+      "w": 390,
+      "h": 64
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ]
+  },
+  "firstBlocks": [
+   {
+    "tag": "MAIN",
+    "cls": "space-y-7",
+    "r": {
+     "x": 16,
+     "y": 156,
+     "w": 358,
+     "h": 6123
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": true,
+    "imgBg": "none"
+   },
+   {
+    "tag": "HEADER",
+    "cls": "max-w-3xl space-y-3",
+    "r": {
+     "x": 16,
+     "y": 156,
+     "w": 358,
+     "h": 263
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "SECTION",
+    "cls": "",
+    "r": {
+     "x": 16,
+     "y": 447,
+     "w": 358,
+     "h": 5652
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": true,
+    "imgBg": "none"
+   },
+   {
+    "tag": "NAV",
+    "cls": "rounded-2xl border border-slate-200 bg-white p-4 sm:p-5",
+    "r": {
+     "x": 16,
+     "y": 6127,
+     "w": 358,
+     "h": 152
+    },
+    "bg": "rgb(255, 255, 255)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "SECTION",
+    "cls": "mt-16 pt-12 border-t border-slate-200/80 space-y-6",
+    "r": {
+     "x": 16,
+     "y": 6343,
+     "w": 358,
+     "h": 2356
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": true,
+    "imgBg": "none"
+   }
+  ],
+  "cardRows": [
+   {
+    "top": 447,
+    "n": 1,
+    "heights": [
+     429
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 429,
+     "w": 358,
+     "t": "Nepal Nepal Destination Guide from Bangl",
+     "br": "24px",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0"
+    }
+   },
+   {
+    "top": 892,
+    "n": 1,
+    "heights": [
+     401
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 401,
+     "w": 358,
+     "t": "Thailand Bangkok Destination Guide from ",
+     "br": "24px",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0"
+    }
+   },
+   {
+    "top": 1308,
+    "n": 1,
+    "heights": [
+     429
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 429,
+     "w": 358,
+     "t": "Malaysia Kuala Lumpur Decoded: Skyscrape",
+     "br": "24px",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0"
+    }
+   },
+   {
+    "top": 1753,
+    "n": 1,
+    "heights": [
+     429
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 429,
+     "w": 358,
+     "t": "UAE Dubai Destination Guide from Banglad",
+     "br": "24px",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0"
+    }
+   },
+   {
+    "top": 2198,
+    "n": 1,
+    "heights": [
+     429
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 429,
+     "w": 358,
+     "t": "Singapore Singapore Destination Guide fr",
+     "br": "24px",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0"
+    }
+   },
+   {
+    "top": 2642,
+    "n": 1,
+    "heights": [
+     429
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 429,
+     "w": 358,
+     "t": "Maldives Maldives Destination Guide from",
+     "br": "24px",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0"
+    }
+   }
+  ],
+  "tabRows": [],
+  "pCount": 20,
+  "pWidths": [
+   358,
+   326
+  ],
+  "pCharsMax": 483,
+  "pLong": [
+   {
+    "w": 326,
+    "fs": "14px",
+    "lh": "22.75px",
+    "chars": 317
+   },
+   {
+    "w": 326,
+    "fs": "14px",
+    "lh": "22.75px",
+    "chars": 483
+   },
+   {
+    "w": 326,
+    "fs": "14px",
+    "lh": "22.75px",
+    "chars": 362
+   }
+  ]
+ },
+ "visa:m": {
+  "url": "https://uraltravel.co.uk/visa",
+  "vw": 390,
+  "vh": 844,
+  "header": {
+   "r": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 116
+   },
+   "pos": "sticky",
+   "kids": [
+    {
+     "tag": "DIV",
+     "cls": "ural-utility-row",
+     "r": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 51
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "tag": "DIV",
+     "cls": "ural-header-container ural-utility-inner",
+     "r": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 50
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "tag": "HEADER",
+     "cls": "ural-primary-row",
+     "r": {
+      "x": 0,
+      "y": 51,
+      "w": 390,
+      "h": 64
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ]
+  },
+  "firstBlocks": [
+   {
+    "tag": "DIV",
+    "cls": "space-y-12 sm:space-y-16",
+    "r": {
+     "x": 16,
+     "y": 156,
+     "w": 358,
+     "h": 5446
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": true,
+    "imgBg": "none"
+   },
+   {
+    "tag": "HEADER",
+    "cls": "relative overflow-hidden rounded-3xl border border-slate-800 bg-brand-",
+    "r": {
+     "x": 16,
+     "y": 156,
+     "w": 358,
+     "h": 395
+    },
+    "bg": "rgb(11, 20, 38)",
+    "hasImg": true,
+    "imgBg": "none"
+   },
+   {
+    "tag": "SECTION",
+    "cls": "space-y-7",
+    "r": {
+     "x": 16,
+     "y": 599,
+     "w": 358,
+     "h": 3692
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": true,
+    "imgBg": "none"
+   },
+   {
+    "tag": "FIGURE",
+    "cls": "evisa-banner evisa-banner--horizontal",
+    "r": {
+     "x": 16,
+     "y": 4339,
+     "w": 358,
+     "h": 305
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": true,
+    "imgBg": "none"
+   },
+   {
+    "tag": "SECTION",
+    "cls": "max-w-4xl space-y-4 border-t border-slate-200 pt-9",
+    "r": {
+     "x": 16,
+     "y": 4692,
+     "w": 358,
+     "h": 289
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "SECTION",
+    "cls": "max-w-4xl space-y-5 border-t border-slate-200 pt-9",
+    "r": {
+     "x": 16,
+     "y": 5028,
+     "w": 358,
+     "h": 398
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "NAV",
+    "cls": "border-t border-slate-200 pt-8",
+    "r": {
+     "x": 16,
+     "y": 5475,
+     "w": 358,
+     "h": 127
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "SECTION",
+    "cls": "mt-16 pt-12 border-t border-slate-200/80 space-y-6",
+    "r": {
+     "x": 16,
+     "y": 5666,
+     "w": 358,
+     "h": 2356
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": true,
+    "imgBg": "none"
+   }
+  ],
+  "cardRows": [
+   {
+    "top": 768,
+    "n": 1,
+    "heights": [
+     480
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 480,
+     "w": 358,
+     "t": "Nepal visa guide Explore the Nepal entry",
+     "br": "24px",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0"
+    }
+   },
+   {
+    "top": 1267,
+    "n": 1,
+    "heights": [
+     502
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 502,
+     "w": 358,
+     "t": "Thailand visa guide Prepare for Thailand",
+     "br": "24px",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0"
+    }
+   },
+   {
+    "top": 1790,
+    "n": 1,
+    "heights": [
+     480
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 480,
+     "w": 358,
+     "t": "Malaysia visa guide Understand the Malay",
+     "br": "24px",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0"
+    }
+   },
+   {
+    "top": 2289,
+    "n": 1,
+    "heights": [
+     480
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 480,
+     "w": 358,
+     "t": "UAE visa guide Review UAE tourist visa a",
+     "br": "24px",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0"
+    }
+   },
+   {
+    "top": 2789,
+    "n": 1,
+    "heights": [
+     480
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 480,
+     "w": 358,
+     "t": "Singapore visa guide Plan for Singapore'",
+     "br": "24px",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0"
+    }
+   },
+   {
+    "top": 3289,
+    "n": 1,
+    "heights": [
+     502
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 502,
+     "w": 358,
+     "t": "Maldives visa guide Prepare for Maldives",
+     "br": "24px",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0"
+    }
+   }
+  ],
+  "tabRows": [],
+  "pCount": 23,
+  "pWidths": [
+   310,
+   358,
+   318,
+   326
+  ],
+  "pCharsMax": 372,
+  "pLong": [
+   {
+    "w": 318,
+    "fs": "14px",
+    "lh": "22.75px",
+    "chars": 301
+   },
+   {
+    "w": 318,
+    "fs": "14px",
+    "lh": "22.75px",
+    "chars": 309
+   },
+   {
+    "w": 318,
+    "fs": "14px",
+    "lh": "22.75px",
+    "chars": 301
+   }
+  ]
+ },
+ "blog:m": {
+  "url": "https://uraltravel.co.uk/blog",
+  "vw": 390,
+  "vh": 844,
+  "header": {
+   "r": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 116
+   },
+   "pos": "sticky",
+   "kids": [
+    {
+     "tag": "DIV",
+     "cls": "ural-utility-row",
+     "r": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 51
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "tag": "DIV",
+     "cls": "ural-header-container ural-utility-inner",
+     "r": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 50
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "tag": "HEADER",
+     "cls": "ural-primary-row",
+     "r": {
+      "x": 0,
+      "y": 51,
+      "w": 390,
+      "h": 64
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ]
+  },
+  "firstBlocks": [
+   {
+    "tag": "DIV",
+    "cls": "space-y-12 animate-fade-in",
+    "r": {
+     "x": 16,
+     "y": 116,
+     "w": 358,
+     "h": 18205
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": true,
+    "imgBg": "none"
+   },
+   {
+    "tag": "SECTION",
+    "cls": "w-screen relative left-1/2 -translate-x-1/2 -mt-10 sm:-mt-12 bg-brand-",
+    "r": {
+     "x": 0,
+     "y": 116,
+     "w": 390,
+     "h": 395
+    },
+    "bg": "rgb(11, 20, 38)",
+    "hasImg": true,
+    "imgBg": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "scroll-mt-24 space-y-4",
+    "r": {
+     "x": 16,
+     "y": 559,
+     "w": 358,
+     "h": 110
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "space-y-8",
+    "r": {
+     "x": 16,
+     "y": 717,
+     "w": 358,
+     "h": 11094
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": true,
+    "imgBg": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "pt-8 border-t border-slate-200 space-y-8",
+    "r": {
+     "x": 16,
+     "y": 11859,
+     "w": 358,
+     "h": 6462
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": false,
+    "imgBg": "none"
+   }
+  ],
+  "cardRows": [
+   {
+    "top": 717,
+    "n": 1,
+    "heights": [
+     583
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 583,
+     "w": 358,
+     "t": "City Guides 8 min read December 22, 2026",
+     "br": "24px",
+     "shadow": "none"
+    }
+   },
+   {
+    "top": 1328,
+    "n": 1,
+    "heights": [
+     830
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 830,
+     "w": 358,
+     "t": "Travel Tips 8 min read December 21, 2026",
+     "br": "24px",
+     "shadow": "none"
+    }
+   },
+   {
+    "top": 2186,
+    "n": 1,
+    "heights": [
+     656
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 656,
+     "w": 358,
+     "t": "Budget & Planning 10 min read December 2",
+     "br": "24px",
+     "shadow": "none"
+    }
+   },
+   {
+    "top": 2870,
+    "n": 1,
+    "heights": [
+     803
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 803,
+     "w": 358,
+     "t": "Visa & Immigration 9 min read December 2",
+     "br": "24px",
+     "shadow": "none"
+    }
+   },
+   {
+    "top": 3700,
+    "n": 1,
+    "heights": [
+     768
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 768,
+     "w": 358,
+     "t": "Visa & Immigration 7 min read December 1",
+     "br": "24px",
+     "shadow": "none"
+    }
+   },
+   {
+    "top": 4496,
+    "n": 1,
+    "heights": [
+     749
+    ],
+    "sameH": true,
+    "sample": {
+     "h": 749,
+     "w": 358,
+     "t": "Visa & Immigration 12 min read December ",
+     "br": "24px",
+     "shadow": "none"
+    }
+   }
+  ],
+  "tabRows": [
+   {
+    "cls": "flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 p-1.5 bg-slate-",
+    "clientW": 358,
+    "scrollW": 1308,
+    "clipped": true,
+    "h": 42,
+    "tabs": [
+     {
+      "t": "All Guides",
+      "w": 87,
+      "h": 32,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     },
+     {
+      "t": "Hajj & Umrah",
+      "w": 103,
+      "h": 32,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     },
+     {
+      "t": "Ziyarah & Stopovers",
+      "w": 145,
+      "h": 32,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     },
+     {
+      "t": "Visa & Immigration",
+      "w": 137,
+      "h": 32,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     },
+     {
+      "t": "Card Endorsement & BDT",
+      "w": 175,
+      "h": 32,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     },
+     {
+      "t": "Family & Budget Trips",
+      "w": 155,
+      "h": 32,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     },
+     {
+      "t": "Travel Creator Economy",
+      "w": 168,
+      "h": 32,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     },
+     {
+      "t": "Flights, Hotels & Halal Fo",
+      "w": 186,
+      "h": 32,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     },
+     {
+      "t": "Travel Tips",
+      "w": 92,
+      "h": 32,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     }
+    ]
+   },
+   {
+    "cls": "flex items-center gap-1 p-1 bg-slate-100 rounded-xl overflow-x-auto sh",
+    "clientW": 318,
+    "scrollW": 520,
+    "clipped": true,
+    "h": 40,
+    "tabs": [
+     {
+      "t": "Airport Pickups",
+      "w": 139,
+      "h": 32,
+      "lines": 2,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     },
+     {
+      "t": "Tours & Passes",
+      "w": 136,
+      "h": 32,
+      "lines": 2,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     },
+     {
+      "t": "Travel eSIM",
+      "w": 116,
+      "h": 32,
+      "lines": 2,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     },
+     {
+      "t": "Car Rental",
+      "w": 108,
+      "h": 32,
+      "lines": 2,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 14px"
+     }
+    ]
+   }
+  ],
+  "pCount": 23,
+  "pWidths": [
+   358,
+   310,
+   286,
+   240,
+   184
+  ],
+  "pCharsMax": 664,
+  "pLong": [
+   {
+    "w": 310,
+    "fs": "14px",
+    "lh": "23.1px",
+    "chars": 449
+   },
+   {
+    "w": 310,
+    "fs": "14px",
+    "lh": "23.1px",
+    "chars": 385
+   },
+   {
+    "w": 310,
+    "fs": "14px",
+    "lh": "23.1px",
+    "chars": 499
+   }
+  ]
+ },
+ "experiences:m": {
+  "url": "https://uraltravel.co.uk/experiences",
+  "vw": 390,
+  "vh": 844,
+  "header": {
+   "r": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 116
+   },
+   "pos": "sticky",
+   "kids": [
+    {
+     "tag": "DIV",
+     "cls": "ural-utility-row",
+     "r": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 51
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "tag": "DIV",
+     "cls": "ural-header-container ural-utility-inner",
+     "r": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 50
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "tag": "HEADER",
+     "cls": "ural-primary-row",
+     "r": {
+      "x": 0,
+      "y": 51,
+      "w": 390,
+      "h": 64
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ]
+  },
+  "firstBlocks": [
+   {
+    "tag": "DIV",
+    "cls": "space-y-14 animate-fade-in",
+    "r": {
+     "x": 16,
+     "y": 156,
+     "w": 358,
+     "h": 17491
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "bg-brand-navy text-white rounded-3xl p-6 sm:p-10 lg:p-12 border border",
+    "r": {
+     "x": 16,
+     "y": 156,
+     "w": 358,
+     "h": 1279
+    },
+    "bg": "rgb(11, 20, 38)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "space-y-4",
+    "r": {
+     "x": 16,
+     "y": 1491,
+     "w": 358,
+     "h": 108
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "bg-emerald-50 border border-emerald-200 rounded-2xl p-6 sm:p-8 flex fl",
+    "r": {
+     "x": 16,
+     "y": 1655,
+     "w": 358,
+     "h": 227
+    },
+    "bg": "oklch(0.979 0.021 166.113)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "SECTION",
+    "cls": "bg-gradient-to-br from-[#0B192C] via-brand-navy to-[#0F2942] text-whit",
+    "r": {
+     "x": 16,
+     "y": 1938,
+     "w": 358,
+     "h": 729
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": false,
+    "imgBg": "linear-gradient(to right bottom in oklab, rgb(11, 25, 44) 0%, rgb(11, 20, 38) 50%, rgb(15,"
+   },
+   {
+    "tag": "DIV",
+    "cls": "w-full bg-white rounded-2xl border border-slate-200/90 shadow-sm overf",
+    "r": {
+     "x": 16,
+     "y": 2723,
+     "w": 358,
+     "h": 608
+    },
+    "bg": "rgb(255, 255, 255)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "space-y-12",
+    "r": {
+     "x": 16,
+     "y": 3355,
+     "w": 358,
+     "h": 10314
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "hasImg": false,
+    "imgBg": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "bg-brand-navy text-white rounded-3xl p-6 sm:p-10 border border-slate-8",
+    "r": {
+     "x": 16,
+     "y": 13725,
+     "w": 358,
+     "h": 438
+    },
+    "bg": "rgb(11, 20, 38)",
+    "hasImg": false,
+    "imgBg": "none"
+   }
+  ],
+  "cardRows": [],
+  "tabRows": [
+   {
+    "cls": "flex items-center gap-1.5 p-1.5 bg-slate-200/75 rounded-xl overflow-x-",
+    "clientW": 358,
+    "scrollW": 674,
+    "clipped": true,
+    "h": 44,
+    "tabs": [
+     {
+      "t": "All Global Hubs (7 Cities)",
+      "w": 176,
+      "h": 32,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 16px"
+     },
+     {
+      "t": "Europe, UK & USA — Tiqets ",
+      "w": 211,
+      "h": 32,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 16px"
+     },
+     {
+      "t": "Asia & Middle East — Klook",
+      "w": 262,
+      "h": 32,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "8px 16px"
+     }
+    ]
+   },
+   {
+    "cls": "flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0",
+    "clientW": 358,
+    "scrollW": 775,
+    "clipped": true,
+    "h": 32,
+    "tabs": [
+     {
+      "t": "All Cities",
+      "w": 74,
+      "h": 28,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "6px 12px"
+     },
+     {
+      "t": "Paris",
+      "w": 52,
+      "h": 28,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "6px 12px"
+     },
+     {
+      "t": "London",
+      "w": 67,
+      "h": 28,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "6px 12px"
+     },
+     {
+      "t": "Rome",
+      "w": 56,
+      "h": 28,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "6px 12px"
+     },
+     {
+      "t": "New York City",
+      "w": 105,
+      "h": 28,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "6px 12px"
+     },
+     {
+      "t": "Dubai & Abu Dhabi",
+      "w": 131,
+      "h": 28,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "6px 12px"
+     },
+     {
+      "t": "Bangkok",
+      "w": 73,
+      "h": 28,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "6px 12px"
+     },
+     {
+      "t": "Singapore & Kuala Lumpur",
+      "w": 175,
+      "h": 28,
+      "lines": 1,
+      "fs": "12px",
+      "br": "16px",
+      "pad": "6px 12px"
+     }
+    ]
+   }
+  ],
+  "pCount": 50,
+  "pWidths": [
+   310,
+   326,
+   240,
+   270,
+   318,
+   278,
+   184,
+   358
+  ],
+  "pCharsMax": 472,
+  "pLong": [
+   {
+    "w": 310,
+    "fs": "12px",
+    "lh": "19.5px",
+    "chars": 279
+   },
+   {
+    "w": 318,
+    "fs": "12px",
+    "lh": "19.5px",
+    "chars": 472
+   },
+   {
+    "w": 326,
+    "fs": "12px",
+    "lh": "19.5px",
+    "chars": 331
+   }
+  ]
+ }
+}

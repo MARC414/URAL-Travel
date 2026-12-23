@@ -1,5 +1,11 @@
 # Type scale audit — URAL
 
+> **24 December 2026 — re-measured and superseded.** The 10px floor recorded below is
+> replaced by a **12px floor**; the 11px and 10px steps are retired. Current numbers:
+> 442 arbitrary sub-12px usages across 56 files (270 at 11px, 169 at 10px, 3 at 11.5px).
+> See `10-deep-audit-2026-12-24.md` § 6 and `DESIGN.md` → Typography. The findings below
+> are kept as the 25 November 2026 record.
+
 ## Declared ramp (src/index.css)
 | Step | Size | Role |
 |---|---|---|
