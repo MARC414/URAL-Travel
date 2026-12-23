@@ -383,6 +383,13 @@ export const NON_OFFICIAL_HOSTS: readonly string[] = [
   "aliftaa.jo", "binbaz.org.sa", "dar-alifta.org", "islamqa.info", "sunnah.com",
   // charities (useful reading, not an official source)
   "islamic-relief.org.uk",
+  // religious and cultural organisations — a mosque or museum publishes its own
+  // opening times and facilities, not a government rule
+  "eastlondonmosque.org.uk", "iccuk.org", "nhm.ac.uk",
+  // commercial venue (a shopping centre's facilities guide)
+  "uk.westfield.com",
+  // user-contributed halal restaurant directory — a crowd-sourced list, not a certifier
+  "zabihah.com",
   // official or corporate, but not about planning a trip
   "developers.google.com", "ftc.gov", "support.apple.com", "support.travelpayouts.com",
 ];

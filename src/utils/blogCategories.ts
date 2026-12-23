@@ -52,6 +52,7 @@ export const BLOG_CATEGORY_TABS: readonly BlogCategoryTab[] = [
     labelBn: "ফ্লাইট, হোটেল ও হালাল খাবার",
   },
   { id: "Travel Tips", labelEn: "Travel Tips", labelBn: "ট্রাভেল টিপস" },
+  { id: "City Guides", labelEn: "City Guides", labelBn: "সিটি গাইড" },
 ];
 
 /** Filter id → every post category label (both locales) that the tab groups in. */
@@ -90,6 +91,7 @@ export const BLOG_CATEGORY_GROUPINGS: Readonly<Record<string, readonly string[]>
     "Budget & Planning",
     "বাজেট ও পরিকল্পনা",
   ],
+  "City Guides": ["City Guides", "সিটি গাইড"],
 };
 
 /** True when a post's category is shown under the given filter tab. */
