@@ -75,6 +75,18 @@ listed in its Part 8. It consolidates the earlier dated material in
 [docs/01-technical-seo-aeo/](docs/01-technical-seo-aeo/PLAN-international-and-tool-audit.md) and
 [docs/02-content/2026-11-06-international-planner-proposal-review.md](docs/02-content/2026-11-06-international-planner-proposal-review.md).
 
+## Design system v2 — Phase 0 landed (24 December 2026)
+
+The design audit and strategy are in [`docs/design/`](docs/design/README.md): the
+[deep audit](docs/design/10-deep-audit-2026-12-24.md) and the
+[strategy](docs/design/11-design-strategy-2026-12-24.md). The landed Phase 0 slice — the
+updated `DESIGN.md`, the St George's red tokens in `src/index.css`, and the evidence
+folder — was merged to `main` by PR #208 (`4df5e58`). **Docs and tokens only: no page is
+restyled, no component exists yet, and nothing is deployed.** The record of the merge,
+what it does not authorise and the open visual sign-off question is
+[`docs/handoff/2026-12-24-design-system-v2.md`](docs/handoff/2026-12-24-design-system-v2.md).
+Phases 1–4 each need their own go-ahead, branch and `lint` + `build` + `verify:build` gate.
+
 ## UK-led homepage refinement — review only (26 November 2026)
 
 The owner explicitly does **not** want a massive homepage change. See the
