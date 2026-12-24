@@ -1,6 +1,6 @@
 # Design system v2 — code layer (foundation)
 
-Status: **merged to `main` (PR #210, `a44140e`) — code layer only; no public page is restyled and nothing is deployed.** Deployment needs the owner's separate explicit approval (`AGENTS.md`). Merge record: [`docs/handoff/2026-12-24-design-system-foundation.md`](../handoff/2026-12-24-design-system-foundation.md).
+Status: **merged to `main` (PR #210, `a44140e`) — code layer only; no public page is restyled and nothing is deployed.** Deployment needs the owner's separate explicit approval (`AGENTS.md`). Merge record: [`docs/handoff/2026-12-24-design-system-foundation.md`](../handoff/2026-12-24-design-system-foundation.md). Palette correction record: [`docs/handoff/2026-12-24-design-system-one-red-token.md`](../handoff/2026-12-24-design-system-one-red-token.md) (PR #212).
 
 **Palette correction, 24 December 2026 (owner ruling, one red token):** every existing URAL brand colour stays and there is exactly one red token, `--color-brand-red: #CE1124`, used for shapes and text at 24px and above only. The four derived red variants from the Phase 0 foundation (`brand-red-dark`, `brand-red-ink`, `brand-red-soft`, `brand-red-on-navy`) were removed from `src/index.css` and every consumer; this file, `DESIGN.md` and the strategy are amended in place.
 

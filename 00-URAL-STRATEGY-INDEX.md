@@ -101,6 +101,20 @@ order: [`docs/design/12-design-system-code-layer.md`](docs/design/12-design-syst
 Merge facts, verification, the open visual sign-off and what the merge does not authorise:
 [`docs/handoff/2026-12-24-design-system-foundation.md`](docs/handoff/2026-12-24-design-system-foundation.md).
 
+## Design system v2 — palette correction: one red token (24 December 2026)
+
+The owner's one-red-token ruling landed in `main` (PR #212, `b04de61`): every
+existing brand colour stays and `brand-red #CE1124` is the only red token, used
+for shapes and ≥24px text. The four derived red variants (`brand-red-dark`,
+`brand-red-ink`, `brand-red-soft`, `brand-red-on-navy`) were removed from
+`src/index.css`, the primitives and `src/styles/ui.css`. The Checked Stamp
+square and cross, the Cross Rule and the deadline top rule and calendar mark
+stay red shapes; the stamp line, deadline text and prose-link text are navy
+(ivory on navy), and the prose link carries a red underline. Guards assert the
+single token and that shared CSS never uses it as a text colour. **No public
+page is restyled and nothing is deployed.** Record, verification and scope
+limits: [`docs/handoff/2026-12-24-design-system-one-red-token.md`](docs/handoff/2026-12-24-design-system-one-red-token.md).
+
 ## UK-led homepage refinement — review only (26 November 2026)
 
 The owner explicitly does **not** want a massive homepage change. See the
