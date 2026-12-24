@@ -59,7 +59,7 @@ The owner's ruling of 24 December 2026: keep every existing URAL brand colour (i
 
 Built output: zero `brand-red-(dark|ink|soft|on-navy)` occurrences in built CSS. The catalogue at `/tools?admin&design` lists 9 brand swatches; computed colours are `#CE1124` for the stamp square border and cross, the deadline top rule and calendar mark and the prose-link underline, navy/ivory for text, and gold for the navy-tone stamp border.
 
-**Pre-existing issue observed, not changed by PR #212:** the inline critical-CSS reset in `index.html` (`*,::before,::after{border-width:0;border-style:solid;border-color:currentColor}`, unlayered) overrides Tailwind v4 border utilities, which live in `@layer utilities`. In the browser, `.border*` utility widths compute to `0px` until that reset conflict is fixed. It is not caused by this palette change and is not repaired here.
+**Pre-existing issue observed, not changed by PR #212:** the inline critical-CSS reset in `index.html` (`*,::before,::after{border-width:0;border-style:solid;border-color:currentColor}`, unlayered) overrides Tailwind v4 border utilities, which live in `@layer utilities`. In the browser, `.border*` utility widths compute to `0px` until that reset conflict is fixed. It is not caused by this palette change and is not repaired here. **Resolved in the follow-up cascade fix (PR #214, `d4e0e8a`):** the reset now sits inside `@layer base`; record: [`2026-12-24-design-system-critical-reset-layer.md`](2026-12-24-design-system-critical-reset-layer.md).
 
 ## 4. What this record does NOT authorise
 
@@ -67,7 +67,7 @@ Built output: zero `brand-red-(dark|ink|soft|on-navy)` occurrences in built CSS.
 - **No public page is restyled.** No public page consumes the primitives; the palette change lives in tokens, primitives, catalogue, guards and docs.
 - **No Phase 1 codemod.** The 442 sub-12px and 111 `transition-all` usages outside `src/components/ui/` remain; those gates are still non-blocking; legacy radii are untouched.
 - **No blog-body, FAQ, table, copy, fact, price, partner data or consent change.** `src/data/*`, `content/blog/*` and the owner's dirty `docs/growth/*` are untouched.
-- **No fix of the pre-existing critical-CSS border reset** (see § 3); that is a separate cascade issue.
+- **No fix of the pre-existing critical-CSS border reset** (see § 3); that is a separate cascade issue (fixed separately in PR #214: [`2026-12-24-design-system-critical-reset-layer.md`](2026-12-24-design-system-critical-reset-layer.md)).
 - **No visual sign-off is given by this merge.** The red/gold direction and the Checked Stamp still await the owner's eye; PR 3 surfaces remain gated on it.
 - **It does not approve Phases 1–4 as a whole.** Each later phase is its own branch with its own `lint` + `build` + `verify:build` gate.
 

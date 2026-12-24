@@ -115,6 +115,18 @@ single token and that shared CSS never uses it as a text colour. **No public
 page is restyled and nothing is deployed.** Record, verification and scope
 limits: [`docs/handoff/2026-12-24-design-system-one-red-token.md`](docs/handoff/2026-12-24-design-system-one-red-token.md).
 
+## Design system v2 — critical reset layer fix (24 December 2026)
+
+The unlayered inline critical-CSS universal reset in `index.html` — which outranked
+Tailwind v4's `@layer utilities` and zeroed every `.border*` width utility (border-colour
+utilities lost to `currentColor`) — now sits inside `@layer base` (PR #214, `d4e0e8a`).
+A new `verify:build` guard asserts the single reset stays layered; **all 678 checks
+passed**. The Checked Stamp square and cross, the deadline top rule, cards and inputs
+now render their intended borders in the browser, and the same fix restores existing
+public-page border utilities. **No token, primitive, content or copy change and nothing
+is deployed.** Record, verification and scope limits:
+[`docs/handoff/2026-12-24-design-system-critical-reset-layer.md`](docs/handoff/2026-12-24-design-system-critical-reset-layer.md).
+
 ## UK-led homepage refinement — review only (26 November 2026)
 
 The owner explicitly does **not** want a massive homepage change. See the
