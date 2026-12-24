@@ -446,8 +446,11 @@ the home "Travel Essentials" strip.
 - **Markup:** `src/components/QuickAnswer.tsx`. Props: `id` (preserve verbatim — GuideJumpNav
   and the guide-map checks depend on these anchors), `label`, `children`, `bodyClassName`.
 - **Style:** `rounded-xl`, `bg-bg-subtle` (the warm ivory surface), `p-5`, and a
-  `ring-1 ring-brand-navy/[0.07]` edge. Label is Inter at `label-micro`, uppercase,
-  `tracking-[0.1em]`.
+  `ring-1 ring-brand-navy/[0.07]` edge. Label is Inter at the Meta size (12px/600),
+  uppercase, `tracking-[0.12em]`; it is the one other permitted uppercase label beside the
+  page eyebrow. The component in `src/components/QuickAnswer.tsx` still renders the retired
+  11px `tracking-[0.1em]` label; the Phase 1 codemod migrates it to this line (see
+  `docs/design/12-design-system-code-layer.md`).
 - **It has no side stripe.** The seven copies it replaced each carried a 4px left border,
   which is the most recognisable generated-UI tell and the most common detector finding on
   this repo. The tinted surface, the defined edge and the label carry the block instead.
@@ -656,6 +659,69 @@ establish new hotel facts.
   is cancelled.
 - This implementation preserves page bodies and existing commercial/footer
   support blocks. It does not resolve wider catalogue, article or analytics debt.
+
+## System in code (design system v2)
+
+This section maps the contract above to the code that implements it. The living
+catalogue is the fast check: open any page with `?admin&design` (for example
+`/tools?admin&design`). It is owner/operator only, lazy-loaded behind `isAdmin`,
+never prerendered, and absent from every sitemap and the site-search index.
+
+### Token layers — `src/index.css`
+
+| Layer | Where | What |
+|---|---|---|
+| Primitives / theme | `@theme` | Brand navy, emerald, ivory, gold and St George's red families; `--color-bg-*`, `--color-text-*`, `--color-border-*`, `--color-surface-soft`; shape, elevation and easing (`--radius-chip/control/action/card/panel/pill`, `--shadow-card/float`, `--ease-out-soft`). |
+| Legacy scale | `:root` | `--text-*`, `--fw-*`, `--lh-*`, `--ls-*`, the legacy `--radius-sm/md/lg/xl/2xl/full` values and `--container-*`. The legacy radius values stay untouched until the Phase 1 codemod. |
+| Rhythm | `:root` + `@media (max-width: 767px)` | `--section-py` (5rem / 3.5rem), `--section-py-sm` (3rem / 2.5rem), `--section-py-lg` (8rem / 5rem). Declared; consumed from Phase 1. |
+| Motion | `:root` | `--motion-fast: 150ms`, `--motion-base: 200ms`. Components use Tailwind's `duration-150` / `duration-200`. |
+
+Generated utilities the primitives use: `rounded-chip|control|action|card|panel|pill`,
+`shadow-card|float`, `ease-out-soft`. Never put a raw hex in a primitive; add or use a token.
+
+### Shared primitives — `src/components/ui/`
+
+| Component | File | Spec | Notes |
+|---|---|---|---|
+| `Button` (+ `buttonClassName`) | `Button.tsx` | Buttons | `primary` (gold, 12px, 48px / 44px mobile), `secondary` (outlined, 10px, 44px), `text` (44px, no fill). Light / navy tone. |
+| `Badge` | `Badge.tsx` | Chips / Badges | `rounded-full`, 12px/600, `gold` / `neutral` / `navy`, optional uppercase at `0.12em`. |
+| `Card`, `CardMeta`, `CardTitle`, `CardExcerpt` | `Card.tsx` | Cards / Containers | 16px card or 24px panel; flat at rest; 2px lift + float shadow only when `interactive`; 2-line clamps. |
+| `FilterTabs` | `FilterTabs.tsx` | FilterTabs | tablist / tab, roving tab index, Arrow / Home / End keys, 36px (40px main-nav) tabs at 13px/600, 32px edge fade + "More topics" chevron on hover-capable pointers, scroll-snap on touch. |
+| `CheckedStamp` (+ `hasCheckedStampData`) | `CheckedStamp.tsx` | The Checked Stamp | 28px square and 14px cross beside 12px/600 `Checked <date> · N sources`. No date renders nothing; a zero count omits the number; button with `aria-expanded` or anchor to sources. |
+| `DeadlineStrip` | `DeadlineStrip.tsx` | Deadline strip | `red-soft`, 2px red top rule, calendar mark, `red-ink` 14px/600. |
+| `CrossRule` | `CrossRule.tsx` | Cross Rule and Next step | 1px `border-subtle` hairline broken by a 14px red cross; light / navy. |
+| `Accordion` | `Accordion.tsx` | FAQ / Callouts | Native `<details>/<summary>`, 48px summary, rotating plus mark; reserved for the deferred blog FAQ pass. |
+| `DataTable` | `DataTable.tsx` | Tables | Styled wrapper over the `.ural-table` element defaults; reserved for the deferred blog table pass. |
+
+Shared CSS that Tailwind utilities cannot express lives in `src/styles/ui.css`
+(imported from `src/index.css`): `.ural-prose-link`, `.ural-filter-tabs__*`,
+`.ural-accordion__*`, `.ural-table*`, and the reduced-motion block.
+
+### Guards — `scripts/verify-build.ts`
+
+The design-system section of `verify:build` asserts that:
+
+- the red, shape, shadow, easing, motion and section-rhythm token declarations are
+  present in `src/index.css`, and the legacy `:root` radius values have not changed;
+- the primitive files exist, and `src/components/ui/**` contains no raw hex, no
+  sub-12px arbitrary text class, no `transition-all` and no thick coloured side stripe;
+- `CheckedStamp` keeps its data rule in code, and `FilterTabs` keeps tab semantics, the
+  edge fade and the overflow control;
+- `DesignCatalogue` stays lazy, gated behind `isAdmin + ?design`, ships as its own chunk,
+  and appears in no built HTML, XML or site-search-index file;
+- the built CSS actually emits the new radius, shadow and easing utilities and the motion
+  variables.
+
+The repo-wide 12px-floor and `transition-all` gates are **not blocking yet**: 442 legacy
+sub-12px usages and 111 `transition-all` usages remain across the rest of `src/`. They
+become blocking in Phase 1 after the codemod
+(`docs/design/12-design-system-code-layer.md`).
+
+### Adoption status
+
+Foundation only. No public page consumes the primitives yet; the internal catalogue does.
+The adoption sequence is in `docs/design/11-design-strategy-2026-12-24.md` § 11 and
+`docs/design/12-design-system-code-layer.md`; blog bodies wait for the content upgrade.
 
 ## Do's and Don'ts
 

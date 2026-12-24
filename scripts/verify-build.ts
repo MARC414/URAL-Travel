@@ -9883,6 +9883,218 @@ checkBangladeshHubBuild(DIST_DIR, check);
   }
 }
 
+// --- Design system v2: token layer, code layer and catalogue guards ---------
+// DESIGN.md is the contract; these guards make its code half true at build
+// time. Phase 0 added the tokens, this PR adds the shared primitives and the
+// internal catalogue. The repo-wide 12px floor and transition-all gates stay
+// non-blocking until the Phase 1 codemod removes the 442 legacy usages.
+{
+  const escapeRe = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const requiredTokens: Array<[string, string]> = [
+    ["--color-brand-red", "#CE1124"],
+    ["--color-brand-red-dark", "#A50D1C"],
+    ["--color-brand-red-ink", "#B01020"],
+    ["--color-brand-red-soft", "#FBE3E5"],
+    ["--color-brand-red-on-navy", "#FF8A8A"],
+    ["--radius-chip", "6px"],
+    ["--radius-control", "10px"],
+    ["--radius-action", "12px"],
+    ["--radius-card", "16px"],
+    ["--radius-panel", "24px"],
+    ["--radius-pill", "9999px"],
+    ["--shadow-card", "0 1px 2px rgba(11, 20, 38, 0.05)"],
+    ["--shadow-float", "0 12px 32px rgba(11, 20, 38, 0.10)"],
+    ["--ease-out-soft", "cubic-bezier(0.16, 1, 0.3, 1)"],
+    ["--motion-fast", "150ms"],
+    ["--motion-base", "200ms"],
+    ["--section-py", "5rem"],
+    ["--section-py", "3.5rem"],
+    ["--section-py-sm", "3rem"],
+    ["--section-py-sm", "2.5rem"],
+    ["--section-py-lg", "8rem"],
+    ["--section-py-lg", "5rem"],
+  ];
+  const missingTokens = requiredTokens
+    .filter(([name, value]) => !new RegExp(`${escapeRe(name)}\\s*:\\s*${escapeRe(value)}`).test(indexCss))
+    .map(([name, value]) => `${name}: ${value}`);
+  check(
+    missingTokens.length === 0,
+    missingTokens.length === 0
+      ? `design tokens: all ${requiredTokens.length} design system v2 token declarations are in src/index.css`
+      : `design tokens: missing in src/index.css: ${missingTokens.join(", ")}`
+  );
+
+  // The visible radius codemod is Phase 1; the legacy :root values must not
+  // drift while the new names are being adopted.
+  const legacyRadius: Array<[string, string]> = [
+    ["--radius-sm", "6px"],
+    ["--radius-md", "10px"],
+    ["--radius-lg", "16px"],
+    ["--radius-xl", "20px"],
+    ["--radius-2xl", "24px"],
+    ["--radius-full", "9999px"],
+  ];
+  const changedLegacyRadius = legacyRadius
+    .filter(([name, value]) => !new RegExp(`${escapeRe(name)}\\s*:\\s*${escapeRe(value)}[;\\s]`).test(indexCss))
+    .map(([name]) => name);
+  check(
+    changedLegacyRadius.length === 0,
+    changedLegacyRadius.length === 0
+      ? "design tokens: legacy radius values untouched (the visible codemod is Phase 1)"
+      : `design tokens: legacy radius values changed before the Phase 1 codemod: ${changedLegacyRadius.join(", ")}`
+  );
+
+  const uiDir = path.join(ROOT_DIR, "src", "components", "ui");
+  const uiEntries = fs.existsSync(uiDir) ? fs.readdirSync(uiDir, { withFileTypes: true }) : [];
+  const uiTsxFiles = uiEntries
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".tsx"))
+    .map((entry) => path.join(uiDir, entry.name));
+  const requiredUiFiles = [
+    "Accordion.tsx",
+    "Badge.tsx",
+    "Button.tsx",
+    "Card.tsx",
+    "CheckedStamp.tsx",
+    "CrossRule.tsx",
+    "DataTable.tsx",
+    "DeadlineStrip.tsx",
+    "FilterTabs.tsx",
+    "index.ts",
+  ];
+  const missingUiFiles = requiredUiFiles.filter((name) => !fs.existsSync(path.join(uiDir, name)));
+  check(
+    missingUiFiles.length === 0,
+    missingUiFiles.length === 0
+      ? `design system code layer: ${requiredUiFiles.length} shared primitives present in src/components/ui`
+      : `design system code layer: missing ${missingUiFiles.join(", ")}`
+  );
+
+  const uiCss = read(path.join(ROOT_DIR, "src", "styles", "ui.css")) ?? "";
+  check(
+    uiCss.includes(".ural-prose-link") &&
+      uiCss.includes(".ural-filter-tabs__fade") &&
+      uiCss.includes(".ural-accordion__summary") &&
+      uiCss.includes(".ural-table"),
+    "design system code layer: src/styles/ui.css carries the prose-link, filter-tab, accordion and table classes"
+  );
+
+  const uiProblems: string[] = [];
+  const subTwelveArbitrary = /\btext-\[(\d+(?:\.\d+)?)px\]/g;
+  const thickSideStripe = /\bborder-[lr]-(?:[2-9]|\d{2,})\b|\bborder-[lr]-\[(?:[2-9]|\d{2,})px\]/;
+  for (const file of uiTsxFiles) {
+    const source = fs.readFileSync(file, "utf8");
+    const relative = path.relative(ROOT_DIR, file).replace(/\\/g, "/");
+    if (/#[0-9A-Fa-f]{3,8}\b/.test(source)) uiProblems.push(`${relative}: raw hex colour`);
+    if (/\btransition-all\b/.test(source)) uiProblems.push(`${relative}: transition-all`);
+    if (thickSideStripe.test(source)) uiProblems.push(`${relative}: thick coloured side stripe`);
+    for (const match of source.matchAll(subTwelveArbitrary)) {
+      if (Number(match[1]) < 12) uiProblems.push(`${relative}: ${match[0]} is below the 12px floor`);
+    }
+  }
+  check(
+    uiProblems.length === 0,
+    uiProblems.length === 0
+      ? `design system primitives: ${uiTsxFiles.length} source files use tokens only (no raw hex, no sub-12px text, no transition-all, no thick side stripe)`
+      : `design system primitives: ${uiProblems.slice(0, 6).join("; ")}`
+  );
+
+  const stampSource = read(path.join(uiDir, "CheckedStamp.tsx")) ?? "";
+  check(
+    /if \(!updatedAt\) return null/.test(stampSource) &&
+      /sourceCount > 0/.test(stampSource) &&
+      /aria-expanded=\{expanded\}/.test(stampSource),
+    "CheckedStamp enforces its data rule in code: no date renders nothing, a zero count is omitted, and the source list is an aria-expanded button"
+  );
+
+  const filterTabsSource = read(path.join(uiDir, "FilterTabs.tsx")) ?? "";
+  check(
+    /role="tablist"/.test(filterTabsSource) &&
+      /role="tab"/.test(filterTabsSource) &&
+      /aria-selected=/.test(filterTabsSource) &&
+      /ural-filter-tabs__fade/.test(filterTabsSource) &&
+      /moreLabel/.test(filterTabsSource),
+    "FilterTabs keeps the tablist/tab semantics, the edge fade and the overflow control (DESIGN.md -> FilterTabs)"
+  );
+
+  const appSource = read(path.join(ROOT_DIR, "src", "App.tsx")) ?? "";
+  const catalogueWiring =
+    /const DesignCatalogue = React\.lazy\(\(\) => import\("\.\/components\/DesignCatalogue"\)\)/.test(appSource) &&
+    /const designCatalogue = isAdmin && searchParams\.has\("design"\)/.test(appSource) &&
+    /isAdmin && designCatalogue/.test(appSource);
+  check(
+    catalogueWiring,
+    catalogueWiring
+      ? "design catalogue: lazy-loaded and gated behind isAdmin + ?design in src/App.tsx"
+      : "design catalogue: it must stay lazy (React.lazy) and gated behind isAdmin + ?design in src/App.tsx"
+  );
+
+  const catalogueLeaks: string[] = [];
+  const catalogueMarker = /data-design-catalogue|DesignCatalogue|\?design=/;
+  const scanTargets: string[] = [];
+  if (fs.existsSync(DIST_DIR)) {
+    (function walkPublic(dir: string) {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          if (entry.name === "assets") continue;
+          walkPublic(full);
+        } else if (entry.name.endsWith(".html") || entry.name.endsWith(".xml")) {
+          scanTargets.push(full);
+        }
+      }
+    })(DIST_DIR);
+  }
+  const searchIndexPath = path.join(DIST_DIR, "site-search-index.json");
+  if (fs.existsSync(searchIndexPath)) scanTargets.push(searchIndexPath);
+  for (const file of scanTargets) {
+    if (catalogueMarker.test(fs.readFileSync(file, "utf8"))) catalogueLeaks.push(path.relative(ROOT_DIR, file).replace(/\\/g, "/"));
+  }
+  check(
+    catalogueLeaks.length === 0 && scanTargets.length > 0,
+    catalogueLeaks.length === 0 && scanTargets.length > 0
+      ? `design catalogue: absent from ${scanTargets.length} built HTML/XML/search-index files (never prerendered, never in a sitemap)`
+      : catalogueLeaks.length > 0
+        ? `design catalogue leaked into prerendered output: ${catalogueLeaks.slice(0, 5).join(", ")}`
+        : "design catalogue: no built HTML/XML/search-index files found to scan"
+  );
+
+  const assetsDir = path.join(DIST_DIR, "assets");
+  const assetNames = fs.existsSync(assetsDir) ? fs.readdirSync(assetsDir) : [];
+  const catalogueChunks = assetNames.filter((name) => /^DesignCatalogue-.*\.js$/.test(name));
+  check(
+    catalogueChunks.length === 1,
+    catalogueChunks.length === 1
+      ? `design catalogue: ships as its own lazy chunk (${catalogueChunks[0]})`
+      : `design catalogue: expected one lazy DesignCatalogue chunk in dist/assets, found ${catalogueChunks.length}`
+  );
+
+  const builtCss = assetNames
+    .filter((name) => name.endsWith(".css"))
+    .map((name) => fs.readFileSync(path.join(assetsDir, name), "utf8"))
+    .join("\n");
+  const builtDesignClasses = [
+    ".rounded-chip",
+    ".rounded-control",
+    ".rounded-action",
+    ".rounded-card",
+    ".rounded-panel",
+    ".rounded-pill",
+    ".shadow-card",
+    ".shadow-float",
+    ".ease-out-soft",
+  ];
+  const missingBuiltClasses = builtDesignClasses.filter((cls) => !builtCss.includes(cls));
+  check(
+    missingBuiltClasses.length === 0 &&
+      builtCss.includes("--ease-out-soft") &&
+      builtCss.includes("--motion-fast") &&
+      builtCss.includes("--motion-base"),
+    missingBuiltClasses.length === 0
+      ? `design tokens compile: the built CSS emits ${builtDesignClasses.length} shape/elevation/easing utilities and the motion variables`
+      : `design tokens compile: built CSS is missing ${missingBuiltClasses.join(", ")}`
+  );
+}
+
 // --- Report ----------------------------------------------------------------
 // Keep this block LAST. The checks above only count if it runs after them; when
 // it sat in the middle of the file, guards appended below it could fail without
