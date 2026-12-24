@@ -27,6 +27,9 @@ the [publication standard](11-PUBLICATION-STANDARD-V2.md) and docs 13–14. The 
 | **The PDF's Saudi fee pages did not respond** when checked 24 Dec: `ksavisa.sa` and `mofa.gov.sa` both returned 000, `visa.visitsaudi.com` returned 403. GOV.UK's entry-requirements page publishes no fee at all | Direct request, 24 Dec |
 | **Golden Visa is sourceable.** u.ae's page (updated 28 Jul 2026) publishes categories, durations, and the AED 2m / AED 250,000 figures | Fetched 24 Dec |
 | **The long-term UAE residence family is open.** Green visa, Blue visa, jobseeker, retirement, remote-work residence: 0 mentions sitewide; every u.ae page returns 200 | `grep` over `src/`; probe 24 Dec |
+| **Days 6 and 7 shipped early (24 Dec).** Both articles corrected against the live official pages, not the PDF: Thailand's unsourced "verified in late 2026 / actively enforced" sentence is gone, and Malaysia's unsourced BDT 3,800–4,200 fee and BDT 80,000–2,00,000 threshold are gone from every page that carried them | Commits on `content/fix-halal-london` |
+| **The PDF's Malaysia fee figure does not survive checking.** It states RM105 + RM20 = RM125 and attributes RM20 to the IMI fee page. That page (fetched 24 Dec) shows RM105.00 and a tiered convenience charge (0.8% e-commerce/Mastercard, 1.7% e-wallet) but **no RM20 and no nationality rate for Bangladesh**, so the articles publish RM105 and send the reader to the portal for the total | `malaysiavisa.imi.gov.my/assets/faq/fee-charges.html`, fetched 24 Dec |
+| **The PDF's Thai loan/FDR/DPS exclusion could not be verified.** It cites a separate "mandatory-requirements notice" that could not be located, and the Dhaka tourist-visa page does not carry it, so that paragraph was removed rather than published on the PDF's word alone | Dhaka page fetched 24 Dec; notice not found |
 
 **What this means.** The bottleneck is no longer topics. It is that the only fee evidence for the Saudi
 routes comes from a document whose own sources will not load, so the honest publication is "the FCDO
@@ -50,16 +53,16 @@ cadence rule: if a day slips, the order holds and the rest shifts; never compres
 | 3 | 25 Dec | Upgrade | UK visa: fee section + 2 FAQs, ETA vs e-Visa vs waiver | UK | PAA 1, 4 + owner PDF | None | **Done** `4dd3a36` |
 | 4 | 26 Dec | Upgrade | UK–Saudi flights: "Birmingham to Jeddah", no non-stop | UK | Related 16, 23 | None | Open |
 | 5 | 27 Dec | Upgrade | Ramadan Umrah 2027: off-peak baseline | UK | Related 19, 21, 22 + owner PDF (3 dated quotes) | None — the PDF supplies the quotes | Open |
-| 6 | 28 Dec | Upgrade | Malaysia eVisa: replace the BDT figures with RM105 + RM20, the dated Dhaka checklist, and the VDR answer | BD | Owner PDF + backlog #8 | **Unblocked by the PDF** | Open |
-| 7 | 29 Dec | Upgrade | Thailand e-Visa: remove "actively enforced"; add the THB 20,000/BDT 60,000 table, the business-account rule and the group rule | BD | Owner PDF + backlog #6 | **Unblocked by the PDF** | Open |
+| 6 | 28 Dec | Upgrade | Malaysia eVisa: replace the BDT figures with the dated IMI fee, the dated Dhaka checklist, and the VDR answer | BD | IMI fee page + Dhaka checklist (both checked 24 Dec) + backlog #8 | None | **Done early, 24 Dec** |
+| 7 | 29 Dec | Upgrade | Thailand e-Visa: remove "actively enforced"; add the verified financial-evidence table, the business-account rule and the group rule | BD | Dhaka embassy page (checked 24 Dec) + backlog #6 | None | **Done early, 24 Dec** |
 
 ### Week 2 — UAE depth and BD rescue (30 Dec – 5 Jan)
 
 | Day | Date | Type | Item | M | Src | Gate |
 |---|---|---|---|---|---|---|
-| 8 | 30 Dec | Upgrade | Madinah-first routings: Birmingham-origin line + airport summary table | UK | Related 16, 23 | None |
-| 9 | 31 Dec | New | **UAE Green Visa and remote-work residence for Bangladeshis** → `/blog/uae-green-visa-freelancers-bangladesh-2027` | BD | u.ae Green-visa + remote-work pages | None — pages return 200 |
-| 10 | 1 Jan | New | `/visa/sri-lanka-visa`. eVisas: from $129; GOV.UK confirms ETAs are free, 30 days | BD | Backlog #9 | None |
+| 8 | 30 Dec | Upgrade | Madinah-first routings: Birmingham-origin line + airport summary table | UK | Related 16, 23 + day 4's KAYAK BHX–JED figures (14 Nov 2026) | **Done 24 Dec** — Birmingham row, prose and airport table, EN and BN |
+| 9 | 31 Dec | New | **UAE Green Visa and remote-work residence for Bangladeshis** → `/blog/uae-green-visa-freelancers-bangladesh-2027` | BD | u.ae Green-visa (updated 28 Jul 2026) + remote-work page (updated 7 Aug 2026) | **Written 24 Dec** — both sources verified 24 Dec |
+| 10 | 1 Jan | New | `/visa/sri-lanka-visa`. **Correction 24 Dec:** eta.gov.lk grants a free 30-day ETA to 40 nationalities and **Bangladesh is not one of them**; the portal publishes no fee for it. eVisas' $129 is a service price, not the official fee, and GOV.UK's "free" applies to British citizens only. The page must say "fee shown at application" | BD | Backlog #9 + eta.gov.lk (checked 24 Dec 2026) | None |
 | 11 | 2 Jan | Upgrade | `/visa-free-countries`: "how many" reconciliation, Sri Lanka and UAE-visa-on-arrival headings, transit section | BD | r/PassportPorn, r/travel, GSC 37 impressions / 0 clicks | None |
 | 12 | 3 Jan | Upgrade | UK fraud guide: generic named-agent vetting checklist, no brand page | UK | PAA 6, related 18 | None |
 | 13 | 4 Jan | New | `/visa/kenya-visa`. eVisas: from $79, eTA required | BD | Backlog #10 | None |
@@ -70,12 +73,12 @@ cadence rule: if a day slips, the order holds and the rest shifts; never compres
 | Day | Date | Type | Item | M | Src | Gate |
 |---|---|---|---|---|---|---|
 | 15 | 6 Jan | Upgrade | Hajj 2027 UK: one "Hajj is not Umrah" boundary line, link the 2027 page | UK | Related 19, 21, 22 | None |
-| 16 | 7 Jan | New | **UAE jobseeker and retirement visas** → `/blog/uae-jobseeker-retirement-visa-bangladesh-2027` | BD | u.ae jobseeker + retirement pages | None — pages return 200 |
+| 16 | 7 Jan | New | **UAE jobseeker and retirement visas** → `/blog/uae-jobseeker-retirement-visa-bangladesh-2027` | BD | u.ae retirement page (updated 28 Jul 2026). **No jobseeker residence page exists** on u.ae's index (checked 24 Dec), so the article publishes the retirement route only and says so | None — verified 24 Dec | **Written 24 Dec** |
 | 17 | 8 Jan | Upgrade | Family/elderly hotels: package vs DIY table, quad-room check | UK | PAA 20 | None |
 | 18 | 9 Jan | New | `/visa/cambodia-visa`. eVisas: from $99 | BD | Backlog #11 | None |
 | 19 | 10 Jan | Upgrade | Women's Umrah: direct "can I wear a bra?" answer + clothing table | UK | PAA 3 + **owner PDF (Saudi Ministry of Hajj Women's Guide)** | **Unblocked by the PDF** |
-| 20 | 11 Jan | Upgrade | `/visa/dubai-visa`: add the long-term residence section linking the four UAE posts | BD | This calendar | None |
-| 21 | 12 Jan | New | **UAE Blue Visa: the 10-year residence for sustainability leaders** | BD | u.ae Blue-visa page | None — page returns 200 |
+| 20 | 11 Jan | Upgrade | `/visa/dubai-visa`: add the long-term residence section linking the four UAE posts | BD | This calendar | None | **Done early, 24 Dec** — quick answer + FAQ in EN and BN, plus a linked long-term residence section naming all four UAE guides (Green, retirement, Blue, Golden) |
+| 21 | 12 Jan | New | **UAE Blue Visa: the 10-year residence for sustainability leaders** → `/blog/uae-blue-visa-bangladesh-2027` | BD | u.ae Blue-visa page (updated 20 Oct 2026) | None — verified 24 Dec | **Written 24 Dec** |
 
 ### Week 4 — Wave 2 and UK backlog (13–19 Jan)
 
@@ -84,7 +87,7 @@ cadence rule: if a day slips, the order holds and the rest shifts; never compres
 | 22 | 13 Jan | Upgrade | Ihram/miqat: women's-clothing row, link the women's guide | BD | PAA 3 + owner PDF | **Unblocked by the PDF** |
 | 23 | 14 Jan | New | Egypt destination + visa page. UK needs a visa; eVisas $99 | UK | Backlog #12 | None |
 | 24 | 15 Jan | Upgrade | Pakistan eVisa: VPA end-date/exit permit, foreign spouse and children | PK | Owner PDF (High Commission London, NADRA, exit permit) | **Unblocked by the PDF** |
-| 25 | 16 Jan | Upgrade | Dual-currency endorsement: four-card table, student eligibility, the USD 18,000 claim | BD | Owner PDF (FEPD-1 Circular No. 40, 30 Sep 2026) | **Unblocked by the PDF** |
+| 25 | 16 Jan | Upgrade | Dual-currency endorsement: four-card table, student eligibility, the USD 18,000 claim | BD | Bangladesh Bank **FEPD-1 Circular No. 33 (6 Sep 2026)**, verified in `A1-CLAIMS-LEDGER.md` M1 | None | **Already done** — the banking hub and its FAQs carry the USD 18,000 ceiling, the USD 300 card rule, the BDT 300 changer cap, the student NOC point and the Islamic-card structure, all cited to named circulars. The calendar's "Circular No. 40, 30 Sep 2026" was wrong; No. 33 is the sourced one |
 | 26 | 17 Jan | Upgrade | Accommodation guide: all-inclusive vs room-only table | UK | Related 20, 24 | None |
 | 27 | 18 Jan | Upgrade | Singapore visa: agent vs local contact table, balance requirement | BD | Search | None |
 | 28 | 19 Jan | Upgrade | UK visa guide: apply the owner's English-only decision | UK | Owner, 19 Dec | None |
@@ -103,8 +106,8 @@ document, not a primary screenshot, so each figure still needs the page it names
 |---|---|---|
 | Saudi visa fees (day 3) | No fee source | PDF gives SAR 50 ETA, SAR 379 e-Visa, SAR 254 eVW — **but its own sources would not load on 24 Dec**, so day 3 publishes "the FCDO states no fee" instead |
 | UK 7-night package quotes (day 5) | No dated quotes | Three dated quotes: Ahad £543 quad, Islamic Travel £929, Rawdha £860 quad |
-| Malaysia (day 6) | Blocked | RM105 + RM20, the Dhaka checklist dated 1 Apr 2022, VDR explained |
-| Thailand (days 7, 14) | Blocked | THB 20,000/BDT 60,000, the business-account and group rules, and the honest note that the Dhaka page carries no visible date |
+| Malaysia (day 6) | Blocked | **Partly.** RM105 verified on the IMI fee page 24 Dec; the PDF's RM20 could not be verified there, so it is not published. The Dhaka checklist (1 Apr 2022) and the VDR explanation are published |
+| Thailand (days 7, 14) | Blocked | **Mostly.** THB 20,000/40,000 and BDT 60,000/120,000, the business-account and group rules, and the no-visible-date note are all verified on the Dhaka page and published 24 Dec. The PDF's loan/FDR/DPS exclusion was **not** on that page, so it is not published |
 | Ihram clothing (days 19, 22) | No scholarly source | Saudi Ministry of Hajj and Umrah, Women's Guide for Hajj and Umrah |
 | Pakistan (day 24) | Blocked | High Commission London, NADRA categories, VPA and exit permit |
 | Dual currency (day 25) | Blocked | FEPD-1 Circular No. 40, 30 Sep 2026, USD 18,000 annual travel quota |

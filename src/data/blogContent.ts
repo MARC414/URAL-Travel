@@ -232,7 +232,7 @@ Once your Singapore e-Visa PDF arrives (usually within 5–7 working days), prin
 
 2. MALAYSIA (KUALA LUMPUR & GENTING HIGHLANDS) — BEST ALL-AROUND MUSLIM FAMILY HUB
 - Flight Time from Dhaka: 4 hrs direct (Biman, Malaysia Airlines, AirAsia, Batik Air)
-- Visa for Bangladeshis: 100% online e-Visa (BDT 3,800 – 4,200; official processing 2–7 working days, apply at least 14 days ahead)
+- Visa for Bangladeshis: 100% online e-Visa (processing charge RM105.00 plus a nationality-based visa fee; official processing 2–7 working days, apply at least 14 days ahead)
 - 5-Day Per-Person Budget (Family Sharing): BDT 68,000 – BDT 85,000
 - Why Families Love It: Malaysia is arguably the most stress-free country in Asia for Bangladeshi families. Virtually 100% of restaurants in Bukit Bintang and KLCC are JAKIM Halal-certified, English is spoken everywhere, sidewalks are stroller- and wheelchair-friendly, and a 2-bedroom serviced apartment with a kitchen and swimming pool near KLCC costs less than a cramped hotel room elsewhere. Kids adore the Awana Skyway cable car up to Genting Highlands and Aquaria KLCC.
 
@@ -1532,7 +1532,7 @@ At a hotel, mall or restaurant overseas, the card terminal may detect a foreign 
 4. BEFORE YOU FLY
 Endorse the passport amount you actually expect to spend, up to the annual ceiling of **USD 18,000** for an adult resident [1], and activate the card's foreign-currency and e-commerce settings as the cluster's [endorsement](/glossary#passport-endorsement) guide explains. Carry a small amount of the destination's own currency for arrival day, keep a backup card and some cash separate from each other, and choose the local currency at every terminal. This guide is a decision map, not a rate promise — confirm current rates and fees with your bank and a licensed money changer.`,
   "thailand-evisa-bangladesh-thaievisa-document-bank-balance-guide": `Quick Answer
-As of our live check in late 2026, the Royal Thai Embassy Dhaka continues to enforce the minimum bank balance requirement of BDT 60,000 per person or BDT 120,000 per family (equivalent to 20,000/40,000 Thai Baht). You must provide an original 6-month bank statement and a bank solvency certificate showing consistent transaction history, not just a sudden large deposit.
+The Royal Thai Embassy Dhaka's live Tourist Visa page lists financial evidence of at least THB 20,000 per person or THB 40,000 per family, or BDT 60,000 per person or BDT 120,000 per family, supported by an original six-month bank statement and an original bank solvency letter. That live page carries no "last updated" date, so treat the figure as the Dhaka mission's current published rule rather than a dated one, and confirm it in the portal when you apply.
 
 Thailand is a popular choice for family holidays, Pratunam shopping, Phuket beaches, and medical travel. Bangladeshi applicants use Thailand's official **[e-Visa portal (thaievisa.go.th)](/resources#thailand)**; the Ministry of Foreign Affairs says applications are submitted online and an approved e-Visa confirmation is sent by email. Applicants do not submit passports and supporting papers in person through the current portal flow. Every application remains subject to approval, so no checklist can guarantee a visa.
 
@@ -1541,7 +1541,21 @@ Start with the live **Thai e-Visa portal** and select the correct mission for yo
 - **Visa category:** The portal lists the single-entry Tourist Visa (**[TR](/glossary#tourist-visa)**) with a 3-month validity period. Check the approved e-Visa for its entry window and permitted stay before booking or travel.
 - **Processing time:** There is no guaranteed decision time for every application. Submit well in advance, monitor email and the application dashboard, and follow any additional-document request from the Royal Thai Embassy, Dhaka.
 - **Fees and payment:** Use the live e-Visa portal and the Embassy Dhaka's current fee schedule for the government visa fee; this guide does not publish an unverified amount. Bank or payment-provider charges are separate. Optional agency service fees are separate and vary by provider—request a written itemized quote before paying.
-- **Financial evidence:** The Ministry's general Tourist Visa page lists [financial evidence](/glossary#financial-evidence) of at least **THB 20,000**, with examples including bank statements for the last three months or a sponsorship letter. The Embassy Dhaka's public TR checklist—last updated **November 30, 2022**—lists a six-month bank statement, a solvency certificate, and **BDT 60,000 per person or BDT 120,000 per family**. We verified in late 2026 that this BDT 60,000/120,000 requirement and the 6-month statement rule remain actively enforced for Bangladeshi applicants. A balance alone does not guarantee approval. For paid help filing your documents, see our [visa application assistance](/visa-assistance) guide.
+- **Financial evidence:** The Ministry's general Tourist Visa page lists [financial evidence](/glossary#financial-evidence) of at least **THB 20,000**, with examples including bank statements for the last three months or a sponsorship letter. The Embassy Dhaka's public TR checklist—last updated **November 30, 2022**—lists a six-month bank statement, a solvency certificate, and **BDT 60,000 per person or BDT 120,000 per family**. The Dhaka mission's live page, which carries no printed update date, states the same THB 20,000 / THB 40,000 and BDT 60,000 / BDT 120,000 figures. A balance alone does not guarantee approval. For paid help filing your documents, see our [visa application assistance](/visa-assistance) guide.
+
+### What the Dhaka mission actually requires from your bank
+
+This is the rule that catches people who borrow to show a balance. The statement and the solvency letter have to tell the same story: the money has to be genuinely yours and it has to sit in your own account for the six-month period the mission asks about. A credit that lands shortly before you apply, with no history behind it, is the one a processing officer is most likely to question.
+
+The page's own wording is specific about the documents: **only original** bank statements and bank solvency letters are accepted, and the six months of transactions must be "satisfactory". Copies are ruled out by name. If a loan or a relative's transfer is part of your balance, explain it in the application — the mission reserves the right to ask for more, and an unexplained credit is the easiest reason to question.
+
+### Company accounts, sponsorship and group applications
+
+A company account is accepted, but only in one shape. Where an applicant is sponsored by their employer and submits the company's bank statement and company solvency letter, the mission requires the **trade licence** to be attached. For a limited company, a **Memorandum of Association** is required if the applicant's name does not appear on the trade licence.
+
+Two limits apply to that route. The embassy reserves the right to ask for the applicant's personal bank statement even when a company statement is supplied, so a business account is sponsorship evidence, not a substitute for personal financial evidence.
+
+For a family or group application, the embassy allows copies of the first applicant's documents: a sponsorship letter, the first applicant's bank statement and solvency certificate, and a marriage certificate or other proof of relationship. Proof of relationship is expressly required when applying with family. An organised tour group is treated differently again—the application centre requires the company's six-month statement, solvency certificate and trade licence, **plus** each traveller's own personal statement and solvency certificate.
 
 2. DOCUMENT PREPARATION CHECKLIST (FOLLOW THE LIVE PORTAL)
 The items below are a preparation guide, not a substitute for the checklist shown for your mission and application. The Thai e-Visa portal's Tourist Visa page lists these common document groups; exact formats and additional documents may vary:
@@ -1561,7 +1575,33 @@ Step 5: Review before submission:
 3. THREE PRACTICAL CHECKS BEFORE YOU SUBMIT
 - **Keep financial records clear:** Provide truthful statements and supporting evidence for the funds shown. Avoid artificial deposits or unexplained changes that you cannot document.
 - **Keep bookings consistent:** Make sure travel and accommodation details match the dates and purpose in your application; do not rely on dummy or misleading bookings.
-- **Check every identity field:** Review spelling, passport number, and dates before paying. Check the current official government fee, any separate bank/payment charge, optional agency pricing, and applicable refund terms; the final decision rests with the relevant Thai authority.`,
+- **Check every identity field:** Review spelling, passport number, and dates before paying. Check the current official government fee, any separate bank/payment charge, optional agency pricing, and applicable refund terms; the final decision rests with the relevant Thai authority.
+
+Frequently Asked Questions
+
+How much bank balance do I need for a Thailand e-Visa from Bangladesh?
+The Dhaka mission's live Tourist Visa page asks for evidence of at least THB 20,000 per person or THB 40,000 per family, or BDT 60,000 per person or BDT 120,000 per family. It must be backed by an original six-month bank statement and an original bank solvency letter. A balance alone does not guarantee approval.
+
+Does the Thailand e-Visa for Bangladesh need six months of bank statements?
+Yes. The Dhaka page asks for a statement covering the last six months with satisfactory transactions. The Ministry of Foreign Affairs' general Tourist Visa page is shorter, listing three months among its examples, which is why the two figures get confused online. Follow the Dhaka mission's six-month requirement when you apply through the Dhaka jurisdiction.
+
+Can I use a company bank account for a Thailand visa from Bangladesh?
+Yes, but only as sponsorship evidence. Where an applicant is sponsored by their employer and submits the company's bank statement and company solvency letter, a trade licence must be attached. The embassy reserves the right to ask for your personal bank statement as well, so a business account is not a replacement for personal financial evidence.
+
+Can a family apply together on one set of bank documents?
+Yes. The Dhaka mission allows copies of the first applicant's documents: a sponsorship letter, bank statement, bank solvency certificate, and a marriage certificate or proof-of-relationship certificate. Proof of relationship is required when applying as a family.
+
+Do I have to submit my passport at an embassy for a Thailand e-Visa?
+No. The current route is the official portal at thaievisa.go.th, where you upload scans and receive the approved e-Visa by email. Follow the portal if the Dhaka mission asks for anything further; older offline instructions no longer describe the current flow.
+
+What does "TR" mean on a Thailand visa?
+TR is the single-entry Tourist Visa. The portal shows a three-month validity period, so check the approved e-Visa for its entry window and the stay it permits before you book flights or hotels.
+
+Where is the Thailand visa application actually submitted?
+Through Thailand's official e-Visa portal at thaievisa.go.th, with the Dhaka jurisdiction selected. For paid help assembling your documents, our visa application assistance guide explains what such a service does and does not do.
+
+Is one Thailand e-Visa valid for Bangkok, Phuket and Chiang Mai?
+Yes. A single approved Tourist e-Visa covers travel anywhere within Thailand. You do not need separate visas for different cities.`,
   "pakistan-evisa-uk-passport-nadra-online-visa-walkthrough": `Quick Answer
 For a UK applicant the Pakistan High Commission London publishes one route: file your visa application online through the **Pakistan Online Visa System (NADRA)** at visa.nadra.gov.pk - not at the High Commission counter (checked 13 December 2026). Its guidelines describe standard processing of **7-10 working days**, a fee that is **non-refundable even if the application is refused**, a **Share Code** as proof of UK residence, and a hard **7-day deadline** to upload anything the visa officer requests, after which the application may be cancelled automatically. Do not book non-refundable travel until the electronic **Visa Grant Notice** arrives by email.
 
@@ -1615,14 +1655,35 @@ On 18 November 2026 the High Commission announced that NADRA, passport and visa 
 
 1. STEP-BY-STEP: HOW TO APPLY FOR A MALAYSIA TOURIST E-VISA FROM BANGLADESH
 Under official **Immigration Department of Malaysia (malaysiavisa.imi.gov.my)** regulations:
-- **Visa Validity & Stay:** 30-day Single-Entry (or eligible Multiple-Entry) Tourist e-Visa; total fee is approximately **BDT 3,800 – BDT 4,200** paid online via an endorsed Bangladeshi Dual-Currency Visa/Mastercard.
-- **Approval Timeline:** The department publishes **2 to 7 working days**, excluding weekends, public holidays and any query stage, and advises applying **at least 14 days** before departure (checked 6 November 2026). The e-Visa is a digital A4 PDF — no physical passport submission required.
+- **Visa Validity & Stay:** 30-day Single-Entry (or eligible Multiple-Entry) Tourist e-Visa. The e-Visa is a digital A4 PDF — no physical passport submission required.
+- **The fee, in ringgit:** the IMI fee page (checked **24 December 2026**) shows a **processing charge of RM105.00**, a separate **visa fee set by nationality**, and a convenience charge that depends on how you pay: **0.8%** of the transaction value for e-commerce and Mastercard payment, **1.7%** for an e-wallet such as Alipay or WeChat Pay. The page does not state the nationality rate for a Bangladeshi passport, so this guide does not print a total. Read your own total off the portal at the payment step, and if a website quotes you a flat BDT figure, convert it yourself at your bank's rate and check it against the portal — do not accept a converted number as the official price.
+- **Approval Timeline:** The department publishes **2 to 7 working days**, excluding weekends, public holidays and any query stage, and advises applying **at least 14 days** before departure (checked 6 November 2026).
 - **Required Document Scans:**
   • **1. Studio Passport Photo (35mm x 50mm):** White background, forehead and ears clearly visible, no spectacles.
   • **2. Passport Bio-Page Scan:** Minimum 6 months validity from arrival date.
-  • **3. 6-Month Bank Statement & Solvency Certificate:** Showing regular transactions and a closing balance of at least **BDT 80,000 to BDT 1,20,000+ per applicant** (BDT 2,00,000+ recommended for families).
-  • **4. Confirmed Return Flight Ticket & Hotel Booking:** Roundtrip **Dhaka (DAC) – Kuala Lumpur (KUL)** ticket + hotel reservation in Bukit Bintang/KLCC.
+  • **3. Six-Month Bank Statement with a Solvency Letter:** This is the requirement, not a balance figure. The High Commission's Dhaka checklist (effective **1 April 2022**) asks for a six-month bank statement **accompanied by a bank solvency letter**. Neither the IMI fee page nor that checklist states a minimum closing balance, so any "BDT 80,000" or "BDT 2,00,000" figure you see online is somebody's own rule of thumb, not an official threshold.
+  • **4. Confirmed Return Flight Ticket & Hotel Booking:** Roundtrip **Dhaka (DAC) – Kuala Lumpur (KUL)** ticket + hotel reservation in Bukit Bintang/KLCC. The Dhaka checklist asks for a **confirmed** return ticket, not a hold or a dummy booking.
   • **5. Occupational Proof:** Job **NOC + Office ID**, renewed **Trade License** (for business owners), or **Student ID / Marriage Certificate** (for dependents).
+
+### Will a loan or a recently credited balance be accepted?
+
+Neither the IMI fee page nor the Dhaka checklist says a loan or a freshly credited balance is automatically accepted. The official requirement is a recent six-month statement **with** a solvency letter, which means the statement should show a genuine, stable financial position rather than a temporary balance. A loan is a liability, not solvency, and a large credit shortly before applying can raise questions about where the money came from.
+
+In practice, a loan credit or a sudden deposit is more likely to be looked at fairly if you also supply the loan agreement or sanction letter, a statement showing the credit and its source, a short letter explaining the deposit, and a solvency certificate from the bank. None of that is a guarantee. The checklist expressly allows the processing officer to request "other documents that processing officer may require", so plan for that possibility rather than being surprised by it.
+
+### Do I need confirmed tickets before approval?
+
+Yes. For a social visit the Dhaka checklist lists a return flight ticket as a required document, not merely a reservation or a flight hold, and the eVisa terms state that a confirmed return ticket may also be required at the point of entry. Buy a genuine confirmed return ticket before you apply — not a dummy or unconfirmed booking.
+
+### What does "VDR" mean, and is it what I need?
+
+VDR stands for **Visa With Reference**. It is a Malaysian visa issued by a Malaysian mission abroad **after** the Immigration Department headquarters in Malaysia has first approved the application. That is the difference from an ordinary social-visit eVisa:
+
+- You need an approval letter from the Immigration Department of Malaysia before the mission can issue the visa.
+- The Malaysian mission abroad then issues the visa.
+- It is commonly used for employment, study and other long-stay purposes.
+
+The Dhaka checklist confirms that a VDR application requires the Immigration Department's approval letter and a flight ticket. If you are travelling for a holiday, you want the social-visit eVisa described above, not a VDR.
 
 2. MANDATORY 72-HOUR RULE: THE FREE MALAYSIA DIGITAL ARRIVAL CARD (MDAC)
 Even with an approved Malaysia e-Visa in hand, **every foreign traveler from Bangladesh MUST submit the Malaysia Digital Arrival Card (MDAC)** before boarding their flight:
@@ -1637,7 +1698,33 @@ Because Malaysian immigration officers carefully screen against unauthorized wor
 - **1. Printed A4 Malaysia e-Visa + Printed MDAC Confirmation Slip.**
 - **2. Printed Confirmed Return Ticket to Dhaka (DAC)** (officers always verify your return date).
 - **3. Printed Paid Hotel Booking Voucher** (e.g., 4 nights in Bukit Bintang or KLCC).
-- **4. Proof of Pocket Money ($500–$1,000 USD Cash/Endorsed Card):** Carry crisp USD cash and your passport-endorsed **Dual-Currency Card** plus your Dhaka **Job ID / NOC** so the officer immediately sees you are a bona fide holidaymaker.`,
+- **4. Proof of Pocket Money ($500–$1,000 USD Cash/Endorsed Card):** Carry crisp USD cash and your passport-endorsed **Dual-Currency Card** plus your Dhaka **Job ID / NOC** so the officer immediately sees you are a bona fide holidaymaker.
+
+Frequently Asked Questions
+
+How much does a Malaysia eVisa cost for a Bangladeshi passport?
+The IMI fee page shows a processing charge of RM105.00, a separate visa fee set by nationality, and a convenience charge of 0.8% for e-commerce and Mastercard payment or 1.7% for an e-wallet. The page does not publish the Bangladeshi nationality rate, so read your own total off the portal at the payment step rather than trusting a BDT figure on a third-party site.
+
+What is the minimum bank balance for a Malaysia eVisa from Bangladesh?
+No official minimum is published. The High Commission's Dhaka checklist, effective 1 April 2022, asks for a six-month bank statement accompanied by a bank solvency letter, and neither it nor the IMI fee page states a closing balance. Any fixed BDT threshold you see online is an agency's own guidance, not an official rule.
+
+Is a loan or a recently credited balance accepted for a Malaysia eVisa?
+Neither the IMI fee page nor the Dhaka checklist says so automatically. The requirement is a stable six-month history plus a solvency letter. If a loan or a transfer is part of your balance, supply the loan agreement, a statement showing the source of the credit, a short explanation, and a solvency certificate. The processing officer may still ask for more documents.
+
+Do I need confirmed tickets before applying for a Malaysia eVisa?
+Yes. For a social visit the Dhaka checklist lists a return flight ticket as a required document, not a reservation or hold, and the eVisa terms say a confirmed return ticket may be required at the entry point. Do not rely on a dummy booking.
+
+What is the Malaysia Digital Arrival Card, and does it cost anything?
+The MDAC is a free arrival card submitted within three days before you land, at imigresen-online.imi.gov.my. It is separate from the visa, it is required even when your eVisa is already approved, and it costs nothing. Do not pay a third-party site for it.
+
+What does VDR mean on a Malaysia visa?
+VDR stands for Visa With Reference. It is a visa the Malaysian mission abroad issues after the Immigration Department headquarters has approved the application, and it needs the department's approval letter plus a flight ticket. It is commonly used for employment and study, not for a holiday.
+
+How long does a Malaysia eVisa take?
+The department publishes two to seven working days, excluding weekends, public holidays and any query stage, and advises applying at least 14 days before departure. There is no guaranteed decision time.
+
+Does a Bangladesh passport need a visa for Malaysia?
+Yes. Bangladeshi passport holders need an approved eVisa before departure, applied for online at malaysiavisa.imi.gov.my. There is no visa-free entry and no visa on arrival for this passport.`,
   "fresh-bangladeshi-passport-travel-history-ladder-nepal-maldives-malaysia": `Every frequent flyer in Bangladesh started with the exact same challenge: a **brand-new, completely blank ("Fresh") Bangladeshi e-Passport**. Why do embassies care about "Travel History"? Consular officers want objective proof that when you travel abroad for a 5-to-10 day holiday, you **respect visa rules, spend within your means, and return home to Bangladesh on time**. Instead of risking a rejection on your very first application, follow this **3-Step Bangladeshi Passport Travel History Ladder**.
 
 1. STEP 1 (MONTHS 1–3): STAMP YOUR BLANK PASSPORT WITH ZERO VISA REJECTION RISK (NEPAL OR MALDIVES)
@@ -1649,7 +1736,7 @@ Option B: The Maldives (Malé & Maafushi Local Island — 5-Day Budget: BDT 72,0
 - **Pro Tip:** Combine **Maldives + Sri Lanka** or **Nepal** on your first trip so your fresh passport immediately gains physical entry/exit stamps showing timely return to Bangladesh!
 
 2. STEP 2 (MONTHS 4–9): GRADUATE TO SOUTHEAST ASIAN ONLINE E-VISAS (MALAYSIA + THAILAND COMBO)
-Once your passport shows at least 1 completed international trip (and your 6-month bank statement shows steady salary or business transactions with **BDT 1,20,000 – BDT 1,80,000+ closing balance**), move to Step 2:
+Once your passport shows at least 1 completed international trip (and your 6-month bank statement shows steady salary or business transactions with a healthy closing balance), move to Step 2:
 - **🇲🇾 Malaysia 30-Day Online e-Visa (malaysiavisa.imi.gov.my):** The department publishes 2–7 working days and advises applying at least 14 days ahead; you keep your physical passport. Spend 4–5 days exploring **Kuala Lumpur, Putrajaya's Pink Mosque, and Genting Highlands**.
 - **🇹🇭 Thailand 60-Day Official e-Visa (thaievisa.go.th):** Apply online from Dhaka. Even better, book a **7-Day Malaysia + Thailand Multi-City Trip (DAC → KUL → BKK → DAC)** so a single vacation adds **two major ASEAN tourist visas and four immigration stamps** to your passport while saving BDT 25,000 on airfare!
 
@@ -1781,7 +1868,7 @@ The €30,000 coverage minimum is legally mandatory for Schengen visa applicatio
 1. VISA RULES FOR BANGLADESHI PASSPORTS: SRI LANKA ETA + MALDIVES FREE VOA
 Both countries offer ultra-fast, hassle-free entry for Bangladeshi citizens without any embassy interview in Dhaka:
 - **🇱🇰 Sri Lanka Tourist Visa / ETA (30 Days):**
-  • As a **SAARC member citizen**, Bangladeshi passport holders pay the discounted SAARC rate of **USD $20 (~BDT 2,450)** via the official Sri Lanka ETA / e-Visa portal (or $25 Visa on Arrival at Colombo Airport, though applying online 4 days before departure is always recommended for smooth Dhaka Airport check-in).
+  • Apply at **eta.gov.lk** before you fly. Sri Lanka discontinued visa on arrival in October 2025, so there is no counter fallback at Colombo. The portal grants a free 30-day tourist ETA to nationals of 40 countries (checked 24 December 2026) and **Bangladesh is not on that list**; it publishes no fee for Bangladesh, so check the amount on the portal when you apply. Third-party sites charge several times the official fee. Allow at least three days before departure for approval and for Dhaka Airport check-in.
 - **🇲🇻 Maldives Free 30-Day Visa on Arrival (VOA):**
   • **100% Free ($0 USD)** for Bangladeshi citizens! Simply submit the free **IMUGA Traveller Declaration (imuga.immigration.gov.mv)** within 96 hours before flying from Colombo to Malé.
 
@@ -1800,11 +1887,11 @@ Book a **Multi-City Ticket** on **SriLankan Airlines** (or combine **Biman/SriLa
 
 3. COMPLETE 7-DAY SRI LANKA + MALDIVES COMBO BUDGET IN BDT (PER PERSON, COUPLE / FAMILY SHARING)
 - **Multi-City Flights (DAC → CMB → MLE → DAC):** BDT 56,000 – BDT 68,000
-- **Visas (Sri Lanka SAARC $20 ETA + Maldives Free VOA/IMUGA):** BDT 2,500
+- **Visas (Sri Lanka ETA + Maldives Free VOA/IMUGA):** Maldives is free; Sri Lanka's ETA fee is shown on eta.gov.lk at application (no published amount), so budget it separately
 - **3 Nights Sri Lanka 3/4-Star Hotels + 3 Nights Maafushi Beach Hotel (Per Person Share):** BDT 18,000 – BDT 26,000
 - **Sri Lanka Private Car Share + Maafushi Speedboats + $30 Snorkeling Tour:** BDT 11,500 – BDT 14,500
 - **Halal Meals & Sightseeing Tickets (7 Days):** BDT 7,000 – BDT 9,500
-- **Total 7-Day 2-Country Combo Budget:** **BDT 95,000 – BDT 1,20,500 per person!**`,
+- **Total 7-Day 2-Country Combo Budget (excluding the Sri Lanka ETA fee):** **BDT 92,500 – BDT 1,18,000 per person!**`,
   "bangladesh-epassport-application-renewal-64-districts-fee-guide": `Quick Answer
 As verified in late 2026, the official e-Passport fees (including 15% VAT) remain unchanged. A 48-page 10-year passport costs BDT 5,750 (Regular), BDT 8,050 (Express), or BDT 10,350 (Super Express). A 64-page 10-year passport costs BDT 8,050, BDT 10,350, or BDT 13,800 respectively. MRP-to-e-Passport renewals with unchanged personal data bypass the police verification step.
 

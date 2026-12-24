@@ -757,7 +757,7 @@ export const VISA_DATA: VisaGuide[] = [
       "Wait for security clearances. UAE authorities verify applicant profiles. Processing duration is typically 72 to 120 working hours.",
       "Receive your approved high-security eVisa PDF. Print a color copy to present during exit check-in at Dhaka (DAC) and entry borders in Dubai (DXB)."
     ],
-    quickAnswer: "Bangladeshi citizens apply for a tourist eVisa through a registered travel partner, airline (Emirates, flydubai, Air Arabia), or an approved Dhaka-based agent using the official UAE GDRFA/ICP portal channel. UAE embassies do not issue tourist visas. Visas are processed within published working days without needing passport submission at an embassy. No official AED fee is published on u.ae, so confirm the government charge with ICP or GDRFA Dubai before paying; no application is guaranteed approval.",
+    quickAnswer: "Bangladeshi citizens apply for a tourist eVisa through a registered travel partner, airline (Emirates, flydubai, Air Arabia), or an approved Dhaka-based agent using the official UAE GDRFA/ICP portal channel. UAE embassies do not issue tourist visas. Visas are processed within published working days without needing passport submission at an embassy. No official AED fee is published on u.ae, so confirm the government charge with ICP or GDRFA Dubai before paying; no application is guaranteed approval. If you are planning to move rather than visit, u.ae also publishes self-sponsored long-term residence routes — the Green visa, the retirement visa and the Blue visa — which need no sponsor and are a different process from the visit visa on this page.",
     keyFacts: [
       { label: "Visa Mechanism", value: "Electronic Sponsor-based eVisa" },
       { label: "Standard Processing", value: "3 to 5 business days" },
@@ -793,6 +793,10 @@ export const VISA_DATA: VisaGuide[] = [
       {
         question: "Can a GCC resident apply for a separate UAE visa?",
         answer: "u.ae describes an eVisa for GCC residents with an entry permit valid 30 days from issue, a 30-day stay extendable once, GCC residency valid at least one year from arrival, a passport valid six months, and a profession on the approved list. Check the approved-list requirement before applying."
+      },
+      {
+        question: "I want to move to the UAE, not just visit — which route should I look at?",
+        answer: "u.ae publishes several self-sponsored long-term residence routes that need no employer sponsor. The Green visa is a renewable 5-year residence for skilled workers, freelancers and the self-employed, and investors and business partners. The retirement visa is a 5-year route for people aged 55 or over who have worked at least 15 years and meet an AED 1 million savings or AED 180,000 income threshold. The Blue visa is a 10-year route for environmental and sustainability contributors. The Golden visa covers investors, exceptional talent and outstanding students. None of these is applied for through the tourist visa process on this page; our guides for each are linked below."
       },
     ],
     schemaMarkup: {
@@ -1117,7 +1121,7 @@ export const DESTINATIONS_DATA: DestinationGuide[] = [
       },
       {
         question: "Do Bangladeshi citizens need a visa for Malaysia, and how is it applied for?",
-        answer: "Yes, an eVisa is required. The application goes entirely online at malaysiavisa.imi.gov.my - there is no embassy appointment and no physical passport drop-off. You upload high-resolution bio-data page scans, professional passport photos, and bank statements for the last 3 months. Total cost comes to roughly BDT 3,800 to 4,200. The department publishes 2 to 7 working days for processing, excluding weekends, public holidays and any query stage, and advises applying at least 14 days before departure (checked 6 November 2026)."
+        answer: "Yes, an eVisa is required. The application goes entirely online at malaysiavisa.imi.gov.my - there is no embassy appointment and no physical passport drop-off. You upload high-resolution bio-data page scans, professional passport photos, and bank statements for the last 3 months. The IMI fee page (checked 24 December 2026) shows a processing charge of RM105.00, a separate visa fee set by nationality, and a convenience charge of 0.8% for e-commerce and Mastercard payment or 1.7% for an e-wallet. The page does not state the Bangladeshi nationality rate, so check your own total on the portal at the payment step. The department publishes 2 to 7 working days for processing, excluding weekends, public holidays and any query stage, and advises applying at least 14 days before departure (checked 6 November 2026)."
       }
     ],
     schemaMarkup: {

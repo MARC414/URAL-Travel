@@ -2283,7 +2283,7 @@ function buildAllRoutes(): PrerenderRoute[] {
       <h1>Visa-Free Countries for a Bangladeshi Passport (2026)</h1>
       <section id="visa-free-answer" aria-labelledby="visa-free-answer-heading">
         <h2 id="visa-free-answer-heading">Quick Answer</h2>
-        <p>Direct from Dhaka, only three destinations require nothing arranged in advance: Nepal and the Maldives on a free visa on arrival, and Sri Lanka with an online ETA approved before you fly (USD 20 at the SAARC rate). The rest of the widely published list — Caribbean and Pacific island states — is genuinely visa-free, but reaching those countries means transiting a country that a Bangladeshi passport holder needs a visa for. The list is long; the usable part is not.</p>
+        <p>Direct from Dhaka, only three destinations require nothing arranged in advance: Nepal and the Maldives on a free visa on arrival, and Sri Lanka with an online ETA approved before you fly, at a fee the official portal shows when you apply. The rest of the widely published list — Caribbean and Pacific island states — is genuinely visa-free, but reaching those countries means transiting a country that a Bangladeshi passport holder needs a visa for. The list is long; the usable part is not.</p>
       </section>
       <p>This page is for a Bangladeshi passport holder travelling from Dhaka. The rules change if you hold a second passport, a residence permit, or a valid US, UK, Schengen or Gulf visa.</p>
       <section aria-labelledby="visa-free-usable">
@@ -2440,7 +2440,7 @@ function buildAllRoutes(): PrerenderRoute[] {
         <article>
           <h1>${escapeHtml(v.country)} Visa Requirements for Bangladeshi Citizens</h1>
           <p><a href="/visa">All visa guides</a></p>
-          <details><summary>Jump to the section you need</summary><nav aria-label="Sections in this guide"><ul><li><a href="#visa-key-facts">Visa facts</a></li><li><a href="#visa-steps">Application steps</a></li><li><a href="#visa-documents">Document checklist</a></li><li><a href="#official-visa-sources">Official sources</a></li></ul></nav></details>
+          <details><summary>Jump to the section you need</summary><nav aria-label="Sections in this guide"><ul><li><a href="#visa-key-facts">Visa facts</a></li><li><a href="#visa-steps">Application steps</a></li><li><a href="#visa-documents">Document checklist</a></li>${v.id === "dubai-visa" ? `<li><a href="#visa-long-term-residence">Long-term residence</a></li>` : ""}<li><a href="#official-visa-sources">Official sources</a></li></ul></nav></details>
           ${saudiVisa ? `<p>For Umrah-specific planning, see the <a href="/blog/umrah-hajj-guide-bangladesh-nusuk-bdt-cost">Umrah visa guide</a>.</p>` : ""}
           <p>${escapeHtml(description)}</p>
           <p>${escapeHtml(v.quickAnswer || description)}</p>
@@ -2452,6 +2452,7 @@ function buildAllRoutes(): PrerenderRoute[] {
           <h2 id="visa-documents">Documents to check</h2>
           ${v.documentChecklist.map((checklist) => `<section><h3>${escapeHtml(checklist.category)}</h3><ul>${checklist.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></section>`).join("")}
           ${renderEvisaVisaBlockHtml(v.id, "en")}
+          ${v.id === "dubai-visa" ? `<section id="visa-long-term-residence"><h2>Moving, not visiting: long-term UAE residence</h2><p>This page covers entry for travel. If you mean to move to the UAE, check the guide that matches your situation.</p><ul><li><a href="/blog/uae-green-visa-freelancers-bangladesh-2027">Green visa: 5-year residence for skilled workers, freelancers and investors</a></li><li><a href="/blog/uae-jobseeker-retirement-visa-bangladesh-2027">Retirement residence, and what Bangladeshi jobseekers should know</a></li><li><a href="/blog/uae-blue-visa-bangladesh-2027">Blue visa: 10-year residence for environmental and sustainability contributors</a></li><li><a href="/blog/uae-golden-visa-bangladesh-guide-2026">Golden visa: long-term residence for investors, entrepreneurs and exceptional talent</a></li></ul><p>None of these routes is applied for through the tourist visa process described on this page.</p></section>` : ""}
           <h2 id="visa-steps">Application steps</h2>
           <ol>${v.stepByStep.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>
           ${renderVisaRouteContext(v.id)}
@@ -4024,6 +4025,7 @@ function buildBengaliBody(
         parts.push(`<section id="visa-steps"><h2>আবেদনের ধাপ</h2><ol>${visa.stepByStep.map((step) => `<li lang="${contentLang(step)}">${escapeHtml(step)}</li>`).join("")}</ol></section>`);
         parts.push(`<section id="visa-documents"><h2>ডকুমেন্ট চেকলিস্ট</h2>${visa.documentChecklist.map((group) => `<section><h3 lang="${contentLang(group.category)}">${escapeHtml(group.category)}</h3><ul>${group.items.map((item) => `<li lang="${contentLang(item)}">${escapeHtml(item)}</li>`).join("")}</ul></section>`).join("")}</section>`);
         parts.push(renderEvisaVisaBlockHtml(visa.id, "bn"));
+        if (visa.id === "dubai-visa") parts.push(`<section id="visa-long-term-residence"><h2>কাজ নয়, বসবাস: দীর্ঘমেয়াদি UAE রেসিডেন্স</h2><p>এই পাতাটি ভ্রমণের উদ্দেশ্যে প্রবেশের নিয়ম ব্যাখ্যা করে। দেশে বসবাসের ইচ্ছা থাকলে নিচের গাইডগুলো আপনার পরিস্থিতির সঙ্গে মিলিয়ে দেখুন।</p><ul><li><a href="/bn/blog/uae-green-visa-freelancers-bangladesh-2027">গ্রিন ভিসা: দক্ষ কর্মী, ফ্রিল্যান্সার ও বিনিয়োগকারীদের জন্য ৫ বছরের রেসিডেন্স</a></li><li><a href="/bn/blog/uae-jobseeker-retirement-visa-bangladesh-2027">অবসরকালীন রেসিডেন্স, এবং চাকরি খুঁজতে আসা বাংলাদেশিদের কী জানা দরকার</a></li><li><a href="/bn/blog/uae-blue-visa-bangladesh-2027">ব্লু ভিসা: পরিবেশ ও টেকসই উন্নয়নে অবদান রাখাদের ১০ বছরের রেসিডেন্স</a></li><li><a href="/bn/blog/uae-golden-visa-bangladesh-guide-2026">গোল্ডেন ভিসা: বিনিয়োগকারী, উদ্যোক্তা ও প্রতিভাজনদের জন্য দীর্ঘমেয়াদি রেসিডেন্স</a></li></ul><p>এই পথগুলোর কোনোটি এই পাতার পর্যটন ভিসা প্রক্রিয়ায় আবেদন করা যায় না।</p></section>`);
         parts.push(`<section id="official-visa-sources"><h2>বর্তমান নিয়ম যাচাইয়ের সরকারি সূত্র</h2><ul>${(VISA_OFFICIAL_SOURCES[visa.id] ?? []).map((source) => `<li><a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer" lang="en">${escapeHtml(source.label)}</a></li>`).join("")}</ul></section>`);
         parts.push(
           bnLinkList(
@@ -4230,7 +4232,7 @@ function buildBengaliBody(
     parts.push(
       bnSection(
         "সংক্ষিপ্ত উত্তর",
-        `<p>ঢাকা থেকে সরাসরি, আগে কিছু না করে যাওয়া যায় মাত্র তিনটি গন্তব্যে — নেপাল ও মালদ্বীপে ফ্রি ভিসা অন অ্যারাইভালে, আর শ্রীলংকায় উড়ার আগেই অনুমোদিত অনলাইন ETA-তে (SAARC রেটে USD 20)। বাকি যে তালিকাটি সব জায়গায় দেখা যায় — ক্যারিবিয়ান ও প্রশান্ত মহাসাগরের দ্বীপরাষ্ট্র — সেগুলো সত্যিই ভিসা-মুক্ত, কিন্তু সেখানে পৌঁছাতে এমন দেশ দিয়ে ট্রানজিট করতে হয় যার জন্য বাংলাদেশি পাসপোর্টধারীর ভিসা লাগে। তালিকাটি লম্বা; ব্যবহারযোগ্য অংশটি নয়।</p>` +
+        `<p>ঢাকা থেকে সরাসরি, আগে কিছু না করে যাওয়া যায় মাত্র তিনটি গন্তব্যে — নেপাল ও মালদ্বীপে ফ্রি ভিসা অন অ্যারাইভালে, আর শ্রীলংকায় উড়ার আগেই অনুমোদিত অনলাইন ETA-তে (ফি সরকারি পোর্টালে আবেদনের সময় দেখানো হয়)। বাকি যে তালিকাটি সব জায়গায় দেখা যায় — ক্যারিবিয়ান ও প্রশান্ত মহাসাগরের দ্বীপরাষ্ট্র — সেগুলো সত্যিই ভিসা-মুক্ত, কিন্তু সেখানে পৌঁছাতে এমন দেশ দিয়ে ট্রানজিট করতে হয় যার জন্য বাংলাদেশি পাসপোর্টধারীর ভিসা লাগে। তালিকাটি লম্বা; ব্যবহারযোগ্য অংশটি নয়।</p>` +
           `<p>এই পাতাটি বাংলাদেশি পাসপোর্টধারী ভ্রমণার্থীর জন্য, যিনি ঢাকা থেকে যাচ্ছেন। দ্বিতীয় পাসপোর্ট, বৈধ রেসিডেন্স পারমিট বা আমেরিকা, ব্রিটেন, শেনজেন অঞ্চল বা উপসাগরীয় দেশের বৈধ ভিসা থাকলে নিয়ম বদলাতে পারে।</p>`
       )
     );

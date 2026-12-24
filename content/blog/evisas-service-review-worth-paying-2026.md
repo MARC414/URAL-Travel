@@ -143,6 +143,12 @@ Bahrain, Botswana, Cambodia, Ethiopia, Japan, Kenya, Madagascar, Morocco, Nigeri
 
 Five carry a conditional flag from the provider. Bahrain, Japan, Morocco and Turkey have a residency flag, and Taiwan has an Ecode flag. Those flags are not a promise of eligibility from nationality alone. Confirm your own category before paying.
 
+### The two that are missing, and why it matters
+
+Malaysia and Thailand are not on the Bangladeshi list, even though both are on the British one. That is not an oversight in this article. The provider's own destination list, checked with Bangladesh as the nationality on 15 November 2026, simply does not include them — and a Bangladeshi passport is not among the nationalities its Thailand eVisa serves.
+
+For those two countries, a Bangladeshi applicant uses the government portal directly: **thaievisa.go.th** for Thailand and **malaysiavisa.imi.gov.my** for Malaysia. Both are described step by step in the guides linked at the end of this article, including the bank evidence each mission asks for. If you see a site offering to "handle" a Thailand or Malaysia visa for a Bangladeshi passport, ask which portal it files into. If it cannot file into one of those two, it is not adding anything the official route does not already do.
+
 ### UK passport: 29 destinations
 
 Australia, Azerbaijan, Bahrain, Cambodia, Canada, Cuba, Egypt, Ethiopia, India, Indonesia, Jordan, Kenya, Laos, Madagascar, Namibia, New Zealand, Nigeria, Oman, Pakistan, Papua New Guinea, Saudi Arabia, Seychelles, Suriname, Taiwan, Tajikistan, Tanzania, Thailand, United States, Viet Nam.
@@ -239,6 +245,12 @@ TravelRox, Inc. পরিচালনা করে ১৬৯ ম্যাডি�
 বাহরাইন, বোতসোয়ানা, কম্বোডিয়া, ইথিওপিয়া, জাপান, কেনিয়া, মাদাগাস্কার, মরক্কো, নাইজেরিয়া, পাকিস্তান, সেশেলস, শ্রীলঙ্কা, তাইওয়ান, তাজিকিস্তান, তুরস্ক, সংযুক্ত আরব আমিরাত।
 
 পাঁচটিতে সংস্থার দেওয়া শর্তাধীন চিহ্ন আছে। বাহরাইন, জাপান, মরক্কো ও তুরস্কে রেসিডেন্সি চিহ্ন, তাইওয়ানে Ecode চিহ্ন। ওই চিহ্নগুলো একা জাতীয়তার ভিত্তিতে যোগ্যতার প্রতিশ্রুতি নয়। টাকা দেওয়ার আগে নিজের ক্যাটাগরি যাচাই করুন।
+
+### যে দুটি নেই, আর কেন এটা জরুরি
+
+মালয়েশিয়া ও থাইল্যান্ড বাংলাদেশি তালিকায় নেই, যদিও দুটোই ব্রিটিশ তালিকায় আছে। এটি এই লেখার ভুল নয়। ১৫ নভেম্বর ২০২৬-এ বাংলাদেশিকে জাতীয়তা ধরে সংস্থার নিজের গন্তব্য তালিকা দেখলে এরা নেই, আর তাদের থাইল্যান্ড ই-ভিসা যে ৮৭টি জাতীয়তাকে কভার করে, বাংলাদেশি পাসপোর্ট তার মধ্যে পড়ে না।
+
+ওই দুই দেশের জন্য বাংলাদেশি আবেদনকারী সরাসরি সরকারি পোর্টাল ব্যবহার করেন: থাইল্যান্ডে **thaievisa.go.th**, মালয়েশিয়ায় **malaysiavisa.imi.gov.my**। কোন মিশন কী ব্যাংক প্রমাণ চায়, তা এই লেখার শেষে দেওয়া গাইডে ধাপে ধাপে আছে। বাংলাদেশি পাসপোর্টের থাইল্যান্ড বা মালয়েশিয়া ভিসা "ব্যবস্থা করে দেওয়ার" প্রস্তাব দিলে জিজ্ঞেস করুন, তারা কোন পোর্টালে আবেদন জমা দেয়। ওই দুটোর কোনোটিতে জমা দিতে না পারলে সরকারি পথের চেয়ে তারা নতুন কিছু দিচ্ছে না।
 
 ### ব্রিটিশ পাসপোর্ট: ২৯টি গন্তব্য
 

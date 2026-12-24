@@ -54,7 +54,13 @@
     "/blog/halal-london-city-guide",
     "/bn/blog/halal-london-city-guide",
     "/blog/uae-golden-visa-bangladesh-guide-2026",
-    "/bn/blog/uae-golden-visa-bangladesh-guide-2026"
+    "/bn/blog/uae-golden-visa-bangladesh-guide-2026",
+    "/blog/uae-green-visa-freelancers-bangladesh-2027",
+    "/bn/blog/uae-green-visa-freelancers-bangladesh-2027",
+    "/blog/uae-jobseeker-retirement-visa-bangladesh-2027",
+    "/bn/blog/uae-jobseeker-retirement-visa-bangladesh-2027",
+    "/blog/uae-blue-visa-bangladesh-2027",
+    "/bn/blog/uae-blue-visa-bangladesh-2027"
   ],
   "allowedRemovedPaths": [
     "/bn/blog/umrah-hajj-guide-united-kingdom-2026",
@@ -189,7 +195,12 @@
     "/visa-free-countries",
     "/bn/visa-free-countries",
     "/bn/umrah",
-    "/bn/glossary"
+    "/bn/glossary",
+    "/destinations/malaysia-guide",
+    "/blog/fresh-bangladeshi-passport-travel-history-ladder-nepal-maldives-malaysia",
+    "/bn/blog/fresh-bangladeshi-passport-travel-history-ladder-nepal-maldives-malaysia",
+    "/blog/evisas-service-review-worth-paying-2026",
+    "/bn/blog/evisas-service-review-worth-paying-2026"
   ],
   "reasons": {
     "/bangladesh": "F01/F02 published EN departure hub.",
@@ -243,9 +254,9 @@
     "/bn/blog/bangkok-day-trips-attractions-bangladesh-guide": "Owner-approved E1 publication of the Bangkok day-trips guide, bilingual.",
     "/bn/hotels": "Bengali FAQ prose rewritten (src/utils/bn-faq-schema.ts): machine-translated sentences replaced with readable Bengali; facts unchanged. Owner-approved 3 Dec 2026.",
     "/bn/visa": "Bengali FAQ prose rewritten (src/utils/bn-faq-schema.ts): Thai TR visa balance figures kept (BDT 60,000 / 120,000, 30 Nov 2022 checklist); surrounding prose repaired. Owner-approved 3 Dec 2026.",
-    "/visa/dubai-visa": "UAE guide upgraded: seven FAQs, official u.ae facts, fee field left without an undated figure, and Bengali parity in BENGALI_VISA_DETAILS. Owner-directed UAE cluster work, 20 Dec 2026.",
+    "/visa/dubai-visa": "UAE guide upgraded: seven FAQs, official u.ae facts, fee field left without an undated figure, and Bengali parity in BENGALI_VISA_DETAILS. Owner-directed UAE cluster work, 20 Dec 2026. 24 Dec 2026: added the long-term residence section (calendar day 20) linking the four UAE guides in both languages, and a matching FAQ answer.",
     "/visa": "UAE cluster: /visa hub renders VISA_DATA, so the dubai-visa FAQ/keyFacts/fee changes alter the hub body.",
-    "/bn/visa/dubai-visa": "UAE cluster: the /bn/visa/dubai-visa twin carries the new Bengali FAQ parity.",
+    "/bn/visa/dubai-visa": "UAE cluster: the /bn/visa/dubai-visa twin carries the new Bengali FAQ parity. 24 Dec 2026: the long-term residence section and its Bengali FAQ answer.",
     "/bn/contact": "Bengali FAQ prose rewritten (src/utils/bn-faq-schema.ts): helpline number and 15-30 minute response promise kept; surrounding prose repaired. Owner-approved 3 Dec 2026.",
     "/blog/cheap-flight-booking-hacks-dhaka": "3 Dec 2026: renderer-wide link compliance and attribution — affiliate links now carry rel=sponsored (previously only the marker=675992 link did) and the article CTA carries sub_id=<provider>_blog_<slug>. Copy unchanged. Owner-approved.",
     "/blog/nepal-vs-thailand-first-trip": "3 Dec 2026: renderer-wide link compliance and attribution — affiliate links now carry rel=sponsored (previously only the marker=675992 link did) and the article CTA carries sub_id=<provider>_blog_<slug>. Copy unchanged. Owner-approved.",
@@ -337,8 +348,8 @@
     "/bn/glossary": "Owner correction (18 December 2026): the Bengali glossary's Travel advice term now links to the English-only UK Umrah hub at its English URL instead of the removed Bengali route. All other term links are unchanged.",
     "/blog/uk-visa-logistics-bangladeshi-passport-brp-evidence": "Owner-authored UK guide published from the scheduled queue on 18 December 2026; route was absent from the pre-international baseline, as with the other UK growth guides.",
     "/bn/blog/uk-visa-logistics-bangladeshi-passport-brp-evidence": "Owner-authored UK guide published from the scheduled queue on 18 December 2026; route was absent from the pre-international baseline, as with the other UK growth guides.",
-    "/blog/evisas-service-review-worth-paying-2026": "Owner-authored eVisas explainer published 19 December 2026; route was absent from the pre-international baseline.",
-    "/bn/blog/evisas-service-review-worth-paying-2026": "Owner-authored eVisas explainer published 19 December 2026; route was absent from the pre-international baseline.",
+    "/blog/evisas-service-review-worth-paying-2026": "Owner direction (24 December 2026): the eVisas coverage section now states plainly that Malaysia and Thailand are not on the provider's Bangladeshi-passport destination list (checked 15 November 2026), and points those readers to thaievisa.go.th and malaysiavisa.imi.gov.my instead. This keeps the affiliate explanation honest where the partner cannot serve the reader's passport. Body text changed only; route, canonical, title and H1 are unchanged.",
+    "/bn/blog/evisas-service-review-worth-paying-2026": "Owner direction (24 December 2026): the eVisas coverage section now states plainly that Malaysia and Thailand are not on the provider's Bangladeshi-passport destination list (checked 15 November 2026), and points those readers to thaievisa.go.th and malaysiavisa.imi.gov.my instead. This keeps the affiliate explanation honest where the partner cannot serve the reader's passport. Body text changed only; route, canonical, title and H1 are unchanged.",
     "/blog/gbp-budget-templates-uk-bangladesh-trips": "UK-cluster GBP budget-template post (dated 14 Nov 2026 snapshot, scheduled 20 Dec 2026) was published after the F09 baseline without manifest registration; its paths are approved as added routes now. Pre-existing verify:build failures, 20 Dec 2026.",
     "/bn/blog/gbp-budget-templates-uk-bangladesh-trips": "UK-cluster GBP budget-template post (dated 14 Nov 2026 snapshot, scheduled 20 Dec 2026) was published after the F09 baseline without manifest registration; its paths are approved as added routes now. Pre-existing verify:build failures, 20 Dec 2026.",
     "/blog/uae-visa-bangladesh-reconciliation-2026": "UAE cluster pillar reconciliation article, published after the F09 baseline. 20 Dec 2026.",
@@ -348,7 +359,16 @@
     "/blog/halal-london-city-guide": "Owner-authored Halal London city guide, published 22 December 2026; route was absent from the pre-international baseline.",
     "/bn/blog/halal-london-city-guide": "Owner-authored Halal London city guide, published 22 December 2026; route was absent from the pre-international baseline.",
     "/blog/uae-golden-visa-bangladesh-guide-2026": "UAE Golden visa explainer for Bangladeshi passport holders, scheduled 24 December 2026; route was absent from the pre-international baseline.",
-    "/bn/blog/uae-golden-visa-bangladesh-guide-2026": "UAE Golden visa explainer for Bangladeshi passport holders, scheduled 24 December 2026; route was absent from the pre-international baseline."
+    "/bn/blog/uae-golden-visa-bangladesh-guide-2026": "UAE Golden visa explainer for Bangladeshi passport holders, scheduled 24 December 2026; route was absent from the pre-international baseline.",
+    "/blog/uae-green-visa-freelancers-bangladesh-2027": "UAE Green visa explainer for Bangladeshi passport holders, scheduled 31 December 2026. Built from u.ae's Green visa page (updated 28 July 2026) and its remote-work visa page (updated 7 August 2026), both checked 24 December 2026; route was absent from the pre-international baseline.",
+    "/bn/blog/uae-green-visa-freelancers-bangladesh-2027": "UAE Green visa explainer for Bangladeshi passport holders, scheduled 31 December 2026. Built from u.ae's Green visa page (updated 28 July 2026) and its remote-work visa page (updated 7 August 2026), both checked 24 December 2026; route was absent from the pre-international baseline.",
+    "/blog/uae-jobseeker-retirement-visa-bangladesh-2027": "UAE retirement visa explainer for Bangladeshi passport holders, scheduled 7 January 2027. Built from u.ae's retirement visa page (updated 28 July 2026), checked 24 December 2026. u.ae publishes no dedicated jobseeker residence page, so the article states that rather than quoting one; route was absent from the pre-international baseline.",
+    "/bn/blog/uae-jobseeker-retirement-visa-bangladesh-2027": "UAE retirement visa explainer for Bangladeshi passport holders, scheduled 7 January 2027. Built from u.ae's retirement visa page (updated 28 July 2026), checked 24 December 2026. u.ae publishes no dedicated jobseeker residence page, so the article states that rather than quoting one; route was absent from the pre-international baseline.",
+    "/blog/uae-blue-visa-bangladesh-2027": "UAE Blue visa explainer for Bangladeshi passport holders, scheduled 12 January 2027. Built from u.ae's Blue visa page (updated 20 October 2026), checked 24 December 2026; route was absent from the pre-international baseline.",
+    "/bn/blog/uae-blue-visa-bangladesh-2027": "UAE Blue visa explainer for Bangladeshi passport holders, scheduled 12 January 2027. Built from u.ae's Blue visa page (updated 20 October 2026), checked 24 December 2026; route was absent from the pre-international baseline.",
+    "/destinations/malaysia-guide": "Content backlog Tier 2 item 8 (24 December 2026): the Malaysia visa fee claim was corrected. The guide no longer publishes the unsourced BDT 3,800-4,200 fee or the BDT 80,000-2,00,000 balance threshold; it now cites the IMI fee page (RM105.00 processing plus a nationality-based visa fee, checked 24 December 2026). Body text changed only; route, canonical, title and H1 are unchanged.",
+    "/blog/fresh-bangladeshi-passport-travel-history-ladder-nepal-maldives-malaysia": "Content backlog Tier 2 item 8 (24 December 2026): the Malaysia visa-fee claims in the travel-history ladder were removed. The article no longer states an unsourced BDT 3,800-4,200 fee or a BDT 1,20,000-1,80,000 balance threshold for Malaysia. Body text changed only; route, canonical, title and H1 are unchanged.",
+    "/bn/blog/fresh-bangladeshi-passport-travel-history-ladder-nepal-maldives-malaysia": "Content backlog Tier 2 item 8 (24 December 2026): the Malaysia visa-fee claims in the travel-history ladder were removed. The article no longer states an unsourced BDT 3,800-4,200 fee or a BDT 1,20,000-1,80,000 balance threshold for Malaysia. Body text changed only; route, canonical, title and H1 are unchanged."
   },
   "batches": {
     "2026-12-03-affiliate-disclosure-and-attribution": {

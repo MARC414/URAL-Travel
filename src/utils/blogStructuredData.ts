@@ -104,6 +104,17 @@ const BLOG_FAQ_CONFIGS: Record<
     en: /^\s*4\.\s*Frequently Asked Questions\s*$/i,
     bn: /^\s*৪\.\s+সচরাচর জিজ্ঞাসা\s*$/,
   },
+  // 24 December 2026: both guides gained a visible FAQ section, so they now
+  // carry FAQPage schema. The heading is a bare line (no number, no "##") so it
+  // renders as a paragraph and stays out of the search index's 12-heading cap.
+  "thailand-evisa-bangladesh-thaievisa-document-bank-balance-guide": {
+    en: /^\s*Frequently Asked Questions\s*$/i,
+    bn: /^\s*সচরাচর জিজ্ঞাসা\s*$/,
+  },
+  "malaysia-evisa-mdac-arrival-card-guide-bangladesh-klia-immigration": {
+    en: /^\s*Frequently Asked Questions\s*$/i,
+    bn: /^\s*সচরাচর জিজ্ঞাসা\s*$/,
+  },
 };
 
 function isNumberedHeading(line: string): boolean {

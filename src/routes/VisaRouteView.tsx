@@ -109,6 +109,8 @@ export default function VisaRouteView({ context }: RouteViewProps) {
 
             { id: "visa-documents", en: "Document checklist", bn: "ডকুমেন্ট চেকলিস্ট" },
 
+            ...(activeVisa.id === "dubai-visa" ? [{ id: "visa-long-term-residence", en: "Long-term residence", bn: "দীর্ঘমেয়াদি রেসিডেন্স" }] : []),
+
             { id: "official-visa-sources", en: "Official sources", bn: "সরকারি সূত্র" },
 
             { id: "visa-flight-booking", en: "Find flights from Dhaka", bn: "ঢাকা থেকে ফ্লাইট খুঁজুন" },
@@ -224,6 +226,30 @@ export default function VisaRouteView({ context }: RouteViewProps) {
                         rather than displaced. Renders only for destinations with a
                         verified placement — see src/data/evisaProgram.ts. */}
                     <EvisaVisaPanel visaId={activeVisa.id} lang={isBn ? "bn" : "en"} />
+
+                    {/* Long-term residence routes the tourist process on this page
+                        cannot cover. The FAQ above ends by pointing here, so the
+                        section must exist for both languages. Guides publish on
+                        their scheduled dates; until then the links resolve to the
+                        post that carries them in the same release. */}
+                    {activeVisa.id === "dubai-visa" && (
+                      <section id="visa-long-term-residence" className="ural-guide-jump-target space-y-4 border-t border-slate-200 pt-8">
+                        <h2 className="ural-section-title text-2xl text-brand-navy sm:text-3xl">{isBn ? "কাজ নয়, বসবাস: দীর্ঘমেয়াদি UAE রেসিডেন্স" : "Moving, not visiting: long-term UAE residence"}</h2>
+                        <p className="text-sm leading-relaxed text-slate-600 sm:text-base">{isBn ? "এই পাতাটি ভ্রমণের উদ্দেশ্যে প্রবেশের নিয়ম ব্যাখ্যা করে। দেশে বসবাসের ইচ্ছা থাকলে নিচের গাইডগুলো আপনার পরিস্থিতির সঙ্গে মিলিয়ে দেখুন।" : "This page covers entry for travel. If you mean to move to the UAE, check the guide that matches your situation."}</p>
+                        <ul className="space-y-2 text-sm font-semibold text-brand-navy">{(isBn ? [
+                          { path: "/blog/uae-green-visa-freelancers-bangladesh-2027", text: "গ্রিন ভিসা: দক্ষ কর্মী, ফ্রিল্যান্সার ও বিনিয়োগকারীদের জন্য ৫ বছরের রেসিডেন্স" },
+                          { path: "/blog/uae-jobseeker-retirement-visa-bangladesh-2027", text: "অবসরকালীন রেসিডেন্স, এবং চাকরি খুঁজতে আসা বাংলাদেশিদের কী জানা দরকার" },
+                          { path: "/blog/uae-blue-visa-bangladesh-2027", text: "ব্লু ভিসা: পরিবেশ ও টেকসই উন্নয়নে অবদান রাখাদের ১০ বছরের রেসিডেন্স" },
+                          { path: "/blog/uae-golden-visa-bangladesh-guide-2026", text: "গোল্ডেন ভিসা: বিনিয়োগকারী, উদ্যোক্তা ও প্রতিভাজনদের জন্য দীর্ঘমেয়াদি রেসিডেন্স" },
+                        ] : [
+                          { path: "/blog/uae-green-visa-freelancers-bangladesh-2027", text: "Green visa: 5-year residence for skilled workers, freelancers and investors" },
+                          { path: "/blog/uae-jobseeker-retirement-visa-bangladesh-2027", text: "Retirement residence, and what Bangladeshi jobseekers should know" },
+                          { path: "/blog/uae-blue-visa-bangladesh-2027", text: "Blue visa: 10-year residence for environmental and sustainability contributors" },
+                          { path: "/blog/uae-golden-visa-bangladesh-guide-2026", text: "Golden visa: long-term residence for investors, entrepreneurs and exceptional talent" },
+                        ]).map((link) => <li key={link.path}><a href={getLocalizedRouteHref ? getLocalizedRouteHref(link.path) : `${isBn ? "/bn" : ""}${link.path}`} className="underline underline-offset-4">{link.text}</a></li>)}</ul>
+                        <p className="text-sm leading-relaxed text-slate-600">{isBn ? "এই পথগুলোর কোনোটি এই পাতার পর্যটন ভিসা প্রক্রিয়ায় আবেদন করা যায় না।" : "None of these routes is applied for through the tourist visa process described on this page."}</p>
+                      </section>
+                    )}
 
                     <section id="official-visa-sources" className="ural-guide-jump-target space-y-4 border-t border-slate-200 pt-8">
                       <h2 className="ural-section-title text-2xl text-brand-navy sm:text-3xl">{isBn ? "বর্তমান নিয়ম যাচাইয়ের সরকারি সূত্র" : "Official sources to verify current requirements"}</h2>
