@@ -168,17 +168,15 @@ html {
 --color-brand-gold-bright: #FFD783; /* gold highlight on navy surfaces (EditorialPageHero) */
 
   /* St George's red — the red of the flag of England (Pantone 186 C family).
-     Gold highlights; red verifies. Red is the editor's pen and the wax seal, never
-     a second action colour. Measured on the WCAG 2.x formula:
-       #CE1124  5.63:1 white / 4.99:1 ivory / 3.27:1 navy (shapes and >=24px text only)
-       #B01020  7.14:1 white / 6.33:1 ivory  -> all red TEXT on light surfaces
-       #FF8A8A  8.10:1 navy                  -> red TEXT on navy
-     Red never sits on gold. Full rules: DESIGN.md "The Red Ink Rule". */
+     Gold highlights; red verifies. Red is the editor's pen and the wax seal,
+     never a second action colour, and it is the ONLY red token (owner ruling,
+     24 December 2026): shapes and >=24px text only, no derived tints or shades.
+     Measured on the WCAG 2.x formula:
+       #CE1124  5.63:1 white / 4.99:1 ivory / 3.27:1 navy
+     On navy the token is used for shapes only (3.27:1 clears the 3:1 non-text
+     bar); never small red text on any surface. Full rules: DESIGN.md
+     "The Red Shape Rule". */
   --color-brand-red: #CE1124;
-  --color-brand-red-dark: #A50D1C;
-  --color-brand-red-ink: #B01020;
-  --color-brand-red-soft: #FBE3E5;
-  --color-brand-red-on-navy: #FF8A8A;
 
   --color-navy-deepest: #0B1426;
   --color-navy-dark: #0B1426;

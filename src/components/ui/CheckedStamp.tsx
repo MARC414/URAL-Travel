@@ -4,10 +4,13 @@ import { ChevronRight } from "lucide-react";
 /**
  * Design system v2 CheckedStamp (DESIGN.md -> Components -> The Checked Stamp).
  *
- * The signature element: a 28px square with a 1.5px red-ink border and a 14px
- * St George cross in --color-brand-red, beside a 12px/600 sentence-case line
- * such as "Checked 24 November 2026 · 3 sources". On navy: gold border,
- * red-on-navy cross and text.
+ * The signature element: a 28px square with a 1.5px brand-red border and a
+ * 14px St George cross in --color-brand-red, beside a 12px/600 sentence-case
+ * line such as "Checked 24 November 2026 · 3 sources" in navy text. On navy:
+ * gold border, the same red cross (a shape) and ivory text.
+ *
+ * Red is a shape only: the square border and the cross use brand-red, the
+ * label never does (owner's one-red-token ruling, 24 December 2026).
  *
  * DATA RULE, enforced in code:
  *  - no real `updatedAt` date (missing or unparseable) -> render nothing;
@@ -90,9 +93,9 @@ export function CheckedStamp({
 
   const isNavy = tone === "navy";
   const boxClass = isNavy
-    ? "flex h-7 w-7 shrink-0 items-center justify-center rounded-[2px] border-[1.5px] border-brand-gold text-brand-red-on-navy"
-    : "flex h-7 w-7 shrink-0 items-center justify-center rounded-[2px] border-[1.5px] border-brand-red-ink text-brand-red";
-  const textClass = isNavy ? "text-xs font-semibold leading-snug tracking-normal text-brand-red-on-navy" : "text-xs font-semibold leading-snug tracking-normal text-text-primary";
+    ? "flex h-7 w-7 shrink-0 items-center justify-center rounded-[2px] border-[1.5px] border-brand-gold text-brand-red"
+    : "flex h-7 w-7 shrink-0 items-center justify-center rounded-[2px] border-[1.5px] border-brand-red text-brand-red";
+  const textClass = isNavy ? "text-xs font-semibold leading-snug tracking-normal text-brand-ivory" : "text-xs font-semibold leading-snug tracking-normal text-text-primary";
   const controlBase =
     "inline-flex min-h-8 items-center gap-2 rounded-control text-left transition-[opacity,color] duration-150 ease-out-soft hover:underline hover:underline-offset-4 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2";
   const focusClass = isNavy

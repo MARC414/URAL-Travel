@@ -9892,10 +9892,6 @@ checkBangladeshHubBuild(DIST_DIR, check);
   const escapeRe = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const requiredTokens: Array<[string, string]> = [
     ["--color-brand-red", "#CE1124"],
-    ["--color-brand-red-dark", "#A50D1C"],
-    ["--color-brand-red-ink", "#B01020"],
-    ["--color-brand-red-soft", "#FBE3E5"],
-    ["--color-brand-red-on-navy", "#FF8A8A"],
     ["--radius-chip", "6px"],
     ["--radius-control", "10px"],
     ["--radius-action", "12px"],
@@ -9944,6 +9940,36 @@ checkBangladeshHubBuild(DIST_DIR, check);
       : `design tokens: legacy radius values changed before the Phase 1 codemod: ${changedLegacyRadius.join(", ")}`
   );
 
+  // Owner ruling, 24 December 2026: one red token only (brand-red #CE1124,
+  // shapes and >=24px text). The four derived red variants were removed and
+  // must not come back anywhere in src/ (tokens, utilities or raw var() uses).
+  const redVariantPattern = /(?:--color-)?brand-red-(?:dark|ink|soft|on-navy)\b/;
+  const redDeclarations = (indexCss.match(/--color-brand-red[\w-]*\s*:/g) ?? []).map((decl) =>
+    decl.replace(/\s*:$/, "")
+  );
+  const redSourceFiles: string[] = [];
+  (function walkRedSources(dir: string) {
+    if (!fs.existsSync(dir)) return;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walkRedSources(full);
+      else if (/\.(?:css|ts|tsx)$/.test(entry.name)) redSourceFiles.push(full);
+    }
+  })(path.join(ROOT_DIR, "src"));
+  const redVariantLeaks = redSourceFiles
+    .filter((file) => redVariantPattern.test(fs.readFileSync(file, "utf8")))
+    .map((file) => path.relative(ROOT_DIR, file).replace(/\\/g, "/"));
+  const singleRedToken =
+    redDeclarations.length === 1 &&
+    redDeclarations[0] === "--color-brand-red" &&
+    redVariantLeaks.length === 0;
+  check(
+    singleRedToken,
+    singleRedToken
+      ? "design tokens: one red token only (--color-brand-red #CE1124; no derived red variants anywhere in src/)"
+      : `design tokens: red must be the single --color-brand-red token; declared: ${redDeclarations.join(", ") || "none"}; variant references: ${redVariantLeaks.slice(0, 5).join(", ") || "none"}`
+  );
+
   const uiDir = path.join(ROOT_DIR, "src", "components", "ui");
   const uiEntries = fs.existsSync(uiDir) ? fs.readdirSync(uiDir, { withFileTypes: true }) : [];
   const uiTsxFiles = uiEntries
@@ -9976,6 +10002,14 @@ checkBangladeshHubBuild(DIST_DIR, check);
       uiCss.includes(".ural-accordion__summary") &&
       uiCss.includes(".ural-table"),
     "design system code layer: src/styles/ui.css carries the prose-link, filter-tab, accordion and table classes"
+  );
+  // Red is a shape (the prose-link underline), never a text colour in shared CSS.
+  const uiRedText = /(?:^|[;\s])color:\s*var\(--color-brand-red\)/.test(uiCss);
+  check(
+    !uiRedText,
+    !uiRedText
+      ? "design system code layer: src/styles/ui.css never uses brand-red as a text colour (underline and shapes only)"
+      : "design system code layer: src/styles/ui.css uses brand-red as a text colour; red is for shapes and >=24px text only"
   );
 
   const uiProblems: string[] = [];

@@ -39,11 +39,7 @@ const COLOUR_TOKENS: Array<{ name: string; value: string; swatch: string; note: 
   { name: "brand-gold-light", value: "#FDF0CC", swatch: "bg-brand-gold-light", note: "Badge fill on light surfaces" },
   { name: "brand-gold-bright", value: "#FFD783", swatch: "bg-brand-gold-bright", note: "Gold highlight on navy" },
   { name: "brand-emerald", value: "#0F4A3F", swatch: "bg-brand-emerald", note: "Secondary accent" },
-  { name: "brand-red", value: "#CE1124", swatch: "bg-brand-red", note: "St George's red — shapes and >=24px only" },
-  { name: "brand-red-dark", value: "#A50D1C", swatch: "bg-brand-red-dark", note: "Red link hover / pressed" },
-  { name: "brand-red-ink", value: "#B01020", swatch: "bg-brand-red-ink", note: "All red TEXT on light surfaces" },
-  { name: "brand-red-soft", value: "#FBE3E5", swatch: "bg-brand-red-soft", note: "Deadline strip surface" },
-  { name: "brand-red-on-navy", value: "#FF8A8A", swatch: "bg-brand-red-on-navy", note: "Red on navy" },
+  { name: "brand-red", value: "#CE1124", swatch: "bg-brand-red", note: "St George's red — shapes and >=24px text; the only red token" },
 ];
 
 const TYPE_SCALE: Array<{ role: string; sample: string; className: string; note: string }> = [
@@ -212,7 +208,7 @@ export default function DesignCatalogue() {
         <Section
           id="catalogue-colour"
           title="Colour tokens"
-          intro="Gold highlights; red verifies. Red is never a primary button, never on gold, never decorative, and one red device per viewport."
+          intro="Gold highlights; red verifies. One red token (#CE1124) for shapes and >=24px text only, never small text. Red is never a primary button, never on gold, never decorative, and one red device per viewport."
         >
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {COLOUR_TOKENS.map((colour) => (
@@ -448,7 +444,7 @@ export default function DesignCatalogue() {
         <Section
           id="catalogue-deadline"
           title="Deadline strip"
-          intro="red-soft surface, 2px red top rule (never a left stripe), calendar mark, red-ink 14px/600. Only for a sourced dated rule that constrains action; never in the same viewport as the Checked Stamp or the Cross Rule."
+          intro="bg-bg-subtle surface, 2px brand-red top rule (never a left stripe), red calendar mark, navy 14px/600 text. Only for a sourced dated rule that constrains action; never in the same viewport as the Checked Stamp or the Cross Rule."
         >
           <div className="max-w-2xl">
             <DeadlineStrip>eVisa required · apply 7 days before departure</DeadlineStrip>
@@ -495,7 +491,7 @@ export default function DesignCatalogue() {
         <Section
           id="catalogue-table"
           title="DataTable and prose link"
-          intro="Table element defaults live in src/styles/ui.css: 12px/600 head on bg-bg-subtle, hairline rows, horizontal scroll on narrow screens. Prose links are red-ink, 1.5px underline at 4px offset, thickening to 2px on hover."
+          intro="Table element defaults live in src/styles/ui.css: 12px/600 head on bg-bg-subtle, hairline rows, horizontal scroll on narrow screens. Prose links keep navy text with a 1.5px red underline at 4px offset, thickening to 2px on hover; the text never turns red."
         >
           <div className="max-w-2xl space-y-5">
             <DataTable caption="Specimen only — structure, not published data">
@@ -525,7 +521,7 @@ export default function DesignCatalogue() {
               </tbody>
             </DataTable>
             <p className="rounded-card border border-border-subtle bg-bg-white p-5 text-base leading-relaxed text-text-primary">
-              Prose links carry the verifying ink:{" "}
+              Prose links carry the verifying red underline over navy ink:{" "}
               <a href="#catalogue-colour" className="ural-prose-link">
                 read the colour rules
               </a>{" "}

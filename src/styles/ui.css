@@ -9,25 +9,22 @@
  * the primitives; the lazy internal catalogue is the first consumer.
  */
 
-/* --- Prose links: red verifies ------------------------------------------- */
+/* --- Prose links: navy ink, red underline (red stays a shape) ----------- */
 
 .ural-prose-link {
-  color: var(--color-brand-red-ink);
+  color: var(--color-brand-navy);
   font-weight: 500;
   text-decoration-line: underline;
+  text-decoration-color: var(--color-brand-red);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 4px;
   border-radius: 2px;
-  transition: color var(--motion-fast) var(--ease-out-soft);
+  transition: text-decoration-thickness var(--motion-fast) var(--ease-out-soft);
 }
 
-.ural-prose-link:hover {
-  color: var(--color-brand-red-dark);
-  text-decoration-thickness: 2px;
-}
-
+.ural-prose-link:hover,
 .ural-prose-link:active {
-  color: var(--color-brand-red-dark);
+  text-decoration-thickness: 2px;
 }
 
 .ural-prose-link:focus-visible {

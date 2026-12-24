@@ -3,6 +3,7 @@
 **Status:** current. Direction, brand colour system and phased plan.
 **Companion documents:** [`10-deep-audit-2026-12-24.md`](10-deep-audit-2026-12-24.md) (what is measured wrong), `DESIGN.md` (the contract this plan changes), `docs/design/README.md` (precedence and waivers).
 **Authority:** this document proposes. Nothing here deploys or merges to `main` without the owner's explicit instruction. Deployment needs a separate explicit approval, per `AGENTS.md`.
+**Owner ruling, 24 December 2026 (one red token):** every existing URAL brand colour stays; the only red token is `--color-brand-red: #CE1124`, used for **shapes and text at 24px and above only**. The four derived red variants originally listed below were withdrawn and removed from code; § 3, § 6.4 and § 6.5 are amended in place.
 
 ## 1. Reading order
 
@@ -45,19 +46,15 @@ It is used the way an editor uses a red pen and a captain uses a wax seal: **a f
 
 | Token | Hex | Role |
 |---|---|---|
-| `--color-brand-red` | `#CE1124` | The flag red: seals, rules, icons, large marks, red fills with white text |
-| `--color-brand-red-dark` | `#A50D1C` | Hover/pressed on red fills; text safe on light (7.85:1 white) |
-| `--color-brand-red-ink` | `#B01020` | **All red text on light surfaces** (7.14:1 white, 6.33:1 ivory) |
-| `--color-brand-red-soft` | `#FBE3E5` | Tint surface for deadline and "required" strips; never for body text |
-| `--color-brand-red-on-navy` | `#FF8A8A` | Red text on navy only (8.10:1); raw `#CE1124` on navy is 3.27:1 |
+| `--color-brand-red` | `#CE1124` | The flag red: shapes (seals, rules, crosses, icons, underlines, fills) and text at 24px and above only |
 
-Measured contrast (`#CE1124` on white 5.63, on ivory 4.99, on navy 3.27; `#B01020` on white 7.14, on ivory 6.33). Ratios were computed with the WCAG 2.x relative-luminance formula on the token hex values.
+Measured contrast for `#CE1124` on the WCAG 2.x formula: 5.63:1 white, 4.99:1 ivory, 3.27:1 navy — the shape use on navy clears the 3:1 non-text bar. **It is the only red token**: the earlier derived `red-dark`, `red-ink`, `red-soft` and `red-on-navy` variants were withdrawn by the owner on 24 December 2026. No tints, no shades, no separate on-navy red, and no small red text on any surface.
 
 ### 3.3 The rules
 
 1. **Gold is the verb, red is the seal.** A primary action is gold fill with navy text, or navy fill with white text. A red fill is never a primary button — the only exception is a destructive action (delete, clear), which does not appear on reader pages.
-2. **Red text on a light surface is `brand-red-ink`.** `#CE1124` as text is allowed only at 24px and above; small red text always uses `brand-red-ink`.
-3. **On navy, raw red is a shape, not type.** Borders, the cross mark and icons may use `#CE1124` (3.27:1, above the 3:1 non-text threshold). Red text on navy uses `brand-red-on-navy`.
+2. **Red is a shape colour, or large type.** Red marks borders, rules, crosses, icons, underlines and fills at any size; red text is allowed only at 24px and above. Small red text never appears — not on light, not on ivory, not on navy. The prose link keeps navy text and carries a red underline.
+3. **On navy, red stays a shape.** Borders, the cross mark and icons may use `#CE1124` (3.27:1, above the 3:1 non-text threshold). The stamp line on navy is ivory with a gold border and a red cross. There is no separate on-navy red token.
 4. **Red never sits directly on gold, and gold never sits on red.** The two are separated by navy, ivory or a rule.
 5. **Red has exactly two meanings:** *verified* (the stamp, the cross rule, red-underlined links) and *required / due* (deadlines, missing prerequisites, form errors). Nothing decorative gets red.
 6. **One red device per viewport.** The stamp, the cross rule and a deadline strip do not share a screen.
@@ -67,10 +64,10 @@ Measured contrast (`#CE1124` on white 5.63, on ivory 4.99, on navy 3.27; `#B0102
 
 | Device | What it is | Where it goes | Frequency |
 |---|---|---|---|
-| **Checked Stamp** | 28px square, 1.5px red-ink border, 2px radius, a red cross drawn inside; beside it a 12px/600 sentence-case line: "Checked 24 November 2026 · 3 sources". Clicking the line opens the source list (the page's references). On navy, the border is gold and the cross is red. | Guides, hubs, visa pages, the cost estimator — next to the H1 or after the QuickAnswer | Once per guide |
+| **Checked Stamp** | 28px square, 2px radius, 1.5px `brand-red` border, a red cross drawn inside; beside it a 12px/600 sentence-case line in navy: "Checked 24 November 2026 · 3 sources". Clicking the line opens the source list (the page's references). On navy, the border is gold, the cross stays red and the line is ivory. | Guides, hubs, visa pages, the cost estimator — next to the H1 or after the QuickAnswer | Once per guide |
 | **Cross Rule** | A 1px `border-subtle` full-width hairline interrupted near the left by a 14px red cross. | Between the answer and the "next step" block at the end of a guide | At most once per page |
-| **Red link** | Body links in red ink with a red underline at 4px offset; hover deepens to `red-dark` and thickens the underline to 2px. | Prose only (guide bodies, quick answers, FAQ answers) | As many as the editor wrote |
-| **Deadline strip** | `red-soft` surface, 2px red top rule (never a left stripe), a small calendar mark, red-ink 14px/600 text: "eVisa required · apply 7 days before departure". | Beside the visa section or the traveller checklist where a date genuinely constrains action | Only where a sourced deadline exists |
+| **Prose link** | Body links keep navy text with a 1.5px red underline at 4px offset; hover thickens the underline to 2px. The text never turns red; visited keeps the red underline. | Prose only (guide bodies, quick answers, FAQ answers) | As many as the editor wrote |
+| **Deadline strip** | `bg-bg-subtle` surface, 2px `brand-red` top rule (never a left stripe), a small red calendar mark, navy 14px/600 text: "eVisa required · apply 7 days before departure". | Beside the visa section or the traveller checklist where a date genuinely constrains action | Only where a sourced deadline exists |
 | **Editor's cross** | The same cross at 12px, used inside the QuickAnswer label and on the table header row that carries verified figures. | QuickAnswer, official-fee tables | One matrix only |
 
 ### 3.5 Proportion
@@ -159,16 +156,16 @@ One component, one look:
 
 ### 6.4 Links in prose
 
-- Inline links in guide prose and QuickAnswer bodies are `brand-red-ink`, weight 500 (not 600), underlined with a 1.5px red underline at 4px offset. Hover: `brand-red-dark`, underline 2px. Visited: stays red (URAL is a reference site; visited state should not look like dead text). Inline links never depend on colour alone — the underline is always present.
+- Inline links in guide prose and QuickAnswer bodies keep navy text, weight 500 (not 600), underlined with a 1.5px red underline at 4px offset. Hover: underline 2px. Visited: stays navy with the red underline (URAL is a reference site; visited state should not look like dead text). Inline links never depend on colour alone — the underline is always present, and red is the underline (a shape), never the text.
 - Links in navigation, footer and cards are not red. The red is the editor's pen on prose and the seal, nothing else.
 - Link text is descriptive ("Thailand e-Visa fee page", not "click here") and is never the only content of a footer.
 
 ### 6.5 The Checked Stamp (signature component)
 
-`src/components/CheckedStamp.tsx` (to build in Phase 2; spec now):
+`src/components/ui/CheckedStamp.tsx` (shipped in the foundation code layer; adoption in PR 3; spec):
 
-- **Form:** 28×28px square (2px radius, 1.5px border), inside a 14px St George cross stroke drawn in `--color-brand-red` (or `--color-brand-red-on-navy` at 14px on navy is not enough contrast for a stroke? `#FF8A8A` is 8.1:1 on navy, so on navy use `--color-brand-red-on-navy` for both stroke and text; the border on navy is `--color-brand-gold`).
-- **Text:** 12px/600, sentence case, `text-secondary` (light) or `white/75` (navy): "Checked 24 November 2026 · 3 sources". The date is the guide's real `updatedAt`; the count is the guide's real reference count. **No guide gets a stamp without both values from data.** If the count is zero, omit the count, do not write a number.
+- **Form:** 28×28px square (2px radius, 1.5px `brand-red` border), inside a 14px St George cross drawn in `--color-brand-red` on both tones; on navy the border is `--color-brand-gold`, the cross stays `brand-red` (3.27:1 clears the 3:1 non-text bar) and the line is `brand-ivory`.
+- **Text:** 12px/600, sentence case, navy (`text-primary`) on light and `brand-ivory` on navy: "Checked 24 November 2026 · 3 sources". The date is the guide's real `updatedAt`; the count is the guide's real reference count. **No guide gets a stamp without both values from data.** If the count is zero, omit the count, do not write a number.
 - **Behaviour:** a button with `aria-expanded` that reveals the guide's reference list (anchors to the source links already on the page, or an inline list), or an anchor straight to the sources section when one exists. Minimum height 32px as a whole control.
 - **Placement:** beside the H1 block (directly after the QuickAnswer on guide pages; under the H1 on hubs and visa pages). One per page.
 - **Do not** invent a "Checked" date on a page with no dated content; pages without dates do not get a stamp.
