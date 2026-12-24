@@ -9970,6 +9970,21 @@ checkBangladeshHubBuild(DIST_DIR, check);
       : `design tokens: red must be the single --color-brand-red token; declared: ${redDeclarations.join(", ") || "none"}; variant references: ${redVariantLeaks.slice(0, 5).join(", ") || "none"}`
   );
 
+  // The inline critical-CSS universal reset must sit inside @layer base: an
+  // unlayered `border-width:0` outranks every Tailwind v4 utility in
+  // @layer utilities and silently zeroes the primitives' borders and the rest
+  // of the site.
+  const shellHtml = read(path.join(ROOT_DIR, "index.html")) ?? "";
+  const inlineCritical = /<style>([\s\S]*?)<\/style>/.exec(shellHtml)?.[1] ?? "";
+  const universalResetCount = (inlineCritical.match(/\*,::before,::after\{/g) ?? []).length;
+  const universalResetLayered = /@layer base\s*\{\s*\*,::before,::after\{[^}]*border-width:0[^}]*\}\s*\}/.test(inlineCritical);
+  check(
+    universalResetCount === 1 && universalResetLayered,
+    universalResetCount === 1 && universalResetLayered
+      ? "design system cascade: the inline critical universal reset sits in @layer base, so Tailwind v4 border utilities are not zeroed"
+      : "design system cascade: the single inline critical universal reset must sit inside @layer base (an unlayered border-width:0 zeroes every Tailwind v4 border utility)"
+  );
+
   const uiDir = path.join(ROOT_DIR, "src", "components", "ui");
   const uiEntries = fs.existsSync(uiDir) ? fs.readdirSync(uiDir, { withFileTypes: true }) : [];
   const uiTsxFiles = uiEntries
