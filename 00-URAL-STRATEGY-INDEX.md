@@ -87,6 +87,20 @@ what it does not authorise and the open visual sign-off question is
 [`docs/handoff/2026-12-24-design-system-v2.md`](docs/handoff/2026-12-24-design-system-v2.md).
 Phases 1–4 each need their own go-ahead, branch and `lint` + `build` + `verify:build` gate.
 
+## Design system v2 — foundation code layer landed (24 December 2026)
+
+The code layer for the Phase 0 contract is in `main` (PR #210, `a44140e`): additive
+shape/elevation/easing/motion tokens in `src/index.css`, the shared primitives in
+`src/components/ui/` (`Button`, `Badge`, `Card`, `FilterTabs`, `CheckedStamp`,
+`DeadlineStrip`, `CrossRule`, `Accordion`, `DataTable`), shared CSS in `src/styles/ui.css`,
+the lazy internal living catalogue (`?admin&design`, e.g. `/tools?admin&design`), the
+`verify:build` design-system guards and the `DESIGN.md` "System in code" section.
+**Not adopted on any public page yet; the repo-wide 12px floor and `transition-all` gates
+are still non-blocking; legacy radii are untouched; nothing is deployed.** Map and adoption
+order: [`docs/design/12-design-system-code-layer.md`](docs/design/12-design-system-code-layer.md).
+Merge facts, verification, the open visual sign-off and what the merge does not authorise:
+[`docs/handoff/2026-12-24-design-system-foundation.md`](docs/handoff/2026-12-24-design-system-foundation.md).
+
 ## UK-led homepage refinement — review only (26 November 2026)
 
 The owner explicitly does **not** want a massive homepage change. See the

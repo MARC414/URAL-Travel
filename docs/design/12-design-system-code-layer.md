@@ -1,6 +1,6 @@
 # Design system v2 — code layer (foundation)
 
-Status: **working record for the foundation PR (`design/design-system-foundation`) — code layer only; no public page is restyled and nothing is deployed.** Deployment needs the owner's separate explicit approval (`AGENTS.md`).
+Status: **merged to `main` (PR #210, `a44140e`) — code layer only; no public page is restyled and nothing is deployed.** Deployment needs the owner's separate explicit approval (`AGENTS.md`). Merge record: [`docs/handoff/2026-12-24-design-system-foundation.md`](../handoff/2026-12-24-design-system-foundation.md).
 
 The contract is [`DESIGN.md`](../../DESIGN.md). The audit is
 [`10-deep-audit-2026-12-24.md`](10-deep-audit-2026-12-24.md); the strategy and phase
