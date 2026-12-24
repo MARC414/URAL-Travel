@@ -3,8 +3,8 @@ slug: madinah-first-uk-umrah-routings-open-jaw-stopover
 status: scheduled
 title: "Madinah First or Jeddah First: The Three UK Umrah Routings, Priced Against Each Other (2026)"
 titleBn: "আগে মদিনা নাকি আগে জেদ্দা: যুক্তরাজ্য থেকে ওমরাহর তিন রুট, দামসহ তুলনা (২০২৬)"
-summary: "Checked 14 November 2026: no UK airport sells a non-stop flight to Madinah, so a Madinah-first trip starts with a connection — Heathrow–Madinah had no direct service, a cheapest return of £387 and a typical £494–£687, with Turkish via Istanbul at £487 and 9h35 in the air. Jeddah non-stop is £669 from Heathrow and £515 from Manchester, and the Haramain train then takes 2h20 on the rails but 4.5–5.5 hours door to door. There are three shapes, not two: Jeddah in, Madinah first, or an open-jaw ticket. The choice is decided by where you want the tired day and whether you want to travel in ihram."
-summaryBn: "১৪ নভেম্বর ২০২৬-এ যাচাই করা: মদিনার জন্য যুক্তরাজ্যের কোনো বিমানবন্দর থেকে নন-স্টপ ফ্লাইট নেই, তাই মদিনা-আগে সফর শুরু হয় কানেকশনে — হিথরো-মদিনায় সরাসরি সার্ভিস নেই, সবচেয়ে কম রিটার্ন £৩৮৭, সাধারণ £৪৯৪–£৬৮৭; ইস্তাম্বুল হয়ে তুর্কিশ এয়ারলাইন্সে £৪৮৭, আকাশে ৯ ঘণ্টা ৩৫ মিনিট। জেদ্দার নন-স্টপ হিথরো থেকে £৬৬৯, ম্যানচেস্টার থেকে £৫১৫, আর এরপর হারামাইন ট্রেন রেলে ২ ঘণ্টা ২০ মিনিট, দরজা থেকে দরজা ৪.৫–৫.৫ ঘণ্টা। রুট দুইটি নয়, তিনটি: জেদ্দা-আগে, মদিনা-আগে, কিংবা ওপেন-জো টিকিট। সিদ্ধান্ত নির্ভর করে ক্লান্ত দিনটি কোথায় চান আর ইহরাম পরে ভ্রমণ করবেন কি না তার উপর।"
+summary: "Checked 14 November 2026: no UK airport sells a non-stop flight to Madinah, so a Madinah-first trip starts with a connection — Heathrow–Madinah had no direct service, a cheapest return of £387 and a typical £494–£687, with Turkish via Istanbul at £487 and 9h35 in the air. Jeddah non-stop is £669 from Heathrow and £515 from Manchester, Birmingham has no non-stop to Jeddah at all (£354 return with two stops), and the Haramain train then takes 2h20 on the rails but 4.5–5.5 hours door to door. There are three shapes, not two: Jeddah in, Madinah first, or an open-jaw ticket. The choice is decided by where you want the tired day and whether you want to travel in ihram."
+summaryBn: "১৪ নভেম্বর ২০২৬-এ যাচাই করা: মদিনার জন্য যুক্তরাজ্যের কোনো বিমানবন্দর থেকে নন-স্টপ ফ্লাইট নেই, তাই মদিনা-আগে সফর শুরু হয় কানেকশনে — হিথরো-মদিনায় সরাসরি সার্ভিস নেই, সবচেয়ে কম রিটার্ন £৩৮৭, সাধারণ £৪৯৪–£৬৮৭; ইস্তাম্বুল হয়ে তুর্কিশ এয়ারলাইন্সে £৪৮৭, আকাশে ৯ ঘণ্টা ৩৫ মিনিট। জেদ্দার নন-স্টপ হিথরো থেকে £৬৬৯, ম্যানচেস্টার থেকে £৫১৫; বার্মিংহাম থেকে জেদ্দায় কোনো নন-স্টপ নেই (£৩৫৪ রিটার্ন, দুই স্টপ)। এরপর হারামাইন ট্রেন রেলে ২ ঘণ্টা ২০ মিনিট, দরজা থেকে দরজা ৪.৫–৫.৫ ঘণ্টা। রুট দুইটি নয়, তিনটি: জেদ্দা-আগে, মদিনা-আগে, কিংবা ওপেন-জো টিকিট। সিদ্ধান্ত নির্ভর করে ক্লান্ত দিনটি কোথায় চান আর ইহরাম পরে ভ্রমণ করবেন কি না তার উপর।"
 category: Hajj & Umrah
 categoryBn: হজ্জ ও ওমরাহ
 journeyStage: travel
@@ -161,9 +161,22 @@ Every figure is KAYAK's route page on **14 November 2026**, economy, one adult, 
 | --- | --- | --- | --- |
 | Heathrow–Jeddah | £347 (three stops) | £669, Saudia or BA, 6h05 | £642–£949 non-stop |
 | Manchester–Jeddah | £326 (one stop) | £515, Saudia, 6h27 | £631–£936 non-stop |
+| Birmingham–Jeddah | £354 (two stops) | **None** — no UK non-stop from Birmingham | £460–£667 all returns |
 | Heathrow–Madinah | £387 (one stop) | None — connection only | £494–£687 |
 
 So the Madinah premium against the cheapest Heathrow–Jeddah fare was **£40**; against the non-stop it was actually *cheaper*. That is the arbitrage most UK pilgrims miss: the connection into Madinah is not the expensive option — the non-stop into Jeddah is.
+
+**If you fly from Birmingham,** both of this article's routes are already connecting routes, because Birmingham sells no non-stop to Jeddah and none to Madinah. The shortest listed Birmingham–Jeddah connection was about 10h 36m via Cairo, against 6h27 non-stop from Manchester. That changes the calculus rather than removing it: with the non-stop option gone, Madinah-first costs you nothing extra in convenience, so choose on price and on where you want the tired day. Price the Manchester non-stop alongside, because four hours in the air is a real cost and the journey to Manchester may be shorter than you assume.
+
+**Which airport should I use?**
+
+| If you are near… | Non-stop to Jeddah? | Best Madinah-first shape | What it costs you |
+| --- | --- | --- | --- |
+| London / South East | Yes — Heathrow, £669 | Heathrow–Madinah via Istanbul, £387 cheapest return | About £40 more than the cheapest Jeddah return, and a connection you were going to make anyway |
+| North West | Yes — Manchester, £515 | Manchester to Jeddah non-stop, then the train | The cheapest non-stop in the country; pay the transfer once |
+| Midlands / Birmingham | **No** | Any connection — Istanbul, Cairo or Doha | No non-stop penalty to weigh, so decide on price and arrival hour alone |
+
+There is no airport in the UK where Madinah-first is the *fast* choice, and on the 14 November figures it was not the expensive one either: £387 beat both non-stops. The table is really about one thing — whether you are trading away a non-stop you already had.
 
 ## 5. The hub question
 
@@ -289,9 +302,22 @@ Yes — the Saudi entry rules apply at the Saudi border regardless of your routi
 | --- | --- | --- | --- |
 | হিথরো–জেদ্দা | £৩৪৭ (তিন স্টপ) | £৬৬৯, সৌদিয়া বা বিএ, ৬ ঘণ্টা ০৫ | নন-স্টপে £৬৪২–£৯৪৯ |
 | ম্যানচেস্টার–জেদ্দা | £৩২৬ (এক স্টপ) | £৫১৫, সৌদিয়া, ৬ ঘণ্টা ২৭ | নন-স্টপে £৬৩১–£৯৩৬ |
+| বার্মিংহাম–জেদ্দা | £৩৫৪ (দুই স্টপ) | **নেই** — বার্মিংহাম থেকে কোনো নন-স্টপ নেই | সব রিটার্নে £৪৬০–£৬৬৭ |
 | হিথরো–মদিনা | £৩৮৭ (এক স্টপ) | নেই — শুধু কানেকশন | £৪৯৪–£৬৮৭ |
 
 অর্থাৎ সবচেয়ে কম হিথরো-জেদ্দা ভাড়ার তুলনায় মদিনার অতিরিক্ত ছিল **£৪০**; নন-স্টপের তুলনায় সেটি বরং *সস্তা*। যুক্তরাজ্যের বেশিরভাগ তীর্থযাত্রী এই সুযোগটাই মিস করেন: মদিনায় কানেকশন ব্যয়বহুল বিকল্প নয় — ব্যয়বহুলটি জেদ্দার নন-স্টপ।
+
+**বার্মিংহাম থেকে উড়লে** এই নিবন্ধের দুটো রুটই আসলে কানেক্টিং রুট, কারণ বার্মিংহাম থেকে জেদ্দা বা মদিনা — কোনোটাতেই নন-স্টপ নেই। বার্মিংহাম–জেদ্দার সবচেয়ে ছোট কানেকশন ছিল কায়রো হয়ে প্রায় ১০ ঘণ্টা ৩৬ মিনিট, যেখানে ম্যানচেস্টার থেকে নন-স্টপ ৬ ঘণ্টা ২৭ মিনিট। এতে হিসাবটি বদলে যায়, মুছে যায় না: নন-স্টপের বিকল্পই যেহেতু নেই, মদিনা-আগে যেতে সুবিধার দিক থেকে আপনার কিছুই বাড়তি খরচ হয় না। তাই দাম আর ক্লান্ত দিনটি কোথায় চান — এই দুটোয় সিদ্ধান্ত নিন। পাশাপাশি ম্যানচেস্টারের নন-স্টপটিও দাম দেখে নিন: আকাশে চার ঘণ্টা আসল খরচ, আর ম্যানচেস্টার পর্যন্ত যাত্রা আপনার ধারণার চেয়ে কমও হতে পারে।
+
+**কোন বিমানবন্দর ব্যবহার করব?**
+
+| আপনি যদি থাকেন… | জেদ্দায় নন-স্টপ? | সেরা মদিনা-আগে রুট | এতে কী খরচ হয় |
+| --- | --- | --- | --- |
+| লন্ডন / দক্ষিণ-পূর্ব | হ্যাঁ — হিথরো, £৬৬৯ | হিথরো–মদিনা, ইস্তাম্বুল হয়ে, সবচেয়ে কম রিটার্ন £৩৮৭ | সবচেয়ে কম জেদ্দা রিটার্নের চেয়ে প্রায় £৪০ বেশি, আর কানেকশনটা যেভাবেই লাগত |
+| উত্তর-পশ্চিম | হ্যাঁ — ম্যানচেস্টার, £৫১৫ | ম্যানচেস্টার থেকে জেদ্দা নন-স্টপ, তারপর ট্রেন | দেশের সবচেয়ে সস্তা নন-স্টপ; ট্রান্সফার দিতে হয় একবার |
+| মিডল্যান্ডস / বার্মিংহাম | **না** | যেকোনো কানেকশন — ইস্তাম্বুল, কায়রো বা দোহা | নন-স্টপ হারানোর কোনো ক্ষতি নেই, তাই শুধু দাম আর পৌঁছানোর সময় দেখে সিদ্ধান্ত নিন |
+
+যুক্তরাজ্যের কোনো বিমানবন্দর থেকেই মদিনা-আগে যাওয়া *দ্রুততম* নয়; আর ১৪ নভেম্বরের সংখ্যায় ব্যয়বহুলও ছিল না — £৩৮৭ দুটো নন-স্টপেরই কম। এই ছকে আসলে একটা প্রশ্নই: আপনার হাতে যে নন-স্টপটা ছিল, সেটা ছাড়ছেন কি না।
 
 ## ৫. হাবের প্রশ্ন
 
