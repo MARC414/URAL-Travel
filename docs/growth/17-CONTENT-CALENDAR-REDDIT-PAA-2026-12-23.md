@@ -66,13 +66,13 @@ cadence rule: if a day slips, the order holds and the rest shifts; never compres
 | 11 | 2 Jan | Upgrade | `/visa-free-countries`: "how many" reconciliation, Sri Lanka and UAE-visa-on-arrival headings, transit section | BD | r/PassportPorn, r/travel, GSC 37 impressions / 0 clicks | **Transit section added 24 Dec** (reconciliation + both headings already shipped in Day 1) |
 | 12 | 3 Jan | Upgrade | UK fraud guide: generic named-agent vetting checklist, no brand page | UK | PAA 6, related 18 | None |
 | 13 | 4 Jan | New | `/visa/kenya-visa`. eVisas: from $79, eTA required | BD | Backlog #10 | None |
-| 14 | 5 Jan | Upgrade | Thailand Bengali parity: identical tables, FAQ and sources | BD | Backlog #7 | Same as day 7 |
+| 14 | 5 Jan | Upgrade | Thailand Bengali parity: identical tables, FAQ and sources | BD | Backlog #7 | **Verified 25 Dec, no work needed** — day 7 had already done it. Rendered EN and BN both carry 48 headings, 0 tables and 11 source links; 8 FAQs, 5 references (same URLs) and 11 internal links (same paths) match; Bengali body is 1,244 tokens against 1,509 (82%). The 5 Nov parity audit's "differ" verdict predates day 7 |
 
 ### Week 3 — UAE family, UK support pages (6–12 Jan)
 
 | Day | Date | Type | Item | M | Src | Gate |
 |---|---|---|---|---|---|---|
-| 15 | 6 Jan | Upgrade | Hajj 2027 UK: one "Hajj is not Umrah" boundary line, link the 2027 page | UK | Related 19, 21, 22 | None |
+| 15 | 6 Jan | Upgrade | Hajj 2027 UK: one "Hajj is not Umrah" boundary line, link the 2027 page | UK | Related 19, 21, 22 | **Done 25 Dec** — boundary paragraph added to section 9 in EN and BN; the Ramadan 2027 Umrah page added to both internal-link lists. The FCDO claim was already sourced in this article's own FAQ, so no new figure |
 | 16 | 7 Jan | New | **UAE jobseeker and retirement visas** → `/blog/uae-jobseeker-retirement-visa-bangladesh-2027` | BD | u.ae retirement page (updated 28 Jul 2026). **No jobseeker residence page exists** on u.ae's index (checked 24 Dec), so the article publishes the retirement route only and says so | None — verified 24 Dec | **Written 24 Dec** |
 | 17 | 8 Jan | Upgrade | Family/elderly hotels: package vs DIY table, quad-room check | UK | PAA 20 | None |
 | 18 | 9 Jan | New | `/visa/cambodia-visa`. eVisas: from $99 | BD | Backlog #11 | None |
