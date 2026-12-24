@@ -95,6 +95,7 @@ import {
   DESTINATION_PARTNER_COPY,
   DESTINATION_RELATED_BLOG_SLUGS,
 } from "../src/data/destinationResources";
+import { isEnglishOnlyDestinationSlug } from "../src/data/englishOnlyDestinations";
 import { BLOG_POST_COUNT, BLOG_SLUGS } from "../src/data/blogIndex";
 import { SCHEDULED_BLOG_ALT_TEXT } from "../src/data/scheduledBlogSeo.generated";
 import { BLOG_BODY } from "../src/data/blogContent";
@@ -3693,18 +3694,22 @@ if (sitemap) {
   for (const destinationId of Object.keys(DESTINATION_RELATED_BLOG_SLUGS)) {
     const enHtml = read(path.join(DIST_DIR, "destinations", `${destinationId}.html`)) ?? "";
     const bnHtml = read(path.join(DIST_DIR, "bn/destinations", `${destinationId}.html`)) ?? "";
+    // Japan and China deliberately have no Bengali page (see
+    // englishOnlyDestinations.ts), so only their English output is checked.
+    const englishOnly = isEnglishOnlyDestinationSlug(destinationId);
     const blogSlugs = DESTINATION_RELATED_BLOG_SLUGS[destinationId] ?? [];
     const partners = DESTINATION_AFFILIATE_PARTNERS[destinationId] ?? [];
     const blogLinksPresent = blogSlugs.every((slug) =>
-      enHtml.includes(`href="/blog/${slug}"`) && bnHtml.includes(`href="/bn/blog/${slug}"`)
+      enHtml.includes(`href="/blog/${slug}"`) &&
+      (englishOnly || bnHtml.includes(`href="/bn/blog/${slug}"`))
     );
     const partnerLinksPresent = partners.every((partner) => {
       const copy = DESTINATION_PARTNER_COPY[partner];
       const url = resolvePartnerUrl(AFFILIATE_LINKS[partner]);
-      return enHtml.includes(url) && bnHtml.includes(url) &&
-        enHtml.includes(copy.ctaEn) && bnHtml.includes(copy.ctaBn);
+      return enHtml.includes(url) && enHtml.includes(copy.ctaEn) &&
+        (englishOnly || (bnHtml.includes(url) && bnHtml.includes(copy.ctaBn)));
     });
-    const destinationOk = !!enHtml && !!bnHtml && blogLinksPresent && partnerLinksPresent;
+    const destinationOk = !!enHtml && (englishOnly || !!bnHtml) && blogLinksPresent && partnerLinksPresent;
     if (!destinationOk) {
       destinationResourceLinksPresent = false;
       console.error(`[VERIFY] Missing destination resource link(s): ${destinationId}`);
@@ -3712,7 +3717,7 @@ if (sitemap) {
   }
   check(
     destinationResourceLinksPresent,
-    "all ten English and Bengali destination landings expose curated existing blog links and content-matched affiliate partners"
+    "every destination landing (English and Bengali, or English-only where declared) exposes curated existing blog links and content-matched affiliate partners"
   );
 
   // --- Klook hotel second-quote module -------------------------------------

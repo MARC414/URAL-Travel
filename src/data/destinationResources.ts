@@ -33,6 +33,13 @@ export const DESTINATION_RELATED_BLOG_SLUGS: Record<string, string[]> = {
   "italy-guide": ["europe-uk-usa-sightseeing-skip-the-line-passes-bangladesh-guide"],
   "paris-guide": ["europe-uk-usa-sightseeing-skip-the-line-passes-bangladesh-guide"],
   "new-york-guide": ["europe-uk-usa-sightseeing-skip-the-line-passes-bangladesh-guide"],
+  // Japan and China are English-only guides; `verify:build` knows to check
+  // these for English links only. Both articles are English-only too.
+  "japan-guide": [
+    "mount-fuji-lake-kawaguchiko-day-tour-from-tokyo",
+    "uk-muslim-travellers-halal-china-japan-guide",
+  ],
+  "china-guide": ["uk-muslim-travellers-halal-china-japan-guide"],
 };
 
 /** Partner categories are shown only when they fit a guide's actual itinerary. */
