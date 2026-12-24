@@ -1,8 +1,10 @@
 # Design system v2 — code layer (foundation)
 
-Status: **merged to `main` (PR #210, `a44140e`) — code layer only; no public page is restyled and nothing is deployed.** Deployment needs the owner's separate explicit approval (`AGENTS.md`). Merge record: [`docs/handoff/2026-12-24-design-system-foundation.md`](../handoff/2026-12-24-design-system-foundation.md). Palette correction record: [`docs/handoff/2026-12-24-design-system-one-red-token.md`](../handoff/2026-12-24-design-system-one-red-token.md) (PR #212).
+Status: **merged to `main` (PR #210, `a44140e`) — code layer only; no public page is restyled and nothing is deployed.** Deployment needs the owner's separate explicit approval (`AGENTS.md`). Merge record: [`docs/handoff/2026-12-24-design-system-foundation.md`](../handoff/2026-12-24-design-system-foundation.md). Palette correction record: [`docs/handoff/2026-12-24-design-system-one-red-token.md`](../handoff/2026-12-24-design-system-one-red-token.md) (PR #212). Critical reset layer record: [`docs/handoff/2026-12-24-design-system-critical-reset-layer.md`](../handoff/2026-12-24-design-system-critical-reset-layer.md) (PR #214).
 
 **Palette correction, 24 December 2026 (owner ruling, one red token):** every existing URAL brand colour stays and there is exactly one red token, `--color-brand-red: #CE1124`, used for shapes and text at 24px and above only. The four derived red variants from the Phase 0 foundation (`brand-red-dark`, `brand-red-ink`, `brand-red-soft`, `brand-red-on-navy`) were removed from `src/index.css` and every consumer; this file, `DESIGN.md` and the strategy are amended in place.
+
+**Cascade fix, 24 December 2026 (critical reset layer):** the inline critical-CSS universal reset in `index.html` now sits inside `@layer base`. Previously unlayered, its `border-width:0` and `border-color:currentColor` outranked Tailwind v4 utilities in `@layer utilities`, so `.border*` widths computed to `0px` and border colours to `currentColor`. Primitives and existing public-page borders now render as written; no token or primitive colours changed.
 
 The contract is [`DESIGN.md`](../../DESIGN.md). The audit is
 [`10-deep-audit-2026-12-24.md`](10-deep-audit-2026-12-24.md); the strategy and phase
@@ -101,6 +103,9 @@ block) checks:
 8. The built CSS emits `.rounded-chip|control|action|card|panel|pill`, `.shadow-card`,
    `.shadow-float`, `.ease-out-soft` and the `--ease-out-soft` / `--motion-fast` /
    `--motion-base` variables.
+9. The inline critical-CSS first `<style>` block in `index.html` contains exactly one
+   universal reset and that reset sits inside `@layer base` (an unlayered
+   `border-width:0` would zero every Tailwind v4 border utility).
 
 **Not blocking yet:** the repo-wide 12px floor and `transition-all` bans. The source still
 holds 442 arbitrary sub-12px usages and 111 `transition-all` usages outside
