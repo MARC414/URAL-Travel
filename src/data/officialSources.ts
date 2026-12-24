@@ -42,7 +42,7 @@ export type OfficialSourceSector =
   | "government";
 
 export type OfficialSourceCountry =
-  | "BD" | "SA" | "AE" | "TH" | "MY" | "SG" | "MV" | "NP" | "IN" | "PK"
+  | "BD" | "SA" | "AE" | "TH" | "MY" | "SG" | "MV" | "KE" | "NP" | "IN" | "PK"
   | "GB" | "EU" | "DE" | "FR" | "IT" | "TR" | "US" | "INTL" | "JP" | "CN";
 
 /** Who publishes the website. Shown as the badge on each organisation card. */
@@ -169,6 +169,7 @@ export const OFFICIAL_SOURCE_COUNTRIES: Readonly<
   MY: { en: "Malaysia", bn: "মালয়েশিয়া", aliases: ["malaysia", "kuala", "lumpur", "মালয়েশিয়া", "কুয়ালালামপুর"] },
   SG: { en: "Singapore", bn: "সিঙ্গাপুর", aliases: ["singapore", "সিঙ্গাপুর"] },
   MV: { en: "Maldives", bn: "মালদ্বীপ", aliases: ["maldives", "male", "maafushi", "মালদ্বীপ", "মালে"] },
+  KE: { en: "Kenya", bn: "কেনিয়া", aliases: ["kenya", "kenyan", "nairobi", "mombasa", "কেনিয়া", "নাইরোবি", "মোম্বাসা"] },
   PK: { en: "Pakistan", bn: "পাকিস্তান", aliases: ["pakistan", "islamabad", "kashmir", "পাকিস্তান", "ইসলামাবাদ", "কাশ্মীর"] },
   NP: { en: "Nepal", bn: "নেপাল", aliases: ["nepal", "kathmandu", "pokhara", "নেপাল", "কাঠমান্ডু", "পোখারা"] },
   IN: { en: "India", bn: "ভারত", aliases: ["india", "indian", "kolkata", "delhi", "ভারত", "ইন্ডিয়া", "কলকাতা", "দিল্লি"] },
@@ -278,6 +279,8 @@ export const OFFICIAL_ORGANISATIONS: readonly OfficialOrganisation[] = [
   // Maldives
   org("mv-immigration", "Maldives Immigration", "মালদ্বীপ ইমিগ্রেশন", "government", "MV", "visa", ["immigration.gov.mv", "imuga.immigration.gov.mv"]),
   org("mv-visit-maldives", "Visit Maldives (official tourism site)", "Visit Maldives (অফিসিয়াল পর্যটন সাইট)", "portal", "MV", "tourism", ["visitmaldives.com"]),
+  // Kenya
+  org("ke-eta", "Kenya Electronic Travel Authorisation (official eTA portal)", "কেনিয়া ইলেকট্রনিক ট্রাভেল অথরাইজেশন (অফিসিয়াল eTA পোর্টাল)", "government", "KE", "visa", ["etakenya.go.ke"]),
   // Pakistan
   org("pk-nadra", "NADRA (National Database and Registration Authority)", "নাদ্রা (ন্যাশনাল ডেটাবেস অ্যান্ড রেজিস্ট্রেশন অথরিটি)", "government", "PK", "visa", ["visa.nadra.gov.pk"]),
   org("pk-mofa", "Pakistan Ministry of Foreign Affairs", "পাকিস্তান পররাষ্ট্র মন্ত্রণালয়", "government", "PK", "visa", ["mofa.gov.pk"]),

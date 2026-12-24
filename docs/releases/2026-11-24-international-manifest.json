@@ -60,7 +60,9 @@
     "/blog/uae-jobseeker-retirement-visa-bangladesh-2027",
     "/bn/blog/uae-jobseeker-retirement-visa-bangladesh-2027",
     "/blog/uae-blue-visa-bangladesh-2027",
-    "/bn/blog/uae-blue-visa-bangladesh-2027"
+    "/bn/blog/uae-blue-visa-bangladesh-2027",
+    "/visa/kenya-visa",
+    "/bn/visa/kenya-visa"
   ],
   "allowedRemovedPaths": [
     "/bn/blog/umrah-hajj-guide-united-kingdom-2026",
@@ -253,9 +255,11 @@
     "/blog/bangkok-day-trips-attractions-bangladesh-guide": "Owner-approved E1 publication of the Bangkok day-trips guide, bilingual.",
     "/bn/blog/bangkok-day-trips-attractions-bangladesh-guide": "Owner-approved E1 publication of the Bangkok day-trips guide, bilingual.",
     "/bn/hotels": "Bengali FAQ prose rewritten (src/utils/bn-faq-schema.ts): machine-translated sentences replaced with readable Bengali; facts unchanged. Owner-approved 3 Dec 2026.",
-    "/bn/visa": "Bengali FAQ prose rewritten (src/utils/bn-faq-schema.ts): Thai TR visa balance figures kept (BDT 60,000 / 120,000, 30 Nov 2022 checklist); surrounding prose repaired. Owner-approved 3 Dec 2026.",
+    "/bn/visa": "Bengali FAQ prose rewritten (src/utils/bn-faq-schema.ts): Thai TR visa balance figures kept (BDT 60,000 / 120,000, 30 Nov 2022 checklist); surrounding prose repaired. Owner-approved 3 Dec 2026. 25 Dec 2026: the Bengali hub renders the new kenya-visa card and entry (calendar day 13).",
+    "/visa/kenya-visa": "Calendar day 13: new Kenya visa guide for Bangladeshi passport holders. Kenya's official eTA pages publish no fee, permitted stay, processing time or nationality-specific eligibility, so the guide prints no amount and says where the fee appears instead. Sources: etakenya.go.ke eligibility, how-to-apply, fees, general-information and FAQ pages, read 25 December 2026.",
+    "/bn/visa/kenya-visa": "Calendar day 13: Bengali twin of the new Kenya visa guide, full parity of sections, checklist, steps and FAQs.",
     "/visa/dubai-visa": "UAE guide upgraded: seven FAQs, official u.ae facts, fee field left without an undated figure, and Bengali parity in BENGALI_VISA_DETAILS. Owner-directed UAE cluster work, 20 Dec 2026. 24 Dec 2026: added the long-term residence section (calendar day 20) linking the four UAE guides in both languages, and a matching FAQ answer.",
-    "/visa": "UAE cluster: /visa hub renders VISA_DATA, so the dubai-visa FAQ/keyFacts/fee changes alter the hub body.",
+    "/visa": "UAE cluster: /visa hub renders VISA_DATA, so the dubai-visa FAQ/keyFacts/fee changes alter the hub body. 25 Dec 2026: the hub also renders the new kenya-visa card and entry (calendar day 13).",
     "/bn/visa/dubai-visa": "UAE cluster: the /bn/visa/dubai-visa twin carries the new Bengali FAQ parity. 24 Dec 2026: the long-term residence section and its Bengali FAQ answer.",
     "/bn/contact": "Bengali FAQ prose rewritten (src/utils/bn-faq-schema.ts): helpline number and 15-30 minute response promise kept; surrounding prose repaired. Owner-approved 3 Dec 2026.",
     "/blog/cheap-flight-booking-hacks-dhaka": "3 Dec 2026: renderer-wide link compliance and attribution — affiliate links now carry rel=sponsored (previously only the marker=675992 link did) and the article CTA carries sub_id=<provider>_blog_<slug>. Copy unchanged. Owner-approved.",

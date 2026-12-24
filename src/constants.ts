@@ -1003,6 +1003,94 @@ export const VISA_DATA: VisaGuide[] = [
 }`
     }
   },
+  {
+    id: "kenya-visa",
+    country: "Kenya",
+    requirementType: "e-Visa",
+    costBdt:
+      "Kenya's official eTA portal publishes no fee for a Bangladeshi applicant; the amount is shown when you apply at etakenya.go.ke — apply only there",
+    processingTime:
+      "No processing time is published on the official eTA portal; apply well before departure and monitor the application status",
+    documentChecklist: [
+      {
+        category: "Official eTA checklist (verify on the portal before you apply)",
+        items: [
+          "Passport valid beyond your planned stay; the official portal does not print a minimum validity rule, so confirm it at application and meet any stricter airline or transit-country requirement",
+          "A completed eTA application submitted through the official portal at etakenya.go.ke only",
+          "A recent photograph that meets the portal's own upload specification at the time you apply",
+          "Travel itinerary and confirmed accommodation details for the stay, as requested by the application form",
+          "Evidence that you can fund the trip and will leave Kenya at the end of it",
+          "Check the portal's eligibility section for your nationality before paying anything: the official pages reviewed do not print a nationality-specific exemption list"
+        ]
+      }
+    ],
+    stepByStep: [
+      "Go to the official Kenya eTA portal at etakenya.go.ke and read the eligibility section. Do not start from a search result, an agent's page or a third-party 'Kenya visa' site — those charge a service fee on top of whatever the government charges.",
+      "Complete the application form on the official portal and upload the photograph and travel documents it asks for. The form requests your itinerary and accommodation details.",
+      "Pay only on the official portal. The fee is displayed at the payment step; this guide does not print an amount because Kenya's official pages do not publish one. Read your own total there.",
+      "Wait for approval before you book anything non-refundable. The portal publishes no guaranteed processing time, so apply well ahead of your travel date and check the application status rather than assuming a decision has been made.",
+      "Travel with the approved eTA, your passport, your return or onward ticket and your accommodation details. A valid eTA is an authorisation to travel, and the immigration officer at the port of entry still makes the final admission decision."
+    ],
+    quickAnswer:
+      "A Bangladeshi passport holder needs an approved electronic travel authorisation (eTA) for Kenya, applied for online at the official portal etakenya.go.ke before departure. Kenya's official pages publish no fee for a Bangladeshi applicant and no guaranteed processing time, so this guide prints neither: the amount appears at the payment step of your own application. Apply only on the official portal, and treat any third-party price — including an agency's 'from' figure — as a service charge on top of the government fee, not the fee itself.",
+    keyFacts: [
+      { label: "Entry Route", value: "eTA approved before departure via etakenya.go.ke" },
+      { label: "Fee", value: "Not published for Bangladesh; shown at the portal's payment step" },
+      { label: "Processing Time", value: "No guaranteed time published; apply well ahead" },
+      { label: "Where To Apply", value: "Official portal only; third-party sites add a service fee" }
+    ],
+    faqs: [
+      {
+        question: "How much is the Kenya eTA for a Bangladeshi passport holder?",
+        answer:
+          "Kenya's official eTA portal does not publish a fee for a Bangladeshi applicant on any of its pages checked on 25 December 2026, so this guide does not print one. The amount is shown at the payment step of your own application on etakenya.go.ke. If a website quotes you a flat figure, check whether it is the government fee or a service charge on top of it."
+      },
+      {
+        question: "Do Bangladeshi citizens need a visa for Kenya?",
+        answer:
+          "You need an approved electronic travel authorisation (eTA) before you travel. Apply through the official portal at etakenya.go.ke, which is the only place the application is made. Kenya's official pages reviewed on 25 December 2026 do not print a nationality exemption list, so confirm your own eligibility in the portal's eligibility section rather than relying on a summary from another site."
+      },
+      {
+        question: "How long does the Kenya eTA take to process?",
+        answer:
+          "Kenya's official portal publishes no guaranteed processing time, so no honest figure can be given. Apply well before your travel date, monitor the application status on the portal, and do not book non-refundable flights or accommodation until the eTA is approved."
+      },
+      {
+        question: "Is it safe to apply for a Kenya eTA through an agent?",
+        answer:
+          "The application is made on the official portal at etakenya.go.ke. An agent can help you assemble documents, but any price they quote includes a service charge on top of the government fee, and some third-party sites are not affiliated with the Kenyan government at all. If you use help, apply the same test as anywhere else: ask for the government fee and the service fee as two separate numbers in writing."
+      }
+    ],
+    schemaMarkup: {
+      type: "GovernmentService + FAQPage",
+      description: "Kenya eTA guide for Bangladeshi citizens, with no fee published by the official portal",
+      code: `{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "GovernmentService",
+      "name": "Kenya eTA for Bangladeshi Citizens",
+      "serviceType": "Electronic Travel Authorisation",
+      "provider": {
+        "@type": "GovernmentOrganization",
+        "name": "Government of Kenya"
+      },
+      "areaServed": "Bangladesh"
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to apply for a Kenya eTA from Bangladesh",
+      "step": [
+        { "@type": "HowToStep", "text": "Read the eligibility section on the official Kenya eTA portal at etakenya.go.ke." },
+        { "@type": "HowToStep", "text": "Complete the application on the official portal and upload the photograph and travel documents it requests." },
+        { "@type": "HowToStep", "text": "Pay on the official portal and read the fee shown at the payment step, because Kenya publishes no fee for a Bangladeshi applicant." },
+        { "@type": "HowToStep", "text": "Wait for approval before booking anything non-refundable, and travel with the approved eTA, passport, return ticket and accommodation details." }
+      ]
+    }
+  ]
+}`
+    }
+  },
   SAUDI_VISA,
 ];
 

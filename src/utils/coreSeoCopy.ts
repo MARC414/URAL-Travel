@@ -175,6 +175,11 @@ export const CORE_PRIORITY_SEO_COPY: Record<string, SeoCopy> = {
     description:
       "Review Maldives tourist entry rules for Bangladeshi passport holders, including visa on arrival requirements, hotel voucher checks and the free IMUGA form.",
   },
+  "/visa/kenya-visa": {
+    title: "Kenya eTA for Bangladeshi Citizens: Apply, Documents | URAL",
+    description:
+      "Review Kenya eTA requirements for Bangladeshi passport holders: the official etakenya.go.ke portal, documents and why no fee is printed because Kenya publishes none.",
+  },
   "/destinations": {
     title: "Destination Guides from Bangladesh | URAL",
     description:
@@ -569,6 +574,11 @@ export const CORE_BENGALI_SEO_COPY: Record<string, SeoCopy> = {
     title: "বাংলাদেশি নাগরিকদের জন্য মালদ্বীপ ভিসা: VOA ও IMUGA | URAL",
     description:
       "বাংলাদেশি পাসপোর্টধারীদের জন্য মালদ্বীপ ট্যুরিস্ট প্রবেশের নিয়ম দেখুন — অন-অ্যারাইভাল ভিসার শর্ত, হোটেল ভাউচার যাচাই ও ফ্রি IMUGA ফর্ম।",
+  },
+  "/visa/kenya-visa": {
+    title: "বাংলাদেশি নাগরিকদের জন্য কেনিয়া ভিসা: eTA | URAL",
+    description:
+      "বাংলাদেশি পাসপোর্টধারীদের জন্য কেনিয়া eTA-র দিকনির্দেশনা — অফিসিয়াল etakenya.go.ke পোর্টাল, কাগজপত্র, আর কেন কোনো ফি ছাপা হয়নি।",
   },
   "/visa/nepal-visa": {
     title: "বাংলাদেশি নাগরিকদের জন্য নেপাল ভিসা | URAL",
