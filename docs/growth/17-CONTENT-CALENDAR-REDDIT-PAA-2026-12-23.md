@@ -61,7 +61,7 @@ cadence rule: if a day slips, the order holds and the rest shifts; never compres
 | Day | Date | Type | Item | M | Src | Gate |
 |---|---|---|---|---|---|---|
 | 8 | 30 Dec | Upgrade | Madinah-first routings: Birmingham-origin line + airport summary table | UK | Related 16, 23 | None |
-| 9 | 31 Dec | New | **UAE Green Visa and remote-work residence for Bangladeshis** → `/blog/uae-green-visa-freelancers-bangladesh-2027` | BD | u.ae Green-visa + remote-work pages | None — pages return 200 |
+| 9 | 31 Dec | New | **UAE Green Visa and remote-work residence for Bangladeshis** → `/blog/uae-green-visa-freelancers-bangladesh-2027` | BD | u.ae Green-visa (updated 28 Jul 2026) + remote-work page (updated 7 Aug 2026) | None — both verified 24 Dec | **Written 24 Dec** |
 | 10 | 1 Jan | New | `/visa/sri-lanka-visa`. eVisas: from $129; GOV.UK confirms ETAs are free, 30 days | BD | Backlog #9 | None |
 | 11 | 2 Jan | Upgrade | `/visa-free-countries`: "how many" reconciliation, Sri Lanka and UAE-visa-on-arrival headings, transit section | BD | r/PassportPorn, r/travel, GSC 37 impressions / 0 clicks | None |
 | 12 | 3 Jan | Upgrade | UK fraud guide: generic named-agent vetting checklist, no brand page | UK | PAA 6, related 18 | None |
@@ -73,12 +73,12 @@ cadence rule: if a day slips, the order holds and the rest shifts; never compres
 | Day | Date | Type | Item | M | Src | Gate |
 |---|---|---|---|---|---|---|
 | 15 | 6 Jan | Upgrade | Hajj 2027 UK: one "Hajj is not Umrah" boundary line, link the 2027 page | UK | Related 19, 21, 22 | None |
-| 16 | 7 Jan | New | **UAE jobseeker and retirement visas** → `/blog/uae-jobseeker-retirement-visa-bangladesh-2027` | BD | u.ae jobseeker + retirement pages | None — pages return 200 |
+| 16 | 7 Jan | New | **UAE jobseeker and retirement visas** → `/blog/uae-jobseeker-retirement-visa-bangladesh-2027` | BD | u.ae retirement page (updated 28 Jul 2026). **No jobseeker residence page exists** on u.ae's index (checked 24 Dec), so the article publishes the retirement route only and says so | None — verified 24 Dec | **Written 24 Dec** |
 | 17 | 8 Jan | Upgrade | Family/elderly hotels: package vs DIY table, quad-room check | UK | PAA 20 | None |
 | 18 | 9 Jan | New | `/visa/cambodia-visa`. eVisas: from $99 | BD | Backlog #11 | None |
 | 19 | 10 Jan | Upgrade | Women's Umrah: direct "can I wear a bra?" answer + clothing table | UK | PAA 3 + **owner PDF (Saudi Ministry of Hajj Women's Guide)** | **Unblocked by the PDF** |
-| 20 | 11 Jan | Upgrade | `/visa/dubai-visa`: add the long-term residence section linking the four UAE posts | BD | This calendar | None |
-| 21 | 12 Jan | New | **UAE Blue Visa: the 10-year residence for sustainability leaders** | BD | u.ae Blue-visa page | None — page returns 200 |
+| 20 | 11 Jan | Upgrade | `/visa/dubai-visa`: add the long-term residence section linking the four UAE posts | BD | This calendar | None | **Done early, 24 Dec** — quick answer + FAQ in EN and BN, plus a linked long-term residence section naming all four UAE guides (Green, retirement, Blue, Golden) |
+| 21 | 12 Jan | New | **UAE Blue Visa: the 10-year residence for sustainability leaders** → `/blog/uae-blue-visa-bangladesh-2027` | BD | u.ae Blue-visa page (updated 20 Oct 2026) | None — verified 24 Dec | **Written 24 Dec** |
 
 ### Week 4 — Wave 2 and UK backlog (13–19 Jan)
 
