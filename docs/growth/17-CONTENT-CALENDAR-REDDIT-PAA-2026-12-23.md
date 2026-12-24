@@ -72,7 +72,7 @@ cadence rule: if a day slips, the order holds and the rest shifts; never compres
 
 | Day | Date | Type | Item | M | Src | Gate |
 |---|---|---|---|---|---|---|
-| 15 | 6 Jan | Upgrade | Hajj 2027 UK: one "Hajj is not Umrah" boundary line, link the 2027 page | UK | Related 19, 21, 22 | None |
+| 15 | 6 Jan | Upgrade | Hajj 2027 UK: one "Hajj is not Umrah" boundary line, link the 2027 page | UK | Related 19, 21, 22 | **Done 25 Dec** — boundary paragraph added to section 9 in EN and BN; the Ramadan 2027 Umrah page added to both internal-link lists. The FCDO claim was already sourced in this article's own FAQ, so no new figure |
 | 16 | 7 Jan | New | **UAE jobseeker and retirement visas** → `/blog/uae-jobseeker-retirement-visa-bangladesh-2027` | BD | u.ae retirement page (updated 28 Jul 2026). **No jobseeker residence page exists** on u.ae's index (checked 24 Dec), so the article publishes the retirement route only and says so | None — verified 24 Dec | **Written 24 Dec** |
 | 17 | 8 Jan | Upgrade | Family/elderly hotels: package vs DIY table, quad-room check | UK | PAA 20 | None |
 | 18 | 9 Jan | New | `/visa/cambodia-visa`. eVisas: from $99 | BD | Backlog #11 | None |

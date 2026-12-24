@@ -82,6 +82,8 @@ internalLinksEn:
     path: /blog/uk-to-saudi-flights-umrah-direct-or-connecting
   - text: "The rites themselves, from Mina to the farewell tawaf"
     path: /blog/hajj-rites-mina-arafah-muzdalifah-day-by-day
+  - text: "The 2027 Umrah season instead: Ramadan dates, dated fares and the last ten nights"
+    path: /blog/ramadan-umrah-2027-uk-dates-fares-last-ten-nights
   - text: "Compare live departures from Heathrow, Manchester and Birmingham"
     path: /flights
 internalLinksBn:
@@ -95,6 +97,8 @@ internalLinksBn:
     path: /blog/uk-to-saudi-flights-umrah-direct-or-connecting
   - text: "হজ্জের আনুষ্ঠানিকতা, মিনা থেকে বিদায় তাওয়াফ পর্যন্ত"
     path: /blog/hajj-rites-mina-arafah-muzdalifah-day-by-day
+  - text: "এর বদলে ২০২৭-এর ওমরাহ মৌসুম: রমজানের তারিখ, তারিখসহ ভাড়া ও শেষ দশ রাত"
+    path: /blog/ramadan-umrah-2027-uk-dates-fares-last-ten-nights
   - text: "হিথরো, ম্যানচেস্টার ও বার্মিংহামের লাইভ ডিপার্চার মিলিয়ে দেখুন"
     path: /flights
 affiliateCtaProvider: airalo
@@ -215,6 +219,8 @@ Two smaller figures to keep in your budget rather than in your head: an **emerge
 - **Passport.** Entry requires an expiry date at least **six months after arrival**. Land on 8 May 2027 and the passport must run past 8 November 2027. Renew now rather than in March.
 - **Meningitis ACWY.** A valid certificate is required **at least 10 days before arrival** for Hajj and Umrah. For a 6 May arrival that means the jab by about 26 April — plan it into the calendar, not the week before you fly.
 - **Hajj visa.** Fixed in length, **not extendable**; overstaying risks large fines, detention, deportation and a ban. It is issued through your package, not at a Saudi embassy counter. If you are still deciding how to enter for Umrah outside Hajj season, [the British passport visa walkthrough](/blog/uk-passport-umrah-visa-eta-evisa-waiver-step-by-step) sets out the ETA, e-visa and waiver side by side.
+
+**Hajj is not Umrah, and the distinction decides what you can do this year.** Umrah can be performed at almost any time, on an ETA, e-visa or electronic visa waiver. Hajj happens once a year, on the fixed dates above, and the FCDO says it needs a separate Hajj visa that only a licensed package can supply. So an Umrah trip you are planning for 2027 does not reserve a Hajj place, and a Hajj place does not let you treat the trip as Umrah — they are different visas, different seasons and different booking routes. If what you actually want is the 2027 Umrah season, with its own dated fares and the last ten nights, that is a different plan and [the Ramadan 2027 Umrah guide](/blog/ramadan-umrah-2027-uk-dates-fares-last-ten-nights) covers it.
 - **Copies.** Photocopies of the passport and visa, one set with you and one with family in the UK; an emergency travel document takes time to process.
 - **Group discipline.** The FCDO's wording is to stay with your guide and group throughout Hajj so you receive the package you paid for.
 
@@ -382,6 +388,9 @@ Booking only on Nusuk Hajj and paying by credit card. The City of London Police 
 - **পাসপোর্ট।** প্রবেশের জন্য পৌঁছানোর অন্তত **ছয় মাস পর** পর্যন্ত মেয়াদ থাকতে হবে। ৮ মে ২০২৭-এ নামলে পাসপোর্ট চলতে হবে ৮ নভেম্বর ২০২৭-এর পরেও। মার্চে নয়, এখনই নবায়ন করুন।
 - **মেনিনজাইটিস এসিডব্লিউওয়াই।** হজ্জ ও ওমরাহর জন্য পৌঁছানোর **অন্তত ১০ দিন আগে** বৈধ সার্টিফিকেট লাগে। ৬ মে পৌঁছালে টিকা নিতে হবে প্রায় ২৬ এপ্রিলের মধ্যে — উড়ে যাওয়ার সপ্তাহে নয়, ক্যালেন্ডারে রাখুন।
 - **হজ্জ ভিসা।** নির্দিষ্ট মেয়াদ, **বাড়ানো যায় না**; মেয়াদ ছাড়ালে বড় জরিমানা, আটক, ডিপোর্টেশন ও নিষেধাজ্ঞার ঝুঁকি। ভিসা আসে প্যাকেজের মধ্য দিয়ে, দূতাবাসের কাউন্টার থেকে নয়। হজ্জ মৌসুমের বাইরে ওমরাহর প্রবেশ নিয়ে এখনো দ্বিধা থাকলে [ব্রিটিশ পাসপোর্ট ভিসা গাইডে](/blog/uk-passport-umrah-visa-eta-evisa-waiver-step-by-step) ইটিএ, ই-ভিসা ও ওয়েভার পাশাপাশি দেখানো আছে।
+
+**হজ্জ আর ওমরাহ এক নয়, আর এই পার্থক্যই ঠিক করে দেয় এ বছর আপনি কী করতে পারবেন।** ওমরাহ বছরের প্রায় যেকোনো সময় করা যায় — ইটিএ, ই-ভিসা বা ইলেকট্রনিক ভিসা ওয়েভারে। হজ্জ হয় বছরে একবার, উপরের নির্দিষ্ট তারিখে, আর এফসিডিও বলছে এর জন্য আলাদা হজ্জ ভিসা লাগে, যা কেবল লাইসেন্সপ্রাপ্ত প্যাকেজ থেকেই আসে। তাই ২০২৭-এ আপনার পরিকল্পনা করা ওমরাহ ভ্রমণ কোনো হজ্জের জায়গা ধরে রাখে না, আর হজ্জের জায়গা দিয়ে ভ্রমণটিকে ওমরাহ হিসেবে দেখানোও যায় না — ভিসা আলাদা, মৌসুম আলাদা, বুকিংয়ের পথও আলাদা। আপনার যদি আসলে ২০২৭ সালের ওমরাহ মৌসুম চাই থাকে — নিজস্ব তারিখসহ ভাড়া আর শেষ দশ রাত — তবে সেটি ভিন্ন পরিকল্পনা, আর [রমজান ২০২৭ ওমরাহ গাইড](/blog/ramadan-umrah-2027-uk-dates-fares-last-ten-nights)-এ তা আছে।
+
 - **কপি।** পাসপোর্ট ও ভিসার ফটোকপি — একটি সেট আপনার কাছে, একটি যুক্তরাজ্যের পরিবারের কাছে; জরুরি দলিল করতে সময় লাগে।
 - **দলের নিয়ম।** এফসিডিও বলছে পুরো হজ্জে গাইড ও দলের সঙ্গে থাকুন, যাতে প্যাকেজের প্রাপ্য পুরোটাই পান।
 
