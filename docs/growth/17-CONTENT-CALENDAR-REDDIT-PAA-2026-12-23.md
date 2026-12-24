@@ -66,7 +66,7 @@ cadence rule: if a day slips, the order holds and the rest shifts; never compres
 | 11 | 2 Jan | Upgrade | `/visa-free-countries`: "how many" reconciliation, Sri Lanka and UAE-visa-on-arrival headings, transit section | BD | r/PassportPorn, r/travel, GSC 37 impressions / 0 clicks | **Transit section added 24 Dec** (reconciliation + both headings already shipped in Day 1) |
 | 12 | 3 Jan | Upgrade | UK fraud guide: generic named-agent vetting checklist, no brand page | UK | PAA 6, related 18 | None |
 | 13 | 4 Jan | New | `/visa/kenya-visa`. eVisas: from $79, eTA required | BD | Backlog #10 | None |
-| 14 | 5 Jan | Upgrade | Thailand Bengali parity: identical tables, FAQ and sources | BD | Backlog #7 | Same as day 7 |
+| 14 | 5 Jan | Upgrade | Thailand Bengali parity: identical tables, FAQ and sources | BD | Backlog #7 | **Verified 25 Dec, no work needed** — day 7 had already done it. Rendered EN and BN both carry 48 headings, 0 tables and 11 source links; 8 FAQs, 5 references (same URLs) and 11 internal links (same paths) match; Bengali body is 1,244 tokens against 1,509 (82%). The 5 Nov parity audit's "differ" verdict predates day 7 |
 
 ### Week 3 — UAE family, UK support pages (6–12 Jan)
 
