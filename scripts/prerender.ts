@@ -2283,7 +2283,7 @@ function buildAllRoutes(): PrerenderRoute[] {
       <h1>Visa-Free Countries for a Bangladeshi Passport (2026)</h1>
       <section id="visa-free-answer" aria-labelledby="visa-free-answer-heading">
         <h2 id="visa-free-answer-heading">Quick Answer</h2>
-        <p>Direct from Dhaka, only three destinations require nothing arranged in advance: Nepal and the Maldives on a free visa on arrival, and Sri Lanka with an online ETA approved before you fly (USD 20 at the SAARC rate). The rest of the widely published list — Caribbean and Pacific island states — is genuinely visa-free, but reaching those countries means transiting a country that a Bangladeshi passport holder needs a visa for. The list is long; the usable part is not.</p>
+        <p>Direct from Dhaka, only three destinations require nothing arranged in advance: Nepal and the Maldives on a free visa on arrival, and Sri Lanka with an online ETA approved before you fly, at a fee the official portal shows when you apply. The rest of the widely published list — Caribbean and Pacific island states — is genuinely visa-free, but reaching those countries means transiting a country that a Bangladeshi passport holder needs a visa for. The list is long; the usable part is not.</p>
       </section>
       <p>This page is for a Bangladeshi passport holder travelling from Dhaka. The rules change if you hold a second passport, a residence permit, or a valid US, UK, Schengen or Gulf visa.</p>
       <section aria-labelledby="visa-free-usable">
@@ -4232,7 +4232,7 @@ function buildBengaliBody(
     parts.push(
       bnSection(
         "সংক্ষিপ্ত উত্তর",
-        `<p>ঢাকা থেকে সরাসরি, আগে কিছু না করে যাওয়া যায় মাত্র তিনটি গন্তব্যে — নেপাল ও মালদ্বীপে ফ্রি ভিসা অন অ্যারাইভালে, আর শ্রীলংকায় উড়ার আগেই অনুমোদিত অনলাইন ETA-তে (SAARC রেটে USD 20)। বাকি যে তালিকাটি সব জায়গায় দেখা যায় — ক্যারিবিয়ান ও প্রশান্ত মহাসাগরের দ্বীপরাষ্ট্র — সেগুলো সত্যিই ভিসা-মুক্ত, কিন্তু সেখানে পৌঁছাতে এমন দেশ দিয়ে ট্রানজিট করতে হয় যার জন্য বাংলাদেশি পাসপোর্টধারীর ভিসা লাগে। তালিকাটি লম্বা; ব্যবহারযোগ্য অংশটি নয়।</p>` +
+        `<p>ঢাকা থেকে সরাসরি, আগে কিছু না করে যাওয়া যায় মাত্র তিনটি গন্তব্যে — নেপাল ও মালদ্বীপে ফ্রি ভিসা অন অ্যারাইভালে, আর শ্রীলংকায় উড়ার আগেই অনুমোদিত অনলাইন ETA-তে (ফি সরকারি পোর্টালে আবেদনের সময় দেখানো হয়)। বাকি যে তালিকাটি সব জায়গায় দেখা যায় — ক্যারিবিয়ান ও প্রশান্ত মহাসাগরের দ্বীপরাষ্ট্র — সেগুলো সত্যিই ভিসা-মুক্ত, কিন্তু সেখানে পৌঁছাতে এমন দেশ দিয়ে ট্রানজিট করতে হয় যার জন্য বাংলাদেশি পাসপোর্টধারীর ভিসা লাগে। তালিকাটি লম্বা; ব্যবহারযোগ্য অংশটি নয়।</p>` +
           `<p>এই পাতাটি বাংলাদেশি পাসপোর্টধারী ভ্রমণার্থীর জন্য, যিনি ঢাকা থেকে যাচ্ছেন। দ্বিতীয় পাসপোর্ট, বৈধ রেসিডেন্স পারমিট বা আমেরিকা, ব্রিটেন, শেনজেন অঞ্চল বা উপসাগরীয় দেশের বৈধ ভিসা থাকলে নিয়ম বদলাতে পারে।</p>`
       )
     );

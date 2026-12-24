@@ -76,7 +76,7 @@ export function getBlogAeoSnippet50Words(slug: string, isBn: boolean, fallbackSu
     "best-travel-esim-and-schengen-travel-insurance-bangladesh-guide":
       "Prepare for international travel from Dhaka with a verified connectivity and insurance strategy. Dual-SIM handsets let you use an Airalo or Yesim travel eSIM for mobile data abroad while keeping your Bangladeshi SIM active for bank SMS OTPs. Schengen visa applicants must also secure compliant €30,000 medical insurance.",
     "sri-lanka-maldives-combo-tour-from-bangladesh-eta-bdt-cost":
-      "A 6-day Sri Lanka tour (Colombo, Kandy, Nuwara Eliya, Ella Nine Arch Bridge, and Galle Fort) from Dhaka costs BDT 68,000–82,000 per person including roundtrip flights. Bangladeshi passport holders apply online at eta.gov.lk ($20 USD SAARC fee) and enjoy abundant HAC-certified Halal dining.",
+      "A 6-day Sri Lanka tour (Colombo, Kandy, Nuwara Eliya, Ella Nine Arch Bridge, and Galle Fort) from Dhaka costs BDT 68,000–82,000 per person including roundtrip flights. Bangladeshi passport holders apply online at eta.gov.lk, where the official fee is shown at application, and enjoy abundant HAC-certified Halal dining.",
     "bangladesh-epassport-application-renewal-64-districts-fee-guide":
       "Apply or renew your Bangladeshi e-Passport across all 64 Regional Passport Offices at epassport.gov.bd without brokers. A 10-year 48-page e-Passport costs BDT 5,750 (Regular), BDT 8,050 (Express), or BDT 10,350 (Super Express, 2 days); always select the 64-page booklet (BDT 8,050+) if you travel frequently.",
     "flight-delay-cancellation-lost-baggage-compensation-bangladesh-airhelp":

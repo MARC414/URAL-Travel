@@ -62,7 +62,7 @@ cadence rule: if a day slips, the order holds and the rest shifts; never compres
 |---|---|---|---|---|---|---|
 | 8 | 30 Dec | Upgrade | Madinah-first routings: Birmingham-origin line + airport summary table | UK | Related 16, 23 | None |
 | 9 | 31 Dec | New | **UAE Green Visa and remote-work residence for Bangladeshis** → `/blog/uae-green-visa-freelancers-bangladesh-2027` | BD | u.ae Green-visa (updated 28 Jul 2026) + remote-work page (updated 7 Aug 2026) | None — both verified 24 Dec | **Written 24 Dec** |
-| 10 | 1 Jan | New | `/visa/sri-lanka-visa`. eVisas: from $129; GOV.UK confirms ETAs are free, 30 days | BD | Backlog #9 | None |
+| 10 | 1 Jan | New | `/visa/sri-lanka-visa`. **Correction 24 Dec:** eta.gov.lk grants a free 30-day ETA to 40 nationalities and **Bangladesh is not one of them**; the portal publishes no fee for it. eVisas' $129 is a service price, not the official fee, and GOV.UK's "free" applies to British citizens only. The page must say "fee shown at application" | BD | Backlog #9 + eta.gov.lk (checked 24 Dec 2026) | None |
 | 11 | 2 Jan | Upgrade | `/visa-free-countries`: "how many" reconciliation, Sri Lanka and UAE-visa-on-arrival headings, transit section | BD | r/PassportPorn, r/travel, GSC 37 impressions / 0 clicks | None |
 | 12 | 3 Jan | Upgrade | UK fraud guide: generic named-agent vetting checklist, no brand page | UK | PAA 6, related 18 | None |
 | 13 | 4 Jan | New | `/visa/kenya-visa`. eVisas: from $79, eTA required | BD | Backlog #10 | None |

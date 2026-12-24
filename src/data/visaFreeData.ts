@@ -129,20 +129,20 @@ export const USABLE_NOW: VisaFreeEntry[] = [
       country: "শ্রীলংকা",
       entry: "ETA (উড়ার আগেই আবেদন)",
       maxStay: "৩০ দিন, ডাবল এন্ট্রি",
-      cost: "USD 20 (SAARC রেট) — অন্য বেশিরভাগ দেশের জন্য USD 50",
+      cost: "ফি eta.gov.lk পোর্টালে আবেদনের সময় দেখানো হয় — বাংলাদেশের জন্য কোনো অঙ্ক প্রকাশিত নয়",
       reach: "ঢাকা থেকে সরাসরি",
-      note: "বাংলাদেশ কম SAARC রেটে আবেদন করতে পারে। আবেদন করুন কেবল eta.gov.lk-এ — অনেক তৃতীয় পক্ষের সাইট একই আবেদনের জন্য দুই থেকে চার গুণ বেশি টাকা নেয়। অনুমোদন সাধারণত ২৪–৪৮ ঘণ্টার মধ্যে আসে, তাই উড়ার অন্তত তিন দিন আগে আবেদন সেরে ফেলুন।",
-      source: "শ্রীলংকার ETA পোর্টাল (eta.gov.lk), SAARC রেট তালিকা",
-      caveat: "এটি উড়ার আগে অনুমোদিত একটি অনুমতি, ভিসা অন অ্যারাইভাল নয় — শ্রীলংকা ২০২৫ সালের অক্টোবরে ভিসা অন অ্যারাইভাল বন্ধ করেছে। বাংলাদেশ ছাড়ের তালিকায় নেই, তাই USD 20 দিতেই হয়।",
+      note: "শ্রীলংকার ETA পোর্টাল (২৪ ডিসেম্বর ২০২৬ যাচাই) ৪০টি দেশের নাগরিকদের ৩০ দিনের ফ্রি ট্যুরিস্ট ETA দেয়, কিন্তু বাংলাদেশ সেই তালিকায় নেই। পোর্টালটি বাংলাদেশের জন্য কোনো ফি প্রকাশ করে না, তাই অঙ্কটি এখানে ছাপা হয় না — আবেদনের সময় eta.gov.lk-এ দেখে নিন। আবেদন করুন কেবল eta.gov.lk-এ; তৃতীয় পক্ষের সাইট একই আবেদনের জন্য কয়েক গুণ বেশি টাকা নেয়।",
+      source: "শ্রীলংকার ETA পোর্টাল (eta.gov.lk), ২৪ ডিসেম্বর ২০২৬ যাচাই",
+      caveat: "এটি উড়ার আগে অনুমোদিত একটি অনুমতি, ভিসা অন অ্যারাইভাল নয় — শ্রীলংকা ২০২৫ সালের অক্টোবরে ভিসা অন অ্যারাইভাল বন্ধ করেছে। বাংলাদেশ ফ্রি-ETA তালিকায় নেই, আর পোর্টালটি বাংলাদেশের ফি প্রকাশ করে না।",
     },
     entry: "ETA (apply before flying)",
     maxStay: "30 days, double entry",
-    cost: "USD 20 (SAARC rate) — USD 50 for most other nationalities",
+    cost: "Fee shown at application on eta.gov.lk — none published for Bangladesh",
     reach: "Direct from Dhaka",
-    note: "Bangladesh pays the reduced SAARC rate. Apply only at eta.gov.lk — many third-party sites charge two to four times as much for the same application. Approval is usually within 24–48 hours, so allow three days before flying.",
-    source: "Sri Lanka ETA portal (eta.gov.lk), SAARC rate schedule",
+    note: "Sri Lanka's ETA portal (checked 24 December 2026) issues a free 30-day tourist ETA to nationals of 40 countries, and Bangladesh is not on that list. The portal publishes no fee for Bangladesh, so this page prints none — check the amount at eta.gov.lk when you apply. Apply only there; third-party sites charge several times the official fee.",
+    source: "Sri Lanka ETA portal (eta.gov.lk), checked 24 December 2026",
     caveat:
-      "This is an authorisation approved before departure, not a visa on arrival — Sri Lanka discontinued visa on arrival in October 2025. Bangladesh is not on the waiver list, so it still pays USD 20.",
+      "This is an authorisation approved before departure, not a visa on arrival — Sri Lanka discontinued visa on arrival in October 2025. Bangladesh is not on the free-ETA list, and the portal publishes no fee for it.",
   },
 ];
 
@@ -465,20 +465,20 @@ export const VISA_FREE_FAQS: VisaFreeFaq[] = [
   {
     question: "Which countries can Bangladeshi passport holders visit without any prior visa?",
     answer:
-      "Nepal grants a free 30-day visa on arrival for the first entry of each calendar year under the SAARC gratis scheme, and the Maldives grants a free 30-day visa on arrival with a mandatory online IMUGA Traveller Declaration. Both have direct flights from Dhaka. Sri Lanka requires an ETA — approved online before departure, not issued on arrival — at the reduced SAARC rate of USD 20. Beyond these, the genuinely visa-free destinations are Caribbean and Pacific island states that cannot be reached from Dhaka without transiting a country for which a Bangladeshi passport holder needs a visa.",
+      "Nepal grants a free 30-day visa on arrival for the first entry of each calendar year under the SAARC gratis scheme, and the Maldives grants a free 30-day visa on arrival with a mandatory online IMUGA Traveller Declaration. Both have direct flights from Dhaka. Sri Lanka requires an ETA — approved online before departure, not issued on arrival — and Bangladesh is not on the portal's free-ETA list, so check the fee at eta.gov.lk when you apply. Beyond these, the genuinely visa-free destinations are Caribbean and Pacific island states that cannot be reached from Dhaka without transiting a country for which a Bangladeshi passport holder needs a visa.",
     questionBn:
       "কোন কোন দেশে বাংলাদেশি পাসপোর্টধারীরা আগে থেকে কোনো ভিসা ছাড়াই যেতে পারেন?",
     answerBn:
-      "নেপাল প্রতি ক্যালেন্ডার বছরের প্রথম ভ্রমণে SAARC গ্র্যাটিস প্রকল্পে ৩০ দিনের ফ্রি ভিসা অন অ্যারাইভাল দেয়, আর মালদ্বীপ ৩০ দিনের ফ্রি ভিসা অন অ্যারাইভাল দেয় — তবে বাধ্যতামূলক অনলাইন IMUGA ট্রাভেলার ডিক্লারেশন জমা দিতে হবে। দুটোতেই ঢাকা থেকে সরাসরি ফ্লাইট আছে। শ্রীলংকায় ETA লাগে — উড়ার আগে অনলাইনে অনুমোদন, পৌঁছে নয় — আর বাংলাদেশিরা কম SAARC রেটে USD 20 দেন। এর বাইরে সত্যিকারের ভিসা-মুক্ত গন্তব্যগুলো ক্যারিবিয়ান ও প্রশান্ত মহাসাগরের দ্বীপরাষ্ট্র, যেখানে ঢাকা থেকে পৌঁছাতে এমন দেশ দিয়ে ট্রানজিট করতে হয় যার জন্য বাংলাদেশির ভিসা লাগে।",
+      "নেপাল প্রতি ক্যালেন্ডার বছরের প্রথম ভ্রমণে SAARC গ্র্যাটিস প্রকল্পে ৩০ দিনের ফ্রি ভিসা অন অ্যারাইভাল দেয়, আর মালদ্বীপ ৩০ দিনের ফ্রি ভিসা অন অ্যারাইভাল দেয় — তবে বাধ্যতামূলক অনলাইন IMUGA ট্রাভেলার ডিক্লারেশন জমা দিতে হবে। দুটোতেই ঢাকা থেকে সরাসরি ফ্লাইট আছে। শ্রীলংকায় ETA লাগে — উড়ার আগে অনলাইনে অনুমোদন, পৌঁছে নয় — আর বাংলাদেশ পোর্টালের ফ্রি-ETA তালিকায় নেই, তাই আবেদনের সময় eta.gov.lk-এ ফি দেখে নিন। এর বাইরে সত্যিকারের ভিসা-মুক্ত গন্তব্যগুলো ক্যারিবিয়ান ও প্রশান্ত মহাসাগরের দ্বীপরাষ্ট্র, যেখানে ঢাকা থেকে পৌঁছাতে এমন দেশ দিয়ে ট্রানজিট করতে হয় যার জন্য বাংলাদেশির ভিসা লাগে।",
   },
   {
     question: "Is Sri Lanka visa-free for Bangladeshi citizens?",
     answer:
-      "No. Sri Lanka requires an Electronic Travel Authorisation approved before travel, and it ended visa on arrival in October 2025, so you cannot obtain entry at Colombo airport without prior approval. Bangladeshi travellers pay the reduced SAARC rate of USD 20 rather than the standard USD 50, and the ETA is issued for 30 days with double entry. Apply only at eta.gov.lk; third-party sites charge several times the official fee for the same application.",
+      "No. Sri Lanka requires an Electronic Travel Authorisation approved before travel, and it ended visa on arrival in October 2025, so you cannot obtain entry at Colombo airport without prior approval. The ETA is issued for 30 days with double entry. Sri Lanka's portal (checked 24 December 2026) grants a free 30-day tourist ETA to nationals of 40 countries, and Bangladesh is not among them; the portal publishes no fee for Bangladesh, so check the amount at eta.gov.lk when you apply. Apply only there; third-party sites charge several times the official fee.",
     questionBn:
       "শ্রীলংকা কি বাংলাদেশিদের জন্য ভিসা-মুক্ত?",
     answerBn:
-      "না। শ্রীলংকায় উড়ার আগে অনুমোদিত ইলেকট্রনিক ট্রাভেল অথরাইজেশন (ETA) লাগে, আর ২০২৫ সালের অক্টোবরে তারা ভিসা অন অ্যারাইভাল বন্ধ করে দিয়েছে — তাই আগের অনুমোদন ছাড়া কলম্বো বিমানবন্দরে নেমে প্রবেশ পাওয়া যায় না। বাংলাদেশিরা সাধারণ USD 50-এর বদলে কম SAARC রেটে USD 20 দেন, আর ETA ৩০ দিনের ও ডাবল এন্ট্রির জন্য ইস্যু হয়। আবেদন করুন কেবল eta.gov.lk-এ; তৃতীয় পক্ষের সাইট একই আবেদনের জন্য কয়েক গুণ বেশি টাকা নেয়।",
+      "না। শ্রীলংকায় উড়ার আগে অনুমোদিত ইলেকট্রনিক ট্রাভেল অথরাইজেশন (ETA) লাগে, আর ২০২৫ সালের অক্টোবরে তারা ভিসা অন অ্যারাইভাল বন্ধ করে দিয়েছে — তাই আগের অনুমোদন ছাড়া কলম্বো বিমানবন্দরে নেমে প্রবেশ পাওয়া যায় না। ETA ৩০ দিনের ও ডাবল এন্ট্রির জন্য ইস্যু হয়। শ্রীলংকার পোর্টাল (২৪ ডিসেম্বর ২০২৬ যাচাই) ৪০টি দেশের নাগরিকদের ফ্রি ৩০ দিনের ট্যুরিস্ট ETA দেয়, কিন্তু বাংলাদেশ তাদের মধ্যে নেই; পোর্টালটি বাংলাদেশের জন্য কোনো ফি প্রকাশ করে না, তাই আবেদনের সময় eta.gov.lk-এ অঙ্কটি দেখে নিন। আবেদন করুন কেবল eta.gov.lk-এ; তৃতীয় পক্ষের সাইট একই আবেদনের জন্য কয়েক গুণ বেশি টাকা নেয়।",
   },
   {
     question: "Can Bangladeshi passport holders get a UAE visa on arrival?",
@@ -510,10 +510,10 @@ export const VISA_FREE_FAQS: VisaFreeFaq[] = [
   {
     question: "Which countries can I visit visa-free with a Bangladeshi passport in 2026?",
     answer:
-      "Nepal and the Maldives are the practical answer: both grant Bangladeshi passport holders a free 30-day visa on arrival — Nepal under the SAARC gratis scheme on the first entry of each calendar year, the Maldives with the online IMUGA declaration filed before departure. Sri Lanka is the third direct option from Dhaka but it is not visa-free: an ETA must be approved online before you fly, at the reduced SAARC rate of USD 20. The wider figure of about 35 destinations also counts e-Visas and Caribbean or Pacific island states that can only be reached by transiting a country whose visa a Bangladeshi passport holder needs. Confirm the current rule with the destination's immigration authority or its embassy in Dhaka before booking anything non-refundable.",
+      "Nepal and the Maldives are the practical answer: both grant Bangladeshi passport holders a free 30-day visa on arrival — Nepal under the SAARC gratis scheme on the first entry of each calendar year, the Maldives with the online IMUGA declaration filed before departure. Sri Lanka is the third direct option from Dhaka but it is not visa-free: an ETA must be approved online before you fly, and Bangladesh is not on the portal's free-ETA list. The wider figure of about 35 destinations also counts e-Visas and Caribbean or Pacific island states that can only be reached by transiting a country whose visa a Bangladeshi passport holder needs. Confirm the current rule with the destination's immigration authority or its embassy in Dhaka before booking anything non-refundable.",
     questionBn:
       "বাংলাদেশের পাসপোর্ট দিয়ে ভিসা ছাড়া কোন কোন দেশে যাওয়া যায় ২০২৬?",
     answerBn:
-      "বেশিরভাগ ভ্রমণার্থীর জন্য বাস্তব উত্তর নেপাল ও মালদ্বীপ: দুটোতেই বাংলাদেশি পাসপোর্টধারীরা ৩০ দিনের ফ্রি ভিসা অন অ্যারাইভাল পান — নেপালে ক্যালেন্ডার বছরের প্রথম এন্ট্রিতে SAARC গ্র্যাটিস প্রকল্পে, মালদ্বীপে উড়ার আগে অনলাইন IMUGA ডিক্লারেশন জমা দিয়ে। ঢাকা থেকে তৃতীয় সরাসরি বিকল্প শ্রীলংকা, কিন্তু সেটি ভিসা-মুক্ত নয়: উড়ার আগে অনলাইনে ETA অনুমোদিত হতে হয়, কম SAARC রেটে USD 20। প্রায় ৩৫টি গন্তব্যের বড় হিসাবে যা ধরা হয় তাতে ই-ভিসা এবং এমন ক্যারিবিয়ান বা প্রশান্ত মহাসাগরের দ্বীপ অন্তর্ভুক্ত, যেখানে পৌঁছাতে এমন দেশ দিয়ে ট্রানজিট করতে হয় যার ভিসা বাংলাদেশি পাসপোর্টধারীর লাগে। কোনো অফেরতযোগ্য কিছু বুক করার আগে গন্তব্য দেশের ইমিগ্রেশন কর্তৃপক্ষ বা ঢাকার দূতাবাস থেকে সর্বশেষ নিয়ম নিশ্চিত করে নিন।",
+      "বেশিরভাগ ভ্রমণার্থীর জন্য বাস্তব উত্তর নেপাল ও মালদ্বীপ: দুটোতেই বাংলাদেশি পাসপোর্টধারীরা ৩০ দিনের ফ্রি ভিসা অন অ্যারাইভাল পান — নেপালে ক্যালেন্ডার বছরের প্রথম এন্ট্রিতে SAARC গ্র্যাটিস প্রকল্পে, মালদ্বীপে উড়ার আগে অনলাইন IMUGA ডিক্লারেশন জমা দিয়ে। ঢাকা থেকে তৃতীয় সরাসরি বিকল্প শ্রীলংকা, কিন্তু সেটি ভিসা-মুক্ত নয়: উড়ার আগে অনলাইনে ETA অনুমোদিত হতে হয়, আর বাংলাদেশ পোর্টালের ফ্রি-ETA তালিকায় নেই। প্রায় ৩৫টি গন্তব্যের বড় হিসাবে যা ধরা হয় তাতে ই-ভিসা এবং এমন ক্যারিবিয়ান বা প্রশান্ত মহাসাগরের দ্বীপ অন্তর্ভুক্ত, যেখানে পৌঁছাতে এমন দেশ দিয়ে ট্রানজিট করতে হয় যার ভিসা বাংলাদেশি পাসপোর্টধারীর লাগে। কোনো অফেরতযোগ্য কিছু বুক করার আগে গন্তব্য দেশের ইমিগ্রেশন কর্তৃপক্ষ বা ঢাকার দূতাবাস থেকে সর্বশেষ নিয়ম নিশ্চিত করে নিন।",
   },
 ];

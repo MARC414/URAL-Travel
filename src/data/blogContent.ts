@@ -1868,7 +1868,7 @@ The €30,000 coverage minimum is legally mandatory for Schengen visa applicatio
 1. VISA RULES FOR BANGLADESHI PASSPORTS: SRI LANKA ETA + MALDIVES FREE VOA
 Both countries offer ultra-fast, hassle-free entry for Bangladeshi citizens without any embassy interview in Dhaka:
 - **🇱🇰 Sri Lanka Tourist Visa / ETA (30 Days):**
-  • As a **SAARC member citizen**, Bangladeshi passport holders pay the discounted SAARC rate of **USD $20 (~BDT 2,450)** via the official Sri Lanka ETA / e-Visa portal (or $25 Visa on Arrival at Colombo Airport, though applying online 4 days before departure is always recommended for smooth Dhaka Airport check-in).
+  • Apply at **eta.gov.lk** before you fly. Sri Lanka discontinued visa on arrival in October 2025, so there is no counter fallback at Colombo. The portal grants a free 30-day tourist ETA to nationals of 40 countries (checked 24 December 2026) and **Bangladesh is not on that list**; it publishes no fee for Bangladesh, so check the amount on the portal when you apply. Third-party sites charge several times the official fee. Allow at least three days before departure for approval and for Dhaka Airport check-in.
 - **🇲🇻 Maldives Free 30-Day Visa on Arrival (VOA):**
   • **100% Free ($0 USD)** for Bangladeshi citizens! Simply submit the free **IMUGA Traveller Declaration (imuga.immigration.gov.mv)** within 96 hours before flying from Colombo to Malé.
 
@@ -1887,11 +1887,11 @@ Book a **Multi-City Ticket** on **SriLankan Airlines** (or combine **Biman/SriLa
 
 3. COMPLETE 7-DAY SRI LANKA + MALDIVES COMBO BUDGET IN BDT (PER PERSON, COUPLE / FAMILY SHARING)
 - **Multi-City Flights (DAC → CMB → MLE → DAC):** BDT 56,000 – BDT 68,000
-- **Visas (Sri Lanka SAARC $20 ETA + Maldives Free VOA/IMUGA):** BDT 2,500
+- **Visas (Sri Lanka ETA + Maldives Free VOA/IMUGA):** Maldives is free; Sri Lanka's ETA fee is shown on eta.gov.lk at application (no published amount), so budget it separately
 - **3 Nights Sri Lanka 3/4-Star Hotels + 3 Nights Maafushi Beach Hotel (Per Person Share):** BDT 18,000 – BDT 26,000
 - **Sri Lanka Private Car Share + Maafushi Speedboats + $30 Snorkeling Tour:** BDT 11,500 – BDT 14,500
 - **Halal Meals & Sightseeing Tickets (7 Days):** BDT 7,000 – BDT 9,500
-- **Total 7-Day 2-Country Combo Budget:** **BDT 95,000 – BDT 1,20,500 per person!**`,
+- **Total 7-Day 2-Country Combo Budget (excluding the Sri Lanka ETA fee):** **BDT 92,500 – BDT 1,18,000 per person!**`,
   "bangladesh-epassport-application-renewal-64-districts-fee-guide": `Quick Answer
 As verified in late 2026, the official e-Passport fees (including 15% VAT) remain unchanged. A 48-page 10-year passport costs BDT 5,750 (Regular), BDT 8,050 (Express), or BDT 10,350 (Super Express). A 64-page 10-year passport costs BDT 8,050, BDT 10,350, or BDT 13,800 respectively. MRP-to-e-Passport renewals with unchanged personal data bypass the police verification step.
 
