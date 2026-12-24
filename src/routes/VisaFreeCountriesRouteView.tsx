@@ -22,6 +22,7 @@ const JUMP_LINKS = [
   { id: "answer", en: "Quick answer", bn: "সংক্ষিপ্ত উত্তর" },
   { id: "usable", en: "Use it from Dhaka", bn: "ঢাকা থেকে যেগুলো সম্ভব" },
   { id: "remote", en: "The rest of the list", bn: "বাকি তালিকা" },
+  { id: "transit", en: "Transit visas", bn: "ট্রানজিট ভিসা" },
   { id: "counts", en: "Why counts differ", bn: "সংখ্যা কেন আলাদা" },
   { id: "misread", en: "Assumed easy, isn't", bn: "সহজ ভাবা হলেও নয়" },
   { id: "carry", en: "Always carry", bn: "সবসময় সঙ্গে রাখুন" },
@@ -375,6 +376,62 @@ export default function VisaFreeCountriesRouteView({ context }: RouteViewProps) 
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 2a. Transit visas ───────────────────────────────────────────── */}
+      <section id="transit" className="scroll-mt-24 space-y-5">
+        <div className="space-y-2">
+          <h2 className="ural-section-title font-serif text-2xl font-bold text-slate-900">
+            {isBn
+              ? "ভিসা-মুক্ত দেশে পৌঁছাতে ট্রানজিট ভিসা লাগবে কি?"
+              : "Do I need a transit visa to reach visa-free countries?"}
+          </h2>
+          <p className="max-w-3xl text-sm leading-relaxed text-slate-600">
+            {isBn
+              ? "গন্তব্য ভিসা-মুক্ত হওয়া মানে সেখানে পৌঁছানো যাবে — এমনটি নয়। এই তালিকার ক্যারিবিয়ান ও প্রশান্ত মহাসাগরীয় গন্তব্যগুলোতে ঢাকা থেকে যাওয়ার রুটের বেশিরভাগই আমেরিকা, ব্রিটেন, ইউরোপীয় ইউনিয়ন বা উপসাগরীয় দেশ দিয়ে যায় — আর ওই দেশে ঢুকতে বা নামতে বাংলাদেশি পাসপোর্টধারীর ভিসা লাগে। তাই 'ভিসা লাগে না' এই শব্দদ্বয়ে সিদ্ধান্ত নেবেন না: আসল প্রশ্ন হলো সেখানে বৈধভাবে পৌঁছানো যায় কি না।"
+              : "A visa-free destination is not a reachable one. Most routes from Dhaka to the Caribbean and Pacific destinations on this list run through the United States, the United Kingdom, the European Union or the Gulf — and entering or landing in those countries is itself a visa requirement for a Bangladeshi passport holder. So do not decide on the words 'visa-free': the question is whether you can legally get there."}
+          </p>
+        </div>
+
+        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <div className="p-5">
+            <h3 className="ural-card-title font-serif text-base font-bold text-slate-900">
+              {isBn ? "নামলেই সে দেশের প্রবেশের নিয়ম প্রযোজ্য" : "One rule: land, and that country's entry rules apply"}
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-700">
+              {isBn
+                ? "এয়ারপোর্টের ট্রানজিট জোনের নিয়ম আলাদা হতে পারে, কিন্তু যাত্রাপথে কোথাও নামলে সে দেশের পুরো প্রবেশের নিয়মই প্রযোজ্য — ভিসা, অবস্থানের মেয়াদ, সব। ভিসা-মুক্ত গন্তব্যের ক্ষেত্রে সফরটি সফল হবে কি না, তা মূলত ট্রানজিট দেশটিই ঠিক করে।"
+                : "An airport's transit zone has its own rules, but the moment your itinerary lands in a country, that country's full entry rules apply — visa, permitted stay, all of it. For a visa-free destination, the transit country is the one that decides whether the trip works."}
+            </p>
+          </div>
+          <div className="border-t border-slate-200 p-5">
+            <h3 className="ural-card-title font-serif text-base font-bold text-slate-900">
+              {isBn ? "চেকলিস্ট — বুক করার আগে" : "Before you book, in order"}
+            </h3>
+            <ol className="mt-3 space-y-2 text-sm leading-relaxed text-slate-700">
+              <li>
+                {isBn
+                  ? "আপনার রুটে কোন কোন দেশে নামছেন তা লিখে ফেলুন। এয়ারলাইনসের সার্চে স্টপওভার আর ট্রানজিট আলাদা জিনিস — দুটো আলাদা করে দেখুন।"
+                  : "List every country your routing lands in. On the airline's search results, a stopover and a transit are not the same thing."}
+              </li>
+              <li>
+                {isBn
+                  ? "প্রতিটি নামার দেশের ট্রানজিট নিয়ম সেই দেশের নিজস্ব ইমিগ্রেশন কর্তৃপক্ষ বা ঢাকার দূতাবাস থেকে যাচাই করুন।"
+                  : "For each one, check the transit rule with that country's own immigration authority or its embassy in Dhaka."}
+              </li>
+              <li>
+                {isBn
+                  ? "শুধু এয়ারসাইডে থাকার নিয়ম (যদি থাকে) আলাদা করে নিন — কিছু দেশে ট্রানজিট ভিসা লাগে, কিছুতে লাগে না।"
+                  : "Separate the airside-only rule (where it exists) from the rule for entering the country — some charge a transit visa, some do not."}
+              </li>
+              <li>
+                {isBn
+                  ? "ট্রানজিটের অংশটি সমাধান না হওয়া পর্যন্ত গন্তব্যটি বুকযোগ্য হিসেবে মনে করবেন না।"
+                  : "Treat the destination as bookable only once the transit leg is solved."}
+              </li>
+            </ol>
           </div>
         </div>
       </section>
