@@ -344,11 +344,57 @@ export const EVISAS_BLOG_PLACEMENTS: Partial<Record<string, { campaign: EvisaCam
   "nepal-vs-thailand-first-trip": { campaign: "thailand" },
 };
 
+/**
+ * The country a destination guide is about. Used by the eligibility guard in
+ * `scripts/evisaChecks.ts`, which fails the build if a guide carries an eVisas
+ * block for a destination absent from the Bangladeshi-passport list above.
+ */
+export const EVISAS_GUIDE_COUNTRY: Record<string, string> = {
+  "nepal-guide": "Nepal",
+  "thailand-guide": "Thailand",
+  "malaysia-guide": "Malaysia",
+  "singapore-guide": "Singapore",
+  "maldives-guide": "Maldives",
+  "dubai-guide": "United Arab Emirates",
+  "london-guide": "United Kingdom",
+  "italy-guide": "Italy",
+  "paris-guide": "France",
+  "new-york-guide": "United States",
+  "kashmir-guide": "Pakistan",
+  "japan-guide": "Japan",
+  "china-guide": "China",
+};
+
+/**
+ * Guides whose country is absent from the Bangladeshi-passport list but whose
+ * block is still allowed because it is addressed to readers on another
+ * passport and names the exclusion.
+ *
+ * This is the narrow exception, not a loophole. The block must lead with the
+ * official route, say in both languages that the nationality list excludes
+ * Bangladesh, and send Bangladeshi readers to the government portal —
+ * `scripts/evisaChecks.ts` asserts all three from the emitted HTML. London was
+ * removed rather than qualified: its guide is written for Bangladeshi readers
+ * planning a UK trip, so a "for other passports" panel there is noise on a page
+ * that has no other-passport audience.
+ */
+export const EVISAS_QUALIFIED_GUIDES = ["thailand-guide"] as const;
+
+/**
+ * Destination guides that carry an eVisas block.
+ *
+ * Eligibility first, commercial fit second. London was removed on 24 December
+ * 2026: the United Kingdom is not on eVisas' Bangladeshi-passport destination
+ * list (checked 15 November 2026), so the London page was linking Bangladeshi
+ * readers to a paid intermediary that cannot serve them. The rule at the top of
+ * this file applies to every destination, not only Thailand, and
+ * `scripts/evisaChecks.ts` now enforces it. `EVISAS_CAMPAIGNS.uk` stays for
+ * surfaces that serve readers on another passport.
+ */
 export const EVISAS_DESTINATION_CAMPAIGNS: Partial<Record<string, EvisaCampaignKey>> = {
   "thailand-guide": "thailand",
   "dubai-guide": "uae",
   "kashmir-guide": "pakistan",
-  "london-guide": "uk",
 };
 
 export function getEvisaOfficialAction(campaign: EvisaCampaignKey, lang: EvisaLang): EvisaAction {

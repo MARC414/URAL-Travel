@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { Window } from "happy-dom";
 import { AFFILIATE_OFFER_REGISTRY } from "../src/components/AffiliatePartners";
 import { EVISAS_WIDGET_SLOW_MS, EvisaArticleCta, EvisaBanner, EvisaBlogBanner, EvisaBlogContextLink, EvisaDestinationPlacement, EvisaHomeSection, EvisaVisaPanel, EvisaWidgetPrivacyNote } from "../src/components/EvisaPanels";
-import { EVISAS_BANNERS, EVISAS_BLOG_PLACEMENTS, EVISAS_HOME_COPY, EVISAS_WIDGET, EVISAS_WIDGET_PRIVACY, evisasCampaignUrl, type EvisaLang } from "../src/data/evisaProgram";
+import { EVISAS_BANGLADESH_DESTINATIONS, EVISAS_BANNERS, EVISAS_BLOG_PLACEMENTS, EVISAS_DESTINATION_CAMPAIGNS, EVISAS_GUIDE_COUNTRY, EVISAS_HOME_COPY, EVISAS_QUALIFIED_GUIDES, EVISAS_WIDGET, EVISAS_WIDGET_PRIVACY, evisasCampaignUrl, type EvisaLang } from "../src/data/evisaProgram";
 import { getLocalizedBlogs } from "../src/data/bengaliContent";
 import { resolveBlogAffiliateUrl } from "../src/utils/blogAffiliate";
 import type { EvisaCampaignKey } from "../src/types";
@@ -487,6 +487,35 @@ export function checkEvisaIntegration(dist: string, check: (ok: boolean, label: 
     ["nepal-visa", "saudi-arabia-visa", "malaysia-visa", "singapore-visa"].every((visaId) => render(React.createElement(EvisaVisaPanel, { visaId })) === "") &&
       render(React.createElement(EvisaDestinationPlacement, { guideId: "nepal-guide", lang: "en" })) === "",
     "unmapped visa and destination pages do not inherit a generic eVisas offer",
+  );
+
+  /*
+   * Eligibility guard for every destination guide, not just Thailand.
+   *
+   * A Bangladeshi reader must never be sent to eVisas for a destination their
+   * passport cannot buy from eVisas. Two outcomes are legitimate:
+   *   - the country is on the dated Bangladeshi-passport list, or
+   *   - the block is declared in EVISAS_QUALIFIED_GUIDES, which means it is
+   *     addressed to other-passport readers and names the exclusion. The
+   *     Thailand-specific assertions below prove that from the emitted HTML.
+   * Anything else fails. The old coverage tested only Thailand, so London
+   * shipped an unqualified UK campaign link until 24 December 2026.
+   */
+  const bdList = EVISAS_BANGLADESH_DESTINATIONS as readonly string[];
+  const qualified = EVISAS_QUALIFIED_GUIDES as readonly string[];
+  const ineligibleGuides = Object.entries(EVISAS_DESTINATION_CAMPAIGNS)
+    .filter(([guideId]) => {
+      const country = EVISAS_GUIDE_COUNTRY[guideId];
+      return !country || (!bdList.includes(country) && !qualified.includes(guideId));
+    })
+    .map(([guideId]) => guideId);
+  const staleQualifications = qualified.filter((guideId) => !EVISAS_DESTINATION_CAMPAIGNS[guideId]);
+  check(
+    ineligibleGuides.length === 0 &&
+      staleQualifications.length === 0 &&
+      EVISAS_GUIDE_COUNTRY["london-guide"] === "United Kingdom" &&
+      EVISAS_DESTINATION_CAMPAIGNS["london-guide"] === undefined,
+    `no destination guide links Bangladeshi readers to eVisas for an ineligible country [unqualified: ${ineligibleGuides.join(", ")}] [stale exceptions: ${staleQualifications.join(", ")}]`,
   );
 
   // /visa-assistance
