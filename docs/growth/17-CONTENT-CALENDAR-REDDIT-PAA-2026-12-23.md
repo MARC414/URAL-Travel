@@ -87,7 +87,7 @@ cadence rule: if a day slips, the order holds and the rest shifts; never compres
 | 22 | 13 Jan | Upgrade | Ihram/miqat: women's-clothing row, link the women's guide | BD | PAA 3 + owner PDF | **Unblocked by the PDF** |
 | 23 | 14 Jan | New | Egypt destination + visa page. UK needs a visa; eVisas $99 | UK | Backlog #12 | None |
 | 24 | 15 Jan | Upgrade | Pakistan eVisa: VPA end-date/exit permit, foreign spouse and children | PK | Owner PDF (High Commission London, NADRA, exit permit) | **Unblocked by the PDF** |
-| 25 | 16 Jan | Upgrade | Dual-currency endorsement: four-card table, student eligibility, the USD 18,000 claim | BD | Owner PDF (FEPD-1 Circular No. 40, 30 Sep 2026) | **Unblocked by the PDF** |
+| 25 | 16 Jan | Upgrade | Dual-currency endorsement: four-card table, student eligibility, the USD 18,000 claim | BD | Bangladesh Bank **FEPD-1 Circular No. 33 (6 Sep 2026)**, verified in `A1-CLAIMS-LEDGER.md` M1 | None | **Already done** — the banking hub and its FAQs carry the USD 18,000 ceiling, the USD 300 card rule, the BDT 300 changer cap, the student NOC point and the Islamic-card structure, all cited to named circulars. The calendar's "Circular No. 40, 30 Sep 2026" was wrong; No. 33 is the sourced one |
 | 26 | 17 Jan | Upgrade | Accommodation guide: all-inclusive vs room-only table | UK | Related 20, 24 | None |
 | 27 | 18 Jan | Upgrade | Singapore visa: agent vs local contact table, balance requirement | BD | Search | None |
 | 28 | 19 Jan | Upgrade | UK visa guide: apply the owner's English-only decision | UK | Owner, 19 Dec | None |
