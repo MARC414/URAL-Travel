@@ -2,6 +2,8 @@
 
 Status: **merged to `main` (PR #210, `a44140e`) — code layer only; no public page is restyled and nothing is deployed.** Deployment needs the owner's separate explicit approval (`AGENTS.md`). Merge record: [`docs/handoff/2026-12-24-design-system-foundation.md`](../handoff/2026-12-24-design-system-foundation.md).
 
+**Palette correction, 24 December 2026 (owner ruling, one red token):** every existing URAL brand colour stays and there is exactly one red token, `--color-brand-red: #CE1124`, used for shapes and text at 24px and above only. The four derived red variants from the Phase 0 foundation (`brand-red-dark`, `brand-red-ink`, `brand-red-soft`, `brand-red-on-navy`) were removed from `src/index.css` and every consumer; this file, `DESIGN.md` and the strategy are amended in place.
+
 The contract is [`DESIGN.md`](../../DESIGN.md). The audit is
 [`10-deep-audit-2026-12-24.md`](10-deep-audit-2026-12-24.md); the strategy and phase
 order are [`11-design-strategy-2026-12-24.md`](11-design-strategy-2026-12-24.md).
@@ -20,7 +22,7 @@ All additive. Nothing already consumed by a public page changes value.
 | Easing | `@theme` | `--ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1)` → `ease-out-soft`. |
 | Motion | `:root` | `--motion-fast: 150ms`, `--motion-base: 200ms` (plain custom properties: `--duration-*` is not a Tailwind namespace). |
 | Section rhythm | `:root` + `@media (max-width: 767px)` | Existing `--section-py` (5rem → 3.5rem), `--section-py-sm` (3rem → 2.5rem), `--section-py-lg` (8rem → 5rem). Still zero consumers. |
-| Red family | `@theme` | Kept from Phase 0: `--color-brand-red`, `--color-brand-red-dark`, `--color-brand-red-ink`, `--color-brand-red-soft`, `--color-brand-red-on-navy`. |
+| Red token | `@theme` | `--color-brand-red: #CE1124` only — shapes and >=24px text (owner ruling, 24 December 2026). The four derived red variants listed in the foundation record were removed. |
 | Legacy radius | `:root` | `--radius-sm/md/lg/xl/2xl/full` values are **unchanged**. Changing them is visible and belongs to the Phase 1 codemod. |
 
 ### 1.2 Shared primitives — `src/components/ui/`
@@ -31,8 +33,8 @@ All additive. Nothing already consumed by a public page changes value.
 | `Badge` | `Badge.tsx` | Chips / Badges | `tone: gold \| neutral \| navy`; `uppercase` adds `0.12em`. `rounded-full`, 12px/600. |
 | `Card`, `CardMeta`, `CardTitle`, `CardExcerpt` | `Card.tsx` | Cards / Containers | `size: card \| panel` (16px / 24px); `interactive` adds the 2px lift + `shadow-float`; title and excerpt clamp to two lines; meta is 12px sentence case. |
 | `FilterTabs` | `FilterTabs.tsx` | FilterTabs | `tabs: { id, label, count? }[]`, `activeId`, `onChange`, `label`, `panelId`, `idPrefix`, `mainNav`, `moreLabel`. `role=tablist` / `role=tab` with `aria-selected` and `aria-controls`; roving `tabIndex`; ArrowLeft/Right wrap, Home/End; 36px (40px `mainNav`) tabs, 13px/600; 32px edge fades and a 32px "More topics" chevron on `(hover: hover) and (pointer: fine)`; touch gets fades + `scroll-snap-type: x proximity`. |
-| `CheckedStamp`, `hasCheckedStampData` | `CheckedStamp.tsx` | The Checked Stamp | `updatedAt` (required to render), `sourceCount`, `sources`, `sourceHref`, `tone`, `locale: en \| bn`. 28px square, 1.5px border, 14px St George cross; 12px/600 line. `sources` → button with `aria-expanded`; `sourceHref` → anchor; neither → static span. |
-| `DeadlineStrip` | `DeadlineStrip.tsx` | Deadline strip | `icon` override; `red-soft`, 2px red top rule, calendar mark, `red-ink` 14px/600. |
+| `CheckedStamp`, `hasCheckedStampData` | `CheckedStamp.tsx` | The Checked Stamp | `updatedAt` (required to render), `sourceCount`, `sources`, `sourceHref`, `tone`, `locale: en \| bn`. 28px square, 1.5px border, 14px St George cross; 12px/600 line. Red only on the square border and cross (navy tone: gold border, red cross, ivory text). `sources` → button with `aria-expanded`; `sourceHref` → anchor; neither → static span. |
+| `DeadlineStrip` | `DeadlineStrip.tsx` | Deadline strip | `icon` override; `bg-bg-subtle` surface, 2px `brand-red` top rule, `brand-red` calendar mark, navy 14px/600 text. |
 | `CrossRule` | `CrossRule.tsx` | Cross Rule and Next step | `tone: light \| navy`; 1px hairline broken by a 14px red cross (two spans, no surface mask); `aria-hidden`. |
 | `Accordion` | `Accordion.tsx` | FAQ / Callouts | `items: { id, question, answer }[]`, optional `groupName` → HTML `name` for exclusive accordions where supported; native `<details>/<summary>`; 48px summary. |
 | `DataTable` | `DataTable.tsx` | Tables | `caption`, `hideCaption`, `className`; wraps the `.ural-table` defaults; horizontal scroll on narrow screens. |
@@ -44,8 +46,9 @@ All additive. Nothing already consumed by a public page changes value.
 Imported from `src/index.css` right after the other style imports. Only what utilities
 cannot express:
 
-- `.ural-prose-link` — `brand-red-ink`, 500, 1.5px underline at 4px offset, 2px on hover,
-  hover/active `red-dark`, gold-dark focus ring. Visited stays red.
+- `.ural-prose-link` — navy text (`brand-navy`), 500, red underline (`brand-red`) 1.5px at
+  4px offset, 2px on hover/active, gold-dark focus ring. Visited stays navy with the red
+  underline. Red is the underline (a shape), never the text.
 - `.ural-filter-tabs__scroller`, `__tab`, `__fade` (`--left` / `--right`), `__more` — hidden
   scrollbar, touch proximity snap, 32px fades to `surface-soft`, chevron display only on
   hover-capable fine pointers.
@@ -79,11 +82,14 @@ No raw hex; every value is `var(--color-…)`, `var(--radius-…)`, `var(--motio
 "Design system v2: token layer, code layer and catalogue guards" (before the final Report
 block) checks:
 
-1. All design-system v2 token declarations are present in `src/index.css` (red family,
-   radius, shadow, easing, motion, section rhythm including mobile values).
+1. All design-system v2 token declarations are present in `src/index.css` (single red
+   token, radius, shadow, easing, motion, section rhythm including mobile values), and
+   the red token is `--color-brand-red: #CE1124` only — no derived red variant appears
+   anywhere in `src/`.
 2. The legacy `:root` radius values are unchanged.
 3. `src/components/ui/` contains the ten expected files.
-4. `src/styles/ui.css` carries the prose-link, filter-tab, accordion and table classes.
+4. `src/styles/ui.css` carries the prose-link, filter-tab, accordion and table classes
+   and never uses `brand-red` as a text colour.
 5. Every `src/components/ui/*.tsx` has no raw hex, no `transition-all`, no thick coloured
    `border-l`/`border-r`, and no `text-[Npx]` below 12px.
 6. `CheckedStamp` keeps its data rule in source (`if (!updatedAt) return null`,
@@ -111,9 +117,11 @@ They flip to blocking in Phase 1.
 - **FilterTabs:** never shrinks a label to fit and never wraps to two rows (the scroller is
   `overflow-x: auto` with `shrink-0` tabs). Surfaces with more than six tabs that cannot fit
   at 390px use a select instead; that decision is made at adoption time.
-- **Red:** no primitive uses red on gold, gold on red, or raw `--color-brand-red` as small
-  text. `DeadlineStrip` and the stamp use `red-ink` / `red-on-navy` for text; the cross mark
-  and the stamp square are shapes.
+- **Red:** one token only (`brand-red #CE1124`), used for shapes and >=24px text. No
+  primitive uses red as small text on any surface or red on gold. `CheckedStamp`'s
+  square border and cross are red shapes (navy tone: gold border, red cross, ivory
+  text); the `CrossRule` cross and `DeadlineStrip` top rule plus calendar mark are red
+  shapes beside navy text; the prose link is navy text with a red underline.
 
 ## 3. What this foundation does NOT do
 

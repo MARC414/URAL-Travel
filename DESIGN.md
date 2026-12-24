@@ -16,10 +16,6 @@ colors:
   gold-ink: "#8A5A00"
   gold-light: "#FDF0CC"
   red: "#CE1124"
-  red-dark: "#A50D1C"
-  red-ink: "#B01020"
-  red-soft: "#FBE3E5"
-  red-on-navy: "#FF8A8A"
   surface-white: "#FFFFFF"
   surface-soft: "#F1F5F9"
   text-secondary: "#475569"
@@ -166,11 +162,10 @@ in code review and only appears on real devices.
 - **Emerald** `#0F4A3F` — brand trust voice. Section eyebrows, verified/checked marks,
   quiet authority where gold would be too loud.
 - **Red** `#CE1124` — the flag red. Marks that something is *verified* or *required*.
-  Tokens: `red` (`#CE1124`) for seals, rules, icons, large marks and red fills with
-  white text; `red-dark` (`#A50D1C`) for hover/pressed on red fills only; `red-ink`
-  (`#B01020`) for **all red text on light surfaces**; `red-soft` (`#FBE3E5`) for
-  deadline-strip surfaces; `red-on-navy` (`#FF8A8A`) for red text on navy. Red takes
-  3–4% of a page, never becomes a primary button, and never sits directly on gold.
+  One token only: `red` (`#CE1124`) for shapes — seals, rules, crosses, icons, fills
+  and underlines — and for text at **24px and above only**. There are no derived red
+  tints or shades. Red takes 3–4% of a page, never becomes a primary button, never
+  appears as small text, and never sits directly on gold.
 
 ### Neutral
 - **Ivory** `#F5F1E8` — the warm light surface, used sparingly (alternate sections).
@@ -182,19 +177,19 @@ in code review and only appears on real devices.
 - **The Gold Ink Rule.** `#F6B73C` is 1.79:1 on white and `#D4941A` only 2.61:1 — neither
   is legible as text. Any gold-toned *text* on a light surface must use **gold-ink
   `#8A5A00`** (5.93:1 on white, 5.26:1 on ivory). This token exists for this reason only.
-- **The Red Ink Rule.** `#CE1124` is 5.63:1 on white and 4.99:1 on ivory, and only
-  3.27:1 on navy. Red text on a light surface uses **red-ink `#B01020`** (7.14:1 on
-  white, 6.33:1 on ivory); `#CE1124` is used as text only at 24px and above. On navy,
-  raw red is a shape (borders, the cross, icons — 3.27:1 clears the 3:1 non-text bar)
-  and red *text* uses **red-on-navy `#FF8A8A`** (8.10:1). Red never sits on gold.
+- **The Red Shape Rule.** `#CE1124` is 5.63:1 on white, 4.99:1 on ivory and 3.27:1 on
+  navy. Red is a shape colour: borders, rules, crosses, icons, underlines and fills —
+  on navy it clears the 3:1 non-text bar. Red *text* is allowed at 24px and above
+  only; there is no small red text on any surface and no separate red text token.
+  One token (`--color-brand-red`), no tints and no shades.
 - **Gold highlights; red verifies.** Gold is the one action colour. Red has exactly two
-  meanings — *verified* (prose links, the Checked Stamp, the Cross Rule) and *required /
-  due* (dated deadlines, form errors). Nothing decorative is red, and a red fill is
-  never a primary button. One red device per viewport.
-- **The Red Pen Rule.** Inline links inside prose are red-ink, weight 500, underlined at
-  4px offset (underline 1.5px, 2px on hover), visited stays red. Links in navigation,
-  footer and cards are never red. Red is never the only signal for a link — the
-  underline is always present.
+  meanings — *verified* (the prose-link underline, the Checked Stamp, the Cross Rule)
+  and *required / due* (dated deadline rules, form-error borders). Nothing decorative
+  is red, and a red fill is never a primary button. One red device per viewport.
+- **The Red Pen Rule.** Inline links inside prose keep navy text, weight 500, and are
+  always underlined in red at 4px offset (underline 1.5px, 2px on hover); visited
+  stays navy with the same red underline. Links in navigation, footer and cards are
+  never red. Red is never the only signal for a link — the underline is always present.
 - **The St George Rule.** The red cross is an editorial mark drawn inside the Checked
   Stamp and the Cross Rule divider. It is not a flag, not a badge, not a Union Jack and
   not a country marker anywhere in the layout.
@@ -412,10 +407,11 @@ the home "Travel Essentials" strip.
 
 - **Purpose:** makes the dated-source claim visible. It is URAL's signature element and
   replaces the invisible "last updated" line.
-- **Form:** 28×28px square, radius 2px, 1.5px `red-ink` border with a 14px St George
-  cross drawn in `--color-brand-red` inside; beside it a 12px/600 sentence-case line:
-  `Checked 24 November 2026 · 3 sources`. On navy: gold border, `red-on-navy` cross and
-  text. Minimum 32px height as a whole control.
+- **Form:** 28×28px square, radius 2px, 1.5px `brand-red` border with a 14px St George
+  cross drawn in `brand-red` inside; beside it a 12px/600 sentence-case line in
+  `text-primary`: `Checked 24 November 2026 · 3 sources`. On navy: gold border, the
+  same `brand-red` cross (a shape) and ivory text. Minimum 32px height as a whole
+  control.
 - **Data rule:** the date is the page's real `updatedAt` and the count is its real
   reference count. **No page gets a stamp without both values from data.** If the count
   is zero, omit the count — never write a number. Undated pages do not get a stamp.
@@ -426,10 +422,11 @@ the home "Travel Essentials" strip.
 
 ### Deadline strip
 
-- `red-soft` surface, 2px `red` top rule (a left stripe is refused), a small calendar
-  mark, `red-ink` 14px/600 text in the shape "eVisa required · apply 7 days before
-  departure". Used only where a sourced dated rule genuinely constrains action, and
-  never on the same viewport as the Checked Stamp or the Cross Rule.
+- `bg-bg-subtle` (warm ivory) surface, a 2px `brand-red` top rule (a left stripe is
+  refused), a small `brand-red` calendar mark, and navy (`text-primary`) 14px/600 text
+  in the shape "eVisa required · apply 7 days before departure". Used only where a
+  sourced dated rule genuinely constrains action, and never on the same viewport as
+  the Checked Stamp or the Cross Rule.
 
 ### Cross Rule and Next step
 
@@ -605,18 +602,19 @@ establish new hotel facts.
 
 ### Inputs / Fields
 - **Style:** white fill, `border-default` `#CBD5E1`, `rounded-md` 10px. Label 12px/600
-  sentence case; hint 14px; error `red-ink` text with a `red` border, never red alone
-  (the message says what is wrong).
+  sentence case; hint 14px; error state uses a `brand-red` border and a navy message
+  that says what is wrong (never red text and never red alone).
 - **Focus:** visible ring in brand gold or navy at 2–3px with offset. Never remove outline
   without an equivalent.
 - **Disabled / error:** must be defined wherever a field exists; the flight and hotel
   search widgets are the highest-risk surfaces.
 
 ### Prose links
-- Inline links inside guide prose, quick answers and FAQ answers are `brand-red-ink`,
-  weight 500, underlined at 4px offset (underline 1.5px, 2px on hover); hover
-  `red-dark`; visited stays red. The underline is always present — colour is never the
-  only signal.
+- Inline links inside guide prose, quick answers and FAQ answers keep navy text,
+  weight 500, underlined in `brand-red` at 4px offset (underline 1.5px, 2px on
+  hover/active); visited stays navy with the red underline. Red is the underline (a
+  shape), so the text never turns red. The underline is always present — colour is
+  never the only signal.
 - Links in navigation, footer, cards and tabs are never red. Link text is descriptive
   ("Thailand e-Visa fee page", not "click here").
 
@@ -671,7 +669,7 @@ never prerendered, and absent from every sitemap and the site-search index.
 
 | Layer | Where | What |
 |---|---|---|
-| Primitives / theme | `@theme` | Brand navy, emerald, ivory, gold and St George's red families; `--color-bg-*`, `--color-text-*`, `--color-border-*`, `--color-surface-soft`; shape, elevation and easing (`--radius-chip/control/action/card/panel/pill`, `--shadow-card/float`, `--ease-out-soft`). |
+| Primitives / theme | `@theme` | Brand navy, emerald, ivory, gold and the single St George's red token (`brand-red`, shapes and ≥24px text only); `--color-bg-*`, `--color-text-*`, `--color-border-*`, `--color-surface-soft`; shape, elevation and easing (`--radius-chip/control/action/card/panel/pill`, `--shadow-card/float`, `--ease-out-soft`). |
 | Legacy scale | `:root` | `--text-*`, `--fw-*`, `--lh-*`, `--ls-*`, the legacy `--radius-sm/md/lg/xl/2xl/full` values and `--container-*`. The legacy radius values stay untouched until the Phase 1 codemod. |
 | Rhythm | `:root` + `@media (max-width: 767px)` | `--section-py` (5rem / 3.5rem), `--section-py-sm` (3rem / 2.5rem), `--section-py-lg` (8rem / 5rem). Declared; consumed from Phase 1. |
 | Motion | `:root` | `--motion-fast: 150ms`, `--motion-base: 200ms`. Components use Tailwind's `duration-150` / `duration-200`. |
@@ -687,9 +685,9 @@ Generated utilities the primitives use: `rounded-chip|control|action|card|panel|
 | `Badge` | `Badge.tsx` | Chips / Badges | `rounded-full`, 12px/600, `gold` / `neutral` / `navy`, optional uppercase at `0.12em`. |
 | `Card`, `CardMeta`, `CardTitle`, `CardExcerpt` | `Card.tsx` | Cards / Containers | 16px card or 24px panel; flat at rest; 2px lift + float shadow only when `interactive`; 2-line clamps. |
 | `FilterTabs` | `FilterTabs.tsx` | FilterTabs | tablist / tab, roving tab index, Arrow / Home / End keys, 36px (40px main-nav) tabs at 13px/600, 32px edge fade + "More topics" chevron on hover-capable pointers, scroll-snap on touch. |
-| `CheckedStamp` (+ `hasCheckedStampData`) | `CheckedStamp.tsx` | The Checked Stamp | 28px square and 14px cross beside 12px/600 `Checked <date> · N sources`. No date renders nothing; a zero count omits the number; button with `aria-expanded` or anchor to sources. |
-| `DeadlineStrip` | `DeadlineStrip.tsx` | Deadline strip | `red-soft`, 2px red top rule, calendar mark, `red-ink` 14px/600. |
-| `CrossRule` | `CrossRule.tsx` | Cross Rule and Next step | 1px `border-subtle` hairline broken by a 14px red cross; light / navy. |
+| `CheckedStamp` (+ `hasCheckedStampData`) | `CheckedStamp.tsx` | The Checked Stamp | 28px square and 14px cross beside 12px/600 `Checked <date> · N sources`. Red only on the square border and cross (navy tone: gold border, red cross, ivory text). No date renders nothing; a zero count omits the number; button with `aria-expanded` or anchor to sources. |
+| `DeadlineStrip` | `DeadlineStrip.tsx` | Deadline strip | `bg-bg-subtle` surface, 2px `brand-red` top rule, `brand-red` calendar mark, navy 14px/600 text. |
+| `CrossRule` | `CrossRule.tsx` | Cross Rule and Next step | 1px `border-subtle` hairline broken by a 14px `brand-red` cross; light / navy. |
 | `Accordion` | `Accordion.tsx` | FAQ / Callouts | Native `<details>/<summary>`, 48px summary, rotating plus mark; reserved for the deferred blog FAQ pass. |
 | `DataTable` | `DataTable.tsx` | Tables | Styled wrapper over the `.ural-table` element defaults; reserved for the deferred blog table pass. |
 
@@ -701,10 +699,13 @@ Shared CSS that Tailwind utilities cannot express lives in `src/styles/ui.css`
 
 The design-system section of `verify:build` asserts that:
 
-- the red, shape, shadow, easing, motion and section-rhythm token declarations are
-  present in `src/index.css`, and the legacy `:root` radius values have not changed;
-- the primitive files exist, and `src/components/ui/**` contains no raw hex, no
-  sub-12px arbitrary text class, no `transition-all` and no thick coloured side stripe;
+- the single red token (`--color-brand-red: #CE1124`, with no derived red variant
+  anywhere in `src/`) plus the shape, shadow, easing, motion and section-rhythm token
+  declarations are present in `src/index.css`, and the legacy `:root` radius values
+  have not changed;
+- the primitive files exist; `src/styles/ui.css` never uses `brand-red` as a text
+  colour; and `src/components/ui/**` contains no raw hex, no sub-12px arbitrary text
+  class, no `transition-all` and no thick coloured side stripe;
 - `CheckedStamp` keeps its data rule in code, and `FilterTabs` keeps tab semantics, the
   edge fade and the overflow control;
 - `DesignCatalogue` stays lazy, gated behind `isAdmin + ?design`, ships as its own chunk,
@@ -728,7 +729,9 @@ The adoption sequence is in `docs/design/11-design-strategy-2026-12-24.md` § 11
 ### Do:
 - **Do** answer the reader's question before presenting any affiliate CTA.
 - **Do** put one primary action in each viewport; gold or navy fill only for that one.
-- **Do** use red-ink for prose links and the Checked Stamp, and only those two ideas.
+- **Do** use red only as a shape — the Checked Stamp square and cross, the Cross Rule,
+  the prose-link underline, the deadline top rule and calendar mark — or as text at
+  24px and above; keep prose-link text navy.
 - **Do** keep type at 12px or above, sentence case, tracking 0 below 16px.
 - **Do** let gaps and the three section rhythm tokens group the page; clamp card
   titles and excerpts to two lines.
@@ -749,9 +752,9 @@ The adoption sequence is in `docs/design/11-design-strategy-2026-12-24.md` § 11
 - **Don't** name a font family that has no file in `public/fonts/`. This is the defect that
   made 205 headings render in an accidental typeface.
 - **Don't** put gold `#F6B73C` or `#D4941A` text on a light surface — use `gold-ink`.
-- **Don't** put red on gold, gold on red, or raw `#CE1124` as small text; on navy, red
-  text is `red-on-navy`. Red is never a primary button, never decorative, and never a
-  second action colour.
+- **Don't** put red on gold, gold on red, or use red as text below 24px on any surface;
+  there is one red token (`brand-red` `#CE1124`), no tints or shades. Red is never a
+  primary button, never decorative, and never a second action colour.
 - **Don't** use the St George's cross as a flag, badge, Union Jack or country marker —
   it is an editorial mark inside the stamp and the divider only.
 - **Don't** use a thick coloured `border-left`/`border-right` on a rounded card, list item

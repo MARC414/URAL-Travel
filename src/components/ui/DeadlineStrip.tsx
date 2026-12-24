@@ -4,9 +4,12 @@ import { CalendarDays } from "lucide-react";
 /**
  * Design system v2 DeadlineStrip (DESIGN.md -> Components -> Deadline strip).
  *
- * `red-soft` surface, a 2px red TOP rule (never a left stripe), a small
- * calendar mark and red-ink 14px/600 text in the shape
+ * `bg-bg-subtle` surface, a 2px brand-red TOP rule (never a left stripe), a
+ * small brand-red calendar mark and navy 14px/600 text in the shape
  * "eVisa required · apply 7 days before departure".
+ *
+ * Red is a shape only: the top rule and the calendar mark; the text stays
+ * navy (owner's one-red-token ruling, 24 December 2026).
  *
  * Use only where a sourced, dated rule genuinely constrains action, and never
  * on the same viewport as the Checked Stamp or the Cross Rule.
@@ -23,9 +26,9 @@ export function DeadlineStrip({ children, icon, className = "" }: DeadlineStripP
   return (
     <div
       role="note"
-      className={`flex items-start gap-2.5 rounded-control border-t-2 border-brand-red bg-brand-red-soft px-4 py-3 text-sm font-semibold leading-normal tracking-normal text-brand-red-ink ${className}`}
+      className={`flex items-start gap-2.5 rounded-control border-t-2 border-brand-red bg-bg-subtle px-4 py-3 text-sm font-semibold leading-normal tracking-normal text-text-primary ${className}`}
     >
-      <span className="mt-0.5 inline-flex shrink-0" aria-hidden="true">
+      <span className="mt-0.5 inline-flex shrink-0 text-brand-red" aria-hidden="true">
         {icon ?? <CalendarDays size={16} strokeWidth={2} />}
       </span>
       <span>{children}</span>
