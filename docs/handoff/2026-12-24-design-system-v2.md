@@ -3,6 +3,8 @@
 Status: **merged to `main` (PR #208). Docs and tokens only; no page is restyled and nothing is deployed.**
 This is the record of what landed and what it does not authorise. Deployment still needs the owner's separate explicit approval (`AGENTS.md`).
 
+**Amendment, 24 December 2026 (later the same day):** the owner withdrew the four derived red variants in this record's five-token red family. Only `--color-brand-red: #CE1124` remains, used for shapes and ≥24px text; read the five-token references below as the Phase 0 state at merge. Current rule: [`DESIGN.md`](../../DESIGN.md); amendment record: [`2026-12-24-design-system-one-red-token.md`](2026-12-24-design-system-one-red-token.md).
+
 ## 1. Merge facts
 
 | Item | Value |
