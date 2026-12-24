@@ -99,6 +99,9 @@ const HomeEditorialCardsSection = React.lazy(() =>
   }))
 );
 const ConsentBanner = React.lazy(() => import("./components/ConsentBanner"));
+// Design system v2 living catalogue — internal only (?admin&design). Lazy so it
+// never enters the eager graph, and never prerendered or listed in a sitemap.
+const DesignCatalogue = React.lazy(() => import("./components/DesignCatalogue"));
 import {
   useSeoMeta,
   generateFAQSchema,
@@ -1333,13 +1336,14 @@ export default function App() {
     }
 
     const isAdmin = searchParams.has("admin") || searchParams.has("inspector") || searchParams.get("onboarding") === "true";
+    const designCatalogue = isAdmin && searchParams.has("design");
 
-    return { section, parameterId, isLanding, isAdmin, locale };
+    return { section, parameterId, isLanding, isAdmin, designCatalogue, locale };
   };
 
   const routeDetails = getRouteDetails();
   const requestedSection = routeDetails.section;
-  const { parameterId, isLanding, isAdmin, locale } = routeDetails;
+  const { parameterId, isLanding, isAdmin, designCatalogue, locale } = routeDetails;
   const contentBackedSections: SectionType[] = [
     "flights",
     "hotels",
@@ -2642,6 +2646,14 @@ export default function App() {
         onRequestSearch={(trigger) => { siteSearchOpenerRef.current = trigger; openSiteSearch(); }}
         onEmailUpdates={goToSignup}
       />
+
+      {/* Design system v2 living catalogue — owner/operator only, ?admin&design.
+          Lazy chunk; not a route, not prerendered, not in the site-search index. */}
+      {isAdmin && designCatalogue && (
+        <React.Suspense fallback={null}>
+          <DesignCatalogue />
+        </React.Suspense>
+      )}
 
       {/* ⚡ ACTIVE TEMPLATE RENDER */}
       {section === "home" && (

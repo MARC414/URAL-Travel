@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./styles/hotel-partner.css";
 @import "./styles/evisa.css";
+@import "./styles/ui.css";
 
 /* === FULL-BLEED HEROES: NO HORIZONTAL SCROLLBAR === */
 /*
@@ -97,6 +98,26 @@ html {
   --ls-normal:  0em;       /* Body */
   --ls-wide:    0.06em;    /* Section badge labels */
   --ls-widest:  0.12em;    /* ALL-CAPS section eyebrows */
+
+  /* === MOTION (design system v2) ===
+     Kept as plain custom properties (not a Tailwind @theme namespace): the
+     duration utilities used by the primitives are Tailwind's built-in
+     duration-150 / duration-200, while CSS-authored transitions read these
+     two so the 200ms ceiling stays in one place. DESIGN.md -> Elevation. */
+  --motion-fast: 150ms;
+  --motion-base: 200ms;
+}
+
+/* Mobile section rhythm, declared with the desktop values in :root above:
+   56 / 40 / 80px for the 24 Dec 2026 design system v2 (DESIGN.md -> Layout).
+   Consumed from Phase 1 onward; today these tokens have no consumers, so this
+   block changes nothing visible. */
+@media (max-width: 767px) {
+  :root {
+    --section-py: 3.5rem;
+    --section-py-sm: 2.5rem;
+    --section-py-lg: 5rem;
+  }
 }
 
 /* === SECTION BADGE EYEBROW === */
@@ -176,6 +197,23 @@ html {
   --color-border-default: #CBD5E1;
   --color-surface-soft: #F1F5F9;
   --color-text-white: #FFFFFF;
+
+  /* === SHAPE, ELEVATION, MOTION (design system v2) ===
+     Radius scale 6 / 10 / 12 / 16 / 24 / 9999px (DESIGN.md -> Shapes). These
+     are new names, so the legacy :root --radius-sm/md/lg/xl/2xl values stay
+     untouched until the Phase 1 radius codemod; nothing consumes these yet
+     outside the internal design catalogue.
+     Shadows: flat (no shadow), card, float — the three-shadow limit in
+     DESIGN.md -> Elevation. No shadow on chips, tabs or inputs. */
+  --radius-chip: 6px;
+  --radius-control: 10px;
+  --radius-action: 12px;
+  --radius-card: 16px;
+  --radius-panel: 24px;
+  --radius-pill: 9999px;
+  --shadow-card: 0 1px 2px rgba(11, 20, 38, 0.05);
+  --shadow-float: 0 12px 32px rgba(11, 20, 38, 0.10);
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Shared typographic roles. Local text-size utilities remain in place so this

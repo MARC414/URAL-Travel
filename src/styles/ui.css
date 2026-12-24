@@ -1,0 +1,192 @@
+/*
+ * Design system v2 — shared component CSS (24 December 2026).
+ *
+ * Only what Tailwind utilities cannot express lives here: pseudo-element
+ * markers, edge fades, scroll-snap, details/summary reset and table element
+ * defaults. Every value reads a token from src/index.css; no raw hex.
+ * Spec: DESIGN.md -> Components. Map: docs/design/12-design-system-code-layer.md.
+ * Nothing in the public pages imports these classes until Phase 2/3 adopts
+ * the primitives; the lazy internal catalogue is the first consumer.
+ */
+
+/* --- Prose links: red verifies ------------------------------------------- */
+
+.ural-prose-link {
+  color: var(--color-brand-red-ink);
+  font-weight: 500;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  border-radius: 2px;
+  transition: color var(--motion-fast) var(--ease-out-soft);
+}
+
+.ural-prose-link:hover {
+  color: var(--color-brand-red-dark);
+  text-decoration-thickness: 2px;
+}
+
+.ural-prose-link:active {
+  color: var(--color-brand-red-dark);
+}
+
+.ural-prose-link:focus-visible {
+  outline: 2px solid var(--color-brand-gold-dark);
+  outline-offset: 2px;
+}
+
+/* --- FilterTabs ---------------------------------------------------------- */
+
+.ural-filter-tabs__scroller {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.ural-filter-tabs__scroller::-webkit-scrollbar {
+  display: none;
+}
+
+/* Touch: edge fade only, with proximity snapping. No chevron button. */
+@media (hover: none), (pointer: coarse) {
+  .ural-filter-tabs__scroller {
+    scroll-snap-type: x proximity;
+  }
+
+  .ural-filter-tabs__tab {
+    scroll-snap-align: start;
+  }
+}
+
+/* Overflow affordance: 32px fade to the container surface, both edges. */
+.ural-filter-tabs__fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 32px;
+  pointer-events: none;
+}
+
+.ural-filter-tabs__fade--left {
+  left: 0;
+  border-radius: var(--radius-action) 0 0 var(--radius-action);
+  background: linear-gradient(to right, var(--color-surface-soft), transparent);
+}
+
+.ural-filter-tabs__fade--right {
+  right: 0;
+  border-radius: 0 var(--radius-action) var(--radius-action) 0;
+  background: linear-gradient(to left, var(--color-surface-soft), transparent);
+}
+
+/* The 32px "More topics" chevron exists on hover-capable pointers only. */
+.ural-filter-tabs__more {
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ural-filter-tabs__more {
+    display: inline-flex;
+  }
+}
+
+/* --- Accordion (shared <details>/<summary>) ------------------------------ */
+
+.ural-accordion__item {
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.ural-accordion__item:first-child {
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.ural-accordion__summary {
+  display: flex;
+  min-height: 48px;
+  cursor: pointer;
+  list-style: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-radius: var(--radius-chip);
+}
+
+.ural-accordion__summary::-webkit-details-marker {
+  display: none;
+}
+
+.ural-accordion__summary:focus-visible {
+  outline: 2px solid var(--color-brand-gold-dark);
+  outline-offset: 2px;
+}
+
+.ural-accordion__mark {
+  transition: transform var(--motion-fast) var(--ease-out-soft);
+}
+
+.ural-accordion__item[open] .ural-accordion__mark {
+  transform: rotate(45deg);
+}
+
+/* --- DataTable (styled wrapper for later blog-table adoption) ------------ */
+
+.ural-table-wrap {
+  overflow-x: auto;
+}
+
+.ural-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.ural-table caption {
+  caption-side: top;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.ural-table thead th {
+  background: var(--color-bg-subtle);
+  padding: 0.625rem 1rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-align: left;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.ural-table tbody th,
+.ural-table tbody td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-border-faint);
+  vertical-align: top;
+}
+
+.ural-table tbody tr:last-child th,
+.ural-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* --- Reduced motion ------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .ural-prose-link,
+  .ural-accordion__mark {
+    transition: none;
+  }
+}
