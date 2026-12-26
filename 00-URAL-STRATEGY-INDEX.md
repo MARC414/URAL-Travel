@@ -127,6 +127,21 @@ public-page border utilities. **No token, primitive, content or copy change and 
 is deployed.** Record, verification and scope limits:
 [`docs/handoff/2026-12-24-design-system-critical-reset-layer.md`](docs/handoff/2026-12-24-design-system-critical-reset-layer.md).
 
+## Design system v2 — Phase 1 codemod landed (26 December 2026)
+
+The mechanical floor-and-rhythm codemod is in `main` (PR #221, `1225295`): 442 sub-12px
+utilities became `text-xs` with a 1.5 line height, 107 `transition-all` uses became named
+transitions at ≤200ms, 990 legacy radius classes/variables moved to the 6/10/12/16/24/pill
+scale, and the legacy `:root --radius-*` declarations were removed. Converted labels are
+sentence case and tracking-free; the two page eyebrows and the QuickAnswer label keep the
+12px/600/0.12em uppercase step. The repo-wide 12px-floor, named-motion and radius guards
+are now blocking in `verify:build` (**all 683 checks passed**), and 52 mechanical
+body-hash changes are recorded in the route manifest. **No page redesign, no copy,
+content or partner change and nothing is deployed.** Phases 2+ each need their own
+go-ahead; the owner's red/gold and Checked Stamp visual sign-off is still open. Record,
+verification and scope limits:
+[`docs/handoff/2026-12-26-design-system-phase-1-codemod.md`](docs/handoff/2026-12-26-design-system-phase-1-codemod.md).
+
 ## UK-led homepage refinement — review only (26 November 2026)
 
 The owner explicitly does **not** want a massive homepage change. See the

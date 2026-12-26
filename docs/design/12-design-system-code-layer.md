@@ -1,10 +1,12 @@
 # Design system v2 — code layer (foundation)
 
-Status: **merged to `main` (PR #210, `a44140e`) — code layer only; no public page is restyled and nothing is deployed.** Deployment needs the owner's separate explicit approval (`AGENTS.md`). Merge record: [`docs/handoff/2026-12-24-design-system-foundation.md`](../handoff/2026-12-24-design-system-foundation.md). Palette correction record: [`docs/handoff/2026-12-24-design-system-one-red-token.md`](../handoff/2026-12-24-design-system-one-red-token.md) (PR #212). Critical reset layer record: [`docs/handoff/2026-12-24-design-system-critical-reset-layer.md`](../handoff/2026-12-24-design-system-critical-reset-layer.md) (PR #214).
+Status: **foundation merged to `main` (PR #210, `a44140e`) — code layer only; no public page is restyled and nothing is deployed.** Phase 1 codemod landed in `main` (PR #221, `1225295`): the repo-wide 12px floor, named transitions and semantic radius scale are applied and guarded; no page redesign, no copy change and nothing deployed. Deployment needs the owner's separate explicit approval (`AGENTS.md`). Merge records: [`docs/handoff/2026-12-24-design-system-foundation.md`](../handoff/2026-12-24-design-system-foundation.md) (PR #210), [`docs/handoff/2026-12-24-design-system-one-red-token.md`](../handoff/2026-12-24-design-system-one-red-token.md) (PR #212), [`docs/handoff/2026-12-24-design-system-critical-reset-layer.md`](../handoff/2026-12-24-design-system-critical-reset-layer.md) (PR #214), [`docs/handoff/2026-12-26-design-system-phase-1-codemod.md`](../handoff/2026-12-26-design-system-phase-1-codemod.md) (PR #221).
 
 **Palette correction, 24 December 2026 (owner ruling, one red token):** every existing URAL brand colour stays and there is exactly one red token, `--color-brand-red: #CE1124`, used for shapes and text at 24px and above only. The four derived red variants from the Phase 0 foundation (`brand-red-dark`, `brand-red-ink`, `brand-red-soft`, `brand-red-on-navy`) were removed from `src/index.css` and every consumer; this file, `DESIGN.md` and the strategy are amended in place.
 
 **Cascade fix, 24 December 2026 (critical reset layer):** the inline critical-CSS universal reset in `index.html` now sits inside `@layer base`. Previously unlayered, its `border-width:0` and `border-color:currentColor` outranked Tailwind v4 utilities in `@layer utilities`, so `.border*` widths computed to `0px` and border colours to `currentColor`. Primitives and existing public-page borders now render as written; no token or primitive colours changed.
+
+**Phase 1 codemod, 26 December 2026 (the floor and the rhythms):** 442 sub-12px arbitrary text utilities became `text-xs` (with `--text-xs--line-height: 1.5` in `@theme`), 107 `transition-all` uses became named transitions at ≤200ms, 990 legacy radius classes/variables moved to the 6/10/12/16/24/pill tokens and the legacy `:root --radius-*` declarations were removed. Converted labels are sentence case with tracking 0; the two page eyebrows and the QuickAnswer label keep the 12/600/0.12em uppercase step. The repo-wide floor/motion/radius gates are now blocking in `verify:build` (683 checks passed). No `src/components/ui/` primitive is adopted by a public page yet. Record: [`docs/handoff/2026-12-26-design-system-phase-1-codemod.md`](../handoff/2026-12-26-design-system-phase-1-codemod.md).
 
 The contract is [`DESIGN.md`](../../DESIGN.md). The audit is
 [`10-deep-audit-2026-12-24.md`](10-deep-audit-2026-12-24.md); the strategy and phase
@@ -25,7 +27,7 @@ All additive. Nothing already consumed by a public page changes value.
 | Motion | `:root` | `--motion-fast: 150ms`, `--motion-base: 200ms` (plain custom properties: `--duration-*` is not a Tailwind namespace). |
 | Section rhythm | `:root` + `@media (max-width: 767px)` | Existing `--section-py` (5rem → 3.5rem), `--section-py-sm` (3rem → 2.5rem), `--section-py-lg` (8rem → 5rem). Still zero consumers. |
 | Red token | `@theme` | `--color-brand-red: #CE1124` only — shapes and >=24px text (owner ruling, 24 December 2026). The four derived red variants listed in the foundation record were removed. |
-| Legacy radius | `:root` | `--radius-sm/md/lg/xl/2xl/full` values are **unchanged**. Changing them is visible and belongs to the Phase 1 codemod. |
+| Legacy radius | `:root` | **Resolved in Phase 1 (26 December 2026, PR #221):** the legacy `--radius-sm/md/lg/xl/2xl/full` declarations (including the retired 20px step) were removed from `src/index.css`, and every class/variable consumer moved to the semantic scale (`chip/control/card/panel/pill`). The 6/10/12/16/24/9999px scale is now the only radius scale. |
 
 ### 1.2 Shared primitives — `src/components/ui/`
 
@@ -88,7 +90,7 @@ block) checks:
    token, radius, shadow, easing, motion, section rhythm including mobile values), and
    the red token is `--color-brand-red: #CE1124` only — no derived red variant appears
    anywhere in `src/`.
-2. The legacy `:root` radius values are unchanged.
+2. No legacy `:root` `--radius-sm/md/lg/xl/2xl/3xl/full` declarations remain in `src/index.css`; the 6/10/12/16/24/pill semantic scale is the only radius scale (Phase 1 guard, was "legacy radius values unchanged").
 3. `src/components/ui/` contains the ten expected files.
 4. `src/styles/ui.css` carries the prose-link, filter-tab, accordion and table classes
    and never uses `brand-red` as a text colour.
@@ -106,11 +108,18 @@ block) checks:
 9. The inline critical-CSS first `<style>` block in `index.html` contains exactly one
    universal reset and that reset sits inside `@layer base` (an unlayered
    `border-width:0` would zero every Tailwind v4 border utility).
+10. **Phase 1 guards (blocking since 26 December 2026, PR #221):** `@theme` declares
+    `--text-xs--line-height: 1.5`; a repo-wide scan of `src/` and `scripts/prerender.ts`
+    (comment-only lines stripped) finds 0 sub-12px arbitrary text utilities, 0
+    `transition-all` and 0 legacy radius classes or `var(--radius-*)`; and the QuickAnswer
+    label uses the Meta step (`text-xs`, `font-semibold`, `uppercase`,
+    `tracking-[0.12em]`).
 
-**Not blocking yet:** the repo-wide 12px floor and `transition-all` bans. The source still
-holds 442 arbitrary sub-12px usages and 111 `transition-all` usages outside
-`src/components/ui/`; flipping those gates now would fail the build without a codemod.
-They flip to blocking in Phase 1.
+**Resolved in Phase 1 (26 December 2026, PR #221):** the repo-wide 12px floor and
+`transition-all` bans are now **blocking**. Before the codemod the source held 442
+arbitrary sub-12px usages and 107 code `transition-all` usages outside
+`src/components/ui/`; the codemod removed them and `verify:build` (683 checks) fails on any
+regression. The legacy `:root --radius-*` declarations are gone as well.
 
 ## 2. Data rules kept in code
 
@@ -134,7 +143,10 @@ They flip to blocking in Phase 1.
   Travel Essentials; no `CheckedStamp` has been placed; the header and consent-sheet
   layout are untouched. That is Phase 2/3.
 - **No repo-wide codemod.** Sub-12px classes, `transition-all`, radius normalisation and
-  section-rhythm adoption are Phase 1 and remain non-blocking.
+  section-rhythm adoption are Phase 1. *(Resolved 26 December 2026: the Phase 1 codemod
+  landed in PR #221 — floor, named transitions and radius scale are done and guarded;
+  section-rhythm tokens still have zero consumers. See
+  [`docs/handoff/2026-12-26-design-system-phase-1-codemod.md`](../handoff/2026-12-26-design-system-phase-1-codemod.md).)*
 - **No blog bodies, FAQ, accordion or tables touched.** The blog-body pass (FAQ accordion
   adoption, styled tables, run-on/pipe parsing, photo heroes) waits for the content
   upgrade to land; `Accordion` and `DataTable` are ready for it.
@@ -146,10 +158,11 @@ They flip to blocking in Phase 1.
 
 ## 4. Adoption sequence (next PRs)
 
-1. **PR 2 — Phase 1 codemod (no visible layout redesign):** sub-12px → `text-xs` and
-   sentence case, `transition-all` → named properties ≤200ms, radius classes to the
-   6/10/12/16/24/pill scale, QuickAnswer label to Meta; then flip the repo-wide sub-12px
-   and `transition-all` guards to blocking.
+1. **Landed 26 December 2026 (PR #221, `1225295`) — Phase 1 codemod (no visible layout
+   redesign):** sub-12px → `text-xs` and sentence case, `transition-all` → named
+   properties ≤200ms, radius classes to the 6/10/12/16/24/pill scale, QuickAnswer label
+   to Meta; the repo-wide sub-12px, named-motion and radius guards are now blocking.
+   Record: [`docs/handoff/2026-12-26-design-system-phase-1-codemod.md`](../handoff/2026-12-26-design-system-phase-1-codemod.md).
 2. **PR 3 — Phase 2/3 surfaces (after visual sign-off on red/gold devices):** FilterTabs in
    `BlogIndexRouteView` (9 tabs), `ExperiencesPage` (two strips) and `TravelEssentials`;
    CheckedStamp where real `updatedAt` + reference count exist; header demotion of Email

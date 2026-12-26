@@ -3,6 +3,8 @@
 Status: **merged to `main` (PR #214). Cascade fix only; no token, primitive or content change and nothing is deployed.**
 This is the record of what landed and what it does not authorise. Deployment still needs the owner's separate explicit approval (`AGENTS.md`).
 
+**Resolution, 26 December 2026:** the "Phase 1 codemod" next step named in this record landed in `main` by PR #221 (`1225295`). The 442 sub-12px utilities and the `transition-all` uses outside `src/components/ui/` are gone, the legacy `:root --radius-*` declarations are removed, and the repo-wide 12px-floor, named-motion and radius guards are now blocking (`verify:build`, 683 checks). The statement below that Phase 1 has not happened, and the "442 sub-12px and 111 `transition-all` usages remain / gates still non-blocking" wording, describe the 24 December state and are superseded on those points. See [`2026-12-26-design-system-phase-1-codemod.md`](2026-12-26-design-system-phase-1-codemod.md).
+
 ## 1. Merge facts
 
 | Item | Value |
