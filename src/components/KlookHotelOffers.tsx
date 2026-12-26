@@ -801,14 +801,14 @@ export function KlookHotelBlogCallout({
   return (
     <aside
       aria-label={isBn ? "Klook হোটেল পার্টনার সার্চ" : "Klook hotel partner search"}
-      className="relative overflow-hidden rounded-2xl bg-brand-navy p-5 text-white shadow-lg sm:p-6 space-y-3 text-left"
+      className="relative overflow-hidden rounded-panel bg-brand-navy p-5 text-white shadow-lg sm:p-6 space-y-3 text-left"
     >
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-gold via-[#FFD27A] to-brand-gold" />
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-[10px] font-mono font-bold uppercase tracking-wider bg-brand-gold text-brand-navy px-2.5 py-1 rounded-md">
+        <span className="text-xs font-mono font-bold bg-brand-gold text-brand-navy px-2.5 py-1 rounded-control">
           {isBn ? placement.badgeBn : placement.badgeEn}
         </span>
-        <span className="text-[11px] font-mono text-slate-300">
+        <span className="text-xs font-mono text-slate-300">
           {isBn ? "নতুন ট্যাবে খুলবে" : "Opens in a new tab"}
         </span>
       </div>
@@ -827,14 +827,14 @@ export function KlookHotelBlogCallout({
           data-affiliate-placement={getBlogHotelAffiliatePlacement(slug)}
           target="_blank"
           rel="noopener noreferrer sponsored"
-          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand-gold px-4 py-2.5 text-xs font-bold text-brand-navy transition-colors hover:bg-[#FFC654] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
+          className="inline-flex min-h-11 items-center gap-2 rounded-panel bg-brand-gold px-4 py-2.5 text-xs font-bold text-brand-navy transition-colors hover:bg-[#FFC654] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
         >
           {isBn ? placement.buttonBn : placement.buttonEn}
           <ExternalLink size={13} aria-hidden="true" />
         </a>
       </div>
 
-      <p className="border-t border-white/10 pt-3 text-[11px] leading-5 text-slate-300">
+      <p className="border-t border-white/10 pt-3 text-xs leading-5 text-slate-300">
         {getKlookHotelCommissionNote(lang)}
       </p>
     </aside>

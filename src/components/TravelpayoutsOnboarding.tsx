@@ -53,7 +53,7 @@ export function TravelpayoutsOnboarding() {
   ];
 
   return (
-    <div id="tp-onboarding-hub" className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xl my-10 font-sans">
+    <div id="tp-onboarding-hub" className="bg-white border border-slate-200 rounded-panel overflow-hidden shadow-xl my-10 font-sans">
       
       {/* Visual Header Banner */}
       <div className="bg-brand-navy text-white p-6 sm:p-8 relative overflow-hidden">
@@ -72,9 +72,9 @@ export function TravelpayoutsOnboarding() {
             </p>
           </div>
           
-          <div className="flex bg-[#0c2033]/80 p-1.5 rounded-xl border border-white/10 text-xs shrink-0 items-center gap-3">
-            <span className="text-[10px] text-slate-400 font-mono">STATUS:</span>
-            <span className="bg-amber-500/20 text-amber-200 font-bold px-2.5 py-1 rounded-lg flex items-center gap-1">
+          <div className="flex bg-[#0c2033]/80 p-1.5 rounded-panel border border-white/10 text-xs shrink-0 items-center gap-3">
+            <span className="text-xs text-slate-400 font-mono">Status:</span>
+            <span className="bg-amber-500/20 text-amber-200 font-bold px-2.5 py-1 rounded-card flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
               ACCOUNT REVIEW NEEDED
             </span>
@@ -85,7 +85,7 @@ export function TravelpayoutsOnboarding() {
         <div className="flex flex-wrap gap-2 mt-8 border-t border-white/10 pt-4 text-xs font-bold">
           <button
             onClick={() => setActiveTab("checklist")}
-            className={`px-4 py-2 rounded-lg transition-all flex items-center gap-2 ${
+            className={`px-4 py-2 rounded-card transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center gap-2 ${
               activeTab === "checklist" ? "bg-[#F6B73C] text-brand-navy" : "text-slate-300 hover:text-white hover:bg-white/5"
             }`}
           >
@@ -94,7 +94,7 @@ export function TravelpayoutsOnboarding() {
           </button>
           <button
             onClick={() => setActiveTab("drive-sandbox")}
-            className={`px-4 py-2 rounded-lg transition-all flex items-center gap-2 ${
+            className={`px-4 py-2 rounded-card transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center gap-2 ${
               activeTab === "drive-sandbox" ? "bg-[#F6B73C] text-brand-navy" : "text-slate-300 hover:text-white hover:bg-white/5"
             }`}
           >
@@ -103,7 +103,7 @@ export function TravelpayoutsOnboarding() {
           </button>
           <button
             onClick={() => setActiveTab("referral-calculator")}
-            className={`px-4 py-2 rounded-lg transition-all flex items-center gap-2 ${
+            className={`px-4 py-2 rounded-card transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center gap-2 ${
               activeTab === "referral-calculator" ? "bg-[#F6B73C] text-brand-navy" : "text-slate-300 hover:text-white hover:bg-white/5"
             }`}
           >
@@ -112,7 +112,7 @@ export function TravelpayoutsOnboarding() {
           </button>
           <button
             onClick={() => setActiveTab("audit")}
-            className={`px-4 py-2 rounded-lg transition-all flex items-center gap-2 ${
+            className={`px-4 py-2 rounded-card transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center gap-2 ${
               activeTab === "audit" ? "bg-[#F6B73C] text-brand-navy" : "text-slate-300 hover:text-white hover:bg-white/5"
             }`}
           >
@@ -126,14 +126,14 @@ export function TravelpayoutsOnboarding() {
       <div className="bg-slate-50 border-b border-slate-200 p-6 sm:p-8">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
           <div>
-            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-brand-navy bg-[#F6B73C]/20 px-3 py-1 rounded-full mb-2">
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-brand-navy bg-[#F6B73C]/20 px-3 py-1 rounded-full mb-2">
               Configured Offer Registry — Manual Review Needed
             </div>
             <h3 className="font-serif text-lg sm:text-xl font-black text-slate-900">
               Offer dates and destination checks
             </h3>
             <p className="text-xs text-slate-600 mt-1 max-w-3xl">
-              URAL stores configured offer dates in <code className="bg-slate-200 px-1.5 py-0.5 rounded font-mono text-[11px]">AFFILIATE_OFFER_REGISTRY</code>. This site configuration is not independent proof of current program terms or destination availability; re-check partner terms and links before promotion.
+              URAL stores configured offer dates in <code className="bg-slate-200 px-1.5 py-0.5 rounded-chip font-mono text-xs">AFFILIATE_OFFER_REGISTRY</code>. This site configuration is not independent proof of current program terms or destination availability; re-check partner terms and links before promotion.
             </p>
           </div>
         </div>
@@ -148,21 +148,21 @@ export function TravelpayoutsOnboarding() {
               return (
                 <div
                   key={offer.id}
-                  className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col justify-between gap-3"
+                  className="bg-white border border-slate-200 rounded-panel p-4 shadow-sm flex flex-col justify-between gap-3"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2">
                       <span className="font-bold text-sm text-slate-900">{offer.partnerName}</span>
                       {offer.status !== "active" ? (
-                        <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                        <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
                           Auto-Fallback Active
                         </span>
                       ) : active ? (
-                        <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                        <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
                           Boost Active ({daysLeft}d left)
                         </span>
                       ) : (
-                        <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">
+                        <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">
                           Evergreen Mode (Promo Ended)
                         </span>
                       )}
@@ -170,11 +170,11 @@ export function TravelpayoutsOnboarding() {
                     <p className="text-xs font-semibold text-brand-navy mb-1">
                       {offer.activeNote}
                     </p>
-                    <p className="text-[11px] text-slate-600 leading-relaxed">
+                    <p className="text-xs text-slate-600 leading-relaxed">
                       {offer.expiredFallbackBehavior}
                     </p>
                   </div>
-                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
                     <span className="text-slate-500 font-mono truncate max-w-[180px]" title={resolvedHref}>
                       {resolvedHref}
                     </span>
@@ -217,7 +217,7 @@ export function TravelpayoutsOnboarding() {
               </div>
               <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
                 <div 
-                  className="bg-gradient-to-r from-[#F6B73C] to-emerald-500 h-full transition-all duration-500"
+                  className="bg-gradient-to-r from-[#F6B73C] to-emerald-500 h-full transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200"
                   style={{ width: `${progressPercent}%` }}
                 />
               </div>
@@ -229,21 +229,21 @@ export function TravelpayoutsOnboarding() {
                 <div 
                   key={item.id}
                   onClick={() => toggleCheckItem(item.id)}
-                  className={`p-4 rounded-xl border-2 cursor-pointer transition-all flex items-start gap-3 select-none ${
+                  className={`p-4 rounded-panel border-2 cursor-pointer transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-start gap-3 select-none ${
                     item.completed 
                       ? "bg-emerald-50/50 border-emerald-200 hover:border-emerald-300" 
                       : "bg-slate-50 border-slate-200 hover:border-slate-300"
                   }`}
                 >
-                  <div className={`w-5 h-5 rounded border flex items-center justify-center shrink-0 mt-0.5 ${
+                  <div className={`w-5 h-5 rounded-chip border flex items-center justify-center shrink-0 mt-0.5 ${
                     item.completed ? "bg-emerald-500 border-emerald-600 text-white" : "bg-white border-slate-300 text-transparent"
                   }`}>
                     <CheckCircle2 size={14} className="stroke-[3px]" />
                   </div>
                   <div className="space-y-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest">{item.category}</span>
-                      <span className="text-[10px] bg-slate-200 text-slate-600 px-1.5 py-0.5 rounded font-mono font-medium">MANUAL REVIEW</span>
+                      <span className="text-xs font-mono font-bold text-slate-400">{item.category}</span>
+                      <span className="text-xs bg-slate-200 text-slate-600 px-1.5 py-0.5 rounded-chip font-mono font-medium">Manual review</span>
                     </div>
                     <h4 className={`text-sm font-bold tracking-tight ${item.completed ? "text-slate-800 line-through decoration-slate-400" : "text-slate-900"}`}>
                       {item.title}
@@ -257,7 +257,7 @@ export function TravelpayoutsOnboarding() {
             </div>
 
             {/* Video Tips Highlight block */}
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex gap-3 text-xs leading-relaxed text-slate-600">
+            <div className="bg-slate-50 border border-slate-200 rounded-panel p-4 flex gap-3 text-xs leading-relaxed text-slate-600">
               <Info size={18} className="text-brand-navy shrink-0 mt-0.5" />
               <div>
                 <span className="font-bold text-text-primary block mb-1">💡 Measurement reminder</span>
@@ -292,14 +292,14 @@ export function TravelpayoutsOnboarding() {
                     onClick={() => {
                       setSelectedDriveTool(tool.id);
                     }}
-                    className={`w-full text-left p-3.5 rounded-xl border transition-all space-y-1 block cursor-pointer ${
+                    className={`w-full text-left p-3.5 rounded-panel border transition-[color,background-color,border-color,box-shadow,transform,opacity] space-y-1 block cursor-pointer ${
                       selectedDriveTool === tool.id 
                         ? "bg-brand-navy text-white border-brand-navy shadow-md"
                         : "bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200"
                     }`}
                   >
                     <span className="text-xs font-bold block">{tool.title}</span>
-                    <p className={`text-[11px] leading-normal ${selectedDriveTool === tool.id ? "text-slate-300" : "text-slate-500"}`}>
+                    <p className={`text-xs leading-normal ${selectedDriveTool === tool.id ? "text-slate-300" : "text-slate-500"}`}>
                       {tool.summary}
                     </p>
                   </button>
@@ -307,8 +307,8 @@ export function TravelpayoutsOnboarding() {
               </div>
 
               {/* Right Simulator Panel (Col 7) */}
-              <div className="lg:col-span-7 bg-slate-950 text-white rounded-2xl border border-slate-800 p-6 flex flex-col justify-between min-h-[360px] relative overflow-hidden">
-                <div className="absolute top-0 right-0 p-3 bg-slate-900 border-b border-l border-slate-800 text-[10px] font-mono font-bold uppercase tracking-widest text-amber-400">
+              <div className="lg:col-span-7 bg-slate-950 text-white rounded-panel border border-slate-800 p-6 flex flex-col justify-between min-h-[360px] relative overflow-hidden">
+                <div className="absolute top-0 right-0 p-3 bg-slate-900 border-b border-l border-slate-800 text-xs font-mono font-bold text-amber-400">
                   Illustrative Mockup — Not Connected to Travelpayouts Drive
                 </div>
 
@@ -316,8 +316,8 @@ export function TravelpayoutsOnboarding() {
                 <div className="space-y-4 my-auto pt-6 pb-4">
                   {selectedDriveTool === 1 && (
                     <div className="space-y-3">
-                      <span className="text-[10px] font-mono font-bold text-slate-400 block uppercase">Illustrative click scope (site analytics only):</span>
-                      <div className="p-3 bg-slate-900 border border-slate-800 rounded-lg space-y-1 font-mono text-[11px]">
+                      <span className="text-xs font-mono font-bold text-slate-400 block">Illustrative click scope (site analytics only):</span>
+                      <div className="p-3 bg-slate-900 border border-slate-800 rounded-card space-y-1 font-mono text-xs">
                         <span className="text-slate-300 block">Partner URL:</span>
                         <code className="text-slate-300 block truncate">Configured destination link (unchanged)</code>
                         <span className="text-[#F6B73C] block mt-2">First-party event scope:</span>
@@ -331,8 +331,8 @@ export function TravelpayoutsOnboarding() {
 
                   {selectedDriveTool === 2 && (
                     <div className="space-y-3">
-                      <span className="text-[10px] font-mono font-bold text-slate-400 block uppercase">Area comparison (illustrative):</span>
-                      <div className="p-4 bg-brand-navy rounded-xl border border-[#F6B73C]/20 text-slate-200 font-serif leading-relaxed text-sm">
+                      <span className="text-xs font-mono font-bold text-slate-400 block">Area comparison (illustrative):</span>
+                      <div className="p-4 bg-brand-navy rounded-panel border border-[#F6B73C]/20 text-slate-200 font-serif leading-relaxed text-sm">
                         "Compare Thamel, Boudha and Lazimpat against your itinerary, transport needs and preferred pace. Check the exact property address and current booking terms before choosing."
 
                       </div>
@@ -344,34 +344,34 @@ export function TravelpayoutsOnboarding() {
 
                   {selectedDriveTool === 3 && (
                     <div className="space-y-3">
-                      <span className="text-[10px] font-mono font-bold text-slate-400 block uppercase">Hotel planning checklist — illustrative, no property offers:</span>
-                      <div className="bg-white border border-slate-200 text-slate-900 p-4 rounded-xl shadow-md space-y-3 font-sans">
-                        <span className="text-[10px] bg-slate-100 text-slate-700 px-2 py-1 rounded font-mono font-bold uppercase tracking-wide">Compare current listings yourself</span>
+                      <span className="text-xs font-mono font-bold text-slate-400 block">Hotel planning checklist — illustrative, no property offers:</span>
+                      <div className="bg-white border border-slate-200 text-slate-900 p-4 rounded-panel shadow-md space-y-3 font-sans">
+                        <span className="text-xs bg-slate-100 text-slate-700 px-2 py-1 rounded-chip font-mono font-bold">Compare current listings yourself</span>
                         <ul className="space-y-2 text-xs">
                           <li><b>Area:</b> compare location and route against the itinerary.</li>
                           <li><b>Room:</b> confirm occupancy, bed setup and included meals.</li>
                           <li><b>Total:</b> inspect current checkout charges and cancellation terms.</li>
                         </ul>
-                        <a href="/hotels/kathmandu-hotels" className="text-[10px] text-brand-navy font-bold hover:underline">Open the Kathmandu area guide <ExternalLink size={9} className="inline" /></a>
+                        <a href="/hotels/kathmandu-hotels" className="text-xs text-brand-navy font-bold hover:underline">Open the Kathmandu area guide <ExternalLink size={9} className="inline" /></a>
                       </div>
                     </div>
                   )}
 
                   {selectedDriveTool === 4 && (
                     <div className="space-y-4 text-center">
-                      <span className="text-[10px] font-mono font-bold text-slate-400 block uppercase">Partner-link preview — illustrative:</span>
-                      <div className="mx-auto max-w-sm rounded-xl border border-slate-700 bg-slate-900 p-4 text-left space-y-2">
-                        <span className="text-[10px] uppercase font-bold tracking-widest text-[#F6B73C] font-mono">CHECK LIVE LISTING</span>
+                      <span className="text-xs font-mono font-bold text-slate-400 block">Partner-link preview — illustrative:</span>
+                      <div className="mx-auto max-w-sm rounded-panel border border-slate-700 bg-slate-900 p-4 text-left space-y-2">
+                        <span className="text-xs font-bold text-[#F6B73C] font-mono">Check live listing</span>
                         <h5 className="font-bold text-sm text-white">Hotel details are not pre-filled</h5>
                         <p className="text-xs text-slate-300 leading-normal">Confirm property identity, current room availability, review date, total payable and booking terms on the provider’s page.</p>
-                        <p className="text-[10px] text-slate-400">No static review score, nightly price or availability is shown in this demo.</p>
+                        <p className="text-xs text-slate-400">No static review score, nightly price or availability is shown in this demo.</p>
                       </div>
                     </div>
                   )}
 
                   {selectedDriveTool === 5 && (
                     <div className="space-y-4">
-                      <span className="text-[10px] font-mono font-bold text-slate-400 block uppercase">Show Targeted Offers:</span>
+                      <span className="text-xs font-mono font-bold text-slate-400 block">Show targeted offers:</span>
                       <p className="text-xs text-slate-300 leading-relaxed font-sans">
                         A partner click is a user action. This local demo does not open a partner page, set a cookie, append a SubID or record a booking. Click below only to display an example site-side event:
                       </p>
@@ -383,7 +383,7 @@ export function TravelpayoutsOnboarding() {
                           setClickOfferLog(log.slice(-3));
                           setTimeout(() => setClickOfferTriggered(false), 2000);
                         }}
-                        className="bg-slate-900/80 border border-dashed border-slate-700 hover:bg-slate-800 hover:border-[#F6B73C]/50 py-8 text-center rounded-xl cursor-pointer select-none transition-all group"
+                        className="bg-slate-900/80 border border-dashed border-slate-700 hover:bg-slate-800 hover:border-[#F6B73C]/50 py-8 text-center rounded-panel cursor-pointer select-none transition-[color,background-color,border-color,box-shadow,transform,opacity] group"
                       >
                         <span className="text-xs text-slate-400 font-mono group-hover:text-white">
                           ▶ SHOW LOCAL DEMO EVENT
@@ -391,15 +391,15 @@ export function TravelpayoutsOnboarding() {
                       </div>
 
                       {clickOfferTriggered && (
-                        <div className="text-[10px] bg-amber-500/10 border border-amber-500/20 text-[#F6B73C] p-2.5 rounded font-mono text-center animate-pulse">
+                        <div className="text-xs bg-amber-500/10 border border-amber-500/20 text-[#F6B73C] p-2.5 rounded-chip font-mono text-center animate-pulse">
                           ℹ DEMO EVENT SHOWN: no cookie, partner click or booking
                         </div>
                       )}
 
                       {clickOfferLog.length > 0 && (
                         <div className="space-y-1">
-                          <span className="text-[10px] font-mono text-slate-500 block uppercase">Browser Tracking Console:</span>
-                          <div className="bg-slate-900 p-2.5 rounded border border-slate-800 text-[10px] font-mono text-slate-400 space-y-1">
+                          <span className="text-xs font-mono text-slate-500 block">Browser tracking console:</span>
+                          <div className="bg-slate-900 p-2.5 rounded-chip border border-slate-800 text-xs font-mono text-slate-400 space-y-1">
                             {clickOfferLog.map((logLine, idx) => (
                               <div key={idx} className="truncate">{logLine}</div>
                             ))}
@@ -411,7 +411,7 @@ export function TravelpayoutsOnboarding() {
                 </div>
 
                 {/* Footer status indicators */}
-                <div className="border-t border-slate-800 pt-3 flex items-center justify-between text-[10px] font-mono text-slate-500">
+                <div className="border-t border-slate-800 pt-3 flex items-center justify-between text-xs font-mono text-slate-500">
                   <span>Partner URL: <b className="text-slate-300">not modified in this demo</b></span>
                   <span>Local UI simulation only</span>
                 </div>
@@ -422,7 +422,7 @@ export function TravelpayoutsOnboarding() {
 
         {/* TAB 3: REFERRAL TERMS */}
         {activeTab === "referral-calculator" && (
-          <section className="space-y-4 rounded-2xl border border-amber-200 bg-amber-50 p-6" aria-labelledby="tp-referral-terms-title">
+          <section className="space-y-4 rounded-panel border border-amber-200 bg-amber-50 p-6" aria-labelledby="tp-referral-terms-title">
             <h3 id="tp-referral-terms-title" className="font-serif text-lg font-bold text-slate-900">Check the current referral terms before estimating earnings</h3>
             <p className="text-sm leading-relaxed text-slate-700">This page does not calculate or promise referral income. Reward amounts, eligibility, timing and revenue-share terms can change and may depend on the account or market. Review the current official terms in your Travelpayouts account before publishing any figures.</p>
             <p className="text-sm leading-relaxed text-slate-700">A referral click, signup or booking is not automatically an approved commission. Reconcile each stage against the relevant partner report.</p>
@@ -440,7 +440,7 @@ export function TravelpayoutsOnboarding() {
             {/* Audit grid */}
             <div className="space-y-3">
               {auditChecks.map((check, idx) => (
-                <div key={idx} className="bg-slate-50 border border-slate-200 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div key={idx} className="bg-slate-50 border border-slate-200 p-4 rounded-panel flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex items-start gap-3">
                     <span className="text-2xl mt-0.5 shrink-0">{check.icon}</span>
                     <div>
@@ -448,7 +448,7 @@ export function TravelpayoutsOnboarding() {
                       <p className="text-xs text-slate-500 leading-normal mt-0.5">{check.detail}</p>
                     </div>
                   </div>
-                  <div className={`shrink-0 flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono font-black border uppercase ${check.status === "IMPLEMENTED" || check.status === "CODE REVIEWED" ? "bg-slate-100 text-slate-700 border-slate-200" : "bg-amber-100 text-amber-900 border-amber-200"}`}>
+                  <div className={`shrink-0 flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-black border ${check.status === "IMPLEMENTED" || check.status === "CODE REVIEWED" ? "bg-slate-100 text-slate-700 border-slate-200" : "bg-amber-100 text-amber-900 border-amber-200"}`}>
                     <Info size={12} />
                     {check.status}
                   </div>
@@ -456,7 +456,7 @@ export function TravelpayoutsOnboarding() {
               ))}
             </div>
 
-            <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
+            <div className="rounded-panel border border-amber-200 bg-amber-50 p-5">
               <span className="text-xs font-mono font-bold text-amber-900 block uppercase tracking-wider">SCOPE NOTE</span>
               <p className="mt-1 text-sm leading-relaxed text-slate-700">These statuses summarize repository code only. They do not verify Travelpayouts dashboard settings, GTM/GA4 delivery, partner SubID acceptance, completed bookings or approved commissions.</p>
             </div>

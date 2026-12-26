@@ -84,7 +84,7 @@ export default function AboutRouteView({ context }: RouteViewProps) {
                 key={item.id}
                 className="ural-card bg-white border border-border-subtle p-4 flex gap-3"
               >
-                <span className="w-9 h-9 rounded-xl bg-brand-navy/5 text-brand-navy flex items-center justify-center shrink-0">
+                <span className="w-9 h-9 rounded-panel bg-brand-navy/5 text-brand-navy flex items-center justify-center shrink-0">
                   <Icon className="w-4.5 h-4.5" aria-hidden="true" strokeWidth={1.9} />
                 </span>
                 <div className="space-y-1">
@@ -175,7 +175,7 @@ export default function AboutRouteView({ context }: RouteViewProps) {
                 key={item.id}
                 className="ural-card bg-white border border-border-subtle p-4 flex gap-3"
               >
-                <span className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                <span className="w-9 h-9 rounded-panel bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
                   <Icon className="w-4.5 h-4.5" aria-hidden="true" strokeWidth={1.9} />
                 </span>
                 <div>
@@ -192,7 +192,7 @@ export default function AboutRouteView({ context }: RouteViewProps) {
 
       {/* Founder */}
       <section className="ural-panel bg-white border border-border-subtle p-6 space-y-3">
-        <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest block">
+        <span className="text-xs font-mono font-bold text-slate-400 block">
           {copy.founderLabel}
         </span>
         <div className="flex items-start gap-4">
@@ -212,7 +212,7 @@ export default function AboutRouteView({ context }: RouteViewProps) {
       </section>
 
       {/* Contact CTA */}
-      <section className="bg-brand-navy rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <section className="bg-brand-navy rounded-panel p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h2 className="ural-section-title text-white font-serif text-lg font-bold">
             {copy.contactHeading}
@@ -224,14 +224,14 @@ export default function AboutRouteView({ context }: RouteViewProps) {
             href="https://wa.me/8801784385335?text=Hi%20URAL%2C%20I%20found%20you%20via%20the%20About%20page"
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-[#F6B73C] hover:bg-[#e5a832] text-brand-navy font-bold text-xs px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-1.5"
+            className="bg-[#F6B73C] hover:bg-[#e5a832] text-brand-navy font-bold text-xs px-4 py-2.5 rounded-panel transition-colors inline-flex items-center gap-1.5"
           >
             <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
             {copy.contactWhatsappLabel}
           </a>
           <a
             href="mailto:support@uraltravel.co.uk"
-            className="bg-white/10 hover:bg-white/20 text-white font-semibold text-xs px-4 py-2.5 rounded-xl border border-white/20 transition-colors inline-flex items-center gap-1.5"
+            className="bg-white/10 hover:bg-white/20 text-white font-semibold text-xs px-4 py-2.5 rounded-panel border border-white/20 transition-colors inline-flex items-center gap-1.5"
           >
             <HandCoins className="w-3.5 h-3.5" aria-hidden="true" />
             support@uraltravel.co.uk
@@ -239,7 +239,7 @@ export default function AboutRouteView({ context }: RouteViewProps) {
           <button
             type="button"
             onClick={() => navigateTo(link("/contact"))}
-            className="bg-white/10 hover:bg-white/20 text-white font-semibold text-xs px-4 py-2.5 rounded-xl border border-white/20 transition-colors inline-flex items-center gap-1.5"
+            className="bg-white/10 hover:bg-white/20 text-white font-semibold text-xs px-4 py-2.5 rounded-panel border border-white/20 transition-colors inline-flex items-center gap-1.5"
           >
             <Wallet className="w-3.5 h-3.5" aria-hidden="true" />
             {copy.contactFormLabel}

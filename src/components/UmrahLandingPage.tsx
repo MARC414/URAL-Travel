@@ -77,7 +77,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
             {/* Left Column: Search-Intent H1, Value Prop & Dual CTAs (7 Cols) */}
             <div className="lg:col-span-7 space-y-6">
               <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300">
-                <span className="font-mono text-[11px] text-emerald-300">
+                <span className="font-mono text-xs text-emerald-300">
                   {isBn ? "বাজেট টুল পর্যালোচনা: ১৮ অক্টোবর ২০২৬" : "Budget tool reviewed: 18 October 2026"}
                 </span>
               </div>
@@ -111,7 +111,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
               <div className="flex flex-wrap items-center gap-3.5 pt-1">
                 <a
                   href="#umrah-calculator"
-                  className="bg-[#F6B73C] hover:bg-[#ffc654] text-brand-navy font-bold text-xs sm:text-sm px-6 py-3.5 rounded-xl transition-all shadow-lg shadow-[#F6B73C]/20 inline-flex items-center gap-2 cursor-pointer"
+                  className="bg-[#F6B73C] hover:bg-[#ffc654] text-brand-navy font-bold text-xs sm:text-sm px-6 py-3.5 rounded-panel transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-lg shadow-[#F6B73C]/20 inline-flex items-center gap-2 cursor-pointer"
                 >
                   <Calculator size={15} />
                   <span>
@@ -124,7 +124,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
 
                 <a
                   href="#umrah-step-flights"
-                  className="bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-xs sm:text-sm px-5 py-3.5 rounded-xl transition-colors inline-flex items-center gap-2"
+                  className="bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-xs sm:text-sm px-5 py-3.5 rounded-panel transition-colors inline-flex items-center gap-2"
                 >
                   <span>
                     {isBn
@@ -137,7 +137,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
                   href="https://wa.me/8801784385335?text=Assalamu%20Alaikum%20URAL%2C%20I%20have%20a%20question%20about%20planning%20a%20Umrah%20trip%20from%20Bangladesh."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-brand-emerald hover:bg-brand-emerald/90 text-white font-bold text-xs sm:text-sm px-5 py-3.5 rounded-xl transition-colors inline-flex items-center gap-2"
+                  className="bg-brand-emerald hover:bg-brand-emerald/90 text-white font-bold text-xs sm:text-sm px-5 py-3.5 rounded-panel transition-colors inline-flex items-center gap-2"
                 >
                   <span>
                     {isBn
@@ -153,7 +153,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
                   <div className="text-lg sm:text-xl font-bold text-[#F6B73C] font-mono tabular-nums">
                     ৳ 1.16L–1.32L
                   </div>
-                  <div className="text-[11px] text-slate-300">
+                  <div className="text-xs text-slate-300">
                     {isBn
                       ? "১০ দিনের পুরোনো রেফারেন্স (৪ জন শেয়ারিং, ১৪ অক্টো ২০২৬; পুনর্মূল্যায়িত নয়)"
                       : "10-Day Reference (4-Sharing, Unre-Priced · 14 Oct 2026)"}
@@ -163,7 +163,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
                   <div className="text-lg sm:text-xl font-bold text-[#F6B73C] font-mono tabular-nums">
                     {isBn ? "৩টি রুট" : "3 Visa Paths"}
                   </div>
-                  <div className="text-[11px] text-slate-300">
+                  <div className="text-xs text-slate-300">
                     {isBn
                       ? "স্ট্যান্ডার্ড ওমরাহ · ৯৬ঘণ্টা স্টপওভার · যোগ্য ভিসা"
                       : "Standard Umrah · 96h Stopover · Eligible Tourist"}
@@ -173,7 +173,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
                   <div className="text-lg sm:text-xl font-bold text-[#F6B73C] font-mono tabular-nums">
                     1448H
                   </div>
-                  <div className="text-[11px] text-slate-300">
+                  <div className="text-xs text-slate-300">
                     {isBn
                       ? "ওমরাহ মৌসুম (৩১ মে ২০২৬ – ৭ এপ্রিল ২০২৭)"
                       : "Season Window (31 May 2026 – 7 Apr 2027)"}
@@ -183,7 +183,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
                   <div className="text-lg sm:text-xl font-bold text-[#F6B73C] font-mono tabular-nums">
                     ≈2¼ h
                   </div>
-                  <div className="text-[11px] text-slate-300">
+                  <div className="text-xs text-slate-300">
                     {isBn
                       ? "মক্কা–মদিনা HHR ট্রেন (SAR 162 বেস + VAT)"
                       : "Makkah–Madinah HHR (SAR 162 Base · 14 Oct 2026)"}
@@ -193,16 +193,16 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
             </div>
 
             {/* Right Column: Dual-Mode Planning Card (DIY vs. Agency & Payment Questions) (5 Cols) */}
-            <div className="lg:col-span-5 bg-brand-navy/95 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-7 space-y-5 shadow-2xl">
+            <div className="lg:col-span-5 bg-brand-navy/95 backdrop-blur-md border border-white/15 rounded-panel p-6 sm:p-7 space-y-5 shadow-2xl">
               <div className="space-y-1">
-                <span className="text-[11px] font-mono text-[#F6B73C] font-semibold uppercase tracking-wider block">
+                <span className="text-xs font-mono text-[#F6B73C] font-semibold block">
                   {isBn ? "আপনার ওমরাহ পরিকল্পনার পথ বেছে নিন" : "Choose Your Umrah Planning Path"}
                 </span>
-                <div className="flex items-center gap-1 p-1 bg-[#071120] rounded-xl border border-slate-800 mt-2">
+                <div className="flex items-center gap-1 p-1 bg-[#071120] rounded-panel border border-slate-800 mt-2">
                   <button
                     type="button"
                     onClick={() => setBookingMode("diy")}
-                    className={`flex-1 py-2.5 px-3 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                    className={`flex-1 py-2.5 px-3 rounded-card text-xs font-bold transition-colors cursor-pointer ${
                       bookingMode === "diy"
                         ? "bg-[#F6B73C] text-brand-navy"
                         : "text-slate-300 hover:text-white"
@@ -213,7 +213,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setBookingMode("bdtDesk")}
-                    className={`flex-1 py-2.5 px-3 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                    className={`flex-1 py-2.5 px-3 rounded-card text-xs font-bold transition-colors cursor-pointer ${
                       bookingMode === "bdtDesk"
                         ? "bg-[#F6B73C] text-brand-navy"
                         : "text-slate-300 hover:text-white"
@@ -259,7 +259,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
                   </ul>
                   <a
                     href="#umrah-step-flights"
-                    className="w-full bg-white hover:bg-slate-100 text-brand-navy font-bold text-xs py-3 px-4 rounded-xl transition-colors flex items-center justify-center gap-1.5"
+                    className="w-full bg-white hover:bg-slate-100 text-brand-navy font-bold text-xs py-3 px-4 rounded-panel transition-colors flex items-center justify-center gap-1.5"
                   >
                     <span>
                       {isBn
@@ -280,8 +280,8 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
                       ? "আপনি নিজের পছন্দমতো ফ্লাইট ও মক্কা-মদিনার হোটেল বাছাই করতে পারেন, তবে প্যাকেজ বিক্রি করে লাইসেন্সপ্রাপ্ত ওমরাহ এজেন্সি; সৌদি হজ ও ওমরাহ মন্ত্রণালয়ের নিয়মে ভিসার সঙ্গে থাকা-খাওয়া ও যাতায়াত বান্ডল করা বাধ্যতামূলক। লাইসেন্সপ্রাপ্ত এজেন্সির লিখিত কোটেশন মিলিয়ে দেখুন, অফিশিয়াল Nusuk বা সৌদি মন্ত্রণালয়ের পাতায় ভিসা যাচাই করুন, আর কোনো ধাপ বা কাগজ অস্পষ্ট হলে WhatsApp-এ আমাদের প্রশ্ন করুন।"
                       : "A licensed Umrah agency sells the package, and Saudi Ministry of Hajj and Umrah rules require the visa to be bundled with accommodation and transport. Compare a licensed agency's written quote, confirm the visa on the official Nusuk or Saudi ministry pages, and ask us on WhatsApp if a step or document is unclear."}
                   </p>
-                  <div className="bg-[#071120] border border-slate-800 rounded-xl p-3.5 space-y-1">
-                    <div className="text-[11px] text-slate-400 font-mono">
+                  <div className="bg-[#071120] border border-slate-800 rounded-panel p-3.5 space-y-1">
+                    <div className="text-xs text-slate-400 font-mono">
                       {isBn ? "প্রশ্নের জন্য WhatsApp:" : "Questions on WhatsApp:"}
                     </div>
                     <div className="text-sm font-mono font-bold text-[#F6B73C]">
@@ -292,7 +292,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
                     href="https://wa.me/8801784385335?text=Assalamu%20Alaikum%20URAL%2C%20I%20have%20a%20question%20about%20planning%20a%2014-day%20Umrah%20trip%20from%20Bangladesh."
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full bg-brand-emerald hover:bg-brand-emerald/90 text-white font-bold text-xs py-3 px-4 rounded-xl transition-colors flex items-center justify-center gap-1.5"
+                    className="w-full bg-brand-emerald hover:bg-brand-emerald/90 text-white font-bold text-xs py-3 px-4 rounded-panel transition-colors flex items-center justify-center gap-1.5"
                   >
                     <span>
                       {isBn
@@ -307,7 +307,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
 
           {/* Quick Jump Anchor Navigation Bar (Inside Full-Width Hero) */}
           <div className="pt-4 border-t border-white/10 flex items-center gap-2 overflow-x-auto pb-1">
-            <span className="text-[11px] font-mono text-[#F6B73C] uppercase tracking-wider shrink-0 mr-1">
+            <span className="text-xs font-mono text-[#F6B73C] shrink-0 mr-1">
               {isBn ? "দ্রুত নেভিগেশন:" : "Jump to Section:"}
             </span>
             {[
@@ -339,7 +339,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
               <a
                 key={idx}
                 href={nav.href}
-                className="text-xs font-medium text-slate-200 hover:text-brand-navy bg-white/8 hover:bg-[#F6B73C] border border-white/12 px-3.5 py-1.5 rounded-lg transition-colors whitespace-nowrap"
+                className="text-xs font-medium text-slate-200 hover:text-brand-navy bg-white/8 hover:bg-[#F6B73C] border border-white/12 px-3.5 py-1.5 rounded-card transition-colors whitespace-nowrap"
               >
                 {nav.label}
               </a>
@@ -379,7 +379,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
       ===================================================================== */}
       <section
         id="umrah-diy-vs-agency"
-        className="scroll-mt-24 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 lg:p-10 space-y-6 shadow-xs"
+        className="scroll-mt-24 bg-white border border-slate-200 rounded-panel p-6 sm:p-8 lg:p-10 space-y-6 shadow-xs"
       >
         <div className="space-y-1 border-b border-slate-100 pb-5">
           <span className="text-xs font-mono font-semibold text-brand-navy">
@@ -447,7 +447,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
           ].map((card, i) => (
             <div
               key={i}
-              className={`rounded-2xl p-6 border flex flex-col justify-between space-y-4 ${
+              className={`rounded-panel p-6 border flex flex-col justify-between space-y-4 ${
                 card.featured
                   ? "bg-brand-navy text-white border-[#F6B73C]"
                   : "bg-slate-50 text-slate-900 border-slate-200"
@@ -456,7 +456,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span
-                    className={`text-[11px] font-mono font-bold ${
+                    className={`text-xs font-mono font-bold ${
                       card.featured ? "text-[#F6B73C]" : "text-brand-navy"
                     }`}
                   >
@@ -519,7 +519,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
       ===================================================================== */}
       <section
         id="umrah-step-flights"
-        className="scroll-mt-24 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 lg:p-10 space-y-6 shadow-xs"
+        className="scroll-mt-24 bg-white border border-slate-200 rounded-panel p-6 sm:p-8 lg:p-10 space-y-6 shadow-xs"
       >
         <div className="space-y-1.5 border-b border-slate-100 pb-5">
           <span className="text-xs font-mono font-semibold text-brand-navy">
@@ -541,7 +541,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
 
         {/* 3 H3 Flight Strategy Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2">
+          <div className="bg-slate-50 border border-slate-200 rounded-panel p-5 space-y-2">
             <span className="text-xs font-mono font-semibold text-brand-navy">
               Non-Stop DAC–JED / DAC–MED · Check Carrier Terms
             </span>
@@ -557,7 +557,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
             </p>
           </div>
 
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2">
+          <div className="bg-slate-50 border border-slate-200 rounded-panel p-5 space-y-2">
             <span className="text-xs font-mono font-semibold text-emerald-700">
               1-Stop Gulf Transit · Compare Total Fare + Baggage
             </span>
@@ -573,7 +573,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
             </p>
           </div>
 
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2">
+          <div className="bg-slate-50 border border-slate-200 rounded-panel p-5 space-y-2">
             <span className="text-xs font-mono font-semibold text-brand-navy">
               Multi-City Routing · JED Arrival & MED Return
             </span>
@@ -598,7 +598,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
       ===================================================================== */}
       <section
         id="umrah-step-hotels"
-        className="scroll-mt-24 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 lg:p-10 space-y-6 shadow-xs"
+        className="scroll-mt-24 bg-white border border-slate-200 rounded-panel p-6 sm:p-8 lg:p-10 space-y-6 shadow-xs"
       >
         <div className="space-y-1.5 border-b border-slate-100 pb-5">
           <span className="text-xs font-mono font-semibold text-brand-navy">
@@ -653,7 +653,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
           ].map((z, i) => (
             <div
               key={i}
-              className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2.5 flex flex-col justify-between"
+              className="bg-slate-50 border border-slate-200 rounded-panel p-5 space-y-2.5 flex flex-col justify-between"
             >
               <div className="space-y-2">
                 <div className="text-xs font-mono text-brand-navy font-semibold">{z.dist}</div>
@@ -667,7 +667,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
           ))}
         </div>
 
-        <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-3">
+        <div className="bg-slate-50 border border-slate-200 rounded-panel p-4 sm:p-6 space-y-3">
           <h3 className="ural-card-title font-serif text-base font-bold text-brand-navy">
             {isBn
               ? "মক্কা বা মদিনার হোটেল তালিকা খুঁজুন:"
@@ -686,7 +686,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
       ===================================================================== */}
       <section
         id="umrah-visa-nusuk-guide"
-        className="scroll-mt-24 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 lg:p-10 space-y-6 shadow-xs"
+        className="scroll-mt-24 bg-white border border-slate-200 rounded-panel p-6 sm:p-8 lg:p-10 space-y-6 shadow-xs"
       >
         <div className="space-y-1.5 border-b border-slate-100 pb-5">
           <span className="text-xs font-mono font-semibold text-brand-navy">
@@ -742,7 +742,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
           ].map((item, idx) => (
             <div
               key={idx}
-              className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2.5 flex flex-col justify-between"
+              className="bg-slate-50 border border-slate-200 rounded-panel p-5 space-y-2.5 flex flex-col justify-between"
             >
               <div className="space-y-2">
                 <span className="text-xs font-mono font-bold text-brand-navy block">
@@ -763,7 +763,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
       ===================================================================== */}
       <section
         id="umrah-step-essentials"
-        className="scroll-mt-24 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 lg:p-10 space-y-6 shadow-xs"
+        className="scroll-mt-24 bg-white border border-slate-200 rounded-panel p-6 sm:p-8 lg:p-10 space-y-6 shadow-xs"
       >
         <div className="space-y-1.5 border-b border-slate-100 pb-5">
           <span className="text-xs font-mono font-semibold text-brand-navy">
@@ -780,7 +780,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* 1. Jeddah Airport to Makkah Hotel Private Car */}
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div className="bg-slate-50 border border-slate-200 rounded-panel p-5 flex flex-col justify-between space-y-4">
             <div className="space-y-2">
               <span className="text-xs font-mono font-semibold text-brand-navy">
                 01. Jeddah (JED) → Makkah Hotel
@@ -810,7 +810,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
           </div>
 
           {/* 2. Klook Makkah/Madinah Ziyarah & Haramain High-Speed Rail */}
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div className="bg-slate-50 border border-slate-200 rounded-panel p-5 flex flex-col justify-between space-y-4">
             <div className="space-y-2">
               <span className="text-xs font-mono font-semibold text-brand-navy">
                 02. Ziyarah & Bullet Train (Klook)
@@ -840,7 +840,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
           </div>
 
           {/* 3. Airalo Saudi Arabia (Nusuk App Ready) eSIM */}
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div className="bg-slate-50 border border-slate-200 rounded-panel p-5 flex flex-col justify-between space-y-4">
             <div className="space-y-2">
               <span className="text-xs font-mono font-semibold text-brand-navy">
                 03. Instant Saudi Data (Airalo eSIM)
@@ -893,7 +893,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
               e.preventDefault();
               onNavigate(blogHref("umrah-hajj-guide-bangladesh-nusuk-bdt-cost"));
             }}
-            className="block bg-white border border-slate-200 hover:border-[#F6B73C] rounded-2xl p-6 space-y-2 cursor-pointer transition-colors"
+            className="block bg-white border border-slate-200 hover:border-[#F6B73C] rounded-panel p-6 space-y-2 cursor-pointer transition-colors"
           >
             <span className="text-xs font-mono text-brand-navy font-semibold">
               {isBn ? "বিস্তারিত গাইড ০১ · মূল প্রক্রিয়া গাইড" : "In-Depth Playbook 01 · Main Process Guide"}
@@ -916,7 +916,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
               e.preventDefault();
               onNavigate(blogHref("makkah-madinah-hotel-zones-haramain-train-guide-bangladesh"));
             }}
-            className="block bg-white border border-slate-200 hover:border-[#F6B73C] rounded-2xl p-6 space-y-2 cursor-pointer transition-colors"
+            className="block bg-white border border-slate-200 hover:border-[#F6B73C] rounded-panel p-6 space-y-2 cursor-pointer transition-colors"
           >
             <span className="text-xs font-mono text-brand-navy font-semibold">
               {isBn ? "বিস্তারিত গাইড ০২ · হোটেল ও ট্রেন" : "In-Depth Playbook 02 · Hotels & Rail"}
@@ -934,7 +934,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
           </a>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-5">
+        <div className="bg-white border border-slate-200 rounded-panel p-6 space-y-5">
           <h3 className="ural-card-title font-serif text-base font-bold text-slate-900">
             {isBn ? "বিষয়ভিত্তিক স্পেশালিস্ট গাইড" : "Specialist Guides by Topic"}
           </h3>
@@ -1136,7 +1136,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
       {/* Verified Primary Official Sources & Portals (Checked 14 October 2026) */}
       <section
         id="umrah-official-sources"
-        className="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-4"
+        className="bg-slate-50 border border-slate-200 rounded-panel p-6 sm:p-8 space-y-4"
       >
         <div className="space-y-1">
           <span className="text-xs font-mono font-semibold text-brand-navy">
@@ -1218,7 +1218,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
               href={src.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-white border border-slate-200 hover:border-brand-navy rounded-xl p-3 flex items-center justify-between gap-2 text-slate-700 hover:text-brand-navy transition-colors"
+              className="bg-white border border-slate-200 hover:border-brand-navy rounded-panel p-3 flex items-center justify-between gap-2 text-slate-700 hover:text-brand-navy transition-colors"
             >
               <span className="font-medium leading-snug">{src.label}</span>
               <ExternalLink size={13} className="shrink-0 text-slate-400" />

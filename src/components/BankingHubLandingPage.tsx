@@ -88,7 +88,7 @@ export const BankingHubLandingPage: React.FC<BankingHubLandingPageProps> = ({
           }}
         />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 space-y-9">
-          <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-emerald-300">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-emerald-300">
             <ShieldCheck size={13} aria-hidden="true" />
             <span>
               {isBn
@@ -124,7 +124,7 @@ export const BankingHubLandingPage: React.FC<BankingHubLandingPageProps> = ({
                 <a
                   href="#banking-methods"
                   onClick={(event) => handleInPageClick(event, "#banking-methods")}
-                  className="bg-[#F6B73C] hover:bg-[#ffc654] text-brand-navy font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-all shadow-lg shadow-[#F6B73C]/20 inline-flex items-center gap-2"
+                  className="bg-[#F6B73C] hover:bg-[#ffc654] text-brand-navy font-bold text-xs sm:text-sm px-5 py-3 rounded-panel transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-lg shadow-[#F6B73C]/20 inline-flex items-center gap-2"
                 >
                   <span>{isBn ? "কোন উপায় আপনার জন্য" : "Compare the four routes"}</span>
                   <ArrowRight size={14} aria-hidden="true" />
@@ -132,7 +132,7 @@ export const BankingHubLandingPage: React.FC<BankingHubLandingPageProps> = ({
                 <a
                   href="#banking-faq"
                   onClick={(event) => handleInPageClick(event, "#banking-faq")}
-                  className="bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-xs sm:text-sm px-5 py-3 rounded-xl transition-colors inline-flex items-center gap-2"
+                  className="bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-xs sm:text-sm px-5 py-3 rounded-panel transition-colors inline-flex items-center gap-2"
                 >
                   <span>{isBn ? "সরাসরি উত্তর দেখুন" : "Jump to the direct answers"}</span>
                 </a>
@@ -140,8 +140,8 @@ export const BankingHubLandingPage: React.FC<BankingHubLandingPageProps> = ({
             </div>
 
             {/* Quick-answer card */}
-            <div className="lg:col-span-4 bg-white/[0.06] backdrop-blur-md border border-white/15 rounded-3xl p-6 space-y-3">
-              <div className="text-[11px] font-mono font-semibold text-[#F6B73C] uppercase tracking-wider">
+            <div className="lg:col-span-4 bg-white/[0.06] backdrop-blur-md border border-white/15 rounded-panel p-6 space-y-3">
+              <div className="text-xs font-mono font-semibold text-[#F6B73C]">
                 {isBn ? "সংক্ষিপ্ত উত্তর" : "Quick answer"}
               </div>
               <h2 className="font-serif text-lg font-bold text-white">
@@ -150,7 +150,7 @@ export const BankingHubLandingPage: React.FC<BankingHubLandingPageProps> = ({
               <p className="text-xs text-slate-200 leading-relaxed">
                 {isBn ? BANKING_HUB_QUICK_ANSWER.bn : BANKING_HUB_QUICK_ANSWER.en}
               </p>
-              <p className="text-[11px] text-slate-400 leading-relaxed border-t border-white/10 pt-3">
+              <p className="text-xs text-slate-400 leading-relaxed border-t border-white/10 pt-3">
                 {isBn
                   ? "এটি ceiling — ব্যাংক কাগজ দেখে ছাড়ে। কার্ডের অনলাইন কেনাকাটায় আলাদা USD 300-এর নিয়ম প্রযোজ্য।"
                   : "A ceiling, released by the bank against documents. The card's online-purchase rule is separate."}
@@ -165,7 +165,7 @@ export const BankingHubLandingPage: React.FC<BankingHubLandingPageProps> = ({
                 <div className="text-lg sm:text-xl font-bold text-[#F6B73C] font-mono tabular-nums">
                   {stat.value}
                 </div>
-                <div className="text-[11px] text-slate-300 leading-snug">
+                <div className="text-xs text-slate-300 leading-snug">
                   {isBn ? stat.labelBn : stat.label}
                 </div>
               </div>
@@ -174,7 +174,7 @@ export const BankingHubLandingPage: React.FC<BankingHubLandingPageProps> = ({
 
           {/* Jump nav */}
           <div className="pt-4 border-t border-white/10 flex items-center gap-2 overflow-x-auto pb-1">
-            <span className="text-[11px] font-mono text-[#F6B73C] uppercase tracking-wider shrink-0 mr-1">
+            <span className="text-xs font-mono text-[#F6B73C] shrink-0 mr-1">
               {isBn ? "দ্রুত নেভিগেশন:" : "Jump to:"}
             </span>
             {jumpLinks.map((item) => (
@@ -182,7 +182,7 @@ export const BankingHubLandingPage: React.FC<BankingHubLandingPageProps> = ({
                 key={item.href}
                 href={item.href}
                 onClick={(event) => handleInPageClick(event, item.href)}
-                className="text-xs font-medium text-slate-200 hover:text-brand-navy bg-white/8 hover:bg-[#F6B73C] border border-white/12 px-3.5 py-1.5 rounded-lg transition-colors whitespace-nowrap"
+                className="text-xs font-medium text-slate-200 hover:text-brand-navy bg-white/8 hover:bg-[#F6B73C] border border-white/12 px-3.5 py-1.5 rounded-card transition-colors whitespace-nowrap"
               >
                 {item.label}
               </a>
@@ -195,7 +195,7 @@ export const BankingHubLandingPage: React.FC<BankingHubLandingPageProps> = ({
       <section
         id="banking-methods"
         aria-labelledby="banking-methods-heading"
-        className="scroll-mt-24 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 lg:p-10 space-y-6 shadow-xs"
+        className="scroll-mt-24 bg-white border border-slate-200 rounded-panel p-6 sm:p-8 lg:p-10 space-y-6 shadow-xs"
       >
         <div className="space-y-1.5 border-b border-slate-100 pb-5">
           <span className="text-xs font-mono font-semibold text-brand-navy">
@@ -222,19 +222,19 @@ export const BankingHubLandingPage: React.FC<BankingHubLandingPageProps> = ({
             return (
               <article
                 key={method.id}
-                className="bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5"
+                className="bg-slate-50 border border-slate-200 rounded-panel p-5 sm:p-6 flex flex-col justify-between gap-5"
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="w-9 h-9 rounded-xl bg-brand-navy text-[#F6B73C] flex items-center justify-center shrink-0">
+                      <span className="w-9 h-9 rounded-panel bg-brand-navy text-[#F6B73C] flex items-center justify-center shrink-0">
                         <Icon size={17} aria-hidden="true" />
                       </span>
                       <h3 className="ural-card-title font-serif text-base font-bold text-slate-900 leading-snug">
                         {isBn ? method.labelBn : method.label}
                       </h3>
                     </div>
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-brand-navy bg-[#F6B73C]/20 border border-[#F6B73C]/40 rounded-full px-2.5 py-1 whitespace-nowrap">
+                    <span className="text-xs font-mono font-bold text-brand-navy bg-[#F6B73C]/20 border border-[#F6B73C]/40 rounded-full px-2.5 py-1 whitespace-nowrap">
                       {isBn ? method.badgeBn : method.badge}
                     </span>
                   </div>
@@ -286,7 +286,7 @@ export const BankingHubLandingPage: React.FC<BankingHubLandingPageProps> = ({
       <section
         id="banking-endorsement"
         aria-labelledby="banking-endorsement-heading"
-        className="scroll-mt-24 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 lg:p-10 space-y-6 shadow-xs"
+        className="scroll-mt-24 bg-white border border-slate-200 rounded-panel p-6 sm:p-8 lg:p-10 space-y-6 shadow-xs"
       >
         <div className="space-y-1.5 border-b border-slate-100 pb-5">
           <span className="text-xs font-mono font-semibold text-brand-navy">
@@ -307,9 +307,9 @@ export const BankingHubLandingPage: React.FC<BankingHubLandingPageProps> = ({
           {BANKING_ENDORSEMENT_STEPS.steps.map((step, index) => (
             <li
               key={step.title}
-              className="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex gap-3.5"
+              className="bg-slate-50 border border-slate-200 rounded-panel p-5 flex gap-3.5"
             >
-              <span className="w-7 h-7 rounded-lg bg-brand-navy text-[#F6B73C] font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+              <span className="w-7 h-7 rounded-card bg-brand-navy text-[#F6B73C] font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <div className="space-y-1">
@@ -324,7 +324,7 @@ export const BankingHubLandingPage: React.FC<BankingHubLandingPageProps> = ({
           ))}
         </ol>
 
-        <div className="bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed rounded-2xl px-4 py-3 flex items-start gap-2.5">
+        <div className="bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed rounded-panel px-4 py-3 flex items-start gap-2.5">
           <Landmark size={15} className="shrink-0 mt-0.5" aria-hidden="true" />
           <p>
             {isBn
@@ -338,7 +338,7 @@ export const BankingHubLandingPage: React.FC<BankingHubLandingPageProps> = ({
       <section
         id="banking-noc"
         aria-labelledby="banking-noc-heading"
-        className="scroll-mt-24 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 lg:p-10 space-y-5 shadow-xs"
+        className="scroll-mt-24 bg-white border border-slate-200 rounded-panel p-6 sm:p-8 lg:p-10 space-y-5 shadow-xs"
       >
         <div className="space-y-1.5">
           <span className="text-xs font-mono font-semibold text-brand-navy">
@@ -364,7 +364,7 @@ export const BankingHubLandingPage: React.FC<BankingHubLandingPageProps> = ({
             event.preventDefault();
             onNavigate(blogHref(BANKING_NOC_COPY.linkPath.replace("/blog/", "")));
           }}
-          className="inline-flex items-center gap-2 bg-brand-navy hover:bg-brand-navy/90 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-colors"
+          className="inline-flex items-center gap-2 bg-brand-navy hover:bg-brand-navy/90 text-white text-xs font-bold px-4 py-2.5 rounded-panel transition-colors"
         >
           <FileText size={14} aria-hidden="true" />
           <span>{isBn ? BANKING_NOC_COPY.linkLabel.bn : BANKING_NOC_COPY.linkLabel.en}</span>
@@ -404,11 +404,11 @@ export const BankingHubLandingPage: React.FC<BankingHubLandingPageProps> = ({
                 event.preventDefault();
                 onNavigate(blogHref(node.slug));
               }}
-              className={`block bg-white border border-slate-200 hover:border-[#F6B73C] rounded-2xl p-5 space-y-2 transition-colors ${
+              className={`block bg-white border border-slate-200 hover:border-[#F6B73C] rounded-panel p-5 space-y-2 transition-colors ${
                 index === 0 ? "md:col-span-2" : ""
               }`}
             >
-              <span className="text-[11px] font-mono text-brand-navy font-semibold">
+              <span className="text-xs font-mono text-brand-navy font-semibold">
                 {isBn ? node.kickerBn : node.kicker}
               </span>
               <h3 className="ural-card-title font-serif text-lg font-bold text-slate-900">
@@ -425,7 +425,7 @@ export const BankingHubLandingPage: React.FC<BankingHubLandingPageProps> = ({
           ))}
         </div>
 
-        <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3">
+        <div className="bg-slate-50 border border-slate-200 rounded-panel p-5 space-y-3">
           <h3 className="ural-card-title font-serif text-sm font-bold text-slate-900">
             {isBn ? "এই ক্লাস্টারের বাইরে যেতে হবে যা" : "Where this cluster connects next"}
           </h3>
@@ -457,7 +457,7 @@ export const BankingHubLandingPage: React.FC<BankingHubLandingPageProps> = ({
       <section
         id="banking-faq"
         aria-labelledby="banking-faq-heading"
-        className="scroll-mt-24 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 lg:p-10 space-y-5 shadow-xs"
+        className="scroll-mt-24 bg-white border border-slate-200 rounded-panel p-6 sm:p-8 lg:p-10 space-y-5 shadow-xs"
       >
         <div className="space-y-1.5 border-b border-slate-100 pb-5">
           <span className="text-xs font-mono font-semibold text-brand-navy">
@@ -494,7 +494,7 @@ export const BankingHubLandingPage: React.FC<BankingHubLandingPageProps> = ({
       <section
         id="banking-sources"
         aria-labelledby="banking-sources-heading"
-        className="scroll-mt-24 bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-4"
+        className="scroll-mt-24 bg-slate-50 border border-slate-200 rounded-panel p-6 sm:p-8 space-y-4"
       >
         <div className="space-y-1">
           <span className="text-xs font-mono font-semibold text-brand-navy">
@@ -522,7 +522,7 @@ export const BankingHubLandingPage: React.FC<BankingHubLandingPageProps> = ({
                 href={reference.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-full bg-white border border-slate-200 hover:border-brand-navy rounded-xl p-3 flex items-start justify-between gap-2 text-slate-700 hover:text-brand-navy transition-colors"
+                className="h-full bg-white border border-slate-200 hover:border-brand-navy rounded-panel p-3 flex items-start justify-between gap-2 text-slate-700 hover:text-brand-navy transition-colors"
               >
                 <span className="font-medium leading-snug">
                   <span className="font-mono text-slate-400 mr-1.5">[{index + 1}]</span>
@@ -538,7 +538,7 @@ export const BankingHubLandingPage: React.FC<BankingHubLandingPageProps> = ({
           {isBn ? BANKING_HUB_CLOSING.bn : BANKING_HUB_CLOSING.en}
         </p>
 
-        <div className="flex items-start gap-2 text-[11px] text-slate-500">
+        <div className="flex items-start gap-2 text-xs text-slate-500">
           <Check size={13} className="shrink-0 mt-0.5 text-emerald-600" aria-hidden="true" />
           <span>
             {isBn

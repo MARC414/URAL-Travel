@@ -136,7 +136,7 @@ export default function VisaRouteView({ context }: RouteViewProps) {
 
                         <div key={fact.label} className="ural-card bg-white border border-border-subtle p-4 text-center shadow-sm">
 
-                          <span lang={contentLanguage(fact.label)} className="text-[10px] font-bold text-slate-400 font-mono uppercase tracking-wider block">{fact.label}</span>
+                          <span lang={contentLanguage(fact.label)} className="text-xs font-bold text-slate-400 font-mono block">{fact.label}</span>
 
                           <span lang={contentLanguage(fact.value)} className="text-xs font-semibold text-brand-navy font-mono block mt-1">{fact.value}</span>
 
@@ -365,7 +365,7 @@ export default function VisaRouteView({ context }: RouteViewProps) {
 
                       <div className="space-y-1">
 
-                        <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold text-brand-navy uppercase tracking-widest block">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-brand-navy block">
 
                           <Wifi size={12} className="text-brand-navy" />
 
@@ -399,9 +399,9 @@ export default function VisaRouteView({ context }: RouteViewProps) {
 
                     {/* Flight & Hotel loop structure */}
 
-                    <div id="visa-internal-loop" className="ural-guide-jump-target bg-brand-navy/5 border border-brand-navy/15 p-5 rounded-xl space-y-3">
+                    <div id="visa-internal-loop" className="ural-guide-jump-target bg-brand-navy/5 border border-brand-navy/15 p-5 rounded-panel space-y-3">
 
-                      <span className="text-[10px] font-bold text-brand-navy font-mono tracking-widest uppercase block">
+                      <span className="text-xs font-bold text-brand-navy font-mono block">
 
                         {isBn ? "আপনার পুরো ট্রিপ প্ল্যান করুন" : "Plan Your Full Trip"}
 
@@ -417,7 +417,7 @@ export default function VisaRouteView({ context }: RouteViewProps) {
 
                           onClick={(e) => { e.preventDefault(); navigateTo(activeVisa.id === "saudi-arabia-visa" ? "/hotels" : `/hotels/${getCountryHotelId(activeVisa.country)}`); }}
 
-                          className="flex items-center gap-2 text-brand-navy hover:text-[#F6B73C] p-3 bg-white border border-slate-200 rounded-lg text-left shadow-sm"
+                          className="flex items-center gap-2 text-brand-navy hover:text-[#F6B73C] p-3 bg-white border border-slate-200 rounded-card text-left shadow-sm"
 
                         >
 
@@ -437,7 +437,7 @@ export default function VisaRouteView({ context }: RouteViewProps) {
 
                           onClick={(e) => { e.preventDefault(); navigateTo(`/flights/${activeVisa.id === "saudi-arabia-visa" ? "dhaka-madinah" : getCountryFlightId(activeVisa.country)}`); }}
 
-                          className="flex items-center gap-2 text-brand-navy hover:text-[#F6B73C] p-3 bg-white border border-slate-200 rounded-lg text-left shadow-sm"
+                          className="flex items-center gap-2 text-brand-navy hover:text-[#F6B73C] p-3 bg-white border border-slate-200 rounded-card text-left shadow-sm"
 
                         >
 
@@ -457,7 +457,7 @@ export default function VisaRouteView({ context }: RouteViewProps) {
 
                           rel="noopener noreferrer sponsored"
 
-                          className="flex items-center gap-2 text-brand-navy hover:text-[#F6B73C] p-3 bg-white border border-slate-200 rounded-lg text-left shadow-sm cursor-pointer"
+                          className="flex items-center gap-2 text-brand-navy hover:text-[#F6B73C] p-3 bg-white border border-slate-200 rounded-card text-left shadow-sm cursor-pointer"
 
                         >
 

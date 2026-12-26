@@ -492,7 +492,7 @@ function renderHajjResourceDownloadHtml(locale: "en" | "bn"): string {
   const ariaLabel = isBengali
     ? "ইংরেজি ভাষার URAL Hajj প্রস্তুতি চেকলিস্ট PDF ডাউনলোড করুন"
     : "Download URAL’s English Hajj preparation checklist PDF";
-  return `<section class="my-5 rounded-2xl border border-emerald-300 bg-emerald-50 p-5 shadow-sm" aria-label="${
+  return `<section class="my-5 rounded-panel border border-emerald-300 bg-emerald-50 p-5 shadow-sm" aria-label="${
     isBengali ? "হজ প্রস্তুতির ডাউনলোড" : "Hajj preparation download"
   }"><p class="mb-1 text-xs font-bold uppercase tracking-wide text-emerald-900">${
     isBengali ? "ডাউনলোড রিসোর্স · ইংরেজি PDF" : "Download resource · English PDF"
@@ -502,7 +502,7 @@ function renderHajjResourceDownloadHtml(locale: "en" | "bn"): string {
     description
   )}</p><a href="/downloads/ural-hajj-preparation-checklist-2027-en.pdf" download="ural-hajj-preparation-checklist-2027-en.pdf" aria-label="${escapeHtml(
     ariaLabel
-  )}" class="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-navy px-4 py-2.5 text-sm font-bold text-white">${escapeHtml(
+  )}" class="mt-4 inline-flex min-h-11 items-center justify-center rounded-panel bg-brand-navy px-4 py-2.5 text-sm font-bold text-white">${escapeHtml(
     button
   )}</a></section>`;
 }
@@ -1595,7 +1595,7 @@ function renderDestinationDirectoryCards(locale: "en" | "bn"): string {
       locale === "bn" && hasBengaliCounterpart(englishPath) ? `/bn${englishPath}` : englishPath;
     const title = guide.title || guide.country;
     const alt = locale === "bn" ? image.altBn : image.altEn;
-    return `<a href="${escapeHtml(path)}" class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"><div class="relative aspect-[16/9] overflow-hidden bg-slate-100">${renderResponsiveSearchImage(image.src, alt, "(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw", index === 0)}<span class="absolute left-3 top-3 rounded-full border border-white/70 bg-white/95 px-2.5 py-1 text-xs font-semibold text-brand-navy">${escapeHtml(guide.country)}</span></div><div class="space-y-2 p-4 sm:p-5"><h2 class="font-serif text-xl font-bold text-brand-navy">${escapeHtml(title)}</h2><p class="line-clamp-3 text-sm leading-relaxed text-slate-600">${escapeHtml(guide.quickAnswer)}</p><span class="inline-flex items-center gap-2 pt-1 text-sm font-bold text-brand-navy">${locale === "bn" ? "গাইড খুলুন" : "Open destination guide"}</span></div></a>`;
+    return `<a href="${escapeHtml(path)}" class="group overflow-hidden rounded-panel border border-slate-200 bg-white shadow-sm"><div class="relative aspect-[16/9] overflow-hidden bg-slate-100">${renderResponsiveSearchImage(image.src, alt, "(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw", index === 0)}<span class="absolute left-3 top-3 rounded-full border border-white/70 bg-white/95 px-2.5 py-1 text-xs font-semibold text-brand-navy">${escapeHtml(guide.country)}</span></div><div class="space-y-2 p-4 sm:p-5"><h2 class="font-serif text-xl font-bold text-brand-navy">${escapeHtml(title)}</h2><p class="line-clamp-3 text-sm leading-relaxed text-slate-600">${escapeHtml(guide.quickAnswer)}</p><span class="inline-flex items-center gap-2 pt-1 text-sm font-bold text-brand-navy">${locale === "bn" ? "গাইড খুলুন" : "Open destination guide"}</span></div></a>`;
   }).join("")}</div>`;
 }
 

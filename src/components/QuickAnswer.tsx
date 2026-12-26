@@ -10,7 +10,7 @@ import type { ReactNode } from "react";
  * tints, and a class order that no longer matched. It also removes the
  * `border-l-4` side stripe the copies shared.
  *
- * Why the stripe went. A thick coloured left border on a rounded card is the
+ * Why the stripe went. A thick coloured left border on a rounded-chip card is the
  * single most recognisable tell of a generated interface, and it was the most
  * common finding the Impeccable detector raised against this repo (8 occurrences
  * across 5 files). The block's real job — "here is the answer, in a box" — is
@@ -51,9 +51,9 @@ export function QuickAnswer({
   return (
     <div
       id={id}
-      className={`rounded-xl bg-bg-subtle p-5 ring-1 ring-brand-navy/[0.07] ${className}`}
+      className={`rounded-panel bg-bg-subtle p-5 ring-1 ring-brand-navy/[0.07] ${className}`}
     >
-      <p className="mb-2 font-sans text-[11px] font-bold uppercase tracking-[0.1em] text-brand-navy">
+      <p className="mb-2 font-sans text-xs font-semibold uppercase tracking-[0.12em] text-brand-navy">
         {label}
       </p>
       <p

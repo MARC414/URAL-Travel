@@ -57,7 +57,7 @@ export function HotelDirectoryCards({ guides, isBn }: { guides: HotelGuide[]; is
         const country = isBn ? BN_COUNTRIES[hotel.country] ?? hotel.country : hotel.country;
         return (
           <a key={hotel.id} href={`${isBn ? "/bn" : ""}/hotels/${hotel.id}`} target="_blank" rel="noopener noreferrer"
-            className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2">
+            className="group flex h-full flex-col overflow-hidden rounded-panel border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2">
             <div className="relative aspect-[16/9] overflow-hidden bg-slate-100">
               {image && <ResponsiveImage src={image.src} alt={isBn ? image.altBn : image.altEn} sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw" loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" />}
             </div>

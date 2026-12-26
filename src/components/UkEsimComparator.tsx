@@ -37,7 +37,7 @@ export function UkEsimComparator() {
 
   return (
     <section className="space-y-6 animate-fade-in">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs space-y-5">
+      <div className="rounded-panel border border-slate-200 bg-white p-5 sm:p-7 shadow-xs space-y-5">
         <div className="flex items-start gap-2.5">
           <Wifi className="mt-0.5 shrink-0 text-brand-navy" size={22} />
           <div>
@@ -63,7 +63,7 @@ export function UkEsimComparator() {
                 type="button"
                 aria-pressed={region === id}
                 onClick={() => setRegion(id)}
-                className={`min-h-11 py-2.5 rounded-xl border text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
+                className={`min-h-11 py-2.5 rounded-panel border text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
                   region === id ? "bg-brand-navy text-white border-brand-navy" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
                 }`}
               >
@@ -78,14 +78,14 @@ export function UkEsimComparator() {
           {/* eSIM — Airalo */}
           <div className="ural-card bg-white border border-slate-200 hover:border-brand-gold transition-colors p-4 flex flex-col gap-3">
             <div>
-              <span className="text-[10px] font-mono font-bold text-brand-gold-dark uppercase tracking-wider block">Fastest to set up</span>
+              <span className="text-xs font-mono font-bold text-brand-gold-dark block">Fastest to set up</span>
               <h4 className="text-sm font-bold text-brand-navy mt-0.5">eSIM — Airalo</h4>
             </div>
-            <p className="text-[11px] text-slate-600 leading-relaxed flex-1">
+            <p className="text-xs text-slate-600 leading-relaxed flex-1">
               Buy before you fly, activate on a compatible phone, data-only. No local SIM to find. Great for
               short city trips and multi-country stays.
             </p>
-            <ul className="space-y-1 text-[11px] text-slate-600">
+            <ul className="space-y-1 text-xs text-slate-600">
               <li>· Works the moment you land</li>
               <li>· No SIM swap, keep your number</li>
               <li>· Data only (no local calls/SMS)</li>
@@ -96,25 +96,25 @@ export function UkEsimComparator() {
               rel="noopener noreferrer sponsored"
               data-affiliate-placement="esim_comparator_airalo"
               onClick={reportResult}
-              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-brand-navy hover:bg-slate-900 text-white font-bold text-[11px] px-3 py-2.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
+              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-panel bg-brand-navy hover:bg-slate-900 text-white font-bold text-xs px-3 py-2.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
             >
               <span>See live plans on Airalo</span>
               <ExternalLink size={11} aria-hidden="true" />
             </a>
-            <p className="text-[10px] text-slate-400">URAL may earn a commission. URAL doesn't sell the eSIM.</p>
+            <p className="text-xs text-slate-400">URAL may earn a commission. URAL doesn't sell the eSIM.</p>
           </div>
 
           {/* eSIM — Yesim */}
           <div className="ural-card bg-white border border-slate-200 hover:border-brand-gold transition-colors p-4 flex flex-col gap-3">
             <div>
-              <span className="text-[10px] font-mono font-bold text-brand-gold-dark uppercase tracking-wider block">Multi-country</span>
+              <span className="text-xs font-mono font-bold text-brand-gold-dark block">Multi-country</span>
               <h4 className="text-sm font-bold text-brand-navy mt-0.5">eSIM — Yesim</h4>
             </div>
-            <p className="text-[11px] text-slate-600 leading-relaxed flex-1">
+            <p className="text-xs text-slate-600 leading-relaxed flex-1">
               A single data plan that keeps working across many countries. Handy when your route
               spans several destinations on one trip.
             </p>
-            <ul className="space-y-1 text-[11px] text-slate-600">
+            <ul className="space-y-1 text-xs text-slate-600">
               <li>· Roams between countries, one plan</li>
               <li>· Activates before departure</li>
               <li>· Data only</li>
@@ -125,25 +125,25 @@ export function UkEsimComparator() {
               rel="noopener noreferrer sponsored"
               data-affiliate-placement="esim_comparator_yesim"
               onClick={reportResult}
-              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-brand-navy hover:bg-slate-900 text-white font-bold text-[11px] px-3 py-2.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
+              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-panel bg-brand-navy hover:bg-slate-900 text-white font-bold text-xs px-3 py-2.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
             >
               <span>See live plans on Yesim</span>
               <ExternalLink size={11} aria-hidden="true" />
             </a>
-            <p className="text-[10px] text-slate-400">URAL may earn a commission. URAL doesn't sell the eSIM.</p>
+            <p className="text-xs text-slate-400">URAL may earn a commission. URAL doesn't sell the eSIM.</p>
           </div>
 
           {/* Local SIM */}
           <div className="ural-card bg-white border border-slate-200 hover:border-slate-400 transition-colors p-4 flex flex-col gap-3">
             <div>
-              <span className="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider block">Cheapest data</span>
+              <span className="text-xs font-mono font-bold text-slate-500 block">Cheapest data</span>
               <h4 className="text-sm font-bold text-brand-navy mt-0.5">Local SIM</h4>
             </div>
-            <p className="text-[11px] text-slate-600 leading-relaxed flex-1">
+            <p className="text-xs text-slate-600 leading-relaxed flex-1">
               Buy at the airport or a shop on arrival. Usually the cheapest big data, and comes with a
               local number. Your phone must be unlocked.
             </p>
-            <ul className="space-y-1 text-[11px] text-slate-600">
+            <ul className="space-y-1 text-xs text-slate-600">
               <li>· Most data per pound</li>
               <li>· Adds a local number</li>
               <li>· Needs an unlocked phone, set up on arrival</li>
@@ -152,41 +152,41 @@ export function UkEsimComparator() {
               href="https://www.ofcom.org.uk/phones-and-mobile-networks/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-[11px] px-3 py-2.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy"
+              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-panel border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs px-3 py-2.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy"
             >
               <span>Which operators cover your destination?</span>
               <ExternalLink size={11} aria-hidden="true" />
             </a>
-            <p className="text-[10px] text-slate-400">Ask your UK carrier to confirm the phone is unlocked.</p>
+            <p className="text-xs text-slate-400">Ask your UK carrier to confirm the phone is unlocked.</p>
           </div>
 
           {/* Roaming */}
           <div className="ural-card bg-white border border-slate-200 hover:border-slate-400 transition-colors p-4 flex flex-col gap-3">
             <div>
-              <span className="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider block">No swaps</span>
+              <span className="text-xs font-mono font-bold text-slate-500 block">No swaps</span>
               <h4 className="text-sm font-bold text-brand-navy mt-0.5">Your carrier's roaming</h4>
             </div>
-            <p className="text-[11px] text-slate-600 leading-relaxed flex-1">
+            <p className="text-xs text-slate-600 leading-relaxed flex-1">
               Just turn the phone on. Zero setup, but per-MB rates are often the highest and data is
               capped unless you buy a roaming add-on in advance.
             </p>
-            <ul className="space-y-1 text-[11px] text-slate-600">
+            <ul className="space-y-1 text-xs text-slate-600">
               <li>· Zero setup, your own number</li>
               <li>· Capped unless pre-ordered</li>
               <li>· Usually the priciest option</li>
             </ul>
-            <p className="text-[11px] font-semibold text-brand-navy">
+            <p className="text-xs font-semibold text-brand-navy">
               Check the roaming pack / rates on your UK carrier's app before you fly.
             </p>
-            <span className="inline-flex min-h-11 items-center justify-center rounded-xl bg-slate-100 text-slate-400 font-bold text-[11px] px-3 py-2.5 cursor-default">
+            <span className="inline-flex min-h-11 items-center justify-center rounded-panel bg-slate-100 text-slate-400 font-bold text-xs px-3 py-2.5 cursor-default">
               No third-party link — use your own carrier
             </span>
           </div>
         </div>
 
-        <div className="flex items-start gap-2 rounded-xl bg-amber-50 border border-amber-200 p-3">
+        <div className="flex items-start gap-2 rounded-panel bg-amber-50 border border-amber-200 p-3">
           <Info size={16} className="mt-0.5 shrink-0 text-amber-600" />
-          <p className="text-[11px] leading-relaxed text-amber-800">
+          <p className="text-xs leading-relaxed text-amber-800">
             URAL shows the option, not a price: every fee above changes daily, so follow the links to the live
             source. The eSIM partners are third-party services — URAL may earn a commission, and neither
             option is sold by URAL.

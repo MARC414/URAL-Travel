@@ -37,10 +37,10 @@ export default function JourneyHelpPanel({
     <section
       aria-labelledby="journey-help-heading"
       data-journey-stage={stage}
-      className="my-10 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-7"
+      className="my-10 rounded-panel border border-slate-200 bg-slate-50/70 p-5 sm:p-7"
     >
       <div className="mb-4">
-        <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-teal-700">
+        <p className="mb-1 text-xs font-semibold text-teal-700">
           {isBn ? "যাত্রার পরের ধাপ" : "Your next step"}
         </p>
         <h2
@@ -78,7 +78,7 @@ export default function JourneyHelpPanel({
           return (
             <li
               key={link.partner}
-              className="rounded-xl border border-slate-200 bg-white p-4"
+              className="rounded-panel border border-slate-200 bg-white p-4"
             >
               <p className="text-sm leading-relaxed text-slate-700">{reason}</p>
               <a
@@ -97,7 +97,7 @@ export default function JourneyHelpPanel({
         })}
       </ul>
 
-      <p className="mt-4 text-[11px] leading-relaxed text-slate-500">
+      <p className="mt-4 text-xs leading-relaxed text-slate-500">
         {config.links.some((link) => link.partner === "aviasales")
           ? isBn
             ? "ফ্লাইট যাচাইয়ের লিংকটি URAL-এর নিজস্ব ফ্লাইট সার্চ পাতা খোলে (সেখান থেকে পার্টনার-চালিত ভাড়া অনুসন্ধান চলে), আর বাইরের লিংকগুলো affiliate অংশীদার—যোগ্য বুকিংয়ে আপনার অতিরিক্ত খরচ ছাড়াই URAL কমিশন পেতে পারে। এগুলো কোনো সরকারি সেবা নয় এবং ভিসা, পারমিট বা অনুমোদনের নিশ্চয়তা দেয় না।"

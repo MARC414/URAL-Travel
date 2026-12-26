@@ -21,14 +21,14 @@ export function GuideJumpNav({ links, isBn }: GuideJumpNavProps) {
   if (links.length === 0) return null;
 
   return (
-    <details className="ural-guide-jump group rounded-2xl border border-slate-200 bg-white/80 shadow-xs transition-colors open:border-slate-300">
-      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C]">
+    <details className="ural-guide-jump group rounded-panel border border-slate-200 bg-white/80 shadow-xs transition-colors open:border-slate-300">
+      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 rounded-panel px-4 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C]">
         <span className="flex min-w-0 items-center gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-navy/5 text-brand-navy">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-panel bg-brand-navy/5 text-brand-navy">
             <List size={16} aria-hidden="true" />
           </span>
           <span className="min-w-0">
-            <span className="block font-mono text-[10px] font-bold uppercase tracking-widest text-slate-500">
+            <span className="block font-mono text-xs font-bold text-slate-500">
               {isBn ? "গাইডের মানচিত্র" : "Guide map"}
             </span>
             <span className="mt-0.5 block text-sm font-semibold leading-snug text-brand-navy">
@@ -55,11 +55,11 @@ export function GuideJumpNav({ links, isBn }: GuideJumpNavProps) {
             <li key={link.id}>
               <a
                 href={`#${link.id}`}
-                className="flex min-h-11 items-center gap-2.5 rounded-xl border border-slate-100 bg-white px-3 py-2 text-xs font-medium leading-snug text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C]"
+                className="flex min-h-11 items-center gap-2.5 rounded-panel border border-slate-100 bg-white px-3 py-2 text-xs font-medium leading-snug text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C]"
               >
                 <span
                   aria-hidden="true"
-                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 font-mono text-[10px] font-bold text-brand-navy"
+                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 font-mono text-xs font-bold text-brand-navy"
                 >
                   {index + 1}
                 </span>

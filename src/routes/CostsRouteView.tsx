@@ -15,7 +15,7 @@ export default function CostsRouteView({ context }: RouteViewProps) {
   return <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
     <nav aria-label={isBn ? "গন্তব্যের বাজেট গাইড" : "Destination budget guides"} className="space-y-2">
       <a href={`${prefix}/costs`} className="block px-3 py-2 text-sm font-bold text-brand-emerald underline underline-offset-4">{isBn ? "সব বাজেট গাইড" : "All budget guides"}</a>
-      {costs.map((cost) => <a key={cost.id} href={`${prefix}/costs/${cost.id}`} aria-current={cost.id === activeCost.id ? "page" : undefined} className={`block min-h-11 rounded-xl border px-3 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-brand-emerald ${cost.id === activeCost.id ? "border-brand-navy bg-brand-navy text-white" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`}>{costCountryLabel(cost, isBn)}</a>)}
+      {costs.map((cost) => <a key={cost.id} href={`${prefix}/costs/${cost.id}`} aria-current={cost.id === activeCost.id ? "page" : undefined} className={`block min-h-11 rounded-panel border px-3 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-brand-emerald ${cost.id === activeCost.id ? "border-brand-navy bg-brand-navy text-white" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`}>{costCountryLabel(cost, isBn)}</a>)}
     </nav>
     <div className="min-w-0 space-y-8">
       <CostPlanningGuide cost={activeCost} isBn={isBn} />

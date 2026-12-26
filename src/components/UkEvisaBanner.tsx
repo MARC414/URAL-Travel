@@ -4,7 +4,7 @@ export default function UkEvisaBanner() {
   return (
     <section
       aria-labelledby="uk-evisa-banner-title"
-      className="relative overflow-hidden rounded-2xl border border-slate-200 bg-cover bg-center p-6 md:p-8 lg:p-12 min-h-[280px] lg:min-h-[320px] mb-12"
+      className="relative overflow-hidden rounded-panel border border-slate-200 bg-cover bg-center p-6 md:p-8 lg:p-12 min-h-[280px] lg:min-h-[320px] mb-12"
       style={{
         backgroundImage: 'url("/assets/images/uk_evisa_banner.webp")',
       }}

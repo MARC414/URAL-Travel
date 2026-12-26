@@ -33,7 +33,7 @@
   min-inline-size: 0;
   padding: var(--hotel-panel-padding);
   border: 1px solid var(--hotel-panel-border);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-panel);
   background: var(--hotel-panel-bg);
   color: var(--hotel-panel-text);
   font-family: var(--font-sans);
@@ -156,7 +156,7 @@
   block-size: 100%;
   padding: calc(var(--spacing) * 4);
   border: 1px solid var(--hotel-panel-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
   background: var(--hotel-pick-bg);
   color: var(--hotel-panel-text);
   text-decoration: none;
@@ -219,7 +219,7 @@
   min-block-size: calc(var(--spacing) * 11);
   padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
   border: 1px solid var(--border-on-inverse-strong);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
   color: var(--hotel-panel-text);
   font-weight: var(--fw-semibold);
   text-align: center;

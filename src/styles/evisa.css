@@ -4,7 +4,7 @@
   width: 250px;
   max-width: 100%;
   margin-inline: auto;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-chip);
   transition: box-shadow 160ms ease-out;
 }
 
@@ -62,7 +62,7 @@
 .home-evisa {
   padding: clamp(1.25rem, 4vw, 3rem);
   border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-panel);
   background: var(--color-bg-white);
   color: var(--color-brand-navy);
 }
@@ -121,7 +121,7 @@
 
 .home-evisa-widget-slot--loading {
   border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
   background: var(--color-bg-subtle);
 }
 
@@ -140,7 +140,7 @@
   gap: 0.875rem;
   padding: 1.5rem 1.25rem;
   border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
   background: var(--color-bg-subtle);
   text-align: center;
 }
@@ -153,7 +153,7 @@
   margin: 0;
   padding: 0.75rem 1rem;
   border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
   background: var(--color-bg-white);
   color: var(--color-text-secondary);
   font-size: 0.875rem;
@@ -168,7 +168,7 @@
 }
 
 .home-evisa-skeleton-block {
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-chip);
   background: var(--color-border-faint);
 }
 
@@ -214,7 +214,7 @@
   width: 100%;
   height: 2.75rem;
   margin-top: 0.75rem;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
 }
 
 .home-evisa-ad {

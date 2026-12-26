@@ -113,7 +113,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
   return (
     <div className="space-y-12 animate-fade-in font-sans pb-16 max-w-6xl mx-auto">
       {/* HERO SECTION */}
-      <section className="bg-brand-navy text-white p-8 sm:p-12 rounded-3xl relative overflow-hidden shadow-2xl border border-slate-800">
+      <section className="bg-brand-navy text-white p-8 sm:p-12 rounded-panel relative overflow-hidden shadow-2xl border border-slate-800">
         <div className="absolute top-0 right-0 w-96 h-96 bg-[#F6B73C]/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 space-y-4 max-w-3xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F6B73C]/15 border border-[#F6B73C]/30 text-[#F6B73C] text-xs font-mono font-bold tracking-wide uppercase">
@@ -144,14 +144,14 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
       </section>
 
       {/* QUICK SUMMARY CARD: 60-SECOND PLAIN LANGUAGE SUMMARY */}
-      <section className="bg-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-5">
+      <section className="bg-slate-900/70 border border-slate-800 rounded-panel p-6 sm:p-8 space-y-5">
         <div className="flex items-center gap-2.5 text-[#F6B73C]">
           <h2 className="ural-section-title text-lg font-bold text-white">
             {isBn ? "৬০ সেকেন্ডের সংক্ষেপ: আপনার জন্য জরুরি বিষয়গুলো" : "The 60-Second Summary: What You Need to Know"}
           </h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-          <div className="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-2">
+          <div className="p-4 rounded-panel bg-slate-950/70 border border-slate-800 space-y-2">
             <div className="flex items-center gap-2 text-emerald-400 font-bold">
               <Lock className="w-4 h-4 shrink-0" />
               <span>{isBn ? "কোনো কার্ড ডেটা নেই" : "No Payment Data"}</span>
@@ -163,7 +163,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-2">
+          <div className="p-4 rounded-panel bg-slate-950/70 border border-slate-800 space-y-2">
             <div className="flex items-center gap-2 text-[#F6B73C] font-bold">
               <ShieldCheck className="w-4 h-4 shrink-0" />
               <span>{isBn ? "Consent Mode v2" : "Consent Mode v2"}</span>
@@ -175,7 +175,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-2">
+          <div className="p-4 rounded-panel bg-slate-950/70 border border-slate-800 space-y-2">
             <div className="flex items-center gap-2 text-blue-400 font-bold">
               <Globe className="w-4 h-4 shrink-0" />
               <span>{isBn ? "অ্যাফিলিয়েট স্বচ্ছতা" : "Zero-Cost Affiliate"}</span>
@@ -187,7 +187,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-2">
+          <div className="p-4 rounded-panel bg-slate-950/70 border border-slate-800 space-y-2">
             <div className="flex items-center gap-2 text-purple-400 font-bold">
               <UserCheck className="w-4 h-4 shrink-0" />
               <span>{isBn ? "ডেটা বিক্রি নিষেধ" : "We Never Sell Data"}</span>
@@ -202,7 +202,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
       </section>
 
       {/* INTERACTIVE COOKIE CONSENT CONTROL CENTER */}
-      <section id="manage-consent" className="bg-gradient-to-br from-slate-900 to-brand-navy border-2 border-[#F6B73C]/30 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
+      <section id="manage-consent" className="bg-gradient-to-br from-slate-900 to-brand-navy border-2 border-[#F6B73C]/30 rounded-panel p-6 sm:p-8 space-y-6 shadow-xl">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-[#F6B73C] text-xs font-mono font-bold uppercase">
@@ -220,7 +220,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
           </div>
 
           {/* Current Status Badge */}
-          <div className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-950 border border-slate-800 shrink-0">
+          <div className="flex items-center gap-2 px-4 py-2.5 rounded-panel bg-slate-950 border border-slate-800 shrink-0">
             <span className="text-xs text-slate-400">{isBn ? "বর্তমান অবস্থা:" : "Current State:"}</span>
             <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded-full ${
               currentConsent === "accepted"
@@ -246,7 +246,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
           <div
             role="status"
             aria-live="polite"
-            className="p-3 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 rounded-xl text-xs flex items-center gap-2 animate-fade-in"
+            className="p-3 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 rounded-panel text-xs flex items-center gap-2 animate-fade-in"
           >
             <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{savedNotification}</span>
@@ -256,14 +256,14 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
         {/* Live Toggle Matrix */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
           {/* Strictly Necessary */}
-          <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+          <div className="p-4 rounded-panel bg-slate-950/80 border border-slate-800 space-y-2">
             <div className="flex items-center justify-between gap-2">
               <span className="font-bold text-white">{CONSENT_CATEGORY_LABELS.necessary[locale]}</span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold shrink-0">
+              <span className="text-xs font-mono px-2 py-0.5 rounded-chip bg-emerald-500/20 text-emerald-300 font-bold shrink-0">
                 {isBn ? "সর্বদা সক্রিয়" : "Always On"}
               </span>
             </div>
-            <p className="text-slate-400 text-[11px] leading-relaxed">
+            <p className="text-slate-400 text-xs leading-relaxed">
               {isBn
                 ? "সাইট লোডিং, Cloudflare স্প্যাম সুরক্ষা এবং আপনার কুকি সিদ্ধান্ত সংরক্ষণে সবসময় সক্রিয়।"
                 : "Required for site delivery, CDN edge routing, Cloudflare form spam protection, and saving your cookie decision."}
@@ -271,7 +271,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
           </div>
 
           {/* Preferences (Functionality Storage) */}
-          <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+          <div className="p-4 rounded-panel bg-slate-950/80 border border-slate-800 space-y-2">
             <div className="-my-1 flex min-h-11 items-center justify-between gap-2">
               <label htmlFor="privacy-consent-functionality" className="flex-1 py-2 font-bold text-white cursor-pointer">
                 {CONSENT_CATEGORY_LABELS.functionality[locale]}
@@ -284,10 +284,10 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
                   const updated = { ...currentSettings, functionality: e.target.checked };
                   handleUpdatePreference("custom", updated);
                 }}
-                className="w-5 h-5 shrink-0 accent-[#F6B73C] cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+                className="w-5 h-5 shrink-0 accent-[#F6B73C] cursor-pointer rounded-chip focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
               />
             </div>
-            <p className="text-slate-400 text-[11px] leading-relaxed">
+            <p className="text-slate-400 text-xs leading-relaxed">
               {isBn
                 ? "ভাষা নির্বাচন, প্রস্থানের চেকলিস্টের অগ্রগতি এবং সংরক্ষিত ভাড়া-সতর্কতার তালিকা ব্রাউজারে মনে রাখে।"
                 : "Remembers your language selection, checklist ticks, and saved fare-alert preferences in your browser."}
@@ -295,7 +295,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
           </div>
 
           {/* Analytics Storage */}
-          <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+          <div className="p-4 rounded-panel bg-slate-950/80 border border-slate-800 space-y-2">
             <div className="-my-1 flex min-h-11 items-center justify-between gap-2">
               <label htmlFor="privacy-consent-analytics" className="flex-1 py-2 font-bold text-white cursor-pointer">
                 {CONSENT_CATEGORY_LABELS.analytics[locale]}
@@ -308,10 +308,10 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
                   const updated = { ...currentSettings, analytics: e.target.checked };
                   handleUpdatePreference("custom", updated);
                 }}
-                className="w-5 h-5 shrink-0 accent-[#F6B73C] cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+                className="w-5 h-5 shrink-0 accent-[#F6B73C] cursor-pointer rounded-chip focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
               />
             </div>
-            <p className="text-slate-400 text-[11px] leading-relaxed">
+            <p className="text-slate-400 text-xs leading-relaxed">
               {isBn
                 ? "Google Tag Manager ও GA4 লোড করে পেজ ভিজিট ও টুল ব্যবহারের সমষ্টিগত পরিসংখ্যান মাপে। বন্ধ থাকলে লোড হয় না।"
                 : "Loads Google Tag Manager and GA4 to measure aggregate page views and tool usage. Stays off until enabled."}
@@ -319,7 +319,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
           </div>
 
           {/* Marketing & Partner Tools */}
-          <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+          <div className="p-4 rounded-panel bg-slate-950/80 border border-slate-800 space-y-2">
             <div className="-my-1 flex min-h-11 items-center justify-between gap-2">
               <label htmlFor="privacy-consent-marketing" className="flex-1 py-2 font-bold text-white cursor-pointer">
                 {CONSENT_CATEGORY_LABELS.marketing[locale]}
@@ -332,10 +332,10 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
                   const updated = { ...currentSettings, marketing: e.target.checked };
                   handleUpdatePreference("custom", updated);
                 }}
-                className="w-5 h-5 shrink-0 accent-[#F6B73C] cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+                className="w-5 h-5 shrink-0 accent-[#F6B73C] cursor-pointer rounded-chip focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
               />
             </div>
-            <p className="text-slate-400 text-[11px] leading-relaxed">
+            <p className="text-slate-400 text-xs leading-relaxed">
               {isBn
                 ? "Travelpayouts অ্যাফিলিয়েট ট্র্যাকিং ও এম্বেডেড পার্টনার টুলস (eVisas ভিসা চেকার, Tiqets, AirHelp, Welcome Pickups) চালু করে; চালু থাকলে ওই সেবাদাতারা আপনার IP address ও ব্রাউজারের তথ্য পায়।"
                 : "Enables Travelpayouts affiliate tracking and embedded partner tools (eVisas visa checker, Tiqets, AirHelp, Welcome Pickups); when enabled, those providers receive your IP address and browser details."}
@@ -348,7 +348,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
           <button
             type="button"
             onClick={handleOpenBanner}
-            className="min-h-11 px-2 text-xs text-[#F6B73C] hover:underline font-mono inline-flex items-center gap-1.5 cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+            className="min-h-11 px-2 text-xs text-[#F6B73C] hover:underline font-mono inline-flex items-center gap-1.5 cursor-pointer rounded-chip focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
           >
             <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{isBn ? "সম্মতি ব্যানার পুনরায় খুলুন" : "Re-open Floating Consent Banner"}</span>
@@ -358,14 +358,14 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
             <button
               type="button"
               onClick={() => handleUpdatePreference("decline_all")}
-              className="min-h-11 px-4 py-2.5 text-xs font-bold rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-500 text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+              className="min-h-11 px-4 py-2.5 text-xs font-bold rounded-panel bg-slate-800 hover:bg-slate-700 border border-slate-500 text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
             >
               {isBn ? "সব প্রত্যাখ্যান করুন" : "Reject All"}
             </button>
             <button
               type="button"
               onClick={() => handleUpdatePreference("accept_all")}
-              className="min-h-11 px-4 py-2.5 text-xs font-bold rounded-xl bg-[#F6B73C] hover:bg-[#e5a832] text-brand-navy shadow-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+              className="min-h-11 px-4 py-2.5 text-xs font-bold rounded-panel bg-[#F6B73C] hover:bg-[#e5a832] text-brand-navy shadow-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
             >
               {isBn ? "সব গ্রহণ করুন" : "Accept All"}
             </button>
@@ -374,7 +374,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
       </section>
 
       {/* TABLE OF CONTENTS */}
-      <section className="bg-slate-900/60 border border-slate-800 rounded-3xl p-6 space-y-4">
+      <section className="bg-slate-900/60 border border-slate-800 rounded-panel p-6 space-y-4">
         <h2 className="text-sm font-bold uppercase text-[#F6B73C] tracking-wide">
           {isBn ? "সূচিপত্র (Table of Contents)" : "Table of Contents"}
         </h2>
@@ -400,7 +400,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
             <a
               key={item.id}
               href={`#${item.id}`}
-              className="flex items-center gap-1.5 p-2 rounded-xl hover:bg-slate-800/80 hover:text-white transition-colors"
+              className="flex items-center gap-1.5 p-2 rounded-panel hover:bg-slate-800/80 hover:text-white transition-colors"
             >
               <ChevronRight className="w-3.5 h-3.5 text-[#F6B73C] shrink-0" />
               <span>{isBn ? item.bn : item.en}</span>
@@ -414,7 +414,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
         {/* 1. Identity */}
         <section id="sec-1" className="space-y-3 pt-6 border-t border-slate-800/80">
           <div className="flex items-center gap-2 text-white">
-            <span className="p-1.5 rounded-lg bg-[#F6B73C]/10 text-[#F6B73C]">
+            <span className="p-1.5 rounded-card bg-[#F6B73C]/10 text-[#F6B73C]">
               <Database className="w-4 h-4" />
             </span>
             <h2 className="ural-section-title text-xl font-bold text-white">
@@ -432,7 +432,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
               </>
             )}
           </p>
-          <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 text-xs space-y-1">
+          <div className="p-4 rounded-panel bg-slate-900 border border-slate-800 text-xs space-y-1">
             <p><strong>{isBn ? "ডেটা নিয়ন্ত্রক ইমেইল:" : "Designated Privacy Contact:"}</strong> support@uraltravel.co.uk</p>
             <p><strong>{isBn ? "অফিসিয়াল হটলাইন / হোয়াটসঅ্যাপ:" : "Official WhatsApp Support Desk:"}</strong> +880 1784-385335</p>
             <p><strong>{isBn ? "ওয়েবসাইট হোস্ট:" : "Global Infrastructure:"}</strong> Cloudflare Pages Edge Network (300+ Cities Worldwide)</p>
@@ -442,7 +442,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
         {/* 2. Regulatory Scope */}
         <section id="sec-2" className="space-y-3 pt-6 border-t border-slate-800/80">
           <div className="flex items-center gap-2 text-white">
-            <span className="p-1.5 rounded-lg bg-blue-500/10 text-blue-400">
+            <span className="p-1.5 rounded-card bg-blue-500/10 text-blue-400">
               <Globe className="w-4 h-4" />
             </span>
             <h2 className="ural-section-title text-xl font-bold text-white">
@@ -491,7 +491,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
         {/* 3. Legal Bases */}
         <section id="sec-3" className="space-y-3 pt-6 border-t border-slate-800/80">
           <div className="flex items-center gap-2 text-white">
-            <span className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-400">
+            <span className="p-1.5 rounded-card bg-emerald-500/10 text-emerald-400">
               <FileText className="w-4 h-4" />
             </span>
             <h2 className="ural-section-title text-xl font-bold text-white">
@@ -504,7 +504,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
               : "Under GDPR Article 6, URAL processes personal information strictly under the following lawful bases:"}
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs pt-2">
-            <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1.5">
+            <div className="p-4 rounded-panel bg-slate-900 border border-slate-800 space-y-1.5">
               <strong className="text-white block font-bold">{isBn ? "ক. স্পষ্ট সম্মতি (Consent)" : "A. Explicit Consent"}</strong>
               <p className="text-slate-400 leading-relaxed">
                 {isBn
@@ -512,7 +512,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
                   : "Art. 6(1)(a): Applies to non-essential cookies, Google Analytics 4 telemetry, and voluntary email fare drop subscriptions."}
               </p>
             </div>
-            <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1.5">
+            <div className="p-4 rounded-panel bg-slate-900 border border-slate-800 space-y-1.5">
               <strong className="text-white block font-bold">{isBn ? "খ. বৈধ স্বার্থ (Legitimate Interests)" : "B. Legitimate Interests"}</strong>
               <p className="text-slate-400 leading-relaxed">
                 {isBn
@@ -520,7 +520,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
                   : "Art. 6(1)(f): Site performance optimization, DDoS prevention via Cloudflare, and security anomaly detection."}
               </p>
             </div>
-            <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1.5">
+            <div className="p-4 rounded-panel bg-slate-900 border border-slate-800 space-y-1.5">
               <strong className="text-white block font-bold">{isBn ? "গ. অনুরোধকৃত সেবা প্রদান" : "C. Contractual Performance"}</strong>
               <p className="text-slate-400 leading-relaxed">
                 {isBn
@@ -534,7 +534,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
         {/* 4. Information We Collect */}
         <section id="sec-4" className="space-y-3 pt-6 border-t border-slate-800/80">
           <div className="flex items-center gap-2 text-white">
-            <span className="p-1.5 rounded-lg bg-[#F6B73C]/10 text-[#F6B73C]">
+            <span className="p-1.5 rounded-card bg-[#F6B73C]/10 text-[#F6B73C]">
               <Eye className="w-4 h-4" />
             </span>
             <h2 className="ural-section-title text-xl font-bold text-white">
@@ -571,14 +571,14 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
         {/* 5. What We DO NOT Collect */}
         <section id="sec-5" className="space-y-3 pt-6 border-t border-slate-800/80">
           <div className="flex items-center gap-2 text-amber-400">
-            <span className="p-1.5 rounded-lg bg-amber-500/10 text-amber-400">
+            <span className="p-1.5 rounded-card bg-amber-500/10 text-amber-400">
               <AlertCircle className="w-4 h-4" />
             </span>
             <h2 className="ural-section-title text-xl font-bold text-white">
               {isBn ? "৫. যা আমরা স্পষ্টভাবে কখনোই সংগ্রহ করি না (What We DO NOT Collect)" : "5. Sensitive Data We Explicitly DO NOT Collect"}
             </h2>
           </div>
-          <div className="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/25 space-y-2 text-xs sm:text-sm text-amber-200">
+          <div className="p-5 rounded-panel bg-amber-500/10 border border-amber-500/25 space-y-2 text-xs sm:text-sm text-amber-200">
             <p className="font-bold text-amber-300">
               {isBn ? "⚠️ গুরুত্বপূর্ণ ভোক্তা সুরক্ষা নিশ্চয়তা:" : "⚠️ Crucial Consumer Protection Notice:"}
             </p>
@@ -599,7 +599,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
         {/* 6. Cookie Inventory & Breakdown Table */}
         <section id="sec-6" className="space-y-4 pt-6 border-t border-slate-800/80">
           <div className="flex items-center gap-2 text-white">
-            <span className="p-1.5 rounded-lg bg-[#F6B73C]/10 text-[#F6B73C]">
+            <span className="p-1.5 rounded-card bg-[#F6B73C]/10 text-[#F6B73C]">
               <Cookie className="w-4 h-4" />
             </span>
             <h2 className="ural-section-title text-xl font-bold text-white">
@@ -612,9 +612,9 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
               : "Cookies and local storage keys are small text items retained on your device. We categorize them transparently:"}
           </p>
 
-          <div className="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950">
+          <div className="overflow-x-auto rounded-panel border border-slate-800 bg-slate-950">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-900 border-b border-slate-800 text-slate-300 uppercase font-mono text-[11px]">
+              <thead className="bg-slate-900 border-b border-slate-800 text-slate-300 font-mono text-xs">
                 <tr>
                   <th className="py-3 px-4">{isBn ? "কুকির নাম" : "Name / Key"}</th>
                   <th className="py-3 px-4">{isBn ? "প্রোভাইডার" : "Host"}</th>
@@ -623,7 +623,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
                   <th className="py-3 px-4">{isBn ? "স্থায়িত্ব" : "Lifespan"}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/80 text-slate-300 font-mono text-[11px]">
+              <tbody className="divide-y divide-slate-800/80 text-slate-300 font-mono text-xs">
                 <tr>
                   <td className="py-2.5 px-4 font-bold text-white">cookie-consent / cookie-consent-settings</td>
                   <td className="py-2.5 px-4 text-slate-400">{isBn ? "URAL (ব্রাউজার স্টোরেজ)" : "URAL (Browser storage)"}</td>
@@ -698,7 +698,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
         {/* 7. Google Consent Mode v2 Architecture */}
         <section id="sec-7" className="space-y-4 pt-6 border-t border-slate-800/80">
           <div className="flex items-center gap-2 text-white">
-            <span className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-400">
+            <span className="p-1.5 rounded-card bg-emerald-500/10 text-emerald-400">
               <ShieldCheck className="w-4 h-4" />
             </span>
             <h2 className="ural-section-title text-xl font-bold text-white">
@@ -718,27 +718,27 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
-            <div className="p-3 bg-slate-900 border border-slate-800 rounded-xl space-y-1">
+            <div className="p-3 bg-slate-900 border border-slate-800 rounded-panel space-y-1">
               <span className="text-[#F6B73C] font-bold">analytics_storage</span>
-              <p className="font-sans text-slate-300 text-[11px]">
+              <p className="font-sans text-slate-300 text-xs">
                 {isBn ? "গুগল অ্যানালিটিক্স দ্বারা সাইট ভিজিট মেজারমেন্ট কুকি।" : "Enables GA4 cookies for measuring page visits and dwell times."}
               </p>
             </div>
-            <div className="p-3 bg-slate-900 border border-slate-800 rounded-xl space-y-1">
+            <div className="p-3 bg-slate-900 border border-slate-800 rounded-panel space-y-1">
               <span className="text-[#F6B73C] font-bold">ad_storage &amp; ad_user_data</span>
-              <p className="font-sans text-slate-300 text-[11px]">
+              <p className="font-sans text-slate-300 text-xs">
                 {isBn ? "বিজ্ঞাপন কুকি ও ট্রাভেল ক্যাম্পেইন কনভার্সন যাচাই।" : "Governs advertising cookies and cross-platform conversion attribution."}
               </p>
             </div>
-            <div className="p-3 bg-slate-900 border border-slate-800 rounded-xl space-y-1">
+            <div className="p-3 bg-slate-900 border border-slate-800 rounded-panel space-y-1">
               <span className="text-[#F6B73C] font-bold">functionality_storage</span>
-              <p className="font-sans text-slate-300 text-[11px]">
+              <p className="font-sans text-slate-300 text-xs">
                 {isBn ? "ভাষা, প্রস্থানের চেকলিস্ট ও সংরক্ষিত সতর্কতার পছন্দ ব্রাউজারে মনে রাখা।" : "Remembers language, pre-departure checklist, and saved alert preferences locally."}
               </p>
             </div>
-            <div className="p-3 bg-slate-900 border border-slate-800 rounded-xl space-y-1">
+            <div className="p-3 bg-slate-900 border border-slate-800 rounded-panel space-y-1">
               <span className="text-emerald-400 font-bold">security_storage (Granted)</span>
-              <p className="font-sans text-slate-300 text-[11px]">
+              <p className="font-sans text-slate-300 text-xs">
                 {isBn ? "স্প্যাম ও সাইবার ডিফেন্সের জন্য আবশ্যক।" : "Required for platform defense, CSRF token handling, and uptime monitoring."}
               </p>
             </div>
@@ -748,14 +748,14 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
         {/* 8. Affiliate Disclosure & FTC Compliance */}
         <section id="sec-8" className="space-y-4 pt-6 border-t border-slate-800/80">
           <div className="flex items-center gap-2 text-white">
-            <span className="p-1.5 rounded-lg bg-blue-500/10 text-blue-400">
+            <span className="p-1.5 rounded-card bg-blue-500/10 text-blue-400">
               <ExternalLink className="w-4 h-4" />
             </span>
             <h2 className="ural-section-title text-xl font-bold text-white">
               {isBn ? "৮. অ্যাফিলিয়েট পার্টনারশিপ ও বাণিজ্যিক স্বচ্ছতা (Affiliate Disclosure)" : "8. Affiliate Partnerships & Commercial Transparency"}
             </h2>
           </div>
-          <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3 text-xs sm:text-sm">
+          <div className="p-5 rounded-panel bg-slate-900 border border-slate-800 space-y-3 text-xs sm:text-sm">
             <p>
               {isBn ? (
                 <>
@@ -784,7 +784,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
         {/* 9. Data Retention Schedule */}
         <section id="sec-9" className="space-y-3 pt-6 border-t border-slate-800/80">
           <div className="flex items-center gap-2 text-white">
-            <span className="p-1.5 rounded-lg bg-[#F6B73C]/10 text-[#F6B73C]">
+            <span className="p-1.5 rounded-card bg-[#F6B73C]/10 text-[#F6B73C]">
               <Database className="w-4 h-4" />
             </span>
             <h2 className="ural-section-title text-xl font-bold text-white">
@@ -823,7 +823,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
         {/* 10. Third-Party Data Processors */}
         <section id="sec-10" className="space-y-4 pt-6 border-t border-slate-800/80">
           <div className="flex items-center gap-2 text-white">
-            <span className="p-1.5 rounded-lg bg-purple-500/10 text-purple-300">
+            <span className="p-1.5 rounded-card bg-purple-500/10 text-purple-300">
               <Server className="w-4 h-4" />
             </span>
             <h2 className="ural-section-title text-xl font-bold text-white">
@@ -837,9 +837,9 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
               ? "আপনার পাঠানো জিজ্ঞাসা, নিউজলেটার সাবস্ক্রিপশন এবং ফর্মের বট-সুরক্ষা নিচের প্রসেসরদের মাধ্যমে পরিচালিত হয়। প্রত্যেকের সাথে ডেটা প্রসেসিং চুক্তি (DPA) এবং প্রযোজ্য ক্ষেত্রে ইউরোপীয় কমিশনের Standard Contractual Clauses (SCCs) অনুসরণ করা হয়। কোনো তথ্য বিজ্ঞাপন নেটওয়ার্ক বা ডেটা ব্রোকারের কাছে বিক্রি বা শেয়ার করা হয় না।"
               : "Inquiries you submit, newsletter signups, and the bot protection on this site are handled by the processors below. Each operates under a data-processing agreement (DPA) and, where applicable, European Commission Standard Contractual Clauses (SCCs). Nothing here is sold or shared with advertising networks or data brokers."}
           </p>
-          <div className="overflow-x-auto rounded-2xl border border-slate-800">
+          <div className="overflow-x-auto rounded-panel border border-slate-800">
             <table className="w-full text-left border-collapse text-xs">
-              <thead className="bg-slate-900 text-slate-200 font-mono uppercase tracking-wide text-[10px]">
+              <thead className="bg-slate-900 text-slate-200 font-mono text-xs">
                 <tr>
                   <th className="py-3 px-4">{isBn ? "প্রসেসর" : "Processor"}</th>
                   <th className="py-3 px-4">{isBn ? "ভূমিকা" : "Role"}</th>
@@ -892,7 +892,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
             </table>
           </div>
           <EvisaWidgetPrivacyNote lang={lang} />
-          <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 text-xs space-y-2">
+          <div className="p-4 rounded-panel bg-slate-900 border border-slate-800 text-xs space-y-2">
             <p>
               <strong className="text-white">{isBn ? "যা আমরা ব্যবহার করি না:" : "What we do not use:"}</strong>{" "}
               {isBn
@@ -911,7 +911,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
         {/* 11. Security Measures */}
         <section id="sec-11" className="space-y-3 pt-6 border-t border-slate-800/80">
           <div className="flex items-center gap-2 text-white">
-            <span className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-400">
+            <span className="p-1.5 rounded-card bg-emerald-500/10 text-emerald-400">
               <Lock className="w-4 h-4" />
             </span>
             <h2 className="ural-section-title text-xl font-bold text-white">
@@ -934,7 +934,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
         {/* 12. International Transfers */}
         <section id="sec-12" className="space-y-3 pt-6 border-t border-slate-800/80">
           <div className="flex items-center gap-2 text-white">
-            <span className="p-1.5 rounded-lg bg-blue-500/10 text-blue-400">
+            <span className="p-1.5 rounded-card bg-blue-500/10 text-blue-400">
               <Server className="w-4 h-4" />
             </span>
             <h2 className="ural-section-title text-xl font-bold text-white">
@@ -957,7 +957,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
         {/* 13. User Rights Under GDPR & CCPA */}
         <section id="sec-13" className="space-y-3 pt-6 border-t border-slate-800/80">
           <div className="flex items-center gap-2 text-white">
-            <span className="p-1.5 rounded-lg bg-[#F6B73C]/10 text-[#F6B73C]">
+            <span className="p-1.5 rounded-card bg-[#F6B73C]/10 text-[#F6B73C]">
               <UserCheck className="w-4 h-4" />
             </span>
             <h2 className="ural-section-title text-xl font-bold text-white">
@@ -970,25 +970,25 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
               : "Under GDPR Articles 15-22 and consumer privacy statutes, you possess explicit legal entitlements:"}
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-            <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+            <div className="p-3.5 rounded-panel bg-slate-900 border border-slate-800 space-y-1">
               <strong className="text-white block font-bold">{isBn ? "১. তথ্যের অধিকার (Right to Access - Art. 15)" : "1. Right to Access (GDPR Art. 15)"}</strong>
               <p className="text-slate-400">
                 {isBn ? "আমরা আপনার কোনো ডেটা রেখেছি কি না তা জানার অধিকার।" : "The right to obtain confirmation and a copy of all data processed about you."}
               </p>
             </div>
-            <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+            <div className="p-3.5 rounded-panel bg-slate-900 border border-slate-800 space-y-1">
               <strong className="text-white block font-bold">{isBn ? "২. মুছে ফেলার অধিকার (Right to Erasure - Art. 17)" : "2. Right to Erasure / 'Forgotten' (Art. 17)"}</strong>
               <p className="text-slate-400">
                 {isBn ? "আমাদের সিস্টেম থেকে আপনার ইমেইল বা রেকর্ড স্থায়ীভাবে মুছে ফেলার দাবি।" : "The right to demand immediate deletion of your email subscription or telemetry."}
               </p>
             </div>
-            <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+            <div className="p-3.5 rounded-panel bg-slate-900 border border-slate-800 space-y-1">
               <strong className="text-white block font-bold">{isBn ? "৩. সম্মতি প্রত্যাহারের অধিকার (Right to Withdraw - Art. 7)" : "3. Right to Withdraw Consent (Art. 7(3))"}</strong>
               <p className="text-slate-400">
                 {isBn ? "যেকোনো মুহূর্তে কুকি বা অ্যানালিটিক্স বন্ধ করার নিঃশর্ত অধিকার।" : "The unconditional right to retract consent at any time without adverse penalty."}
               </p>
             </div>
-            <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+            <div className="p-3.5 rounded-panel bg-slate-900 border border-slate-800 space-y-1">
               <strong className="text-white block font-bold">{isBn ? "৪. ডেটা পোর্টেবিলিটি (Right to Portability - Art. 20)" : "4. Right to Data Portability (Art. 20)"}</strong>
               <p className="text-slate-400">
                 {isBn ? "মেশিন-রিডেবল ফরম্যাটে আপনার জমা দেওয়া তথ্য পাওয়ার সুযোগ।" : "The right to receive your personal data in a structured, machine-readable format."}
@@ -1005,7 +1005,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
         {/* 14. Children's Privacy */}
         <section id="sec-14" className="space-y-3 pt-6 border-t border-slate-800/80">
           <div className="flex items-center gap-2 text-white">
-            <span className="p-1.5 rounded-lg bg-purple-500/10 text-purple-400">
+            <span className="p-1.5 rounded-card bg-purple-500/10 text-purple-400">
               <ShieldCheck className="w-4 h-4" />
             </span>
             <h2 className="ural-section-title text-xl font-bold text-white">
@@ -1028,7 +1028,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
         {/* 15. Changes to Policy */}
         <section id="sec-15" className="space-y-3 pt-6 border-t border-slate-800/80">
           <div className="flex items-center gap-2 text-white">
-            <span className="p-1.5 rounded-lg bg-[#F6B73C]/10 text-[#F6B73C]">
+            <span className="p-1.5 rounded-card bg-[#F6B73C]/10 text-[#F6B73C]">
               <RefreshCw className="w-4 h-4" />
             </span>
             <h2 className="ural-section-title text-xl font-bold text-white">
@@ -1049,7 +1049,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
         </section>
 
         {/* 16. Contact & Data Protection Officer */}
-        <section id="sec-16" className="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-4">
+        <section id="sec-16" className="bg-slate-900 border border-slate-800 rounded-panel p-6 sm:p-8 space-y-4">
           <div className="flex items-center gap-2 text-[#F6B73C]">
             <Mail className="w-5 h-5" />
             <h2 className="ural-section-title text-lg font-bold text-white">
@@ -1064,11 +1064,11 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono pt-2">
             <a
               href="mailto:support@uraltravel.co.uk"
-              className="p-3 bg-slate-950 border border-slate-800 rounded-2xl hover:border-[#F6B73C] transition-colors flex items-center gap-2.5 text-white"
+              className="p-3 bg-slate-950 border border-slate-800 rounded-panel hover:border-[#F6B73C] transition-colors flex items-center gap-2.5 text-white"
             >
               <Mail className="w-4 h-4 text-[#F6B73C] shrink-0" />
               <div className="truncate">
-                <span className="text-[10px] text-slate-400 block font-sans">{isBn ? "ইমেইল:" : "Email:"}</span>
+                <span className="text-xs text-slate-400 block font-sans">{isBn ? "ইমেইল:" : "Email:"}</span>
                 <span className="font-bold">support@uraltravel.co.uk</span>
               </div>
             </a>
@@ -1076,22 +1076,22 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
               href="https://wa.me/8801784385335"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3 bg-slate-950 border border-slate-800 rounded-2xl hover:border-emerald-500 transition-colors flex items-center gap-2.5 text-white"
+              className="p-3 bg-slate-950 border border-slate-800 rounded-panel hover:border-emerald-500 transition-colors flex items-center gap-2.5 text-white"
             >
               <PhoneCall className="w-4 h-4 text-emerald-400 shrink-0" />
               <div className="truncate">
-                <span className="text-[10px] text-slate-400 block font-sans">{isBn ? "হোয়াটসঅ্যাপ ডেস্ক:" : "WhatsApp Desk:"}</span>
+                <span className="text-xs text-slate-400 block font-sans">{isBn ? "হোয়াটসঅ্যাপ ডেস্ক:" : "WhatsApp desk:"}</span>
                 <span className="font-bold text-emerald-400">+880 1784-385335</span>
               </div>
             </a>
             <button
               type="button"
               onClick={() => onNavigate("/contact")}
-              className="p-3 bg-slate-950 border border-slate-800 rounded-2xl hover:border-blue-500 transition-colors flex items-center gap-2.5 text-white cursor-pointer text-left"
+              className="p-3 bg-slate-950 border border-slate-800 rounded-panel hover:border-blue-500 transition-colors flex items-center gap-2.5 text-white cursor-pointer text-left"
             >
               <Globe className="w-4 h-4 text-blue-400 shrink-0" />
               <div className="truncate">
-                <span className="text-[10px] text-slate-400 block font-sans">{isBn ? "যোগাযোগ ফর্ম:" : "Contact Form:"}</span>
+                <span className="text-xs text-slate-400 block font-sans">{isBn ? "যোগাযোগ ফর্ম:" : "Contact form:"}</span>
                 <span className="font-bold text-blue-400">{isBn ? "অনলাইন ফর্ম খুলুন →" : "Open Desk Form →"}</span>
               </div>
             </button>

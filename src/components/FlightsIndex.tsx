@@ -81,7 +81,7 @@ export function FlightsIndex({ routes, isBn, navigateTo, searchSlot }: FlightsIn
               <li key={route.id}>
                 <a
                   href={link(`/flights/${route.id}`)}
-                  className="flex w-full items-start justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 text-left shadow-sm transition-colors hover:bg-slate-50"
+                  className="flex w-full items-start justify-between gap-3 rounded-panel border border-slate-200 bg-white p-4 text-left shadow-sm transition-colors hover:bg-slate-50"
                 >
                   <span className="min-w-0 space-y-1.5">
                     <span className="block text-sm font-bold text-brand-navy">

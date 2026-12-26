@@ -28,7 +28,7 @@ interface ConsentBannerProps {
 const BTN_FOCUS =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950";
 const SWITCH_TRACK =
-  "relative w-9 h-5 bg-slate-700 rounded-full peer peer-focus-visible:ring-2 peer-focus-visible:ring-[#F6B73C] peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-slate-900 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#F6B73C]";
+  "relative w-9 h-5 bg-slate-700 rounded-full peer peer-focus-visible:ring-2 peer-focus-visible:ring-[#F6B73C] peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-slate-900 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-[color,background-color,border-color,box-shadow,transform,opacity] peer-checked:bg-[#F6B73C]";
 
 /** Compatibility wrapper: persists and applies a consent update through the central consent module. */
 export function updateGoogleConsentMode(granted: boolean | GranularConsentSettings) {
@@ -187,7 +187,7 @@ export function ConsentBanner({
       <div className="max-w-7xl mx-auto space-y-4">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5 max-w-3xl">
-            <div className="p-2.5 bg-[#F6B73C]/10 border border-[#F6B73C]/30 text-[#F6B73C] rounded-xl shrink-0 mt-0.5">
+            <div className="p-2.5 bg-[#F6B73C]/10 border border-[#F6B73C]/30 text-[#F6B73C] rounded-panel shrink-0 mt-0.5">
               <ShieldCheck className="w-5 h-5" aria-hidden="true" />
             </div>
             <div className="space-y-1 text-xs leading-relaxed">
@@ -195,7 +195,7 @@ export function ConsentBanner({
                 id="ural-consent-heading"
                 ref={headingRef}
                 tabIndex={-1}
-                className="font-bold text-white text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] rounded"
+                className="font-bold text-white text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] rounded-chip"
               >
                 {isBn ? "কুকি ও গোপনীয়তা পছন্দ" : "Cookie & Privacy Preferences"}
               </h2>
@@ -206,7 +206,7 @@ export function ConsentBanner({
                     <a
                       href={privacyPath}
                       onClick={handlePrivacyClick}
-                      className={`text-[#F6B73C] font-semibold underline underline-offset-2 hover:text-[#ffd26a] rounded ${BTN_FOCUS}`}
+                      className={`text-[#F6B73C] font-semibold underline underline-offset-2 hover:text-[#ffd26a] rounded-chip ${BTN_FOCUS}`}
                     >
                       গোপনীয়তা ও কুকি নীতিমালায়
                     </a>
@@ -218,7 +218,7 @@ export function ConsentBanner({
                     <a
                       href={privacyPath}
                       onClick={handlePrivacyClick}
-                      className={`text-[#F6B73C] font-semibold underline underline-offset-2 hover:text-[#ffd26a] rounded ${BTN_FOCUS}`}
+                      className={`text-[#F6B73C] font-semibold underline underline-offset-2 hover:text-[#ffd26a] rounded-chip ${BTN_FOCUS}`}
                     >
                       Privacy &amp; Cookie Policy
                     </a>
@@ -236,7 +236,7 @@ export function ConsentBanner({
               onClick={handleToggleCustomize}
               aria-expanded={showCustomize}
               aria-controls="ural-consent-categories"
-              className={`col-span-2 sm:col-span-1 min-h-11 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs font-semibold rounded-xl bg-slate-900 border border-slate-500 hover:border-slate-300 text-slate-100 hover:text-white transition-colors cursor-pointer ${BTN_FOCUS}`}
+              className={`col-span-2 sm:col-span-1 min-h-11 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs font-semibold rounded-panel bg-slate-900 border border-slate-500 hover:border-slate-300 text-slate-100 hover:text-white transition-colors cursor-pointer ${BTN_FOCUS}`}
             >
               <Settings2 className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{isBn ? "কাস্টমাইজ" : "Customize"}</span>
@@ -251,7 +251,7 @@ export function ConsentBanner({
               type="button"
               onClick={handleRejectAll}
               data-consent-action="reject-all"
-              className={`min-h-11 inline-flex items-center justify-center px-4 py-2.5 text-xs font-bold rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-400 text-white transition-colors cursor-pointer ${BTN_FOCUS}`}
+              className={`min-h-11 inline-flex items-center justify-center px-4 py-2.5 text-xs font-bold rounded-panel bg-slate-800 hover:bg-slate-700 border border-slate-400 text-white transition-colors cursor-pointer ${BTN_FOCUS}`}
             >
               {isBn ? "সব প্রত্যাখ্যান করুন" : "Reject All"}
             </button>
@@ -260,7 +260,7 @@ export function ConsentBanner({
               type="button"
               onClick={handleAcceptAll}
               data-consent-action="accept-all"
-              className={`min-h-11 inline-flex items-center justify-center px-4 py-2.5 text-xs font-bold rounded-xl bg-[#F6B73C] hover:bg-[#e5a832] text-brand-navy transition-colors cursor-pointer ${BTN_FOCUS}`}
+              className={`min-h-11 inline-flex items-center justify-center px-4 py-2.5 text-xs font-bold rounded-panel bg-[#F6B73C] hover:bg-[#e5a832] text-brand-navy transition-colors cursor-pointer ${BTN_FOCUS}`}
             >
               {isBn ? "সব গ্রহণ করুন" : "Accept All"}
             </button>
@@ -273,17 +273,17 @@ export function ConsentBanner({
             className="pt-4 mt-2 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 animate-fade-in text-xs"
           >
             {/* 1. Strictly Necessary */}
-            <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5">
+            <div className="p-3 rounded-panel bg-slate-900/80 border border-slate-800 space-y-1.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-bold text-white flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" aria-hidden="true" />
                   {CONSENT_CATEGORY_LABELS.necessary[locale]}
                 </span>
-                <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold shrink-0">
+                <span className="text-xs font-mono px-2 py-0.5 rounded-chip bg-emerald-500/20 text-emerald-300 font-bold shrink-0">
                   {isBn ? "সর্বদা সক্রিয়" : "Always On"}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 leading-snug">
+              <p className="text-xs text-slate-400 leading-snug">
                 {isBn
                   ? "সাইটের মূল কার্যকারিতা, Cloudflare স্প্যাম সুরক্ষা এবং আপনার কুকি সিদ্ধান্ত মনে রাখতে আবশ্যক।"
                   : "Required for core page delivery, Cloudflare spam protection on forms, and saving your cookie choice."}
@@ -291,7 +291,7 @@ export function ConsentBanner({
             </div>
 
             {/* 2. Preferences (Functionality) */}
-            <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5">
+            <div className="p-3 rounded-panel bg-slate-900/80 border border-slate-800 space-y-1.5">
               <div className="flex items-center justify-between gap-2">
                 <span id="consent-label-functionality" className="font-bold text-white flex items-center gap-1.5">
                   <Sliders className="w-3.5 h-3.5 text-emerald-300 shrink-0" aria-hidden="true" />
@@ -309,7 +309,7 @@ export function ConsentBanner({
                   <div className={SWITCH_TRACK} />
                 </label>
               </div>
-              <p className="text-[11px] text-slate-400 leading-snug">
+              <p className="text-xs text-slate-400 leading-snug">
                 {isBn
                   ? "ভাষা, প্রস্থানের চেকলিস্টের অগ্রগতি এবং সংরক্ষিত ভাড়া-সতর্কতার তালিকা আপনার ব্রাউজারে মনে রাখে।"
                   : "Remembers your language choice, saved checklist ticks, and local alert preferences in this browser."}
@@ -317,7 +317,7 @@ export function ConsentBanner({
             </div>
 
             {/* 3. Analytics */}
-            <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5">
+            <div className="p-3 rounded-panel bg-slate-900/80 border border-slate-800 space-y-1.5">
               <div className="flex items-center justify-between gap-2">
                 <span id="consent-label-analytics" className="font-bold text-white flex items-center gap-1.5">
                   <Cookie className="w-3.5 h-3.5 text-[#F6B73C] shrink-0" aria-hidden="true" />
@@ -335,7 +335,7 @@ export function ConsentBanner({
                   <div className={SWITCH_TRACK} />
                 </label>
               </div>
-              <p className="text-[11px] text-slate-400 leading-snug">
+              <p className="text-xs text-slate-400 leading-snug">
                 {isBn
                   ? "Google Tag Manager ও GA4 লোড করে পেজ ভিজিট ও টুল ব্যবহারের সমষ্টিগত পরিসংখ্যান মাপে। বন্ধ থাকলে কোনো ডেটা যায় না।"
                   : "Loads Google Tag Manager and GA4 to measure aggregate page views and tool usage. Off means no analytics script or events load."}
@@ -343,7 +343,7 @@ export function ConsentBanner({
             </div>
 
             {/* 4. Marketing & Partner Tools */}
-            <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5">
+            <div className="p-3 rounded-panel bg-slate-900/80 border border-slate-800 space-y-1.5">
               <div className="flex items-center justify-between gap-2">
                 <span id="consent-label-marketing" className="font-bold text-white flex items-center gap-1.5">
                   <Settings2 className="w-3.5 h-3.5 text-blue-400 shrink-0" aria-hidden="true" />
@@ -361,7 +361,7 @@ export function ConsentBanner({
                   <div className={SWITCH_TRACK} />
                 </label>
               </div>
-              <p className="text-[11px] text-slate-400 leading-snug">
+              <p className="text-xs text-slate-400 leading-snug">
                 {isBn
                   ? "Travelpayouts অ্যাফিলিয়েট ট্র্যাকিং এবং ঐচ্ছিক এম্বেডেড পার্টনার টুলস (eVisas ভিসা চেকার, Tiqets, AirHelp, Welcome Pickups) চালু করে। চালু থাকলে ওই সেবাদাতারা আপনার IP address, ব্রাউজারের তথ্য ও টুলের ইনপুট পায়।"
                   : "Enables Travelpayouts affiliate tracking and optional embedded partner tools (eVisas visa checker, Tiqets, AirHelp, Welcome Pickups). When enabled, those providers receive your IP address, browser details, and inputs inside their tools."}
@@ -377,7 +377,7 @@ export function ConsentBanner({
                     setVisible(false);
                     setRestoreFocusTick((n) => n + 1);
                   }}
-                  className={`min-h-11 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-500 text-slate-200 font-semibold text-xs transition-colors cursor-pointer ${BTN_FOCUS}`}
+                  className={`min-h-11 px-4 py-2 rounded-panel bg-slate-900 hover:bg-slate-800 border border-slate-500 text-slate-200 font-semibold text-xs transition-colors cursor-pointer ${BTN_FOCUS}`}
                 >
                   {isBn ? "বাতিল" : "Cancel"}
                 </button>
@@ -386,7 +386,7 @@ export function ConsentBanner({
                 type="button"
                 onClick={handleSaveCustom}
                 data-consent-action="save-custom"
-                className={`min-h-11 px-5 py-2 rounded-xl bg-[#F6B73C] hover:bg-[#e5a832] text-brand-navy font-bold text-xs transition-colors cursor-pointer ${BTN_FOCUS}`}
+                className={`min-h-11 px-5 py-2 rounded-panel bg-[#F6B73C] hover:bg-[#e5a832] text-brand-navy font-bold text-xs transition-colors cursor-pointer ${BTN_FOCUS}`}
               >
                 {isBn ? "পছন্দ সংরক্ষণ করুন" : "Save Preferences"}
               </button>

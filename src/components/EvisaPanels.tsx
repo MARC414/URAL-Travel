@@ -31,7 +31,7 @@ function EvisaActionLink({ action, lang, placement }: {
   const external = /^https?:/i.test(action.href);
   const primary = action.emphasis === "primary";
   const style = primary
-    ? `inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-bold transition-colors ${
+    ? `inline-flex min-h-11 items-center justify-center gap-2 rounded-card px-4 py-3 text-sm font-bold transition-colors ${
         action.sponsored
           ? "bg-brand-gold text-brand-navy hover:bg-brand-gold-dark active:bg-brand-gold-dark"
           : "bg-brand-navy text-white hover:bg-slate-700 active:bg-slate-800"
@@ -116,7 +116,7 @@ function EvisaBlockShell({ block, headingId, lang, placement, banner, campaign }
   const sponsored = block.actions.some((action) => action.sponsored);
 
   return (
-    <section aria-labelledby={headingId} data-evisa-panel={headingId} className="evisa-panel rounded-xl border border-border-subtle bg-white p-5 sm:p-6">
+    <section aria-labelledby={headingId} data-evisa-panel={headingId} className="evisa-panel rounded-panel border border-border-subtle bg-white p-5 sm:p-6">
       <div className={banner && sponsored ? "evisa-panel-layout" : undefined}>
         <div className="min-w-0 space-y-3">
           <p className="text-xs font-semibold text-slate-600">{block.badge}</p>
@@ -232,7 +232,7 @@ export function EvisaHomeSection({ lang = "en" }: { lang?: EvisaLang }) {
                   type="button"
                   onClick={openConsentPreferences}
                   data-evisa-consent-trigger=""
-                  className={`inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-500 bg-white px-5 py-2.5 text-sm font-semibold text-brand-navy transition-colors hover:border-brand-navy hover:bg-slate-100 active:bg-slate-200 cursor-pointer ${LINK_FOCUS}`}
+                  className={`inline-flex min-h-11 items-center justify-center rounded-card border border-slate-500 bg-white px-5 py-2.5 text-sm font-semibold text-brand-navy transition-colors hover:border-brand-navy hover:bg-slate-100 active:bg-slate-200 cursor-pointer ${LINK_FOCUS}`}
                 >{copy.preferences}</button>
               </div>
             )}
@@ -335,7 +335,7 @@ export function EvisaWidgetPanel({ lang = "en" }: { lang?: EvisaLang }) {
                 type="button"
                 onClick={openConsentPreferences}
                 data-evisa-consent-trigger=""
-                className={`inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-500 bg-white px-5 py-2.5 text-sm font-semibold text-brand-navy transition-colors hover:border-brand-navy hover:bg-slate-100 active:bg-slate-200 cursor-pointer ${LINK_FOCUS}`}
+                className={`inline-flex min-h-11 items-center justify-center rounded-card border border-slate-500 bg-white px-5 py-2.5 text-sm font-semibold text-brand-navy transition-colors hover:border-brand-navy hover:bg-slate-100 active:bg-slate-200 cursor-pointer ${LINK_FOCUS}`}
               >{copy.preferences}</button>
             </div>
           )}

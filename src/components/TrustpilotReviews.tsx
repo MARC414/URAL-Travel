@@ -87,13 +87,13 @@ export function TrustpilotReviews() {
     <div id="trustpilot-reviews-section" className="space-y-6">
 
       {/* Dark header band with eyebrow, heading, rating chip, and spotlight quote */}
-      <div className="relative rounded-3xl overflow-hidden bg-brand-navy text-white p-8 md:p-12 shadow-2xl border border-slate-800/80">
+      <div className="relative rounded-panel overflow-hidden bg-brand-navy text-white p-8 md:p-12 shadow-2xl border border-slate-800/80">
         <div className="absolute inset-0 bg-gradient-to-tr from-[#0b1b2d] via-brand-navy/95 to-[#0b1b2d]/80 z-0" />
         <div className="relative z-10 space-y-8">
 
           <div className="flex flex-wrap items-start justify-between gap-6">
             <div className="max-w-xl space-y-3">
-              <span className="text-[10px] font-mono font-bold text-[#F6B73C] bg-[#F6B73C]/10 border border-[#F6B73C]/30 px-3 py-1 rounded-full uppercase tracking-widest inline-flex items-center gap-1.5">
+              <span className="text-xs font-mono font-bold text-[#F6B73C] bg-[#F6B73C]/10 border border-[#F6B73C]/30 px-3 py-1 rounded-full inline-flex items-center gap-1.5">
                 <ShieldCheck size={12} /> Verified on Trustpilot
               </span>
               <h2 className="font-serif text-2xl sm:text-3xl font-black tracking-tight text-white">
@@ -109,12 +109,12 @@ export function TrustpilotReviews() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Read Travelpayouts reviews on Trustpilot"
-              className="group bg-white/5 hover:bg-white/10 border border-slate-700 hover:border-[#F6B73C]/50 rounded-2xl px-5 py-4 flex items-center gap-4 shrink-0 transition-all"
+              className="group bg-white/5 hover:bg-white/10 border border-slate-700 hover:border-[#F6B73C]/50 rounded-panel px-5 py-4 flex items-center gap-4 shrink-0 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
             >
               <div className="text-3xl font-serif font-black text-white">4.6</div>
               <div className="space-y-1">
                 <StarRow size={15} />
-                <div className="text-[10px] font-mono text-slate-300">
+                <div className="text-xs font-mono text-slate-300">
                   <span className="text-white font-bold">Excellent</span> · 238 reviews
                 </div>
               </div>
@@ -127,7 +127,7 @@ export function TrustpilotReviews() {
             href={TRUSTPILOT_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group block bg-white/[0.04] hover:bg-white/[0.07] border border-slate-700/60 hover:border-[#F6B73C]/40 rounded-2xl p-6 sm:p-8 transition-all"
+            className="group block bg-white/[0.04] hover:bg-white/[0.07] border border-slate-700/60 hover:border-[#F6B73C]/40 rounded-panel p-6 sm:p-8 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
           >
             <Quote size={28} className="text-[#F6B73C]/40 mb-3" />
             <p className="font-serif text-base sm:text-lg text-white leading-relaxed mb-4">
@@ -153,7 +153,7 @@ export function TrustpilotReviews() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Read ${review.name}'s review on Trustpilot`}
-            className="group bg-white border border-slate-200 hover:border-[#00b67a]/50 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between transform hover:-translate-y-1"
+            className="group bg-white border border-slate-200 hover:border-[#00b67a]/50 rounded-panel p-5 shadow-sm hover:shadow-md transition-[color,background-color,border-color,box-shadow,transform,opacity] flex flex-col justify-between transform hover:-translate-y-1"
           >
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
@@ -163,7 +163,7 @@ export function TrustpilotReviews() {
               <h3 className="font-serif font-bold text-sm text-slate-900 leading-snug">{review.title}</h3>
               <p className="text-xs text-slate-600 leading-relaxed">{review.text}</p>
             </div>
-            <div className="flex items-center justify-between mt-4 pt-3 border-t border-slate-100 text-[10px] text-slate-600 font-mono">
+            <div className="flex items-center justify-between mt-4 pt-3 border-t border-slate-100 text-xs text-slate-600 font-mono">
               <span>{review.flag} {review.name}</span>
               <span>{review.date}</span>
             </div>
@@ -177,11 +177,11 @@ export function TrustpilotReviews() {
           href={TRUSTPILOT_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-brand-navy hover:bg-slate-800 text-white font-bold text-xs px-6 py-3 rounded-xl shadow-md transition-all cursor-pointer flex items-center gap-2"
+          className="bg-brand-navy hover:bg-slate-800 text-white font-bold text-xs px-6 py-3 rounded-panel shadow-md transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer flex items-center gap-2"
         >
           Read All 238 Reviews on Trustpilot <ExternalLink size={13} />
         </a>
-        <p className="text-[10px] text-slate-600 max-w-md">
+        <p className="text-xs text-slate-600 max-w-md">
           Like any platform, not every review is five stars — the link above shows the complete, unfiltered review history on Trustpilot.
         </p>
       </div>

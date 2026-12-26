@@ -44,7 +44,7 @@ export function PromoCard({ partner, lang = "en" }: { partner: PromoPartner; lan
   const airhelp = partner === "airhelp";
   const Icon = airhelp ? ShieldCheck : Wifi;
   return (
-    <aside aria-label={isBn ? "পার্টনার অফার" : "Partner offer"} className="relative overflow-hidden rounded-2xl border border-amber-300/50 bg-brand-navy p-5 text-white shadow-sm sm:p-6">
+    <aside aria-label={isBn ? "পার্টনার অফার" : "Partner offer"} className="relative overflow-hidden rounded-panel border border-amber-300/50 bg-brand-navy p-5 text-white shadow-sm sm:p-6">
       <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-16 h-40 w-40 rounded-full border-[24px] border-white/5" />
       <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="max-w-xl space-y-2">
@@ -56,7 +56,7 @@ export function PromoCard({ partner, lang = "en" }: { partner: PromoPartner; lan
           <p className="text-xs text-slate-300">{airhelp ? (isBn ? "১০ নভেম্বর – ৩১ ডিসেম্বর ২০২৬" : "10 November – 31 December 2026") : (isBn ? "১১ নভেম্বর ২০২৬ – ২৮ ফেব্রুয়ারি ২০২৭" : "11 November 2026 – 28 February 2027")} · {isBn ? "শর্ত প্রযোজ্য; checkout-এ ছাড় যাচাই করুন।" : "Terms apply; confirm the discount at checkout."}</p>
           <p className="text-xs text-slate-300">{isBn ? "Affiliate লিংক: এর মাধ্যমে কেনাকাটা করলে URAL কমিশন পেতে পারে।" : "Affiliate link: URAL may earn a commission if you purchase through it."}</p>
         </div>
-        <a href={campaign.affiliateUrl} target="_blank" rel="noopener noreferrer sponsored" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#F6B73C] px-5 py-3 text-sm font-bold text-brand-navy transition-colors hover:bg-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+        <a href={campaign.affiliateUrl} target="_blank" rel="noopener noreferrer sponsored" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-panel bg-[#F6B73C] px-5 py-3 text-sm font-bold text-brand-navy transition-colors hover:bg-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
           {airhelp ? (isBn ? "প্রোমো কোড দেখতে যান" : "Follow link to reveal code") : (isBn ? "Yesim অফার দেখুন" : "See Yesim offer")} <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </div>

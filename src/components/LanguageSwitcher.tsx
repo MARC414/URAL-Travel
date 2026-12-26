@@ -29,12 +29,12 @@ export function LanguageSwitcher({
   // are left to the browser (the handler bails out on them).
   const enHreflang = getPageLocaleProfile(enHref, "en").englishHreflang;
   const bnHreflang = getBengaliAlternateHreflang(bnHref) ?? "bn";
-  const baseClass = `px-2 py-0.5 rounded-md transition-all cursor-pointer flex items-center gap-1 ${
-    compact ? "text-[10px]" : ""
+  const baseClass = `px-2 py-0.5 rounded-control transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer flex items-center gap-1 ${
+    compact ? "text-xs" : ""
   }`;
 
   return (
-    <div className="inline-flex items-center rounded-lg bg-white/10 p-0.5 border border-white/15 text-[11px] font-medium select-none">
+    <div className="inline-flex items-center rounded-card bg-white/10 p-0.5 border border-white/15 text-xs font-medium select-none">
       <a
         href={enHref}
         hrefLang={enHreflang}

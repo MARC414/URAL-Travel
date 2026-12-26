@@ -27,7 +27,7 @@ export function UmrahBudgetCalculator({ isBn, originCode }: { isBn: boolean; ori
   const enteredDate = new Intl.DateTimeFormat(isBn ? "bn-BD" : "en-GB", { day: "numeric", month: "long", year: "numeric" }).format(new Date());
 
   return (
-    <section id="umrah-calculator" aria-labelledby="umrah-budget-heading" className="scroll-mt-24 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 space-y-6">
+    <section id="umrah-calculator" aria-labelledby="umrah-budget-heading" className="scroll-mt-24 rounded-panel border border-slate-200 bg-white p-6 sm:p-8 space-y-6">
       <header className="space-y-3">
         <p className="text-xs font-semibold text-slate-600">
           {isBn
@@ -49,7 +49,7 @@ export function UmrahBudgetCalculator({ isBn, originCode }: { isBn: boolean; ori
             id="umrah-display-currency"
             value={displayCurrency}
             onChange={(e) => setCurrencyChoice(e.target.value as "BDT" | "USD")}
-            className="min-h-11 bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-brand-navy"
+            className="min-h-11 bg-slate-50 border border-slate-300 rounded-card px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-brand-navy"
           >
             <option value="BDT">{isBn ? "৳ BDT" : "BDT"}</option>
             <option value="USD">{isBn ? "$ USD" : "USD"}</option>
@@ -60,7 +60,7 @@ export function UmrahBudgetCalculator({ isBn, originCode }: { isBn: boolean; ori
           ? "সংক্ষিপ্ত উত্তর — একই তারিখের ফ্লাইট, ভিসা ও সেবা, আবাসন এবং যাতায়াতের কোটেশন সংগ্রহ করে নিচে BDT মোট লিখুন। USD বেছে নিলে তারিখসহ provider-এর রেফারেন্স রেটে শুধু ফল রূপান্তর হবে; ইনপুট BDT-তেই থাকবে।"
           : "Quick answer — collect flight, visa/service, hotel and transport quotes for the same dates, then enter the BDT totals below. Choosing USD converts the result using the provider’s dated reference rate; your inputs stay in BDT."}</p>
       </header>
-      <div id="umrah-budget-instructions" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950 space-y-2">
+      <div id="umrah-budget-instructions" className="rounded-panel border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950 space-y-2">
         <p>{isBn
           ? "প্রতিটি ঘরে পুরো দলের মোট খরচ লিখুন — জনপ্রতি বা প্রতি রাতের দাম নয়। দুই শহরের হোটেল আলাদা হিসাব করুন: রুম × রাত × করসহ রেট। বিদেশি মুদ্রার কোটেশন হলে নিজের ব্যাংক/পেমেন্ট সেবার প্রযোজ্য BDT পরিমাণ ও ফি ব্যবহার করুন।"
           : "Enter the whole party's total in each field — not a per-person or nightly rate. Price each city's hotels separately: rooms × nights × tax-inclusive rate. For foreign-currency quotes, use your bank/payment provider's applicable BDT amount and fees."}</p>
@@ -82,7 +82,7 @@ export function UmrahBudgetCalculator({ isBn, originCode }: { isBn: boolean; ori
               step="1"
               value={Number.isNaN(pilgrims) ? "" : pilgrims}
               onChange={(event) => setPilgrims(event.target.value === "" ? NaN : Number(event.target.value))}
-              aria-invalid={!result.validParty} className="mt-1 block w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-900 focus:outline-2 focus:outline-brand-navy" />
+              aria-invalid={!result.validParty} className="mt-1 block w-full rounded-panel border border-slate-300 bg-white p-3 text-sm text-slate-900 focus:outline-2 focus:outline-brand-navy" />
           </label>
           <fieldset aria-describedby="umrah-budget-instructions" className="space-y-4">
             <legend className="text-sm font-bold text-slate-900">
@@ -105,7 +105,7 @@ export function UmrahBudgetCalculator({ isBn, originCode }: { isBn: boolean; ori
                     setInputs((previous) => ({ ...previous, [key]: event.target.value }))
                   }
                   placeholder={isBn ? "অজানা হলে ফাঁকা রাখুন" : "Leave blank if unknown"}
-                  aria-invalid={result.invalid.includes(key)} className="mt-1 block w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-900 focus:outline-2 focus:outline-brand-navy" />
+                  aria-invalid={result.invalid.includes(key)} className="mt-1 block w-full rounded-panel border border-slate-300 bg-white p-3 text-sm text-slate-900 focus:outline-2 focus:outline-brand-navy" />
                 {result.invalid.includes(key) && (
                   <span className="block text-xs text-red-700 mt-1">
                     {isBn
@@ -118,7 +118,7 @@ export function UmrahBudgetCalculator({ isBn, originCode }: { isBn: boolean; ori
           </fieldset>
           <button
             type="button"
-            className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold"
+            className="rounded-panel border border-slate-300 px-4 py-2 text-sm font-semibold"
             onClick={() => {
               setInputs(emptyUmrahBudget());
               setPilgrims(2);
@@ -128,7 +128,7 @@ export function UmrahBudgetCalculator({ isBn, originCode }: { isBn: boolean; ori
           </button>
         </div>
         <div className="space-y-5">
-          <div role="status" aria-live="polite" aria-atomic="true" className="rounded-2xl bg-brand-navy p-5 text-white space-y-3">
+          <div role="status" aria-live="polite" aria-atomic="true" className="rounded-panel bg-brand-navy p-5 text-white space-y-3">
             <h3 className="font-bold">
               {isBn ? "আপনার লেখা অঙ্কের যোগফল" : "Sum of your entered amounts"}
             </h3>
@@ -165,7 +165,7 @@ export function UmrahBudgetCalculator({ isBn, originCode }: { isBn: boolean; ori
             </p>
           </div>
           {displayCurrency === "USD" && usdAvailable && <RatesNotice rates={rates} isBn={isBn} fromCode="BDT" toCode="USD" />}
-          <section className="rounded-xl border border-slate-200 p-4 space-y-2 text-sm text-slate-700">
+          <section className="rounded-panel border border-slate-200 p-4 space-y-2 text-sm text-slate-700">
             <h3 className="font-bold text-slate-900">
               {isBn ? "কোন তথ্য কোটেশনের সঙ্গে রাখবেন?" : "What should you keep with each quote?"}
             </h3>

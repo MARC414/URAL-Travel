@@ -29,7 +29,7 @@ export function KkdayHotelsPage({ isBn, onNavigate }: Props) {
       className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6"
     >
       <header className="space-y-3 border-b border-slate-200 pb-6">
-        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-slate-500">
+        <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-slate-500">
           <Building size={12} aria-hidden="true" />
           {isBn ? "হোটেল ও স্টে" : "Hotels & Stays"}
         </span>
@@ -52,7 +52,7 @@ export function KkdayHotelsPage({ isBn, onNavigate }: Props) {
         data-affiliate-placement="kkday_hotels_page"
         target="_blank"
         rel="noopener noreferrer sponsored"
-        className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#07C369] px-5 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#06ad5d]"
+        className="inline-flex min-h-11 items-center gap-2 rounded-panel bg-[#07C369] px-5 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#06ad5d]"
       >
         {isBn ? "KKday-তে হোটেল খুঁজুন" : "Search hotels on KKday"}
         <ExternalLink size={14} aria-hidden="true" />
@@ -113,7 +113,7 @@ export function KkdayHotelsPage({ isBn, onNavigate }: Props) {
               <button
                 type="button"
                 onClick={() => onNavigate(`/hotels/${city.id}`)}
-                className="flex w-full items-center justify-between rounded-lg border border-slate-200 bg-white px-4 py-3 text-left text-sm font-semibold text-brand-navy shadow-sm hover:border-[#F6B73C]"
+                className="flex w-full items-center justify-between rounded-card border border-slate-200 bg-white px-4 py-3 text-left text-sm font-semibold text-brand-navy shadow-sm hover:border-[#F6B73C]"
               >
                 <span>{isBn ? city.bn : city.en}</span>
                 <ArrowRight size={14} className="text-[#F6B73C]" aria-hidden="true" />

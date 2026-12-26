@@ -127,16 +127,16 @@ export const TiqetsEmbedWidget: React.FC<TiqetsEmbedWidgetProps> = ({
   }, [marketingAllowed, widgetCurrency, layout, product, isBn, reloadCounter]);
 
   return (
-    <div className="w-full bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden my-6 transition-all">
+    <div className="w-full bg-white rounded-panel border border-slate-200/90 shadow-sm overflow-hidden my-6 transition-[color,background-color,border-color,box-shadow,transform,opacity]">
       {/* User-focused Header Bar */}
       <div className="bg-gradient-to-r from-[#0B192C] via-[#10243E] to-[#0B192C] p-4 sm:p-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#F6B73C] text-brand-navy">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-[#F6B73C] text-brand-navy">
               <Ticket size={12} />
               {isBn ? "অফিসিয়াল ফাস্ট-ট্র্যাক পার্টনার" : "Official Fast-Track Partner"}
             </span>
-            <span className="text-[11px] font-mono font-semibold text-slate-300">
+            <span className="text-xs font-mono font-semibold text-slate-300">
               Tiqets • Marker 675992
             </span>
           </div>
@@ -161,7 +161,7 @@ export const TiqetsEmbedWidget: React.FC<TiqetsEmbedWidgetProps> = ({
               onClick={() => setReloadCounter((prev) => prev + 1)}
               aria-label={isBn ? "উইজেট রিফ্রেশ করুন" : "Refresh widget"}
               title={isBn ? "উইজেট রিফ্রেশ করুন" : "Refresh widget"}
-              className="min-h-11 min-w-11 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 transition-colors text-xs font-mono inline-flex items-center justify-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C]"
+              className="min-h-11 min-w-11 px-3 py-2 rounded-panel bg-white/10 hover:bg-white/20 text-slate-200 transition-colors text-xs font-mono inline-flex items-center justify-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C]"
             >
               <RefreshCw size={13} aria-hidden="true" className={loadState === "loading" ? "animate-spin text-[#F6B73C]" : ""} />
               <span className="hidden sm:inline">{isBn ? "রিফ্রেশ" : "Sync"}</span>
@@ -172,7 +172,7 @@ export const TiqetsEmbedWidget: React.FC<TiqetsEmbedWidgetProps> = ({
             href={partnerUrl}
             target="_blank"
             rel="noopener noreferrer sponsored"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F6B73C] hover:bg-[#e0a430] text-brand-navy text-xs font-bold transition-all shadow hover:shadow-md cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-panel bg-[#F6B73C] hover:bg-[#e0a430] text-brand-navy text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow hover:shadow-md cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <span>{isBn ? "Tiqets এ দেখুন" : "Open in Tiqets"}</span>
             <ExternalLink size={13} />
@@ -185,10 +185,10 @@ export const TiqetsEmbedWidget: React.FC<TiqetsEmbedWidgetProps> = ({
         {!marketingAllowed && (
           <div
             data-consent-gate="marketing"
-            className="bg-white border border-slate-200 rounded-xl p-5 space-y-3 shadow-xs"
+            className="bg-white border border-slate-200 rounded-panel p-5 space-y-3 shadow-xs"
           >
             <div className="flex items-start gap-3">
-              <div className="p-2 rounded-lg bg-slate-100 text-brand-navy shrink-0">
+              <div className="p-2 rounded-card bg-slate-100 text-brand-navy shrink-0">
                 <ShieldCheck size={18} aria-hidden="true" />
               </div>
               <div className="space-y-1 text-xs leading-relaxed text-slate-600">
@@ -208,7 +208,7 @@ export const TiqetsEmbedWidget: React.FC<TiqetsEmbedWidgetProps> = ({
               <button
                 type="button"
                 onClick={openConsentPreferences}
-                className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-navy hover:bg-slate-800 px-4 py-2.5 text-xs font-bold text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
+                className="inline-flex min-h-11 items-center justify-center rounded-panel bg-brand-navy hover:bg-slate-800 px-4 py-2.5 text-xs font-bold text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
               >
                 {isBn ? "কুকি পছন্দ বদলান" : "Cookie preferences"}
               </button>
@@ -216,7 +216,7 @@ export const TiqetsEmbedWidget: React.FC<TiqetsEmbedWidgetProps> = ({
                 href={partnerUrl}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[#F6B73C] hover:bg-[#e0a430] px-4 py-2.5 text-xs font-bold text-brand-navy transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
+                className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-panel bg-[#F6B73C] hover:bg-[#e0a430] px-4 py-2.5 text-xs font-bold text-brand-navy transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
               >
                 <span>{isBn ? "সরাসরি Tiqets খুলুন" : "Open Tiqets directly"}</span>
                 <ExternalLink size={13} aria-hidden="true" />
@@ -247,9 +247,9 @@ export const TiqetsEmbedWidget: React.FC<TiqetsEmbedWidgetProps> = ({
 
         {/* Resilient fallback card if script is blocked or network delayed */}
         {marketingAllowed && loadState === "fallback" && (
-          <div className="bg-white border border-amber-200 rounded-xl p-5 space-y-4 shadow-sm animate-fade-in">
+          <div className="bg-white border border-amber-200 rounded-panel p-5 space-y-4 shadow-sm animate-fade-in">
             <div className="flex items-start gap-3">
-              <div className="p-2 rounded-lg bg-amber-50 text-amber-700 shrink-0">
+              <div className="p-2 rounded-card bg-amber-50 text-amber-700 shrink-0">
                 <ShieldCheck size={20} />
               </div>
               <div className="space-y-1">
@@ -270,29 +270,29 @@ export const TiqetsEmbedWidget: React.FC<TiqetsEmbedWidgetProps> = ({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
-              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-slate-50 border border-slate-200/80 text-xs text-slate-700">
+              <div className="flex items-center gap-2 p-2.5 rounded-card bg-slate-50 border border-slate-200/80 text-xs text-slate-700">
                 <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
                 <span>{isBn ? "স্মার্টফোন কিউআর প্রবেশ" : "Instant Mobile Barcode Entry"}</span>
               </div>
-              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-slate-50 border border-slate-200/80 text-xs text-slate-700">
+              <div className="flex items-center gap-2 p-2.5 rounded-card bg-slate-50 border border-slate-200/80 text-xs text-slate-700">
                 <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
                 <span>{isBn ? "২৪/৭ কাস্টমার সাপোর্ট" : "24/7 Global Support in 11 Languages"}</span>
               </div>
-              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-slate-50 border border-slate-200/80 text-xs text-slate-700">
+              <div className="flex items-center gap-2 p-2.5 rounded-card bg-slate-50 border border-slate-200/80 text-xs text-slate-700">
                 <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
                 <span>{isBn ? "সহজ ও নিরাপদ পেমেন্ট" : "Zero Booking Fees & Free Cancellation"}</span>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
-              <span className="text-[11px] font-mono text-slate-500">
+              <span className="text-xs font-mono text-slate-500">
                 {isBn ? "সার্টিফাইড পার্টনার আইডি: marker=675992" : "Certified Affiliate Link: marker=675992 • trs=589561"}
               </span>
               <a
                 href={partnerUrl}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-navy hover:bg-[#10243E] text-white text-xs font-bold transition-all shadow hover:shadow-md cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-panel bg-brand-navy hover:bg-[#10243E] text-white text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow hover:shadow-md cursor-pointer"
               >
                 <span>
                   {isBn ? "Tiqets এ সব টিকেট খুঁজুন" : `Browse All Tickets for ${cityName} on Tiqets`}
@@ -306,7 +306,7 @@ export const TiqetsEmbedWidget: React.FC<TiqetsEmbedWidgetProps> = ({
 
       {/* Trust & Transparency Footer */}
       {showFallbackBadge && (
-        <div className="bg-slate-100/90 px-4 py-2 border-t border-slate-200 text-[11px] font-mono text-slate-600 flex flex-wrap items-center justify-between gap-2">
+        <div className="bg-slate-100/90 px-4 py-2 border-t border-slate-200 text-xs font-mono text-slate-600 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
             <span>

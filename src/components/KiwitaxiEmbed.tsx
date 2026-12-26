@@ -14,10 +14,10 @@ export function KiwitaxiEmbed({ defaultCountry = "", lang = "en" }: KiwitaxiEmbe
   return (
     <section
       aria-label={isBn ? "Kiwitaxi ট্রান্সফার সার্চ" : "Kiwitaxi transfer search"}
-      className="w-full space-y-3 rounded-xl border border-slate-200 bg-slate-50/80 p-4 font-sans sm:p-5"
+      className="w-full space-y-3 rounded-panel border border-slate-200 bg-slate-50/80 p-4 font-sans sm:p-5"
     >
       <div className="flex items-center gap-2.5">
-        <span className="rounded-lg bg-emerald-500/10 p-1.5 text-emerald-700">
+        <span className="rounded-card bg-emerald-500/10 p-1.5 text-emerald-700">
           <Car size={18} aria-hidden="true" />
         </span>
         <h4 className="font-serif text-sm font-black text-slate-900">
@@ -36,13 +36,13 @@ export function KiwitaxiEmbed({ defaultCountry = "", lang = "en" }: KiwitaxiEmbe
         data-affiliate-placement="travel_essentials_kiwitaxi_transfer"
         target="_blank"
         rel="noopener noreferrer sponsored"
-        className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+        className="inline-flex min-h-11 items-center gap-2 rounded-card bg-slate-900 px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
       >
         {isBn ? "Kiwitaxi-তে সার্চ করুন" : "Search Kiwitaxi"}
         <ExternalLink size={12} aria-hidden="true" />
       </a>
 
-      <p className="flex gap-1.5 text-[11px] leading-relaxed text-slate-500">
+      <p className="flex gap-1.5 text-xs leading-relaxed text-slate-500">
         <ShieldCheck size={13} className="mt-0.5 shrink-0 text-emerald-700" aria-hidden="true" />
         <span>
           {isBn

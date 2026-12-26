@@ -135,13 +135,13 @@ export default function CityDestinationLanding({
           <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-100 sm:text-base">{guide.quickAnswer}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             {experiencePath && (
-              <a href={localizedHref(experiencePath)} onClick={(e) => navigate(e, experiencePath)} className="inline-flex items-center gap-2 rounded-xl bg-[#F6B73C] px-4 py-3 text-sm font-bold text-brand-navy hover:bg-amber-300">
+              <a href={localizedHref(experiencePath)} onClick={(e) => navigate(e, experiencePath)} className="inline-flex items-center gap-2 rounded-panel bg-[#F6B73C] px-4 py-3 text-sm font-bold text-brand-navy hover:bg-amber-300">
                 <Ticket size={16} aria-hidden="true" />
                 {isBn ? `${activityDestination.bn} আকর্ষণ ও কার্যক্রম দেখুন` : `Explore ${activityDestination.en} activities`}
                 <ArrowRight size={15} aria-hidden="true" />
               </a>
             )}
-            <a href={localizedHref("/flights")} onClick={(e) => navigate(e, "/flights")} className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/5 px-4 py-3 text-sm font-semibold text-white hover:bg-white/15">
+            <a href={localizedHref("/flights")} onClick={(e) => navigate(e, "/flights")} className="inline-flex items-center gap-2 rounded-panel border border-white/30 bg-white/5 px-4 py-3 text-sm font-semibold text-white hover:bg-white/15">
               {isBn ? "ফ্লাইট পরিকল্পনা" : "Plan flights"}
               <ArrowRight size={15} aria-hidden="true" />
             </a>
@@ -150,14 +150,14 @@ export default function CityDestinationLanding({
       </header>
 
       <section className="mx-auto grid w-full max-w-6xl gap-6 px-4 sm:px-6 lg:grid-cols-[minmax(0,2fr)_minmax(250px,1fr)] lg:px-8">
-        <article className="space-y-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
+        <article className="space-y-6 rounded-panel border border-slate-200 bg-white p-5 sm:p-7">
           <div>
             <h2 className="ural-section-title font-serif text-xl font-bold text-slate-900">
               {isBn ? `${guide.country} কীভাবে পরিকল্পনা করবেন` : `Planning a trip to ${guide.country}`}
             </h2>
             <p className="mt-3 text-sm leading-7 text-slate-600">{guide.description}</p>
           </div>
-          <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-slate-700">
+          <div className="rounded-panel border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-slate-700">
             <div className="flex items-start gap-2">
               <Info size={17} className="mt-0.5 shrink-0 text-amber-700" aria-hidden="true" />
               <p>{isBn
@@ -166,11 +166,11 @@ export default function CityDestinationLanding({
             </div>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            <section className="rounded-xl border border-slate-200 p-4">
+            <section className="rounded-panel border border-slate-200 p-4">
               <h2 className="ural-section-title font-serif text-lg font-bold text-slate-900">{isBn ? "ভ্রমণের তারিখ বাছাই" : "Choosing travel dates"}</h2>
               <p className="mt-2 text-sm leading-6 text-slate-600">{guide.bestTimeToVisit}</p>
             </section>
-            <section className="rounded-xl border border-slate-200 p-4">
+            <section className="rounded-panel border border-slate-200 p-4">
               <h2 className="ural-section-title font-serif text-lg font-bold text-slate-900">{isBn ? "এক নজরে পরিকল্পনা" : "Planning at a glance"}</h2>
               <ul className="mt-2 space-y-2 text-sm leading-6 text-slate-600">
                 {guide.keyFacts.map((fact, index) => <li key={index}><strong className="text-slate-800">{fact.label}:</strong> {fact.value}</li>)}
@@ -181,7 +181,7 @@ export default function CityDestinationLanding({
             <h2 className="ural-section-title font-serif text-xl font-bold text-slate-900">{isBn ? "একটি নমনীয় ভ্রমণ-রূপরেখা" : "A flexible itinerary outline"}</h2>
             <ol className="mt-4 space-y-4">
               {guide.itinerary.map((day) => (
-                <li key={day.day} className="rounded-xl border border-slate-200 p-4">
+                <li key={day.day} className="rounded-panel border border-slate-200 p-4">
                   <h3 className="font-semibold text-brand-navy">{isBn ? `দিন ${localizeNumber(day.day)}: ${day.title}` : `Day ${day.day}: ${day.title}`}</h3>
                   <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-slate-600">
                     {day.activities.map((activity, index) => <li key={index}>{activity}</li>)}
@@ -196,7 +196,7 @@ export default function CityDestinationLanding({
               {guide.localTransport.map((item, index) => <li key={index} className="flex gap-2"><MapPin size={15} className="mt-1 shrink-0 text-brand-navy" aria-hidden="true" /><span>{item}</span></li>)}
             </ul>
           </div>
-          {guide.id === "japan-guide" ? <JapanBudget /> : <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          {guide.id === "japan-guide" ? <JapanBudget /> : <div className="rounded-panel border border-slate-200 bg-slate-50 p-4">
             <h2 className="ural-section-title font-serif text-lg font-bold text-slate-900">{isBn ? "বাজেট পরিকল্পনার নোট" : "Budget planning note"}</h2>
             <p className="mt-2 text-sm leading-6 text-slate-600">{guide.budgetBdt}</p>
           </div>}
@@ -206,7 +206,7 @@ export default function CityDestinationLanding({
 
         <aside className="space-y-5">
           <EvisaDestinationPlacement guideId={guide.id} lang={lang} />
-          <section className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+          <section className="rounded-panel border border-slate-200 bg-slate-50 p-5">
             <h2 className="ural-section-title font-serif text-lg font-bold text-slate-900">{isBn ? "আরও গন্তব্য গাইড" : "More destination guides"}</h2>
             <ul className="mt-3 space-y-2">
               {otherDestinationLinks.map((item) => (
@@ -218,7 +218,7 @@ export default function CityDestinationLanding({
               ))}
             </ul>
           </section>
-          <section className="rounded-2xl border border-slate-200 bg-white p-5">
+          <section className="rounded-panel border border-slate-200 bg-white p-5">
             <h2 className="ural-section-title font-serif text-lg font-bold text-slate-900">{isBn ? "সাধারণ প্রশ্ন" : "Common questions"}</h2>
             <div className="mt-3 space-y-4">
               {guide.faqs.map((faq, index) => (
@@ -230,7 +230,7 @@ export default function CityDestinationLanding({
             </div>
           </section>
           {relatedArticles.length > 0 && (
-            <section className="rounded-2xl border border-slate-200 bg-white p-5">
+            <section className="rounded-panel border border-slate-200 bg-white p-5">
               <h2 className="ural-section-title font-serif text-lg font-bold text-slate-900">{isBn ? "সম্পর্কিত ভ্রমণ-লেখা" : "Related travel articles"}</h2>
               <ul className="mt-3 space-y-3">
                 {relatedArticles.map((post) => {
@@ -245,7 +245,7 @@ export default function CityDestinationLanding({
             </section>
           )}
           {partnerKeys.length > 0 && (
-            <section className="rounded-2xl border border-slate-200 bg-white p-5">
+            <section className="rounded-panel border border-slate-200 bg-white p-5">
               <h2 className="ural-section-title font-serif text-lg font-bold text-slate-900">{isBn ? "প্রাসঙ্গিক বুকিং পার্টনার" : "Relevant booking partners"}</h2>
               <p className="mt-2 text-xs leading-5 text-slate-600">{isBn
                 ? "এগুলো সহযোগী লিংক। লিংকের মাধ্যমে বুকিং হলে URAL কমিশন পেতে পারে—আপনার অতিরিক্ত খরচ ছাড়াই। গন্তব্যে তালিকা, প্রাপ্যতা, মূল্য ও শর্ত পার্টনারের সাইটে যাচাই করুন।"
@@ -254,7 +254,7 @@ export default function CityDestinationLanding({
                 {partnerKeys.map((partner) => {
                   const copy = DESTINATION_PARTNER_COPY[partner];
                   return (
-                    <li key={partner} className="rounded-xl border border-slate-100 p-3">
+                    <li key={partner} className="rounded-panel border border-slate-100 p-3">
                       <p className="text-sm font-medium text-slate-800">{isBn ? copy.bn : copy.en}</p>
                       <div className="mt-2">
                         <PartnerLinkButton href={AFFILIATE_LINKS[partner]} label={isBn ? copy.ctaBn : copy.ctaEn} />
@@ -272,7 +272,7 @@ export default function CityDestinationLanding({
         aria-labelledby="destination-official-sources-title"
         className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8"
       >
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+        <div className="rounded-panel border border-slate-200 bg-white p-5 sm:p-6">
           <h2 id="destination-official-sources-title" className="ural-section-title font-serif text-xl font-bold text-slate-900">
             {isBn ? "যাত্রার আগে সরকারি তথ্য যাচাই করুন" : "Check official information before you travel"}
           </h2>
@@ -288,7 +288,7 @@ export default function CityDestinationLanding({
                   href={source.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold text-brand-navy hover:border-brand-navy/30 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C]"
+                  className="flex min-h-11 items-center justify-between gap-3 rounded-panel border border-slate-200 px-3 py-2.5 text-sm font-semibold text-brand-navy hover:border-brand-navy/30 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C]"
                 >
                   <span>{isBn ? source.labelBn : source.labelEn}</span>
                   <ExternalLink size={14} className="shrink-0 text-slate-500" aria-hidden="true" />
@@ -317,7 +317,7 @@ export default function CityDestinationLanding({
               : `The search starts from ${flightOrigin} to ${flightSearch.initialTo}. Confirm your actual arrival airport, dates, passengers and currency before continuing. ${flightSearch.noteEn ?? ""}`}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-5">
+        <div className="rounded-panel border border-slate-200 bg-white p-3 shadow-sm sm:p-5">
           {areTpScriptsReady ? (
             <React.Suspense
               fallback={

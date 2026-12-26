@@ -68,7 +68,7 @@ export function TravelIntelligence({
       {/* Header section */}
       <div className="border-b border-slate-100 pb-5">
         <div className="flex items-center gap-2.5 text-brand-navy mb-1">
-          <div className="p-1.5 bg-[#F6B73C]/10 rounded-lg text-[#F6B73C]">
+          <div className="p-1.5 bg-[#F6B73C]/10 rounded-card text-[#F6B73C]">
             <Info size={18} />
           </div>
           <h2
@@ -87,10 +87,10 @@ export function TravelIntelligence({
 
       {/* Quick Answer / AI Summary Highlight Block */}
       {quickAnswer && (
-        <div className="bg-[#F6B73C]/5 border border-[#F6B73C]/20 rounded-xl p-5 relative overflow-hidden">
+        <div className="bg-[#F6B73C]/5 border border-[#F6B73C]/20 rounded-panel p-5 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-32 h-32 bg-[#F6B73C]/5 rounded-full blur-2xl pointer-events-none" />
           <div className="flex items-start gap-3">
-            <span className="flex-shrink-0 text-sm font-mono font-bold text-brand-navy bg-[#F6B73C]/10 px-2.5 py-1 rounded">
+            <span className="flex-shrink-0 text-sm font-mono font-bold text-brand-navy bg-[#F6B73C]/10 px-2.5 py-1 rounded-chip">
               {isBn ? "সারসংক্ষেপ" : "SUMMARY"}
             </span>
             <div className="space-y-1">
@@ -116,7 +116,7 @@ export function TravelIntelligence({
             {keyFacts.map((fact, index) => (
               <div 
                 key={index} 
-                className="ural-card bg-slate-50/60 border border-border-faint hover:border-border-subtle p-4 shadow-sm transition-all duration-200"
+                className="ural-card bg-slate-50/60 border border-border-faint hover:border-border-subtle p-4 shadow-sm transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200"
               >
                 <span className="text-xs font-semibold tracking-wider text-slate-500 uppercase block mb-1">
                   {fact.label}
@@ -143,7 +143,7 @@ export function TravelIntelligence({
               return (
                 <div 
                   key={index} 
-                  className={`border rounded-xl transition-all duration-200 ${
+                  className={`border rounded-panel transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 ${
                     isOpen 
                       ? "border-slate-200 bg-slate-50/30" 
                       : "border-slate-100 hover:border-slate-200/60 bg-white"

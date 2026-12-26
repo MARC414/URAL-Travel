@@ -10,7 +10,7 @@ import { formatConverted, quote } from "../utils/rates";
 import { RatesNotice } from "./RatesNotice";
 import { durationBand, partySizeBand, trackToolResult } from "../utils/toolAnalytics";
 
-const fieldClass = "mt-1 block min-h-11 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-900 placeholder:text-slate-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-emerald";
+const fieldClass = "mt-1 block min-h-11 w-full min-w-0 rounded-card border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-900 placeholder:text-slate-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-emerald";
 
 /** The same controls and honest empty state are rendered into EN/BN static HTML. */
 export function TripCostEstimator({ isBn, initialCountry = "thailand" }: { isBn: boolean; initialCountry?: EstimatorCountry }) {
@@ -155,18 +155,18 @@ export function TripCostEstimator({ isBn, initialCountry = "thailand" }: { isBn:
             </div>
           </fieldset>
           <div className="flex flex-wrap gap-3">
-            <button type="submit" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand-navy px-5 py-3 text-sm font-bold text-white hover:bg-brand-emerald focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-emerald">{isBn ? "ট্রিপের হিসাব করুন" : "Calculate trip cost"}<ArrowRight size={16} aria-hidden="true" /></button>
-            <button type="button" className="min-h-11 rounded-xl border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-white focus-visible:outline-2 focus-visible:outline-brand-emerald" onClick={() => { setQuotes(emptyEstimatorQuotes()); setSource(""); setCheckedOn(""); setSubmitted(false); }}>{isBn ? "কোটেশন মুছুন" : "Clear quotes"}</button>
+            <button type="submit" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-panel bg-brand-navy px-5 py-3 text-sm font-bold text-white hover:bg-brand-emerald focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-emerald">{isBn ? "ট্রিপের হিসাব করুন" : "Calculate trip cost"}<ArrowRight size={16} aria-hidden="true" /></button>
+            <button type="button" className="min-h-11 rounded-panel border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-white focus-visible:outline-2 focus-visible:outline-brand-emerald" onClick={() => { setQuotes(emptyEstimatorQuotes()); setSource(""); setCheckedOn(""); setSubmitted(false); }}>{isBn ? "কোটেশন মুছুন" : "Clear quotes"}</button>
           </div>
           <noscript><p className="text-sm text-slate-700">{isBn ? "হিসাব করতে JavaScript চালু করুন। নিচের সার্চ ও গাইডের লিংকগুলো এখনই ব্যবহার করতে পারেন।" : "Enable JavaScript to calculate. The search and guide links below work now."}</p></noscript>
         </form>
 
         <aside aria-label={isBn ? "আপনার ট্রিপের হিসাব" : "Your trip estimate"} className="min-w-0 space-y-5 xl:sticky xl:top-24">
-          <div ref={resultRef} className="scroll-mt-40 space-y-4 rounded-2xl bg-brand-navy p-5 text-white sm:p-6">
+          <div ref={resultRef} className="scroll-mt-40 space-y-4 rounded-panel bg-brand-navy p-5 text-white sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h3 className="font-sans text-lg font-bold">{isBn ? "আপনার পরিকল্পনার হিসাব" : "Your trip estimate"}</h3>
               <label htmlFor="trip-display-currency" className="text-xs text-white/80">{isBn ? "ফল দেখানোর মুদ্রা" : "Display currency"}
-                <select id="trip-display-currency" className="ml-2 min-h-11 rounded-lg border border-white/30 bg-brand-navy px-2 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-brand-gold" value={displayCurrency} onChange={(e) => setCurrencyChoice(e.target.value as "BDT" | "USD")}><option value="BDT">BDT</option><option value="USD">USD</option></select>
+                <select id="trip-display-currency" className="ml-2 min-h-11 rounded-card border border-white/30 bg-brand-navy px-2 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-brand-gold" value={displayCurrency} onChange={(e) => setCurrencyChoice(e.target.value as "BDT" | "USD")}><option value="BDT">BDT</option><option value="USD">USD</option></select>
               </label>
             </div>
             <div role="status" aria-live="polite" aria-atomic="true" className="space-y-3">
@@ -199,7 +199,7 @@ export function TripCostEstimator({ isBn, initialCountry = "thailand" }: { isBn:
           </section>}
           <div className="space-y-3 border-t border-slate-200 pt-5 text-sm text-slate-700">
             <h3 className="font-bold text-slate-900">{isBn ? "বর্তমান কোটেশন সংগ্রহ করুন" : "Gather current quotes"}</h3>
-            <a href={flightUrl} target="_blank" rel="noopener noreferrer sponsored" data-affiliate-placement="trip_estimator" className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand-emerald px-4 py-3 text-sm font-bold text-white hover:bg-brand-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-emerald"><Plane size={16} aria-hidden="true" />{flightSearch ? (isBn ? "এই রুটের ফ্লাইট খুঁজুন" : "Search this flight route") : (isBn ? "ফ্লাইট সার্চ খুলুন" : "Open flight search")}</a>
+            <a href={flightUrl} target="_blank" rel="noopener noreferrer sponsored" data-affiliate-placement="trip_estimator" className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-panel bg-brand-emerald px-4 py-3 text-sm font-bold text-white hover:bg-brand-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-emerald"><Plane size={16} aria-hidden="true" />{flightSearch ? (isBn ? "এই রুটের ফ্লাইট খুঁজুন" : "Search this flight route") : (isBn ? "ফ্লাইট সার্চ খুলুন" : "Open flight search")}</a>
             <p className="text-xs leading-relaxed text-slate-600">{isBn ? "Affiliate partner-এ সার্চ খুলবে। সেখানে শিশু/ইনফ্যান্ট, বয়স, তারিখ ও ব্যাগেজ মিলিয়ে নিন। ৯ জনের বেশি দলের জন্য airline-এর group quote নিন।" : "Opens our affiliate partner’s search. Add children/infants and check ages, dates and baggage there. For more than nine travellers, request an airline group quote."}</p>
             <a className="block py-1 font-semibold underline underline-offset-4" href={`${prefix}/costs/${selected.costId}`}>{isBn ? `${selected.labelBn}: বাজেটে কী রাখবেন` : `${selected.labelEn}: what to include in your budget`}</a>
             <a className="block py-1 font-semibold underline underline-offset-4" href={`${prefix}/hotels`}>{isBn ? "হোটেল এলাকা ও partner collection" : "Hotel areas & partner collections"}</a>

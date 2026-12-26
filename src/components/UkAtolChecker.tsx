@@ -28,7 +28,7 @@ export function UkAtolChecker() {
 
   return (
     <section className="space-y-6 animate-fade-in">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs space-y-5">
+      <div className="rounded-panel border border-slate-200 bg-white p-5 sm:p-7 shadow-xs space-y-5">
         <div className="flex items-start gap-2.5">
           <ShieldCheck className="mt-0.5 shrink-0 text-brand-navy" size={22} />
           <div>
@@ -60,9 +60,9 @@ export function UkAtolChecker() {
                 }}
                 placeholder="Operator / travel company name on your booking"
                 autoComplete="off"
-                className="w-full min-h-11 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-navy"
+                className="w-full min-h-11 rounded-panel border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-navy"
               />
-              <p className="text-[11px] text-slate-500 leading-relaxed">
+              <p className="text-xs text-slate-500 leading-relaxed">
                 Use the <strong>legal company name</strong>, not the trading name — "TUI Travel PLC" rather than just "TUI",
                 for example. It is printed on your ATOL certificate and the operator's terms.
               </p>
@@ -72,16 +72,16 @@ export function UkAtolChecker() {
               href={CAA_ATOL_SEARCH}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand-navy hover:bg-slate-900 text-white font-bold text-xs px-5 py-3 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
+              className="inline-flex min-h-11 items-center gap-2 rounded-panel bg-brand-navy hover:bg-slate-900 text-white font-bold text-xs px-5 py-3 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
             >
               <Search size={14} />
               <span>{hasName ? `Check "${operator.trim()}" on the official CAA register` : "Open the official CAA ATOL holder search"}</span>
               <ExternalLink size={12} aria-hidden="true" />
             </a>
 
-            <div className="flex items-start gap-2 rounded-xl bg-blue-50 border border-blue-200 p-3">
+            <div className="flex items-start gap-2 rounded-panel bg-blue-50 border border-blue-200 p-3">
               <Info size={16} className="mt-0.5 shrink-0 text-blue-600" />
-              <p className="text-[11px] leading-relaxed text-blue-800">
+              <p className="text-xs leading-relaxed text-blue-800">
                 URAL keeps no copy of the operator list — it changes constantly. The CAA register above is the
                 only authoritative source. A booking is ATOL-protected only if the operator is on it and the
                 booking explicitly states ATOL protection.
@@ -90,7 +90,7 @@ export function UkAtolChecker() {
           </div>
 
           {/* What to match */}
-          <div className="rounded-2xl bg-slate-50 border border-slate-200 p-6 space-y-4">
+          <div className="rounded-panel bg-slate-50 border border-slate-200 p-6 space-y-4">
             <h4 className="text-sm font-bold text-slate-900">What to match before you pay</h4>
             <ol className="space-y-3 text-xs text-slate-700 leading-relaxed list-decimal list-inside marker:font-semibold marker:text-brand-navy">
               <li><strong>ATOL certificate number.</strong> The operator's booking confirmation and invoice must show one. No number, no protection.</li>
@@ -99,7 +99,7 @@ export function UkAtolChecker() {
               <li><strong>The operator is UK ATOL-licensed.</strong> Foreign operators are not covered by ATOL; they may carry a different scheme (often a bond or PPI-style cover).</li>
             </ol>
             <div className="flex flex-wrap items-center gap-2 border-t border-slate-200 pt-3">
-              <span className="text-[11px] font-semibold text-slate-500">Did you find the operator?</span>
+              <span className="text-xs font-semibold text-slate-500">Did you find the operator?</span>
               <div className="flex gap-2">
                 {(
                   [
@@ -115,7 +115,7 @@ export function UkAtolChecker() {
                       setConfirmed(id);
                       reportResult();
                     }}
-                    className={`min-h-11 px-3.5 rounded-xl border text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
+                    className={`min-h-11 px-3.5 rounded-panel border text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
                       confirmed === id ? "bg-brand-navy text-white border-brand-navy" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
                     }`}
                   >
@@ -134,23 +134,23 @@ export function UkAtolChecker() {
           href={CAA_ATOL_SEARCH}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-col gap-1 rounded-xl border border-slate-200 bg-white p-4 hover:border-brand-navy transition-colors"
+          className="flex flex-col gap-1 rounded-panel border border-slate-200 bg-white p-4 hover:border-brand-navy transition-colors"
         >
           <span className="text-xs font-bold text-brand-navy flex items-center gap-1">
             Official CAA ATOL search <ExternalLink size={12} aria-hidden="true" />
           </span>
-          <span className="text-[11px] text-slate-500 leading-relaxed">Search ATOL licence holders by name or certificate number.</span>
+          <span className="text-xs text-slate-500 leading-relaxed">Search ATOL licence holders by name or certificate number.</span>
         </a>
         <a
           href="https://www.gov.uk/guidance/travel-abroad-insurance-and-the-atol-scheme"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-col gap-1 rounded-xl border border-slate-200 bg-white p-4 hover:border-brand-navy transition-colors"
+          className="flex flex-col gap-1 rounded-panel border border-slate-200 bg-white p-4 hover:border-brand-navy transition-colors"
         >
           <span className="text-xs font-bold text-brand-navy flex items-center gap-1">
             What ATOL does and doesn't cover <ExternalLink size={12} aria-hidden="true" />
           </span>
-          <span className="text-[11px] text-slate-500 leading-relaxed">GOV.UK — the scheme's scope, limits and your rights when an operator fails.</span>
+          <span className="text-xs text-slate-500 leading-relaxed">GOV.UK — the scheme's scope, limits and your rights when an operator fails.</span>
         </a>
       </div>
     </section>

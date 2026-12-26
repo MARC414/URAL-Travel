@@ -44,7 +44,7 @@ export default function UkEvisaPanel({
   return (
     <section
       aria-labelledby={`uk-evisa-${campaign}`}
-      className="evisa-panel rounded-2xl border border-slate-200 bg-white overflow-hidden"
+      className="evisa-panel rounded-panel border border-slate-200 bg-white overflow-hidden"
     >
       {/* Mini hero image */}
       <div className="relative aspect-video w-full bg-slate-900 overflow-hidden">
@@ -86,7 +86,7 @@ export default function UkEvisaPanel({
             target="_blank"
             rel="noopener noreferrer sponsored"
             data-affiliate-placement={`uk_evisa_${campaign}`}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-bold bg-brand-gold text-brand-navy hover:bg-brand-gold-dark active:bg-brand-gold-dark w-full sm:w-auto transition-colors"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-card px-4 py-3 text-sm font-bold bg-brand-gold text-brand-navy hover:bg-brand-gold-dark active:bg-brand-gold-dark w-full sm:w-auto transition-colors"
           >
             {ctx.label} <ExternalLink size={14} className="shrink-0" aria-hidden="true" />
           </a>
