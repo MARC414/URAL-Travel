@@ -40,14 +40,14 @@ export function BangladeshHubSections({
   return (
     <div className="space-y-6 sm:space-y-8">
       {/* Earning strip — two partner shortcuts, disclosed as advertising. */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-slate-50 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+      <div className="flex flex-col gap-3 rounded-panel border border-slate-200/80 bg-slate-50 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <p className="text-sm font-medium text-brand-navy">
           {isBn ? "যাত্রার আগে দ্রুত শর্টকাট" : "Quick shortcuts before you go"}
         </p>
         <div className="flex flex-wrap items-center gap-2">
           <a
             href={flightSearchUrl}
-            className="inline-flex min-h-10 items-center justify-center rounded-xl bg-brand-gold px-4 py-2 text-sm font-bold text-brand-navy transition-colors hover:bg-brand-gold-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+            className="inline-flex min-h-10 items-center justify-center rounded-panel bg-brand-gold px-4 py-2 text-sm font-bold text-brand-navy transition-colors hover:bg-brand-gold-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
           >
             {isBn ? "ঢাকা থেকে ফ্লাইট খুঁজুন" : "Search flights from Dhaka"}
           </a>
@@ -81,7 +81,7 @@ export function BangladeshHubSections({
         <section
           id={flightsSection.id}
           aria-labelledby={`${flightsSection.id}-heading`}
-          className="scroll-mt-32 rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-8"
+          className="scroll-mt-32 rounded-panel border border-slate-200/80 bg-white p-6 sm:p-8"
         >
           <div className="flex items-center gap-3">
             <Plane
@@ -117,7 +117,7 @@ export function BangladeshHubSections({
       <div className="flex justify-center">
         <a
           href={navigationHref("/", lang)}
-          className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-brand-navy transition-colors hover:border-brand-emerald hover:text-brand-emerald focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-emerald"
+          className="inline-flex min-h-11 items-center justify-center rounded-panel border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-brand-navy transition-colors hover:border-brand-emerald hover:text-brand-emerald focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-emerald"
         >
           {isBn ? "URAL-এর আন্তর্জাতিক হোমপেজে ফিরুন" : "Back to URAL’s international homepage"}
         </a>
@@ -133,7 +133,7 @@ export function BangladeshHubSections({
               key={section.id}
               id={section.id}
               aria-labelledby={`${section.id}-heading`}
-              className="min-w-0 scroll-mt-32 rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6"
+              className="min-w-0 scroll-mt-32 rounded-panel border border-slate-200/80 bg-white p-5 sm:p-6"
             >
               <div className="flex items-center gap-3">
                 <Icon

@@ -103,13 +103,13 @@ export default function UkHubView() {
               return (
                 <article
                   key={post.id}
-                  className="group bg-white border border-slate-200/90 hover:border-[#F6B73C] rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+                  className="group bg-white border border-slate-200/90 hover:border-[#F6B73C] rounded-panel overflow-hidden shadow-xs hover:shadow-md transition-[color,background-color,border-color,box-shadow,transform,opacity] flex flex-col justify-between"
                 >
                   <a
                     href={`/blog/${post.slug}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex flex-1 flex-col justify-between rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald focus-visible:ring-offset-2"
+                    className="flex flex-1 flex-col justify-between rounded-panel focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald focus-visible:ring-offset-2"
                   >
                     <div className="flex flex-col">
                       <div className="relative aspect-[16/10] w-full bg-slate-900 overflow-hidden">
@@ -128,8 +128,8 @@ export default function UkHubView() {
                           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent" />
-                        <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[11px] text-white/95 font-medium">
-                          <span className="bg-brand-navy/85 backdrop-blur-xs px-2.5 py-0.5 rounded-md border border-white/15">
+                        <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs text-white/95 font-medium">
+                          <span className="bg-brand-navy/85 backdrop-blur-xs px-2.5 py-0.5 rounded-control border border-white/15">
                             {post.category}
                           </span>
                           <span className="font-mono">{post.readTime}</span>
@@ -156,11 +156,11 @@ export default function UkHubView() {
                     </div>
 
                     <div className="px-6 pb-6 pt-2">
-                      <span className="w-full bg-brand-navy group-hover:bg-[#F6B73C] text-white group-hover:text-brand-navy font-bold text-xs py-3 px-4 rounded-xl transition-colors flex items-center justify-between">
+                      <span className="w-full bg-brand-navy group-hover:bg-[#F6B73C] text-white group-hover:text-brand-navy font-bold text-xs py-3 px-4 rounded-panel transition-colors flex items-center justify-between">
                         <span>Read Full Blog</span>
                         <ArrowRight size={14} className="text-[#F6B73C] group-hover:text-brand-navy transition-transform group-hover:translate-x-0.5" />
                       </span>
-                      <span className="mt-2 flex items-center gap-1 text-[11px] font-medium text-slate-500">
+                      <span className="mt-2 flex items-center gap-1 text-xs font-medium text-slate-500">
                         <ExternalLink size={11} aria-hidden="true" />
                         Opens in a new tab
                       </span>

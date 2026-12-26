@@ -118,7 +118,7 @@ export function TopBarSiteSearch({ isBn, initialQuery, navigateTo, onOpenSearch,
       aria-label={isBn ? "URAL সাইটে খুঁজুন" : "Search this site"}
       aria-busy={isLoading || isSubmitting}
       onSubmit={onSubmit}
-      className="relative z-[70] mx-auto flex h-9 w-full max-w-[360px] items-center gap-2 rounded-lg border border-white/20 bg-white/[0.08] px-3 text-white shadow-sm transition focus-within:border-[#F6B73C] focus-within:bg-white/[0.11] focus-within:ring-2 focus-within:ring-[#F6B73C]/40"
+      className="relative z-[70] mx-auto flex h-9 w-full max-w-[360px] items-center gap-2 rounded-card border border-white/20 bg-white/[0.08] px-3 text-white shadow-sm transition focus-within:border-[#F6B73C] focus-within:bg-white/[0.11] focus-within:ring-2 focus-within:ring-[#F6B73C]/40"
     >
       <Search size={15} aria-hidden="true" className="shrink-0 text-white/70" />
       <input
@@ -153,13 +153,13 @@ export function TopBarSiteSearch({ isBn, initialQuery, navigateTo, onOpenSearch,
         type="submit"
         aria-label={isBn ? "সার্চ ফলাফল দেখুন" : "Open the best matching page"}
         disabled={isSubmitting}
-        className="inline-flex size-6 shrink-0 items-center justify-center rounded-md text-white/85 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] disabled:opacity-70"
+        className="inline-flex size-6 shrink-0 items-center justify-center rounded-control text-white/85 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] disabled:opacity-70"
       >
         <ArrowRight size={15} aria-hidden="true" />
       </button>
 
       {showPanel ? (
-        <div className="absolute left-1/2 top-full z-[80] mt-2 w-[min(28rem,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-xl border border-slate-200 bg-white text-slate-800 shadow-2xl">
+        <div className="absolute left-1/2 top-full z-[80] mt-2 w-[min(28rem,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-panel border border-slate-200 bg-white text-slate-800 shadow-2xl">
           {!hasQuery ? (
             <p className="px-4 py-3 text-xs text-slate-600">
               {isBn ? "গন্তব্য, রুট, হোটেল এলাকা, ভিসা বা ভ্রমণ গাইড লিখুন" : "Type a destination, route, hotel area, visa or travel guide"}
@@ -183,7 +183,7 @@ export function TopBarSiteSearch({ isBn, initialQuery, navigateTo, onOpenSearch,
             </div>
           ) : results.length > 0 ? (
             <>
-              <p className="px-4 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-wide text-slate-500" aria-live="polite">
+              <p className="px-4 pb-1 pt-3 text-xs font-semibold text-slate-500" aria-live="polite">
                 {isBn ? "প্রাসঙ্গিক পেজ" : "Relevant pages"}
               </p>
               <ul id="top-bar-site-search-results" role="listbox" aria-label={isBn ? "সার্চ ফলাফল" : "Search results"} className="max-h-[min(60vh,24rem)] overflow-y-auto p-1.5">
@@ -200,11 +200,11 @@ export function TopBarSiteSearch({ isBn, initialQuery, navigateTo, onOpenSearch,
                         event.preventDefault();
                         selectResult(result.path);
                       }}
-                      className={`block rounded-lg px-3 py-2 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] ${index === activeIndex ? "bg-slate-100" : "hover:bg-slate-50"}`}
+                      className={`block rounded-card px-3 py-2 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] ${index === activeIndex ? "bg-slate-100" : "hover:bg-slate-50"}`}
                     >
                       <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
                         <span className="text-sm font-semibold text-brand-navy">{result.title}</span>
-                        <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-brand-emerald">
+                        <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-brand-emerald">
                           {searchApi?.siteSearchKindLabel(result.entry.kind, isBn ? "bn" : "en")}
                         </span>
                       </span>

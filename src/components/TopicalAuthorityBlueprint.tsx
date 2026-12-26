@@ -784,7 +784,7 @@ export const TopicalAuthorityBlueprint: React.FC<TopicalAuthorityBlueprintProps>
   return (
     <section
       id="topical-authority-semantic-hub"
-      className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-xs space-y-8"
+      className="bg-white border border-slate-200 rounded-panel p-6 sm:p-10 shadow-xs space-y-8"
     >
       {/* 1. Section Header: Koray Tuğberk & Nathan Gotch Semantic Content Network */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-slate-200 pb-6">
@@ -821,16 +821,16 @@ export const TopicalAuthorityBlueprint: React.FC<TopicalAuthorityBlueprintProps>
         </div>
 
         {/* Quick Architecture Summary Numbers */}
-        <div className="grid grid-cols-3 gap-3 shrink-0 bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 text-center tabular-nums">
+        <div className="grid grid-cols-3 gap-3 shrink-0 bg-slate-50 border border-slate-200/80 rounded-panel p-3.5 text-center tabular-nums">
           <div className="px-2">
             <div className="font-serif text-xl font-black text-brand-navy">{coreTopicCount}</div>
-            <div className="text-[11px] text-slate-500">
+            <div className="text-xs text-slate-500">
               {isBn ? "Hajj/Umrah কোর" : "Hajj/Umrah Core"}
             </div>
           </div>
           <div className="px-2 border-x border-slate-200">
             <div className="font-serif text-xl font-black text-brand-navy">{outboundTopicCount}</div>
-            <div className="text-[11px] text-slate-500">
+            <div className="text-xs text-slate-500">
               {isBn ? "আউটবাউন্ড টপিক" : "Outbound Topics"}
             </div>
           </div>
@@ -838,7 +838,7 @@ export const TopicalAuthorityBlueprint: React.FC<TopicalAuthorityBlueprintProps>
             <div className="font-serif text-xl font-black text-emerald-700">
               {liveMappedTopicCount}/{totalTopicCount}
             </div>
-            <div className="text-[11px] text-slate-500">
+            <div className="text-xs text-slate-500">
               {isBn ? "লাইভ ম্যাপড টপিক" : "Live-Mapped Topics"}
             </div>
           </div>
@@ -854,13 +854,13 @@ export const TopicalAuthorityBlueprint: React.FC<TopicalAuthorityBlueprintProps>
               key={cluster.id}
               type="button"
               onClick={() => setActiveCluster(isSelected ? "all" : cluster.id)}
-              className={`text-left p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between gap-2 ${
+              className={`text-left p-4 rounded-panel border transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer flex flex-col justify-between gap-2 ${
                 isSelected
                   ? "bg-brand-navy text-white border-brand-navy shadow-sm"
                   : "bg-slate-50/80 hover:bg-white text-slate-800 border-slate-200 hover:border-[#F6B73C]"
               }`}
             >
-              <div className="text-[11px] font-mono opacity-75">
+              <div className="text-xs font-mono opacity-75">
                 {isBn ? cluster.roleBn : cluster.roleEn}
               </div>
               <div className="font-serif font-bold text-sm leading-snug">
@@ -872,7 +872,7 @@ export const TopicalAuthorityBlueprint: React.FC<TopicalAuthorityBlueprintProps>
       </div>
 
       {/* 3. Filter Bar & Keyword Search */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-100/80 p-3 rounded-2xl border border-slate-200/70">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-100/80 p-3 rounded-panel border border-slate-200/70">
         <div
           role="tablist"
           aria-label="Filter topical authority clusters"
@@ -887,7 +887,7 @@ export const TopicalAuthorityBlueprint: React.FC<TopicalAuthorityBlueprintProps>
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveCluster(tab.id)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 rounded-panel text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   active
                     ? "bg-brand-navy text-white shadow-xs"
                     : "text-slate-600 hover:text-slate-900 hover:bg-white"
@@ -914,7 +914,7 @@ export const TopicalAuthorityBlueprint: React.FC<TopicalAuthorityBlueprintProps>
                 : "Filter keywords, intent, psychology..."
             }
             aria-label="Filter topical authority matrix"
-            className="w-full bg-white border border-slate-200 focus:border-brand-navy rounded-xl pl-9 pr-4 py-2 text-xs text-slate-800 outline-none"
+            className="w-full bg-white border border-slate-200 focus:border-brand-navy rounded-panel pl-9 pr-4 py-2 text-xs text-slate-800 outline-none"
           />
         </div>
       </div>
@@ -926,7 +926,7 @@ export const TopicalAuthorityBlueprint: React.FC<TopicalAuthorityBlueprintProps>
             key={node.id}
             data-topic-id={node.id}
             onClick={() => onNavigate(node.targetPath)}
-            className="group bg-white border border-slate-200 hover:border-[#F6B73C] rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4 transition-all cursor-pointer shadow-2xs hover:shadow-md"
+            className="group bg-white border border-slate-200 hover:border-[#F6B73C] rounded-panel p-5 sm:p-6 flex flex-col justify-between gap-4 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer shadow-2xs hover:shadow-md"
           >
             <div className="space-y-3">
               {/* Top Unboxed Metadata Row */}
@@ -942,7 +942,7 @@ export const TopicalAuthorityBlueprint: React.FC<TopicalAuthorityBlueprintProps>
                     : node.monthlyIntentSignal}</span>
                 </div>
                 {node.isLiveBlog && (
-                  <span className="text-[11px] font-semibold text-emerald-700">
+                  <span className="text-xs font-semibold text-emerald-700">
                     {isBn ? "● পূর্ণাঙ্গ ব্লগ প্রকাশিত" : "● Live Full Article"}
                   </span>
                 )}
@@ -954,8 +954,8 @@ export const TopicalAuthorityBlueprint: React.FC<TopicalAuthorityBlueprintProps>
               </h3>
 
               {/* Real Target Search Keywords */}
-              <div className="bg-slate-50 border border-slate-200/70 rounded-xl p-3 space-y-1">
-                <div className="text-[11px] font-mono text-slate-500">
+              <div className="bg-slate-50 border border-slate-200/70 rounded-panel p-3 space-y-1">
+                <div className="text-xs font-mono text-slate-500">
                   {isBn ? "প্রস্তাবিত প্রশ্ন ও কিওয়ার্ড (পরিমাপ করা হয়নি):" : "Candidate Queries & Keywords (Not Measured):"}
                 </div>
                 <div className="text-xs font-mono font-semibold text-emerald-800 break-words">
@@ -969,7 +969,7 @@ export const TopicalAuthorityBlueprint: React.FC<TopicalAuthorityBlueprintProps>
               {/* Unreviewed planning copy is not public travel guidance. Keep the
                   legacy research fields out of Hajj/Umrah and bridge cards. */}
               {node.clusterId === "hajj-umrah" || node.clusterId === "islamic-stopover" ? (
-                <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-slate-700 leading-relaxed">
+                <p className="rounded-panel border border-amber-200 bg-amber-50 p-3 text-xs text-slate-700 leading-relaxed">
                   {isBn
                     ? "এটি বিষয় ও প্রশ্নের পরিকল্পনা, যাচাইকৃত ভ্রমণ-উত্তর বা সার্চ চাহিদার প্রমাণ নয়। বিস্তারিত গাইড খুলুন; বুকিংয়ের আগে সংশ্লিষ্ট বর্তমান অফিসিয়াল নিয়ম ও কোটেশন মিলিয়ে নিন।"
                     : "This is a topic and question map, not verified travel advice or measured search demand. Open the detailed guide, then confirm current official rules and supplier quotes before booking."}
@@ -989,7 +989,7 @@ export const TopicalAuthorityBlueprint: React.FC<TopicalAuthorityBlueprintProps>
 
               {/* AEO Direct Answer / Featured Snippet Target */}
               <div className="bg-amber-50/50 border-l-3 border-[#F6B73C] pl-3.5 py-2 space-y-1">
-                <div className="text-[11px] font-semibold text-slate-800">
+                <div className="text-xs font-semibold text-slate-800">
                   {isBn
                     ? "AEO ডিরেক্ট আনসার (Google AI Overview ও Featured Snippet):"
                     : "AEO Direct Answer (40-Word AI Overview & Snippet Target):"}
@@ -997,7 +997,7 @@ export const TopicalAuthorityBlueprint: React.FC<TopicalAuthorityBlueprintProps>
                 <p className="text-xs text-slate-700 leading-relaxed">
                   {isBn ? node.aeoDirectAnswerBn : node.aeoDirectAnswerEn}
                 </p>
-                <div className="text-[11px] font-mono text-slate-500 pt-0.5">
+                <div className="text-xs font-mono text-slate-500 pt-0.5">
                   EAV: {node.eavTriples}
                 </div>
               </div>

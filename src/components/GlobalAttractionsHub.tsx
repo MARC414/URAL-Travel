@@ -101,7 +101,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
   return (
     <div className="space-y-10 animate-fade-in">
       {/* 🏛️ HERO BANNER: GLOBAL ATTRACTIONS, SKIP-THE-LINE & PASSES ENGINE */}
-      <div className="relative bg-gradient-to-br from-brand-navy via-brand-navy to-[#1A365D] rounded-3xl p-6 sm:p-10 text-white shadow-xl border border-white/10 overflow-hidden">
+      <div className="relative bg-gradient-to-br from-brand-navy via-brand-navy to-[#1A365D] rounded-panel p-6 sm:p-10 text-white shadow-xl border border-white/10 overflow-hidden">
         <div className="absolute -right-12 -top-12 w-72 h-72 bg-[#F6B73C]/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -112,7 +112,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
                   : "OFFICIAL SKIP-THE-LINE & CITY PASSES HUB (TIQETS + KLOOK)"}
               </span>
             </div>
-            <div className="flex items-center gap-2 text-[11px] font-mono text-slate-300 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
+            <div className="flex items-center gap-2 text-xs font-mono text-slate-300 bg-white/5 px-3 py-1.5 rounded-card border border-white/10">
               <span>⚡ Instant Mobile QR Tickets</span>
               <span>•</span>
               <span>💳 USD / EUR / GBP & BDT Support</span>
@@ -136,7 +136,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
             <button
               onClick={() => setActiveRegion("west")}
-              className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex items-start justify-between gap-3 ${
+              className={`p-4 rounded-panel border text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer flex items-start justify-between gap-3 ${
                 activeRegion === "west"
                   ? "bg-[#F6B73C] text-brand-navy border-[#F6B73C] shadow-lg"
                   : "bg-white/5 text-white border-white/15 hover:bg-white/10"
@@ -144,7 +144,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
             >
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono uppercase tracking-wider font-extrabold px-2 py-0.5 rounded bg-black/15">
+                  <span className="text-xs font-mono uppercase tracking-wider font-extrabold px-2 py-0.5 rounded-chip bg-black/15">
                     {isBn ? "Tiqets ইঞ্জিন" : "Powered by Tiqets"}
                   </span>
                   <span className="text-xs font-bold">🇬🇧 🇫🇷 🇮🇹 🇺🇸 🇳🇱 🇵🇹</span>
@@ -167,7 +167,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
 
             <button
               onClick={() => setActiveRegion("east")}
-              className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex items-start justify-between gap-3 ${
+              className={`p-4 rounded-panel border text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer flex items-start justify-between gap-3 ${
                 activeRegion === "east"
                   ? "bg-[#F6B73C] text-brand-navy border-[#F6B73C] shadow-lg"
                   : "bg-white/5 text-white border-white/15 hover:bg-white/10"
@@ -175,7 +175,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
             >
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono uppercase tracking-wider font-extrabold px-2 py-0.5 rounded bg-black/15">
+                  <span className="text-xs font-mono uppercase tracking-wider font-extrabold px-2 py-0.5 rounded-chip bg-black/15">
                     {isBn ? "Klook ইঞ্জিন" : "Powered by Klook"}
                   </span>
                   <span className="text-xs font-bold">🇦🇪 🇹🇭 🇲🇾 🇸🇬 🇲🇻 🇳🇵</span>
@@ -205,7 +205,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
       {activeRegion === "west" && (
         <div className="space-y-8">
           {/* 1. 9-CITY SELECTOR BAR */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
+          <div className="bg-white border border-slate-200 rounded-panel p-4 sm:p-5 shadow-sm space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500">
                 {isBn
@@ -228,7 +228,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
                 <button
                   key={city.cityId}
                   onClick={() => setSelectedCityId(city.cityId)}
-                  className={`p-2.5 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center gap-1 ${
+                  className={`p-2.5 rounded-panel border text-center transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer flex flex-col items-center gap-1 ${
                     selectedCityId === city.cityId
                       ? "bg-brand-navy text-white border-brand-navy shadow-md"
                       : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
@@ -242,11 +242,11 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
           </div>
 
           {/* 2. TIQETS 3-WIDGET MODE SWITCHER (Triple-Stack Itinerary vs Popular Tours vs Availability Calendar) */}
-          <div className="flex flex-wrap items-center justify-between gap-4 bg-slate-100 p-2 rounded-2xl border border-slate-200">
+          <div className="flex flex-wrap items-center justify-between gap-4 bg-slate-100 p-2 rounded-panel border border-slate-200">
             <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={() => setWidgetTab("triple-stack")}
-                className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
+                className={`px-4 py-2.5 rounded-panel text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer flex items-center gap-2 ${
                   widgetTab === "triple-stack"
                     ? "bg-brand-navy text-white shadow"
                     : "text-slate-700 hover:bg-white"
@@ -262,7 +262,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
 
               <button
                 onClick={() => setWidgetTab("popular-tours")}
-                className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
+                className={`px-4 py-2.5 rounded-panel text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer flex items-center gap-2 ${
                   widgetTab === "popular-tours"
                     ? "bg-brand-navy text-white shadow"
                     : "text-slate-700 hover:bg-white"
@@ -278,7 +278,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
 
               <button
                 onClick={() => setWidgetTab("availability-calendar")}
-                className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
+                className={`px-4 py-2.5 rounded-panel text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer flex items-center gap-2 ${
                   widgetTab === "availability-calendar"
                     ? "bg-brand-navy text-white shadow"
                     : "text-slate-700 hover:bg-white"
@@ -294,7 +294,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
 
               <button
                 onClick={() => setWidgetTab("tiqets-embed")}
-                className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
+                className={`px-4 py-2.5 rounded-panel text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer flex items-center gap-2 ${
                   widgetTab === "tiqets-embed"
                     ? "bg-emerald-700 text-white shadow"
                     : "text-slate-700 hover:bg-white"
@@ -308,7 +308,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
               </button>
             </div>
 
-            <div className="px-3 py-1 text-[11px] font-mono text-slate-600 hidden xl:block">
+            <div className="px-3 py-1 text-xs font-mono text-slate-600 hidden xl:block">
               {isBn ? "টিকেট আইডি ভেরিফায়েড • তাৎক্ষণিক ই-টিকেট" : "Verified Tiqets Product IDs • Instant Smartphone Entry"}
             </div>
           </div>
@@ -317,12 +317,12 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
               WIDGET MODE 1: 1-DAY TRIPLE-STACK ITINERARY ENGINE
              =============================================================== */}
           {widgetTab === "triple-stack" && (
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="bg-white border border-slate-200 rounded-panel p-6 sm:p-8 shadow-sm space-y-6">
               <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-5">
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2">
                     <span className="text-2xl">{activeCityStack.flag}</span>
-                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">
+                    <span className="text-xs font-mono font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">
                       {isBn ? activeCityStack.VisaCategoryForBdBn : activeCityStack.VisaCategoryForBd}
                     </span>
                   </div>
@@ -334,8 +334,8 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
                   </p>
                 </div>
 
-                <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-right shrink-0">
-                  <span className="text-[10px] font-mono uppercase text-slate-400 block">
+                <div className="bg-slate-50 border border-slate-200 rounded-panel p-3.5 text-right shrink-0">
+                  <span className="text-xs font-mono text-slate-400 block">
                     {isBn ? "৩টি আকর্ষণের মোট বাজেট (আনুমানিক)" : "Full 3-Experience Day Stack"}
                   </span>
                   <div className="text-lg font-black text-brand-navy">
@@ -356,20 +356,20 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
                 ].map(({ slot, step }, idx) => (
                   <div
                     key={slot.productId}
-                    className="border border-slate-200 rounded-2xl p-5 bg-slate-50/60 hover:bg-white hover:shadow-md transition-all flex flex-col justify-between space-y-4"
+                    className="border border-slate-200 rounded-panel p-5 bg-slate-50/60 hover:bg-white hover:shadow-md transition-[color,background-color,border-color,box-shadow,transform,opacity] flex flex-col justify-between space-y-4"
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-brand-navy bg-[#F6B73C]/25 px-2.5 py-1 rounded-md">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-brand-navy bg-[#F6B73C]/25 px-2.5 py-1 rounded-control">
                           <Clock size={12} /> {slot.time}
                         </span>
-                        <span className="text-[10px] font-mono text-slate-400">
+                        <span className="text-xs font-mono text-slate-400">
                           Tiqets ID #{slot.productId}
                         </span>
                       </div>
 
                       <div>
-                        <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-700 font-bold block">
+                        <span className="text-xs font-mono text-emerald-700 font-bold block">
                           Step {step} • {slot.label}
                         </span>
                         <h3 className="ural-card-title font-serif text-base font-bold text-slate-900 mt-0.5">
@@ -384,12 +384,12 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
 
                     <div className="pt-3 border-t border-slate-200/80 flex items-center justify-between">
                       <div>
-                        <span className="text-[10px] font-mono text-slate-400 block">
+                        <span className="text-xs font-mono text-slate-400 block">
                           {isBn ? "জনপ্রতি টিকেট" : "From / Adult"}
                         </span>
                         <span className="text-sm font-black text-slate-900">
                           ${slot.priceUsd}{" "}
-                          <span className="text-[11px] font-normal text-slate-500">
+                          <span className="text-xs font-normal text-slate-500">
                             (~৳{(slot.priceUsd * 122).toLocaleString()})
                           </span>
                         </span>
@@ -399,7 +399,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
                         href={TIQETS_PARTNER_LINK}
                         target="_blank"
                         rel="noopener noreferrer sponsored"
-                        className="bg-brand-navy hover:bg-[#1e3a5f] text-white text-xs font-bold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors"
+                        className="bg-brand-navy hover:bg-[#1e3a5f] text-white text-xs font-bold px-3.5 py-2 rounded-panel inline-flex items-center gap-1.5 transition-colors"
                       >
                         <span>{isBn ? "স্লট বুক করুন" : "Book Slot"}</span>
                         <ExternalLink size={11} />
@@ -410,17 +410,17 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
               </div>
 
               {/* Airport Express Rail / City Pass Add-On Bar */}
-              <div className="bg-gradient-to-r from-brand-navy to-[#1e3a5f] text-white p-5 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="bg-gradient-to-r from-brand-navy to-[#1e3a5f] text-white p-5 rounded-panel flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-start gap-3.5">
-                  <div className="p-2.5 rounded-xl bg-[#F6B73C] text-brand-navy shrink-0 mt-0.5">
+                  <div className="p-2.5 rounded-panel bg-[#F6B73C] text-brand-navy shrink-0 mt-0.5">
                     <Train size={20} />
                   </div>
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-mono uppercase tracking-widest text-[#F6B73C] font-bold">
+                      <span className="text-xs font-mono text-[#F6B73C] font-bold">
                         {isBn ? "🚄 এয়ারপোর্ট এক্সপ্রেস ও সিটি পাস অ্যাড-অন" : "🚄 ESSENTIAL AIRPORT RAIL & CITY PASS ADD-ON"}
                       </span>
-                      <span className="text-[10px] font-mono text-slate-300">
+                      <span className="text-xs font-mono text-slate-300">
                         ID #{activeCityStack.airportTransit.productId}
                       </span>
                     </div>
@@ -436,7 +436,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
                   href={TIQETS_PARTNER_LINK}
                   target="_blank"
                   rel="noopener noreferrer sponsored"
-                  className="bg-[#F6B73C] hover:bg-[#ffc654] text-brand-navy font-bold text-xs px-4 py-2.5 rounded-xl inline-flex items-center gap-1.5 shrink-0 shadow transition-colors"
+                  className="bg-[#F6B73C] hover:bg-[#ffc654] text-brand-navy font-bold text-xs px-4 py-2.5 rounded-panel inline-flex items-center gap-1.5 shrink-0 shadow transition-colors"
                 >
                   <span>{isBn ? "ট্রেন/পাস টিকেট নিন" : "Reserve Pass on Tiqets"}</span>
                   <ExternalLink size={12} />
@@ -476,7 +476,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
                     <button
                       key={f.id}
                       onClick={() => setCategoryFilter(f.id as any)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                      className={`px-3 py-1.5 rounded-card text-xs font-bold transition-colors cursor-pointer ${
                         categoryFilter === f.id
                           ? "bg-brand-navy text-white"
                           : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
@@ -488,7 +488,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
                   {selectedCityId !== "all" && (
                     <button
                       onClick={() => setSelectedCityId("all")}
-                      className="px-3 py-1.5 rounded-lg text-xs font-mono font-bold text-brand-navy bg-[#F6B73C]/25 hover:bg-[#F6B73C]/40 cursor-pointer"
+                      className="px-3 py-1.5 rounded-card text-xs font-mono font-bold text-brand-navy bg-[#F6B73C]/25 hover:bg-[#F6B73C]/40 cursor-pointer"
                     >
                       {isBn ? "সব ৯টি শহর দেখুন" : "Show All 9 Cities"}
                     </button>
@@ -500,14 +500,14 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
                 {displayAttractions.map((item) => (
                   <div
                     key={item.productId}
-                    className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4"
+                    className="bg-white border border-slate-200 rounded-panel p-5 shadow-sm hover:shadow-md transition-[color,background-color,border-color,box-shadow,transform,opacity] flex flex-col justify-between space-y-4"
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-md bg-amber-50 text-amber-900 border border-amber-200">
+                        <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-control bg-amber-50 text-amber-900 border border-amber-200">
                           {isBn ? item.badgeBn : item.badge}
                         </span>
-                        <span className="text-[10px] font-mono text-slate-400">
+                        <span className="text-xs font-mono text-slate-400">
                           {item.cityName} • #{item.productId}
                         </span>
                       </div>
@@ -523,17 +523,17 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
                       {/* Feature tags */}
                       <div className="flex flex-wrap items-center gap-1.5 pt-1">
                         {item.skipTheLine && (
-                          <span className="text-[10px] font-mono bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded">
+                          <span className="text-xs font-mono bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-chip">
                             ✓ Skip-the-Line
                           </span>
                         )}
                         {item.rooftopAccess && (
-                          <span className="text-[10px] font-mono bg-sky-50 text-sky-700 border border-sky-200 px-2 py-0.5 rounded">
+                          <span className="text-xs font-mono bg-sky-50 text-sky-700 border border-sky-200 px-2 py-0.5 rounded-chip">
                             ✓ Rooftop / Skydeck
                           </span>
                         )}
                         {item.audioGuide && (
-                          <span className="text-[10px] font-mono bg-purple-50 text-purple-700 border border-purple-200 px-2 py-0.5 rounded">
+                          <span className="text-xs font-mono bg-purple-50 text-purple-700 border border-purple-200 px-2 py-0.5 rounded-chip">
                             🎧 Audio Guide
                           </span>
                         )}
@@ -543,7 +543,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
                     <div className="pt-4 border-t border-slate-100 space-y-3">
                       <div className="flex items-center justify-between">
                         <div>
-                          <span className="text-[10px] font-mono text-slate-400 block">
+                          <span className="text-xs font-mono text-slate-400 block">
                             {isBn ? item.audienceMatchBn : item.audienceMatch}
                           </span>
                           <div className="text-base font-black text-brand-navy">
@@ -559,7 +559,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
                             setActiveCalendarProduct(item);
                             setWidgetTab("availability-calendar");
                           }}
-                          className="text-[11px] font-mono font-bold text-slate-600 hover:text-brand-navy underline cursor-pointer"
+                          className="text-xs font-mono font-bold text-slate-600 hover:text-brand-navy underline cursor-pointer"
                         >
                           {isBn ? "তারিখ চেক" : "Check Date"}
                         </button>
@@ -569,7 +569,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
                         href={TIQETS_PARTNER_LINK}
                         target="_blank"
                         rel="noopener noreferrer sponsored"
-                        className="w-full bg-brand-navy hover:bg-[#1e3a5f] text-white font-bold text-xs py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-xs"
+                        className="w-full bg-brand-navy hover:bg-[#1e3a5f] text-white font-bold text-xs py-2.5 px-4 rounded-panel flex items-center justify-center gap-2 transition-colors shadow-xs"
                       >
                         <span>
                           {isBn
@@ -589,10 +589,10 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
               WIDGET MODE 3: AVAILABILITY CALENDAR & FAMILY COST CALCULATOR
              =============================================================== */}
           {widgetTab === "availability-calendar" && (
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="bg-white border border-slate-200 rounded-panel p-6 sm:p-8 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8">
               <div className="lg:col-span-7 space-y-5">
                 <div className="space-y-1">
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-emerald-700">
+                  <span className="text-xs font-mono font-bold text-emerald-700">
                     {isBn ? "📅 Tiqets অ্যাভেইলেবিলিটি ও স্লট ক্যালেন্ডার" : "📅 TIQETS LIVE AVAILABILITY & BDT SLOT PLANNER"}
                   </span>
                   <h2 className="ural-section-title font-serif text-xl sm:text-2xl font-black text-slate-900">
@@ -614,7 +614,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
                         const found = TIQETS_TOP_ATTRACTIONS.find((a) => a.productId === e.target.value);
                         if (found) setActiveCalendarProduct(found);
                       }}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold text-slate-800"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-panel px-4 py-3 text-xs sm:text-sm font-semibold text-slate-800"
                     >
                       {TIQETS_TOP_ATTRACTIONS.map((attr) => (
                         <option key={attr.productId} value={attr.productId}>
@@ -634,7 +634,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
                         type="date"
                         value={selectedDate}
                         onChange={(e) => setSelectedDate(e.target.value)}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-mono text-slate-800"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-panel px-4 py-2.5 text-sm font-mono text-slate-800"
                       />
                     </div>
 
@@ -648,7 +648,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
                             key={num}
                             type="button"
                             onClick={() => setPartySize(num)}
-                            className={`flex-1 py-2.5 rounded-xl font-mono text-xs font-bold border cursor-pointer ${
+                            className={`flex-1 py-2.5 rounded-panel font-mono text-xs font-bold border cursor-pointer ${
                               partySize === num
                                 ? "bg-brand-navy text-white border-brand-navy"
                                 : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
@@ -663,8 +663,8 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
                 </div>
 
                 {/* Recommended Morning Time Slots */}
-                <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
-                  <span className="text-[11px] font-mono font-bold text-slate-600 block">
+                <div className="bg-slate-50 border border-slate-200 rounded-panel p-4 space-y-2">
+                  <span className="text-xs font-mono font-bold text-slate-600 block">
                     {isBn
                       ? `⚡ ${selectedDate} তারিখের প্রস্তাবিত ফাস্ট-ট্র্যাক টাইম স্লট:`
                       : `⚡ Recommended Fast-Track Entry Windows for ${selectedDate}:`}
@@ -674,7 +674,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
                       (slot) => (
                         <span
                           key={slot}
-                          className="text-xs font-mono bg-white border border-emerald-300 text-emerald-900 px-3 py-1.5 rounded-lg font-semibold"
+                          className="text-xs font-mono bg-white border border-emerald-300 text-emerald-900 px-3 py-1.5 rounded-card font-semibold"
                         >
                           ● {slot}
                         </span>
@@ -685,9 +685,9 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
               </div>
 
               {/* Right Summary & Conversion Box */}
-              <div className="lg:col-span-5 bg-brand-navy text-white rounded-2xl p-6 flex flex-col justify-between space-y-5">
+              <div className="lg:col-span-5 bg-brand-navy text-white rounded-panel p-6 flex flex-col justify-between space-y-5">
                 <div className="space-y-3">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#F6B73C] font-bold block">
+                  <span className="text-xs font-mono text-[#F6B73C] font-bold block">
                     TIQETS INSTANT E-TICKET SUMMARY
                   </span>
                   <h3 className="ural-card-title font-serif text-lg font-bold leading-snug">
@@ -720,7 +720,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
                     href={TIQETS_PARTNER_LINK}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
-                    className="w-full bg-[#F6B73C] hover:bg-[#ffc654] text-brand-navy font-extrabold text-xs py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-lg transition-colors"
+                    className="w-full bg-[#F6B73C] hover:bg-[#ffc654] text-brand-navy font-extrabold text-xs py-3 px-4 rounded-panel flex items-center justify-center gap-2 shadow-lg transition-colors"
                   >
                     <span>
                       {isBn
@@ -736,7 +736,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full bg-white/10 hover:bg-white/15 text-white font-bold text-xs py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 border border-white/15 transition-colors"
+                    className="w-full bg-white/10 hover:bg-white/15 text-white font-bold text-xs py-2.5 px-4 rounded-panel flex items-center justify-center gap-2 border border-white/15 transition-colors"
                   >
                     <span>
                       {isBn
@@ -781,10 +781,10 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
          ===================================================================== */}
       {activeRegion === "east" && (
         <div className="space-y-6">
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+          <div className="bg-white border border-slate-200 rounded-panel p-6 sm:p-8 shadow-sm space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
-                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-amber-600 block">
+                <span className="text-xs font-mono font-bold text-amber-600 block">
                   {isBn ? "🎢 এশিয়া ও মধ্যপ্রাচ্য অ্যাক্টিভিটি ইঞ্জিন" : "🎢 ASIA & MIDDLE EAST EXPERIENCES ENGINE"}
                 </span>
                 <h2 className="ural-section-title font-serif text-xl sm:text-2xl font-black text-slate-900">
@@ -798,7 +798,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
                 href={AFFILIATE_LINKS.klook}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                className="bg-[#F6B73C] hover:bg-[#ffc654] text-brand-navy font-bold text-xs px-4 py-2.5 rounded-xl inline-flex items-center gap-1.5"
+                className="bg-[#F6B73C] hover:bg-[#ffc654] text-brand-navy font-bold text-xs px-4 py-2.5 rounded-panel inline-flex items-center gap-1.5"
               >
                 <span>{isBn ? "Klook-এর কার্যক্রম দেখুন" : "Browse Activities on Klook"}</span>
                 <ExternalLink size={12} />
@@ -830,7 +830,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
                   destId: "dubai-guide"
                 }
               ].map((hub) => (
-                <div key={hub.city} className="bg-slate-50 border border-slate-200 p-4 rounded-xl flex flex-col justify-between space-y-3">
+                <div key={hub.city} className="bg-slate-50 border border-slate-200 p-4 rounded-panel flex flex-col justify-between space-y-3">
                   <div>
                     <h3 className="ural-card-title font-serif font-bold text-sm text-slate-900">{hub.city}</h3>
                     <p className="text-xs text-slate-600 mt-1 leading-relaxed">{hub.items}</p>
@@ -850,9 +850,9 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
       )}
 
       {/* CROSS-LINK: ALSO EXPLORE CITY PASSES & BUNDLES ON EXPERIENCES HUB */}
-      <div className="bg-brand-navy/5 border border-brand-navy/15 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="bg-brand-navy/5 border border-brand-navy/15 rounded-panel p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="space-y-1.5">
-          <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-brand-navy block">
+          <span className="text-xs font-mono font-bold text-brand-navy block">
             {isBn ? "অন্যান্য অন্বেষণ করুন" : "Also Explore"}
           </span>
           <h3 className="font-serif font-bold text-slate-900 text-sm sm:text-base">
@@ -874,7 +874,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
               e.preventDefault();
               onNavigate("/experiences/europe");
             }}
-            className="bg-white border border-slate-200 text-brand-navy font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+            className="bg-white border border-slate-200 text-brand-navy font-bold text-xs sm:text-sm px-4 py-2.5 rounded-panel transition-colors inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
           >
             <span>{isBn ? "ইউরোপ পাস →" : "Europe Passes →"}</span>
             <ArrowRight size={12} />
@@ -886,7 +886,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
               e.preventDefault();
               onNavigate("/experiences/asia");
             }}
-            className="bg-white border border-slate-200 text-brand-navy font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+            className="bg-white border border-slate-200 text-brand-navy font-bold text-xs sm:text-sm px-4 py-2.5 rounded-panel transition-colors inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
           >
             <span>{isBn ? "এশিয়া পাস →" : "Asia Passes →"}</span>
             <ArrowRight size={12} />
@@ -895,9 +895,9 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
       </div>
 
       {/* 💳 BANGLADESHI DUAL-CURRENCY CARD & VISA HOLDER ADVISORY */}
-      <div className="bg-brand-navy/5 border border-brand-navy/15 rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div className="bg-brand-navy/5 border border-brand-navy/15 rounded-panel p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="space-y-1.5 max-w-2xl">
-          <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-brand-navy block">
+          <span className="text-xs font-mono font-bold text-brand-navy block">
             {isBn ? "🇧🇩 বাংলাদেশি পাসপোর্ট ও পেমেন্ট গাইড" : "🇧🇩 BANGLADESHI TRAVELER PAYMENT & VISA BRIDGE"}
           </span>
           <h2 className="ural-section-title font-serif text-lg font-bold text-slate-900">
@@ -915,7 +915,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
         <div className="flex flex-wrap items-center gap-3 shrink-0">
           <button
             onClick={() => onNavigate("/blog/dual-currency-card-endorsement-bangladesh")}
-            className="bg-white border border-slate-300 hover:bg-slate-50 text-brand-navy font-bold text-xs px-4 py-2.5 rounded-xl cursor-pointer transition-colors"
+            className="bg-white border border-slate-300 hover:bg-slate-50 text-brand-navy font-bold text-xs px-4 py-2.5 rounded-panel cursor-pointer transition-colors"
           >
             {isBn ? "ডুয়াল-কারেন্সি কার্ড গাইড" : "Read Card Endorsement Guide"}
           </button>
@@ -923,7 +923,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
             href={TIQETS_PARTNER_LINK}
             target="_blank"
             rel="noopener noreferrer sponsored"
-            className="bg-brand-navy hover:bg-[#1e3a5f] text-white font-bold text-xs px-4 py-2.5 rounded-xl inline-flex items-center gap-1.5 transition-colors"
+            className="bg-brand-navy hover:bg-[#1e3a5f] text-white font-bold text-xs px-4 py-2.5 rounded-panel inline-flex items-center gap-1.5 transition-colors"
           >
             <span>{isBn ? "Tiqets অফিসিয়াল পোর্টাল" : "Open Tiqets Portal"}</span>
             <ExternalLink size={12} />

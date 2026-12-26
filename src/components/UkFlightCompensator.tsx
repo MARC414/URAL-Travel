@@ -46,7 +46,7 @@ export function UkFlightCompensator() {
 
   return (
     <section className="space-y-6 animate-fade-in">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs space-y-5">
+      <div className="rounded-panel border border-slate-200 bg-white p-5 sm:p-7 shadow-xs space-y-5">
         <div className="flex items-start gap-2.5">
           <ShieldCheck className="mt-0.5 shrink-0 text-brand-navy" size={22} />
           <div>
@@ -79,7 +79,7 @@ export function UkFlightCompensator() {
                     type="button"
                     aria-pressed={scope === id}
                     onClick={() => setScope(id)}
-                    className={`min-h-11 py-2.5 px-3 rounded-xl border text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
+                    className={`min-h-11 py-2.5 px-3 rounded-panel border text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
                       scope === id ? "bg-brand-navy text-white border-brand-navy" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
                     }`}
                   >
@@ -104,7 +104,7 @@ export function UkFlightCompensator() {
                     type="button"
                     aria-pressed={disruption === id}
                     onClick={() => setDisruption(id)}
-                    className={`min-h-11 py-2.5 rounded-xl border text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
+                    className={`min-h-11 py-2.5 rounded-panel border text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
                       disruption === id ? "bg-brand-navy text-white border-brand-navy" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
                     }`}
                   >
@@ -130,7 +130,7 @@ export function UkFlightCompensator() {
                       type="button"
                       aria-pressed={delayBand === id}
                       onClick={() => setDelayBand(id)}
-                      className={`min-h-11 py-2.5 rounded-xl border text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
+                      className={`min-h-11 py-2.5 rounded-panel border text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
                         delayBand === id ? "bg-brand-navy text-white border-brand-navy" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
                       }`}
                     >
@@ -157,7 +157,7 @@ export function UkFlightCompensator() {
                     type="button"
                     aria-pressed={distance === id}
                     onClick={() => setDistance(id)}
-                    className={`min-h-11 py-2.5 rounded-xl border text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
+                    className={`min-h-11 py-2.5 rounded-panel border text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
                       distance === id ? "bg-brand-navy text-white border-brand-navy" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
                     }`}
                   >
@@ -170,7 +170,7 @@ export function UkFlightCompensator() {
 
           {/* Result */}
           <div
-            className={`rounded-2xl p-6 space-y-4 border ${
+            className={`rounded-panel p-6 space-y-4 border ${
               mayBeEligible ? "bg-brand-navy text-white border-slate-800" : "bg-slate-50 border-slate-200"
             }`}
             role="status"
@@ -211,16 +211,16 @@ export function UkFlightCompensator() {
             <button
               type="button"
               onClick={reportResult}
-              className="w-full min-h-11 rounded-xl bg-brand-gold hover:bg-brand-gold-dark text-brand-navy font-bold text-xs py-3 px-4 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
+              className="w-full min-h-11 rounded-panel bg-brand-gold hover:bg-brand-gold-dark text-brand-navy font-bold text-xs py-3 px-4 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
             >
               Check whether I can claim this
             </button>
           </div>
         </div>
 
-        <div className="flex items-start gap-2 rounded-xl bg-amber-50 border border-amber-200 p-3">
+        <div className="flex items-start gap-2 rounded-panel bg-amber-50 border border-amber-200 p-3">
           <Info size={16} className="mt-0.5 shrink-0 text-amber-600" />
-          <p className="text-[11px] leading-relaxed text-amber-800">
+          <p className="text-xs leading-relaxed text-amber-800">
             Fixed tiers (≈ €250 / €400 / €600 by distance) are the regulation's reference amounts and do <strong>not</strong> apply when the
             disruption was caused by extraordinary circumstances, or where you were informed far enough ahead. Eligibility depends on the
             operating carrier and your full itinerary. This is not legal advice.
@@ -234,24 +234,24 @@ export function UkFlightCompensator() {
           href="https://www.gov.uk/guidance/air-passenger-rights-regulation-ec-2612004"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-col gap-1 rounded-xl border border-slate-200 bg-white p-4 hover:border-brand-navy transition-colors"
+          className="flex flex-col gap-1 rounded-panel border border-slate-200 bg-white p-4 hover:border-brand-navy transition-colors"
         >
           <span className="text-xs font-bold text-brand-navy flex items-center gap-1">
             Official UK guidance <ExternalLink size={12} aria-hidden="true" />
           </span>
-          <span className="text-[11px] text-slate-500 leading-relaxed">GOV.UK — air passenger rights under Regulation 261/2004.</span>
+          <span className="text-xs text-slate-500 leading-relaxed">GOV.UK — air passenger rights under Regulation 261/2004.</span>
         </a>
         <a
           href={airHelpHref}
           target="_blank"
           rel="noopener noreferrer sponsored"
           data-affiliate-placement="uk261_compensator_airhelp"
-          className="flex flex-col gap-1 rounded-xl border border-brand-gold/50 bg-white p-4 hover:border-brand-gold transition-colors"
+          className="flex flex-col gap-1 rounded-panel border border-brand-gold/50 bg-white p-4 hover:border-brand-gold transition-colors"
         >
           <span className="text-xs font-bold text-brand-navy flex items-center gap-1">
             Optional: check with a claims service <ExternalLink size={12} aria-hidden="true" />
           </span>
-          <span className="text-[11px] text-slate-500 leading-relaxed">
+          <span className="text-xs text-slate-500 leading-relaxed">
             AirHelp can review your case. URAL may earn a commission; it is a private service, not a government portal.
           </span>
         </a>
@@ -259,12 +259,12 @@ export function UkFlightCompensator() {
           href="https://www.caa.co.uk/our-work/our-consumer-work/passenger-rights/"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-col gap-1 rounded-xl border border-slate-200 bg-white p-4 hover:border-brand-navy transition-colors"
+          className="flex flex-col gap-1 rounded-panel border border-slate-200 bg-white p-4 hover:border-brand-navy transition-colors"
         >
           <span className="text-xs font-bold text-brand-navy flex items-center gap-1">
             CAA passenger rights <ExternalLink size={12} aria-hidden="true" />
           </span>
-          <span className="text-[11px] text-slate-500 leading-relaxed">UK Civil Aviation Authority guidance and complaints path.</span>
+          <span className="text-xs text-slate-500 leading-relaxed">UK Civil Aviation Authority guidance and complaints path.</span>
         </a>
       </div>
     </section>

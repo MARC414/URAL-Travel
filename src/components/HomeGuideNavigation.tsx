@@ -28,7 +28,7 @@ export function HomeGuideNavigation({ lang }: { lang: Language }) {
               <a
                 href={navigationHref(path, lang)}
                 hrefLang={englishOnly ? "en" : undefined}
-                className="flex h-full min-h-14 items-center gap-3 rounded-xl border border-white/20 bg-white/[0.06] px-4 py-2.5 text-sm font-semibold text-white hover:border-brand-gold/60 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold sm:text-base"
+                className="flex h-full min-h-14 items-center gap-3 rounded-panel border border-white/20 bg-white/[0.06] px-4 py-2.5 text-sm font-semibold text-white hover:border-brand-gold/60 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold sm:text-base"
               >
                 <Icon size={19} className="shrink-0 text-brand-gold-bright" aria-hidden="true" />
                 <span className="min-w-0 flex-1">
@@ -47,7 +47,7 @@ export function HomeGuideNavigation({ lang }: { lang: Language }) {
               target="_blank"
               rel="noopener noreferrer sponsored"
               data-affiliate-placement={VISA_ASSISTANCE_PLACEMENT}
-              className="flex h-full min-h-14 items-center gap-3 rounded-xl border border-white/20 bg-white/[0.06] px-4 py-2.5 text-sm font-semibold text-white hover:border-brand-gold/60 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold sm:text-base"
+              className="flex h-full min-h-14 items-center gap-3 rounded-panel border border-white/20 bg-white/[0.06] px-4 py-2.5 text-sm font-semibold text-white hover:border-brand-gold/60 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold sm:text-base"
             >
               <ShieldCheck size={19} className="shrink-0 text-brand-gold-bright" aria-hidden="true" />
               <span className="min-w-0 flex-1">

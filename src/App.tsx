@@ -268,13 +268,13 @@ export function TravelpayoutsWidgetSkeleton({
         onMouseDown={onInteract}
         onTouchStart={onInteract}
         onFocus={onInteract}
-        className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden my-4 text-slate-900 select-none"
+        className="bg-white rounded-panel shadow-sm border border-slate-200 overflow-hidden my-4 text-slate-900 select-none"
       >
         {/* Brand Navy Header Bar Skeleton */}
         <div className="bg-brand-navy p-3.5 sm:px-5 text-white flex flex-wrap items-center justify-between gap-2">
           <div className="flex gap-2">
-            <div className="h-9 w-32 rounded-lg bg-slate-800/90 animate-pulse" />
-            <div className="h-9 w-32 rounded-lg bg-[#F6B73C]/85 animate-pulse" />
+            <div className="h-9 w-32 rounded-card bg-slate-800/90 animate-pulse" />
+            <div className="h-9 w-32 rounded-card bg-[#F6B73C]/85 animate-pulse" />
           </div>
           <div className="flex items-center gap-2 text-xs text-slate-300 font-mono">
             <span className="w-2 h-2 rounded-full bg-[#F6B73C]" />
@@ -291,45 +291,45 @@ export function TravelpayoutsWidgetSkeleton({
           <div className="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
             {[1, 2, 3].map((col) => (
               <div key={col} className="space-y-1.5">
-                <div className="h-3.5 w-28 rounded bg-slate-200 animate-pulse" />
-                <div className="h-[42px] w-full rounded-lg bg-white border border-slate-200 px-3 flex items-center">
-                  <div className="h-3.5 w-3/4 rounded bg-slate-200 animate-pulse" />
+                <div className="h-3.5 w-28 rounded-chip bg-slate-200 animate-pulse" />
+                <div className="h-[42px] w-full rounded-card bg-white border border-slate-200 px-3 flex items-center">
+                  <div className="h-3.5 w-3/4 rounded-chip bg-slate-200 animate-pulse" />
                 </div>
               </div>
             ))}
-            <div className="h-[42px] w-full rounded-lg bg-[#F6B73C]/75 animate-pulse" />
+            <div className="h-[42px] w-full rounded-card bg-[#F6B73C]/75 animate-pulse" />
           </div>
         </div>
 
         {/* Generic hotel partner-search skeleton; no live rates are shown here. */}
         <div className="p-4 sm:p-6 bg-white space-y-4">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <div className="h-4 w-56 rounded bg-slate-200 animate-pulse" />
-            <div className="h-3.5 w-32 rounded bg-slate-100 animate-pulse" />
+            <div className="h-4 w-56 rounded-chip bg-slate-200 animate-pulse" />
+            <div className="h-3.5 w-32 rounded-chip bg-slate-100 animate-pulse" />
           </div>
           <div className="space-y-3">
             {[1, 2, 3].map((row) => (
               <div
                 key={row}
-                className="border border-slate-200 p-4 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4"
+                className="border border-slate-200 p-4 rounded-panel flex flex-col md:flex-row md:items-center justify-between gap-4"
               >
                 <div className="flex items-start gap-3 flex-1">
-                  <div className="w-10 h-10 rounded-xl bg-slate-200 animate-pulse shrink-0" />
+                  <div className="w-10 h-10 rounded-panel bg-slate-200 animate-pulse shrink-0" />
                   <div className="space-y-2 flex-1">
-                    <div className="h-4 w-48 max-w-full rounded bg-slate-200 animate-pulse" />
-                    <div className="h-3 w-36 max-w-full rounded bg-slate-100 animate-pulse" />
+                    <div className="h-4 w-48 max-w-full rounded-chip bg-slate-200 animate-pulse" />
+                    <div className="h-3 w-36 max-w-full rounded-chip bg-slate-100 animate-pulse" />
                     <div className="flex gap-2 pt-0.5">
-                      <div className="h-3 w-20 rounded bg-slate-100 animate-pulse" />
-                      <div className="h-3 w-24 rounded bg-slate-100 animate-pulse" />
+                      <div className="h-3 w-20 rounded-chip bg-slate-100 animate-pulse" />
+                      <div className="h-3 w-24 rounded-chip bg-slate-100 animate-pulse" />
                     </div>
                   </div>
                 </div>
                 <div className="flex items-center justify-between md:flex-col md:items-end gap-2 border-t md:border-t-0 border-slate-100 pt-3 md:pt-0">
                   <div className="space-y-1">
-                    <div className="h-5 w-28 rounded bg-slate-200 animate-pulse" />
-                    <div className="h-3 w-20 rounded bg-slate-100 animate-pulse" />
+                    <div className="h-5 w-28 rounded-chip bg-slate-200 animate-pulse" />
+                    <div className="h-3 w-20 rounded-chip bg-slate-100 animate-pulse" />
                   </div>
-                  <div className="h-8 w-32 rounded-lg bg-brand-navy/80 animate-pulse" />
+                  <div className="h-8 w-32 rounded-card bg-brand-navy/80 animate-pulse" />
                 </div>
               </div>
             ))}
@@ -356,10 +356,10 @@ export function TravelpayoutsWidgetSkeleton({
       onMouseDown={onInteract}
       onTouchStart={onInteract}
       onFocus={onInteract}
-      className="w-full overflow-hidden rounded-xl bg-white shadow-sm border border-slate-200/90 text-slate-900 select-none"
+      className="w-full overflow-hidden rounded-panel bg-white shadow-sm border border-slate-200/90 text-slate-900 select-none"
     >
       {/* 1. Status bar — the popular-route chips row was removed from the widget. */}
-      <div className="bg-slate-50 border-b border-slate-200/80 px-3 sm:px-5 py-2.5 flex items-center justify-end gap-2 text-[11px] font-mono text-slate-600">
+      <div className="bg-slate-50 border-b border-slate-200/80 px-3 sm:px-5 py-2.5 flex items-center justify-end gap-2 text-xs font-mono text-slate-600">
         <span className="w-2 h-2 rounded-full bg-[#07C369]" />
         <span>
           {isBn
@@ -372,72 +372,72 @@ export function TravelpayoutsWidgetSkeleton({
       <div className="p-4 sm:p-5 bg-white border-b border-slate-200 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <div className="h-8 w-40 rounded-lg bg-slate-100 animate-pulse" />
-            <div className="h-8 w-44 rounded-lg bg-slate-100 animate-pulse" />
+            <div className="h-8 w-40 rounded-card bg-slate-100 animate-pulse" />
+            <div className="h-8 w-44 rounded-card bg-slate-100 animate-pulse" />
           </div>
-          <div className="h-8 w-44 rounded-lg bg-slate-100 animate-pulse" />
+          <div className="h-8 w-44 rounded-card bg-slate-100 animate-pulse" />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
           <div className="md:col-span-3 space-y-1">
-            <div className="h-3.5 w-36 rounded bg-slate-200 animate-pulse" />
-            <div className="h-[58px] rounded-xl bg-slate-50 border border-slate-200 p-3 flex items-center justify-between">
+            <div className="h-3.5 w-36 rounded-chip bg-slate-200 animate-pulse" />
+            <div className="h-[58px] rounded-panel bg-slate-50 border border-slate-200 p-3 flex items-center justify-between">
               <div className="space-y-1.5 flex-1">
-                <div className="h-4 w-28 rounded bg-slate-200 animate-pulse" />
-                <div className="h-3 w-40 rounded bg-slate-100 animate-pulse" />
+                <div className="h-4 w-28 rounded-chip bg-slate-200 animate-pulse" />
+                <div className="h-3 w-40 rounded-chip bg-slate-100 animate-pulse" />
               </div>
-              <div className="h-5 w-10 rounded bg-slate-200 animate-pulse" />
+              <div className="h-5 w-10 rounded-chip bg-slate-200 animate-pulse" />
             </div>
           </div>
 
           <div className="md:col-span-3 space-y-1">
-            <div className="h-3.5 w-40 rounded bg-slate-200 animate-pulse" />
-            <div className="h-[58px] rounded-xl bg-slate-50 border border-slate-200 p-3 flex items-center justify-between">
+            <div className="h-3.5 w-40 rounded-chip bg-slate-200 animate-pulse" />
+            <div className="h-[58px] rounded-panel bg-slate-50 border border-slate-200 p-3 flex items-center justify-between">
               <div className="space-y-1.5 flex-1">
-                <div className="h-4 w-32 rounded bg-slate-200 animate-pulse" />
-                <div className="h-3 w-36 rounded bg-slate-100 animate-pulse" />
+                <div className="h-4 w-32 rounded-chip bg-slate-200 animate-pulse" />
+                <div className="h-3 w-36 rounded-chip bg-slate-100 animate-pulse" />
               </div>
-              <div className="h-5 w-10 rounded bg-[#F6B73C]/30 animate-pulse" />
+              <div className="h-5 w-10 rounded-chip bg-[#F6B73C]/30 animate-pulse" />
             </div>
           </div>
 
           <div className="md:col-span-4 grid grid-cols-2 gap-2">
             {[1, 2].map((dateCol) => (
               <div key={dateCol} className="space-y-1">
-                <div className="h-3.5 w-24 rounded bg-slate-200 animate-pulse" />
-                <div className="h-[58px] rounded-xl bg-slate-50 border border-slate-200 p-3 flex flex-col justify-center gap-1.5">
-                  <div className="h-4 w-24 rounded bg-slate-200 animate-pulse" />
-                  <div className="h-3 w-20 rounded bg-slate-100 animate-pulse" />
+                <div className="h-3.5 w-24 rounded-chip bg-slate-200 animate-pulse" />
+                <div className="h-[58px] rounded-panel bg-slate-50 border border-slate-200 p-3 flex flex-col justify-center gap-1.5">
+                  <div className="h-4 w-24 rounded-chip bg-slate-200 animate-pulse" />
+                  <div className="h-3 w-20 rounded-chip bg-slate-100 animate-pulse" />
                 </div>
               </div>
             ))}
           </div>
 
           <div className="md:col-span-2 flex flex-col justify-end">
-            <div className="h-[58px] w-full rounded-xl bg-[#07C369]/80 animate-pulse" />
+            <div className="h-[58px] w-full rounded-panel bg-[#07C369]/80 animate-pulse" />
           </div>
         </div>
       </div>
 
       {/* 3. Results & Route Summary Skeleton */}
       <div className="p-4 sm:p-6 bg-slate-50/70 space-y-4">
-        <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-3">
+        <div className="bg-white border border-slate-200 rounded-panel p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
             <div className="space-y-1.5">
-              <div className="h-3.5 w-52 rounded bg-slate-200 animate-pulse" />
-              <div className="h-5 w-64 rounded bg-slate-200 animate-pulse" />
+              <div className="h-3.5 w-52 rounded-chip bg-slate-200 animate-pulse" />
+              <div className="h-5 w-64 rounded-chip bg-slate-200 animate-pulse" />
             </div>
-            <div className="h-8 w-44 rounded-lg bg-[#F6B73C]/25 animate-pulse" />
+            <div className="h-8 w-44 rounded-card bg-[#F6B73C]/25 animate-pulse" />
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {[1, 2, 3].map((stat) => (
               <div
                 key={stat}
-                className="bg-slate-50 rounded-lg p-3 border border-slate-200/60 space-y-1.5"
+                className="bg-slate-50 rounded-card p-3 border border-slate-200/60 space-y-1.5"
               >
-                <div className="h-3 w-32 rounded bg-slate-200 animate-pulse" />
-                <div className="h-5 w-28 rounded bg-slate-200 animate-pulse" />
-                <div className="h-3 w-40 rounded bg-slate-100 animate-pulse" />
+                <div className="h-3 w-32 rounded-chip bg-slate-200 animate-pulse" />
+                <div className="h-5 w-28 rounded-chip bg-slate-200 animate-pulse" />
+                <div className="h-3 w-40 rounded-chip bg-slate-100 animate-pulse" />
               </div>
             ))}
           </div>
@@ -447,34 +447,34 @@ export function TravelpayoutsWidgetSkeleton({
           {[1, 2, 3].map((card) => (
             <div
               key={card}
-              className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3"
+              className="bg-white border border-slate-200 rounded-panel p-4 sm:p-5 space-y-3"
             >
               <div className="flex items-center justify-between pb-2.5 border-b border-slate-100">
-                <div className="h-3.5 w-48 rounded bg-slate-200 animate-pulse" />
-                <div className="h-3.5 w-24 rounded bg-slate-100 animate-pulse" />
+                <div className="h-3.5 w-48 rounded-chip bg-slate-200 animate-pulse" />
+                <div className="h-3.5 w-24 rounded-chip bg-slate-100 animate-pulse" />
               </div>
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
                 <div className="lg:col-span-3 flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-xl bg-brand-navy/85 animate-pulse shrink-0" />
+                  <div className="w-11 h-11 rounded-panel bg-brand-navy/85 animate-pulse shrink-0" />
                   <div className="space-y-1.5">
-                    <div className="h-4 w-36 rounded bg-slate-200 animate-pulse" />
-                    <div className="h-3 w-24 rounded bg-slate-100 animate-pulse" />
+                    <div className="h-4 w-36 rounded-chip bg-slate-200 animate-pulse" />
+                    <div className="h-3 w-24 rounded-chip bg-slate-100 animate-pulse" />
                   </div>
                 </div>
                 <div className="lg:col-span-6 flex items-center justify-between gap-3">
                   <div className="space-y-1">
-                    <div className="h-5 w-14 rounded bg-slate-200 animate-pulse" />
-                    <div className="h-3 w-16 rounded bg-slate-100 animate-pulse" />
+                    <div className="h-5 w-14 rounded-chip bg-slate-200 animate-pulse" />
+                    <div className="h-3 w-16 rounded-chip bg-slate-100 animate-pulse" />
                   </div>
-                  <div className="flex-1 h-2 rounded bg-slate-200 animate-pulse mx-2" />
+                  <div className="flex-1 h-2 rounded-chip bg-slate-200 animate-pulse mx-2" />
                   <div className="space-y-1 text-right">
-                    <div className="h-5 w-14 rounded bg-slate-200 animate-pulse ml-auto" />
-                    <div className="h-3 w-16 rounded bg-slate-100 animate-pulse ml-auto" />
+                    <div className="h-5 w-14 rounded-chip bg-slate-200 animate-pulse ml-auto" />
+                    <div className="h-3 w-16 rounded-chip bg-slate-100 animate-pulse ml-auto" />
                   </div>
                 </div>
                 <div className="lg:col-span-3 flex items-center lg:flex-col lg:items-end justify-between gap-2">
-                  <div className="h-6 w-28 rounded bg-slate-200 animate-pulse" />
-                  <div className="h-9 w-32 rounded-lg bg-[#07C369]/80 animate-pulse" />
+                  <div className="h-6 w-28 rounded-chip bg-slate-200 animate-pulse" />
+                  <div className="h-9 w-32 rounded-card bg-[#07C369]/80 animate-pulse" />
                 </div>
               </div>
             </div>
@@ -593,7 +593,7 @@ function AuthorBioCard({
   return (
     <aside
       aria-labelledby="blog-author-bio-heading"
-      className="mt-7 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6"
+      className="mt-7 rounded-panel border border-slate-200 bg-slate-50 p-5 sm:p-6"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-2">
@@ -714,7 +714,7 @@ function TopBarSearchTrigger({
           setIsSubmitting(false);
         }
       }}
-      className="mx-auto flex h-9 w-full max-w-[360px] items-center gap-2 rounded-lg border border-white/20 bg-white/[0.08] px-3 text-white shadow-sm transition focus-within:border-[#F6B73C] focus-within:bg-white/[0.11] focus-within:ring-2 focus-within:ring-[#F6B73C]/40"
+      className="mx-auto flex h-9 w-full max-w-[360px] items-center gap-2 rounded-card border border-white/20 bg-white/[0.08] px-3 text-white shadow-sm transition focus-within:border-[#F6B73C] focus-within:bg-white/[0.11] focus-within:ring-2 focus-within:ring-[#F6B73C]/40"
     >
       <Search size={15} aria-hidden="true" className="shrink-0 text-white/70" />
       <input
@@ -738,7 +738,7 @@ function TopBarSearchTrigger({
         aria-expanded={dialogOpen}
         aria-label={isSubmitting ? (isBn ? "খোঁজা হচ্ছে" : "Searching") : (isBn ? "সার্চ করুন" : "Search")}
         disabled={isSubmitting}
-        className="inline-flex size-6 shrink-0 items-center justify-center rounded-md text-white/85 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] disabled:opacity-70"
+        className="inline-flex size-6 shrink-0 items-center justify-center rounded-control text-white/85 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] disabled:opacity-70"
       >
         {isSubmitting ? <span aria-hidden="true" className="size-3 animate-spin rounded-full border-2 border-current border-t-transparent" /> : <Search size={14} aria-hidden="true" />}
       </button>
@@ -2763,7 +2763,7 @@ export default function App() {
                       document.getElementById("ural-global-dest-input")?.focus();
                     }, 420);
                   }}
-                  className="inline-flex items-center gap-2.5 bg-[#F6B73C] hover:bg-[#f5ad24] text-brand-navy font-black text-sm px-6 py-3.5 rounded-xl shadow-[0_10px_24px_-4px_rgba(246,183,60,0.5)] hover:shadow-[0_14px_28px_-4px_rgba(246,183,60,0.7)] active:scale-[0.985] transition-all cursor-pointer group"
+                  className="inline-flex items-center gap-2.5 bg-[#F6B73C] hover:bg-[#f5ad24] text-brand-navy font-black text-sm px-6 py-3.5 rounded-panel shadow-[0_10px_24px_-4px_rgba(246,183,60,0.5)] hover:shadow-[0_14px_28px_-4px_rgba(246,183,60,0.7)] active:scale-[0.985] transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer group"
                 >
                   <span>{isBn ? "গ্লোবাল ফ্লাইট খুঁজুন" : "Search Global Flights"}</span>
                   <ArrowRight size={16} className="stroke-[2.5] group-hover:translate-x-0.5 transition-transform" />
@@ -2778,7 +2778,7 @@ export default function App() {
                       document.getElementById("btn-browse-hotel-partner")?.focus();
                     }, 450);
                   }}
-                  className="inline-flex items-center gap-2.5 bg-white/10 hover:bg-white/15 border border-white/25 hover:border-[#F6B73C]/60 text-white font-semibold text-sm px-6 py-3.5 rounded-xl transition-all cursor-pointer group"
+                  className="inline-flex items-center gap-2.5 bg-white/10 hover:bg-white/15 border border-white/25 hover:border-[#F6B73C]/60 text-white font-semibold text-sm px-6 py-3.5 rounded-panel transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer group"
                 >
                   <span>{isBn ? "হোটেল ও আবাসন খুঁজুন" : "Explore Global Hotels"}</span>
                   <ArrowRight size={15} className="text-[#F6B73C] group-hover:translate-x-0.5 transition-transform" />
@@ -2844,7 +2844,7 @@ export default function App() {
                 className="scroll-mt-24 space-y-5 sm:space-y-6"
               >
                 <header className="max-w-3xl space-y-2">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-[#F6B73C]/35 bg-[#F6B73C]/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-brand-navy">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-[#F6B73C]/35 bg-[#F6B73C]/10 px-3 py-1.5 text-xs font-bold text-brand-navy">
                     <Plane size={13} className="text-brand-emerald" aria-hidden="true" />
                     <span>{isBn ? "ফ্লাইট সার্চ" : "Flight search"}</span>
                   </div>
@@ -2865,7 +2865,7 @@ export default function App() {
                   {areTpScriptsReady ? (
                     <React.Suspense
                       fallback={
-                        <div className="rounded-3xl border border-slate-800/90 bg-gradient-to-b from-brand-navy to-[#081322] p-1.5 shadow-xl sm:p-3">
+                        <div className="rounded-panel border border-slate-800/90 bg-gradient-to-b from-brand-navy to-[#081322] p-1.5 shadow-xl sm:p-3">
                           <TravelpayoutsWidgetSkeleton
                             variant="flights"
                             isBn={isBn}
@@ -2885,7 +2885,7 @@ export default function App() {
                       />
                     </React.Suspense>
                   ) : (
-                    <div className="rounded-3xl border border-slate-800/90 bg-gradient-to-b from-brand-navy to-[#081322] p-1.5 shadow-xl sm:p-3">
+                    <div className="rounded-panel border border-slate-800/90 bg-gradient-to-b from-brand-navy to-[#081322] p-1.5 shadow-xl sm:p-3">
                       <TravelpayoutsWidgetSkeleton
                         variant="flights"
                         isBn={isBn}
@@ -2896,9 +2896,9 @@ export default function App() {
                 </div>
 
                 {/* Price Alert Promotion Banner */}
-                <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-amber-200/80 bg-amber-50/60 p-4 sm:flex-row sm:items-center sm:px-5">
+                <div className="flex flex-col items-start justify-between gap-3 rounded-panel border border-amber-200/80 bg-amber-50/60 p-4 sm:flex-row sm:items-center sm:px-5">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-200 bg-white text-brand-navy shadow-sm">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-panel border border-amber-200 bg-white text-brand-navy shadow-sm">
                       <Bell className="h-4 w-4 text-[#F6B73C]" aria-hidden="true" />
                     </div>
                     <div className="text-xs leading-relaxed text-slate-700">
@@ -2911,7 +2911,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => openPriceAlert()}
-                    className="min-h-11 w-full shrink-0 rounded-xl bg-brand-navy px-4 py-2.5 text-center text-xs font-bold text-white transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] focus-visible:ring-offset-2 sm:w-auto"
+                    className="min-h-11 w-full shrink-0 rounded-panel bg-brand-navy px-4 py-2.5 text-center text-xs font-bold text-white transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] focus-visible:ring-offset-2 sm:w-auto"
                   >
                     {t.setPriceAlertBtn}
                   </button>
@@ -2960,7 +2960,7 @@ export default function App() {
             {/* 🟦 SECTION 2: QUICK DESTINATION ENTRY */}
             <div id="destinations-section" className="scroll-mt-24 space-y-6">
               <div className="text-center space-y-2">
-                <span className="text-[10px] font-mono font-bold text-brand-navy uppercase tracking-widest bg-slate-200 px-3 py-1 rounded-full">{t.destinationsBadge}</span>
+                <span className="text-xs font-mono font-bold text-brand-navy bg-slate-200 px-3 py-1 rounded-full">{t.destinationsBadge}</span>
                 <h2 className="ural-section-title font-serif text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">{t.destinationsTitle}</h2>
                 <p className="text-xs text-slate-600 max-w-xl mx-auto">{t.destinationsSubtitle}</p>
               </div>
@@ -3092,7 +3092,7 @@ export default function App() {
                   <div 
                     key={idx}
                     onClick={() => navigateTo(dest.path)}
-                    className="group relative rounded-2xl overflow-hidden bg-slate-950 shadow-lg hover:shadow-2xl transition-all duration-350 cursor-pointer transform hover:-translate-y-1.5 flex flex-col justify-end aspect-[4/5] sm:aspect-square md:aspect-[4/5] border border-slate-800/10 hover:border-[#F6B73C]/20"
+                    className="group relative rounded-panel overflow-hidden bg-slate-950 shadow-lg hover:shadow-2xl transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 cursor-pointer transform hover:-translate-y-1.5 flex flex-col justify-end aspect-[4/5] sm:aspect-square md:aspect-[4/5] border border-slate-800/10 hover:border-[#F6B73C]/20"
                   >
                     {/* Background Travel Image */}
                     {/* column count flips at sm (640) / lg (1024) — keep in step with the grid above */}
@@ -3110,18 +3110,18 @@ export default function App() {
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent z-10" />
 
                     {/* Glassmorphic description layout */}
-                    <div className="relative z-20 p-4 space-y-2.5 bg-slate-950/65 backdrop-blur-md border-t border-white/10 m-3 rounded-xl shadow-lg">
+                    <div className="relative z-20 p-4 space-y-2.5 bg-slate-950/65 backdrop-blur-md border-t border-white/10 m-3 rounded-panel shadow-lg">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-sm px-1.5 py-0.5 bg-white/15 rounded backdrop-blur-sm font-sans shrink-0">{dest.img}</span>
+                        <span className="text-sm px-1.5 py-0.5 bg-white/15 rounded-chip backdrop-blur-sm font-sans shrink-0">{dest.img}</span>
                         <h3 className="ural-card-title font-sans font-bold text-sm text-white tracking-tight">{dest.city}, {dest.country}</h3>
                       </div>
                       
-                      <p className="text-[11px] text-slate-200 font-normal leading-relaxed line-clamp-3 sm:text-xs">
+                      <p className="text-xs text-slate-200 font-normal leading-relaxed line-clamp-3 sm:text-xs">
                         {dest.tag}
                       </p>
 
                       <div className="flex items-center justify-between pt-2 border-t border-white/5">
-                        <span className="text-[10px] font-mono font-bold text-[#F6B73C] flex items-center gap-1 group-hover:text-amber-300 transition-colors">
+                        <span className="text-xs font-mono font-bold text-[#F6B73C] flex items-center gap-1 group-hover:text-amber-300 transition-colors">
                           {isBn ? "ট্রিপ প্ল্যান দেখুন" : "Plan This Trip"}{" "}
                           <span className="transform group-hover:translate-x-1 transition-transform">→</span>
                         </span>
@@ -3138,7 +3138,7 @@ export default function App() {
                     e.preventDefault();
                     navigateTo(siteUrl("/destinations", lang));
                   }}
-                  className="inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-brand-navy hover:bg-slate-800 text-white font-sans font-bold text-[15px] rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 border border-white/5"
+                  className="inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-brand-navy hover:bg-slate-800 text-white font-sans font-bold text-[15px] rounded-full shadow-lg hover:shadow-xl transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 transform hover:-translate-y-0.5 border border-white/5"
                 >
                   <Globe className="w-5 h-5 text-brand-gold" />
                   <span>{isBn ? "সব গন্তব্যের গাইড দেখুন" : "Explore All Destination Guides"}</span>
@@ -3150,12 +3150,12 @@ export default function App() {
             <section
               id="airport-code-reference"
               aria-labelledby="quick-airport-codes-title"
-              className="rounded-3xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-6"
+              className="rounded-panel border border-slate-200/90 bg-white p-4 shadow-sm sm:p-6"
             >
               <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <div className="space-y-2">
-                  <div className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-brand-emerald">
+                  <div className="inline-flex items-center gap-2 text-xs font-bold text-slate-500">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-card bg-emerald-50 text-brand-emerald">
                       <Plane size={14} aria-hidden="true" />
                     </span>
                     <span>{isBn ? "দ্রুত IATA রেফারেন্স" : "Quick IATA reference"}</span>
@@ -3178,7 +3178,7 @@ export default function App() {
                     e.preventDefault();
                     navigateTo("/tools/airport-codes");
                   }}
-                  className="inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-brand-navy transition-colors hover:border-brand-navy hover:bg-brand-navy hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] md:w-auto"
+                  className="inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-panel border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-brand-navy transition-colors hover:border-brand-navy hover:bg-brand-navy hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] md:w-auto"
                 >
                   <span>
                     {isBn
@@ -3199,7 +3199,7 @@ export default function App() {
                 ].map((airport) => (
                   <div
                     key={airport.code}
-                    className="flex min-h-[68px] flex-col justify-center rounded-xl border border-slate-200/90 bg-slate-50/80 px-3 py-2.5"
+                    className="flex min-h-[68px] flex-col justify-center rounded-panel border border-slate-200/90 bg-slate-50/80 px-3 py-2.5"
                   >
                     <span className="font-mono text-base font-black tracking-wide text-brand-navy">
                       {airport.code}
@@ -3224,7 +3224,7 @@ export default function App() {
             <div id="global-hotel-search" className="ural-panel relative overflow-hidden bg-white text-brand-navy p-6 sm:p-8 shadow-sm border border-border-subtle">
               
               <div className="max-w-3xl mx-auto text-center space-y-2.5 mb-5">
-                <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold text-brand-gold-ink uppercase tracking-widest bg-[#F6B73C]/10 border border-[#F6B73C]/25 px-3 py-1 rounded-full">
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-brand-gold-ink bg-[#F6B73C]/10 border border-[#F6B73C]/25 px-3 py-1 rounded-full">
                   <Building size={12} className="text-[#F6B73C]" />
                   <span>{isBn ? "হোটেল সার্চ ও বুকিং যাচাই" : "Hotel Search & Booking Checks"}</span>
                 </span>
@@ -3309,7 +3309,7 @@ export default function App() {
                     </span>
                     <p className="text-sm leading-relaxed text-slate-600">{isBn ? "সর্বশেষ উপলব্ধ দৈনিক রেফারেন্স রেটে BDT রূপান্তর করুন। উৎস ও রেটের তারিখ হিসাবের পাশে দেখুন।" : "Convert BDT at the latest available daily reference rates, with the provider and rate date beside the result."}</p>
                   </div>
-                  <a href={isBn ? "/bn/tools/currency-converter" : "/tools/currency-converter"} className="mt-4 inline-flex min-h-11 items-center self-start rounded-lg bg-brand-navy px-4 py-2 text-sm font-semibold text-white hover:bg-brand-emerald">{isBn ? "কারেন্সি কনভার্টার খুলুন" : "Open Currency Converter"}</a>
+                  <a href={isBn ? "/bn/tools/currency-converter" : "/tools/currency-converter"} className="mt-4 inline-flex min-h-11 items-center self-start rounded-card bg-brand-navy px-4 py-2 text-sm font-semibold text-white hover:bg-brand-emerald">{isBn ? "কারেন্সি কনভার্টার খুলুন" : "Open Currency Converter"}</a>
                 </div>
 
                 {/* 2. Packing Checklist (Interactive checkboxes) */}
@@ -3319,10 +3319,10 @@ export default function App() {
                       <FileText size={13} className="text-[#F6B73C]" />
                       <span>{isBn ? "ডকুমেন্ট ও প্যাকিং চেকলিস্ট" : "Packing Checklist"}</span>
                     </span>
-                    <p className="text-[10px] text-slate-600 mb-2">
+                    <p className="text-xs text-slate-600 mb-2">
                       {isBn ? "ফ্লাইটের আগে জরুরি ডকুমেন্টগুলো মিলিয়ে নিন:" : "Check requirements to keep track before your flight:"}
                     </p>
-                    <div className="space-y-1.5 text-[11px] font-medium text-slate-700">
+                    <div className="space-y-1.5 text-xs font-medium text-slate-700">
                       {packingItems.slice(0, 3).map((item) => (
                         <label key={item.id} className="flex items-center gap-2 cursor-pointer hover:text-slate-900">
                           <input 
@@ -3331,14 +3331,14 @@ export default function App() {
                             onChange={() => {
                               setPackingItems(prev => prev.map(p => p.id === item.id ? { ...p, checked: !p.checked } : p));
                             }}
-                            className="h-6 w-6 rounded text-[#F6B73C] focus:ring-[#F6B73C]"
+                            className="h-6 w-6 rounded-chip text-[#F6B73C] focus:ring-[#F6B73C]"
                           />
                           <span className={item.checked ? "line-through text-slate-600" : ""}>{item.text}</span>
                         </label>
                       ))}
                     </div>
                   </div>
-                  <span className="text-[10px] font-mono text-brand-gold-ink block mt-2 text-right">
+                  <span className="text-xs font-mono text-brand-gold-ink block mt-2 text-right">
                     {isBn ? "ইমিগ্রেশন চেকলিস্ট" : "Interactive Outbound checklist"}
                   </span>
                 </div>
@@ -3358,7 +3358,7 @@ export default function App() {
                   </div>
                   <a
                     href={isBn ? "/bn/tools/budget-calculator" : "/tools/budget-calculator"}
-                    className="mt-4 inline-flex min-h-11 items-center self-start rounded-lg bg-brand-navy px-4 py-2 text-sm font-semibold text-white hover:bg-brand-emerald"
+                    className="mt-4 inline-flex min-h-11 items-center self-start rounded-card bg-brand-navy px-4 py-2 text-sm font-semibold text-white hover:bg-brand-emerald"
                   >
                     {isBn ? "ট্রিপ কস্ট এস্টিমেটর খুলুন" : "Open Trip Cost Estimator"}
                   </a>
@@ -3377,7 +3377,7 @@ export default function App() {
             {/* 🟦 SECTION 6: TRUST + ENGAGEMENT */}
             <div className="ural-panel bg-brand-navy text-white p-6 sm:p-8 border border-slate-800 text-center space-y-5 sm:space-y-6 flex flex-col justify-center">
               <div className="space-y-1">
-                <span className="text-[10px] font-mono font-bold text-[#F6B73C] uppercase tracking-widest">
+                <span className="text-xs font-mono font-bold text-[#F6B73C]">
                   {isBn ? "কেন ভ্রমণকারীরা URAL ব্যবহার করেন" : "Why Travelers Use URAL"}
                 </span>
                 <h2 className="ural-section-title font-serif text-2xl font-black">
@@ -3385,42 +3385,42 @@ export default function App() {
                 </h2>
               </div>
               <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-3 max-w-5xl mx-auto w-full text-left">
-                <div className="space-y-1 p-4 bg-slate-900/40 rounded-xl border border-slate-800">
+                <div className="space-y-1 p-4 bg-slate-900/40 rounded-panel border border-slate-800">
                   <span className="text-[#F6B73C] font-semibold text-xs inline-flex items-center gap-1.5 uppercase tracking-wider font-mono">
                     <Plane size={13} className="text-[#F6B73C]" />
                     <span>{isBn ? "লাইভ Flight ভাড়া" : "Real Flight Prices"}</span>
                   </span>
-                  <p className="text-[11px] text-[#F6B73C] font-bold mt-1">
+                  <p className="text-xs text-[#F6B73C] font-bold mt-1">
                     {isBn
                       ? "“ঢাকা থেকে সব প্রধান এয়ারলাইন্সের ভাড়া এক সাথে তুলনা করুন”"
                       : "“Compare prices from all major airlines flying from Dhaka”"}
                   </p>
-                  <p className="text-[10px] text-slate-300 leading-relaxed">
+                  <p className="text-xs text-slate-300 leading-relaxed">
                     {isBn
                       ? "Biman Bangladesh, Saudia, Emirates, AirAsia, US-Bangla ও Thai Airways সহ ঢাকা থেকে চলাচলকারী সব এয়ারলাইন্সের প্রতিদিনের আপডেট ভাড়া।"
                       : "Flight search covers Biman Bangladesh, Emirates, AirAsia, Thai Airways, and other airlines that fly out of Dhaka — updated daily."}
                   </p>
                 </div>
-                <div className="space-y-1 p-4 bg-slate-900/40 rounded-xl border border-slate-800">
+                <div className="space-y-1 p-4 bg-slate-900/40 rounded-panel border border-slate-800">
                   <span className="text-[#F6B73C] font-semibold text-xs inline-flex items-center gap-1.5 uppercase tracking-wider font-mono">
                     <span>{isBn ? "দ্রুত ও সম্পূর্ণ ফ্রি" : "Fast and Free"}</span>
                   </span>
-                  <p className="text-[11px] text-[#F6B73C] font-bold mt-1">
+                  <p className="text-xs text-[#F6B73C] font-bold mt-1">
                     {isBn ? "“কোনো রেজিস্ট্রেশন বা বাড়তি ফি নেই”" : "“No signup, no fees”"}
                   </p>
-                  <p className="text-[10px] text-slate-300 leading-relaxed">
+                  <p className="text-xs text-slate-300 leading-relaxed">
                     {isBn
                       ? "কোনো একাউন্ট খোলা ছাড়াই ফ্লাইট ও হোটেল সার্চ করুন। কোনো লুকানো চার্জ নেই—অথবা কার্ড না থাকলে WhatsApp-এ BDT দিয়ে বুক করুন।"
                       : "Search flights and hotels without creating an account. No hidden charges. Click through to book directly with the airline or hotel."}
                   </p>
                 </div>
-                <div className="space-y-1 p-4 bg-[#F6B73C]/10 rounded-xl border border-[#F6B73C]/30">
+                <div className="space-y-1 p-4 bg-[#F6B73C]/10 rounded-panel border border-[#F6B73C]/30">
                   <span className="text-[#F6B73C] font-semibold text-xs inline-flex items-center gap-1.5 uppercase tracking-wider font-mono">
                     <ShieldCheck size={13} className="text-[#F6B73C]" />
                     <span>{isBn ? "বিশ্বস্ত আন্তর্জাতিক পার্টনার" : "Trusted Partners"}</span>
                   </span>
-                  <p className="text-[11px] text-[#F6B73C] font-bold mt-1">“Powered by Travelpayouts”</p>
-                  <p className="text-[10px] text-slate-300 leading-relaxed font-sans">
+                  <p className="text-xs text-[#F6B73C] font-bold mt-1">“Powered by Travelpayouts”</p>
+                  <p className="text-xs text-slate-300 leading-relaxed font-sans">
                     {isBn
                       ? "আমাদের ফ্লাইট, এয়ারপোর্ট পিকআপ, ট্যুর, Travel eSIM ও গাড়ি ভাড়ার সেবাগুলো Travelpayouts, Aviasales, Welcome Pickups, Klook, Kiwitaxi, Airalo ও QEEQ-এর মাধ্যমে পরিচালিত।"
                       : "Flights, transfers, activities, eSIMs, and car rentals on this site are powered by Travelpayouts and its partner network — including Aviasales, Klook, Kiwitaxi, Airalo, and QEEQ."}
@@ -3696,7 +3696,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigateTo("/blog")}
-              className="self-start sm:self-end bg-brand-navy hover:bg-slate-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+              className="self-start sm:self-end bg-brand-navy hover:bg-slate-800 text-white font-bold text-xs px-4 py-2.5 rounded-panel transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>
                 {isBn
@@ -3728,7 +3728,7 @@ export default function App() {
                 <article
                   key={topic.id}
                   onClick={() => navigateTo(`/blog/${topic.slug}`)}
-                  className="group bg-white border border-slate-200 hover:border-[#F6B73C] rounded-2xl overflow-hidden shadow-xs flex flex-col justify-between transition-all cursor-pointer"
+                  className="group bg-white border border-slate-200 hover:border-[#F6B73C] rounded-panel overflow-hidden shadow-xs flex flex-col justify-between transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer"
                 >
                   <div>
                     <div className="relative aspect-[16/10] w-full bg-slate-900 overflow-hidden">
@@ -3742,7 +3742,7 @@ export default function App() {
                         className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
-                      <span className="absolute bottom-2.5 left-3 bg-brand-navy/85 text-white text-[10px] font-semibold px-2 py-0.5 rounded-md border border-white/15">
+                      <span className="absolute bottom-2.5 left-3 bg-brand-navy/85 text-white text-xs font-semibold px-2 py-0.5 rounded-control border border-white/15">
                         {topic.category}
                       </span>
                     </div>
@@ -3765,7 +3765,7 @@ export default function App() {
                         e.stopPropagation();
                         navigateTo(`/blog/${topic.slug}`);
                       }}
-                      className="w-full bg-brand-navy group-hover:bg-[#F6B73C] text-white group-hover:text-brand-navy font-bold text-xs py-2.5 px-3.5 rounded-xl transition-colors flex items-center justify-between cursor-pointer"
+                      className="w-full bg-brand-navy group-hover:bg-[#F6B73C] text-white group-hover:text-brand-navy font-bold text-xs py-2.5 px-3.5 rounded-panel transition-colors flex items-center justify-between cursor-pointer"
                     >
                       <span>{isBn ? "সম্পূর্ণ ব্লগ পড়ুন" : "Read Full Blog"}</span>
                       <ArrowRight size={13} />
@@ -3791,7 +3791,7 @@ export default function App() {
             {getHomeFaqHeading(lang)}
           </h2>
           {getHomeFaqs(lang).map((faq) => (
-            <div key={faq.question} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div key={faq.question} className="rounded-panel border border-slate-200 bg-white p-5 shadow-sm">
               <h3 className="font-serif text-lg font-bold text-brand-navy">{faq.question}</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-700">{faq.answer}</p>
             </div>
@@ -3832,7 +3832,7 @@ export default function App() {
         <div className="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
           <div className="ural-panel mx-auto max-w-4xl border border-white/15 bg-slate-950/80 p-5 text-white shadow-2xl backdrop-blur-md sm:p-8 lg:p-10">
             <div className="mx-auto max-w-2xl space-y-3 text-center">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#F6B73C]/30 bg-[#F6B73C]/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#F6B73C]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#F6B73C]/30 bg-[#F6B73C]/10 px-3 py-1.5 text-xs font-bold text-[#F6B73C]">
                 <Bell size={13} aria-hidden="true" />
                 {section === "home"
                   ? isBn
@@ -3863,7 +3863,7 @@ export default function App() {
               <div
                 role="status"
                 aria-live="polite"
-                className="mx-auto mt-7 max-w-2xl space-y-4 rounded-xl border border-emerald-400/25 bg-emerald-500/10 p-5 text-center"
+                className="mx-auto mt-7 max-w-2xl space-y-4 rounded-panel border border-emerald-400/25 bg-emerald-500/10 p-5 text-center"
               >
                 <div className="space-y-1">
                   <p className="font-serif text-lg font-bold text-white">
@@ -3896,7 +3896,7 @@ export default function App() {
                     </p>
                   )}
                   {subscriptionId && (
-                    <p className="font-mono text-[11px] text-emerald-200">ID: {subscriptionId}</p>
+                    <p className="font-mono text-xs text-emerald-200">ID: {subscriptionId}</p>
                   )}
                 </div>
                 {(hasFareAlertPreference || hasNewsletterPreference) && (
@@ -3919,7 +3919,7 @@ export default function App() {
                     setEmailSubscribed(false);
                     setEmailSubscribeError(null);
                   }}
-                  className="min-h-11 rounded-xl border border-white/20 px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-[#F6B73C]/60 hover:text-[#F6B73C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C]"
+                  className="min-h-11 rounded-panel border border-white/20 px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-[#F6B73C]/60 hover:text-[#F6B73C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C]"
                 >
                   {isBn ? "পছন্দ পরিবর্তন করুন" : "Update preferences"}
                 </button>
@@ -3952,7 +3952,7 @@ export default function App() {
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <label
                       htmlFor="subscription-interest-fare-alerts"
-                      className={`flex min-h-20 cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors ${
+                      className={`flex min-h-20 cursor-pointer items-start gap-3 rounded-panel border p-4 transition-colors ${
                         hasFareAlertPreference
                           ? "border-[#F6B73C]/70 bg-[#F6B73C]/10"
                           : "border-white/15 bg-white/5 hover:border-white/30"
@@ -3980,7 +3980,7 @@ export default function App() {
                     </label>
                     <label
                       htmlFor="subscription-interest-newsletter"
-                      className={`flex min-h-20 cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors ${
+                      className={`flex min-h-20 cursor-pointer items-start gap-3 rounded-panel border p-4 transition-colors ${
                         hasNewsletterPreference
                           ? "border-[#F6B73C]/70 bg-[#F6B73C]/10"
                           : "border-white/15 bg-white/5 hover:border-white/30"
@@ -4024,13 +4024,13 @@ export default function App() {
                         if (emailSubscribeError) setEmailSubscribeError(null);
                       }}
                       placeholder={isBn ? "আপনার ইমেইল ঠিকানা লিখুন" : "Enter your email address"}
-                      className="min-h-12 w-full rounded-xl border border-white/20 bg-brand-navy/80 px-4 py-3 text-sm text-white placeholder-slate-400 transition-colors focus:border-[#F6B73C] focus:outline-none focus:ring-2 focus:ring-[#F6B73C]/40"
+                      className="min-h-12 w-full rounded-panel border border-white/20 bg-brand-navy/80 px-4 py-3 text-sm text-white placeholder-slate-400 transition-colors focus:border-[#F6B73C] focus:outline-none focus:ring-2 focus:ring-[#F6B73C]/40"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={emailSubmitting}
-                    className="min-h-12 w-full shrink-0 rounded-xl bg-[#F6B73C] px-6 py-3 text-sm font-extrabold text-brand-navy shadow-md transition-colors hover:bg-[#ffc654] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy disabled:cursor-wait disabled:opacity-60 sm:w-auto"
+                    className="min-h-12 w-full shrink-0 rounded-panel bg-[#F6B73C] px-6 py-3 text-sm font-extrabold text-brand-navy shadow-md transition-colors hover:bg-[#ffc654] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy disabled:cursor-wait disabled:opacity-60 sm:w-auto"
                   >
                     {emailSubmitting
                       ? isBn
@@ -4075,12 +4075,12 @@ export default function App() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
 
             {/* SUPPORT BAND — one row, three channels, phone number never printed */}
-            <div className="md:col-span-2 lg:col-span-12 rounded-2xl border border-slate-800 bg-slate-900/60 px-4 py-4 sm:px-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="md:col-span-2 lg:col-span-12 rounded-panel border border-slate-800 bg-slate-900/60 px-4 py-4 sm:px-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div className="space-y-1">
                 <span className="text-white font-bold uppercase text-xs tracking-[0.12em] block">
                   {isBn ? "URAL-এর সাথে যোগাযোগ" : "Talk to URAL"}
                 </span>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-xs text-slate-400">
                   {isBn
                     ? "WhatsApp-এ যোগাযোগ · ভিসা, রুটপথ ও ট্রিপ প্ল্যানিং"
                     : "WhatsApp support · visas, routes and trip planning"}
@@ -4092,7 +4092,7 @@ export default function App() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={isBn ? "URAL-কে WhatsApp-এ মেসেজ করুন" : "Message URAL on WhatsApp"}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-brand-emerald/40 bg-brand-emerald/15 px-3.5 text-xs font-semibold text-emerald-300 hover:bg-brand-emerald/25 hover:text-white cursor-pointer"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-card border border-brand-emerald/40 bg-brand-emerald/15 px-3.5 text-xs font-semibold text-emerald-300 hover:bg-brand-emerald/25 hover:text-white cursor-pointer"
                 >
                   <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.665.988 3.3 1.488 5.35 1.489 5.513 0 10.002-4.486 10.005-9.999.001-2.671-1.037-5.182-2.924-7.071C17.192 1.685 14.685.648 12.012.648c-5.516 0-10.01 4.488-10.014 10.002-.001 1.902.48 3.712 1.404 5.385.98 1.775 2.417 3.303 4.166 4.395l-1.13 4.126 4.22-1.114z" />
@@ -4101,14 +4101,14 @@ export default function App() {
                 </a>
                 <a
                   href={`mailto:${URAL_SUPPORT_EMAIL}`}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-700 bg-slate-800/80 px-3.5 text-xs font-mono font-semibold text-slate-200 hover:border-slate-500 hover:text-white cursor-pointer"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-card border border-slate-700 bg-slate-800/80 px-3.5 text-xs font-mono font-semibold text-slate-200 hover:border-slate-500 hover:text-white cursor-pointer"
                 >
                   {URAL_SUPPORT_EMAIL}
                 </a>
                 <a
                   href={getLocalizedRouteHref("/contact")}
                   onClick={(event) => handleNavigationAnchorClick(event, "/contact")}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[#F6B73C]/40 bg-[#F6B73C]/10 px-3.5 text-xs font-semibold text-[#F6B73C] hover:bg-[#F6B73C]/20 hover:text-white cursor-pointer"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-card border border-[#F6B73C]/40 bg-[#F6B73C]/10 px-3.5 text-xs font-semibold text-[#F6B73C] hover:bg-[#F6B73C]/20 hover:text-white cursor-pointer"
                 >
                   {isBn ? "যোগাযোগ ফর্ম" : "Contact form"}
                   <span aria-hidden="true">→</span>
@@ -4133,7 +4133,7 @@ export default function App() {
                     className="h-7 w-auto"
                   />
                 </a>
-                <p className="text-[11px] font-semibold text-[#F6B73C] tracking-wide">
+                <p className="text-xs font-semibold text-[#F6B73C]">
                   {BRAND_TAGLINE}
                 </p>
               </div>
@@ -4146,7 +4146,7 @@ export default function App() {
 
               {/* Social — @uraltravelbd branding, four active channels, 44px targets */}
               <div className="space-y-2">
-                <span className="text-[11px] font-semibold text-slate-300 block">
+                <span className="text-xs font-semibold text-slate-300 block">
                   {isBn ? "URAL-কে ফলো করুন (@uraltravelbd)" : "Follow URAL (@uraltravelbd)"}
                 </span>
                 <div className="flex flex-wrap items-center gap-2">
@@ -4201,7 +4201,7 @@ export default function App() {
                       rel={social.rel}
                       aria-label={`URAL on ${social.name}`}
                       title={social.name}
-                      className="w-11 h-11 rounded-xl bg-slate-800/80 hover:bg-[#F6B73C] text-slate-300 hover:text-brand-navy border border-slate-700/70 hover:border-[#F6B73C] flex items-center justify-center transition-colors cursor-pointer"
+                      className="w-11 h-11 rounded-panel bg-slate-800/80 hover:bg-[#F6B73C] text-slate-300 hover:text-brand-navy border border-slate-700/70 hover:border-[#F6B73C] flex items-center justify-center transition-colors cursor-pointer"
                     >
                       {social.svg}
                     </a>
@@ -4221,7 +4221,7 @@ export default function App() {
                     ? "URAL Travel Intelligence-এর Wikidata সত্তা (Q141682382)"
                     : "The Wikidata item that identifies URAL Travel Intelligence (Q141682382)"
                 }
-                className="inline-flex items-center gap-1.5 text-[11px] font-mono text-slate-400 hover:text-[#F6B73C] hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-400 hover:text-[#F6B73C] hover:underline"
               >
                 <span aria-hidden="true">◈</span>
                 {isBn ? "Wikidata সত্তা Q141682382" : "Wikidata entity Q141682382"}
@@ -4424,7 +4424,7 @@ export default function App() {
           {/* BOTTOM BAR — one disclosure sentence, copyright, utility row.
               About/Partners labels come from the navigation model (already
               natural in both languages); Sitemap/Privacy are footer literals. */}
-          <div className="border-t border-slate-800/90 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 text-[11px] leading-relaxed text-slate-400">
+          <div className="border-t border-slate-800/90 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 text-xs leading-relaxed text-slate-400">
             <div className="max-w-2xl space-y-2">
               <p>
                 {isBn
@@ -4439,7 +4439,7 @@ export default function App() {
             </div>
             <nav
               aria-label={isBn ? "উপযোগী লিংক" : "Utility links"}
-              className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[11px] text-slate-400"
+              className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-slate-400"
             >
               <a
                 href={getLocalizedRouteHref("/about")}
@@ -4475,7 +4475,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={openConsentPreferences}
-                className="min-h-10 px-1.5 inline-flex items-center hover:text-white hover:underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] cursor-pointer"
+                className="min-h-10 px-1.5 inline-flex items-center hover:text-white hover:underline rounded-chip focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] cursor-pointer"
               >
                 {isBn ? "কুকি সেটিংস" : "Cookie settings"}
               </button>
@@ -4486,12 +4486,12 @@ export default function App() {
 
       {/* Dynamic Action Affiliate Conversion Toast Overlay */}
       {affiliateToast && (
-        <div id="converter-toast" className="fixed bottom-6 right-6 z-50 max-w-sm bg-brand-navy text-white p-4 rounded-xl shadow-2xl border border-[#F6B73C] animate-fade-in flex items-start gap-4">
-          <div className="p-1.5 bg-[#F6B73C] text-brand-navy rounded-lg shrink-0"><AscentMark size={18} variant="monoNavy" /></div>
+        <div id="converter-toast" className="fixed bottom-6 right-6 z-50 max-w-sm bg-brand-navy text-white p-4 rounded-panel shadow-2xl border border-[#F6B73C] animate-fade-in flex items-start gap-4">
+          <div className="p-1.5 bg-[#F6B73C] text-brand-navy rounded-card shrink-0"><AscentMark size={18} variant="monoNavy" /></div>
           <div className="space-y-1 text-xs">
             <span className="font-mono font-bold text-[#F6B73C] block uppercase tracking-wide font-sans">Secure Partner Dispatch</span>
             <p className="leading-relaxed font-sans text-slate-300">{affiliateToast}</p>
-            <div className="flex items-center gap-1.5 text-[10px] text-slate-300 font-mono mt-1">
+            <div className="flex items-center gap-1.5 text-xs text-slate-300 font-mono mt-1">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
               <span>Redirecting via secure affiliate link...</span>
             </div>
@@ -4532,7 +4532,7 @@ export default function App() {
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         aria-label={isBn ? "পৃষ্ঠার শীর্ষে যান" : "Scroll back to top"}
-        className={`fixed bottom-6 right-6 z-50 w-11 h-11 rounded-full bg-brand-navy text-white shadow-lg flex items-center justify-center transition-all duration-300 cursor-pointer hover:bg-brand-gold hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold ${
+        className={`fixed bottom-6 right-6 z-50 w-11 h-11 rounded-full bg-brand-navy text-white shadow-lg flex items-center justify-center transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 cursor-pointer hover:bg-brand-gold hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold ${
           showBackToTop ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
         }`}
       >

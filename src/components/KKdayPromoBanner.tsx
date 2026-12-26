@@ -71,11 +71,11 @@ export const KKdayPromoBanner: React.FC<KKdayPromoBannerProps> = ({
 
   if (variant === "compact") {
     return (
-      <div className="bg-gradient-to-r from-[#0B192C] via-brand-navy to-[#133352] text-white rounded-2xl p-5 sm:p-6 border border-cyan-500/30 shadow-sm">
+      <div className="bg-gradient-to-r from-[#0B192C] via-brand-navy to-[#133352] text-white rounded-panel p-5 sm:p-6 border border-cyan-500/30 shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-2 max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
-              <span className="bg-cyan-400 text-[#0B192C] px-2.5 py-0.5 rounded-md font-bold">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+              <span className="bg-cyan-400 text-[#0B192C] px-2.5 py-0.5 rounded-control font-bold">
                 {saleActive
                   ? isBn
                     ? "KKday ১০.১০ উইন্টার সেল (লাইভ)"
@@ -84,7 +84,7 @@ export const KKdayPromoBanner: React.FC<KKdayPromoBannerProps> = ({
                   ? "KKday অফিশিয়াল ট্রাভেল পার্টনার"
                   : "KKday Official Travel Partner"}
               </span>
-              <span className="bg-amber-400/20 text-amber-300 border border-amber-400/30 px-2.5 py-0.5 rounded-md font-semibold">
+              <span className="bg-amber-400/20 text-amber-300 border border-amber-400/30 px-2.5 py-0.5 rounded-control font-semibold">
                 {saleActive
                   ? isBn
                     ? "৩০% ফ্ল্যাশ ভাউচার (1010TOURS, 1010MOVE, 1010TIX)"
@@ -130,7 +130,7 @@ export const KKdayPromoBanner: React.FC<KKdayPromoBannerProps> = ({
               href={partnerHref}
               target="_blank"
               rel="noopener noreferrer sponsored"
-              className="bg-cyan-400 hover:bg-cyan-300 text-[#0B192C] font-bold text-xs px-5 py-3 rounded-xl inline-flex items-center justify-center gap-2 transition-colors shadow-xs"
+              className="bg-cyan-400 hover:bg-cyan-300 text-[#0B192C] font-bold text-xs px-5 py-3 rounded-panel inline-flex items-center justify-center gap-2 transition-colors shadow-xs"
             >
               <span>
                 {saleActive
@@ -147,7 +147,7 @@ export const KKdayPromoBanner: React.FC<KKdayPromoBannerProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate("/experiences/asia")}
-                className="text-[11px] text-cyan-300 hover:text-white underline underline-offset-2 font-mono text-center cursor-pointer"
+                className="text-xs text-cyan-300 hover:text-white underline underline-offset-2 font-mono text-center cursor-pointer"
               >
                 {isBn ? "১০.১০ সেল গাইড ও প্রডাক্ট লিস্ট পড়ুন →" : "Read Full 10.10 Sale Guide & Products →"}
               </button>
@@ -161,7 +161,7 @@ export const KKdayPromoBanner: React.FC<KKdayPromoBannerProps> = ({
   return (
     <section
       aria-labelledby="kkday-offer-heading"
-      className="bg-gradient-to-br from-[#0B192C] via-brand-navy to-[#0F2942] text-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-cyan-500/30 shadow-md relative overflow-hidden"
+      className="bg-gradient-to-br from-[#0B192C] via-brand-navy to-[#0F2942] text-white rounded-panel p-6 sm:p-8 lg:p-10 border border-cyan-500/30 shadow-md relative overflow-hidden"
     >
       <div
         className="absolute -right-20 -top-20 w-80 h-80 rounded-full opacity-15 pointer-events-none"
@@ -174,7 +174,7 @@ export const KKdayPromoBanner: React.FC<KKdayPromoBannerProps> = ({
         {/* Left 8 Cols: Editorial Offer Breakdown */}
         <div className="lg:col-span-8 space-y-4">
           <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
-            <span className="bg-cyan-400 text-[#0B192C] px-3 py-1 rounded-md font-bold inline-flex items-center gap-1.5">
+            <span className="bg-cyan-400 text-[#0B192C] px-3 py-1 rounded-control font-bold inline-flex items-center gap-1.5">
               {saleActive
                 ? isBn
                   ? "KKday ১০.১০ উইন্টার ট্রাভেল সেল"
@@ -183,7 +183,7 @@ export const KKdayPromoBanner: React.FC<KKdayPromoBannerProps> = ({
                 ? "KKday এশিয়া ট্রাভেল হাব"
                 : "KKday Asia Tours & Tickets"}
             </span>
-            <span className="bg-amber-400/20 text-amber-300 border border-amber-400/30 px-2.5 py-1 rounded-md font-semibold inline-flex items-center gap-1">
+            <span className="bg-amber-400/20 text-amber-300 border border-amber-400/30 px-2.5 py-1 rounded-control font-semibold inline-flex items-center gap-1">
               <Tag size={12} />
               {saleActive
                 ? isBn
@@ -232,7 +232,7 @@ export const KKdayPromoBanner: React.FC<KKdayPromoBannerProps> = ({
             <>
           {/* Interactive 3-Voucher Code Stack */}
           <div className="space-y-2 pt-2">
-            <div className="text-[11px] font-mono text-cyan-300 uppercase tracking-wider flex items-center gap-1.5">
+            <div className="text-xs font-mono text-cyan-300 flex items-center gap-1.5">
               <span>{isBn ? "ক্লিক করে প্রোমো কোড কপি করুন:" : "Click to Copy 30% Promo Vouchers (1 Use Per Customer):"}</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -244,14 +244,14 @@ export const KKdayPromoBanner: React.FC<KKdayPromoBannerProps> = ({
                     key={v.code}
                     type="button"
                     onClick={() => copyCode(v.code)}
-                    className="bg-white/5 hover:bg-white/10 border border-white/10 hover:border-cyan-400/50 rounded-xl p-3 text-left transition-all cursor-pointer relative group"
+                    className="bg-white/5 hover:bg-white/10 border border-white/10 hover:border-cyan-400/50 rounded-panel p-3 text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer relative group"
                     title={`Click to copy ${v.code}`}
                   >
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${v.tagColor}`}>
+                      <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded-chip border ${v.tagColor}`}>
                         {v.discount}
                       </span>
-                      <span className="text-[11px] text-cyan-300 font-mono font-bold flex items-center gap-1 group-hover:text-white">
+                      <span className="text-xs text-cyan-300 font-mono font-bold flex items-center gap-1 group-hover:text-white">
                         {isCopied ? (
                           <span className="text-emerald-400 flex items-center gap-0.5">
                             <Check size={12} /> Copied!
@@ -267,10 +267,10 @@ export const KKdayPromoBanner: React.FC<KKdayPromoBannerProps> = ({
                       <IconComponent size={14} className="text-cyan-400" />
                       <span>{v.code}</span>
                     </div>
-                    <div className="text-[11px] font-semibold text-slate-200 mt-1">
+                    <div className="text-xs font-semibold text-slate-200 mt-1">
                       {isBn ? v.titleBn : v.titleEn}
                     </div>
-                    <div className="text-[10px] text-slate-400 leading-tight mt-0.5 line-clamp-2">
+                    <div className="text-xs text-slate-400 leading-tight mt-0.5 line-clamp-2">
                       {isBn ? v.descBn : v.descEn}
                     </div>
                   </button>
@@ -283,10 +283,10 @@ export const KKdayPromoBanner: React.FC<KKdayPromoBannerProps> = ({
         </div>
 
         {/* Right 4 Cols: Action & Terms Box */}
-        <div className="lg:col-span-4 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 sm:p-6 space-y-4">
+        <div className="lg:col-span-4 bg-white/10 backdrop-blur-md border border-white/15 rounded-panel p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <div>
-              <div className="text-[11px] font-mono text-cyan-300 uppercase">
+              <div className="text-xs font-mono text-cyan-300">
                 {saleActive
                   ? isBn
                     ? "অফিশিয়াল ক্যাম্পেইন নেটওয়ার্ক"
@@ -299,7 +299,7 @@ export const KKdayPromoBanner: React.FC<KKdayPromoBannerProps> = ({
                 {saleActive ? "KKday Global Winter Sale" : isBn ? "ভ্রমণ বুকিংয়ের আগে যাচাই করুন" : "Before You Book"}
               </div>
             </div>
-            <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] font-mono font-bold px-2.5 py-1 rounded-md">
+            <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-mono font-bold px-2.5 py-1 rounded-control">
               {saleActive
                 ? isBn
                   ? "১০.১০ লাইভ"
@@ -358,7 +358,7 @@ export const KKdayPromoBanner: React.FC<KKdayPromoBannerProps> = ({
               href={partnerHref}
               target="_blank"
               rel="noopener noreferrer sponsored"
-              className="w-full bg-cyan-400 hover:bg-cyan-300 text-[#0B192C] font-bold text-xs sm:text-sm py-3.5 px-5 rounded-xl inline-flex items-center justify-center gap-2 transition-colors shadow-sm cursor-pointer"
+              className="w-full bg-cyan-400 hover:bg-cyan-300 text-[#0B192C] font-bold text-xs sm:text-sm py-3.5 px-5 rounded-panel inline-flex items-center justify-center gap-2 transition-colors shadow-sm cursor-pointer"
             >
               <span>
                 {saleActive
@@ -376,7 +376,7 @@ export const KKdayPromoBanner: React.FC<KKdayPromoBannerProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate("/experiences/asia")}
-                className="w-full bg-white/10 hover:bg-white/20 text-white font-semibold text-xs py-2.5 px-4 rounded-xl inline-flex items-center justify-center gap-1.5 transition-colors border border-white/15 cursor-pointer"
+                className="w-full bg-white/10 hover:bg-white/20 text-white font-semibold text-xs py-2.5 px-4 rounded-panel inline-flex items-center justify-center gap-1.5 transition-colors border border-white/15 cursor-pointer"
               >
                 <span>{isBn ? "১০.১০ প্রডাক্ট গাইড ও টিপস পড়ুন" : "Read 10.10 Curated Products Guide"}</span>
                 <ArrowRight size={13} />
@@ -384,7 +384,7 @@ export const KKdayPromoBanner: React.FC<KKdayPromoBannerProps> = ({
             )}
           </div>
 
-          <div className="text-[11px] text-slate-300 text-center">
+          <div className="text-xs text-slate-300 text-center">
             {saleActive
               ? isBn
                 ? "প্রোমো কোডের যোগ্যতা, প্রাপ্যতা ও শর্ত চেকআউটে যাচাই করুন।"

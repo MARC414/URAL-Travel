@@ -47,7 +47,7 @@ interface OfficialResourcesPageProps {
 const FOCUS_RING =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-emerald";
 
-const FIELD_CLASS = `h-12 w-full rounded-lg border border-border-default bg-white px-3 text-sm text-brand-navy ${FOCUS_RING}`;
+const FIELD_CLASS = `h-12 w-full rounded-card border border-border-default bg-white px-3 text-sm text-brand-navy ${FOCUS_RING}`;
 
 /**
  * `/resources` — the categorised directory of official websites URAL cites.
@@ -199,7 +199,7 @@ export default function OfficialResourcesPage({ lang, onNavigate }: OfficialReso
       data-print-hide
       onClick={() => setPrintTarget(target)}
       aria-label={`${copy.savePdfLabel}: ${title}`}
-      className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-1 text-xs font-semibold underline-offset-4 hover:underline ${onDark ? "text-brand-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold" : `text-brand-emerald ${FOCUS_RING}`}`}
+      className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-control px-1 text-xs font-semibold underline-offset-4 hover:underline ${onDark ? "text-brand-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold" : `text-brand-emerald ${FOCUS_RING}`}`}
     >
       <FileDown className="size-4" aria-hidden="true" />
       {copy.savePdf}
@@ -225,7 +225,7 @@ export default function OfficialResourcesPage({ lang, onNavigate }: OfficialReso
           href={source.url}
           target="_blank"
           rel="noopener noreferrer"
-          className={`group inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-md py-2 text-sm font-semibold leading-snug text-brand-navy underline decoration-border-default underline-offset-4 transition-colors hover:text-brand-emerald hover:decoration-brand-gold active:text-brand-emerald ${FOCUS_RING}`}
+          className={`group inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-control py-2 text-sm font-semibold leading-snug text-brand-navy underline decoration-border-default underline-offset-4 transition-colors hover:text-brand-emerald hover:decoration-brand-gold active:text-brand-emerald ${FOCUS_RING}`}
         >
           <span className="min-w-0 [overflow-wrap:anywhere]">{isBn ? source.titleBn : source.titleEn}</span>
           <ExternalLink className="size-3.5 shrink-0 text-text-muted group-hover:text-brand-emerald" aria-hidden="true" />
@@ -242,7 +242,7 @@ export default function OfficialResourcesPage({ lang, onNavigate }: OfficialReso
           onClick={(event) => followInternalLink(event, source.pages[0])}
           aria-label={`${copy.guideLinkLabel}: ${isBn ? source.titleBn : source.titleEn}`}
           data-print-hide
-          className={`inline-flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-md text-xs font-semibold text-brand-emerald underline-offset-4 hover:underline active:text-brand-navy ${FOCUS_RING}`}
+          className={`inline-flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-control text-xs font-semibold text-brand-emerald underline-offset-4 hover:underline active:text-brand-navy ${FOCUS_RING}`}
         >
           {copy.guideLink}
           <ArrowRight className="size-3" aria-hidden="true" />
@@ -279,7 +279,7 @@ export default function OfficialResourcesPage({ lang, onNavigate }: OfficialReso
         {folded.length > 0 && (
           <details className="group/more border-t border-border-faint">
             <summary
-              className={`flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-md text-sm font-semibold text-brand-emerald hover:underline [&::-webkit-details-marker]:hidden ${FOCUS_RING}`}
+              className={`flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-control text-sm font-semibold text-brand-emerald hover:underline [&::-webkit-details-marker]:hidden ${FOCUS_RING}`}
             >
               <ChevronDown
                 className="size-4 transition-transform group-open/more:rotate-180 motion-reduce:transition-none"
@@ -374,7 +374,7 @@ export default function OfficialResourcesPage({ lang, onNavigate }: OfficialReso
               <button
                 type="button"
                 onClick={() => openJourney()}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-brand-gold px-4 text-sm font-black text-brand-navy transition-colors hover:bg-brand-gold-dark active:bg-brand-gold-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-panel bg-brand-gold px-4 text-sm font-black text-brand-navy transition-colors hover:bg-brand-gold-dark active:bg-brand-gold-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
               >
                 {fillResourceCopy(copy.journeyOpen, { count: journey.length }, locale)}
                 <ChevronDown className="size-4" aria-hidden="true" />
@@ -409,7 +409,7 @@ export default function OfficialResourcesPage({ lang, onNavigate }: OfficialReso
                           onClick={(event) => followInternalLink(event, stage.guide as string)}
                           aria-label={`${copy.guideLink}: ${stage[locale]}`}
                           data-print-hide
-                          className={`inline-flex min-h-11 items-center gap-1 whitespace-nowrap rounded-md text-xs font-semibold text-brand-emerald underline-offset-4 hover:underline ${FOCUS_RING}`}
+                          className={`inline-flex min-h-11 items-center gap-1 whitespace-nowrap rounded-control text-xs font-semibold text-brand-emerald underline-offset-4 hover:underline ${FOCUS_RING}`}
                         >
                           {copy.guideLink}
                           <ArrowRight className="size-3" aria-hidden="true" />
@@ -424,7 +424,7 @@ export default function OfficialResourcesPage({ lang, onNavigate }: OfficialReso
                           href={source.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={`group flex h-full min-h-14 items-center justify-between gap-3 rounded-xl border border-border-subtle bg-surface-soft px-4 py-3 transition-colors hover:border-brand-gold-dark hover:bg-brand-ivory active:bg-brand-ivory ${FOCUS_RING}`}
+                          className={`group flex h-full min-h-14 items-center justify-between gap-3 rounded-panel border border-border-subtle bg-surface-soft px-4 py-3 transition-colors hover:border-brand-gold-dark hover:bg-brand-ivory active:bg-brand-ivory ${FOCUS_RING}`}
                         >
                           <span className="min-w-0">
                             <span className="block text-sm font-semibold leading-snug text-brand-navy [overflow-wrap:anywhere]">
@@ -548,7 +548,7 @@ export default function OfficialResourcesPage({ lang, onNavigate }: OfficialReso
             <button
               type="button"
               onClick={clearFilters}
-              className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border-default bg-white px-3 text-sm font-semibold text-brand-navy transition-colors hover:border-brand-navy active:bg-slate-100 ${FOCUS_RING}`}
+              className={`inline-flex min-h-11 items-center gap-1.5 rounded-card border border-border-default bg-white px-3 text-sm font-semibold text-brand-navy transition-colors hover:border-brand-navy active:bg-slate-100 ${FOCUS_RING}`}
             >
               <X className="size-4" aria-hidden="true" />
               {copy.clear}
@@ -558,7 +558,7 @@ export default function OfficialResourcesPage({ lang, onNavigate }: OfficialReso
 
         {groups.length > 0 && (
           <nav aria-label={copy.jumpLabel} className="mt-4 border-t border-border-subtle pt-4">
-            <p className={`mb-2 text-[11px] font-bold text-text-secondary ${isBn ? "" : "uppercase tracking-[0.1em]"}`}>
+            <p className="mb-2 text-xs font-bold text-text-secondary">
               {copy.jumpLabel}
             </p>
             <ul className="flex flex-wrap gap-2">
@@ -569,7 +569,7 @@ export default function OfficialResourcesPage({ lang, onNavigate }: OfficialReso
                     className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-border-default bg-white px-3.5 text-xs font-semibold text-brand-navy transition-colors hover:border-brand-gold active:bg-slate-100 ${FOCUS_RING}`}
                   >
                     {group.sector[locale]}
-                    <span className={`${numberFont} text-[11px] font-bold tabular-nums text-text-muted`}>
+                    <span className={`${numberFont} text-xs font-bold tabular-nums text-text-muted`}>
                       {count(group.total)}
                     </span>
                   </a>
@@ -595,7 +595,7 @@ export default function OfficialResourcesPage({ lang, onNavigate }: OfficialReso
           <button
             type="button"
             onClick={clearFilters}
-            className={`mt-4 inline-flex min-h-12 items-center rounded-xl bg-brand-gold px-6 text-sm font-black text-brand-navy transition-colors hover:bg-brand-gold-dark active:bg-brand-gold-dark ${FOCUS_RING}`}
+            className={`mt-4 inline-flex min-h-12 items-center rounded-panel bg-brand-gold px-6 text-sm font-black text-brand-navy transition-colors hover:bg-brand-gold-dark active:bg-brand-gold-dark ${FOCUS_RING}`}
           >
             {copy.clear}
           </button>
@@ -677,7 +677,7 @@ export default function OfficialResourcesPage({ lang, onNavigate }: OfficialReso
                 <a
                   href={download.path}
                   download
-                  className={`mt-auto inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-navy px-4 text-sm font-bold text-white transition-colors hover:bg-brand-emerald active:bg-brand-emerald ${FOCUS_RING}`}
+                  className={`mt-auto inline-flex min-h-12 items-center justify-center gap-2 rounded-panel bg-brand-navy px-4 text-sm font-bold text-white transition-colors hover:bg-brand-emerald active:bg-brand-emerald ${FOCUS_RING}`}
                 >
                   <Download className="size-4" aria-hidden="true" />
                   {copy.downloadUral}
@@ -700,7 +700,7 @@ export default function OfficialResourcesPage({ lang, onNavigate }: OfficialReso
                 href={source.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`mt-auto inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold text-brand-navy ring-1 ring-inset ring-brand-navy/70 transition-colors hover:bg-brand-navy hover:text-white active:bg-brand-navy active:text-white ${FOCUS_RING}`}
+                className={`mt-auto inline-flex min-h-12 items-center justify-center gap-2 rounded-panel px-4 text-sm font-bold text-brand-navy ring-1 ring-inset ring-brand-navy/70 transition-colors hover:bg-brand-navy hover:text-white active:bg-brand-navy active:text-white ${FOCUS_RING}`}
               >
                 {copy.downloadOfficial.replace("{host}", source.host)}
                 <ExternalLink className="size-4" aria-hidden="true" />
@@ -762,7 +762,7 @@ export default function OfficialResourcesPage({ lang, onNavigate }: OfficialReso
         <a
           href={localPath("/contact")}
           onClick={(event) => followInternalLink(event, "/contact")}
-          className={`inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl border border-brand-navy bg-white px-6 text-sm font-black text-brand-navy transition-colors hover:bg-brand-navy hover:text-white active:bg-brand-navy active:text-white ${FOCUS_RING}`}
+          className={`inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-panel border border-brand-navy bg-white px-6 text-sm font-black text-brand-navy transition-colors hover:bg-brand-navy hover:text-white active:bg-brand-navy active:text-white ${FOCUS_RING}`}
         >
           {copy.reportCta}
           <ArrowRight className="size-4" aria-hidden="true" />
@@ -774,7 +774,7 @@ export default function OfficialResourcesPage({ lang, onNavigate }: OfficialReso
         href={localPath(GLOSSARY_PATH)}
         onClick={(event) => followInternalLink(event, GLOSSARY_PATH)}
         data-print-hide
-        className={`inline-flex min-h-11 items-center gap-2 self-start rounded-md text-sm font-semibold text-brand-emerald underline-offset-4 hover:underline ${FOCUS_RING}`}
+        className={`inline-flex min-h-11 items-center gap-2 self-start rounded-control text-sm font-semibold text-brand-emerald underline-offset-4 hover:underline ${FOCUS_RING}`}
       >
         <BookOpen className="size-4" aria-hidden="true" />
         {GLOSSARY_META[locale].navLabel}

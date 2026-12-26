@@ -18,7 +18,7 @@ export default function NotFoundRouteView({ context }: RouteViewProps) {
 
           {/* Hero Banner */}
 
-          <div className="bg-brand-navy rounded-3xl p-8 sm:p-12 text-center space-y-4">
+          <div className="bg-brand-navy rounded-panel p-8 sm:p-12 text-center space-y-4">
 
             <div className="font-mono text-6xl sm:text-7xl font-black text-[#F6B73C] opacity-20 select-none leading-none" aria-hidden="true">404</div>
 
@@ -76,7 +76,7 @@ export default function NotFoundRouteView({ context }: RouteViewProps) {
 
                 onClick={() => navigateTo(item.path)}
 
-                className="ural-card bg-white border border-slate-200 p-4 text-center hover:border-[#F6B73C] hover:shadow-md transition-all group"
+                className="ural-card bg-white border border-slate-200 p-4 text-center hover:border-[#F6B73C] hover:shadow-md transition-[color,background-color,border-color,box-shadow,transform,opacity] group"
 
               >
 
@@ -150,7 +150,7 @@ export default function NotFoundRouteView({ context }: RouteViewProps) {
 
           {/* Contact CTA */}
 
-          <div className="bg-brand-navy rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="bg-brand-navy rounded-panel p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
 
             <div>
 
@@ -176,7 +176,7 @@ export default function NotFoundRouteView({ context }: RouteViewProps) {
 
               rel="noopener noreferrer"
 
-              className="shrink-0 bg-[#F6B73C] hover:bg-[#e5a832] text-brand-navy font-bold text-xs px-4 py-2.5 rounded-xl transition-colors"
+              className="shrink-0 bg-[#F6B73C] hover:bg-[#e5a832] text-brand-navy font-bold text-xs px-4 py-2.5 rounded-panel transition-colors"
 
             >
 

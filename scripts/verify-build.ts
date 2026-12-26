@@ -535,8 +535,8 @@ const hotelsHubHtml = read(path.join(DIST_DIR, "hotels.html")) ?? "";
 const bnHotelsHubHtml = read(path.join(DIST_DIR, "bn", "hotels.html")) ?? "";
 check(
   destinationsHubHtml.includes("<h1>Destination Guides from Bangladesh</h1>") &&
-    (destinationsHubHtml.match(/class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"/g)?.length ?? 0) >= 10 &&
-    (bnDestinationsHubHtml.match(/class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"/g)?.length ?? 0) >= 10 &&
+    (destinationsHubHtml.match(/class="group overflow-hidden rounded-panel border border-slate-200 bg-white shadow-sm"/g)?.length ?? 0) >= 10 &&
+    (bnDestinationsHubHtml.match(/class="group overflow-hidden rounded-panel border border-slate-200 bg-white shadow-sm"/g)?.length ?? 0) >= 10 &&
     destinationsHubHtml.includes('alt="The Annapurna Himalayan range above Phewa Lake at dawn in Nepal" loading="eager" decoding="async" fetchpriority="high"') &&
     destinationsHubHtml.includes('href="/assets/images/destination_nepal_hero_20261101-1200.avif"') &&
     bnDestinationsHubHtml.includes('alt="নেপালের ফেওয়া লেকের ওপরে ভোরের আলোয় অন্নপূর্ণা হিমালয় পর্বতমালা" loading="eager" decoding="async" fetchpriority="high"'),
@@ -2245,7 +2245,7 @@ check(
 // The checklist checkbox is the one audited target-size failure: 16px -> 24px
 // (WCAG 2.2 SC 2.5.8). Keep the size class attached to the input.
 check(
-  /className="h-6 w-6 rounded text-\[#F6B73C\]/.test(
+  /className="h-6 w-6 rounded-chip text-\[#F6B73C\]/.test(
     fs.readFileSync(path.join(ROOT_DIR, "src", "App.tsx"), "utf8")
   ),
   "checklist checkbox keeps a 24px (h-6 w-6) touch target"
@@ -9890,13 +9890,14 @@ checkBangladeshHubBuild(DIST_DIR, check);
 
 // --- Design system v2: token layer, code layer and catalogue guards ---------
 // DESIGN.md is the contract; these guards make its code half true at build
-// time. Phase 0 added the tokens, this PR adds the shared primitives and the
-// internal catalogue. The repo-wide 12px floor and transition-all gates stay
-// non-blocking until the Phase 1 codemod removes the 442 legacy usages.
+// time. Phase 0 added the tokens and the shared primitives; the Phase 1
+// codemod moved the repo onto the 12px floor, named transitions and the
+// semantic radius scale, so the repo-wide gates are now blocking.
 {
   const escapeRe = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const requiredTokens: Array<[string, string]> = [
     ["--color-brand-red", "#CE1124"],
+    ["--text-xs--line-height", "1.5"],
     ["--radius-chip", "6px"],
     ["--radius-control", "10px"],
     ["--radius-action", "12px"],
@@ -9925,24 +9926,17 @@ checkBangladeshHubBuild(DIST_DIR, check);
       : `design tokens: missing in src/index.css: ${missingTokens.join(", ")}`
   );
 
-  // The visible radius codemod is Phase 1; the legacy :root values must not
-  // drift while the new names are being adopted.
-  const legacyRadius: Array<[string, string]> = [
-    ["--radius-sm", "6px"],
-    ["--radius-md", "10px"],
-    ["--radius-lg", "16px"],
-    ["--radius-xl", "20px"],
-    ["--radius-2xl", "24px"],
-    ["--radius-full", "9999px"],
-  ];
-  const changedLegacyRadius = legacyRadius
-    .filter(([name, value]) => !new RegExp(`${escapeRe(name)}\\s*:\\s*${escapeRe(value)}[;\\s]`).test(indexCss))
-    .map(([name]) => name);
+  // Phase 1 completed the radius codemod: the legacy :root radius values
+  // (including the retired 20px step) are gone and the semantic 6/10/12/16/24/
+  // 9999px @theme scale is the only radius scale.
+  const legacyRadiusDeclarations = ["sm", "md", "lg", "xl", "2xl", "3xl", "full"].filter((step) =>
+    new RegExp(`--radius-${step}\\s*:`).test(indexCss)
+  );
   check(
-    changedLegacyRadius.length === 0,
-    changedLegacyRadius.length === 0
-      ? "design tokens: legacy radius values untouched (the visible codemod is Phase 1)"
-      : `design tokens: legacy radius values changed before the Phase 1 codemod: ${changedLegacyRadius.join(", ")}`
+    legacyRadiusDeclarations.length === 0,
+    legacyRadiusDeclarations.length === 0
+      ? "design tokens: legacy :root --radius-* declarations removed; the 6/10/12/16/24/9999px semantic scale is the only radius scale"
+      : `design tokens: legacy radius declarations remain in src/index.css: ${legacyRadiusDeclarations.map((step) => `--radius-${step}`).join(", ")}`
   );
 
   // Owner ruling, 24 December 2026: one red token only (brand-red #CE1124,
@@ -9973,6 +9967,51 @@ checkBangladeshHubBuild(DIST_DIR, check);
     singleRedToken
       ? "design tokens: one red token only (--color-brand-red #CE1124; no derived red variants anywhere in src/)"
       : `design tokens: red must be the single --color-brand-red token; declared: ${redDeclarations.join(", ") || "none"}; variant references: ${redVariantLeaks.slice(0, 5).join(", ") || "none"}`
+  );
+
+  // Phase 1 repo-wide gates: the 12px floor, named transitions (<=200ms,
+  // no transition-all) and the semantic radius scale hold across src/ and the
+  // prerender script, not just inside src/components/ui/. Comment-only lines
+  // are stripped so the docs comments can name the retired patterns.
+  const floorSources = [
+    ...redSourceFiles,
+    ...(fs.existsSync(path.join(ROOT_DIR, "scripts", "prerender.ts"))
+      ? [path.join(ROOT_DIR, "scripts", "prerender.ts")]
+      : []),
+  ];
+  const floorSubTwelveHits: string[] = [];
+  const floorTransitionAllFiles: string[] = [];
+  const floorLegacyRadiusHits: string[] = [];
+  const floorLegacyRadius = /\brounded(?:-(?:t|b|l|r|tl|tr|bl|br))?(?:-(?:sm|md|lg|xl|2xl|3xl))\b|\brounded(?![\w-])|var\(--radius-(?:sm|md|lg|xl|2xl|full)\)/g;
+  for (const file of floorSources) {
+    const rawSource = fs.readFileSync(file, "utf8");
+    const source = rawSource.replace(/^[ \t]*(?:\*|\/\*|\/\/).*$/gm, "");
+    const relative = path.relative(ROOT_DIR, file).replace(/\\/g, "/");
+    for (const match of source.matchAll(/\btext-\[(\d+(?:\.\d+)?)px\]/g)) {
+      if (Number(match[1]) < 12) floorSubTwelveHits.push(`${relative}: ${match[0]}`);
+    }
+    if (/\btransition-all\b/.test(source)) floorTransitionAllFiles.push(relative);
+    for (const match of source.matchAll(floorLegacyRadius)) {
+      floorLegacyRadiusHits.push(`${relative}: ${match[0]}`);
+    }
+  }
+  check(
+    floorSubTwelveHits.length === 0,
+    floorSubTwelveHits.length === 0
+      ? `design system floor: 0 sub-12px arbitrary text utilities across src/ and scripts/prerender.ts (${floorSources.length} files)`
+      : `design system floor: ${floorSubTwelveHits.length} sub-12px arbitrary text utilities remain: ${floorSubTwelveHits.slice(0, 6).join("; ")}`
+  );
+  check(
+    floorTransitionAllFiles.length === 0,
+    floorTransitionAllFiles.length === 0
+      ? "design system motion: 0 transition-all utilities across src/ and scripts/prerender.ts (named properties only, <=200ms)"
+      : `design system motion: transition-all remains in ${floorTransitionAllFiles.length} files: ${floorTransitionAllFiles.slice(0, 6).join(", ")}`
+  );
+  check(
+    floorLegacyRadiusHits.length === 0,
+    floorLegacyRadiusHits.length === 0
+      ? "design system shapes: 0 legacy radius classes or variables across src/ and scripts/prerender.ts (semantic scale only)"
+      : `design system shapes: ${floorLegacyRadiusHits.length} legacy radius usages remain: ${floorLegacyRadiusHits.slice(0, 6).join("; ")}`
   );
 
   // The inline critical-CSS universal reset must sit inside @layer base: an
@@ -10050,6 +10089,18 @@ checkBangladeshHubBuild(DIST_DIR, check);
     uiProblems.length === 0
       ? `design system primitives: ${uiTsxFiles.length} source files use tokens only (no raw hex, no sub-12px text, no transition-all, no thick side stripe)`
       : `design system primitives: ${uiProblems.slice(0, 6).join("; ")}`
+  );
+
+  // QuickAnswer's label is one of the two permitted uppercase labels and uses
+  // the Meta step: 12px / 600 / uppercase / tracking-[0.12em].
+  const quickAnswerSource = read(path.join(ROOT_DIR, "src", "components", "QuickAnswer.tsx")) ?? "";
+  const quickAnswerLabelOk =
+    /text-xs[^"`]*font-semibold[^"`]*uppercase[^"`]*tracking-\[0\.12em\]/.test(quickAnswerSource);
+  check(
+    quickAnswerLabelOk,
+    quickAnswerLabelOk
+      ? "QuickAnswer label uses the Meta step (text-xs / 600 / uppercase / tracking-[0.12em])"
+      : "QuickAnswer label must use text-xs, font-semibold, uppercase and tracking-[0.12em] (DESIGN.md -> QuickAnswer)"
   );
 
   const stampSource = read(path.join(uiDir, "CheckedStamp.tsx")) ?? "";

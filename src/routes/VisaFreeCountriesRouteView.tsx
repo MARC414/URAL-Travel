@@ -46,7 +46,7 @@ function EntryBadge({ entry, label }: { entry: string; label?: string }) {
       : "bg-[#FDF0CC] text-[#8A5A00] ring-[#D4941A]/30";
   return (
     <span
-      className={`inline-block whitespace-nowrap rounded-full px-2.5 py-1 font-sans text-[11px] font-bold ring-1 ${tone}`}
+      className={`inline-block whitespace-nowrap rounded-full px-2.5 py-1 font-sans text-xs font-bold ring-1 ${tone}`}
     >
       {label ?? entry}
     </span>
@@ -56,7 +56,7 @@ function EntryBadge({ entry, label }: { entry: string; label?: string }) {
 const TABLE_ROWS = [...USABLE_NOW, ...COMMONLY_MISREAD];
 
 const TH_CLASS =
-  "px-3 py-2.5 font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500";
+  "px-3 py-2.5 font-sans text-xs font-bold text-slate-500";
 const TD_CLASS = "px-3 py-3 text-sm leading-relaxed text-slate-700";
 
 /**
@@ -69,7 +69,7 @@ const TD_CLASS = "px-3 py-3 text-sm leading-relaxed text-slate-700";
 function DestinationTable({ isBn }: { isBn: boolean }) {
   const pick = <T,>(english: T, bengali: T): T => (isBn ? bengali : english);
   return (
-    <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+    <div className="overflow-x-auto rounded-panel border border-slate-200 bg-white">
       <table className="w-full min-w-[780px] border-collapse text-left">
         <caption className="sr-only">
           {isBn
@@ -128,7 +128,7 @@ function DestinationTable({ isBn }: { isBn: boolean }) {
 function CountReconciliationTable({ isBn }: { isBn: boolean }) {
   const pick = <T,>(english: T, bengali: T): T => (isBn ? bengali : english);
   return (
-    <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+    <div className="overflow-x-auto rounded-panel border border-slate-200 bg-white">
       <table className="w-full min-w-[640px] border-collapse text-left">
         <caption className="sr-only">
           {isBn
@@ -241,7 +241,7 @@ export default function VisaFreeCountriesRouteView({ context }: RouteViewProps) 
           {USABLE_NOW.map((entry) => (
             <article
               key={entry.country}
-              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6"
+              className="rounded-panel border border-slate-200 bg-white p-5 shadow-xs sm:p-6"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h3 className="ural-card-title font-serif text-lg font-bold text-slate-900">
@@ -255,19 +255,19 @@ export default function VisaFreeCountriesRouteView({ context }: RouteViewProps) 
 
               <dl className="mt-4 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-3">
                 <div>
-                  <dt className="font-sans text-[11px] font-bold uppercase tracking-[0.1em] text-slate-500">
+                  <dt className="font-sans text-xs font-bold text-slate-500">
                     {isBn ? "সর্বোচ্চ অবস্থান" : "Maximum stay"}
                   </dt>
                   <dd className="mt-0.5 font-mono text-sm font-semibold text-slate-800">{pick(entry.maxStay, entry.bn.maxStay)}</dd>
                 </div>
                 <div>
-                  <dt className="font-sans text-[11px] font-bold uppercase tracking-[0.1em] text-slate-500">
+                  <dt className="font-sans text-xs font-bold text-slate-500">
                     {isBn ? "খরচ" : "Cost"}
                   </dt>
                   <dd className="mt-0.5 font-mono text-sm font-semibold text-slate-800">{pick(entry.cost, entry.bn.cost)}</dd>
                 </div>
                 <div>
-                  <dt className="font-sans text-[11px] font-bold uppercase tracking-[0.1em] text-slate-500">
+                  <dt className="font-sans text-xs font-bold text-slate-500">
                     {isBn ? "ঢাকা থেকে" : "From Dhaka"}
                   </dt>
                   <dd className="mt-0.5 flex items-center gap-1.5 font-mono text-sm font-semibold text-slate-800">
@@ -280,7 +280,7 @@ export default function VisaFreeCountriesRouteView({ context }: RouteViewProps) 
               <p className="mt-4 text-sm leading-relaxed text-slate-700">{pick(entry.note, entry.bn.note)}</p>
 
               {pick(entry.caveat, entry.bn.caveat) ? (
-                <p className="mt-3 flex gap-2 rounded-lg bg-bg-subtle p-3 text-sm leading-relaxed text-slate-700">
+                <p className="mt-3 flex gap-2 rounded-card bg-bg-subtle p-3 text-sm leading-relaxed text-slate-700">
                   <AlertTriangle size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-[#8A5A00]" />
                   <span>{pick(entry.caveat, entry.bn.caveat)}</span>
                 </p>
@@ -337,7 +337,7 @@ export default function VisaFreeCountriesRouteView({ context }: RouteViewProps) 
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5">
+          <div className="rounded-panel border border-slate-200 bg-white p-5">
             <h3 className="ural-card-title font-serif text-base font-bold text-slate-900">
               {isBn ? "সম্পূর্ণ ভিসা-মুক্ত" : "Visa-free entry"}
             </h3>
@@ -356,7 +356,7 @@ export default function VisaFreeCountriesRouteView({ context }: RouteViewProps) 
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5">
+          <div className="rounded-panel border border-slate-200 bg-white p-5">
             <h3 className="ural-card-title font-serif text-base font-bold text-slate-900">
               {isBn ? "অন-অ্যারাইভাল ভিসা" : "Visa on arrival"}
             </h3>
@@ -395,7 +395,7 @@ export default function VisaFreeCountriesRouteView({ context }: RouteViewProps) 
           </p>
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+        <div className="overflow-hidden rounded-panel border border-slate-200 bg-white">
           <div className="p-5">
             <h3 className="ural-card-title font-serif text-base font-bold text-slate-900">
               {isBn ? "নামলেই সে দেশের প্রবেশের নিয়ম প্রযোজ্য" : "One rule: land, and that country's entry rules apply"}
@@ -475,7 +475,7 @@ export default function VisaFreeCountriesRouteView({ context }: RouteViewProps) 
           </p>
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+        <div className="overflow-hidden rounded-panel border border-slate-200 bg-white">
           {COMMONLY_MISREAD.map((entry, index) => (
             <div
               key={entry.country}
@@ -511,7 +511,7 @@ export default function VisaFreeCountriesRouteView({ context }: RouteViewProps) 
         </h2>
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {ALWAYS_CARRY.map((row) => (
-            <li key={row.item} className="flex gap-3 rounded-2xl border border-slate-200 bg-white p-4">
+            <li key={row.item} className="flex gap-3 rounded-panel border border-slate-200 bg-white p-4">
               <CheckCircle2 size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-emerald-700" />
               <div>
                 <p className="font-sans text-sm font-bold text-slate-900">
@@ -531,7 +531,7 @@ export default function VisaFreeCountriesRouteView({ context }: RouteViewProps) 
         <h2 className="ural-section-title font-serif text-2xl font-bold text-slate-900">
           {isBn ? "আরও কী জানতে চান ভ্রমণার্থীরা?" : "What else do travellers ask?"}
         </h2>
-        <div className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+        <div className="divide-y divide-slate-200 overflow-hidden rounded-panel border border-slate-200 bg-white">
           {VISA_FREE_FAQS.map((faq) => (
             <details key={faq.question} className="group">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C]">
@@ -553,8 +553,8 @@ export default function VisaFreeCountriesRouteView({ context }: RouteViewProps) 
       </section>
 
       {/* ── Verification note ────────────────────────────────────────────── */}
-      <aside className="rounded-2xl bg-bg-subtle p-5 ring-1 ring-brand-navy/[0.07]">
-        <p className="font-sans text-[11px] font-bold uppercase tracking-[0.1em] text-brand-navy">
+      <aside className="rounded-panel bg-bg-subtle p-5 ring-1 ring-brand-navy/[0.07]">
+        <p className="font-sans text-xs font-bold text-brand-navy">
           {isBn ? "যাচাই ও দায়বদ্ধতা" : "How this list was verified"}
         </p>
         <p className="mt-2 text-sm leading-relaxed text-slate-700">

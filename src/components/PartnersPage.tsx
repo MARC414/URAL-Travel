@@ -74,7 +74,7 @@ export default function PartnersPage({ lang, onNavigate }: PartnersPageProps) {
           {copy.modelPoints.map((point, index) => (
             <li key={index} className="flex gap-3 text-sm text-slate-600 leading-relaxed">
               <span
-                className="w-6 h-6 rounded-full bg-brand-navy text-brand-gold text-[11px] font-bold tabular-nums flex items-center justify-center shrink-0 mt-0.5"
+                className="w-6 h-6 rounded-full bg-brand-navy text-brand-gold text-xs font-bold tabular-nums flex items-center justify-center shrink-0 mt-0.5"
                 aria-hidden="true"
               >
                 {index + 1}
@@ -128,7 +128,7 @@ export default function PartnersPage({ lang, onNavigate }: PartnersPageProps) {
             <h3 className="ural-card-title font-serif text-sm font-bold text-slate-800">
               {group.heading}
             </h3>
-            <div className="overflow-x-auto rounded-xl border border-border-subtle">
+            <div className="overflow-x-auto rounded-panel border border-border-subtle">
               <table className="min-w-[36rem] w-full border-collapse text-left text-xs">
                 <thead className="bg-slate-100 text-brand-navy">
                   <tr>
@@ -245,7 +245,7 @@ export default function PartnersPage({ lang, onNavigate }: PartnersPageProps) {
       </section>
 
       {/* Contact */}
-      <section className="bg-brand-navy rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <section className="bg-brand-navy rounded-panel p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h2 className="ural-section-title text-white font-serif text-lg font-bold">
             {copy.contactHeading}
@@ -256,14 +256,14 @@ export default function PartnersPage({ lang, onNavigate }: PartnersPageProps) {
           href="https://wa.me/8801784385335"
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-brand-gold hover:bg-brand-gold-dark text-brand-navy font-bold text-xs px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-1.5 shrink-0"
+          className="bg-brand-gold hover:bg-brand-gold-dark text-brand-navy font-bold text-xs px-4 py-2.5 rounded-panel transition-colors inline-flex items-center gap-1.5 shrink-0"
         >
           <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
           WhatsApp +8801784385335
         </a>
       </section>
 
-      <p className="text-center text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+      <p className="text-center text-xs font-semibold text-slate-500">
         {copy.footerNote}
       </p>
     </div>

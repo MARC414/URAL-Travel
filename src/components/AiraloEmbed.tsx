@@ -17,22 +17,22 @@ const yesimUrl = () => AFFILIATE_LINKS.yesim;
  */
 export function AiraloEmbed({ lang = "en" }: { lang?: "en" | "bn" }) {
   return (
-    <section className="w-full space-y-3.5 overflow-hidden rounded-xl border border-slate-100 bg-slate-50/80 p-4 font-sans sm:p-5">
+    <section className="w-full space-y-3.5 overflow-hidden rounded-panel border border-slate-100 bg-slate-50/80 p-4 font-sans sm:p-5">
       <div className="flex items-center gap-2.5">
-        <div className="rounded-lg bg-red-500/10 p-1.5 text-red-600" aria-hidden="true">
+        <div className="rounded-card bg-red-500/10 p-1.5 text-red-600" aria-hidden="true">
           <Wifi size={18} />
         </div>
         <div>
           <h4 className="font-serif text-sm font-black text-slate-900">
             Travel eSIM plans
           </h4>
-          <p className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
+          <p className="text-xs font-mono text-slate-500">
             Airalo · Yesim
           </p>
         </div>
       </div>
 
-      <p className="text-[11px] leading-relaxed text-slate-600">
+      <p className="text-xs leading-relaxed text-slate-600">
         Choose your destination and plan on the provider’s site. Check coverage,
         data allowance, validity, device compatibility, activation rules, and the
         current price before you buy.
@@ -43,7 +43,7 @@ export function AiraloEmbed({ lang = "en" }: { lang?: "en" | "bn" }) {
           href={airaloUrl()}
           target="_blank"
           rel="noopener noreferrer sponsored"
-          className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2.5 text-center text-xs font-bold text-white transition-colors hover:bg-slate-800"
+          className="flex w-full items-center justify-center gap-1.5 rounded-card bg-slate-900 px-3 py-2.5 text-center text-xs font-bold text-white transition-colors hover:bg-slate-800"
         >
           <span>Browse Airalo plans</span>
           <ExternalLink size={11} aria-hidden="true" />
@@ -53,14 +53,14 @@ export function AiraloEmbed({ lang = "en" }: { lang?: "en" | "bn" }) {
           href={yesimUrl()}
           target="_blank"
           rel="noopener noreferrer sponsored"
-          className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#F6B73C] px-3 py-2.5 text-center text-xs font-bold text-brand-navy transition-colors hover:bg-[#ffc654]"
+          className="flex w-full items-center justify-center gap-1.5 rounded-card bg-[#F6B73C] px-3 py-2.5 text-center text-xs font-bold text-brand-navy transition-colors hover:bg-[#ffc654]"
         >
           <span>Browse Yesim plans</span>
           <ExternalLink size={11} aria-hidden="true" />
         </a>
       </div>
 
-      <p className="text-[10px] leading-relaxed text-slate-500">
+      <p className="text-xs leading-relaxed text-slate-500">
         Prices, country coverage, and plan terms can change. Confirm them with the
         provider. Keeping a Bangladesh SIM available for OTPs depends on your
         phone, mobile operator, and roaming settings; check possible charges.

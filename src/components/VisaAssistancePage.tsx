@@ -147,7 +147,7 @@ export default function VisaAssistancePage({ lang, onNavigate }: VisaAssistanceP
           {copy.steps.map((step, index) => (
             <li key={step.title} className="ural-card bg-white border border-border-subtle p-4 flex gap-3">
               <span
-                className="w-6 h-6 rounded-full bg-brand-navy text-brand-gold text-[11px] font-bold tabular-nums flex items-center justify-center shrink-0 mt-0.5"
+                className="w-6 h-6 rounded-full bg-brand-navy text-brand-gold text-xs font-bold tabular-nums flex items-center justify-center shrink-0 mt-0.5"
                 aria-hidden="true"
               >
                 {index + 1}
@@ -255,7 +255,7 @@ export default function VisaAssistancePage({ lang, onNavigate }: VisaAssistanceP
 
       {/* Apply */}
       {applyHref && (
-        <section className="bg-brand-navy rounded-2xl p-5 sm:p-6 space-y-3">
+        <section className="bg-brand-navy rounded-panel p-5 sm:p-6 space-y-3">
           <h2 className="ural-section-title text-white font-serif text-lg font-bold">
             {copy.applyHeading}
           </h2>
@@ -264,7 +264,7 @@ export default function VisaAssistancePage({ lang, onNavigate }: VisaAssistanceP
             href={applyHref}
             target="_blank"
             rel="noopener noreferrer sponsored"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand-gold hover:bg-brand-gold-dark text-brand-navy font-bold text-sm px-5 py-3 transition-colors"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-panel bg-brand-gold hover:bg-brand-gold-dark text-brand-navy font-bold text-sm px-5 py-3 transition-colors"
           >
             {copy.applyLinkLabel}
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" strokeWidth={2.4} />

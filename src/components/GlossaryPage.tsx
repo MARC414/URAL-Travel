@@ -101,7 +101,7 @@ export default function GlossaryPage({ lang, onNavigate }: GlossaryPageProps) {
                 href={localPath(term.guide)}
                 onClick={(event) => followInternalLink(event, term.guide as string)}
                 aria-label={`${copy.guideLink}: ${primary}`}
-                className={`inline-flex min-h-11 items-center gap-1 rounded-md text-xs font-semibold text-brand-emerald underline-offset-4 hover:underline ${FOCUS_RING}`}
+                className={`inline-flex min-h-11 items-center gap-1 rounded-control text-xs font-semibold text-brand-emerald underline-offset-4 hover:underline ${FOCUS_RING}`}
               >
                 {copy.guideLink}
                 <ArrowRight className="size-3" aria-hidden="true" />
@@ -113,7 +113,7 @@ export default function GlossaryPage({ lang, onNavigate }: GlossaryPageProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${copy.sourceLink}: ${primary} (${copy.opensNewTab})`}
-                className={`inline-flex min-h-11 items-center gap-1.5 rounded-md text-xs font-semibold text-brand-navy underline-offset-4 hover:underline ${FOCUS_RING}`}
+                className={`inline-flex min-h-11 items-center gap-1.5 rounded-control text-xs font-semibold text-brand-navy underline-offset-4 hover:underline ${FOCUS_RING}`}
               >
                 <Landmark className="size-3.5 text-brand-gold-ink" aria-hidden="true" />
                 {hostOf(term.source)}
@@ -171,7 +171,7 @@ export default function GlossaryPage({ lang, onNavigate }: GlossaryPageProps) {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={copy.searchPlaceholder}
-              className={`h-14 w-full select-text rounded-xl bg-white pl-12 pr-4 text-base text-brand-navy placeholder:text-text-muted ${FOCUS_RING}`}
+              className={`h-14 w-full select-text rounded-panel bg-white pl-12 pr-4 text-base text-brand-navy placeholder:text-text-muted ${FOCUS_RING}`}
             />
           </span>
         </label>
@@ -190,7 +190,7 @@ export default function GlossaryPage({ lang, onNavigate }: GlossaryPageProps) {
             >
               {option.label}
               <span
-                className={`${numberFont} text-[11px] font-bold tabular-nums ${topic === option.id ? "text-brand-gold" : "text-text-muted"}`}
+                className={`${numberFont} text-xs font-bold tabular-nums ${topic === option.id ? "text-brand-gold" : "text-text-muted"}`}
               >
                 {count(option.total)}
               </span>
@@ -211,7 +211,7 @@ export default function GlossaryPage({ lang, onNavigate }: GlossaryPageProps) {
               setQuery("");
               setTopic("all");
             }}
-            className={`mt-4 inline-flex min-h-12 items-center gap-2 rounded-xl bg-brand-gold px-6 text-sm font-black text-brand-navy transition-colors hover:bg-brand-gold-dark active:bg-brand-gold-dark ${FOCUS_RING}`}
+            className={`mt-4 inline-flex min-h-12 items-center gap-2 rounded-panel bg-brand-gold px-6 text-sm font-black text-brand-navy transition-colors hover:bg-brand-gold-dark active:bg-brand-gold-dark ${FOCUS_RING}`}
           >
             <X className="size-4" aria-hidden="true" />
             {copy.clear}
@@ -246,7 +246,7 @@ export default function GlossaryPage({ lang, onNavigate }: GlossaryPageProps) {
         <a
           href={localPath(OFFICIAL_RESOURCES_PATH)}
           onClick={(event) => followInternalLink(event, OFFICIAL_RESOURCES_PATH)}
-          className={`inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-brand-navy px-6 text-sm font-bold text-white transition-colors hover:bg-brand-emerald active:bg-brand-emerald ${FOCUS_RING}`}
+          className={`inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-panel bg-brand-navy px-6 text-sm font-bold text-white transition-colors hover:bg-brand-emerald active:bg-brand-emerald ${FOCUS_RING}`}
         >
           <Landmark className="size-4" aria-hidden="true" />
           {copy.resourcesCta}

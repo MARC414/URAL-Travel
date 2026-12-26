@@ -587,23 +587,23 @@ export const RADICAL_STORAGE_BLOG_PLACEMENTS: Record<string, RadicalStorageBlogP
 export function LoadingSkeleton({ minHeight = 220, label }: { minHeight?: number; label: string }) {
   return (
     <div
-      className="w-full flex flex-col justify-between p-5 bg-slate-50/80 border border-slate-200/60 rounded-xl animate-pulse"
+      className="w-full flex flex-col justify-between p-5 bg-slate-50/80 border border-slate-200/60 rounded-panel animate-pulse"
       style={{ minHeight }}
     >
       <div className="space-y-4">
         <div className="flex items-center space-x-3">
-          <div className="w-8 h-8 rounded-lg bg-slate-200" />
-          <div className="h-4 bg-slate-200 rounded w-1/3" />
+          <div className="w-8 h-8 rounded-card bg-slate-200" />
+          <div className="h-4 bg-slate-200 rounded-chip w-1/3" />
         </div>
         <div className="space-y-2">
-          <div className="h-3 bg-slate-200 rounded w-5/6" />
-          <div className="h-3 bg-slate-200 rounded w-full" />
-          <div className="h-3 bg-slate-200 rounded w-2/3" />
+          <div className="h-3 bg-slate-200 rounded-chip w-5/6" />
+          <div className="h-3 bg-slate-200 rounded-chip w-full" />
+          <div className="h-3 bg-slate-200 rounded-chip w-2/3" />
         </div>
       </div>
       <div className="flex items-center gap-2 pt-4 border-t border-slate-200/40">
         <div className="w-3.5 h-3.5 border-2 border-slate-300 border-t-slate-500 rounded-full animate-spin" />
-        <span className="text-[11px] font-mono tracking-tight font-medium text-slate-500">
+        <span className="text-xs font-mono font-medium text-slate-500">
           {label}
         </span>
       </div>
@@ -663,8 +663,8 @@ export function PartnerLinkButton({
       onClick={handleClick}
       className={
         variant === "dark"
-          ? "inline-flex items-center gap-1.5 bg-[#F6B73C] text-brand-navy hover:bg-[#ffc654] font-bold text-xs px-4 py-2.5 rounded-lg transition-colors cursor-pointer"
-          : "inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 border border-slate-200 hover:border-[#F6B73C] text-brand-navy font-semibold text-xs px-4 py-2.5 rounded-lg transition-colors cursor-pointer"
+          ? "inline-flex items-center gap-1.5 bg-[#F6B73C] text-brand-navy hover:bg-[#ffc654] font-bold text-xs px-4 py-2.5 rounded-card transition-colors cursor-pointer"
+          : "inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 border border-slate-200 hover:border-[#F6B73C] text-brand-navy font-semibold text-xs px-4 py-2.5 rounded-card transition-colors cursor-pointer"
       }
     >
       {label} {sameOrigin ? <ArrowRight size={12} /> : <ExternalLink size={12} />}
@@ -695,13 +695,13 @@ export function RadicalStorageContextualCallout({
   return (
     <aside
       aria-label={isBn ? "লাগেজ স্টোরেজ ও চেক-আউট লজিস্টিকস টিপস" : "Luggage Storage & Check-Out Logistics Tip"}
-      className="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-5 sm:p-6 space-y-3 text-left"
+      className="bg-amber-50/70 border border-amber-200/80 rounded-panel p-5 sm:p-6 space-y-3 text-left"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-[10px] font-mono font-bold uppercase tracking-wider bg-brand-navy text-[#F6B73C] px-2.5 py-1 rounded-md">
+        <span className="text-xs font-mono font-bold bg-brand-navy text-[#F6B73C] px-2.5 py-1 rounded-control">
           {isBn ? placement.badgeBn : placement.badgeEn}
         </span>
-        <span className="text-[11px] font-mono text-slate-500">
+        <span className="text-xs font-mono text-slate-500">
           {isBn ? "৩,০০০+ ভেরিফায়েড লাগেজ পয়েন্ট · €3,000 ইনস্যুরেন্স" : "Verified Bag Drop Network · Insured up to €3,000"}
         </span>
       </div>
@@ -743,7 +743,7 @@ export function RadicalStorageContextualCallout({
           }
           variant="dark"
         />
-        <span className="text-[11px] text-slate-500 font-mono">
+        <span className="text-xs text-slate-500 font-mono">
           {isBn
             ? "ডুয়াল-কারেন্সি কার্ডে তাৎক্ষণিক অনলাইন বুকিং · ফ্রি ক্যান্সেলেশন"
             : "Instant online QR booking with BD Dual-Currency Card · Free cancellation"}
@@ -994,13 +994,13 @@ export function MultiPartnerBlogCallout({
             ? "পার্টনার ট্রাভেল টুলস ও ডিসকাউন্ট"
             : "Recommended Partner Travel Tools"
       }
-      className="bg-emerald-50/60 border border-emerald-200/80 rounded-2xl p-5 sm:p-6 space-y-3 text-left"
+      className="bg-emerald-50/60 border border-emerald-200/80 rounded-panel p-5 sm:p-6 space-y-3 text-left"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-[10px] font-mono font-bold uppercase tracking-wider bg-brand-navy text-[#F6B73C] px-2.5 py-1 rounded-md">
+        <span className="text-xs font-mono font-bold bg-brand-navy text-[#F6B73C] px-2.5 py-1 rounded-control">
           {isBn ? placement.badgeBn : placement.badgeEn}
         </span>
-        <span className="text-[11px] font-mono text-slate-500">
+        <span className="text-xs font-mono text-slate-500">
           {primaryIsSameOrigin
             ? isBn
               ? "URAL ফ্লাইট সার্চ · ভেরিফায়েড পার্টনার টুলস"
@@ -1165,10 +1165,10 @@ export function TravelpayoutsReferralCallout({
   return (
     <aside
       aria-label={isBn ? "ট্রাভেল ক্রিয়েটরদের জন্য Travelpayouts রেফারেল" : "Travelpayouts referral for travel creators"}
-      className="bg-sky-50/70 border border-sky-200/80 rounded-2xl p-5 sm:p-6 space-y-3 text-left"
+      className="bg-sky-50/70 border border-sky-200/80 rounded-panel p-5 sm:p-6 space-y-3 text-left"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-[10px] font-mono font-bold uppercase tracking-wider bg-brand-navy text-[#F6B73C] px-2.5 py-1 rounded-md">
+        <span className="text-xs font-mono font-bold bg-brand-navy text-[#F6B73C] px-2.5 py-1 rounded-control">
           {isBn ? placement.badgeBn : placement.badgeEn}
         </span>
       </div>
@@ -1194,7 +1194,7 @@ export function TravelpayoutsReferralCallout({
           variant="dark"
         />
       </div>
-      <p className="text-[11px] text-slate-500 leading-relaxed">
+      <p className="text-xs text-slate-500 leading-relaxed">
         {isBn ? placement.disclosureBn : placement.disclosureEn}
       </p>
     </aside>

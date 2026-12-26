@@ -546,7 +546,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
   return (
     <div className="space-y-14 animate-fade-in">
       {/* 1. HERO SECTION — GLOBAL ATTRACTIONS & SKIP-THE-LINE HUB */}
-      <div className="bg-brand-navy text-white rounded-3xl p-6 sm:p-10 lg:p-12 border border-slate-800 shadow-xl space-y-8">
+      <div className="bg-brand-navy text-white rounded-panel p-6 sm:p-10 lg:p-12 border border-slate-800 shadow-xl space-y-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
 
@@ -596,7 +596,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
                 href={AFFILIATE_LINKS.tiqets}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                className="bg-[#F6B73C] hover:bg-[#ffc654] text-brand-navy font-bold text-xs px-5 py-3 rounded-xl transition-colors inline-flex items-center gap-2 cursor-pointer"
+                className="bg-[#F6B73C] hover:bg-[#ffc654] text-brand-navy font-bold text-xs px-5 py-3 rounded-panel transition-colors inline-flex items-center gap-2 cursor-pointer"
               >
                 <span>
                   {isBn
@@ -612,7 +612,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
                   data-affiliate-placement="experiences_hotel_collection"
                   target="_blank"
                   rel="noopener noreferrer sponsored"
-                  className="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-xs px-5 py-3 rounded-xl transition-colors inline-flex items-center gap-2 cursor-pointer"
+                  className="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-xs px-5 py-3 rounded-panel transition-colors inline-flex items-center gap-2 cursor-pointer"
                 >
                   <span>
                     {isBn
@@ -632,7 +632,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
                   data-affiliate-placement="experiences_klook_tours_activities"
                   target="_blank"
                   rel="noopener noreferrer sponsored"
-                  className="bg-slate-700 hover:bg-slate-600 border border-slate-600 text-white font-semibold text-xs px-5 py-3 rounded-xl transition-colors inline-flex items-center gap-2 cursor-pointer"
+                  className="bg-slate-700 hover:bg-slate-600 border border-slate-600 text-white font-semibold text-xs px-5 py-3 rounded-panel transition-colors inline-flex items-center gap-2 cursor-pointer"
                 >
                   <span>
                     {isBn ? "Klook ট্যুর ও অ্যাক্টিভিটি" : "Klook Tours & Activities"}
@@ -644,7 +644,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
                 href={resolvePartnerUrl(AFFILIATE_LINKS.goCity)}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                className="bg-amber-400/15 hover:bg-amber-400/25 border border-[#F6B73C]/50 text-[#F6B73C] font-bold text-xs px-5 py-3 rounded-xl transition-colors inline-flex items-center gap-2 cursor-pointer"
+                className="bg-amber-400/15 hover:bg-amber-400/25 border border-[#F6B73C]/50 text-[#F6B73C] font-bold text-xs px-5 py-3 rounded-panel transition-colors inline-flex items-center gap-2 cursor-pointer"
               >
                 <span>
                   {isBn
@@ -654,7 +654,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
                 <ExternalLink size={13} />
               </a>
             </div>
-            <p className="max-w-2xl text-[11px] leading-relaxed text-slate-300">
+            <p className="max-w-2xl text-xs leading-relaxed text-slate-300">
               {isBn
                 ? "Klook-এর হোটেল লিংক সাধারণ তালিকা খোলে—নির্বাচিত হোটেল বা তারিখের লাইভ কোট নয়। গন্তব্য, তারিখ ও অতিথি আবার দিন। যোগ্য বুকিংয়ে URAL কমিশন পেতে পারে; এটি ভ্রমণকারীর জন্য ছাড় নয়।"
                 : "The Klook hotel link opens a general collection—not a live quote for a selected property or dates. Re-enter destination, dates and guests. URAL may earn commission on qualifying bookings; this is not a traveller discount."}
@@ -662,10 +662,10 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
           </div>
 
           {/* Right Column: Interactive Bundle & Availability Calculator (Widget 3 Equivalent) */}
-          <div className="lg:col-span-5 bg-brand-navy border border-slate-700/80 rounded-2xl p-6 space-y-4 shadow-lg">
+          <div className="lg:col-span-5 bg-brand-navy border border-slate-700/80 rounded-panel p-6 space-y-4 shadow-lg">
             <div className="flex items-center justify-between border-b border-slate-700/80 pb-3">
               <div>
-                <span className="text-[11px] font-mono text-[#F6B73C] font-semibold block">
+                <span className="text-xs font-mono text-[#F6B73C] font-semibold block">
                   {isBn ? "লাইভ সিটি পাস ও কস্ট ক্যালকুলেটর" : "City Pass & Availability Planner"}
                 </span>
                 <h2 className="ural-section-title font-serif text-base sm:text-lg font-bold text-white">
@@ -686,7 +686,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
                   id="exp-calc-city-select"
                   value={calcCityId}
                   onChange={(e) => setCalcCityId(e.target.value)}
-                  className="w-full bg-brand-navy border border-slate-700 rounded-xl px-3.5 py-2.5 text-white font-medium focus:outline-none focus:border-[#F6B73C]"
+                  className="w-full bg-brand-navy border border-slate-700 rounded-panel px-3.5 py-2.5 text-white font-medium focus:outline-none focus:border-[#F6B73C]"
                 >
                   <optgroup label="Europe, UK & USA (Tiqets Official)">
                     <option value="paris">Paris, France (Louvre + Seine + Eiffel)</option>
@@ -712,7 +712,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
                     type="date"
                     value={travelDate}
                     onChange={(e) => setTravelDate(e.target.value)}
-                    className="w-full bg-brand-navy border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-xs focus:outline-none focus:border-[#F6B73C]"
+                    className="w-full bg-brand-navy border border-slate-700 rounded-panel px-3 py-2 text-white font-mono text-xs focus:outline-none focus:border-[#F6B73C]"
                   />
                 </div>
 
@@ -720,7 +720,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
                   <label className="block text-slate-300 font-medium mb-1">
                     {isBn ? `৩. যাত্রী সংখ্যা (${ticketCount} জন):` : `3. Travelers (${ticketCount}):`}
                   </label>
-                  <div className="flex items-center bg-brand-navy border border-slate-700 rounded-xl overflow-hidden">
+                  <div className="flex items-center bg-brand-navy border border-slate-700 rounded-panel overflow-hidden">
                     <button
                       type="button"
                       onClick={() => setTicketCount(Math.max(1, ticketCount - 1))}
@@ -743,7 +743,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
               </div>
 
               {/* Calculated Output */}
-              <div className="bg-brand-navy border border-slate-800 rounded-xl p-4 space-y-2">
+              <div className="bg-brand-navy border border-slate-800 rounded-panel p-4 space-y-2">
                 <div className="flex items-center justify-between text-xs text-slate-400">
                   <span>
                     {isBn
@@ -756,7 +756,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
                   <span className="text-2xl font-serif font-bold text-[#F6B73C] tabular-nums">
                     ৳ {bundleTotalBdt.toLocaleString()} BDT
                   </span>
-                  <span className="text-[11px] text-slate-400 font-mono tabular-nums">
+                  <span className="text-xs text-slate-400 font-mono tabular-nums">
                     (৳ {bundlePerPersonBdt.toLocaleString()} / {isBn ? "জন" : "person"})
                   </span>
                 </div>
@@ -779,7 +779,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
                   }
                   target="_blank"
                   rel="noopener noreferrer sponsored"
-                  className="w-full bg-[#F6B73C] hover:bg-[#ffc654] text-brand-navy font-bold text-xs py-3 px-4 rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full bg-[#F6B73C] hover:bg-[#ffc654] text-brand-navy font-bold text-xs py-3 px-4 rounded-panel transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <span>
                     {activeCalcCity.provider === "tiqets"
@@ -802,7 +802,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
       <div className="space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-4">
           {/* Region Filter Tabs */}
-          <div className="flex items-center gap-1.5 p-1.5 bg-slate-200/75 rounded-xl overflow-x-auto">
+          <div className="flex items-center gap-1.5 p-1.5 bg-slate-200/75 rounded-panel overflow-x-auto">
             {[
               {
                 id: "all" as const,
@@ -838,7 +838,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
                     setSelectedCityId("all");
                     onNavigate(tab.path);
                   }}
-                  className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                  className={`px-4 py-2 rounded-card text-xs font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] whitespace-nowrap cursor-pointer ${
                     isActive
                       ? "bg-brand-navy text-white shadow-xs"
                       : "text-slate-700 hover:text-slate-900"
@@ -855,7 +855,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
             <button
               type="button"
               onClick={() => setSelectedCityId("all")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+              className={`px-3 py-1.5 rounded-card text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
                 selectedCityId === "all"
                   ? "bg-slate-900 text-white"
                   : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
@@ -869,7 +869,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
                   key={hub.id}
                   type="button"
                   onClick={() => setSelectedCityId(hub.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-card text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
                     selectedCityId === hub.id
                       ? "bg-slate-900 text-white"
                       : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
@@ -884,9 +884,9 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
       </div>
 
       {/* 2A. CROSS-LINK: EXPLORE MORE ON ATTRACTIONS HUB */}
-      <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="bg-emerald-50 border border-emerald-200 rounded-panel p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="space-y-1.5">
-          <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-emerald-700 block">
+          <span className="text-xs font-mono font-bold text-emerald-700 block">
             {isBn ? "আরো অন্বেষণ করুন" : "Explore More"}
           </span>
           <h3 className="font-serif font-bold text-slate-900 text-sm sm:text-base">
@@ -906,7 +906,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
             e.preventDefault();
             onNavigate("/attractions");
           }}
-          className="bg-brand-navy hover:bg-slate-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+          className="bg-brand-navy hover:bg-slate-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-panel transition-colors inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
         >
           <span>{isBn ? "আকর্ষণ হাব দেখুন →" : "Browse Attractions Hub →"}</span>
           <ArrowRight size={12} />
@@ -954,7 +954,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
             <section
               key={hub.id}
               id={`city-hub-${hub.id}`}
-              className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 lg:p-10 space-y-6 shadow-xs"
+              className="bg-white border border-slate-200 rounded-panel p-6 sm:p-8 lg:p-10 space-y-6 shadow-xs"
             >
               {/* City Header */}
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-slate-100 pb-5">
@@ -988,7 +988,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
                       href={resolvePartnerUrl(AFFILIATE_LINKS.kkday)}
                       target="_blank"
                       rel="noopener noreferrer sponsored"
-                      className="bg-cyan-50 hover:bg-cyan-100 text-[#0B192C] border border-cyan-300 font-bold text-xs px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                      className="bg-cyan-50 hover:bg-cyan-100 text-[#0B192C] border border-cyan-300 font-bold text-xs px-4 py-2.5 rounded-panel transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
                     >
                       <span>
                         {isPromoActive(KKDAY_PROMO.expiresAt)
@@ -1006,7 +1006,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
                     href={resolvePartnerUrl(AFFILIATE_LINKS.goCity)}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
-                    className="bg-amber-50 hover:bg-amber-100 text-brand-navy border border-amber-300 font-bold text-xs px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                    className="bg-amber-50 hover:bg-amber-100 text-brand-navy border border-amber-300 font-bold text-xs px-4 py-2.5 rounded-panel transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
                   >
                     <span>
                       {isBn
@@ -1019,7 +1019,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
                     href={resolvePartnerUrl(partnerUrl)}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
-                    className="bg-brand-navy hover:bg-slate-800 text-white font-semibold text-xs px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                    className="bg-brand-navy hover:bg-slate-800 text-white font-semibold text-xs px-4 py-2.5 rounded-panel transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
                   >
                     <span>
                       {isBn
@@ -1036,7 +1036,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
                 {hub.items.map((item) => (
                   <div
                     key={item.id}
-                    className="bg-slate-50/70 border border-slate-200/90 hover:border-brand-navy rounded-2xl p-5 flex flex-col justify-between space-y-5 transition-colors"
+                    className="bg-slate-50/70 border border-slate-200/90 hover:border-brand-navy rounded-panel p-5 flex flex-col justify-between space-y-5 transition-colors"
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between text-xs text-slate-500 font-mono">
@@ -1058,7 +1058,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
                     <div className="pt-4 border-t border-slate-200/80 space-y-3">
                       <div className="flex items-baseline justify-between">
                         <div>
-                          <span className="text-[11px] text-slate-500 block">
+                          <span className="text-xs text-slate-500 block">
                             {isBn ? "আনুমানিক BDT মূল্য" : "Estimated BDT Rate"}
                           </span>
                           <span className="text-base font-bold text-slate-900 font-mono tabular-nums">
@@ -1074,7 +1074,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
                         href={partnerUrl}
                         target="_blank"
                         rel="noopener noreferrer sponsored"
-                        className="w-full bg-white hover:bg-brand-navy text-brand-navy hover:text-white border border-slate-300 hover:border-brand-navy font-semibold text-xs py-2.5 px-4 rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="w-full bg-white hover:bg-brand-navy text-brand-navy hover:text-white border border-slate-300 hover:border-brand-navy font-semibold text-xs py-2.5 px-4 rounded-panel transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         <span>
                           {isBn
@@ -1089,7 +1089,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
               </div>
 
               {/* Airport Express & City Transit Bar */}
-              <div className="bg-slate-100/90 border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="bg-slate-100/90 border border-slate-200 rounded-panel p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
                   <div className="text-xs font-mono font-semibold text-brand-navy">
                     {isBn
@@ -1109,7 +1109,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
                     href={partnerUrl}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
-                    className="bg-[#F6B73C] hover:bg-[#ffc654] text-brand-navy font-bold text-xs px-4 py-2 rounded-xl transition-colors inline-flex items-center gap-1.5"
+                    className="bg-[#F6B73C] hover:bg-[#ffc654] text-brand-navy font-bold text-xs px-4 py-2 rounded-panel transition-colors inline-flex items-center gap-1.5"
                   >
                     <span>
                       {isBn ? "ট্রান্সফার পাস দেখুন" : `Reserve on ${partnerName}`}
@@ -1124,7 +1124,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
       </div>
 
       {/* 4. DUAL-CURRENCY CARD VS. PLATFORM CHECKOUT PAYMENT GUIDANCE BANNER */}
-      <div className="bg-brand-navy text-white rounded-3xl p-6 sm:p-10 border border-slate-800 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div className="bg-brand-navy text-white rounded-panel p-6 sm:p-10 border border-slate-800 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div className="lg:col-span-8 space-y-2">
           <div className="text-xs font-mono text-[#F6B73C]">
             {isBn
@@ -1148,7 +1148,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
             href="https://wa.me/8801784385335?text=Hi%20URAL%2C%20I%20have%20a%20question%20about%20paying%20for%20a%20Tiqets%20or%20Klook%20attraction%20pass%20with%20a%20Bangladeshi%20card."
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full bg-brand-emerald hover:bg-brand-emerald/90 text-white font-bold text-xs py-3.5 px-4 rounded-xl transition-colors flex items-center justify-center gap-2"
+            className="w-full bg-brand-emerald hover:bg-brand-emerald/90 text-white font-bold text-xs py-3.5 px-4 rounded-panel transition-colors flex items-center justify-center gap-2"
           >
             <span>
               {isBn
@@ -1162,7 +1162,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
               e.preventDefault();
               onNavigate("/blog/dual-currency-card-endorsement-bangladesh");
             }}
-            className="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs py-3 px-4 rounded-xl transition-colors cursor-pointer text-center"
+            className="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs py-3 px-4 rounded-panel transition-colors cursor-pointer text-center"
           >
             {isBn
               ? "কীভাবে পাসপোর্টে ডলার এন্ডোর্স করবেন পড়ুন →"

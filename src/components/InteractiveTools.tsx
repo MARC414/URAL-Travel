@@ -227,14 +227,14 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
         <div
           role="group"
             aria-label={isBn ? "ট্রাভেল টুল বেছে নিন" : "Choose a travel tool"}
-          className="grid w-full min-w-0 grid-cols-2 gap-1 rounded-lg border border-slate-800 bg-[#0c2033]/80 p-1 text-xs text-white sm:flex sm:w-auto sm:max-w-full sm:flex-wrap sm:justify-end"
+          className="grid w-full min-w-0 grid-cols-2 gap-1 rounded-card border border-slate-800 bg-[#0c2033]/80 p-1 text-xs text-white sm:flex sm:w-auto sm:max-w-full sm:flex-wrap sm:justify-end"
         >
           <button
             id="tool-nav-airports"
             type="button"
             aria-pressed={activeTool === "airports"}
             onClick={() => setActiveTool("airports")}
-            className={`min-h-11 px-2 py-2 rounded-md font-semibold leading-tight text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] sm:px-3 flex items-center justify-center gap-1.5 ${
+            className={`min-h-11 px-2 py-2 rounded-control font-semibold leading-tight text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] sm:px-3 flex items-center justify-center gap-1.5 ${
               activeTool === "airports" ? "bg-[#F6B73C] text-brand-navy shadow-sm" : "text-slate-300 hover:text-white"
             }`}
           >
@@ -246,7 +246,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
             type="button"
             aria-pressed={activeTool === "calculator"}
             onClick={() => setActiveTool("calculator")}
-            className={`min-h-11 px-2 py-2 rounded-md font-semibold leading-tight text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] sm:px-3 ${
+            className={`min-h-11 px-2 py-2 rounded-control font-semibold leading-tight text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] sm:px-3 ${
               activeTool === "calculator" ? "bg-[#F6B73C] text-brand-navy shadow-sm" : "text-slate-300 hover:text-white"
             }`}
           >
@@ -257,7 +257,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
             type="button"
             aria-pressed={activeTool === "converter"}
             onClick={() => setActiveTool("converter")}
-            className={`min-h-11 px-2 py-2 rounded-md font-semibold leading-tight text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] sm:px-3 ${
+            className={`min-h-11 px-2 py-2 rounded-control font-semibold leading-tight text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] sm:px-3 ${
               activeTool === "converter" ? "bg-[#F6B73C] text-brand-navy shadow-sm" : "text-slate-300 hover:text-white"
             }`}
           >
@@ -268,7 +268,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
             type="button"
             aria-pressed={activeTool === "packing"}
             onClick={() => setActiveTool("packing")}
-            className={`min-h-11 px-2 py-2 rounded-md font-semibold leading-tight text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] sm:px-3 ${
+            className={`min-h-11 px-2 py-2 rounded-control font-semibold leading-tight text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] sm:px-3 ${
               activeTool === "packing" ? "bg-[#F6B73C] text-brand-navy shadow-sm" : "text-slate-300 hover:text-white"
             }`}
           >
@@ -279,7 +279,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
             type="button"
             aria-pressed={activeTool === "airhelp"}
             onClick={() => setActiveTool("airhelp")}
-            className={`min-h-11 px-2 py-2 rounded-md font-semibold leading-tight text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] sm:px-3 ${
+            className={`min-h-11 px-2 py-2 rounded-control font-semibold leading-tight text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] sm:px-3 ${
               activeTool === "airhelp" ? "bg-[#F6B73C] text-brand-navy shadow-sm" : "text-slate-300 hover:text-white"
             }`}
           >
@@ -290,7 +290,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
             type="button"
             aria-pressed={activeTool === "uk261"}
             onClick={() => setActiveTool("uk261")}
-            className={`min-h-11 px-2 py-2 rounded-md font-semibold leading-tight text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] sm:px-3 ${
+            className={`min-h-11 px-2 py-2 rounded-control font-semibold leading-tight text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] sm:px-3 ${
               activeTool === "uk261" ? "bg-[#F6B73C] text-brand-navy shadow-sm" : "text-slate-300 hover:text-white"
             }`}
           >
@@ -301,7 +301,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
             type="button"
             aria-pressed={activeTool === "atol"}
             onClick={() => setActiveTool("atol")}
-            className={`min-h-11 px-2 py-2 rounded-md font-semibold leading-tight text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] sm:px-3 ${
+            className={`min-h-11 px-2 py-2 rounded-control font-semibold leading-tight text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] sm:px-3 ${
               activeTool === "atol" ? "bg-[#F6B73C] text-brand-navy shadow-sm" : "text-slate-300 hover:text-white"
             }`}
           >
@@ -312,7 +312,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
             type="button"
             aria-pressed={activeTool === "esim"}
             onClick={() => setActiveTool("esim")}
-            className={`min-h-11 px-2 py-2 rounded-md font-semibold leading-tight text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] sm:px-3 ${
+            className={`min-h-11 px-2 py-2 rounded-control font-semibold leading-tight text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] sm:px-3 ${
               activeTool === "esim" ? "bg-[#F6B73C] text-brand-navy shadow-sm" : "text-slate-300 hover:text-white"
             }`}
           >
@@ -350,7 +350,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
               </div>
               <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
                 <div
-                  className="bg-emerald-500 h-full transition-all duration-500"
+                  className="bg-emerald-500 h-full transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200"
                   style={{ width: `${Math.min(progressPercent, 100)}%` }}
                 ></div>
               </div>
@@ -370,13 +370,13 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
                           type="button"
                           aria-pressed={item.checked}
                           onClick={() => toggleCheckItem(item.id)}
-                          className={`w-full min-h-11 text-left flex items-center gap-2.5 p-2.5 rounded-lg border select-none transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
+                          className={`w-full min-h-11 text-left flex items-center gap-2.5 p-2.5 rounded-card border select-none transition-[color,background-color,border-color,box-shadow,transform,opacity] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
                             item.checked
                               ? "bg-emerald-50 border-emerald-200 text-slate-700 font-medium"
                               : "bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100"
                           }`}
                         >
-                          <span aria-hidden="true" className={`w-4.5 h-4.5 border rounded flex items-center justify-center shrink-0 ${
+                          <span aria-hidden="true" className={`w-4.5 h-4.5 border rounded-chip flex items-center justify-center shrink-0 ${
                             item.checked ? "bg-emerald-500 border-emerald-600 text-white" : "border-slate-300 bg-white"
                           }`}>
                             {item.checked && <Check size={12} strokeWidth={3} />}
@@ -433,24 +433,24 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
                   Official 3-letter airport codes required for global GDS ticket booking, domestic connections, and airline inquiries.
                 </p>
               </div>
-              <div className="flex items-center gap-2 text-xs font-mono text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200 shrink-0">
+              <div className="flex items-center gap-2 text-xs font-mono text-slate-600 bg-slate-100 px-3 py-1.5 rounded-card border border-slate-200 shrink-0">
                 <span className="w-2 h-2 rounded-full bg-brand-emerald animate-pulse" />
                 <span>32 Verified Air Hubs</span>
               </div>
             </div>
 
             {/* Part A: 1-Click WhatsApp Flight Quote Generator */}
-            <div className="bg-gradient-to-br from-slate-900 via-brand-navy to-[#081322] text-white p-4 sm:p-6 rounded-2xl border border-slate-800 shadow-xl space-y-5">
+            <div className="bg-gradient-to-br from-slate-900 via-brand-navy to-[#081322] text-white p-4 sm:p-6 rounded-panel border border-slate-800 shadow-xl space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
                 <div className="space-y-0.5">
-                  <span className="text-[10px] font-mono font-bold text-[#F6B73C] uppercase tracking-wider block">
+                  <span className="text-xs font-mono font-bold text-[#F6B73C] block">
                     Fare Research & Airline Handoff
                   </span>
                   <h4 className="font-serif font-bold text-base text-white">
                     1-Click WhatsApp Contact — Flights, Routes &amp; Documents
                   </h4>
                 </div>
-                <span className="text-[11px] text-slate-300">
+                <span className="text-xs text-slate-300">
                   {isBn
                     ? "রুট, ফ্লাইট ও ডকুমেন্ট সংক্রান্ত প্রশ্ন WhatsApp-এ (+8801784385335)। URAL টিকিট বিক্রি করে না — আমরা এয়ারলাইন্স ও অফিশিয়াল পোর্টালের দিকে দেখাই।"
                     : "Route, flight and document questions on WhatsApp (+8801784385335). URAL does not sell tickets — we point you to the airline and the official portal."}
@@ -459,12 +459,12 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs text-slate-900">
                 <div>
-                  <label htmlFor="airport-inquiry-origin" className="block text-[11px] font-semibold text-slate-300 mb-1">Flying From (Origin)</label>
+                  <label htmlFor="airport-inquiry-origin" className="block text-xs font-semibold text-slate-300 mb-1">Flying from (origin)</label>
                   <select
                     id="airport-inquiry-origin"
                     value={inquiryOrigin}
                     onChange={(e) => setInquiryOrigin(e.target.value)}
-                    className="w-full min-h-11 bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#F6B73C]"
+                    className="w-full min-h-11 bg-white border border-slate-300 rounded-card px-3 py-2 text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#F6B73C]"
                   >
                     <option value="">Select origin (optional)</option>
                     <optgroup label="Bangladesh Hubs">
@@ -486,12 +486,12 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
                 </div>
 
                 <div>
-                  <label htmlFor="airport-inquiry-destination" className="block text-[11px] font-semibold text-slate-300 mb-1">Flying To (Destination)</label>
+                  <label htmlFor="airport-inquiry-destination" className="block text-xs font-semibold text-slate-300 mb-1">Flying to (destination)</label>
                   <select
                     id="airport-inquiry-destination"
                     value={inquiryDestination}
                     onChange={(e) => setInquiryDestination(e.target.value)}
-                    className="w-full min-h-11 bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#F6B73C]"
+                    className="w-full min-h-11 bg-white border border-slate-300 rounded-card px-3 py-2 text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#F6B73C]"
                   >
                     <option value="">Select destination (optional)</option>
                     <optgroup label="Middle East">
@@ -534,25 +534,25 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
                 </div>
 
                 <div>
-                  <label htmlFor="airport-inquiry-date" className="block text-[11px] font-semibold text-slate-300 mb-1">Departure Date</label>
+                  <label htmlFor="airport-inquiry-date" className="block text-xs font-semibold text-slate-300 mb-1">Departure date</label>
                   <input
                     id="airport-inquiry-date"
                     type="date"
                     value={inquiryDate}
                     onChange={(e) => setInquiryDate(e.target.value)}
-                    className="w-full min-h-11 bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#F6B73C]"
+                    className="w-full min-h-11 bg-white border border-slate-300 rounded-card px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#F6B73C]"
                   />
                 </div>
 
                 <div>
-                  <span id="airport-inquiry-passengers-label" className="block text-[11px] font-semibold text-slate-300 mb-1">Passengers & Cabin</span>
+                  <span id="airport-inquiry-passengers-label" className="block text-xs font-semibold text-slate-300 mb-1">Passengers & cabin</span>
                   <div className="grid grid-cols-2 gap-1.5">
                     <select
                       id="airport-inquiry-passengers"
                       aria-label="Passengers"
                       value={inquiryPassengers}
                       onChange={(e) => setInquiryPassengers(e.target.value)}
-                      className="min-w-0 min-h-11 bg-white border border-slate-300 rounded-lg px-1.5 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#F6B73C]"
+                      className="min-w-0 min-h-11 bg-white border border-slate-300 rounded-card px-1.5 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#F6B73C]"
                     >
                       <option value="1 Adult">1 Adult</option>
                       <option value="2 Adults">2 Adults</option>
@@ -566,7 +566,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
                       aria-label="Cabin class"
                       value={inquiryClass}
                       onChange={(e) => setInquiryClass(e.target.value)}
-                      className="min-w-0 min-h-11 bg-white border border-slate-300 rounded-lg px-1.5 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#F6B73C]"
+                      className="min-w-0 min-h-11 bg-white border border-slate-300 rounded-card px-1.5 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#F6B73C]"
                     >
                       <option value="Economy">Economy</option>
                       <option value="Premium Economy">Prem Economy</option>
@@ -577,7 +577,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
-                <span className="text-[11px] text-slate-400">
+                <span className="text-xs text-slate-400">
                   Ready to send via WhatsApp: <strong className="text-white font-mono">{inquiryOrigin || "any origin"} → {inquiryDestination || "any destination"}</strong> ({inquiryDate || "Flexible date"})
                 </span>
                 <a
@@ -594,7 +594,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
                       inquiryType: "flight_fare_quote",
                     });
                   }}
-                  className="min-h-11 inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-slate-950 font-bold text-xs px-5 py-2.5 rounded-xl transition-all shadow-md shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
+                  className="min-h-11 inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-slate-950 font-bold text-xs px-5 py-2.5 rounded-panel transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-md shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
                 >
                   <Send size={14} />
                   <span>Ask About This Route on WhatsApp →</span>
@@ -614,26 +614,26 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
                     value={airportQuery}
                     onChange={(e) => setAirportQuery(e.target.value)}
                     placeholder="Search by IATA code, city, country, or airport name (e.g. DAC, Chattogram, Dubai, BKK, Jeddah)"
-                    className="w-full min-h-11 bg-white border border-slate-300 rounded-xl pl-10 pr-16 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-navy shadow-xs"
+                    className="w-full min-h-11 bg-white border border-slate-300 rounded-panel pl-10 pr-16 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-navy shadow-xs"
                   />
                   {airportQuery && (
                     <button
                       type="button"
                       aria-label="Clear airport search"
                       onClick={() => setAirportQuery("")}
-                      className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg text-slate-500 hover:text-slate-900 text-xs font-semibold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy"
+                      className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex min-h-10 min-w-10 items-center justify-center rounded-card text-slate-500 hover:text-slate-900 text-xs font-semibold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy"
                     >
                       Clear
                     </button>
                   )}
                 </div>
 
-                <div role="group" aria-label="Filter airports by region" className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200 text-xs">
+                <div role="group" aria-label="Filter airports by region" className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-100 rounded-panel border border-slate-200 text-xs">
                   <button
                     type="button"
                     aria-pressed={airportCategory === "all"}
                     onClick={() => setAirportCategory("all")}
-                    className={`min-h-10 px-2.5 py-1.5 rounded-lg font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
+                    className={`min-h-10 px-2.5 py-1.5 rounded-card font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
                       airportCategory === "all" ? "bg-white text-slate-900 shadow-xs font-semibold" : "text-slate-600 hover:text-slate-900"
                     }`}
                   >
@@ -643,7 +643,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
                     type="button"
                     aria-pressed={airportCategory === "bangladesh"}
                     onClick={() => setAirportCategory("bangladesh")}
-                    className={`min-h-10 px-2.5 py-1.5 rounded-lg font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
+                    className={`min-h-10 px-2.5 py-1.5 rounded-card font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
                       airportCategory === "bangladesh" ? "bg-white text-slate-900 shadow-xs font-semibold" : "text-slate-600 hover:text-slate-900"
                     }`}
                   >
@@ -653,7 +653,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
                     type="button"
                     aria-pressed={airportCategory === "middle-east"}
                     onClick={() => setAirportCategory("middle-east")}
-                    className={`min-h-10 px-2.5 py-1.5 rounded-lg font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
+                    className={`min-h-10 px-2.5 py-1.5 rounded-card font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
                       airportCategory === "middle-east" ? "bg-white text-slate-900 shadow-xs font-semibold" : "text-slate-600 hover:text-slate-900"
                     }`}
                   >
@@ -663,7 +663,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
                     type="button"
                     aria-pressed={airportCategory === "asia"}
                     onClick={() => setAirportCategory("asia")}
-                    className={`min-h-10 px-2.5 py-1.5 rounded-lg font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
+                    className={`min-h-10 px-2.5 py-1.5 rounded-card font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
                       airportCategory === "asia" ? "bg-white text-slate-900 shadow-xs font-semibold" : "text-slate-600 hover:text-slate-900"
                     }`}
                   >
@@ -673,7 +673,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
                     type="button"
                     aria-pressed={airportCategory === "global"}
                     onClick={() => setAirportCategory("global")}
-                    className={`min-h-10 px-2.5 py-1.5 rounded-lg font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
+                    className={`min-h-10 px-2.5 py-1.5 rounded-card font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
                       airportCategory === "global" ? "bg-white text-slate-900 shadow-xs font-semibold" : "text-slate-600 hover:text-slate-900"
                     }`}
                   >
@@ -683,7 +683,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
               </div>
 
               {copiedCode && (
-                <div role="status" aria-live="polite" className="bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs px-4 py-2 rounded-xl flex items-center gap-2">
+                <div role="status" aria-live="polite" className="bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs px-4 py-2 rounded-panel flex items-center gap-2">
                   <Check size={14} className="text-emerald-600 shrink-0" />
                   <span>IATA code <strong>{copiedCode}</strong> copied to clipboard! Paste it into your flight search or ticket chat.</span>
                 </div>
@@ -694,7 +694,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
                 {filteredAirports.map((airport) => (
                   <div
                     key={airport.code}
-                    className="ural-card bg-white border border-slate-200 hover:border-brand-navy hover:shadow-xs p-4 transition-all space-y-2.5 flex flex-col justify-between"
+                    className="ural-card bg-white border border-slate-200 hover:border-brand-navy hover:shadow-xs p-4 transition-[color,background-color,border-color,box-shadow,transform,opacity] space-y-2.5 flex flex-col justify-between"
                   >
                     <div className="space-y-1">
                       <div className="flex items-center justify-between gap-2">
@@ -710,7 +710,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
                       <h4 className="text-xs font-semibold text-slate-900 leading-snug line-clamp-2 break-words">
                         {airport.name}
                       </h4>
-                      <p className="text-[11px] text-slate-500 line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
                         Airlines: {airport.airlines}
                       </p>
                     </div>
@@ -719,7 +719,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
                       <button
                         type="button"
                         onClick={() => handleCopyCode(airport.code)}
-                        className="inline-flex min-h-10 items-center gap-1 text-[11px] text-slate-600 hover:text-brand-navy bg-slate-50 hover:bg-slate-100 border border-slate-200 px-2.5 py-1.5 rounded-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy"
+                        className="inline-flex min-h-10 items-center gap-1 text-xs text-slate-600 hover:text-brand-navy bg-slate-50 hover:bg-slate-100 border border-slate-200 px-2.5 py-1.5 rounded-control transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy"
                       >
                         <Copy size={11} />
                         <span>Copy Code</span>
@@ -730,7 +730,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
                           setInquiryDestination(airport.code);
                           window.scrollTo({ top: 0, behavior: "smooth" });
                         }}
-                        className="inline-flex min-h-10 items-center gap-1 text-[11px] font-semibold text-brand-navy hover:text-brand-emerald cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy rounded-md px-1"
+                        className="inline-flex min-h-10 items-center gap-1 text-xs font-semibold text-brand-navy hover:text-brand-emerald cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy rounded-control px-1"
                       >
                         <span>Set as Destination →</span>
                       </button>

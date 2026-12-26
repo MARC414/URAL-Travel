@@ -62,7 +62,7 @@ export function BangladeshHubHero({
 
   return (
     <header data-departure-hub-hero={record.market} className="space-y-6 sm:space-y-8">
-      <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-brand-navy text-white shadow-xl">
+      <div className="relative overflow-hidden rounded-panel border border-slate-200 bg-brand-navy text-white shadow-xl">
         <ResponsiveImage
           src={HERO_IMAGE}
           sizes="(min-width: 1280px) 1216px, 100vw"
@@ -99,13 +99,13 @@ export function BangladeshHubHero({
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
                   href={`#${firstSectionId}`}
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand-gold px-5 py-3 text-sm font-bold text-brand-navy transition-colors hover:bg-brand-gold-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-panel bg-brand-gold px-5 py-3 text-sm font-bold text-brand-navy transition-colors hover:bg-brand-gold-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   {hero.primaryLabel}
                 </a>
                 <a
                   href={`#${secondSectionId}`}
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/40 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-white/70 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-panel border border-white/40 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-white/70 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   {hero.secondaryLabel}
                 </a>
@@ -118,7 +118,7 @@ export function BangladeshHubHero({
       {/* What the index covers, and the passport caveat that must stay visible. */}
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-10">
         <p className="text-base leading-relaxed text-slate-700 sm:text-lg">{copy.intro}</p>
-        <p className="flex items-start gap-3 rounded-xl bg-brand-navy/5 p-5 text-sm leading-relaxed text-brand-navy">
+        <p className="flex items-start gap-3 rounded-panel bg-brand-navy/5 p-5 text-sm leading-relaxed text-brand-navy">
           <Info size={18} aria-hidden="true" className="mt-1 shrink-0" />
           <span>{copy.qualification}</span>
         </p>

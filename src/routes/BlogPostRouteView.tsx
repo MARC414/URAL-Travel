@@ -83,7 +83,7 @@ function formatArticleDate(isoDate: string, isBengali: boolean) {
 function HajjResourceDownloadCard({ isBengali }: { isBengali: boolean }) {
   return (
     <section
-      className="my-5 rounded-2xl border border-emerald-300 bg-emerald-50 p-5 shadow-sm"
+      className="my-5 rounded-panel border border-emerald-300 bg-emerald-50 p-5 shadow-sm"
       aria-label={isBengali ? "হজ প্রস্তুতির ডাউনলোড" : "Hajj preparation download"}
     >
       <p className="mb-1 text-xs font-bold uppercase tracking-wide text-emerald-900">
@@ -102,7 +102,7 @@ function HajjResourceDownloadCard({ isBengali }: { isBengali: boolean }) {
       <a
         href="/downloads/ural-hajj-preparation-checklist-2027-en.pdf"
         download="ural-hajj-preparation-checklist-2027-en.pdf"
-        className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-navy px-4 py-2.5 text-sm font-bold text-white transition hover:bg-brand-emerald focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
+        className="mt-4 inline-flex min-h-11 items-center justify-center rounded-panel bg-brand-navy px-4 py-2.5 text-sm font-bold text-white transition hover:bg-brand-emerald focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
       >
         {isBengali ? "PDF ডাউনলোড করুন" : "Download the PDF"}
       </a>
@@ -121,7 +121,7 @@ function UmrahBudgetTable({ isBengali }: { isBengali: boolean }) {
           ? "১৪ অক্টোবর ২০২৬-এ রাখা চারজনের পরিবারের রুম-শেয়ারের পুরোনো reference বহাল আছে; ১৯ অক্টোবর ২০২৬-এ নতুন দাম যাচাই করা হয়নি।"
           : "The family-of-four-sharing reference carried forward on 14 October 2026 is retained; it was not re-priced on 19 October 2026."}
       </p>
-      <div className="overflow-x-auto rounded-xl border border-slate-200">
+      <div className="overflow-x-auto rounded-panel border border-slate-200">
         <table className="min-w-[42rem] w-full border-collapse text-left text-sm">
           <caption className="sr-only">
             {isBengali
@@ -1001,7 +1001,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                     {/* Left Column: Full Article Content (8 Cols) with Dark H1 / H2 / H3 Hierarchy */}
 
-                    <article className="lg:col-span-8 space-y-7 bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 shadow-xs">
+                    <article className="lg:col-span-8 space-y-7 bg-white p-6 sm:p-10 rounded-panel border border-slate-200 shadow-xs">
 
                       <BlogArticleHeader
                         post={activePost}
@@ -1034,7 +1034,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                                 key={i}
 
-                                className={`h-4 rounded bg-slate-200 ${i % 3 === 2 ? "w-2/3" : "w-full"}`}
+                                className={`h-4 rounded-chip bg-slate-200 ${i % 3 === 2 ? "w-2/3" : "w-full"}`}
 
                               />
 
@@ -1062,7 +1062,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
                             return (
                               <div
                                 key={bIdx}
-                                className="my-6 overflow-x-auto rounded-xl border border-slate-200"
+                                className="my-6 overflow-x-auto rounded-panel border border-slate-200"
                               >
                                 <table className="min-w-[36rem] w-full border-collapse text-left text-sm">
                                   <thead className="bg-slate-100 text-brand-navy">
@@ -1147,7 +1147,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                                   sizes="(max-width: 767px) 100vw, 840px"
 
-                                  className="w-full h-auto rounded-2xl"
+                                  className="w-full h-auto rounded-panel"
 
                                   loading="lazy"
 
@@ -1263,7 +1263,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                                   role="note"
 
-                                  className={`my-6 rounded-2xl ${styles.wrapper} p-5`}
+                                  className={`my-6 rounded-panel ${styles.wrapper} p-5`}
 
                                 >
 
@@ -1312,7 +1312,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
                                       alt={altText}
                                       loading="lazy"
                                       decoding="async"
-                                      className="w-full h-auto rounded-2xl border border-slate-200"
+                                      className="w-full h-auto rounded-panel border border-slate-200"
                                     />
                                     {caption ? (
                                       <figcaption className="mt-2 text-xs text-slate-500 leading-relaxed">
@@ -1551,13 +1551,13 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                               {!isCoxsBazarFlightGuide && bIdx === contextualLinkInsertionIndex && activePost.internalLinks[0] && (
 
-                                <div className="my-6 bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3.5">
+                                <div className="my-6 bg-slate-50 border border-slate-200 rounded-panel p-5 space-y-3.5">
 
                                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
 
                                     <div className="space-y-0.5">
 
-                                      <span className="text-[11px] font-bold text-brand-navy uppercase tracking-wider block">
+                                      <span className="text-xs font-bold text-brand-navy block">
 
                                         {isBn ? "সংশ্লিষ্ট পরবর্তী ধাপ (Recommended Next Guide)" : "Recommended Next Step in This Topic"}
 
@@ -1585,7 +1585,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                                       onClick={(e) => { e.preventDefault(); navigateTo("/umrah"); }}
 
-                                      className="self-start sm:self-center text-xs font-semibold text-brand-navy bg-white border border-slate-200 hover:border-brand-navy px-3 py-1.5 rounded-lg shrink-0"
+                                      className="self-start sm:self-center text-xs font-semibold text-brand-navy bg-white border border-slate-200 hover:border-brand-navy px-3 py-1.5 rounded-card shrink-0"
 
                                     >
 
@@ -1683,7 +1683,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                                         rel="noopener noreferrer"
 
-                                        className="inline-flex items-center gap-1.5 bg-brand-navy hover:bg-slate-800 text-white font-semibold text-xs px-3.5 py-2.5 rounded-lg transition-colors"
+                                        className="inline-flex items-center gap-1.5 bg-brand-navy hover:bg-slate-800 text-white font-semibold text-xs px-3.5 py-2.5 rounded-card transition-colors"
 
                                       >
 
@@ -1716,7 +1716,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                         aria-labelledby="article-reference-links-heading"
 
-                        className="bg-emerald-50/60 border border-emerald-200/80 rounded-xl p-4 sm:p-5 space-y-3"
+                        className="bg-emerald-50/60 border border-emerald-200/80 rounded-panel p-4 sm:p-5 space-y-3"
 
                       >
 
@@ -1752,7 +1752,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                               dateTime={toIsoDate(updatedAt)}
 
-                              className="text-[11px] font-mono font-semibold text-emerald-800"
+                              className="text-xs font-mono font-semibold text-emerald-800"
 
                             >
 
@@ -1800,7 +1800,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                               rel="noopener noreferrer"
 
-                              className="min-w-0 flex items-center justify-between gap-3 rounded-lg border border-emerald-200/80 bg-white/80 px-3.5 py-3 text-xs font-medium text-brand-navy hover:border-brand-emerald hover:bg-white transition-colors"
+                              className="min-w-0 flex items-center justify-between gap-3 rounded-card border border-emerald-200/80 bg-white/80 px-3.5 py-3 text-xs font-medium text-brand-navy hover:border-brand-emerald hover:bg-white transition-colors"
 
                             >
 
@@ -1871,7 +1871,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
                         <EvisaArticleCta cta={activePost.affiliateCTA} lang={isBn ? "bn" : "en"} />
                       ) : (
 
-                        <div className="bg-slate-50 border border-slate-200 p-6 rounded-2xl space-y-3 text-left">
+                        <div className="bg-slate-50 border border-slate-200 p-6 rounded-panel space-y-3 text-left">
 
                           <h3 className="ural-card-title font-serif text-xs font-bold text-brand-navy">
 
@@ -1952,7 +1952,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                           )}
 
-                          <p className="text-[11px] leading-relaxed text-slate-500">
+                          <p className="text-xs leading-relaxed text-slate-500">
                             {getBlogCtaDisclosure(affiliateCtaHref, isBn ? "bn" : "en")}
                           </p>
 
@@ -1967,7 +1967,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
                       {isCoxsBazarFlightGuide ? (
                         <aside
                           aria-labelledby="blog-author-bio-heading"
-                          className="mt-7 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6"
+                          className="mt-7 rounded-panel border border-slate-200 bg-slate-50 p-5 sm:p-6"
                         >
                           <h2
                             id="blog-author-bio-heading"
@@ -1995,7 +1995,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
                       {isCoxsBazarFlightGuide && (
                         <section
                           aria-labelledby="cxb-bdt-booking-heading"
-                          className="mt-6 rounded-2xl border border-brand-navy bg-brand-navy p-5 text-white sm:p-6"
+                          className="mt-6 rounded-panel border border-brand-navy bg-brand-navy p-5 text-white sm:p-6"
                         >
                           <h2
                             id="cxb-bdt-booking-heading"
@@ -2018,7 +2018,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
                             )}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="mt-4 inline-flex items-center rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-brand-navy underline decoration-[#D4941A] decoration-2 underline-offset-3 hover:bg-[#F6B73C]"
+                            className="mt-4 inline-flex items-center rounded-card bg-white px-4 py-2.5 text-sm font-semibold text-brand-navy underline decoration-[#D4941A] decoration-2 underline-offset-3 hover:bg-[#F6B73C]"
                           >
                             {isBn
                               ? "WhatsApp-এ প্রশ্ন করুন →"
@@ -2059,9 +2059,9 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
                       {/* Saudi eSIM offers are hidden on this Nepal–Bangladesh route guide. */}
 
                       {!isCoxsBazarFlightGuide && !evisaPlacement && activePost.affiliateCTA?.provider !== "evisas" && (
-                        <div className="bg-brand-navy text-white rounded-2xl p-5 space-y-3.5 shadow-sm">
+                        <div className="bg-brand-navy text-white rounded-panel p-5 space-y-3.5 shadow-sm">
 
-                        <div className="text-[11px] font-bold uppercase tracking-wider text-[#F6B73C]">
+                        <div className="text-xs font-bold text-[#F6B73C]">
 
                           {isBn ? "সৌদি আরবে সংযুক্ত থাকুন" : "Stay Connected in Saudi Arabia"}
 
@@ -2089,7 +2089,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                         <div className="space-y-2">
 
-                          <div className="text-[11px] font-bold text-slate-300 uppercase tracking-wide">
+                          <div className="text-xs font-bold text-slate-300">
 
                             {isBn ? "Travel eSIM প্ল্যান" : "Travel eSIM Plans"}
 
@@ -2105,7 +2105,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                               rel="noopener noreferrer sponsored"
 
-                              className="flex-1 bg-white text-brand-navy font-bold text-[12px] py-2.5 px-3 rounded-xl text-center hover:bg-[#F6B73C] hover:text-brand-navy transition-colors"
+                              className="flex-1 bg-white text-brand-navy font-bold text-[12px] py-2.5 px-3 rounded-panel text-center hover:bg-[#F6B73C] hover:text-brand-navy transition-colors"
 
                             >
 
@@ -2121,7 +2121,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                               rel="noopener noreferrer sponsored"
 
-                              className="flex-1 bg-white text-brand-navy font-bold text-[12px] py-2.5 px-3 rounded-xl text-center hover:bg-[#F6B73C] hover:text-brand-navy transition-colors"
+                              className="flex-1 bg-white text-brand-navy font-bold text-[12px] py-2.5 px-3 rounded-panel text-center hover:bg-[#F6B73C] hover:text-brand-navy transition-colors"
 
                             >
 
@@ -2133,7 +2133,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                         </div>
 
-                        <p className="text-[11px] text-slate-400 leading-relaxed">
+                        <p className="text-xs text-slate-400 leading-relaxed">
 
                           {isBn
                             ? (isUkAudience
@@ -2152,9 +2152,9 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                       {/* 2. Share This Guide */}
 
-                      <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3">
+                      <div className="bg-slate-50 border border-slate-200 rounded-panel p-5 space-y-3">
 
-                        <div className="text-[11px] font-bold uppercase tracking-wider text-brand-navy">
+                        <div className="text-xs font-bold text-brand-navy">
 
                           {isBn ? "গাইডটি শেয়ার করুন" : "Share This Guide"}
 
@@ -2170,7 +2170,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                             rel="noopener noreferrer"
 
-                            className="flex-1 bg-brand-navy hover:bg-slate-800 text-white font-semibold text-[12px] py-2.5 px-3 rounded-xl text-center transition-colors flex items-center justify-center gap-1.5"
+                            className="flex-1 bg-brand-navy hover:bg-slate-800 text-white font-semibold text-[12px] py-2.5 px-3 rounded-panel text-center transition-colors flex items-center justify-center gap-1.5"
 
                           >
 
@@ -2186,7 +2186,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                             rel="noopener noreferrer"
 
-                            className="flex-1 bg-white hover:bg-slate-100 text-brand-navy border border-slate-300 font-semibold text-[12px] py-2.5 px-3 rounded-xl text-center transition-colors flex items-center justify-center gap-1.5"
+                            className="flex-1 bg-white hover:bg-slate-100 text-brand-navy border border-slate-300 font-semibold text-[12px] py-2.5 px-3 rounded-panel text-center transition-colors flex items-center justify-center gap-1.5"
 
                           >
 
@@ -2204,7 +2204,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                             rel="noopener noreferrer"
 
-                            className="flex-1 bg-white hover:bg-slate-100 text-brand-navy border border-slate-300 font-semibold text-[12px] py-2.5 px-3 rounded-xl text-center transition-colors flex items-center justify-center gap-1.5"
+                            className="flex-1 bg-white hover:bg-slate-100 text-brand-navy border border-slate-300 font-semibold text-[12px] py-2.5 px-3 rounded-panel text-center transition-colors flex items-center justify-center gap-1.5"
 
                           >
 
@@ -2230,7 +2230,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                             }}
 
-                            className="flex-1 bg-brand-gold hover:bg-brand-gold-dark text-brand-navy font-bold text-[12px] py-2.5 px-3 rounded-xl text-center transition-colors cursor-pointer"
+                            className="flex-1 bg-brand-gold hover:bg-brand-gold-dark text-brand-navy font-bold text-[12px] py-2.5 px-3 rounded-panel text-center transition-colors cursor-pointer"
 
                           >
 
@@ -2254,9 +2254,9 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                         return (
 
-                          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2.5">
+                          <div className="bg-slate-50 border border-slate-200 rounded-panel p-5 space-y-2.5">
 
-                            <div className="text-[11px] font-bold uppercase tracking-wider text-brand-navy">
+                            <div className="text-xs font-bold text-brand-navy">
 
                               {isBn ? "লেখক সম্পর্কে" : "About the Author"}
 
@@ -2274,7 +2274,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                                 <div className="text-[13px] font-bold text-brand-navy">{profile.name}</div>
 
-                                <div className="text-[11px] text-slate-600 font-medium">Founder & Travel Editor, URAL</div>
+                                <div className="text-xs text-slate-600 font-medium">Founder & Travel Editor, URAL</div>
 
                               </div>
 
@@ -2296,7 +2296,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                                 rel="noopener noreferrer"
 
-                                className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-navy underline decoration-brand-gold underline-offset-2 hover:text-brand-emerald"
+                                className="inline-flex items-center gap-1 text-xs font-semibold text-brand-navy underline decoration-brand-gold underline-offset-2 hover:text-brand-emerald"
 
                               >
 
@@ -2319,9 +2319,9 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
                       {/* Generic tours and eSIM links are hidden for this route guide. */}
 
                       {!isCoxsBazarFlightGuide && (
-                        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-2.5">
+                        <div className="bg-white border border-slate-200 rounded-panel p-5 shadow-xs space-y-2.5">
 
-                        <div className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                        <div className="text-xs font-bold text-slate-600">
 
                           {isBn ? "দ্রুত অনলাইন বুকিং" : "Quick Booking Links"}
 
@@ -2352,9 +2352,9 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
                       {/* The route-specific "ask before you pay" panel is placed after the article, not in the sidebar. */}
 
                       {!isCoxsBazarFlightGuide && (
-                        <div className="bg-brand-navy text-white rounded-2xl p-5 space-y-3 shadow-sm">
+                        <div className="bg-brand-navy text-white rounded-panel p-5 space-y-3 shadow-sm">
 
-                        <div className="text-[11px] font-bold uppercase tracking-wider text-[#F6B73C]">
+                        <div className="text-xs font-bold text-[#F6B73C]">
 
                           {isBn ? "কার্ড ছাড়া ভ্রমণে প্রশ্ন আছে?" : "Travelling Without a Card? Ask Before You Pay"}
 
@@ -2382,7 +2382,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                           rel="noopener noreferrer"
 
-                          className="w-full bg-brand-emerald hover:bg-emerald-600 text-white font-bold text-[12px] py-3 px-4 rounded-xl transition-colors flex items-center justify-center gap-2"
+                          className="w-full bg-brand-emerald hover:bg-emerald-600 text-white font-bold text-[12px] py-3 px-4 rounded-panel transition-colors flex items-center justify-center gap-2"
 
                         >
 

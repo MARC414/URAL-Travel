@@ -150,11 +150,11 @@ export default function HotelsRouteView({ context }: RouteViewProps) {
 
                         {activeHotel.neighborhoods.map((zone) => (
 
-                          <div key={zone.name} className="rounded-xl border border-slate-200 bg-white p-6">
+                          <div key={zone.name} className="rounded-panel border border-slate-200 bg-white p-6">
 
                             <h3 className="font-serif text-lg font-bold text-brand-navy">{zone.name}</h3>
 
-                            <span className="text-[10px] bg-slate-100 font-mono text-brand-navy font-bold rounded-full px-2 py-0.5 inline-block my-1">{zone.vibe}</span>
+                            <span className="text-xs bg-slate-100 font-mono text-brand-navy font-bold rounded-full px-2 py-0.5 inline-block my-1">{zone.vibe}</span>
 
                             <p className="text-sm text-slate-700 leading-relaxed mt-2 font-sans">{zone.description}</p>
 
@@ -188,13 +188,13 @@ export default function HotelsRouteView({ context }: RouteViewProps) {
 
                       <ul className="grid gap-2 text-sm text-slate-700 sm:grid-cols-2">
 
-                        <li className="rounded-lg bg-slate-50 p-3">{isBn ? "একই তারিখ, রাতের সংখ্যা, অতিথিসংখ্যা ও রুমের ধরন দিয়ে তুলনা করুন।" : "Match dates, nights, guest count and room type."}</li>
+                        <li className="rounded-card bg-slate-50 p-3">{isBn ? "একই তারিখ, রাতের সংখ্যা, অতিথিসংখ্যা ও রুমের ধরন দিয়ে তুলনা করুন।" : "Match dates, nights, guest count and room type."}</li>
 
-                        <li className="rounded-lg bg-slate-50 p-3">{isBn ? "চূড়ান্ত মোট দাম, অন্তর্ভুক্ত খাবার, চার্জ ও পেমেন্টের সময় দেখুন।" : "Check the checkout total, included meals, charges and payment timing."}</li>
+                        <li className="rounded-card bg-slate-50 p-3">{isBn ? "চূড়ান্ত মোট দাম, অন্তর্ভুক্ত খাবার, চার্জ ও পেমেন্টের সময় দেখুন।" : "Check the checkout total, included meals, charges and payment timing."}</li>
 
-                        <li className="rounded-lg bg-slate-50 p-3">{isBn ? "বাতিল ও পরিবর্তনের সময়সীমা এবং ফেরতের শর্ত পড়ুন।" : "Read cancellation, change and refund conditions."}</li>
+                        <li className="rounded-card bg-slate-50 p-3">{isBn ? "বাতিল ও পরিবর্তনের সময়সীমা এবং ফেরতের শর্ত পড়ুন।" : "Read cancellation, change and refund conditions."}</li>
 
-                        <li className="rounded-lg bg-slate-50 p-3">{isBn ? "সঠিক ঠিকানা, রুমের বিন্যাস ও যাতায়াতের রুট যাচাই করুন।" : "Verify the exact address, room setup and transport route."}</li>
+                        <li className="rounded-card bg-slate-50 p-3">{isBn ? "সঠিক ঠিকানা, রুমের বিন্যাস ও যাতায়াতের রুট যাচাই করুন।" : "Verify the exact address, room setup and transport route."}</li>
 
                       </ul>
 
@@ -232,9 +232,9 @@ export default function HotelsRouteView({ context }: RouteViewProps) {
 
                     {/* Flight & Visa Loop linkups */}
 
-                    <div id="hotel-internal-loop" className="ural-guide-jump-target bg-brand-navy/5 border border-brand-navy/15 p-5 rounded-xl space-y-3">
+                    <div id="hotel-internal-loop" className="ural-guide-jump-target bg-brand-navy/5 border border-brand-navy/15 p-5 rounded-panel space-y-3">
 
-                      <span className="text-[10px] font-bold text-brand-navy font-mono tracking-widest uppercase block">
+                      <span className="text-xs font-bold text-brand-navy font-mono block">
 
                         <Zap size={12} className="inline-block mr-1.5 -mt-0.5" />{isBn ? "ফ্লাইট রুট ও ভিসা গাইড:" : "FLIGHT ROUTING & ENTRY DETAILS:"}
 
@@ -250,7 +250,7 @@ export default function HotelsRouteView({ context }: RouteViewProps) {
 
                           onClick={(e) => { e.preventDefault(); navigateTo(`/visa/${getCountryVisaId(activeHotel.country)}`); }}
 
-                          className="flex items-center gap-2 text-brand-navy hover:text-[#F6B73C] p-3 bg-white border border-slate-200 rounded-lg text-left shadow-sm"
+                          className="flex items-center gap-2 text-brand-navy hover:text-[#F6B73C] p-3 bg-white border border-slate-200 rounded-card text-left shadow-sm"
 
                         >
 
@@ -270,7 +270,7 @@ export default function HotelsRouteView({ context }: RouteViewProps) {
 
                           onClick={(e) => { e.preventDefault(); navigateTo(`/flights/${getCountryFlightId(activeHotel.country)}`); }}
 
-                          className="flex items-center gap-2 text-brand-navy hover:text-[#F6B73C] p-3 bg-white border border-slate-200 rounded-lg text-left shadow-sm"
+                          className="flex items-center gap-2 text-brand-navy hover:text-[#F6B73C] p-3 bg-white border border-slate-200 rounded-card text-left shadow-sm"
 
                         >
 
@@ -290,7 +290,7 @@ export default function HotelsRouteView({ context }: RouteViewProps) {
 
                           rel="noopener noreferrer sponsored"
 
-                          className="flex items-center gap-2 text-brand-navy hover:text-[#F6B73C] p-3 bg-white border border-border-subtle rounded-lg text-left shadow-sm cursor-pointer"
+                          className="flex items-center gap-2 text-brand-navy hover:text-[#F6B73C] p-3 bg-white border border-border-subtle rounded-card text-left shadow-sm cursor-pointer"
 
                         >
 

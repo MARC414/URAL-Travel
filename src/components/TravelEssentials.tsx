@@ -87,7 +87,7 @@ export function TravelEssentials({
         <div
           role="tablist"
           aria-label="Travel Essentials Categories"
-          className="flex items-center gap-1 p-1 bg-slate-100 rounded-xl overflow-x-auto shrink-0"
+          className="flex items-center gap-1 p-1 bg-slate-100 rounded-panel overflow-x-auto shrink-0"
         >
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -98,7 +98,7 @@ export function TravelEssentials({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-3.5 py-2 rounded-card text-xs font-medium transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${
                   isActive
                     ? "bg-brand-navy text-white font-semibold shadow-xs"
                     : "text-slate-600 hover:text-slate-900"
@@ -117,23 +117,23 @@ export function TravelEssentials({
       {/* TAB 1: AIRPORT PICKUPS & TRANSFERS (Welcome Pickups + Kiwitaxi) */}
       {activeTab === "transfers" && (
         <div className="space-y-4 animate-fade-in">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 px-4 py-3 rounded-xl border border-slate-200/80">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 px-4 py-3 rounded-panel border border-slate-200/80">
             <div className="space-y-0.5">
               <div className="text-xs font-semibold text-slate-900">
                 {isBn ? `${country}-এর জন্য ট্রান্সফার পার্টনার বেছে নিন` : `Compare transfer partners for ${country}`}
               </div>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-xs text-slate-500">
                 {isBn
                   ? "পার্টনার সাইটে রুট ও যাত্রার তথ্য আবার দিতে হবে। বুকিংয়ের আগে প্রাপ্যতা, চূড়ান্ত ভাড়া ও শর্ত যাচাই করুন।"
                   : "Enter your trip details again on the partner site. Check availability, the final fare and terms before booking."}
               </p>
             </div>
 
-            <div className="flex items-center gap-1 p-1 bg-slate-200/80 rounded-lg shrink-0 self-start sm:self-center">
+            <div className="flex items-center gap-1 p-1 bg-slate-200/80 rounded-card shrink-0 self-start sm:self-center">
               <button
                 type="button"
                 onClick={() => setTransferProvider("welcome")}
-                className={`px-3 py-1.5 text-xs rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                className={`px-3 py-1.5 text-xs rounded-control transition-colors whitespace-nowrap cursor-pointer ${
                   transferProvider === "welcome"
                     ? "bg-white text-brand-navy font-semibold shadow-2xs"
                     : "text-slate-600 hover:text-slate-900"
@@ -144,7 +144,7 @@ export function TravelEssentials({
               <button
                 type="button"
                 onClick={() => setTransferProvider("kiwitaxi")}
-                className={`px-3 py-1.5 text-xs rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                className={`px-3 py-1.5 text-xs rounded-control transition-colors whitespace-nowrap cursor-pointer ${
                   transferProvider === "kiwitaxi"
                     ? "bg-white text-brand-navy font-semibold shadow-2xs"
                     : "text-slate-600 hover:text-slate-900"
@@ -186,7 +186,7 @@ export function TravelEssentials({
                 data-affiliate-placement="travel_essentials_hotel_collection"
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                className="bg-[#F6B73C] text-brand-navy hover:bg-[#ffc654] font-bold text-xs py-2.5 px-4 rounded-lg transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
+                className="bg-[#F6B73C] text-brand-navy hover:bg-[#ffc654] font-bold text-xs py-2.5 px-4 rounded-card transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
               >
                 <span>{isBn ? "Klook-এর হোটেল তালিকা" : "Klook hotel collection"}</span>
                 <ExternalLink size={12} />
@@ -195,7 +195,7 @@ export function TravelEssentials({
                 href={resolvePartnerUrl(AFFILIATE_LINKS.klook)}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                className="border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-semibold text-xs py-2.5 px-4 rounded-lg transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
+                className="border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-semibold text-xs py-2.5 px-4 rounded-card transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
               >
                 <span>{isBn ? "Klook ট্যুর ও পাস" : "Klook Tours & Passes"}</span>
                 <ExternalLink size={12} />
@@ -204,7 +204,7 @@ export function TravelEssentials({
                 href={resolvePartnerUrl(AFFILIATE_LINKS.goCity)}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                className="bg-brand-navy text-[#F6B73C] hover:bg-slate-800 font-bold text-xs py-2.5 px-4 rounded-lg transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
+                className="bg-brand-navy text-[#F6B73C] hover:bg-slate-800 font-bold text-xs py-2.5 px-4 rounded-card transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
               >
                 <span>Go City All-Inclusive &amp; Explorer Pass</span>
                 <ExternalLink size={12} />
@@ -213,7 +213,7 @@ export function TravelEssentials({
                 href={resolvePartnerUrl(AFFILIATE_LINKS.kkday)}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                className="bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs py-2.5 px-4 rounded-lg transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
+                className="bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs py-2.5 px-4 rounded-card transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
               >
                 <span>Browse KKday Catalog</span>
                 <ArrowRight size={12} />
@@ -247,7 +247,7 @@ export function TravelEssentials({
                 href={resolvePartnerUrl(AFFILIATE_LINKS.airalo)}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                className="bg-[#F6B73C] text-brand-navy hover:bg-[#ffc654] font-bold text-xs py-2.5 px-4 rounded-lg transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
+                className="bg-[#F6B73C] text-brand-navy hover:bg-[#ffc654] font-bold text-xs py-2.5 px-4 rounded-card transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
               >
                 <span>View All Airalo eSIM Plans</span>
                 <ExternalLink size={12} />
@@ -281,7 +281,7 @@ export function TravelEssentials({
                 href={resolvePartnerUrl(AFFILIATE_LINKS.qeeq)}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                className="bg-[#F6B73C] text-brand-navy hover:bg-[#ffc654] font-bold text-xs py-2.5 px-4 rounded-lg transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
+                className="bg-[#F6B73C] text-brand-navy hover:bg-[#ffc654] font-bold text-xs py-2.5 px-4 rounded-card transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
               >
                 <span>Compare Car Rental Rates on QEEQ</span>
                 <ExternalLink size={12} />
@@ -296,7 +296,7 @@ export function TravelEssentials({
       )}
 
       {/* Quiet Quick-Access Partner Bar at Bottom */}
-      <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+      <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
         <span>Direct Verified Partner Links:</span>
         <div className="flex flex-wrap items-center gap-2">
           <a

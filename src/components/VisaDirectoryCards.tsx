@@ -45,7 +45,7 @@ export function VisaDirectoryCards({ guides, isBn }: { guides: VisaGuide[]; isBn
       const image = card?.image === "passport"
         ? { src: "/assets/images/visa_directory_hero_20261112-1200.webp", altEn: "AI-generated illustration of travel documents at an airport", altBn: "বিমানবন্দরে ভ্রমণের নথির AI-তৈরি চিত্র" }
         : DESTINATION_HERO_IMAGES[card?.image];
-      return <a key={guide.id} href={`${isBn ? "/bn" : ""}/visa/${guide.id}`} target="_blank" rel="noopener noreferrer" className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2">
+      return <a key={guide.id} href={`${isBn ? "/bn" : ""}/visa/${guide.id}`} target="_blank" rel="noopener noreferrer" className="group flex h-full flex-col overflow-hidden rounded-panel border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2">
         <div className="relative aspect-[16/9] overflow-hidden bg-slate-100">
           {image && <ResponsiveImage src={image.src} alt={isBn ? image.altBn : image.altEn} sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw" loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" />}
         </div>

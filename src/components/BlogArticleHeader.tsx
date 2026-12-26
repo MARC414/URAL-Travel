@@ -36,7 +36,7 @@ export function BlogArticleHeader({ post, canonicalPost, locale, coverImage }: B
           <span aria-hidden="true">·</span>
           <span>{isBn ? `লেখক: ${post.author}` : `By ${post.author}`}</span>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-semibold text-emerald-800">
+        <span className="inline-flex items-center gap-1.5 rounded-control border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-semibold text-emerald-800">
           <CalendarDays size={12} aria-hidden="true" className="shrink-0" />
           <time dateTime={updatedAt ? toIsoDate(updatedAt) : publishedIso}>
             {updatedAt ? (isBn ? "হালনাগাদ" : "UPDATED") : (isBn ? "প্রকাশিত" : "PUBLISHED")} · {statusDate}
@@ -46,7 +46,7 @@ export function BlogArticleHeader({ post, canonicalPost, locale, coverImage }: B
       <h1 className="ural-page-title font-serif font-black text-brand-navy text-balance">
         {post.title}
       </h1>
-      <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-900">
+      <figure className="overflow-hidden rounded-panel border border-slate-200 bg-slate-900">
         <ResponsiveImage
           src={coverImage}
           sizes="(max-width: 767px) 100vw, 840px"

@@ -83,7 +83,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
                   key={guide.id}
                   href={localizedHref(path)}
                   onClick={(event) => openGuide(event, path)}
-                  className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-brand-navy/30 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C]"
+                  className="group overflow-hidden rounded-panel border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-brand-navy/30 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C]"
                 >
                   <div className="relative aspect-[16/9] overflow-hidden bg-slate-100">
                     <ResponsiveImage
@@ -113,7 +113,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
           </div>
         </section>
 
-        <nav aria-label={isBn ? "ভ্রমণ পরিকল্পনার বিভাগ" : "Other travel-planning guides"} className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+        <nav aria-label={isBn ? "ভ্রমণ পরিকল্পনার বিভাগ" : "Other travel-planning guides"} className="rounded-panel border border-slate-200 bg-white p-4 sm:p-5">
           <h2 className="font-serif text-lg font-bold text-brand-navy">{isBn ? "পরবর্তী ধাপ" : "Plan the next step"}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {[
@@ -126,7 +126,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
                 key={link.path}
                 href={localizedHref(link.path)}
                 onClick={(event) => openGuide(event, link.path)}
-                className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-brand-navy hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C]"
+                className="rounded-card border border-slate-200 px-3 py-2 text-sm font-semibold text-brand-navy hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C]"
               >
                 {isBn ? link.bn : link.en}
               </a>
@@ -161,7 +161,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                     onClick={() => navigateTo(`/destinations/${des.id}`)}
 
-                    className={`w-full text-left p-3.5 rounded-xl border font-semibold flex items-center justify-between transition-colors cursor-pointer ${
+                    className={`w-full text-left p-3.5 rounded-panel border font-semibold flex items-center justify-between transition-colors cursor-pointer ${
 
                       parameterId === des.id
 
@@ -234,11 +234,11 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                         {/* Widget placement rule: Must be first interactive element on page, Above all content */}
 
-                        <div id="dubai-flight-conversion-widget" className="ural-guide-jump-target bg-brand-navy text-white p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6 animate-pulse-subtle">
+                        <div id="dubai-flight-conversion-widget" className="ural-guide-jump-target bg-brand-navy text-white p-6 sm:p-8 rounded-panel border border-slate-800 shadow-xl space-y-6 animate-pulse-subtle">
 
                           <div className="space-y-2">
 
-                            <span className="text-[10px] font-mono font-bold text-[#F6B73C] uppercase tracking-widest bg-[#F6B73C]/10 border border-[#F6B73C]/30 px-3 py-1 rounded-full inline-block">
+                            <span className="text-xs font-mono font-bold text-[#F6B73C] bg-[#F6B73C]/10 border border-[#F6B73C]/30 px-3 py-1 rounded-full inline-block">
 
                               FLIGHTS TO DUBAI (DXB) — DIRECT & TRANSIT FARES
 
@@ -254,9 +254,9 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                           </div>
 
-                          <div className="bg-[#0f1d2e] p-2 sm:p-4 rounded-xl border border-slate-700/60 text-slate-900">
+                          <div className="bg-[#0f1d2e] p-2 sm:p-4 rounded-panel border border-slate-700/60 text-slate-900">
 
-                            <span className="text-[10px] font-mono font-bold text-slate-500 uppercase block mb-3 px-1">LIVE FLIGHTS SEARCH</span>
+                            <span className="text-xs font-mono font-bold text-slate-500 block mb-3 px-1">Live flights search</span>
 
                             {areTpScriptsReady ? (
 
@@ -334,7 +334,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                             <h2 className="font-serif font-black text-sm text-brand-navy uppercase tracking-wider">Dubai Quick Snapshot</h2>
 
-                            <p className="text-[11px] text-slate-500 font-mono font-light">Instant travel context before you search accommodation options below.</p>
+                            <p className="text-xs text-slate-500 font-mono font-light">Instant travel context before you search accommodation options below.</p>
 
                           </div>
 
@@ -342,7 +342,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                             <div className="ural-card bg-white p-4 border border-border-faint shadow-sm space-y-1">
 
-                              <span className="font-mono text-[10px] font-bold text-slate-400 uppercase block">Best time to visit</span>
+                              <span className="font-mono text-xs font-bold text-slate-400 block">Best time to visit</span>
 
                               <span className="font-serif font-bold text-slate-800 text-xs block">November – March</span>
 
@@ -350,7 +350,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                             <div className="ural-card bg-white p-4 border border-border-faint shadow-sm space-y-1">
 
-                              <span className="font-mono text-[10px] font-bold text-slate-400 uppercase block">Known for</span>
+                              <span className="font-mono text-xs font-bold text-slate-400 block">Known for</span>
 
                               <span className="font-serif font-bold text-slate-800 text-xs block">luxury lifestyle, skyscrapers, beaches, shopping</span>
 
@@ -358,7 +358,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                             <div className="ural-card bg-white p-4 border border-border-faint shadow-sm space-y-1">
 
-                              <span className="font-mono text-[10px] font-bold text-slate-400 uppercase block">Travel style</span>
+                              <span className="font-mono text-xs font-bold text-slate-400 block">Travel style</span>
 
                               <span className="font-serif font-bold text-slate-800 text-xs block">budget to luxury options available</span>
 
@@ -376,7 +376,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                             >
 
-                              <span className="font-mono text-[10px] font-bold text-slate-400 uppercase block">Stay connected</span>
+                              <span className="font-mono text-xs font-bold text-slate-400 block">Stay connected</span>
 
                               <span className="font-serif font-bold text-slate-800 text-xs block">Local eSIM from Airalo</span>
 
@@ -394,7 +394,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                           <div className="space-y-1">
 
-                            <span className="text-[10px] font-mono font-bold text-brand-navy uppercase tracking-widest block">
+                            <span className="text-xs font-mono font-bold text-brand-navy block">
 
                               SECTION 2: ACCOMMODATION DIRECTORY
 
@@ -412,9 +412,9 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                           </div>
 
-                          <div className="bg-white p-2 sm:p-4 rounded-xl border border-slate-200 text-slate-900">
+                          <div className="bg-white p-2 sm:p-4 rounded-panel border border-slate-200 text-slate-900">
 
-                            <span className="text-[10px] font-mono font-bold text-slate-400 uppercase block mb-3 px-1">{isBn ? "হোটেল পার্টনার সার্চ" : "HOTEL PARTNER SEARCH"}</span>
+                            <span className="text-xs font-mono font-bold text-slate-400 block mb-3 px-1">{isBn ? "হোটেল পার্টনার সার্চ" : "Hotel partner search"}</span>
 
                             {areTpScriptsReady ? (
 
@@ -496,11 +496,11 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                             ].map((item, index) => (
 
-                              <div key={index} className="ural-card bg-white border border-slate-200 hover:border-[#F6B73C] p-5 shadow-sm flex flex-col justify-between transition-all transform hover:-translate-y-1">
+                              <div key={index} className="ural-card bg-white border border-slate-200 hover:border-[#F6B73C] p-5 shadow-sm flex flex-col justify-between transition-[color,background-color,border-color,box-shadow,transform,opacity] transform hover:-translate-y-1">
 
                                 <div className="space-y-2">
 
-                                  <span className="text-[10px] font-mono font-bold uppercase bg-slate-100 text-brand-navy px-2 py-0.5 rounded-full inline-block">
+                                  <span className="text-xs font-mono font-bold bg-slate-100 text-brand-navy px-2 py-0.5 rounded-full inline-block">
 
                                     <MapPin size={10} className="inline-block mr-1 -mt-0.5" />AREA RECOMMENDATION
 
@@ -510,7 +510,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                                   <p className="text-xs text-slate-700"><strong>Pros:</strong> {item.details}</p>
 
-                                  <p className="text-[11px] text-slate-500 font-light leading-relaxed">{item.hint}</p>
+                                  <p className="text-xs text-slate-500 font-light leading-relaxed">{item.hint}</p>
 
                                 </div>
 
@@ -518,7 +518,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                                   <div>
 
-                                    <span className="text-[10px] font-mono text-slate-400 block uppercase">Typical Baseline</span>
+                                    <span className="text-xs font-mono text-slate-400 block">Typical baseline</span>
 
                                     <span className="text-xs font-mono font-bold text-[#F6B73C]">{item.estimate}</span>
 
@@ -528,7 +528,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                                     onClick={() => triggerAffiliateToast(`Finding the best available rates for hotels in ${item.area}. Opening booking page...`)}
 
-                                    className="bg-brand-navy hover:bg-[#F6B73C] hover:text-brand-navy text-white font-bold text-[10px] px-3 py-1.5 rounded-lg transition-colors cursor-pointer flex items-center gap-1"
+                                    className="bg-brand-navy hover:bg-[#F6B73C] hover:text-brand-navy text-white font-bold text-xs px-3 py-1.5 rounded-card transition-colors cursor-pointer flex items-center gap-1"
 
                                   >
 
@@ -560,11 +560,11 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                         {/* 💡 5. TRAVEL INSIGHTS SECTION */}
 
-                        <div id="dubai-insights" className="ural-guide-jump-target rounded-2xl bg-brand-navy/5 p-6 ring-1 ring-brand-navy/[0.07] space-y-3">
+                        <div id="dubai-insights" className="ural-guide-jump-target rounded-panel bg-brand-navy/5 p-6 ring-1 ring-brand-navy/[0.07] space-y-3">
 
                           <div className="space-y-1">
 
-                            <span className="block font-sans text-[11px] font-bold uppercase tracking-[0.1em] text-brand-navy"><Lightbulb size={11} className="mr-1 -mt-0.5 inline-block" aria-hidden="true" />Booking Tips</span>
+                            <span className="block font-sans text-xs font-bold text-brand-navy"><Lightbulb size={11} className="mr-1 -mt-0.5 inline-block" aria-hidden="true" />Booking tips</span>
 
                             <h2 className="ural-section-title font-serif text-base font-bold text-brand-navy">Essential Dubai Booking Tips & Cost Hacks</h2>
 
@@ -628,15 +628,15 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                             ].map((thing, idx) => (
 
-                              <div key={idx} className="ural-card bg-white border border-slate-200 p-4 flex flex-col justify-between space-y-2 hover:border-[#F6B73C] transition-all">
+                              <div key={idx} className="ural-card bg-white border border-slate-200 p-4 flex flex-col justify-between space-y-2 hover:border-[#F6B73C] transition-[color,background-color,border-color,box-shadow,transform,opacity]">
 
                                 <div className="space-y-1">
 
-                                  <span className="font-mono text-[#F6B73C] text-[10px] block font-bold font-sans">#0{idx+1}</span>
+                                  <span className="font-mono text-[#F6B73C] text-xs block font-bold font-sans">#0{idx+1}</span>
 
                                   <p className="font-serif font-extrabold text-slate-900 text-xs">{thing.title}</p>
 
-                                  <p className="text-[11px] text-slate-500 font-light">{thing.sub}</p>
+                                  <p className="text-xs text-slate-500 font-light">{thing.sub}</p>
 
                                 </div>
 
@@ -644,7 +644,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                                   onClick={() => triggerAffiliateToast(`Checking availability for: ${thing.title}. Opening booking page...`)}
 
-                                  className="mt-2 text-[10px] text-brand-navy hover:text-[#F6B73C] hover:underline flex items-center gap-1 font-mono cursor-pointer font-bold"
+                                  className="mt-2 text-xs text-brand-navy hover:text-[#F6B73C] hover:underline flex items-center gap-1 font-mono cursor-pointer font-bold"
 
                                 >
 
@@ -664,7 +664,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                         {/* 🚀 8. FINAL CALL TO ACTION */}
 
-                        <div id="dubai-final-cta" className="bg-brand-navy text-white p-8 rounded-2xl text-center space-y-4">
+                        <div id="dubai-final-cta" className="bg-brand-navy text-white p-8 rounded-panel text-center space-y-4">
 
                           <div className="space-y-1 max-w-xl mx-auto">
 
@@ -684,7 +684,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                               onClick={() => navigateTo("/flights")}
 
-                              className="w-full sm:w-auto bg-[#F6B73C] text-brand-navy hover:bg-[#ffc654] px-6 py-2.5 rounded-lg transition-colors cursor-pointer"
+                              className="w-full sm:w-auto bg-[#F6B73C] text-brand-navy hover:bg-[#ffc654] px-6 py-2.5 rounded-card transition-colors cursor-pointer"
 
                             >
 
@@ -696,7 +696,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                               onClick={() => navigateTo("/hotels")}
 
-                              className="w-full sm:w-auto bg-transparent border border-white/40 hover:border-white text-white px-6 py-2.5 rounded-lg transition-colors cursor-pointer"
+                              className="w-full sm:w-auto bg-transparent border border-white/40 hover:border-white text-white px-6 py-2.5 rounded-card transition-colors cursor-pointer"
 
                             >
 
@@ -714,7 +714,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                         <div id="dubai-internal-linking" className="border-t border-slate-200 pt-6 space-y-3">
 
-                          <span className="font-mono text-[10px] font-bold text-slate-400 block uppercase tracking-widest text-center font-sans">Explore More</span>
+                          <span className="font-mono text-xs font-bold text-slate-400 block text-center font-sans">Explore more</span>
 
                           <div className="flex flex-wrap justify-center items-center gap-2.5 text-xs">
 
@@ -722,7 +722,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                               onClick={() => navigateTo("/flights")}
 
-                              className="bg-white border border-slate-200 hover:border-[#F6B73C] px-3.5 py-1.5 rounded-full text-slate-700 font-sans transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                              className="bg-white border border-slate-200 hover:border-[#F6B73C] px-3.5 py-1.5 rounded-full text-slate-700 font-sans transition-[color,background-color,border-color,box-shadow,transform,opacity] inline-flex items-center gap-1.5 cursor-pointer"
 
                             >
 
@@ -736,7 +736,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                               onClick={() => navigateTo("/hotels")}
 
-                              className="bg-white border border-slate-200 hover:border-[#F6B73C] px-3.5 py-1.5 rounded-full text-slate-700 font-sans transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                              className="bg-white border border-slate-200 hover:border-[#F6B73C] px-3.5 py-1.5 rounded-full text-slate-700 font-sans transition-[color,background-color,border-color,box-shadow,transform,opacity] inline-flex items-center gap-1.5 cursor-pointer"
 
                             >
 
@@ -750,7 +750,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                               onClick={() => navigateTo("/blog")}
 
-                              className="bg-white border border-slate-200 hover:border-[#F6B73C] px-3.5 py-1.5 rounded-full text-slate-700 font-sans transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                              className="bg-white border border-slate-200 hover:border-[#F6B73C] px-3.5 py-1.5 rounded-full text-slate-700 font-sans transition-[color,background-color,border-color,box-shadow,transform,opacity] inline-flex items-center gap-1.5 cursor-pointer"
 
                             >
 
@@ -790,7 +790,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                         <div className="border-b border-slate-200 pb-5">
 
-                          <span className="text-[10px] font-mono font-bold tracking-widest text-[#F6B73C] bg-brand-navy px-2.5 py-0.5 rounded-full inline-flex items-center gap-1.5 uppercase mb-2">
+                          <span className="text-xs font-mono font-bold text-[#F6B73C] bg-brand-navy px-2.5 py-0.5 rounded-full inline-flex items-center gap-1.5 mb-2">
 
                             <Compass size={11} className="text-[#F6B73C]" />
 
@@ -810,11 +810,11 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                         {/* 2. TOP SECTION (PRIMARY CONVERSION ZONE) - FLIGHTS WIDGET FIRST */}
 
-                        <div id="dest-primary-conversion" className="ural-guide-jump-target bg-brand-navy text-white p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
+                        <div id="dest-primary-conversion" className="ural-guide-jump-target bg-brand-navy text-white p-6 sm:p-8 rounded-panel border border-slate-800 shadow-xl space-y-6">
 
                           <div className="space-y-2">
 
-                            <span className="text-[10px] font-mono font-bold text-[#F6B73C] uppercase tracking-widest bg-[#F6B73C]/10 border border-[#F6B73C]/30 px-3 py-1 rounded-full inline-flex items-center gap-1.5 font-sans">
+                            <span className="text-xs font-mono font-bold text-[#F6B73C] bg-[#F6B73C]/10 border border-[#F6B73C]/30 px-3 py-1 rounded-full inline-flex items-center gap-1.5 font-sans">
 
                               <Plane size={11} className="text-[#F6B73C]" />
 
@@ -846,9 +846,9 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                           {/* Travelpayouts Flights widget */}
 
-                          <div className="bg-[#0f1d2e] p-2 sm:p-4 rounded-xl border border-slate-700/60 text-slate-900">
+                          <div className="bg-[#0f1d2e] p-2 sm:p-4 rounded-panel border border-slate-700/60 text-slate-900">
 
-                            <span className="text-[10px] font-mono font-bold text-slate-400 uppercase block mb-3 px-1">LIVE FLIGHTS COMPARISON ENGINE</span>
+                            <span className="text-xs font-mono font-bold text-slate-400 block mb-3 px-1">Live flights comparison engine</span>
 
                             {areTpScriptsReady ? (
 
@@ -936,7 +936,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                             <h2 className="font-serif font-black text-sm text-brand-navy uppercase tracking-wider">Quick Facts</h2>
 
-                            <p className="text-[11px] text-slate-500 font-mono">Quick decision support parameters before searching accommodation.</p>
+                            <p className="text-xs text-slate-500 font-mono">Quick decision support parameters before searching accommodation.</p>
 
                           </div>
 
@@ -946,7 +946,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                             <div className="ural-card bg-white p-4 border border-border-faint shadow-sm space-y-1">
 
-                              <span className="font-mono text-[10px] font-bold text-slate-400 uppercase block">Best Time To Visit</span>
+                              <span className="font-mono text-xs font-bold text-slate-400 block">Best time to visit</span>
 
                               <span className="font-serif font-bold text-slate-800 text-xs block">{activeDes.bestTimeToVisit}</span>
 
@@ -954,7 +954,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                             <div className="ural-card bg-white p-4 border border-border-faint shadow-sm space-y-1">
 
-                              <span className="font-mono text-[10px] font-bold text-slate-400 uppercase block">Average Cost Index</span>
+                              <span className="font-mono text-xs font-bold text-slate-400 block">Average cost index</span>
 
                               <span className="font-mono font-bold text-[#F6B73C] text-xs block">
 
@@ -976,7 +976,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                             <div className="ural-card bg-white p-4 border border-border-faint shadow-sm space-y-1">
 
-                              <span className="font-mono text-[10px] font-bold text-slate-400 uppercase block">Optimal Travel Style</span>
+                              <span className="font-mono text-xs font-bold text-slate-400 block">Optimal travel style</span>
 
                               <span className="text-text-secondary leading-snug block font-sans">
 
@@ -998,7 +998,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                             <a href={AFFILIATE_LINKS.airalo} target="_blank" rel="noopener noreferrer sponsored" className="ural-card bg-white p-4 border border-border-faint shadow-sm space-y-1 block hover:border-[#F6B73C] cursor-pointer">
 
-                              <span className="font-mono text-[10px] font-bold text-slate-400 uppercase block">Stay Connected</span>
+                              <span className="font-mono text-xs font-bold text-slate-400 block">Stay connected</span>
 
                               <span className="font-serif font-bold text-slate-800 text-xs block">Local eSIM from Airalo</span>
 
@@ -1016,7 +1016,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                           <div className="space-y-1">
 
-                            <span className="text-[10px] font-mono font-bold text-brand-navy uppercase tracking-widest inline-flex items-center gap-1.5 font-sans">
+                            <span className="text-xs font-mono font-bold text-brand-navy inline-flex items-center gap-1.5 font-sans">
 
                               <Building size={11} className="text-brand-navy" />
 
@@ -1036,9 +1036,9 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
 
 
-                          <div className="bg-white p-2 sm:p-4 rounded-xl border border-slate-200 text-slate-900">
+                          <div className="bg-white p-2 sm:p-4 rounded-panel border border-slate-200 text-slate-900">
 
-                            <span className="text-[10px] font-mono font-bold text-slate-400 uppercase block mb-3 px-1">{isBn ? "হোটেল পার্টনার সার্চ" : "HOTEL PARTNER SEARCH"}</span>
+                            <span className="text-xs font-mono font-bold text-slate-400 block mb-3 px-1">{isBn ? "হোটেল পার্টনার সার্চ" : "Hotel partner search"}</span>
 
                             {areTpScriptsReady ? (
 
@@ -1117,7 +1117,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
                                     <MapPin size={15} className="mt-0.5 shrink-0 text-brand-gold-ink" aria-hidden="true" />
                                     <div>
                                       <h3 className="ural-card-title font-serif font-bold text-sm text-slate-900">{area.name}</h3>
-                                      <p className="mt-1 text-[11px] text-brand-navy font-semibold">{area.vibe}</p>
+                                      <p className="mt-1 text-xs text-brand-navy font-semibold">{area.vibe}</p>
                                     </div>
                                   </div>
                                   <p className="mt-3 text-xs text-slate-600 leading-relaxed">{area.description}</p>
@@ -1125,18 +1125,18 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
                               ))}
                             </div>
                           ) : (
-                            <p className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600">
+                            <p className="rounded-panel border border-slate-200 bg-white p-4 text-sm text-slate-600">
                               {isBn ? "হোটেল এলাকা ও বুকিং শর্তের ব্যবহারিক চেকলিস্ট দেখুন।" : "Use the hotel guide for practical area and booking-term checks."}
                             </p>
                           )}
 
-                          <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4">
+                          <div className="rounded-panel border border-amber-200 bg-amber-50/70 p-4">
                             <div className="flex flex-wrap items-center gap-3">
                               {hotelGuide && (
                                 <button
                                   type="button"
                                   onClick={() => navigateTo(`/hotels/${hotelGuide.id}`)}
-                                  className="inline-flex items-center gap-2 rounded-lg bg-brand-navy px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-slate-800"
+                                  className="inline-flex items-center gap-2 rounded-card bg-brand-navy px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-slate-800"
                                 >
                                   {isBn ? "শহরের হোটেল গাইড দেখুন" : "Open the city hotel guide"}
                                   <ArrowRight size={13} aria-hidden="true" />
@@ -1150,13 +1150,13 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
                                 onClick={() => triggerAffiliateToast(isBn
                                   ? "Klook-এর সাধারণ হোটেল তালিকা খুলছে। গন্তব্য, তারিখ ও অতিথি আবার দিন।"
                                   : "Opening Klook’s general hotel collection. Re-enter your destination, dates and guests.")}
-                                className="inline-flex items-center gap-2 rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs font-bold text-brand-navy transition-colors hover:bg-amber-100"
+                                className="inline-flex items-center gap-2 rounded-card border border-amber-300 bg-white px-3 py-2 text-xs font-bold text-brand-navy transition-colors hover:bg-amber-100"
                               >
                                 {isBn ? "Klook-এর হোটেল তালিকা দেখুন" : "Browse Klook hotel collection"}
                                 <ExternalLink size={12} aria-hidden="true" />
                               </a>
                             </div>
-                            <p className="mt-3 text-[11px] leading-5 text-slate-600">
+                            <p className="mt-3 text-xs leading-5 text-slate-600">
                               {isBn
                                 ? "Klook-এর লিংকটি সাধারণ তালিকা খোলে—নির্বাচিত হোটেল বা তারিখের লাইভ কোট নয়। গন্তব্য, তারিখ ও অতিথি Klook-এ আবার দিন। যোগ্য বুকিংয়ে URAL কমিশন পেতে পারে; আপনার জন্য ছাড় নয়।"
                                 : "Klook opens a general collection—not a live quote for a selected hotel or dates. Re-enter destination, dates and guests on Klook. URAL may earn commission on qualifying bookings; this is not a traveller discount."}
@@ -1177,11 +1177,11 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                         {/* 6. FLIGHT PRICE / DEAL INSIGHT SECTION */}
 
-                        <div id="dest-flight-insights" className="ural-guide-jump-target rounded-2xl bg-brand-navy/5 p-6 ring-1 ring-brand-navy/[0.07] space-y-3">
+                        <div id="dest-flight-insights" className="ural-guide-jump-target rounded-panel bg-brand-navy/5 p-6 ring-1 ring-brand-navy/[0.07] space-y-3">
 
                           <div className="space-y-1">
 
-                            <span className="block font-sans text-[11px] font-bold uppercase tracking-[0.1em] text-brand-navy">Flight Prices &amp; Timing</span>
+                            <span className="block font-sans text-xs font-bold text-brand-navy">Flight prices &amp; timing</span>
 
                             <h2 className="ural-section-title font-serif text-base font-bold text-brand-navy">Typical Flight Prices (Dhaka to {getCountryCityWithIata(activeDes.country)})</h2>
 
@@ -1239,7 +1239,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
 
 
-                          <div className="bg-white/80 border border-slate-200 p-3.5 rounded-xl text-[11px] text-text-secondary flex items-start gap-2.5">
+                          <div className="bg-white/80 border border-slate-200 p-3.5 rounded-panel text-xs text-text-secondary flex items-start gap-2.5">
 
                             <span className="text-amber-500 mt-0.5 shrink-0"><AlertTriangle size={14} /></span>
 
@@ -1279,7 +1279,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                                 {/* Visual Timeline Bulb */}
 
-                                <div className="absolute -left-3 top-1 w-5.5 h-5.5 rounded-full bg-brand-navy text-white flex items-center justify-center font-mono font-bold text-[10px]">
+                                <div className="absolute -left-3 top-1 w-5.5 h-5.5 rounded-full bg-brand-navy text-white flex items-center justify-center font-mono font-bold text-xs">
 
                                   D{dayPlan.day}
 
@@ -1323,7 +1323,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                                 <li key={idx} className="flex items-start gap-2.5">
 
-                                  <span className="w-5 h-5 rounded bg-slate-200 text-brand-navy font-mono font-bold flex items-center justify-center shrink-0 mt-0.5 text-[10px]">✓</span>
+                                  <span className="w-5 h-5 rounded-chip bg-slate-200 text-brand-navy font-mono font-bold flex items-center justify-center shrink-0 mt-0.5 text-xs">✓</span>
 
                                   <span>{trans}</span>
 
@@ -1365,7 +1365,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                         {/* 8. TRAVEL PLANNING CTA SECTION */}
 
-                        <div id="dest-planning-links-hub" className="ural-guide-jump-target bg-brand-navy/5 border border-slate-200/60 p-6 rounded-2xl space-y-4 text-center">
+                        <div id="dest-planning-links-hub" className="ural-guide-jump-target bg-brand-navy/5 border border-slate-200/60 p-6 rounded-panel space-y-4 text-center">
 
                           <div className="space-y-1 max-w-xl mx-auto">
 
@@ -1385,7 +1385,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                               onClick={(e) => { e.preventDefault(); navigateTo("/flights"); }}
 
-                              className="bg-brand-navy text-white hover:bg-slate-800 p-3 rounded-xl transition-colors"
+                              className="bg-brand-navy text-white hover:bg-slate-800 p-3 rounded-panel transition-colors"
 
                             >
 
@@ -1399,7 +1399,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                               onClick={(e) => { e.preventDefault(); navigateTo("/hotels"); }}
 
-                              className="bg-brand-navy text-white hover:bg-slate-800 p-3 rounded-xl transition-colors"
+                              className="bg-brand-navy text-white hover:bg-slate-800 p-3 rounded-panel transition-colors"
 
                             >
 
@@ -1413,7 +1413,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                               onClick={(e) => { e.preventDefault(); navigateTo(`/visa/${getCountryVisaId(activeDes.country)}`); }}
 
-                              className="bg-[#F6B73C] text-brand-navy hover:bg-[#ffc654] p-3 rounded-xl transition-colors"
+                              className="bg-[#F6B73C] text-brand-navy hover:bg-[#ffc654] p-3 rounded-panel transition-colors"
 
                             >
 
@@ -1431,7 +1431,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                         <div id="dest-seo-internal" className="border-t border-slate-200 pt-6 space-y-3">
 
-                          <span className="font-mono text-[10px] font-bold text-slate-400 block uppercase tracking-widest text-center font-sans">Other Destinations</span>
+                          <span className="font-mono text-xs font-bold text-slate-400 block text-center font-sans">Other destinations</span>
 
                           <div className="flex flex-wrap justify-center items-center gap-2 text-xs">
 
@@ -1445,7 +1445,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                                 onClick={(e) => { e.preventDefault(); navigateTo(`/destinations/${other.id}`); }}
 
-                                className="bg-white border border-slate-200 hover:border-[#F6B73C] px-3.5 py-1.5 rounded-full text-slate-700 transition-all font-sans font-medium inline-flex items-center gap-1.5"
+                                className="bg-white border border-slate-200 hover:border-[#F6B73C] px-3.5 py-1.5 rounded-full text-slate-700 transition-[color,background-color,border-color,box-shadow,transform,opacity] font-sans font-medium inline-flex items-center gap-1.5"
 
                               >
 
@@ -1463,7 +1463,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                               onClick={(e) => { e.preventDefault(); navigateTo("/visa"); }}
 
-                              className="bg-white border border-slate-200 hover:border-[#F6B73C] px-3.5 py-1.5 rounded-full text-slate-700 transition-all font-sans font-medium inline-flex items-center gap-1.5"
+                              className="bg-white border border-slate-200 hover:border-[#F6B73C] px-3.5 py-1.5 rounded-full text-slate-700 transition-[color,background-color,border-color,box-shadow,transform,opacity] font-sans font-medium inline-flex items-center gap-1.5"
 
                             >
 
@@ -1479,7 +1479,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                               onClick={(e) => { e.preventDefault(); navigateTo("/costs"); }}
 
-                              className="bg-white border border-slate-200 hover:border-[#F6B73C] px-3.5 py-1.5 rounded-full text-slate-700 transition-all font-sans font-medium inline-flex items-center gap-1.5"
+                              className="bg-white border border-slate-200 hover:border-[#F6B73C] px-3.5 py-1.5 rounded-full text-slate-700 transition-[color,background-color,border-color,box-shadow,transform,opacity] font-sans font-medium inline-flex items-center gap-1.5"
 
                             >
 

@@ -89,7 +89,7 @@ export class RouteErrorBoundary extends React.Component<
     return (
       <div
         role="alert"
-        className="mx-auto my-10 max-w-2xl rounded-2xl border border-white/15 bg-brand-navy px-6 py-10 text-center sm:my-16 sm:px-10"
+        className="mx-auto my-10 max-w-2xl rounded-panel border border-white/15 bg-brand-navy px-6 py-10 text-center sm:my-16 sm:px-10"
       >
         <h1
           ref={this.focusHeading}
@@ -107,13 +107,13 @@ export class RouteErrorBoundary extends React.Component<
           <button
             type="button"
             onClick={this.reload}
-            className="min-h-11 rounded-xl bg-[#F6B73C] px-5 py-3 text-sm font-black uppercase tracking-wider text-brand-navy transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="min-h-11 rounded-panel bg-[#F6B73C] px-5 py-3 text-sm font-black uppercase tracking-wider text-brand-navy transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             {isBn ? "পৃষ্ঠাটি আবার লোড করুন" : "Reload the page"}
           </button>
           <a
             href={homeHref}
-            className="min-h-11 rounded-xl border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-[#F6B73C]/60 hover:text-[#F6B73C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="min-h-11 rounded-panel border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-[#F6B73C]/60 hover:text-[#F6B73C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             {isBn ? "হোমপেজে যান" : "Go to the homepage"}
           </a>

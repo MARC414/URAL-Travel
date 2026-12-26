@@ -139,7 +139,7 @@ export function TurnstileWidget({ onToken, lang = "en", className = "", resetSig
   return (
     <div className={`space-y-1.5 ${className}`} data-turnstile-widget>
       <div ref={containerRef} className="min-h-[65px]" />
-      <p className="text-[10px] leading-relaxed text-slate-500">
+      <p className="text-xs leading-relaxed text-slate-500">
         {lang === "bn"
           ? "এই ফর্মটি স্প্যাম থেকে সুরক্ষিত। যাচাইকরণ Cloudflare Turnstile দ্বারা সম্পন্ন হয় — এটি কোনো বিজ্ঞাপন কুকি ব্যবহার করে না।"
           : "This form is protected against spam. Verification is provided by Cloudflare Turnstile, which sets no advertising cookies."}

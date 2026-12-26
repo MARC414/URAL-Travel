@@ -1733,12 +1733,12 @@ export default function TravelpayoutsWidget({
   return (
     <div ref={formWrapperRef} className="w-full space-y-5 sm:space-y-6">
       {/* Keep the branded frame around the search controls only; insights below are peer cards. */}
-      <div className="overflow-visible rounded-3xl border border-slate-800/90 bg-gradient-to-b from-brand-navy to-[#081322] p-1.5 shadow-xl sm:p-3">
-        <div className="w-full overflow-visible rounded-2xl border border-slate-200/90 bg-white text-slate-900 shadow-[0_14px_34px_-10px_rgba(11,25,44,0.16)]">
+      <div className="overflow-visible rounded-panel border border-slate-800/90 bg-gradient-to-b from-brand-navy to-[#081322] p-1.5 shadow-xl sm:p-3">
+        <div className="w-full overflow-visible rounded-panel border border-slate-200/90 bg-white text-slate-900 shadow-[0_14px_34px_-10px_rgba(11,25,44,0.16)]">
       {/* ONE CARD, ONE JOB: UNIFIED SKYSCANNER-GRADE WHITE-LABEL FLIGHT SEARCH BAR */}
       <form
         onSubmit={handleFormSubmit}
-        className={`p-4 sm:p-6 bg-white ${showInlineResults ? 'border-b border-slate-200 rounded-t-2xl' : 'rounded-2xl'}`}
+        className={`p-4 sm:p-6 bg-white ${showInlineResults ? 'border-b border-slate-200 rounded-t-panel' : 'rounded-panel'}`}
       >
         {/* ROW 1: Segmented Control Track (Trip Type, Cabin, Passengers) + Multi-Currency Switcher */}
         {/* A native submit control enables Enter while the visible anchor keeps new-tab link behavior. */}
@@ -1749,7 +1749,7 @@ export default function TravelpayoutsWidget({
             <div
               role="group"
               aria-label={isBn ? 'ট্রিপের ধরন' : 'Trip type'}
-              className="relative grid grid-cols-2 items-center bg-slate-100 p-1 rounded-xl border border-slate-200/70 min-w-[216px]"
+              className="relative grid grid-cols-2 items-center bg-slate-100 p-1 rounded-panel border border-slate-200/70 min-w-[216px]"
             >
               <span
                 aria-hidden="true"
@@ -1757,13 +1757,13 @@ export default function TravelpayoutsWidget({
                   transform: tripType === 'roundtrip' ? 'translateX(0%)' : 'translateX(100%)',
                   transitionProperty: 'transform',
                 }}
-                className="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-lg bg-white shadow-xs duration-200 ease-out"
+                className="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-card bg-white shadow-xs duration-200 ease-out"
               />
               <button
                 type="button"
                 aria-current={tripType === 'roundtrip' ? 'true' : undefined}
                 onClick={() => setTripType('roundtrip')}
-                className={`relative z-10 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] ${
+                className={`relative z-10 px-3.5 py-1.5 rounded-card text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] ${
                   tripType === 'roundtrip'
                     ? 'text-brand-navy'
                     : 'text-slate-600 hover:text-slate-900'
@@ -1780,7 +1780,7 @@ export default function TravelpayoutsWidget({
                 type="button"
                 aria-current={tripType === 'oneway' ? 'true' : undefined}
                 onClick={() => setTripType('oneway')}
-                className={`relative z-10 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] ${
+                className={`relative z-10 px-3.5 py-1.5 rounded-card text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] ${
                   tripType === 'oneway'
                     ? 'text-brand-navy'
                     : 'text-slate-600 hover:text-slate-900'
@@ -1799,7 +1799,7 @@ export default function TravelpayoutsWidget({
             <div
               role="group"
               aria-label={isBn ? 'কেবিন ক্লাস' : 'Cabin class'}
-              className="relative grid grid-cols-2 items-center bg-slate-100 p-1 rounded-xl border border-slate-200/70 min-w-[184px]"
+              className="relative grid grid-cols-2 items-center bg-slate-100 p-1 rounded-panel border border-slate-200/70 min-w-[184px]"
             >
               <span
                 aria-hidden="true"
@@ -1807,13 +1807,13 @@ export default function TravelpayoutsWidget({
                   transform: cabinClass === 'economy' ? 'translateX(0%)' : 'translateX(100%)',
                   transitionProperty: 'transform',
                 }}
-                className="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-lg bg-white shadow-xs duration-200 ease-out"
+                className="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-card bg-white shadow-xs duration-200 ease-out"
               />
               <button
                 type="button"
                 aria-current={cabinClass === 'economy' ? 'true' : undefined}
                 onClick={() => setCabinClass('economy')}
-                className={`relative z-10 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] ${
+                className={`relative z-10 px-3 py-1.5 rounded-card text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] ${
                   cabinClass === 'economy'
                     ? 'text-brand-navy font-bold'
                     : 'text-slate-600 hover:text-slate-900'
@@ -1825,7 +1825,7 @@ export default function TravelpayoutsWidget({
                 type="button"
                 aria-current={cabinClass === 'business' ? 'true' : undefined}
                 onClick={() => setCabinClass('business')}
-                className={`relative z-10 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] ${
+                className={`relative z-10 px-3 py-1.5 rounded-card text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] ${
                   cabinClass === 'business'
                     ? 'text-brand-navy font-bold'
                     : 'text-slate-600 hover:text-slate-900'
@@ -1836,12 +1836,12 @@ export default function TravelpayoutsWidget({
             </div>
 
             {/* Passengers Counter */}
-            <div className="inline-flex items-center gap-2 bg-slate-100/90 border border-slate-200/80 px-3 py-1.5 rounded-xl">
+            <div className="inline-flex items-center gap-2 bg-slate-100/90 border border-slate-200/80 px-3 py-1.5 rounded-panel">
               <Users size={14} className="text-brand-navy" />
               <button
                 type="button"
                 onClick={() => setPassengers((p) => Math.max(1, p - 1))}
-                className="w-6 h-6 rounded-md bg-white border border-slate-200 text-slate-700 hover:bg-brand-navy hover:text-white font-bold text-xs flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C]"
+                className="w-6 h-6 rounded-control bg-white border border-slate-200 text-slate-700 hover:bg-brand-navy hover:text-white font-bold text-xs flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C]"
                 aria-label={isBn ? 'প্রাপ্তবয়স্কের সংখ্যা কমান' : 'Decrease adults'}
               >
                 -
@@ -1857,7 +1857,7 @@ export default function TravelpayoutsWidget({
               <button
                 type="button"
                 onClick={() => setPassengers((p) => Math.min(9, p + 1))}
-                className="w-6 h-6 rounded-md bg-white border border-slate-200 text-slate-700 hover:bg-brand-navy hover:text-white font-bold text-xs flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C]"
+                className="w-6 h-6 rounded-control bg-white border border-slate-200 text-slate-700 hover:bg-brand-navy hover:text-white font-bold text-xs flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C]"
                 aria-label={isBn ? 'প্রাপ্তবয়স্কের সংখ্যা বাড়ান' : 'Increase adults'}
               >
                 +
@@ -1874,7 +1874,7 @@ export default function TravelpayoutsWidget({
                   : 'Dictate departure and destination route by voice'
               }
               aria-pressed={Boolean(listeningField)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-panel text-xs font-bold border transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] ${
                 listeningField
                   ? 'bg-rose-500 text-white border-rose-500 ring-4 ring-rose-500/20 animate-pulse'
                   : 'bg-amber-50/90 hover:bg-[#F6B73C]/25 text-brand-navy border-[#F6B73C]/50'
@@ -1887,10 +1887,10 @@ export default function TravelpayoutsWidget({
 
           {/* Global Multi-Currency Switcher */}
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-semibold text-slate-500 hidden xl:inline">
+            <span className="text-xs font-semibold text-slate-500 hidden xl:inline">
               {isBn ? 'মুদ্রা:' : 'Currency:'}
             </span>
-            <div className="inline-flex flex-wrap items-center bg-slate-100 p-1 rounded-xl border border-slate-200/70 text-xs font-semibold">
+            <div className="inline-flex flex-wrap items-center bg-slate-100 p-1 rounded-panel border border-slate-200/70 text-xs font-semibold">
               {searchCurrencies.map((curr) => (
                 <button
                   key={curr.code}
@@ -1899,7 +1899,7 @@ export default function TravelpayoutsWidget({
                     currencyChosenRef.current = true;
                     setCurrency(curr.code as 'BDT' | 'USD' | 'EUR' | 'GBP' | 'SAR' | 'AED');
                   }}
-                  className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] ${
+                  className={`px-2.5 py-1 rounded-card transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] ${
                     currency === curr.code
                       ? 'bg-brand-navy text-[#F6B73C] font-bold shadow-2xs'
                       : 'text-slate-600 hover:text-slate-900'
@@ -1915,7 +1915,7 @@ export default function TravelpayoutsWidget({
         {/* ROW 2: FULL-WIDTH ROUTE/DATE STRIP WITH PRIMARY CTA BELOW IT */}
         <div className="space-y-4 sm:space-y-5">
           {/* Unified Inset Field Strip (From ↔ To + Departure + Return) */}
-          <div className="grid grid-cols-1 md:grid-cols-12 rounded-2xl border border-slate-200 bg-white shadow-[0_2px_12px_-3px_rgba(11,25,44,0.07)] divide-y md:divide-y-0 md:divide-x divide-slate-200/90 overflow-visible">
+          <div className="grid grid-cols-1 md:grid-cols-12 rounded-panel border border-slate-200 bg-white shadow-[0_2px_12px_-3px_rgba(11,25,44,0.07)] divide-y md:divide-y-0 md:divide-x divide-slate-200/90 overflow-visible">
             {/* FROM CELL */}
             <div className="md:col-span-4 relative">
               <div
@@ -1923,7 +1923,7 @@ export default function TravelpayoutsWidget({
                   setActiveDropdown('origin');
                   setHighlightIndex(0);
                 }}
-                className={`min-h-[68px] w-full px-4 py-2.5 cursor-text transition-all duration-200 ease-out flex flex-col justify-between rounded-t-2xl md:rounded-l-2xl md:rounded-tr-none focus-within:scale-[1.015] focus-within:-translate-y-[1px] focus-within:bg-white focus-within:shadow-[0_0_0_2px_#F6B73C,0_12px_28px_-6px_rgba(246,183,60,0.32)] focus-within:z-20 ${
+                className={`min-h-[68px] w-full px-4 py-2.5 cursor-text transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 ease-out flex flex-col justify-between rounded-t-panel md:rounded-l-panel md:rounded-tr-none focus-within:scale-[1.015] focus-within:-translate-y-[1px] focus-within:bg-white focus-within:shadow-[0_0_0_2px_#F6B73C,0_12px_28px_-6px_rgba(246,183,60,0.32)] focus-within:z-20 ${
                   activeDropdown === 'origin'
                     ? 'scale-[1.015] -translate-y-[1px] bg-white shadow-[0_0_0_2px_#F6B73C,0_12px_28px_-6px_rgba(246,183,60,0.32)] z-20'
                     : 'hover:bg-slate-50/80'
@@ -1932,11 +1932,11 @@ export default function TravelpayoutsWidget({
                 <div className="flex items-center justify-between gap-1">
                   <label
                     htmlFor={originInputId}
-                    className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 cursor-pointer"
+                    className="text-xs font-semibold text-slate-500 cursor-pointer"
                   >
                     {isBn ? 'কোথা থেকে · From' : 'From · Origin'}
                   </label>
-                  <span className="text-[11px] font-mono font-bold bg-brand-navy/10 text-brand-navy px-1.5 py-0.5 rounded">
+                  <span className="text-xs font-mono font-bold bg-brand-navy/10 text-brand-navy px-1.5 py-0.5 rounded-chip">
                     {effectiveOrigin?.code || '—'}
                   </span>
                 </div>
@@ -1984,7 +1984,7 @@ export default function TravelpayoutsWidget({
                         ? 'ভয়েস দিয়ে যাত্রার শহর বলুন'
                         : 'Speak departure city (or say "Dhaka to Jeddah")'
                     }
-                    className={`w-7 h-7 shrink-0 rounded-lg flex items-center justify-center transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] ${
+                    className={`w-7 h-7 shrink-0 rounded-card flex items-center justify-center transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] ${
                       listeningField === 'origin'
                         ? 'bg-rose-500 text-white ring-4 ring-rose-500/25 animate-pulse'
                         : 'bg-slate-100 hover:bg-brand-navy text-brand-navy hover:text-[#F6B73C]'
@@ -1994,7 +1994,7 @@ export default function TravelpayoutsWidget({
                   </button>
                 </div>
 
-                <div className="text-[11px] text-slate-500 truncate">
+                <div className="text-xs text-slate-500 truncate">
                   {effectiveOrigin ? effectiveOrigin.name : originFieldHint}
                 </div>
               </div>
@@ -2003,9 +2003,9 @@ export default function TravelpayoutsWidget({
               {activeDropdown === 'origin' && (
                 <div
                   role="listbox"
-                  className="absolute left-0 right-0 top-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-2xl z-50 max-h-72 overflow-y-auto py-1.5"
+                  className="absolute left-0 right-0 top-full mt-2 bg-white border border-slate-200 rounded-panel shadow-2xl z-50 max-h-72 overflow-y-auto py-1.5"
                 >
-                  <div className={`px-3.5 py-2 text-[10px] font-mono font-bold uppercase tracking-wider border-b border-slate-100 bg-slate-50/70 ${showOriginShortlist ? 'text-slate-600' : 'text-slate-400'}`}>
+                  <div className={`px-3.5 py-2 text-xs font-mono font-bold border-b border-slate-100 bg-slate-50/70 ${showOriginShortlist ? 'text-slate-600' : 'text-slate-400'}`}>
                     {showOriginShortlist ? suggestedAirportsLabel : isBn
                       ? 'যাত্রার বিমানবন্দর নির্বাচন করুন (যেকোনো শহর টাইপ করুন)'
                       : 'Select Departure Airport · Typo-Tolerant Global Search'}
@@ -2032,9 +2032,9 @@ export default function TravelpayoutsWidget({
                           <span>{airport.city}</span>
                           <span className="text-slate-400 font-normal">· {airport.country}</span>
                         </div>
-                        <div className="text-[11px] text-slate-500 truncate">{airport.name}</div>
+                        <div className="text-xs text-slate-500 truncate">{airport.name}</div>
                       </div>
-                      <span className="text-xs font-mono font-bold text-brand-navy bg-slate-100 px-2 py-0.5 rounded shrink-0">
+                      <span className="text-xs font-mono font-bold text-brand-navy bg-slate-100 px-2 py-0.5 rounded-chip shrink-0">
                         {airport.code}
                       </span>
                     </button>
@@ -2055,7 +2055,7 @@ export default function TravelpayoutsWidget({
                     : 'Swap departure and destination airports'
                 }
                 title={isBn ? 'স্থান অদলবদল করুন' : 'Swap Origin and Destination'}
-                className="hidden md:flex absolute -left-[22px] top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-white border border-slate-300 shadow-md items-center justify-center text-brand-navy hover:bg-brand-navy hover:text-[#F6B73C] hover:border-brand-navy active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] transition-all duration-200 cursor-pointer"
+                className="hidden md:flex absolute -left-[22px] top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-white border border-slate-300 shadow-md items-center justify-center text-brand-navy hover:bg-brand-navy hover:text-[#F6B73C] hover:border-brand-navy active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 cursor-pointer"
               >
                 <ArrowRightLeft
                   size={15}
@@ -2071,7 +2071,7 @@ export default function TravelpayoutsWidget({
                   setActiveDropdown('dest');
                   setHighlightIndex(0);
                 }}
-                className={`min-h-[68px] w-full px-4 md:pl-7 py-2.5 cursor-text transition-all duration-200 ease-out flex flex-col justify-between focus-within:scale-[1.015] focus-within:-translate-y-[1px] focus-within:bg-white focus-within:shadow-[0_0_0_2px_#F6B73C,0_12px_28px_-6px_rgba(246,183,60,0.32)] focus-within:z-20 ${
+                className={`min-h-[68px] w-full px-4 md:pl-7 py-2.5 cursor-text transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 ease-out flex flex-col justify-between focus-within:scale-[1.015] focus-within:-translate-y-[1px] focus-within:bg-white focus-within:shadow-[0_0_0_2px_#F6B73C,0_12px_28px_-6px_rgba(246,183,60,0.32)] focus-within:z-20 ${
                   activeDropdown === 'dest'
                     ? 'scale-[1.015] -translate-y-[1px] bg-white shadow-[0_0_0_2px_#F6B73C,0_12px_28px_-6px_rgba(246,183,60,0.32)] z-20'
                     : 'hover:bg-slate-50/80'
@@ -2080,7 +2080,7 @@ export default function TravelpayoutsWidget({
                 <div className="flex items-center justify-between gap-1">
                   <label
                     htmlFor={destInputId}
-                    className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 cursor-pointer"
+                    className="text-xs font-semibold text-slate-500 cursor-pointer"
                   >
                     {isBn ? 'গন্তব্য · To' : 'To · Destination'}
                   </label>
@@ -2092,7 +2092,7 @@ export default function TravelpayoutsWidget({
                         handleSwapLocations();
                       }}
                       aria-label="Swap departure and destination airports"
-                      className="md:hidden inline-flex items-center gap-1 text-[11px] font-bold text-brand-navy bg-slate-100 hover:bg-slate-200 px-2 py-0.5 rounded-md cursor-pointer"
+                      className="md:hidden inline-flex items-center gap-1 text-xs font-bold text-brand-navy bg-slate-100 hover:bg-slate-200 px-2 py-0.5 rounded-control cursor-pointer"
                     >
                       <ArrowRightLeft
                         size={11}
@@ -2101,7 +2101,7 @@ export default function TravelpayoutsWidget({
                       />
                       <span>{isBn ? 'অদলবদল' : 'Swap'}</span>
                     </button>
-                    <span className="text-[11px] font-mono font-bold bg-[#F6B73C]/30 text-brand-navy px-1.5 py-0.5 rounded">
+                    <span className="text-xs font-mono font-bold bg-[#F6B73C]/30 text-brand-navy px-1.5 py-0.5 rounded-chip">
                       {effectiveDest?.code || '—'}
                     </span>
                   </div>
@@ -2150,7 +2150,7 @@ export default function TravelpayoutsWidget({
                         ? 'ভয়েস দিয়ে গন্তব্য শহর বলুন'
                         : 'Speak destination city (or say "Dhaka to Jeddah")'
                     }
-                    className={`w-7 h-7 shrink-0 rounded-lg flex items-center justify-center transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] ${
+                    className={`w-7 h-7 shrink-0 rounded-card flex items-center justify-center transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] ${
                       listeningField === 'dest'
                         ? 'bg-rose-500 text-white ring-4 ring-rose-500/25 animate-pulse'
                         : 'bg-slate-100 hover:bg-brand-navy text-brand-navy hover:text-[#F6B73C]'
@@ -2160,7 +2160,7 @@ export default function TravelpayoutsWidget({
                   </button>
                 </div>
 
-                <div className="text-[11px] text-slate-500 truncate">
+                <div className="text-xs text-slate-500 truncate">
                   {effectiveDest ? effectiveDest.name : destFieldHint}
                 </div>
               </div>
@@ -2169,9 +2169,9 @@ export default function TravelpayoutsWidget({
               {activeDropdown === 'dest' && (
                 <div
                   role="listbox"
-                  className="absolute left-0 right-0 top-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-2xl z-50 max-h-72 overflow-y-auto py-1.5"
+                  className="absolute left-0 right-0 top-full mt-2 bg-white border border-slate-200 rounded-panel shadow-2xl z-50 max-h-72 overflow-y-auto py-1.5"
                 >
-                  <div className={`px-3.5 py-2 text-[10px] font-mono font-bold uppercase tracking-wider border-b border-slate-100 bg-slate-50/70 ${showDestShortlist ? 'text-slate-600' : 'text-slate-400'}`}>
+                  <div className={`px-3.5 py-2 text-xs font-mono font-bold border-b border-slate-100 bg-slate-50/70 ${showDestShortlist ? 'text-slate-600' : 'text-slate-400'}`}>
                     {showDestShortlist ? suggestedAirportsLabel : isBn
                       ? 'গন্তব্য শহর বা বিমানবন্দর নির্বাচন করুন'
                       : 'Select Global Destination · City, Country, or IATA'}
@@ -2198,9 +2198,9 @@ export default function TravelpayoutsWidget({
                           <span>{airport.city}</span>
                           <span className="text-slate-400 font-normal">· {airport.country}</span>
                         </div>
-                        <div className="text-[11px] text-slate-500 truncate">{airport.name}</div>
+                        <div className="text-xs text-slate-500 truncate">{airport.name}</div>
                       </div>
-                      <span className="text-xs font-mono font-bold text-brand-navy bg-slate-100 px-2 py-0.5 rounded shrink-0">
+                      <span className="text-xs font-mono font-bold text-brand-navy bg-slate-100 px-2 py-0.5 rounded-chip shrink-0">
                         {airport.code}
                       </span>
                     </button>
@@ -2211,10 +2211,10 @@ export default function TravelpayoutsWidget({
 
             {/* DEPARTURE & RETURN DATES */}
             <div className="md:col-span-4 grid grid-cols-2 divide-x divide-slate-200/90">
-              <div className="min-h-[68px] px-3.5 py-2.5 flex flex-col justify-between transition-all duration-200 ease-out hover:bg-slate-50/80 focus-within:scale-[1.015] focus-within:-translate-y-[1px] focus-within:bg-white focus-within:shadow-[0_0_0_2px_#F6B73C,0_12px_28px_-6px_rgba(246,183,60,0.32)] focus-within:z-20">
+              <div className="min-h-[68px] px-3.5 py-2.5 flex flex-col justify-between transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 ease-out hover:bg-slate-50/80 focus-within:scale-[1.015] focus-within:-translate-y-[1px] focus-within:bg-white focus-within:shadow-[0_0_0_2px_#F6B73C,0_12px_28px_-6px_rgba(246,183,60,0.32)] focus-within:z-20">
                 <label
                   htmlFor={departDateId}
-                  className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 cursor-pointer"
+                  className="text-xs font-semibold text-slate-500 cursor-pointer"
                 >
                   {isBn ? 'যাত্রা · Depart' : 'Departure'}
                 </label>
@@ -2233,16 +2233,16 @@ export default function TravelpayoutsWidget({
                   }}
                   className="w-full bg-transparent text-xs sm:text-sm font-extrabold text-slate-900 focus:outline-none cursor-pointer"
                 />
-                <span className="text-[11px] text-slate-500 truncate">
+                <span className="text-xs text-slate-500 truncate">
                   {formatReadableDate(departDate)}
                 </span>
               </div>
 
               {tripType === 'roundtrip' ? (
-                <div className="min-h-[68px] px-3.5 py-2.5 flex flex-col justify-between transition-all duration-200 ease-out rounded-b-2xl md:rounded-r-2xl md:rounded-bl-none hover:bg-slate-50/80 focus-within:scale-[1.015] focus-within:-translate-y-[1px] focus-within:bg-white focus-within:shadow-[0_0_0_2px_#F6B73C,0_12px_28px_-6px_rgba(246,183,60,0.32)] focus-within:z-20">
+                <div className="min-h-[68px] px-3.5 py-2.5 flex flex-col justify-between transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 ease-out rounded-b-panel md:rounded-r-panel md:rounded-bl-none hover:bg-slate-50/80 focus-within:scale-[1.015] focus-within:-translate-y-[1px] focus-within:bg-white focus-within:shadow-[0_0_0_2px_#F6B73C,0_12px_28px_-6px_rgba(246,183,60,0.32)] focus-within:z-20">
                   <label
                     htmlFor={returnDateId}
-                    className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 cursor-pointer"
+                    className="text-xs font-semibold text-slate-500 cursor-pointer"
                   >
                     {isBn ? 'ফেরা · Return' : 'Return'}
                   </label>
@@ -2255,7 +2255,7 @@ export default function TravelpayoutsWidget({
                     onChange={(e) => setReturnDate(e.target.value)}
                     className="w-full bg-transparent text-xs sm:text-sm font-extrabold text-slate-900 focus:outline-none cursor-pointer"
                   />
-                  <span className="text-[11px] text-slate-500 truncate">
+                  <span className="text-xs text-slate-500 truncate">
                     {formatReadableDate(returnDate)}
                   </span>
                 </div>
@@ -2263,15 +2263,15 @@ export default function TravelpayoutsWidget({
                 <button
                   type="button"
                   onClick={() => setTripType('roundtrip')}
-                  className="min-h-[68px] w-full bg-slate-50/50 hover:bg-slate-100/80 px-3.5 py-2.5 text-left flex flex-col justify-between transition-all duration-200 cursor-pointer rounded-b-2xl md:rounded-r-2xl md:rounded-bl-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C]"
+                  className="min-h-[68px] w-full bg-slate-50/50 hover:bg-slate-100/80 px-3.5 py-2.5 text-left flex flex-col justify-between transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 cursor-pointer rounded-b-panel md:rounded-r-panel md:rounded-bl-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C]"
                 >
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  <span className="text-xs font-semibold text-slate-400">
                     {isBn ? 'ফেরা · Return' : 'Return'}
                   </span>
                   <span className="text-xs sm:text-sm font-bold text-brand-navy">
                     {isBn ? '+ রিটার্ন যোগ করুন' : '+ Add Return'}
                   </span>
-                  <span className="text-[11px] text-slate-500 truncate">
+                  <span className="text-xs text-slate-500 truncate">
                     {isBn ? 'ওয়ান-ওয়ে নির্বাচিত' : 'One-way fare'}
                   </span>
                 </button>
@@ -2303,7 +2303,7 @@ export default function TravelpayoutsWidget({
                 }
                 setActiveDropdown(null);
               }}
-              className="group flex min-h-[58px] w-full cursor-pointer flex-col items-center justify-center gap-0.5 rounded-2xl bg-[#F6B73C] px-5 py-3 text-center text-brand-navy shadow-[0_8px_20px_-7px_rgba(246,183,60,0.75)] transition-colors hover:bg-[#f5ad24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2 sm:min-h-[62px] sm:flex-row sm:gap-3"
+              className="group flex min-h-[58px] w-full cursor-pointer flex-col items-center justify-center gap-0.5 rounded-panel bg-[#F6B73C] px-5 py-3 text-center text-brand-navy shadow-[0_8px_20px_-7px_rgba(246,183,60,0.75)] transition-colors hover:bg-[#f5ad24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2 sm:min-h-[62px] sm:flex-row sm:gap-3"
             >
               <div className="flex items-center gap-1.5 font-black text-base tracking-tight">
                 <Search size={17} className="shrink-0 stroke-[2.5]" />
@@ -2316,7 +2316,7 @@ export default function TravelpayoutsWidget({
                 )}
               </div>
 {!compactSubmit && (
-                <span className="text-[11px] font-mono font-bold text-brand-navy/80">
+                <span className="text-xs font-mono font-bold text-brand-navy/80">
                   {effectiveOrigin?.code || '—'} → {effectiveDest?.code || '—'} · {currency}
                 </span>
               )}
@@ -2337,7 +2337,7 @@ export default function TravelpayoutsWidget({
           <div
             role="status"
             aria-live="polite"
-            className={`mt-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border transition-all ${
+            className={`mt-3 px-3.5 py-2.5 rounded-panel text-xs font-semibold flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
               voiceFeedback.type === 'listening'
                 ? 'bg-amber-50 border-[#F6B73C] text-brand-navy'
                 : voiceFeedback.type === 'success'
@@ -2363,7 +2363,7 @@ export default function TravelpayoutsWidget({
                     key={samplePhrase}
                     type="button"
                     onClick={() => applySpokenTranscript(samplePhrase, 'dest')}
-                    className="px-2.5 py-1 rounded-lg bg-white hover:bg-brand-navy text-brand-navy hover:text-[#F6B73C] border border-slate-200 text-[11px] font-mono font-bold transition-colors cursor-pointer"
+                    className="px-2.5 py-1 rounded-card bg-white hover:bg-brand-navy text-brand-navy hover:text-[#F6B73C] border border-slate-200 text-xs font-mono font-bold transition-colors cursor-pointer"
                   >
                     “{samplePhrase}”
                   </button>
@@ -2372,7 +2372,7 @@ export default function TravelpayoutsWidget({
               <button
                 type="button"
                 onClick={() => setVoiceFeedback(null)}
-                className="ml-1 text-[11px] font-mono underline opacity-75 hover:opacity-100 cursor-pointer"
+                className="ml-1 text-xs font-mono underline opacity-75 hover:opacity-100 cursor-pointer"
               >
                 {isBn ? 'বন্ধ করুন' : 'Dismiss'}
               </button>
@@ -2387,7 +2387,7 @@ export default function TravelpayoutsWidget({
       <div ref={resultsContainerRef} className="p-4 sm:p-6 bg-slate-50/70 space-y-5">
         {/* Loading state feedback when user clicks Search Flights */}
         {isSearching && (
-          <div className="bg-white border border-emerald-200 rounded-xl p-6 text-center space-y-3 shadow-xs">
+          <div className="bg-white border border-emerald-200 rounded-panel p-6 text-center space-y-3 shadow-xs">
             <div className="w-9 h-9 rounded-full border-3 border-[#07C369] border-t-transparent animate-spin mx-auto" />
             <div className="text-sm font-bold text-slate-900">
               Searching live airline schedules for {originInfo?.city} ({originInfo?.code}) →{' '}
@@ -2402,7 +2402,7 @@ export default function TravelpayoutsWidget({
 
         {/* Active Query Overview Banner */}
         <div
-          className={`bg-white border rounded-xl p-4 shadow-2xs transition-all ${
+          className={`bg-white border rounded-panel p-4 shadow-2xs transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
             searchCount > 0 ? 'border-emerald-500/50 ring-2 ring-emerald-500/10' : 'border-slate-200'
           }`}
         >
@@ -2447,7 +2447,7 @@ export default function TravelpayoutsWidget({
                 href={uralBrandedWlUrl}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-brand-navy hover:bg-slate-800 px-3.5 py-2 rounded-lg transition-colors cursor-pointer shadow-2xs"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-brand-navy hover:bg-slate-800 px-3.5 py-2 rounded-card transition-colors cursor-pointer shadow-2xs"
               >
                 <span>{isBn ? 'লাইভ ফ্লাইট সার্চ খুলুন' : 'Open Live Flight Search'}</span>
                 <ExternalLink size={13} className="text-[#F6B73C]" />
@@ -2456,7 +2456,7 @@ export default function TravelpayoutsWidget({
                 href={aviasalesPartnerUrl}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-navy bg-[#F6B73C]/25 hover:bg-[#F6B73C]/40 px-3 py-2 rounded-lg transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-navy bg-[#F6B73C]/25 hover:bg-[#F6B73C]/40 px-3 py-2 rounded-card transition-colors cursor-pointer"
               >
                 <span>Compare on Aviasales Global</span>
                 <ExternalLink size={13} />
@@ -2467,66 +2467,66 @@ export default function TravelpayoutsWidget({
           {/* 3 Quick Highlight Metrics */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-3.5">
             {cheapestFlight ? (
-              <div className="bg-slate-50 rounded-lg p-3 border border-slate-200/60">
-                <div className="text-[11px] font-medium text-slate-500">
+              <div className="bg-slate-50 rounded-card p-3 border border-slate-200/60">
+                <div className="text-xs font-medium text-slate-500">
                   Lowest Fare Found ({committedQuery.tripType === 'roundtrip' ? 'Round-Trip' : 'One-Way'})
                 </div>
                 <div className="text-base font-black text-slate-900 mt-0.5 tabular-nums">
                   {formatMoney(cheapestFlight.perPersonBdt)}{' '}
                   <span className="text-xs font-normal text-slate-500">/ person</span>
                 </div>
-                <div className="text-[11px] text-slate-600 mt-0.5">
+                <div className="text-xs text-slate-600 mt-0.5">
                   {cheapestFlight.airline} · {cheapestFlight.stopText}
                 </div>
               </div>
             ) : (
-              <div className="bg-slate-50 rounded-lg p-3 border border-slate-200/60">
-                <div className="text-[11px] font-medium text-slate-500">
+              <div className="bg-slate-50 rounded-card p-3 border border-slate-200/60">
+                <div className="text-xs font-medium text-slate-500">
                   {isBn ? 'আপনার সার্চ রুট' : 'Your search route'}
                 </div>
                 <div className="text-sm font-black text-brand-navy mt-0.5">
                   {committedQuery.origin.code} → {committedQuery.destination.code} ({currency})
                 </div>
-                <div className="text-[11px] text-slate-600 mt-0.5">
+                <div className="text-xs text-slate-600 mt-0.5">
                   {isBn ? 'Provider-এর results-এ বর্তমান availability দেখুন' : 'Check current availability in provider results'}
                 </div>
               </div>
             )}
 
             {fastestDirectFlight ? (
-              <div className="bg-slate-50 rounded-lg p-3 border border-slate-200/60">
-                <div className="text-[11px] font-medium text-slate-500">
+              <div className="bg-slate-50 rounded-card p-3 border border-slate-200/60">
+                <div className="text-xs font-medium text-slate-500">
                   Fastest Flight Option
                 </div>
                 <div className="text-base font-black text-slate-900 mt-0.5 tabular-nums">
                   {fastestDirectFlight.durationText} ({fastestDirectFlight.stopText})
                 </div>
-                <div className="text-[11px] text-slate-600 mt-0.5">
+                <div className="text-xs text-slate-600 mt-0.5">
                   {fastestDirectFlight.airline} · Includes {fastestDirectFlight.checkedBag}
                 </div>
               </div>
             ) : (
-              <div className="bg-slate-50 rounded-lg p-3 border border-slate-200/60">
-                <div className="text-[11px] font-medium text-slate-500">
+              <div className="bg-slate-50 rounded-card p-3 border border-slate-200/60">
+                <div className="text-xs font-medium text-slate-500">
                   Routing & Cabin Options
                 </div>
                 <div className="text-sm font-black text-slate-900 mt-0.5">
                   Non-Stop, 1-Stop & Multi-Airline
                 </div>
-                <div className="text-[11px] text-slate-600 mt-0.5">
+                <div className="text-xs text-slate-600 mt-0.5">
                   {committedQuery.cabinClass === 'business' ? 'Business Class' : 'Economy'} · {committedQuery.passengers} {committedQuery.passengers === 1 ? 'Traveler' : 'Travelers'}
                 </div>
               </div>
             )}
 
-            <div className="bg-amber-50/70 rounded-lg p-3 border border-amber-200/70">
-              <div className="text-[11px] font-semibold text-amber-900">
+            <div className="bg-amber-50/70 rounded-card p-3 border border-amber-200/70">
+              <div className="text-xs font-semibold text-amber-900">
                 Visa & Entry Intelligence
               </div>
               <div className="text-xs font-bold text-slate-900 mt-0.5">
                 {routeMeta.visaBadge}
               </div>
-              <div className="text-[11px] text-slate-600 mt-0.5 line-clamp-2">
+              <div className="text-xs text-slate-600 mt-0.5 line-clamp-2">
                 {routeMeta.visaNote}
               </div>
             </div>
@@ -2535,10 +2535,10 @@ export default function TravelpayoutsWidget({
 
         {/* GLOBAL ROUTE LIVE DISPATCH CARD (When route is outside curated Dhaka benchmark table) */}
         {routeMeta.isGlobalLiveOnly && (
-          <div className="bg-white border-2 border-brand-navy/15 rounded-xl p-5 shadow-xs space-y-4">
+          <div className="bg-white border-2 border-brand-navy/15 rounded-panel p-5 shadow-xs space-y-4">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="space-y-1">
-                <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider bg-brand-navy text-[#F6B73C] px-2.5 py-1 rounded-md">
+                <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold bg-brand-navy text-[#F6B73C] px-2.5 py-1 rounded-control">
                   <span>Global Live Flight Search Ready · {committedQuery.origin.code} → {committedQuery.destination.code}</span>
                 </div>
                 <h4 className="text-base font-bold text-slate-900">
@@ -2555,7 +2555,7 @@ export default function TravelpayoutsWidget({
                   href={uralBrandedWlUrl}
                   target="_blank"
                   rel="noopener noreferrer sponsored"
-                  className="bg-[#07C369] hover:bg-[#06ad5d] text-white font-bold text-xs px-4 py-3 rounded-xl flex items-center gap-2 shadow-sm transition-colors cursor-pointer"
+                  className="bg-[#07C369] hover:bg-[#06ad5d] text-white font-bold text-xs px-4 py-3 rounded-panel flex items-center gap-2 shadow-sm transition-colors cursor-pointer"
                 >
                   <span>{isBn ? 'ফুল-স্ক্রিন ফ্লাইট সার্চ' : 'Full-Screen Flight Search'}</span>
                   <ExternalLink size={14} />
@@ -2564,7 +2564,7 @@ export default function TravelpayoutsWidget({
                   href={aviasalesPartnerUrl}
                   target="_blank"
                   rel="noopener noreferrer sponsored"
-                  className="bg-brand-navy hover:bg-slate-800 text-[#F6B73C] font-bold text-xs px-4 py-3 rounded-xl flex items-center gap-2 shadow-sm transition-colors cursor-pointer"
+                  className="bg-brand-navy hover:bg-slate-800 text-[#F6B73C] font-bold text-xs px-4 py-3 rounded-panel flex items-center gap-2 shadow-sm transition-colors cursor-pointer"
                 >
                   <span>Aviasales Global ({currency})</span>
                   <ExternalLink size={14} />
@@ -2573,7 +2573,7 @@ export default function TravelpayoutsWidget({
                   href={resolvePartnerUrl(AFFILIATE_LINKS.kiwi)}
                   target="_blank"
                   rel="noopener noreferrer sponsored"
-                  className="bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs px-3.5 py-3 rounded-xl flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs px-3.5 py-3 rounded-panel flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <span>Kiwi.com Multi-City</span>
                   <ExternalLink size={13} />
@@ -2587,11 +2587,11 @@ export default function TravelpayoutsWidget({
         {computedFlights.length > 0 && (
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           {/* Interactive Filter Buttons */}
-          <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-200/70 rounded-lg w-fit">
+          <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-200/70 rounded-card w-fit">
             <button
               type="button"
               onClick={() => setFilterMode('all')}
-              className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 rounded-control text-xs font-semibold transition-colors cursor-pointer ${
                 filterMode === 'all'
                   ? 'bg-white text-slate-900 shadow-2xs'
                   : 'text-slate-600 hover:text-slate-900'
@@ -2602,7 +2602,7 @@ export default function TravelpayoutsWidget({
             <button
               type="button"
               onClick={() => setFilterMode('direct')}
-              className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 rounded-control text-xs font-semibold transition-colors cursor-pointer ${
                 filterMode === 'direct'
                   ? 'bg-white text-slate-900 shadow-2xs'
                   : 'text-slate-600 hover:text-slate-900'
@@ -2613,7 +2613,7 @@ export default function TravelpayoutsWidget({
             <button
               type="button"
               onClick={() => setFilterMode('baggage30')}
-              className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 rounded-control text-xs font-semibold transition-colors cursor-pointer ${
                 filterMode === 'baggage30'
                   ? 'bg-white text-slate-900 shadow-2xs'
                   : 'text-slate-600 hover:text-slate-900'
@@ -2628,7 +2628,7 @@ export default function TravelpayoutsWidget({
             <span className="text-xs text-slate-500 font-medium flex items-center gap-1">
               <ArrowUpDown size={13} /> Sort by:
             </span>
-            <div className="inline-flex items-center bg-slate-200/70 p-1 rounded-lg">
+            <div className="inline-flex items-center bg-slate-200/70 p-1 rounded-card">
               {[
                 { id: 'cheapest', label: 'Cheapest First' },
                 { id: 'fastest', label: 'Fastest' },
@@ -2638,7 +2638,7 @@ export default function TravelpayoutsWidget({
                   key={s.id}
                   type="button"
                   onClick={() => setSortBy(s.id)}
-                  className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-control text-xs font-semibold transition-colors cursor-pointer ${
                     sortBy === s.id
                       ? 'bg-white text-slate-900 shadow-2xs'
                       : 'text-slate-600 hover:text-slate-900'
@@ -2661,7 +2661,7 @@ export default function TravelpayoutsWidget({
             return (
               <div
                 key={flight.id}
-                className="bg-white border border-slate-200 hover:border-slate-300 rounded-xl p-4 sm:p-5 shadow-2xs transition-all"
+                className="bg-white border border-slate-200 hover:border-slate-300 rounded-panel p-4 sm:p-5 shadow-2xs transition-[color,background-color,border-color,box-shadow,transform,opacity]"
               >
                 {/* Top Metadata Row */}
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100 text-xs">
@@ -2672,7 +2672,7 @@ export default function TravelpayoutsWidget({
                     <span className="text-slate-300" aria-hidden="true">·</span>
                     <span className="text-emerald-700 font-medium">{flight.reliability}</span>
                   </div>
-                  <div className="text-slate-500 font-mono text-[11px]">
+                  <div className="text-slate-500 font-mono text-xs">
                     Flight {flight.flightNo}
                     {committedQuery.tripType === 'roundtrip' ? ` / ${flight.returnFlightNo}` : ''}
                   </div>
@@ -2682,7 +2682,7 @@ export default function TravelpayoutsWidget({
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
                   {/* Airline Info */}
                   <div className="lg:col-span-3 flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-xl bg-brand-navy text-[#F6B73C] font-mono font-black text-sm flex items-center justify-center shrink-0">
+                    <div className="w-11 h-11 rounded-panel bg-brand-navy text-[#F6B73C] font-mono font-black text-sm flex items-center justify-center shrink-0">
                       {flight.airlineCode}
                     </div>
                     <div>
@@ -2707,7 +2707,7 @@ export default function TravelpayoutsWidget({
                       </div>
 
                       <div className="flex-1 flex flex-col items-center px-2">
-                        <span className="text-[11px] font-semibold text-slate-500">
+                        <span className="text-xs font-semibold text-slate-500">
                           {flight.durationText}
                         </span>
                         <div className="w-full flex items-center gap-1 my-1">
@@ -2716,7 +2716,7 @@ export default function TravelpayoutsWidget({
                           <div className="h-[2px] flex-1 bg-slate-300" />
                         </div>
                         <span
-                          className={`text-[11px] font-semibold ${
+                          className={`text-xs font-semibold ${
                             flight.stops === 0 ? 'text-emerald-700' : 'text-amber-700'
                           }`}
                         >
@@ -2741,18 +2741,18 @@ export default function TravelpayoutsWidget({
                           <div className="text-sm font-bold text-slate-800 tabular-nums">
                             {flight.returnDepartTime}
                           </div>
-                          <div className="text-[11px] font-mono text-slate-500">
+                          <div className="text-xs font-mono text-slate-500">
                             {committedQuery.destination.code} · Return
                           </div>
                         </div>
 
                         <div className="flex-1 flex flex-col items-center px-2">
-                          <span className="text-[10px] text-slate-400">
+                          <span className="text-xs text-slate-400">
                             Return ({formatReadableDate(committedQuery.returnDate)})
                           </span>
                           <div className="w-full flex items-center gap-1 my-0.5">
                             <div className="h-[1px] flex-1 bg-slate-200" />
-                            <span className="text-[10px] font-mono text-slate-500">
+                            <span className="text-xs font-mono text-slate-500">
                               {flight.returnFlightNo}
                             </span>
                             <div className="h-[1px] flex-1 bg-slate-200" />
@@ -2763,7 +2763,7 @@ export default function TravelpayoutsWidget({
                           <div className="text-sm font-bold text-slate-800 tabular-nums">
                             {flight.returnArriveTime}
                           </div>
-                          <div className="text-[11px] font-mono text-slate-500">
+                          <div className="text-xs font-mono text-slate-500">
                             {committedQuery.origin.code} · Arrival
                           </div>
                         </div>
@@ -2777,7 +2777,7 @@ export default function TravelpayoutsWidget({
                       <div className="text-xl font-black text-brand-navy tabular-nums">
                         {formatMoney(flight.totalBdt)}
                       </div>
-                      <div className="text-[11px] text-slate-500 tabular-nums">
+                      <div className="text-xs text-slate-500 tabular-nums">
                         {formatSecondaryMoney(flight.totalBdt, flight.totalUsd)} ·{' '}
                         {committedQuery.passengers > 1
                           ? `Total for ${committedQuery.passengers} adults`
@@ -2793,7 +2793,7 @@ export default function TravelpayoutsWidget({
                         onClick={() =>
                           setExpandedFlightId(isExpanded ? null : flight.id)
                         }
-                        className="px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors cursor-pointer flex items-center gap-1"
+                        className="px-3 py-2 rounded-card border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors cursor-pointer flex items-center gap-1"
                       >
                         <span>Details</span>
                         {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
@@ -2806,7 +2806,7 @@ export default function TravelpayoutsWidget({
                             isBookingSelected ? null : flight
                           )
                         }
-                        className="bg-[#07C369] hover:bg-[#06ad5d] text-white px-4 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5 shadow-xs"
+                        className="bg-[#07C369] hover:bg-[#06ad5d] text-white px-4 py-2 rounded-card text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5 shadow-xs"
                       >
                         <span>Select Flight</span>
                         <ExternalLink size={13} />
@@ -2834,7 +2834,7 @@ export default function TravelpayoutsWidget({
 
                 {/* Expandable Flight Details Drawer */}
                 {isExpanded && (
-                  <div className="mt-3 pt-3 border-t border-slate-200 bg-slate-50 rounded-lg p-3.5 text-xs space-y-2">
+                  <div className="mt-3 pt-3 border-t border-slate-200 bg-slate-50 rounded-card p-3.5 text-xs space-y-2">
                     <div className="font-bold text-slate-900">
                       Complete Flight & Baggage Information
                     </div>
@@ -2858,7 +2858,7 @@ export default function TravelpayoutsWidget({
 
                 {/* Inline Partner Booking Panel when user clicks "Select Flight" */}
                 {isBookingSelected && (
-                  <div className="mt-3 pt-3.5 border-t border-emerald-200 bg-emerald-50/70 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div className="mt-3 pt-3.5 border-t border-emerald-200 bg-emerald-50/70 rounded-panel p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div className="space-y-1">
                       <div className="text-xs font-bold text-emerald-950 flex items-center gap-1.5">
                         <CheckCircle2 size={15} className="text-[#07C369]" />
@@ -2881,7 +2881,7 @@ export default function TravelpayoutsWidget({
                         href={uralBrandedWlUrl}
                         target="_blank"
                         rel="noopener noreferrer sponsored"
-                        className="w-full sm:w-auto bg-[#07C369] hover:bg-[#06ad5d] text-white font-bold text-xs px-4 py-2.5 rounded-lg flex items-center justify-center gap-1.5 shadow-sm transition-colors cursor-pointer"
+                        className="w-full sm:w-auto bg-[#07C369] hover:bg-[#06ad5d] text-white font-bold text-xs px-4 py-2.5 rounded-card flex items-center justify-center gap-1.5 shadow-sm transition-colors cursor-pointer"
                       >
                         <span>{isBn ? 'টিকিট সার্চ ও বুকিং' : 'Search & Book Live Fares'}</span>
                         <ExternalLink size={13} />
@@ -2890,7 +2890,7 @@ export default function TravelpayoutsWidget({
                         href={aviasalesPartnerUrl}
                         target="_blank"
                         rel="noopener noreferrer sponsored"
-                        className="w-full sm:w-auto bg-brand-navy hover:bg-slate-800 text-[#F6B73C] font-bold text-xs px-4 py-2.5 rounded-lg flex items-center justify-center gap-1.5 shadow-sm transition-colors cursor-pointer"
+                        className="w-full sm:w-auto bg-brand-navy hover:bg-slate-800 text-[#F6B73C] font-bold text-xs px-4 py-2.5 rounded-card flex items-center justify-center gap-1.5 shadow-sm transition-colors cursor-pointer"
                       >
                         <span>Continue on Aviasales</span>
                         <ExternalLink size={13} />
@@ -2930,7 +2930,7 @@ export default function TravelpayoutsWidget({
         <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-5">
           <section
             aria-labelledby={`${instanceId}-price-trend-title`}
-            className="relative overflow-hidden rounded-2xl border border-amber-200/80 bg-gradient-to-br from-white via-white to-amber-50/70 p-5 shadow-sm sm:p-6 lg:col-span-3"
+            className="relative overflow-hidden rounded-panel border border-amber-200/80 bg-gradient-to-br from-white via-white to-amber-50/70 p-5 shadow-sm sm:p-6 lg:col-span-3"
           >
             <div
               aria-hidden="true"
@@ -2939,10 +2939,10 @@ export default function TravelpayoutsWidget({
             <div className="relative flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-panel bg-emerald-50 text-emerald-700">
                     <TrendingDown size={17} aria-hidden="true" />
                   </span>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
+                  <span className="text-xs font-bold text-slate-500">
                     {isBn ? 'নিজের তারিখের বিকল্প তুলনা করুন' : 'Compare your travel-date options'}
                   </span>
                 </div>
@@ -2958,7 +2958,7 @@ export default function TravelpayoutsWidget({
                     : 'Open the provider’s search with your route and dates. Compare nearby dates, baggage and complete checkout prices there.'}
                 </p>
               </div>
-              <span className="inline-flex min-h-8 shrink-0 items-center gap-1.5 self-start rounded-full border border-slate-200 bg-white/85 px-3 py-1 font-mono text-[11px] font-bold text-brand-navy">
+              <span className="inline-flex min-h-8 shrink-0 items-center gap-1.5 self-start rounded-full border border-slate-200 bg-white/85 px-3 py-1 font-mono text-xs font-bold text-brand-navy">
                 {effectiveOrigin?.code || '—'}
                 <ArrowRight size={12} aria-hidden="true" />
                 {effectiveDest?.code || '—'}
@@ -2971,7 +2971,7 @@ export default function TravelpayoutsWidget({
               target="_blank"
               rel="noopener noreferrer sponsored"
               data-flight-date-comparison
-              className="relative mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-brand-navy/15 bg-white px-4 py-3 text-sm font-bold text-brand-navy shadow-sm transition-colors hover:border-brand-navy/30 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] focus-visible:ring-offset-2 sm:w-auto sm:min-w-[240px]"
+              className="relative mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-panel border border-brand-navy/15 bg-white px-4 py-3 text-sm font-bold text-brand-navy shadow-sm transition-colors hover:border-brand-navy/30 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] focus-visible:ring-offset-2 sm:w-auto sm:min-w-[240px]"
             >
               <TrendingDown size={16} className="text-emerald-700" aria-hidden="true" />
               <span>{isBn ? 'Provider-এ তারিখ ও ভাড়া তুলনা করুন' : 'Compare dates and fares on the provider'}</span>
@@ -2981,14 +2981,14 @@ export default function TravelpayoutsWidget({
 
           <section
             aria-labelledby={`${instanceId}-airline-coverage-title`}
-            className="relative overflow-hidden rounded-2xl bg-brand-navy p-5 text-white shadow-sm sm:p-6 lg:col-span-2"
+            className="relative overflow-hidden rounded-panel bg-brand-navy p-5 text-white shadow-sm sm:p-6 lg:col-span-2"
           >
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -right-12 -top-16 h-44 w-44 rounded-full border-[24px] border-white/[0.04]"
             />
             <div className="relative">
-              <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-300">
+              <div className="flex items-center gap-2 text-xs font-bold text-slate-300">
                 <Globe size={15} className="text-[#F6B73C]" aria-hidden="true" />
                 <span>{isBn ? 'বিস্তৃত ফ্লাইট তুলনা' : 'Global flight comparison'}</span>
               </div>
@@ -3016,13 +3016,13 @@ export default function TravelpayoutsWidget({
                   <button
                     type="button"
                     onClick={() => onOpenPriceAlert(effectiveDest?.city)}
-                    className="inline-flex min-h-10 items-center gap-2 rounded-lg text-xs font-semibold text-white transition-colors hover:text-[#F6B73C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C]"
+                    className="inline-flex min-h-10 items-center gap-2 rounded-card text-xs font-semibold text-white transition-colors hover:text-[#F6B73C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C]"
                   >
                     <Bell size={14} className="text-[#F6B73C]" aria-hidden="true" />
                     <span>{isBn ? 'ভাড়া কমার অ্যালার্ট' : 'Track Fare Drops'}</span>
                   </button>
                 )}
-                <div className="flex flex-wrap gap-x-4 gap-y-2 text-[11px]">
+                <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs">
                   <a
                     href={resolvePartnerUrl(AFFILIATE_LINKS.klookHotels)}
                     data-affiliate-placement="flight_widget_hotel_collection"
@@ -3075,7 +3075,7 @@ export default function TravelpayoutsWidget({
                     <ExternalLink size={11} aria-hidden="true" />
                   </a>
                 </div>
-                <p className="text-[10px] leading-relaxed text-slate-400">
+                <p className="text-xs leading-relaxed text-slate-400">
                   {isBn
                     ? "Klook-এর হোটেল লিংক সাধারণ তালিকা খোলে—লাইভ কোট নয়; গন্তব্য, তারিখ ও অতিথি আবার দিন। যোগ্য বুকিংয়ে URAL কমিশন পেতে পারে।"
                     : "Klook opens a general hotel collection—not a live quote. Re-enter destination, dates and guests. URAL may earn commission on qualifying bookings."}

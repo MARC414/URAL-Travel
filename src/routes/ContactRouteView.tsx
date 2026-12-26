@@ -44,7 +44,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
               The image is the page's LCP element: it is preloaded as AVIF by
               scripts/prerender.ts (lcpImageUrl), matching the first <source> that
               ResponsiveImage renders. Keep both in step (see ResponsiveImage.tsx). */}
-          <div className="bg-brand-navy text-white rounded-3xl relative overflow-hidden shadow-xl border border-slate-800">
+          <div className="bg-brand-navy text-white rounded-panel relative overflow-hidden shadow-xl border border-slate-800">
 
             <ResponsiveImage
               src="/assets/images/contact_support_desk_agent_1791600000000-1200.webp"
@@ -128,7 +128,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
               {contactSubmitted ? (
 
-                <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 text-center space-y-4 animate-fade-in">
+                <div className="bg-emerald-50 border border-emerald-200 rounded-panel p-6 text-center space-y-4 animate-fade-in">
 
                   <div className="w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center mx-auto text-xl shadow-sm shadow-emerald-500/20">
 
@@ -170,7 +170,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
 
 
-                  <div className="bg-white rounded-xl p-4 border border-emerald-200 text-left space-y-2 max-w-md mx-auto font-mono text-[11px] text-slate-600">
+                  <div className="bg-white rounded-panel p-4 border border-emerald-200 text-left space-y-2 max-w-md mx-auto font-mono text-xs text-slate-600">
 
                     <div className="flex justify-between border-b border-slate-100 pb-1">
 
@@ -218,7 +218,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
                     }}
 
-                    className="bg-brand-navy hover:bg-slate-800 text-white font-bold text-xs py-2 px-5 rounded-lg transition-colors"
+                    className="bg-brand-navy hover:bg-slate-800 text-white font-bold text-xs py-2 px-5 rounded-card transition-colors"
 
                   >
 
@@ -392,7 +392,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
                         onChange={(e) => setContactName(e.target.value)}
 
-                        className="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 focus:bg-white focus:border-brand-navy rounded-xl px-4 py-3 text-slate-800 outline-none transition-all"
+                        className="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 focus:bg-white focus:border-brand-navy rounded-panel px-4 py-3 text-slate-800 outline-none transition-[color,background-color,border-color,box-shadow,transform,opacity]"
 
                       />
 
@@ -424,7 +424,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
                         onChange={(e) => setContactPhone(e.target.value)}
 
-                        className="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 focus:bg-white focus:border-brand-navy rounded-xl px-4 py-3 text-slate-800 outline-none transition-all"
+                        className="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 focus:bg-white focus:border-brand-navy rounded-panel px-4 py-3 text-slate-800 outline-none transition-[color,background-color,border-color,box-shadow,transform,opacity]"
 
                       />
 
@@ -456,7 +456,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
                       onChange={(e) => setContactEmail(e.target.value)}
 
-                      className="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 focus:bg-white focus:border-brand-navy rounded-xl px-4 py-3 text-slate-800 outline-none transition-all"
+                      className="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 focus:bg-white focus:border-brand-navy rounded-panel px-4 py-3 text-slate-800 outline-none transition-[color,background-color,border-color,box-shadow,transform,opacity]"
 
                     />
 
@@ -484,7 +484,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
                         onChange={(e) => setContactSubject(e.target.value)}
 
-                        className="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 focus:bg-white focus:border-brand-navy rounded-xl px-3 py-3 text-slate-800 outline-none transition-all cursor-pointer"
+                        className="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 focus:bg-white focus:border-brand-navy rounded-panel px-3 py-3 text-slate-800 outline-none transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer"
 
                       >
 
@@ -522,7 +522,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
                         onChange={(e) => setContactDestination(e.target.value)}
 
-                        className="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 focus:bg-white focus:border-brand-navy rounded-xl px-3 py-3 text-slate-800 outline-none transition-all cursor-pointer"
+                        className="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 focus:bg-white focus:border-brand-navy rounded-panel px-3 py-3 text-slate-800 outline-none transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer"
 
                       >
 
@@ -580,7 +580,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
                       onChange={(e) => setContactMessage(e.target.value)}
 
-                      className="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 focus:bg-white focus:border-brand-navy rounded-xl px-4 py-3 text-slate-800 outline-none transition-all resize-none"
+                      className="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 focus:bg-white focus:border-brand-navy rounded-panel px-4 py-3 text-slate-800 outline-none transition-[color,background-color,border-color,box-shadow,transform,opacity] resize-none"
 
                     />
 
@@ -594,7 +594,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
                       role="alert"
 
-                      className="text-xs font-bold text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-3"
+                      className="text-xs font-bold text-red-700 bg-red-50 border border-red-200 rounded-panel px-4 py-3"
 
                     >
 
@@ -616,7 +616,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
                     disabled={contactLoading}
 
-                    className="w-full bg-brand-navy hover:bg-slate-800 text-[#F6B73C] font-black text-xs uppercase py-3.5 rounded-xl shadow-md tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full bg-brand-navy hover:bg-slate-800 text-[#F6B73C] font-black text-xs uppercase py-3.5 rounded-panel shadow-md tracking-wider transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer flex items-center justify-center gap-2"
 
                   >
 
@@ -658,7 +658,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
               <div className="space-y-4">
 
-                <span className="text-[10px] font-mono font-bold text-slate-400 block uppercase tracking-widest">SUPPORT COVENANT</span>
+                <span className="text-xs font-mono font-bold text-slate-400 block">Support covenant</span>
 
                 <h2 className="ural-section-title font-serif text-lg font-bold text-slate-900">
 
@@ -764,9 +764,9 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
 
-                  <div className="bg-surface-soft p-4 rounded-xl border border-slate-300 text-center space-y-1">
+                  <div className="bg-surface-soft p-4 rounded-panel border border-slate-300 text-center space-y-1">
 
-                    <span className="text-[10px] font-mono text-slate-500 block uppercase font-bold">
+                    <span className="text-xs font-mono text-slate-500 block font-bold">
                       {isBn ? "সরাসরি ফোন ও হোয়াটসঅ্যাপ" : "DIRECT DIAL DESK"}
                     </span>
 
@@ -777,15 +777,15 @@ export default function ContactRouteView({ context }: RouteViewProps) {
                       +8801784385335
                     </a>
 
-                    <span className="text-[10px] text-slate-500 block">
+                    <span className="text-xs text-slate-500 block">
                       {isBn ? "২৪/৭ WhatsApp মেসেঞ্জারে সচল" : "Available 24/7 on WhatsApp"}
                     </span>
 
                   </div>
 
-                  <div className="bg-surface-soft p-4 rounded-xl border border-slate-300 text-center space-y-1">
+                  <div className="bg-surface-soft p-4 rounded-panel border border-slate-300 text-center space-y-1">
 
-                    <span className="text-[10px] font-mono text-slate-500 block uppercase font-bold">
+                    <span className="text-xs font-mono text-slate-500 block font-bold">
                       {isBn ? "অফিসিয়াল সাপোর্ট ইমেইল" : "OFFICIAL SUPPORT EMAIL"}
                     </span>
 
@@ -796,7 +796,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
                       {URAL_SUPPORT_EMAIL}
                     </a>
 
-                    <span className="text-[10px] text-slate-500 block">
+                    <span className="text-xs text-slate-500 block">
                       {isBn ? "সাপোর্ট, ভিসা ও সাধারণ জিজ্ঞাসা" : "Support, visa & general inquiries"}
                     </span>
 
@@ -808,9 +808,9 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
                 {/* Official Social Profiles on Contact Page */}
 
-                <div className="bg-white p-4 rounded-xl border border-slate-200 space-y-2.5">
+                <div className="bg-white p-4 rounded-panel border border-slate-200 space-y-2.5">
 
-                  <span className="text-[10px] font-mono text-slate-500 block uppercase font-bold">
+                  <span className="text-xs font-mono text-slate-500 block font-bold">
 
                     {isBn ? "অফিসিয়াল সোশ্যাল পেজ (@uraltravelbd)" : "OFFICIAL SOCIAL CHANNELS (@uraltravelbd)"}
 
@@ -826,7 +826,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
                       rel="me noopener noreferrer"
 
-                      className="bg-slate-50 hover:bg-brand-navy text-brand-navy hover:text-white border border-slate-200 rounded-lg py-2 px-2.5 font-semibold text-[11px] flex items-center justify-center gap-1.5 transition-colors"
+                      className="bg-slate-50 hover:bg-brand-navy text-brand-navy hover:text-white border border-slate-200 rounded-card py-2 px-2.5 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
 
                     >
 
@@ -842,7 +842,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
                       rel="me noopener noreferrer"
 
-                      className="bg-slate-50 hover:bg-brand-navy text-brand-navy hover:text-white border border-slate-200 rounded-lg py-2 px-2.5 font-semibold text-[11px] flex items-center justify-center gap-1.5 transition-colors"
+                      className="bg-slate-50 hover:bg-brand-navy text-brand-navy hover:text-white border border-slate-200 rounded-card py-2 px-2.5 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
 
                     >
 
@@ -858,7 +858,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
                       rel="me noopener noreferrer"
 
-                      className="bg-slate-50 hover:bg-brand-navy text-brand-navy hover:text-white border border-slate-200 rounded-lg py-2 px-2.5 font-semibold text-[11px] flex items-center justify-center gap-1.5 transition-colors"
+                      className="bg-slate-50 hover:bg-brand-navy text-brand-navy hover:text-white border border-slate-200 rounded-card py-2 px-2.5 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
 
                     >
 
@@ -874,7 +874,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
                       rel="me noopener noreferrer"
 
-                      className="bg-slate-50 hover:bg-brand-navy text-brand-navy hover:text-white border border-slate-200 rounded-lg py-2 px-2.5 font-semibold text-[11px] flex items-center justify-center gap-1.5 transition-colors"
+                      className="bg-slate-50 hover:bg-brand-navy text-brand-navy hover:text-white border border-slate-200 rounded-card py-2 px-2.5 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
 
                     >
 
@@ -904,9 +904,9 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
             {/* WhatsApp direct card */}
 
-            <div className="ural-card bg-white border border-slate-200 hover:border-brand-emerald/40 p-6 shadow-sm hover:shadow-md transition-all duration-300 flex items-start gap-4">
+            <div className="ural-card bg-white border border-slate-200 hover:border-brand-emerald/40 p-6 shadow-sm hover:shadow-md transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 flex items-start gap-4">
 
-              <div className="p-3.5 bg-brand-emerald/10 text-brand-emerald rounded-xl shrink-0">
+              <div className="p-3.5 bg-brand-emerald/10 text-brand-emerald rounded-panel shrink-0">
 
                 <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
 
@@ -918,7 +918,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
               <div className="space-y-2 flex-1">
 
-                <span className="text-[10px] font-mono font-bold text-brand-emerald block uppercase tracking-widest">WHATSAPP CHAT</span>
+                <span className="text-xs font-mono font-bold text-brand-emerald block">WhatsApp chat</span>
 
                 <h2 className="ural-section-title font-serif text-lg font-bold text-slate-900">
 
@@ -944,7 +944,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
                   rel="noopener noreferrer"
 
-                  className="inline-flex items-center gap-2 bg-brand-emerald text-white font-bold text-xs py-2.5 px-4 rounded-xl shadow-md transition-colors"
+                  className="inline-flex items-center gap-2 bg-brand-emerald text-white font-bold text-xs py-2.5 px-4 rounded-panel shadow-md transition-colors"
 
                 >
 
@@ -960,9 +960,9 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
             {/* Phone Direct call card */}
 
-            <div className="ural-card bg-white border border-slate-200 hover:border-brand-navy/30 p-6 shadow-sm hover:shadow-md transition-all duration-300 flex items-start gap-4">
+            <div className="ural-card bg-white border border-slate-200 hover:border-brand-navy/30 p-6 shadow-sm hover:shadow-md transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 flex items-start gap-4">
 
-              <div className="p-3.5 bg-blue-50 text-blue-600 rounded-xl shrink-0">
+              <div className="p-3.5 bg-blue-50 text-blue-600 rounded-panel shrink-0">
 
                 <svg className="w-6 h-6 fill-none stroke-current stroke-2" viewBox="0 0 24 24">
 
@@ -974,7 +974,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
               <div className="space-y-2 flex-1">
 
-                <span className="text-[10px] font-mono font-bold text-blue-600 block uppercase tracking-widest">TELEPHONE HOTLINE</span>
+                <span className="text-xs font-mono font-bold text-blue-600 block">Telephone hotline</span>
 
                 <h2 className="ural-section-title font-serif text-lg font-bold text-slate-900">
 
@@ -996,7 +996,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
                   href="tel:+8801784385335"
 
-                  className="inline-flex items-center gap-2 bg-brand-navy hover:bg-slate-800 text-white font-bold text-xs py-2.5 px-4 rounded-xl shadow-md transition-colors"
+                  className="inline-flex items-center gap-2 bg-brand-navy hover:bg-slate-800 text-white font-bold text-xs py-2.5 px-4 rounded-panel shadow-md transition-colors"
 
                 >
 

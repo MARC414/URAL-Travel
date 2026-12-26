@@ -54,7 +54,7 @@ export default function UkPartnerStrip() {
         {partners.map((p) => (
           <div
             key={p.title}
-            className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+            className="group bg-white rounded-panel border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition-[color,background-color,border-color,box-shadow,transform,opacity] flex flex-col justify-between"
           >
             <div>
               <div className="relative aspect-square w-full bg-slate-900 overflow-hidden">
@@ -84,7 +84,7 @@ export default function UkPartnerStrip() {
                 target="_blank"
                 rel="noopener noreferrer sponsored"
                 data-affiliate-placement={p.placement}
-                className="w-full bg-brand-gold hover:bg-brand-gold-dark text-brand-navy font-bold text-xs py-3 px-4 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full bg-brand-gold hover:bg-brand-gold-dark text-brand-navy font-bold text-xs py-3 px-4 rounded-panel transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>{p.cta}</span>
                 <ExternalLink size={14} className="shrink-0" aria-hidden="true" />

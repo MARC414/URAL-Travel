@@ -40,7 +40,7 @@ export default function UkHubHero() {
             target="_blank"
             rel="noopener noreferrer sponsored"
             data-affiliate-placement="uk_hub_hero_flights"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-bold bg-brand-gold text-brand-navy hover:bg-brand-gold-dark active:bg-brand-gold-dark w-full sm:w-auto"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-card px-6 py-3 text-sm font-bold bg-brand-gold text-brand-navy hover:bg-brand-gold-dark active:bg-brand-gold-dark w-full sm:w-auto"
           >
             Search flights from the UK (Travelpayouts)
             <ExternalLink size={14} className="shrink-0" aria-hidden="true" />
@@ -49,7 +49,7 @@ export default function UkHubHero() {
           <button
             type="button"
             onClick={() => document.getElementById("uk-guides-section")?.scrollIntoView({ behavior: "smooth" })}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/30 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 backdrop-blur-sm w-full sm:w-auto"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-card border border-white/30 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 backdrop-blur-sm w-full sm:w-auto"
           >
             Explore UK guides
           </button>

@@ -92,21 +92,21 @@ export function PriceAlertModal({ isOpen, onClose, lang, defaultDestination = "B
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-in fade-in duration-200">
       <div 
-        className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden text-text-primary animate-in zoom-in-95 duration-200"
+        className="relative w-full max-w-lg bg-white rounded-panel shadow-2xl border border-slate-200 overflow-hidden text-text-primary animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Strip */}
         <div className="bg-brand-navy text-white p-5 flex items-start justify-between border-b border-white/10">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#F6B73C] text-brand-navy flex items-center justify-center font-bold shadow-md shrink-0">
+            <div className="w-10 h-10 rounded-panel bg-[#F6B73C] text-brand-navy flex items-center justify-center font-bold shadow-md shrink-0">
               <Bell className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#F6B73C] font-bold">
+                <span className="text-xs font-mono text-[#F6B73C] font-bold">
                   {lang === "bn" ? "ফ্লাইট ফেয়ার ট্র্যাকার" : "Flight Fare Tracker"}
                 </span>
-                <span className="inline-flex items-center gap-1 text-[10px] bg-brand-emerald/20 text-brand-ivory px-2 py-0.5 rounded-full border border-brand-emerald/40">
+                <span className="inline-flex items-center gap-1 text-xs bg-brand-emerald/20 text-brand-ivory px-2 py-0.5 rounded-full border border-brand-emerald/40">
                   <span className="w-1.5 h-1.5 rounded-full bg-brand-ivory animate-pulse"></span>
                   WhatsApp Alert
                 </span>
@@ -118,7 +118,7 @@ export function PriceAlertModal({ isOpen, onClose, lang, defaultDestination = "B
           </div>
           <button
             onClick={onClose}
-            className="text-white/70 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+            className="text-white/70 hover:text-white p-1.5 rounded-card hover:bg-white/10 transition-colors cursor-pointer"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -142,12 +142,12 @@ export function PriceAlertModal({ isOpen, onClose, lang, defaultDestination = "B
               </p>
             </div>
 
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 flex items-center justify-between">
+            <div className="bg-slate-50 border border-slate-200 rounded-panel p-3 text-xs text-slate-700 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Plane className="w-4 h-4 text-brand-emerald" />
                 <span className="font-bold">DAC ➔ {targetDest}</span>
               </div>
-              <span className="text-[11px] font-mono text-brand-emerald font-bold bg-brand-emerald/10 px-2 py-0.5 rounded border border-brand-emerald/20">
+              <span className="text-xs font-mono text-brand-emerald font-bold bg-brand-emerald/10 px-2 py-0.5 rounded-chip border border-brand-emerald/20">
                 ✓ Active
               </span>
             </div>
@@ -155,13 +155,13 @@ export function PriceAlertModal({ isOpen, onClose, lang, defaultDestination = "B
             <div className="pt-2 flex flex-col sm:flex-row gap-2">
               <button
                 onClick={() => setIsSubmitted(false)}
-                className="w-full text-xs font-semibold py-2.5 px-4 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 transition-colors"
+                className="w-full text-xs font-semibold py-2.5 px-4 rounded-panel border border-slate-300 hover:bg-slate-50 text-slate-700 transition-colors"
               >
                 {lang === "bn" ? "আরেকটি রুট সেট করুন" : "Set Another Route"}
               </button>
               <button
                 onClick={onClose}
-                className="w-full bg-brand-navy hover:bg-slate-800 text-white font-bold text-xs py-2.5 px-4 rounded-xl shadow transition-colors"
+                className="w-full bg-brand-navy hover:bg-slate-800 text-white font-bold text-xs py-2.5 px-4 rounded-panel shadow transition-colors"
               >
                 {lang === "bn" ? "ঠিক আছে, সম্পন্ন" : "Done"}
               </button>
@@ -193,7 +193,7 @@ export function PriceAlertModal({ isOpen, onClose, lang, defaultDestination = "B
                         setDestination(r.label);
                         setIsCustomDest(false);
                       }}
-                      className={`text-left px-3 py-2 rounded-xl text-xs font-medium border transition-all cursor-pointer ${
+                      className={`text-left px-3 py-2 rounded-panel text-xs font-medium border transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
                         isSelected
                           ? "bg-amber-50 border-[#F6B73C] text-slate-900 font-bold shadow-xs ring-1 ring-[#F6B73C]"
                           : "bg-white border-border-subtle text-slate-700 hover:border-slate-400"
@@ -228,7 +228,7 @@ export function PriceAlertModal({ isOpen, onClose, lang, defaultDestination = "B
                       placeholder={lang === "bn" ? "যেমন: London (LHR), Sydney, Toronto" : "e.g. London (LHR), Sydney, Toronto"}
                       value={customDestText}
                       onChange={(e) => setCustomDestText(e.target.value)}
-                      className="mt-2 w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-[#F6B73C] focus:border-[#F6B73C]"
+                      className="mt-2 w-full text-xs px-3.5 py-2.5 rounded-panel border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-[#F6B73C] focus:border-[#F6B73C]"
                     />
                   </>
                 )}
@@ -244,7 +244,7 @@ export function PriceAlertModal({ isOpen, onClose, lang, defaultDestination = "B
                 id="price-alert-travel-window"
                 value={travelWindow}
                 onChange={(e) => setTravelWindow(e.target.value)}
-                className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#F6B73C]"
+                className="w-full text-xs px-3.5 py-2.5 rounded-panel border border-slate-300 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#F6B73C]"
               >
                 {travelWindows.map((tw, idx) => (
                   <option key={idx} value={tw}>{tw}</option>
@@ -256,7 +256,7 @@ export function PriceAlertModal({ isOpen, onClose, lang, defaultDestination = "B
             <div className="space-y-1.5">
               <label htmlFor="price-alert-target-budget" className="text-xs font-bold text-text-primary flex items-center justify-between">
                 <span>{lang === "bn" ? "৩. লক্ষ্যমাত্রা বাজেট (ঐচ্ছিক):" : "3. Target Budget (Optional):"}</span>
-                <span className="text-[10px] text-slate-400 font-normal">{lang === "bn" ? "খালি রাখলে যেকোনো অফার" : "Optional"}</span>
+                <span className="text-xs text-slate-400 font-normal">{lang === "bn" ? "খালি রাখলে যেকোনো অফার" : "Optional"}</span>
               </label>
               <input
                 id="price-alert-target-budget"
@@ -264,7 +264,7 @@ export function PriceAlertModal({ isOpen, onClose, lang, defaultDestination = "B
                 placeholder={lang === "bn" ? "যেমন: ৩৫,০০০ টাকার মধ্যে" : "e.g. Under 35,000 BDT"}
                 value={budgetTarget}
                 onChange={(e) => setBudgetTarget(e.target.value)}
-                className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-[#F6B73C]"
+                className="w-full text-xs px-3.5 py-2.5 rounded-panel border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-[#F6B73C]"
               />
             </div>
 
@@ -272,7 +272,7 @@ export function PriceAlertModal({ isOpen, onClose, lang, defaultDestination = "B
             <div className="space-y-1.5">
               <label htmlFor="price-alert-user-phone" className="text-xs font-bold text-text-primary flex items-center justify-between">
                 <span>{lang === "bn" ? "৪. আপনার মোবাইল / হোয়াটসঅ্যাপ নম্বর:" : "4. Your WhatsApp / Mobile Number:"}</span>
-                <span className="text-[10px] text-brand-emerald font-bold flex items-center gap-1">
+                <span className="text-xs text-brand-emerald font-bold flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5" /> Direct Support
                 </span>
               </label>
@@ -282,7 +282,7 @@ export function PriceAlertModal({ isOpen, onClose, lang, defaultDestination = "B
                 placeholder="e.g. 01784385335"
                 value={userPhone}
                 onChange={(e) => setUserPhone(e.target.value)}
-                className="w-full text-xs font-mono px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-[#F6B73C]"
+                className="w-full text-xs font-mono px-3.5 py-2.5 rounded-panel border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-[#F6B73C]"
               />
             </div>
 
@@ -290,7 +290,7 @@ export function PriceAlertModal({ isOpen, onClose, lang, defaultDestination = "B
             <div className="pt-2 space-y-2">
               <button
                 type="submit"
-                className="w-full bg-brand-emerald text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all cursor-pointer"
+                className="w-full bg-brand-emerald text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-panel flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4 fill-white" />
                 <span>
@@ -298,7 +298,7 @@ export function PriceAlertModal({ isOpen, onClose, lang, defaultDestination = "B
                 </span>
               </button>
 
-              <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1 px-1">
+              <div className="flex items-center justify-between text-xs text-slate-500 pt-1 px-1">
                 <span>🔒 No spam • Information only</span>
                 <span>WhatsApp: 01784385335</span>
               </div>

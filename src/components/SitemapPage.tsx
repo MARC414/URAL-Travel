@@ -565,7 +565,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
     <div className="space-y-12 animate-fade-in">
       {/* 1. HERO HEADER BANNER (pre-departure variant) */}
       {isPreDeparture && (
-      <div className="bg-brand-navy text-white rounded-3xl p-6 sm:p-10 border border-slate-800 shadow-xl space-y-6">
+      <div className="bg-brand-navy text-white rounded-panel p-6 sm:p-10 border border-slate-800 shadow-xl space-y-6">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-3 max-w-3xl">
             <div className="inline-flex items-center gap-2 text-xs text-[#F6B73C] font-mono bg-[#F6B73C]/10 border border-[#F6B73C]/25 px-3.5 py-1 rounded-full">
@@ -592,7 +592,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
           </div>
 
           {/* Live Readiness Meter Card */}
-          <div className="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-5 min-w-[260px] space-y-2.5 shrink-0">
+          <div className="bg-slate-900/90 border border-slate-700/80 rounded-panel p-5 min-w-[260px] space-y-2.5 shrink-0">
             <div className="flex items-center justify-between text-xs">
               <span className="font-mono uppercase tracking-wider text-slate-400">
                 {isBn ? "আপনার ফ্লাইট প্রস্তুতি" : "Flight Readiness Score"}
@@ -603,12 +603,12 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
             </div>
             <div className="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-[#F6B73C] to-emerald-400 transition-all duration-300 rounded-full"
+                className="h-full bg-gradient-to-r from-[#F6B73C] to-emerald-400 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 rounded-full"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
             <div className="flex items-center justify-between pt-1">
-              <span className="text-[11px] text-slate-400">
+              <span className="text-xs text-slate-400">
                 {progressPct === 100
                   ? isBn
                     ? "✅ আপনি ইমিগ্রেশনের জন্য সম্পূর্ণ প্রস্তুত!"
@@ -621,7 +621,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
                 <button
                   type="button"
                   onClick={resetChecklist}
-                  className="text-[11px] text-slate-400 hover:text-white inline-flex items-center gap-1 cursor-pointer"
+                  className="text-xs text-slate-400 hover:text-white inline-flex items-center gap-1 cursor-pointer"
                 >
                   <RotateCcw size={11} />
                   <span>{isBn ? "রিসেট" : "Reset"}</span>
@@ -655,12 +655,12 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
               note: isBn ? "ওমরাহ ও হজযাত্রীদের জন্য (সিলকৃত)" : "1 sealed airport pack per pilgrim",
             },
           ].map((stat) => (
-            <div key={stat.label} className="space-y-1 bg-white/4 rounded-xl p-3.5 border border-white/8">
+            <div key={stat.label} className="space-y-1 bg-white/4 rounded-panel p-3.5 border border-white/8">
               <div className="text-base sm:text-lg font-bold text-[#F6B73C] font-mono tabular-nums">
                 {stat.value}
               </div>
               <div className="text-xs font-semibold text-white">{stat.label}</div>
-              <div className="text-[11px] text-slate-400">{stat.note}</div>
+              <div className="text-xs text-slate-400">{stat.note}</div>
             </div>
           ))}
         </div>
@@ -669,7 +669,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
 
       {/* 1b. SITE DIRECTORY HERO (sitemap variant — mirrors prerendered /sitemap H1) */}
       {isSitemapVariant && (
-      <div className="bg-brand-navy text-white rounded-3xl p-6 sm:p-10 border border-slate-800 shadow-xl space-y-6">
+      <div className="bg-brand-navy text-white rounded-panel p-6 sm:p-10 border border-slate-800 shadow-xl space-y-6">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-3 max-w-3xl">
             <div className="inline-flex items-center gap-2 text-xs text-[#F6B73C] font-mono bg-[#F6B73C]/10 border border-[#F6B73C]/25 px-3.5 py-1 rounded-full">
@@ -695,7 +695,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
             </p>
           </div>
 
-          <div className="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-5 min-w-[260px] space-y-2.5 shrink-0">
+          <div className="bg-slate-900/90 border border-slate-700/80 rounded-panel p-5 min-w-[260px] space-y-2.5 shrink-0">
             <span className="text-xs font-mono uppercase tracking-wider text-slate-400 block">
               {isBn ? "প্রি-ডিপার্চার হাব" : "Pre-Departure Hub"}
             </span>
@@ -710,7 +710,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
                 e.preventDefault();
                 onNavigate("/pre-departure");
               }}
-              className="w-full inline-flex items-center justify-between gap-2 rounded-xl bg-[#F6B73C] hover:bg-[#D4941A] text-brand-navy font-bold text-xs px-3.5 py-2.5 transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-between gap-2 rounded-panel bg-[#F6B73C] hover:bg-[#D4941A] text-brand-navy font-bold text-xs px-3.5 py-2.5 transition-colors cursor-pointer"
             >
               <span>{isBn ? "প্রি-ডিপার্চার হাব খুলুন" : "Open the Pre-Departure Hub"}</span>
               <ArrowRight size={13} />
@@ -747,11 +747,11 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
             return (
               <div
                 key={stage.key}
-                className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col justify-between space-y-4"
+                className="bg-white border border-slate-200 rounded-panel p-5 sm:p-6 shadow-xs flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-4">
                   <div className="border-b border-slate-100 pb-3 space-y-1">
-                    <span className="text-[10px] font-mono font-bold text-brand-navy uppercase tracking-wider block">
+                    <span className="text-xs font-mono font-bold text-brand-navy block">
                       {isBn ? stage.badgeBn : stage.badgeEn}
                     </span>
                     <h3 className="ural-card-title font-serif text-base font-bold text-slate-900">
@@ -766,7 +766,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
                         <div
                           key={item.id}
                           onClick={() => toggleItem(item.id)}
-                          className={`p-3.5 rounded-xl border transition-all cursor-pointer select-none ${
+                          className={`p-3.5 rounded-panel border transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer select-none ${
                             isDone
                               ? "bg-emerald-50/60 border-emerald-200"
                               : "bg-slate-50/70 hover:bg-slate-50 border-slate-200"
@@ -788,7 +788,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
                               >
                                 {isBn ? item.titleBn : item.titleEn}
                               </div>
-                              <p className="text-[11.5px] text-slate-600 leading-relaxed">
+                              <p className="text-xs text-slate-600 leading-relaxed">
                                 {isBn ? item.detailBn : item.detailEn}
                               </p>
                               {item.actionPath && (
@@ -799,7 +799,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
                                     e.stopPropagation();
                                     onNavigate(item.actionPath!);
                                   }}
-                                  className="text-[11px] font-semibold text-brand-navy hover:text-brand-emerald inline-flex items-center gap-1 pt-0.5 cursor-pointer"
+                                  className="text-xs font-semibold text-brand-navy hover:text-brand-emerald inline-flex items-center gap-1 pt-0.5 cursor-pointer"
                                 >
                                   <span>
                                     {isBn ? item.actionLabelBn : item.actionLabelEn}
@@ -823,7 +823,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
 
       {/* 3. DHAKA AIRPORT (DAC) BAGGAGE, ZAMZAM & CUSTOMS RULES (pre-departure variant) */}
       {isPreDeparture && (
-      <section className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
+      <section className="bg-white border border-slate-200 rounded-panel p-6 sm:p-8 shadow-xs space-y-6">
         <div className="space-y-1">
           <span className="text-xs font-mono font-bold text-brand-navy uppercase tracking-wider block">
             {isBn ? "🧳 লাগেজ, কাস্টমস ও বিমানবন্দর নিয়মাবলী" : "🧳 DAC BAGGAGE, ZAMZAM & CUSTOMS RULES"}
@@ -836,7 +836,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2">
+          <div className="bg-slate-50 border border-slate-200 rounded-panel p-5 space-y-2">
             <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
               <Luggage size={17} className="text-brand-navy" />
               <span>
@@ -852,7 +852,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
             </p>
           </div>
 
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2">
+          <div className="bg-slate-50 border border-slate-200 rounded-panel p-5 space-y-2">
             <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
               <AlertTriangle size={17} className="text-amber-600" />
               <span>
@@ -868,7 +868,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
             </p>
           </div>
 
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2">
+          <div className="bg-slate-50 border border-slate-200 rounded-panel p-5 space-y-2">
             <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
               <span>
                 {isBn
@@ -883,7 +883,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
             </p>
           </div>
 
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2">
+          <div className="bg-slate-50 border border-slate-200 rounded-panel p-5 space-y-2">
             <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
               <CreditCard size={17} className="text-brand-navy" />
               <span>
@@ -927,7 +927,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
           {EMBASSY_DIRECTORY.map((emb) => (
             <div
               key={emb.countryEn}
-              className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs flex flex-col justify-between space-y-4"
+              className="bg-white border border-slate-200 rounded-panel p-5 shadow-xs flex flex-col justify-between space-y-4"
             >
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
@@ -937,7 +937,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
                   </span>
                   <a
                     href={`tel:${emb.phone}`}
-                    className="text-xs font-mono font-bold text-brand-navy bg-slate-100 hover:bg-brand-navy hover:text-white px-2.5 py-1 rounded-lg transition-colors inline-flex items-center gap-1"
+                    className="text-xs font-mono font-bold text-brand-navy bg-slate-100 hover:bg-brand-navy hover:text-white px-2.5 py-1 rounded-card transition-colors inline-flex items-center gap-1"
                   >
                     <PhoneCall size={11} />
                     <span>{emb.phone}</span>
@@ -948,12 +948,12 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
                   {isBn ? emb.missionBn : emb.missionEn}
                 </div>
 
-                <div className="text-[11.5px] text-slate-500 flex items-start gap-1.5">
+                <div className="text-xs text-slate-500 flex items-start gap-1.5">
                   <MapPin size={13} className="text-slate-400 shrink-0 mt-0.5" />
                   <span>{emb.address}</span>
                 </div>
 
-                <p className="text-[11.5px] text-slate-600 bg-slate-50 border border-slate-100 rounded-xl p-2.5 leading-relaxed">
+                <p className="text-xs text-slate-600 bg-slate-50 border border-slate-100 rounded-panel p-2.5 leading-relaxed">
                   {isBn ? emb.emergencyNoteBn : emb.emergencyNoteEn}
                 </p>
               </div>
@@ -990,7 +990,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
 
       {/* 5. ONE-CLICK COUNTRY & GUIDE QUICK FINDER (sitemap variant) */}
       {isSitemapVariant && (
-      <section className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
+      <section className="bg-white border border-slate-200 rounded-panel p-6 sm:p-8 shadow-xs space-y-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1">
             <span className="text-xs font-mono font-bold text-brand-navy uppercase tracking-wider block">
@@ -1019,7 +1019,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
               placeholder={
                 isBn ? "দেশের নাম লিখুন (যেমন: Nepal, Dubai)..." : "Filter country (e.g. Nepal, Dubai)..."
               }
-              className="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-navy rounded-xl pl-9 pr-3 py-2 text-xs text-slate-800 outline-none transition-colors"
+              className="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-navy rounded-panel pl-9 pr-3 py-2 text-xs text-slate-800 outline-none transition-colors"
             />
           </div>
         </div>
@@ -1028,7 +1028,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
           {filteredCountries.map((item) => (
             <div
               key={item.countryEn}
-              className="border border-slate-200 rounded-2xl p-5 bg-slate-50/50 hover:bg-white transition-colors space-y-4"
+              className="border border-slate-200 rounded-panel p-5 bg-slate-50/50 hover:bg-white transition-colors space-y-4"
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
@@ -1049,7 +1049,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
                     e.preventDefault();
                     onNavigate(item.flightPath);
                   }}
-                  className="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-brand-navy text-slate-800 text-left flex items-center justify-between cursor-pointer"
+                  className="px-3 py-2 rounded-panel bg-white border border-slate-200 hover:border-brand-navy text-slate-800 text-left flex items-center justify-between cursor-pointer"
                 >
                   <span>✈️ {isBn ? "ফ্লাইট রুট" : "Flights"}</span>
                   <ArrowRight size={11} className="text-slate-400" />
@@ -1060,7 +1060,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
                     e.preventDefault();
                     onNavigate(item.visaPath);
                   }}
-                  className="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-brand-navy text-slate-800 text-left flex items-center justify-between cursor-pointer"
+                  className="px-3 py-2 rounded-panel bg-white border border-slate-200 hover:border-brand-navy text-slate-800 text-left flex items-center justify-between cursor-pointer"
                 >
                   <span>🛂 {isBn ? "ভিসা চেকলিস্ট" : "Visa Rules"}</span>
                   <ArrowRight size={11} className="text-slate-400" />
@@ -1071,7 +1071,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
                     e.preventDefault();
                     onNavigate(item.hotelPath);
                   }}
-                  className="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-brand-navy text-slate-800 text-left flex items-center justify-between cursor-pointer"
+                  className="px-3 py-2 rounded-panel bg-white border border-slate-200 hover:border-brand-navy text-slate-800 text-left flex items-center justify-between cursor-pointer"
                 >
                   <span>🏨 {isBn ? "হোটেল জোন" : "Best Hotels"}</span>
                   <ArrowRight size={11} className="text-slate-400" />
@@ -1082,7 +1082,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
                     e.preventDefault();
                     onNavigate(item.costPath);
                   }}
-                  className="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-brand-navy text-slate-800 text-left flex items-center justify-between cursor-pointer"
+                  className="px-3 py-2 rounded-panel bg-white border border-slate-200 hover:border-brand-navy text-slate-800 text-left flex items-center justify-between cursor-pointer"
                 >
                   <span>📊 {isBn ? "বাজেট" : "Budget"}</span>
                   <ArrowRight size={11} className="text-slate-400" />
@@ -1095,7 +1095,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
                   e.preventDefault();
                   onNavigate(item.planPath);
                 }}
-                className="w-full py-2.5 px-4 rounded-xl bg-brand-navy hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-panel bg-brand-navy hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
                 <span>
                   {isBn
@@ -1120,7 +1120,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
                 e.preventDefault();
                 onNavigate("/umrah");
               }}
-              className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-brand-navy hover:text-white text-slate-800 font-semibold transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-card bg-slate-100 hover:bg-brand-navy hover:text-white text-slate-800 font-semibold transition-colors cursor-pointer"
             >
               🕋 {isBn ? "ওমরাহ ও হজ প্ল্যানার ২০২৬" : "Umrah & Hajj Hub 2026"}
             </a>
@@ -1131,7 +1131,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
                 e.preventDefault();
                 onNavigate("/experiences");
               }}
-              className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-brand-navy hover:text-white text-slate-800 font-semibold transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-card bg-slate-100 hover:bg-brand-navy hover:text-white text-slate-800 font-semibold transition-colors cursor-pointer"
             >
               🎟️ {isBn ? "ইউরোপ, UK, USA ও এশিয়া অ্যাক্টিভিটি পাস" : "Europe, UK, USA & Asia Passes"}
             </a>
@@ -1141,7 +1141,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
                 e.preventDefault();
                 onNavigate("/blog");
               }}
-              className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-brand-navy hover:text-white text-slate-800 font-semibold transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-card bg-slate-100 hover:bg-brand-navy hover:text-white text-slate-800 font-semibold transition-colors cursor-pointer"
             >
               📖 {isBn ? "সব ট্রাভেল ব্লগ ও গাইড" : "All Travel Blog Guides"}
             </a>
@@ -1151,7 +1151,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
                 e.preventDefault();
                 onNavigate("/tools/flight-delay-claim");
               }}
-              className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-brand-navy hover:text-white text-slate-800 font-semibold transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-card bg-slate-100 hover:bg-brand-navy hover:text-white text-slate-800 font-semibold transition-colors cursor-pointer"
             >
               🛡️ {isBn ? "ফ্লাইট-সমস্যার দাবি যাচাই" : "Flight Disruption Check"}
             </a>
@@ -1164,7 +1164,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
       {isPreDeparture && (
       <section
         aria-labelledby="predeparture-faq-heading"
-        className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-xs space-y-6"
+        className="bg-white border border-slate-200 rounded-panel p-6 sm:p-8 shadow-xs space-y-6"
       >
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
           <div className="space-y-1">
@@ -1189,7 +1189,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
           </p>
         </div>
 
-        <div className="divide-y divide-slate-200 border border-slate-200 rounded-2xl overflow-hidden">
+        <div className="divide-y divide-slate-200 border border-slate-200 rounded-panel overflow-hidden">
           {localizedPreDepartureFaqs.map((faq, idx) => {
             const isOpen = openFaqIdx === idx;
             return (
@@ -1231,7 +1231,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
 
       {/* Cross-link band: pre-departure hub points at the directory (sitemap variant) */}
       {isPreDeparture && (
-      <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white border border-slate-200 rounded-panel p-6 sm:p-8 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <h2 className="ural-section-title font-serif text-lg sm:text-xl font-bold text-slate-900">
             {isBn ? "প্রতিটি দেশের গাইড সাইট ডিরেক্টরিতে" : "Find any country guide in the site directory"}
@@ -1248,7 +1248,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
             e.preventDefault();
             onNavigate("/sitemap");
           }}
-          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-brand-navy hover:bg-slate-800 text-white font-bold text-xs px-5 py-3 transition-colors cursor-pointer"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-panel bg-brand-navy hover:bg-slate-800 text-white font-bold text-xs px-5 py-3 transition-colors cursor-pointer"
         >
           <span>{isBn ? "সাইট ডিরেক্টরি খুলুন" : "Open the Site Directory"}</span>
           <ArrowRight size={13} className="text-[#F6B73C]" />
@@ -1258,7 +1258,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
 
       {/* 7. COMPLETE CRAWLABLE HTML SITEMAP DIRECTORY (BLOG GUIDES & 42 HUBS) (sitemap variant) */}
       {isSitemapVariant && (
-      <section className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
+      <section className="bg-white border border-slate-200 rounded-panel p-6 sm:p-8 shadow-xs space-y-6">
         <div className="space-y-1">
           <span className="text-xs font-mono font-bold text-brand-navy uppercase tracking-wider block">
             {isBn
@@ -1291,16 +1291,16 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
                   e.preventDefault();
                   onNavigate(href);
                 }}
-                className="group p-3.5 rounded-2xl border border-slate-200 hover:border-brand-navy bg-slate-50/60 hover:bg-white transition-all flex items-start gap-3"
+                className="group p-3.5 rounded-panel border border-slate-200 hover:border-brand-navy bg-slate-50/60 hover:bg-white transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-start gap-3"
               >
-                <span className="text-[11px] font-mono font-bold text-brand-navy bg-slate-200/80 group-hover:bg-[#F6B73C] px-2 py-0.5 rounded-md shrink-0 mt-0.5">
+                <span className="text-xs font-mono font-bold text-brand-navy bg-slate-200/80 group-hover:bg-[#F6B73C] px-2 py-0.5 rounded-control shrink-0 mt-0.5">
                   #{String(idx + 1).padStart(2, "0")}
                 </span>
                 <div className="space-y-1 min-w-0">
                   <div className="text-xs font-bold text-slate-900 group-hover:text-brand-navy leading-snug line-clamp-2">
                     {post.title}
                   </div>
-                  <div className="flex items-center gap-2 text-[10px] font-mono text-slate-500">
+                  <div className="flex items-center gap-2 text-xs font-mono text-slate-500">
                     <BookOpen size={10} />
                     <span>{post.category}</span>
                     <span>·</span>
@@ -1346,7 +1346,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
                   e.preventDefault();
                   onNavigate(hub.path);
                 }}
-                className={`px-3 py-1.5 rounded-xl border text-xs font-medium transition-colors ${
+                className={`px-3 py-1.5 rounded-panel border text-xs font-medium transition-colors ${
                   hub.path === "/privacy"
                     ? "bg-[#F6B73C]/15 border-[#F6B73C] text-brand-navy font-bold hover:bg-[#F6B73C]/25"
                     : "bg-slate-100/80 hover:bg-slate-200/80 border-slate-200 text-slate-700 hover:text-slate-900"

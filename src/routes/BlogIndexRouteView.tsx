@@ -150,7 +150,7 @@ export default function BlogIndexRouteView({ context }: RouteViewProps) {
 
                   aria-label="Filter travel guides by topic"
 
-                  className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 p-1.5 bg-slate-200/75 rounded-xl"
+                  className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 p-1.5 bg-slate-200/75 rounded-panel"
 
                 >
 
@@ -164,7 +164,7 @@ export default function BlogIndexRouteView({ context }: RouteViewProps) {
                         role="tab"
                         aria-selected={isActive}
                         onClick={() => setBlogCategoryFilter(tab.id)}
-                        className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                        className={`px-3.5 py-2 rounded-card text-xs font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] whitespace-nowrap shrink-0 cursor-pointer ${
                           isActive
                             ? "bg-brand-navy text-white shadow-xs"
                             : "text-slate-700 hover:text-slate-900 hover:bg-white/60"
@@ -201,7 +201,7 @@ export default function BlogIndexRouteView({ context }: RouteViewProps) {
 
                     aria-label="Search blog guides"
 
-                    className="w-full bg-white border border-slate-200 focus:border-brand-navy rounded-xl px-4 py-2.5 text-xs text-slate-800 outline-none transition-colors"
+                    className="w-full bg-white border border-slate-200 focus:border-brand-navy rounded-panel px-4 py-2.5 text-xs text-slate-800 outline-none transition-colors"
 
                   />
 
@@ -269,7 +269,7 @@ export default function BlogIndexRouteView({ context }: RouteViewProps) {
 
                 return (
 
-                  <div className="bg-white border border-slate-200 rounded-2xl p-10 text-center space-y-3">
+                  <div className="bg-white border border-slate-200 rounded-panel p-10 text-center space-y-3">
 
                     <h2 className="ural-section-title font-serif text-[20px] font-bold text-brand-navy">
 
@@ -299,7 +299,7 @@ export default function BlogIndexRouteView({ context }: RouteViewProps) {
 
                       }}
 
-                      className="bg-brand-navy text-white text-xs font-semibold px-4 py-2 rounded-xl cursor-pointer"
+                      className="bg-brand-navy text-white text-xs font-semibold px-4 py-2 rounded-panel cursor-pointer"
 
                     >
 
@@ -370,7 +370,7 @@ export default function BlogIndexRouteView({ context }: RouteViewProps) {
                     return (
                       <article
                         key={post.id}
-                        className="group bg-white border border-slate-200/90 hover:border-[#F6B73C] rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+                        className="group bg-white border border-slate-200/90 hover:border-[#F6B73C] rounded-panel overflow-hidden shadow-xs hover:shadow-md transition-[color,background-color,border-color,box-shadow,transform,opacity] flex flex-col justify-between"
                       >
                         {/* Native link: the whole card (thumbnail, title and footer) opens the
                             article in a new tab, so the listing's filter and page state stay put. */}
@@ -378,7 +378,7 @@ export default function BlogIndexRouteView({ context }: RouteViewProps) {
                           href={getLocalizedRouteHref(`/blog/${post.slug}`)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex flex-1 flex-col justify-between rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald focus-visible:ring-offset-2"
+                          className="flex flex-1 flex-col justify-between rounded-panel focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald focus-visible:ring-offset-2"
                         >
                           <div className="flex flex-col">
                             {/* Unique Card Thumbnail Image */}
@@ -398,8 +398,8 @@ export default function BlogIndexRouteView({ context }: RouteViewProps) {
                                 className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                               />
                               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent" />
-                              <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[11px] text-white/95 font-medium">
-                                <span className="bg-brand-navy/85 backdrop-blur-xs px-2.5 py-0.5 rounded-md border border-white/15">
+                              <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs text-white/95 font-medium">
+                                <span className="bg-brand-navy/85 backdrop-blur-xs px-2.5 py-0.5 rounded-control border border-white/15">
                                   {post.category}
                                 </span>
                                 <span className="font-mono">{post.readTime}</span>
@@ -430,13 +430,13 @@ export default function BlogIndexRouteView({ context }: RouteViewProps) {
 
                           {/* Card Footer: 'Read Full Blog' affordance + new-tab notice */}
                           <div className="px-6 pb-6 pt-2">
-                            <span className="w-full bg-brand-navy group-hover:bg-[#F6B73C] text-white group-hover:text-brand-navy font-bold text-xs py-3 px-4 rounded-xl transition-colors flex items-center justify-between">
+                            <span className="w-full bg-brand-navy group-hover:bg-[#F6B73C] text-white group-hover:text-brand-navy font-bold text-xs py-3 px-4 rounded-panel transition-colors flex items-center justify-between">
                               <span>
                                 {isBn ? "সম্পূর্ণ ব্লগ পড়ুন · Read Full Blog" : "Read Full Blog"}
                               </span>
                               <ArrowRight size={14} className="text-[#F6B73C] group-hover:text-brand-navy transition-transform group-hover:translate-x-0.5" />
                             </span>
-                            <span className="mt-2 flex items-center gap-1 text-[11px] font-medium text-slate-500">
+                            <span className="mt-2 flex items-center gap-1 text-xs font-medium text-slate-500">
                               <ExternalLink size={11} aria-hidden="true" />
                               {isBn ? "নতুন ট্যাবে খুলবে" : "Opens in a new tab"}
                             </span>
@@ -468,7 +468,7 @@ export default function BlogIndexRouteView({ context }: RouteViewProps) {
 
                         onClick={() => goToPage(safePage - 1)}
 
-                        className="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:border-brand-navy hover:text-brand-navy disabled:opacity-45 disabled:pointer-events-none transition-colors cursor-pointer"
+                        className="px-3.5 py-2 rounded-panel text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:border-brand-navy hover:text-brand-navy disabled:opacity-45 disabled:pointer-events-none transition-colors cursor-pointer"
 
                       >
 
@@ -494,7 +494,7 @@ export default function BlogIndexRouteView({ context }: RouteViewProps) {
 
                             onClick={() => goToPage(pageNum)}
 
-                            className={`min-w-[38px] h-[38px] px-3 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+                            className={`min-w-[38px] h-[38px] px-3 rounded-panel text-xs font-bold border transition-colors cursor-pointer ${
 
                               isCurrent
 
@@ -524,7 +524,7 @@ export default function BlogIndexRouteView({ context }: RouteViewProps) {
 
                         onClick={() => goToPage(safePage + 1)}
 
-                        className="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:border-brand-navy hover:text-brand-navy disabled:opacity-45 disabled:pointer-events-none transition-colors cursor-pointer"
+                        className="px-3.5 py-2 rounded-panel text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:border-brand-navy hover:text-brand-navy disabled:opacity-45 disabled:pointer-events-none transition-colors cursor-pointer"
 
                       >
 
@@ -562,7 +562,7 @@ export default function BlogIndexRouteView({ context }: RouteViewProps) {
 
             <div className="pt-8 border-t border-slate-200 space-y-8">
 
-              <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4">
+              <div className="bg-white border border-slate-200 rounded-panel p-6 sm:p-8 shadow-xs space-y-4">
 
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
 

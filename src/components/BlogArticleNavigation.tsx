@@ -16,13 +16,13 @@ function handleArticleNavigation(event: MouseEvent<HTMLAnchorElement>, path: str
   navigate(path);
 }
 
-const linkClass = "flex min-h-11 items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm leading-relaxed text-brand-navy underline-offset-4 transition-colors hover:bg-slate-100 hover:underline active:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-emerald";
+const linkClass = "flex min-h-11 items-center justify-between gap-3 rounded-card px-3 py-2.5 text-sm leading-relaxed text-brand-navy underline-offset-4 transition-colors hover:bg-slate-100 hover:underline active:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-emerald";
 
 export function BlogPlanningLinks({ post, locale, navigate }: { post: BlogPost; locale: ArticleLocale; navigate?: Navigate }) {
   const links = getArticlePlanningLinks(post);
   if (!links.length) return null;
   return (
-    <section aria-labelledby="plan-your-trip-links" className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 font-sans">
+    <section aria-labelledby="plan-your-trip-links" className="space-y-3 rounded-panel border border-slate-200 bg-white p-5 font-sans">
       <h2 id="plan-your-trip-links" className="ural-section-title font-serif text-lg font-bold leading-relaxed text-brand-navy">
         {locale === "bn" ? "ভ্রমণের পরবর্তী ধাপ" : "Plan your trip"}
       </h2>
@@ -102,7 +102,7 @@ export function BlogRelatedArticles({ posts, locale, getCoverImage, getSnippet, 
                 data-related-article={post.slug}
                 href={articleLinkHref(path, locale)}
                 onClick={(event) => handleArticleNavigation(event, path, navigate)}
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-brand-navy transition-colors hover:border-brand-gold active:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-emerald"
+                className="group flex h-full flex-col overflow-hidden rounded-panel border border-slate-200 bg-white text-brand-navy transition-colors hover:border-brand-gold active:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-emerald"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
                   <ResponsiveImage

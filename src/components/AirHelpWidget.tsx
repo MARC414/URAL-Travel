@@ -104,12 +104,12 @@ export const AirHelpWidget: React.FC<AirHelpWidgetProps> = ({
 
   if (compact) {
     return (
-      <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
+      <div className="bg-white border border-slate-200 rounded-panel p-5 sm:p-6 space-y-4">
         {/* Affiliate disclosure: every CTA below opens AirHelp's own site, and
             URAL may earn a commission. JourneyHelpPanel states the same thing for
             its partner links; this widget opened partner links with no statement
             at all. Required, not decorative. */}
-        <p className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] leading-relaxed text-slate-600">
+        <p className="rounded-card border border-slate-200 bg-slate-50 px-3 py-2 text-xs leading-relaxed text-slate-600">
           {isBn
             ? "নিচের লিংকগুলো affiliate অংশীদার (AirHelp)-এর — আপনি সেখানে দাবি করালে URAL একটি কমিশন পেতে পারে, আপনার জন্য কোনো অতিরিক্ত খরচ ছাড়াই। এটি কোনো সরকারি সেবা নয় এবং ক্ষতিপূরণের নিশ্চয়তা দেয় না।"
             : "The links below are to our affiliate partner, AirHelp. URAL may earn a commission if you claim through them, at no extra cost to you. This is not an official service and it does not guarantee compensation."}
@@ -143,7 +143,7 @@ export const AirHelpWidget: React.FC<AirHelpWidgetProps> = ({
               href={partnerHref}
               target="_blank"
               rel="noopener noreferrer sponsored"
-              className="bg-brand-navy hover:bg-slate-800 text-[#F6B73C] font-bold text-xs px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
+              className="bg-brand-navy hover:bg-slate-800 text-[#F6B73C] font-bold text-xs px-4 py-2.5 rounded-panel transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
             >
               <span>{isBn ? "AirHelp-এ যোগ্যতা যাচাই করুন" : "Check eligibility with AirHelp"}</span>
               <ExternalLink size={12} />
@@ -158,7 +158,7 @@ export const AirHelpWidget: React.FC<AirHelpWidgetProps> = ({
   return (
     <section
       id="airhelp-flight-protection-hub"
-      className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xs"
+      className="bg-white border border-slate-200 rounded-panel p-6 sm:p-8 space-y-6 shadow-xs"
     >
       {/* Top Header */}
       <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 border-b border-slate-100 pb-5">
@@ -190,13 +190,13 @@ export const AirHelpWidget: React.FC<AirHelpWidgetProps> = ({
         <div
           role="group"
           aria-label={isBn ? "AirHelp ফ্লাইট সুরক্ষা বিকল্প" : "AirHelp protection options"}
-          className="flex max-w-full flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-xl shrink-0 self-start"
+          className="flex max-w-full flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-panel shrink-0 self-start"
         >
           <button
             type="button"
             aria-pressed={activeMode === "claim"}
             onClick={() => setActiveMode("claim")}
-            className={`min-h-11 px-3.5 py-2 text-xs font-semibold leading-tight text-center rounded-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
+            className={`min-h-11 px-3.5 py-2 text-xs font-semibold leading-tight text-center rounded-card transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
               activeMode === "claim"
                 ? "bg-brand-navy text-white"
                 : "text-slate-600 hover:text-slate-900"
@@ -208,7 +208,7 @@ export const AirHelpWidget: React.FC<AirHelpWidgetProps> = ({
             type="button"
             aria-pressed={activeMode === "plus"}
             onClick={() => setActiveMode("plus")}
-            className={`min-h-11 px-3.5 py-2 text-xs font-semibold leading-tight text-center rounded-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
+            className={`min-h-11 px-3.5 py-2 text-xs font-semibold leading-tight text-center rounded-card transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
               activeMode === "plus"
                 ? "bg-brand-navy text-white"
                 : "text-slate-600 hover:text-slate-900"
@@ -220,7 +220,7 @@ export const AirHelpWidget: React.FC<AirHelpWidgetProps> = ({
             type="button"
             aria-pressed={activeMode === "live-form"}
             onClick={() => setActiveMode("live-form")}
-            className={`min-h-11 px-3.5 py-2 text-xs font-semibold leading-tight text-center rounded-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
+            className={`min-h-11 px-3.5 py-2 text-xs font-semibold leading-tight text-center rounded-card transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
               activeMode === "live-form"
                 ? "bg-brand-navy text-white"
                 : "text-slate-600 hover:text-slate-900"
@@ -262,14 +262,14 @@ export const AirHelpWidget: React.FC<AirHelpWidgetProps> = ({
                     type="button"
                     aria-pressed={flightRegion === opt.id}
                     onClick={() => setFlightRegion(opt.id as any)}
-                    className={`min-h-11 p-3.5 rounded-xl border text-left transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
+                    className={`min-h-11 p-3.5 rounded-panel border text-left transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
                       flightRegion === opt.id
                         ? "border-brand-navy bg-slate-50"
                         : "border-slate-200 hover:border-slate-300 bg-white"
                     }`}
                   >
                     <div className="text-xs font-bold text-slate-900">{opt.title}</div>
-                    <div className="text-[11px] text-slate-500 mt-0.5">{opt.sub}</div>
+                    <div className="text-xs text-slate-500 mt-0.5">{opt.sub}</div>
                   </button>
                 ))}
               </div>
@@ -291,7 +291,7 @@ export const AirHelpWidget: React.FC<AirHelpWidgetProps> = ({
                     type="button"
                     aria-pressed={delayHours === d.id}
                     onClick={() => setDelayHours(d.id as any)}
-                    className={`min-h-11 py-2.5 px-3 rounded-xl border text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
+                    className={`min-h-11 py-2.5 px-3 rounded-panel border text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy ${
                       delayHours === d.id
                         ? "bg-brand-navy text-white border-brand-navy"
                         : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
@@ -311,7 +311,7 @@ export const AirHelpWidget: React.FC<AirHelpWidgetProps> = ({
           </div>
 
           {/* Eligibility guidance, not a payout calculator */}
-          <div className="lg:col-span-5 bg-brand-navy text-white rounded-2xl p-6 space-y-4 border border-slate-800">
+          <div className="lg:col-span-5 bg-brand-navy text-white rounded-panel p-6 space-y-4 border border-slate-800">
             <div className="space-y-1">
               <div className="text-xs font-semibold text-slate-300">
                 {isBn ? "এটি যোগ্যতা বা পেআউটের সিদ্ধান্ত নয়" : "Not an eligibility or payout decision"}
@@ -331,7 +331,7 @@ export const AirHelpWidget: React.FC<AirHelpWidgetProps> = ({
                 href={partnerHref}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                className="flex-1 bg-[#F6B73C] hover:bg-[#ffc654] text-brand-navy font-bold text-xs py-3 px-4 rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                className="flex-1 bg-[#F6B73C] hover:bg-[#ffc654] text-brand-navy font-bold text-xs py-3 px-4 rounded-panel transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <span>{isBn ? "AirHelp-এ যোগ্যতা যাচাই করুন" : "Check eligibility with AirHelp"}</span>
                 <ExternalLink size={13} />
@@ -339,7 +339,7 @@ export const AirHelpWidget: React.FC<AirHelpWidgetProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveMode("plus")}
-                className="bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs py-3 px-4 rounded-xl transition-colors cursor-pointer"
+                className="bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs py-3 px-4 rounded-panel transition-colors cursor-pointer"
               >
                 {isBn ? "TravelPass by AirHelp দেখুন" : "Explore TravelPass by AirHelp"}
               </button>
@@ -350,7 +350,7 @@ export const AirHelpWidget: React.FC<AirHelpWidgetProps> = ({
 
       {/* The membership is separate from the claims service. */}
       {activeMode === "plus" && (
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 space-y-4">
+        <div className="rounded-panel border border-slate-200 bg-slate-50 p-6 space-y-4">
           <h3 className="font-serif text-lg font-bold text-slate-900">TravelPass by AirHelp</h3>
           <p className="text-sm leading-relaxed text-slate-600">
             {isBn
@@ -358,7 +358,7 @@ export const AirHelpWidget: React.FC<AirHelpWidgetProps> = ({
               : "TravelPass by AirHelp is an optional paid membership. Benefits and insurance terms differ across Silver, Gold and Platinum. Before buying, check the price, coverage, trip limits and exclusions for your market. Compensation is not guaranteed."}
           </p>
           <p className="text-xs text-slate-600">{isBn ? "Affiliate লিংক: এর মাধ্যমে কেনাকাটা করলে URAL কমিশন পেতে পারে।" : "Affiliate link: URAL may earn a commission if you purchase through it."}</p>
-          <a href={partnerHref} target="_blank" rel="noopener noreferrer sponsored" className="inline-flex items-center gap-2 rounded-xl bg-brand-navy px-4 py-3 text-xs font-bold text-white">
+          <a href={partnerHref} target="_blank" rel="noopener noreferrer sponsored" className="inline-flex items-center gap-2 rounded-panel bg-brand-navy px-4 py-3 text-xs font-bold text-white">
             {isBn ? "TravelPass প্ল্যান দেখুন" : "Explore TravelPass plans"} <ArrowRight size={14} />
           </a>
         </div>
@@ -369,7 +369,7 @@ export const AirHelpWidget: React.FC<AirHelpWidgetProps> = ({
       {/* MODE 3: OFFICIAL TRAVELPAYOUTS AIRHELP SCRIPT WIDGET (marketing consent gated) */}
       {activeMode === "live-form" && (
         <div className="space-y-4">
-          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div className="bg-slate-50 border border-slate-200 rounded-panel p-4">
             <div
               ref={scriptContainerRef}
               className="min-h-[160px]"
@@ -387,7 +387,7 @@ export const AirHelpWidget: React.FC<AirHelpWidgetProps> = ({
                   <button
                     type="button"
                     onClick={openConsentPreferences}
-                    className="inline-flex min-h-11 items-center justify-center bg-brand-navy hover:bg-slate-800 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
+                    className="inline-flex min-h-11 items-center justify-center bg-brand-navy hover:bg-slate-800 text-white font-bold text-xs px-5 py-2.5 rounded-panel transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
                   >
                     {isBn ? "কুকি পছন্দ বদলান" : "Cookie preferences"}
                   </button>
@@ -395,7 +395,7 @@ export const AirHelpWidget: React.FC<AirHelpWidgetProps> = ({
                     href={partnerHref}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
-                    className="inline-flex min-h-11 items-center gap-1.5 bg-[#F6B73C] hover:bg-[#ffc654] text-brand-navy font-bold text-xs px-5 py-2.5 rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
+                    className="inline-flex min-h-11 items-center gap-1.5 bg-[#F6B73C] hover:bg-[#ffc654] text-brand-navy font-bold text-xs px-5 py-2.5 rounded-panel transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
                   >
                     <span>{isBn ? "AirHelp অফিসিয়াল পোর্টাল খুলুন" : "Open AirHelp Official Portal"}</span>
                     <ExternalLink size={13} />
@@ -425,7 +425,7 @@ export const AirHelpWidget: React.FC<AirHelpWidgetProps> = ({
                     href={partnerHref}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
-                    className="inline-flex items-center gap-1.5 bg-[#F6B73C] hover:bg-[#ffc654] text-brand-navy font-bold text-xs px-5 py-2.5 rounded-xl transition-colors"
+                    className="inline-flex items-center gap-1.5 bg-[#F6B73C] hover:bg-[#ffc654] text-brand-navy font-bold text-xs px-5 py-2.5 rounded-panel transition-colors"
                   >
                     <span>{isBn ? "AirHelp অফিসিয়াল পোর্টাল খুলুন" : "Open AirHelp Official Portal"}</span>
                     <ExternalLink size={13} />

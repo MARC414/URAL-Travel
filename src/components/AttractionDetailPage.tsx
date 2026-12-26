@@ -66,7 +66,7 @@ export const AttractionDetailPage: React.FC<AttractionDetailPageProps> = ({
     "Fast Add-On (3.5-5%)": { label: "Add-On Partner", color: "bg-amber-50 text-amber-700 border-amber-100", icon: "⚡" },
   };
   const tier = tierConfig[commissionTier] || tierConfig["Fast Add-On (3.5-5%)"];
-  const tierBadgeClass = `px-2 py-0.5 rounded-full text-[10px] font-bold ${tier.color}`;
+  const tierBadgeClass = `px-2 py-0.5 rounded-full text-xs font-bold ${tier.color}`;
 
   // Internal blog link placeholder — general Europe sightseeing blog.
   // REPLACE with city-specific blog slugs when you write them (Phase 2 follow-up).
@@ -156,7 +156,7 @@ export const AttractionDetailPage: React.FC<AttractionDetailPageProps> = ({
       </>
 
       {/* Hero Banner */}
-      <div className="relative bg-gradient-to-br from-brand-navy via-brand-navy to-[#1A365D] rounded-3xl p-6 sm:p-10 text-white shadow-xl border border-white/10 overflow-hidden">
+      <div className="relative bg-gradient-to-br from-brand-navy via-brand-navy to-[#1A365D] rounded-panel p-6 sm:p-10 text-white shadow-xl border border-white/10 overflow-hidden">
         <div className="absolute -right-12 -top-12 w-64 h-64 bg-[#F6B73C]/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -164,7 +164,7 @@ export const AttractionDetailPage: React.FC<AttractionDetailPageProps> = ({
               <Ticket size={13} />
               <span>{isBn ? "অফিসিয়াল টিকেট পাস" : "OFFICIAL TICKET & PASS"}</span>
             </div>
-            <div className="flex items-center gap-2 text-[11px] font-mono text-slate-300 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
+            <div className="flex items-center gap-2 text-xs font-mono text-slate-300 bg-white/5 px-3 py-1.5 rounded-card border border-white/10">
               <span>💳 USD / EUR / GBP & BDT Support</span>
               <span>•</span>
               <span>📱 Instant Mobile QR Entry</span>
@@ -174,10 +174,10 @@ export const AttractionDetailPage: React.FC<AttractionDetailPageProps> = ({
           <div className="max-w-3xl space-y-3">
             <div className="flex items-center gap-2">
               <span className="text-2xl">{cityStack?.flag || "🌍"}</span>
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">
+              <span className="text-xs font-mono font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">
                 {isBn ? cityStack?.VisaCategoryForBdBn || "ভিসা প্রয়োজন" : cityStack?.VisaCategoryForBd || "Visa required"}
               </span>
-              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${tier.color}`}>
+              <span className={`px-2 py-0.5 rounded-full text-xs font-bold border ${tier.color}`}>
                 {tier.icon} {tier.label}
               </span>
             </div>
@@ -198,39 +198,39 @@ export const AttractionDetailPage: React.FC<AttractionDetailPageProps> = ({
         {/* Left Column: Attraction Info */}
         <div className="lg:col-span-2 space-y-6">
           {/* Key Facts */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+          <div className="bg-white border border-slate-200 rounded-panel p-6 shadow-sm space-y-4">
             <h2 className="ural-section-title font-serif text-xl sm:text-2xl font-black text-slate-900">
               {isBn ? "অতিরিক্ত বিবরণ" : "Key Facts"}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-xl">
+              <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-panel">
                 <Clock size={16} className="text-brand-navy" />
                 <div>
-                  <span className="text-[10px] font-mono text-slate-400 block uppercase">{isBn ? "দর" : "Price"}</span>
+                  <span className="text-xs font-mono text-slate-400 block">{isBn ? "দর" : "Price"}</span>
                   <span className="text-lg font-bold text-slate-900">
                     ${attraction.priceUsd} USD
                     <span className="text-xs font-normal text-slate-500 ml-1">(~৳{attraction.priceBdt.toLocaleString()} BDT)</span>
                   </span>
                 </div>
               </div>
-              <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-xl">
+              <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-panel">
                 <MapPin size={16} className="text-brand-navy" />
                 <div>
-                  <span className="text-[10px] font-mono text-slate-400 block uppercase">{isBn ? "শহর" : "City"}</span>
+                  <span className="text-xs font-mono text-slate-400 block">{isBn ? "শহর" : "City"}</span>
                   <span className="text-lg font-bold text-slate-900">{cityName}</span>
                 </div>
               </div>
-              <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-xl">
+              <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-panel">
                 <Languages size={16} className="text-brand-navy" />
                 <div>
-                  <span className="text-[10px] font-mono text-slate-400 block uppercase">{isBn ? "ক্যাটাগরি" : "Category"}</span>
+                  <span className="text-xs font-mono text-slate-400 block">{isBn ? "ক্যাটাগরি" : "Category"}</span>
                   <span className="text-lg font-bold text-slate-900 capitalize">{attraction.category}</span>
                 </div>
               </div>
-              <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-xl">
+              <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-panel">
                 <Globe size={16} className="text-brand-navy" />
                 <div>
-                  <span className="text-[10px] font-mono text-slate-400 block uppercase">{isBn ? "দেশ" : "Country"}</span>
+                  <span className="text-xs font-mono text-slate-400 block">{isBn ? "দেশ" : "Country"}</span>
                   <span className="text-lg font-bold text-slate-900">{countryName}</span>
                 </div>
               </div>
@@ -238,7 +238,7 @@ export const AttractionDetailPage: React.FC<AttractionDetailPageProps> = ({
           </div>
 
           {/* Facilities & Badges */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+          <div className="bg-white border border-slate-200 rounded-panel p-6 shadow-sm space-y-4">
             <h2 className="ural-section-title font-serif text-xl sm:text-2xl font-black text-slate-900">
               {isBn ? "সুবিধা ও বিশেষ বৈশিষ্ট্য" : "Facilities & Features"}
             </h2>
@@ -275,10 +275,10 @@ export const AttractionDetailPage: React.FC<AttractionDetailPageProps> = ({
           </div>
 
           {/* Affiliate CTA Section — Multi-partner placement matrix */}
-          <div className="bg-gradient-to-br from-brand-gold/10 to-white border border-brand-gold/20 rounded-2xl p-6 shadow-sm space-y-5">
+          <div className="bg-gradient-to-br from-brand-gold/10 to-white border border-brand-gold/20 rounded-panel p-6 shadow-sm space-y-5">
             {/* Tier badge */}
-            <div className="flex items-center justify-between px-4 py-2 bg-white/50 rounded-xl border border-white/30">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">
+            <div className="flex items-center justify-between px-4 py-2 bg-white/50 rounded-panel border border-white/30">
+              <span className="text-xs font-mono font-bold text-slate-500">
                 {isBn ? "অ্যাফিলিয়েট পার্টনার tier" : "Affiliate Partner Tier"}
               </span>
               <span className={tierBadgeClass}>
@@ -300,7 +300,7 @@ export const AttractionDetailPage: React.FC<AttractionDetailPageProps> = ({
               href={`${AFFILIATE_LINKS.tiqets}?product=${attractionId}`}
               target="_blank"
               rel="noopener noreferrer sponsored"
-              className="w-full lg:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand-navy text-white font-bold rounded-2xl hover:bg-brand-emerald transition-all shadow-lg hover:shadow-xl border border-brand-gold/30"
+              className="w-full lg:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand-navy text-white font-bold rounded-panel hover:bg-brand-emerald transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-lg hover:shadow-xl border border-brand-gold/30"
             >
               <ArrowRight size={18} />
               <span>{isBn ? "Tiqets-এ টিকেট দেখুন →" : "View Tickets on Tiqets →"}</span>
@@ -317,7 +317,7 @@ export const AttractionDetailPage: React.FC<AttractionDetailPageProps> = ({
                   data-affiliate-placement={`attraction_${cityId}_${attractionId}_klook_search`}
                   target="_blank"
                   rel="noopener noreferrer sponsored"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white text-slate-700 font-bold rounded-xl border border-slate-200 hover:bg-slate-50 transition-all shadow-sm hover:shadow-md text-sm"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white text-slate-700 font-bold rounded-panel border border-slate-200 hover:bg-slate-50 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm hover:shadow-md text-sm"
                 >
                   <Ticket size={14} className="text-slate-500" />
                   <span>{isBn ? "Klook-এ ট্যুর খুঁজুন" : "Find Tours on Klook"}</span>
@@ -327,7 +327,7 @@ export const AttractionDetailPage: React.FC<AttractionDetailPageProps> = ({
                 href={`${AFFILIATE_LINKS.airalo}?city=${cityId}`}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white text-slate-700 font-bold rounded-xl border border-slate-200 hover:bg-slate-50 transition-all shadow-sm hover:shadow-md text-sm"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white text-slate-700 font-bold rounded-panel border border-slate-200 hover:bg-slate-50 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm hover:shadow-md text-sm"
               >
                 <Globe size={14} className="text-slate-500" />
                 <span>{isBn ? "Airalo eSIM" : "Airalo eSIM"}</span>
@@ -336,7 +336,7 @@ export const AttractionDetailPage: React.FC<AttractionDetailPageProps> = ({
                 href={`${AFFILIATE_LINKS.goCity}?city=${cityId}`}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white text-slate-700 font-bold rounded-xl border border-slate-200 hover:bg-slate-50 transition-all shadow-sm hover:shadow-md text-sm"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white text-slate-700 font-bold rounded-panel border border-slate-200 hover:bg-slate-50 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm hover:shadow-md text-sm"
               >
                 <MapPin size={14} className="text-slate-500" />
                 <span>{isBn ? "Go City পাস" : "Go City Pass"}</span>
@@ -345,7 +345,7 @@ export const AttractionDetailPage: React.FC<AttractionDetailPageProps> = ({
                 href={`${AFFILIATE_LINKS.radicalStorage}?city=${cityId}`}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white text-slate-700 font-bold rounded-xl border border-slate-200 hover:bg-slate-50 transition-all shadow-sm hover:shadow-md text-sm"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white text-slate-700 font-bold rounded-panel border border-slate-200 hover:bg-slate-50 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm hover:shadow-md text-sm"
               >
                 <Users size={14} className="text-slate-500" />
                 <span>{isBn ? "লাগেজ স্টোরেজ" : "Luggage Storage"}</span>
@@ -353,7 +353,7 @@ export const AttractionDetailPage: React.FC<AttractionDetailPageProps> = ({
             </div>
 
             {/* Affiliate disclosure */}
-            <p className="text-[10px] text-slate-400 mt-4 text-center leading-relaxed px-3">
+            <p className="text-xs text-slate-400 mt-4 text-center leading-relaxed px-3">
               <strong className="text-slate-600 font-semibold">
                 {isBn ? "অ্যাফিলিয়েট ডিসক্লোজার:" : "Affiliate disclosure:"}
               </strong>{" "}
@@ -364,7 +364,7 @@ export const AttractionDetailPage: React.FC<AttractionDetailPageProps> = ({
           </div>
 
           {/* Internal Blog Link Placeholder */}
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+          <div className="bg-slate-50 border border-slate-200 rounded-panel p-6 shadow-sm space-y-4">
             <h2 className="ural-section-title font-serif text-xl sm:text-2xl font-black text-slate-900">
               {isBn ? "সংক্রান্ত ভ্রমণ গাইড" : "Related Travel Guide"}
             </h2>
@@ -382,7 +382,7 @@ export const AttractionDetailPage: React.FC<AttractionDetailPageProps> = ({
               <ArrowRight size={16} />
               <span>{isBn ? "ইউরোপ ভ্রমণ গাইড পড়ুন →" : "Read Europe Travel Guide →"}</span>
             </a>
-            <p className="text-[10px] text-slate-400 italic">
+            <p className="text-xs text-slate-400 italic">
               {isBn ? "শহর-নির্দিষ্ট গাইড খুব দ্রুত যোগ করা হচ্ছে।" : "City-specific guide coming soon."}
             </p>
           </div>
@@ -390,14 +390,14 @@ export const AttractionDetailPage: React.FC<AttractionDetailPageProps> = ({
 
         {/* Right Column: Related Attractions in Same City */}
         <div className="lg:col-span-1 space-y-6">
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+          <div className="bg-white border border-slate-200 rounded-panel p-6 shadow-sm space-y-4">
             <h3 className="font-serif text-lg font-black text-slate-900">{isBn ? "এই শহরের আরও আকর্ষণ" : "More in " + cityName}</h3>
             {TIQETS_TOP_ATTRACTIONS.filter((a) => a.cityId === cityId && a.productId !== attractionId)
               .slice(0, 3)
               .map((related) => (
                 <div
                   key={related.productId}
-                  className="border border-slate-200 rounded-xl p-4 hover:bg-slate-50 transition-colors cursor-pointer"
+                  className="border border-slate-200 rounded-panel p-4 hover:bg-slate-50 transition-colors cursor-pointer"
                   onClick={() => {
                     onNavigate(`/attractions/${related.cityId}:${related.productId}`);
                   }}
@@ -406,7 +406,7 @@ export const AttractionDetailPage: React.FC<AttractionDetailPageProps> = ({
                     <span className="text-2xl">{cityStack?.flag || "🌍"}</span>
                     <div>
                       <h4 className="font-bold text-slate-900 text-sm">{isBn ? related.titleBn : related.title}</h4>
-                      <span className="text-[10px] font-mono text-brand-emerald">${related.priceUsd} USD (~৳{related.priceBdt.toLocaleString()} BDT)</span>
+                      <span className="text-xs font-mono text-brand-emerald">${related.priceUsd} USD (~৳{related.priceBdt.toLocaleString()} BDT)</span>
                     </div>
                   </div>
                 </div>
@@ -416,7 +416,7 @@ export const AttractionDetailPage: React.FC<AttractionDetailPageProps> = ({
       </div>
 
       {/* FAQ Section */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+      <div className="bg-white border border-slate-200 rounded-panel p-6 shadow-sm space-y-4">
         <h2 className="ural-section-title font-serif text-xl sm:text-2xl font-black text-slate-900">
           {isBn ? "সচরাচর জিজ্ঞাসা (FAQ)" : "Frequently Asked Questions"}
         </h2>
@@ -431,7 +431,7 @@ export const AttractionDetailPage: React.FC<AttractionDetailPageProps> = ({
       </div>
 
       {/* Breadcrumb Navigation */}
-      <nav className="flex items-center gap-2 text-[11px] font-mono text-slate-500">
+      <nav className="flex items-center gap-2 text-xs font-mono text-slate-500">
         <a
           href={hubUrl}
           onClick={(e) => {

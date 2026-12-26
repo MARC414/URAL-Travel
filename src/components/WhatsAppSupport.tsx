@@ -34,7 +34,7 @@ export function WhatsAppSupport({ lang }: WhatsAppSupportProps) {
       <aside aria-label="Customer Support" className="fixed bottom-5 right-5 z-50 flex flex-col items-end">
         {/* Expandable Support Popup */}
         {isOpen && (
-          <div className="mb-3 w-80 sm:w-88 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200">
+          <div className="mb-3 w-80 sm:w-88 bg-white rounded-panel shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200">
             {/* Header */}
             <div className="bg-brand-emerald text-white p-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -44,7 +44,7 @@ export function WhatsAppSupport({ lang }: WhatsAppSupportProps) {
                 </div>
                 <div>
                   <h4 className="font-bold text-sm leading-tight">Ural Travel Support</h4>
-                  <div className="flex items-center gap-1 text-[11px] text-brand-ivory">
+                  <div className="flex items-center gap-1 text-xs text-brand-ivory">
                     <span className="w-1.5 h-1.5 rounded-full bg-brand-ivory"></span>
                     <span>{lang === "bn" ? "অনলাইন • দ্রুত রিপ্লাই" : "Online • Fast Response"}</span>
                   </div>
@@ -61,7 +61,7 @@ export function WhatsAppSupport({ lang }: WhatsAppSupportProps) {
 
             {/* Body */}
             <div className="p-4 bg-slate-50 space-y-3">
-              <div className="bg-white p-3 rounded-xl border border-slate-200 text-xs text-text-secondary leading-relaxed shadow-xs">
+              <div className="bg-white p-3 rounded-panel border border-slate-200 text-xs text-text-secondary leading-relaxed shadow-xs">
                 <p className="font-medium text-text-primary mb-1">
                   {lang === "bn" ? "আসসালামু আলাইকুম! 👋" : "Hello traveler! 👋"}
                 </p>
@@ -70,7 +70,7 @@ export function WhatsAppSupport({ lang }: WhatsAppSupportProps) {
                     ? "ঢাকা থেকে আন্তর্জাতিক ফ্লাইট, ভিসার যোগ্যতা বা হোটেল বুকিং নিয়ে প্রশ্ন থাকলে সরাসরি মেসেজ দিন। আমরা উত্তর দিই এবং যে প্রতিষ্ঠান সেবাটি বিক্রি করে তার পাতায় পাঠাই।"
                     : "Have questions about flights departing Dhaka, visa eligibility, or how to book a hotel? Ask our editorial team on WhatsApp — we answer questions and point you to the page that sells the service."}
                 </p>
-                <div className="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 font-mono">
+                <div className="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-mono">
                   <span>Direct: {displayPhone}</span>
                   <span className="text-brand-emerald font-medium flex items-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5" /> Verified
@@ -80,7 +80,7 @@ export function WhatsAppSupport({ lang }: WhatsAppSupportProps) {
 
               {/* Quick Prompt Buttons */}
               <div className="space-y-1.5">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-bold px-1 block">
+                <span className="text-xs font-mono text-slate-400 font-bold px-1 block">
                   {lang === "bn" ? "দ্রুত প্রশ্ন বাছাই করুন:" : "Quick questions:"}
                 </span>
                 {quickMessages.map((item, idx) => (
@@ -89,7 +89,7 @@ export function WhatsAppSupport({ lang }: WhatsAppSupportProps) {
                     href={getWaLink(item.text)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block text-xs bg-white hover:bg-brand-emerald/10 text-text-primary hover:text-brand-emerald p-2.5 rounded-xl border border-slate-200 hover:border-brand-emerald/40 transition-all font-medium text-left group"
+                    className="block text-xs bg-white hover:bg-brand-emerald/10 text-text-primary hover:text-brand-emerald p-2.5 rounded-panel border border-slate-200 hover:border-brand-emerald/40 transition-[color,background-color,border-color,box-shadow,transform,opacity] font-medium text-left group"
                   >
                     <div className="flex items-center justify-between">
                       <span>{item.label}</span>
@@ -104,7 +104,7 @@ export function WhatsAppSupport({ lang }: WhatsAppSupportProps) {
                 href={getWaLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full mt-2 bg-brand-emerald text-white font-bold text-xs py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md transition-all hover:shadow-lg"
+                className="w-full mt-2 bg-brand-emerald text-white font-bold text-xs py-2.5 px-4 rounded-panel flex items-center justify-center gap-2 shadow-md transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:shadow-lg"
               >
                 <MessageCircle className="w-4 h-4 fill-white" />
                 <span>{lang === "bn" ? "হোয়াটসঅ্যাপে চ্যাট শুরু করুন" : "Open WhatsApp Chat"}</span>
@@ -116,7 +116,7 @@ export function WhatsAppSupport({ lang }: WhatsAppSupportProps) {
         {/* Main Floating Trigger Button */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="group flex items-center gap-2.5 bg-brand-emerald text-white px-4 py-3 rounded-full shadow-2xl hover:shadow-brand-emerald/30 transition-all duration-300 transform hover:scale-105 cursor-pointer border-2 border-white/20"
+          className="group flex items-center gap-2.5 bg-brand-emerald text-white px-4 py-3 rounded-full shadow-2xl hover:shadow-brand-emerald/30 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 transform hover:scale-105 cursor-pointer border-2 border-white/20"
           aria-label="Open WhatsApp Chat Support"
         >
           <div className="relative flex items-center justify-center">
@@ -124,10 +124,10 @@ export function WhatsAppSupport({ lang }: WhatsAppSupportProps) {
             <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-amber-300 rounded-full"></span>
           </div>
           <div className="text-left hidden sm:block">
-            <div className="text-[11px] font-bold leading-tight flex items-center gap-1">
+            <div className="text-xs font-bold leading-tight flex items-center gap-1">
               <span>{lang === "bn" ? "হোয়াটসঅ্যাপ সাপোর্ট" : "WhatsApp Support"}</span>
             </div>
-            <div className="text-[10px] text-brand-ivory font-mono leading-none">
+            <div className="text-xs text-brand-ivory font-mono leading-none">
               {displayPhone}
             </div>
           </div>
@@ -151,7 +151,7 @@ export function TopBarWhatsApp({ lang }: WhatsAppSupportProps) {
       href={waUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-brand-emerald/15 hover:bg-brand-emerald/25 border border-brand-emerald/30 text-brand-ivory hover:text-white transition-colors font-medium text-[11px] group cursor-pointer"
+      className="flex items-center gap-1.5 px-2 py-0.5 rounded-control bg-brand-emerald/15 hover:bg-brand-emerald/25 border border-brand-emerald/30 text-brand-ivory hover:text-white transition-colors font-medium text-xs group cursor-pointer"
       title={lang === "bn" ? "সরাসরি হোয়াটসঅ্যাপে মেসেজ পাঠান" : "Direct WhatsApp Support"}
     >
       <MessageCircle className="w-3.5 h-3.5 fill-brand-ivory text-brand-ivory" />

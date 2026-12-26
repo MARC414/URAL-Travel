@@ -33,7 +33,7 @@ export default function FlightsRouteView({ context }: RouteViewProps) {
   // The same search card serves the /flights hub and each route guide.
   const searchCard = (
     <div id="flight-search" className="ural-guide-jump-target ural-card bg-slate-100 p-4 border border-border-subtle space-y-3">
-      <span className="text-[10px] font-mono font-bold text-brand-navy block">
+      <span className="text-xs font-mono font-bold text-brand-navy block">
         {isBn ? (parameterId ? "এই রুটের ফ্লাইট সার্চ করুন" : "ফ্লাইট সার্চ করুন") : parameterId ? "Search Flights on This Route" : "Search Flights"}
       </span>
       {parameterId && !routeInfo ? (
@@ -154,7 +154,7 @@ export default function FlightsRouteView({ context }: RouteViewProps) {
 
       <aside className="lg:col-start-1 lg:row-start-1 lg:row-span-2" aria-label={isBn ? "ফ্লাইট রুট নির্বাচন" : "Flight route selection"}>
 
-        <nav className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
+        <nav className="rounded-panel border border-slate-200 bg-white p-4 shadow-sm lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
 
           <label htmlFor="mobile-flight-route-select" className="mb-3 block font-mono text-xs font-bold uppercase tracking-wider text-slate-600">
 
@@ -170,7 +170,7 @@ export default function FlightsRouteView({ context }: RouteViewProps) {
 
             onChange={(event) => navigateTo(`/flights/${event.currentTarget.value}`)}
 
-            className="min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-brand-navy shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] lg:hidden"
+            className="min-h-11 w-full rounded-panel border border-slate-200 bg-white px-3 text-sm font-semibold text-brand-navy shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] lg:hidden"
 
           >
 
@@ -199,7 +199,7 @@ export default function FlightsRouteView({ context }: RouteViewProps) {
                 href={localPath(`/flights/${route.id}`)}
                 aria-current={parameterId === route.id ? "page" : undefined}
 
-                className={`flex w-full cursor-pointer items-center justify-between rounded-xl border p-3.5 text-left text-xs font-semibold transition-colors ${
+                className={`flex w-full cursor-pointer items-center justify-between rounded-panel border p-3.5 text-left text-xs font-semibold transition-colors ${
 
                   parameterId === route.id
 
@@ -243,9 +243,9 @@ export default function FlightsRouteView({ context }: RouteViewProps) {
 
                         {activeRoute.keyFacts.map((fact) => (
 
-                          <div key={fact.label} className="ural-card bg-white border border-border-subtle p-4 rounded-xl text-center shadow-sm">
+                          <div key={fact.label} className="ural-card bg-white border border-border-subtle p-4 rounded-panel text-center shadow-sm">
 
-                            <span className="text-[10px] font-bold text-slate-600 font-mono uppercase tracking-wider block">{fact.label}</span>
+                            <span className="text-xs font-bold text-slate-600 font-mono block">{fact.label}</span>
 
                             <span className="text-xs font-semibold text-brand-navy font-mono block mt-1">{fact.value}</span>
 
@@ -322,9 +322,9 @@ export default function FlightsRouteView({ context }: RouteViewProps) {
 
                     {/* internal linking system ranking loops (Flights to Visa and Hotels!) */}
 
-                    <div id="hotel-visa-loop-links" className="ural-guide-jump-target bg-brand-navy/5 border border-brand-navy/15 p-5 rounded-xl space-y-3">
+                    <div id="hotel-visa-loop-links" className="ural-guide-jump-target bg-brand-navy/5 border border-brand-navy/15 p-5 rounded-panel space-y-3">
 
-                      <span className="text-[10px] font-bold text-brand-navy font-mono tracking-widest uppercase block">
+                      <span className="text-xs font-bold text-brand-navy font-mono block">
 
                         {isBn ? "এই ট্রিপের জন্য আরও প্রয়োজনীয় তথ্য" : "Also Useful for This Trip"}
 
@@ -332,19 +332,19 @@ export default function FlightsRouteView({ context }: RouteViewProps) {
 
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-semibold font-mono">
 
-                        {routeInfo && <a id={`lnk-view-visa-from-flight-${activeRoute.id}`} href={localPath(routeInfo.visaPath)} className="flex items-center gap-2 text-brand-navy hover:text-[#F6B73C] p-3 bg-white border border-slate-200 rounded-lg text-left shadow-sm">
+                        {routeInfo && <a id={`lnk-view-visa-from-flight-${activeRoute.id}`} href={localPath(routeInfo.visaPath)} className="flex items-center gap-2 text-brand-navy hover:text-[#F6B73C] p-3 bg-white border border-slate-200 rounded-card text-left shadow-sm">
                           <ShieldCheck size={14} className="text-brand-navy shrink-0" />
                           <span>{routeInfo.visaPath === "/visa" ? (isBn ? "ভিসা গাইড দেখুন" : "Browse visa guides") : (isBn ? `${destination} ভিসা গাইড দেখুন` : `Check visa guidance for ${destination}`)}</span><ArrowRight size={12} className="ml-auto text-[#F6B73C]" />
                         </a>}
-                        {activeRoute.id === "dhaka-los-angeles" && <a href="https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-brand-navy hover:text-[#F6B73C] p-3 bg-white border border-slate-200 rounded-lg text-left shadow-sm">
+                        {activeRoute.id === "dhaka-los-angeles" && <a href="https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-brand-navy hover:text-[#F6B73C] p-3 bg-white border border-slate-200 rounded-card text-left shadow-sm">
                           <ShieldCheck size={14} className="text-brand-navy shrink-0" /><span>{isBn ? "US visitor visa-এর সরকারি নির্দেশনা" : "Official US visitor visa guidance"}</span><ExternalLink size={12} className="ml-auto" />
                         </a>}
-                        {routeInfo && <a id={`lnk-view-hotel-from-flight-${activeRoute.id}`} href={localPath(routeInfo.hotelPath)} className="flex items-center gap-2 text-brand-navy hover:text-[#F6B73C] p-3 bg-white border border-slate-200 rounded-lg text-left shadow-sm">
+                        {routeInfo && <a id={`lnk-view-hotel-from-flight-${activeRoute.id}`} href={localPath(routeInfo.hotelPath)} className="flex items-center gap-2 text-brand-navy hover:text-[#F6B73C] p-3 bg-white border border-slate-200 rounded-card text-left shadow-sm">
                           <Building size={14} className="text-brand-navy shrink-0" />
                           <span>{routeInfo.hotelPath === "/hotels" ? (isBn ? "হোটেল গাইড দেখুন" : "Browse hotel guides") : (isBn ? `${destination}-এ কোথায় থাকবেন` : `Where to stay in ${destination}`)}</span><ArrowRight size={12} className="ml-auto text-[#F6B73C]" />
                         </a>}
 
-                        <a href={AFFILIATE_LINKS.kiwitaxi} target="_blank" rel="noopener noreferrer sponsored" className="flex items-center gap-2 text-brand-navy hover:text-[#F6B73C] p-3 bg-white border border-slate-200 rounded-lg text-left shadow-sm">
+                        <a href={AFFILIATE_LINKS.kiwitaxi} target="_blank" rel="noopener noreferrer sponsored" className="flex items-center gap-2 text-brand-navy hover:text-[#F6B73C] p-3 bg-white border border-slate-200 rounded-card text-left shadow-sm">
 
                           <Car size={14} className="text-brand-navy shrink-0" />
 
@@ -382,9 +382,9 @@ export default function FlightsRouteView({ context }: RouteViewProps) {
 
       <aside className="space-y-4 lg:col-start-2 lg:col-span-3 lg:row-start-3" aria-label={isBn ? "অতিরিক্ত বুকিং সহায়তা" : "Additional booking help"}>
 
-        <div className="space-y-3 rounded-xl border border-slate-800 bg-brand-navy p-5 text-white shadow">
+        <div className="space-y-3 rounded-panel border border-slate-800 bg-brand-navy p-5 text-white shadow">
 
-          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#F6B73C]">
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#F6B73C]">
 
             <Ticket size={12} aria-hidden="true" />
 
@@ -398,7 +398,7 @@ export default function FlightsRouteView({ context }: RouteViewProps) {
 
           </h2>
 
-          <p className="text-[11px] leading-normal text-slate-300">
+          <p className="text-xs leading-normal text-slate-300">
 
             {isBn
 
@@ -412,9 +412,9 @@ export default function FlightsRouteView({ context }: RouteViewProps) {
 
 
 
-        <div className="space-y-2 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="space-y-2 rounded-panel border border-slate-200 bg-white p-5 shadow-sm">
 
-          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-brand-navy">
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-brand-navy">
 
             <Car size={12} aria-hidden="true" />
 
@@ -422,7 +422,7 @@ export default function FlightsRouteView({ context }: RouteViewProps) {
 
           </span>
 
-          <p className="text-[11px] leading-normal text-slate-500">
+          <p className="text-xs leading-normal text-slate-500">
 
             {isBn
 

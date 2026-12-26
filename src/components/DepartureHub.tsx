@@ -34,7 +34,7 @@ export function DepartureHub({
         <header className="max-w-3xl space-y-5">
           <h1 className={`ural-page-title text-3xl sm:text-4xl text-brand-navy ${isBn ? "leading-relaxed tracking-normal" : "leading-tight"}`} style={{ textWrap: "balance" }}>{copy.h1}</h1>
           <p className="text-base sm:text-lg leading-relaxed text-slate-700">{copy.intro}</p>
-          <p className="flex items-start gap-3 rounded-xl bg-brand-navy/5 p-5 text-sm leading-relaxed text-brand-navy">
+          <p className="flex items-start gap-3 rounded-panel bg-brand-navy/5 p-5 text-sm leading-relaxed text-brand-navy">
             <Info size={18} aria-hidden="true" className="mt-1 shrink-0" />
             <span>{copy.qualification}</span>
           </p>
@@ -70,7 +70,7 @@ export function DepartureHub({
         <a
           data-hub-home
           href={navigationHref("/", lang)}
-          className="inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-gold px-6 py-3 text-sm font-black text-brand-navy transition-colors hover:bg-brand-gold-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+          className="inline-flex min-h-12 items-center justify-center rounded-panel bg-brand-gold px-6 py-3 text-sm font-black text-brand-navy transition-colors hover:bg-brand-gold-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
         >
           {isBn ? "URAL-এর আন্তর্জাতিক হোমপেজে ফিরুন" : "Back to URAL’s international homepage"}
         </a>

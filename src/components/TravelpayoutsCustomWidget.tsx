@@ -507,16 +507,16 @@ export function TravelpayoutsCustomWidget({
     <div
       ref={wrapperRef}
       id="travelpayouts-affiliate-block"
-      className="@container bg-white rounded-2xl shadow-[0_14px_34px_-10px_rgba(11,25,44,0.18)] border border-slate-200/90 overflow-visible my-2 text-slate-900"
+      className="@container bg-white rounded-panel shadow-[0_14px_34px_-10px_rgba(11,25,44,0.18)] border border-slate-200/90 overflow-visible my-2 text-slate-900"
     >
       {/* Widget Header / Segmented Control & Global Currency Switcher */}
-      <div className="bg-brand-navy px-4 py-3 sm:px-6 text-white flex flex-wrap items-center justify-between gap-3 rounded-t-2xl border-b border-slate-800">
+      <div className="bg-brand-navy px-4 py-3 sm:px-6 text-white flex flex-wrap items-center justify-between gap-3 rounded-t-panel border-b border-slate-800">
         <div className="flex flex-wrap items-center gap-2.5">
           {hotelsOnly ? (
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#F6B73C]/15 border border-[#F6B73C]/35 text-[#F6B73C] text-xs sm:text-sm font-bold">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-panel bg-[#F6B73C]/15 border border-[#F6B73C]/35 text-[#F6B73C] text-xs sm:text-sm font-bold">
               <Building size={15} />
               <span>URAL Hotel Partner Collections</span>
-              <span className="hidden md:inline-block text-[10px] font-mono uppercase tracking-wider bg-[#F6B73C] text-brand-navy px-2 py-0.5 rounded-md font-extrabold ml-1">
+              <span className="hidden md:inline-block text-xs font-mono bg-[#F6B73C] text-brand-navy px-2 py-0.5 rounded-control font-extrabold ml-1">
                 {isBn ? "পার্টনার তালিকা" : "Partner collections"}
               </span>
             </div>
@@ -524,7 +524,7 @@ export function TravelpayoutsCustomWidget({
             <div
               role="group"
               aria-label={isBn ? "সার্চের ধরন" : "Search mode"}
-              className="inline-flex items-center bg-slate-800/90 p-1 rounded-xl border border-slate-700"
+              className="inline-flex items-center bg-slate-800/90 p-1 rounded-panel border border-slate-700"
             >
               <button
                 id="tab-search-flights"
@@ -533,7 +533,7 @@ export function TravelpayoutsCustomWidget({
                   setSearchTab("flights");
                   setSelectedItem(null);
                 }}
-                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
+                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-card text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
                   searchTab === "flights"
                     ? "bg-[#F6B73C] text-brand-navy shadow-2xs"
                     : "hover:text-white text-slate-300"
@@ -550,7 +550,7 @@ export function TravelpayoutsCustomWidget({
                     setSearchTab("hotels");
                     setSelectedItem(null);
                   }}
-                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
+                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-card text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
                     searchTab === "hotels"
                       ? "bg-[#F6B73C] text-brand-navy shadow-2xs"
                       : "hover:text-white text-slate-300"
@@ -576,7 +576,7 @@ export function TravelpayoutsCustomWidget({
                 : isBn ? "গন্তব্যের নাম কণ্ঠে বলুন" : "Dictate destination city by voice"
             }
             aria-pressed={Boolean(listeningField)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-panel text-xs font-bold border transition-colors cursor-pointer ${
               listeningField
                 ? "bg-rose-500 text-white border-rose-400 animate-pulse"
                 : "bg-slate-800/90 hover:bg-slate-800 text-[#F6B73C] border-slate-700"
@@ -589,10 +589,10 @@ export function TravelpayoutsCustomWidget({
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] text-slate-300 font-medium mr-1 hidden sm:inline">
+          <span className="text-xs text-slate-300 font-medium mr-1 hidden sm:inline">
             {isBn ? "মুদ্রা:" : "Currency:"}
           </span>
-          <div className="inline-flex items-center bg-slate-800/90 p-1 rounded-xl border border-slate-700/80 text-[11px] font-semibold">
+          <div className="inline-flex items-center bg-slate-800/90 p-1 rounded-panel border border-slate-700/80 text-xs font-semibold">
             {(Object.keys(CURRENCY_OPTIONS) as CurrencyCode[]).map((code) => (
               <button
                 key={code}
@@ -601,7 +601,7 @@ export function TravelpayoutsCustomWidget({
                   currencyChosenRef.current = true;
                   setCurrency(code);
                 }}
-                className={`px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
+                className={`px-2.5 py-1 rounded-card transition-colors cursor-pointer ${
                   currency === code
                     ? "bg-[#F6B73C] text-brand-navy font-bold shadow-2xs"
                     : "text-slate-300 hover:text-white"
@@ -617,19 +617,19 @@ export function TravelpayoutsCustomWidget({
       {/* Unified Search Strip Form */}
       <div
         className={`p-4 sm:p-6 bg-white ${
-          showInlineResults ? "border-b border-slate-200" : "rounded-b-2xl"
+          showInlineResults ? "border-b border-slate-200" : "rounded-b-panel"
         }`}
       >
         <form onSubmit={handleSearch}>
           <button type="submit" hidden>{isBn ? "ফ্লাইট খুঁজুন" : "Search Flights"}</button>
           {searchTab === "flights" ? (
-            <div className="grid grid-cols-1 @xl:grid-cols-2 @4xl:grid-cols-12 gap-2.5 items-stretch bg-slate-50/80 p-2 rounded-2xl border border-slate-200/90 shadow-inner">
+            <div className="grid grid-cols-1 @xl:grid-cols-2 @4xl:grid-cols-12 gap-2.5 items-stretch bg-slate-50/80 p-2 rounded-panel border border-slate-200/90 shadow-inner">
               {/* Departure Airport Global Autocomplete */}
               <div className="@4xl:col-span-4 relative">
-                <div className="h-[68px] bg-white border border-slate-200/90 rounded-xl px-3.5 py-2 flex flex-col justify-between transition-all duration-200 focus-within:border-[#F6B73C] focus-within:ring-3 focus-within:ring-[#F6B73C]/20 focus-within:scale-[1.01] focus-within:shadow-md">
+                <div className="h-[68px] bg-white border border-slate-200/90 rounded-panel px-3.5 py-2 flex flex-col justify-between transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 focus-within:border-[#F6B73C] focus-within:ring-3 focus-within:ring-[#F6B73C]/20 focus-within:scale-[1.01] focus-within:shadow-md">
                   <label
                     htmlFor={fromAirportId}
-                    className="text-[11px] font-semibold text-slate-500"
+                    className="text-xs font-semibold text-slate-500"
                   >
                     {isBn ? "যাত্রা শুরু" : "From"}
                   </label>
@@ -646,12 +646,12 @@ export function TravelpayoutsCustomWidget({
                     }}
                     className="w-full bg-transparent text-sm font-extrabold text-slate-900 focus:outline-none truncate"
                   />
-                  <span className="text-[11px] text-slate-500 truncate font-mono">
+                  <span className="text-xs text-slate-500 truncate font-mono">
                     {isBn ? `যাত্রার স্থান (${origCode})` : `Origin (${origCode})`}
                   </span>
                 </div>
                 {activeDropdown === "from" && (
-                  <div className="absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-xl shadow-2xl z-50 max-h-60 overflow-y-auto py-1">
+                  <div className="absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-panel shadow-2xl z-50 max-h-60 overflow-y-auto py-1">
                     {filteredFromAirports.map((a) => (
                       <button
                         key={`from-${a.code}-${a.city}`}
@@ -668,7 +668,7 @@ export function TravelpayoutsCustomWidget({
                             {a.country}
                           </span>
                         </span>
-                        <span className="font-mono font-bold text-brand-navy bg-slate-100 px-1.5 py-0.5 rounded">
+                        <span className="font-mono font-bold text-brand-navy bg-slate-100 px-1.5 py-0.5 rounded-chip">
                           {a.code}
                         </span>
                       </button>
@@ -679,11 +679,11 @@ export function TravelpayoutsCustomWidget({
 
               {/* Destination Airport Global Autocomplete */}
               <div className="@4xl:col-span-4 relative">
-                <div className="h-[68px] bg-white border border-slate-200/90 rounded-xl px-3.5 py-2 flex flex-col justify-between transition-all duration-200 focus-within:border-[#F6B73C] focus-within:ring-3 focus-within:ring-[#F6B73C]/20 focus-within:scale-[1.01] focus-within:shadow-md">
+                <div className="h-[68px] bg-white border border-slate-200/90 rounded-panel px-3.5 py-2 flex flex-col justify-between transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 focus-within:border-[#F6B73C] focus-within:ring-3 focus-within:ring-[#F6B73C]/20 focus-within:scale-[1.01] focus-within:shadow-md">
                   <div className="flex items-center justify-between">
                     <label
                       htmlFor={toAirportId}
-                      className="text-[11px] font-semibold text-slate-500"
+                      className="text-xs font-semibold text-slate-500"
                     >
                       {isBn ? "গন্তব্য" : "To"}
                     </label>
@@ -692,7 +692,7 @@ export function TravelpayoutsCustomWidget({
                       onClick={swapCities}
                       title={isBn ? "যাত্রার স্থান ও গন্তব্য অদলবদল করুন" : "Swap Departure and Destination"}
                       aria-label={isBn ? "যাত্রার স্থান ও গন্তব্য অদলবদল করুন" : "Swap departure and destination cities"}
-                      className="text-[11px] font-bold text-brand-navy hover:text-amber-600 flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-bold text-brand-navy hover:text-amber-600 flex items-center gap-1 cursor-pointer"
                     >
                       <ArrowRightLeft
                         size={12}
@@ -717,12 +717,12 @@ export function TravelpayoutsCustomWidget({
                     }}
                     className="w-full bg-transparent text-sm font-extrabold text-slate-900 focus:outline-none truncate"
                   />
-                  <span className="text-[11px] text-slate-500 truncate font-mono">
+                  <span className="text-xs text-slate-500 truncate font-mono">
                     {isBn ? `গন্তব্য বিমানবন্দর (${destCode})` : `Destination (${destCode})`}
                   </span>
                 </div>
                 {activeDropdown === "to" && (
-                  <div className="absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-xl shadow-2xl z-50 max-h-60 overflow-y-auto py-1">
+                  <div className="absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-panel shadow-2xl z-50 max-h-60 overflow-y-auto py-1">
                     {filteredToAirports.map((a) => (
                       <button
                         key={`to-${a.code}-${a.city}`}
@@ -739,7 +739,7 @@ export function TravelpayoutsCustomWidget({
                             {a.country}
                           </span>
                         </span>
-                        <span className="font-mono font-bold text-brand-navy bg-slate-100 px-1.5 py-0.5 rounded">
+                        <span className="font-mono font-bold text-brand-navy bg-slate-100 px-1.5 py-0.5 rounded-chip">
                           {a.code}
                         </span>
                       </button>
@@ -748,10 +748,10 @@ export function TravelpayoutsCustomWidget({
                 )}
               </div>
 
-              <div className="@4xl:col-span-2 h-[68px] bg-white border border-slate-200/90 rounded-xl px-3.5 py-2 flex flex-col justify-between transition-all duration-200 focus-within:border-[#F6B73C] focus-within:ring-3 focus-within:ring-[#F6B73C]/20 focus-within:scale-[1.01] focus-within:shadow-md">
+              <div className="@4xl:col-span-2 h-[68px] bg-white border border-slate-200/90 rounded-panel px-3.5 py-2 flex flex-col justify-between transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 focus-within:border-[#F6B73C] focus-within:ring-3 focus-within:ring-[#F6B73C]/20 focus-within:scale-[1.01] focus-within:shadow-md">
                 <label
                   htmlFor={flightDateId}
-                  className="text-[11px] font-semibold text-slate-500"
+                  className="text-xs font-semibold text-slate-500"
                 >
                   {isBn ? "যাত্রার তারিখ" : "Departure"}
                 </label>
@@ -764,7 +764,7 @@ export function TravelpayoutsCustomWidget({
                   onChange={(e) => setDate(e.target.value)}
                   className="w-full bg-transparent text-sm font-extrabold text-slate-900 focus:outline-none cursor-pointer"
                 />
-                <span className="text-[11px] text-slate-500 truncate">
+                <span className="text-xs text-slate-500 truncate">
                   {isBn ? "পার্টনার ফ্লাইট সার্চ" : "Partner flight search"}
                 </span>
               </div>
@@ -783,24 +783,24 @@ export function TravelpayoutsCustomWidget({
                     }
                     setActiveDropdown(null);
                   }}
-                  className="w-full h-[68px] bg-[#F6B73C] hover:bg-[#f5ad24] active:scale-[0.98] text-brand-navy rounded-xl text-sm font-black transition-transform flex flex-col items-center justify-center gap-0.5 cursor-pointer shadow-md border border-amber-400/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
+                  className="w-full h-[68px] bg-[#F6B73C] hover:bg-[#f5ad24] active:scale-[0.98] text-brand-navy rounded-panel text-sm font-black transition-transform flex flex-col items-center justify-center gap-0.5 cursor-pointer shadow-md border border-amber-400/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
                 >
                   <div className="flex items-center gap-1.5">
                     <Search size={16} />
                     <span>{isBn ? "ফ্লাইট খুঁজুন" : "Search Flights"}</span>
                     <ExternalLink size={13} />
                   </div>
-                  <span className="text-[10px] font-mono font-bold text-brand-navy/80">
+                  <span className="text-xs font-mono font-bold text-brand-navy/80">
                     {origCode} → {destCode} · {currency}
                   </span>
                 </a>
               </div>
             </div>
           ) : (
-            <div className="bg-slate-50/80 p-5 sm:p-6 rounded-2xl border border-slate-200/90 shadow-inner">
+            <div className="bg-slate-50/80 p-5 sm:p-6 rounded-panel border border-slate-200/90 shadow-inner">
               <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
                 <div className="max-w-2xl space-y-3">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F6B73C]/40 bg-[#F6B73C]/15 px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider text-brand-navy">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F6B73C]/40 bg-[#F6B73C]/15 px-2.5 py-1 text-xs font-mono font-bold text-brand-navy">
                     <Building size={12} aria-hidden="true" />
                     {isBn ? "পার্টনার হোটেল তালিকা" : "Partner hotel collections"}
                   </span>
@@ -812,7 +812,7 @@ export function TravelpayoutsCustomWidget({
                       ? "এই উইজেটে শহর, তারিখ বা অতিথিসংখ্যা নেওয়া হয় না, কারণ এই তথ্য পার্টনারের চেকআউটে পাঠানো যায় না। তালিকাটি খুলে সেখানে তথ্যগুলো দিন, তারপর পেমেন্টের আগে লাইভ মোট দাম, রুমের বিবরণ ও বাতিলের শর্ত তুলনা করুন।"
                       : "This widget does not collect a city, dates or guests, because those details cannot be carried into the partner checkout. Open the collection, add them there, then compare the live total, room details and cancellation terms before you pay."}
                   </p>
-                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-slate-600">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-600">
                     <span>{isBn ? "পার্টনার সাইটে দেওয়ার জন্য তৈরি রাখুন:" : "Have ready to enter on the partner site:"}</span>
                     {(isBn ? ["শহর বা এলাকা", "তারিখ", "অতিথি ও রুম"] : ["City or area", "Dates", "Guests & rooms"]).map((item) => (
                       <span key={item} className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-1">
@@ -821,7 +821,7 @@ export function TravelpayoutsCustomWidget({
                       </span>
                     ))}
                   </div>
-                  <p className="text-[11px] leading-relaxed text-slate-500">
+                  <p className="text-xs leading-relaxed text-slate-500">
                     {isBn
                       ? "যোগ্য বুকিংয়ে URAL কমিশন পেতে পারে—আপনার অতিরিক্ত খরচ ছাড়াই।"
                       : "URAL may earn a commission on qualifying bookings, at no extra cost to you."}
@@ -838,7 +838,7 @@ export function TravelpayoutsCustomWidget({
                       onClick={() => {
                         setActiveDropdown(null);
                       }}
-                      className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl border border-amber-400/90 bg-[#F6B73C] px-5 py-3 text-center text-sm font-black text-brand-navy shadow-[0_10px_22px_-5px_rgba(246,183,60,0.5)] transition-transform hover:bg-[#f5ad24] active:scale-[0.98] lg:w-auto"
+                      className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-panel border border-amber-400/90 bg-[#F6B73C] px-5 py-3 text-center text-sm font-black text-brand-navy shadow-[0_10px_22px_-5px_rgba(246,183,60,0.5)] transition-transform hover:bg-[#f5ad24] active:scale-[0.98] lg:w-auto"
                     >
                       <Search size={16} className="shrink-0 stroke-[2.5]" aria-hidden="true" />
                       <span>
@@ -853,7 +853,7 @@ export function TravelpayoutsCustomWidget({
                       <ExternalLink size={13} className="shrink-0 opacity-80" aria-hidden="true" />
                     </a>
                   )}
-                  <p className="mt-2 text-center text-[11px] font-medium text-slate-500">
+                  <p className="mt-2 text-center text-xs font-medium text-slate-500">
                     {isBn ? "নতুন ট্যাবে খুলবে" : "Opens in a new tab"}
                   </p>
                 </div>
@@ -866,7 +866,7 @@ export function TravelpayoutsCustomWidget({
             <div
               role="status"
               aria-live="polite"
-              className="mt-3 px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-50 border border-[#F6B73C] text-brand-navy flex items-center justify-between gap-2"
+              className="mt-3 px-3.5 py-2 rounded-panel text-xs font-semibold bg-amber-50 border border-[#F6B73C] text-brand-navy flex items-center justify-between gap-2"
             >
               <span className="flex items-center gap-2">
                 <Mic
@@ -878,7 +878,7 @@ export function TravelpayoutsCustomWidget({
               <button
                 type="button"
                 onClick={() => setVoiceStatus(null)}
-                className="text-[11px] font-mono underline opacity-75 hover:opacity-100 cursor-pointer"
+                className="text-xs font-mono underline opacity-75 hover:opacity-100 cursor-pointer"
               >
                 Dismiss
               </button>
@@ -886,7 +886,7 @@ export function TravelpayoutsCustomWidget({
           )}
 
           {/* Keep flight handoff guidance here; the hotel tab is reserved for its search and partner links. */}
-          <div className="mt-4 border-t border-slate-100 pt-3.5 text-[11px] text-slate-500">
+          <div className="mt-4 border-t border-slate-100 pt-3.5 text-xs text-slate-500">
             {searchTab === "flights" && (
               <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1">
                 <p className="w-full text-xs leading-relaxed text-slate-600" role={!searchCode ? "status" : undefined}>
@@ -902,7 +902,7 @@ export function TravelpayoutsCustomWidget({
                     ? "ফ্লাইট লিংক পার্টনার সার্চে নিয়ে যায়; ভাড়া, প্রাপ্যতা ও শর্ত সেবাদাতার সাইটে যাচাই করুন।"
                     : "Flight links hand off to partner search; check fares, availability and terms on the provider’s site."}
                 </span>
-                <span className="text-[10px] leading-4 text-slate-500">
+                <span className="text-xs leading-4 text-slate-500">
                   {flightSearchOnly
                     ? isBn
                       ? "যোগ্য বুকিংয়ে URAL কমিশন পেতে পারে—আপনার অতিরিক্ত খরচ ছাড়াই।"
@@ -917,7 +917,7 @@ export function TravelpayoutsCustomWidget({
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               {!flightSearchOnly && (
                 <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                  <span className="mr-1 text-[10px] font-bold uppercase tracking-wide text-slate-500">
+                  <span className="mr-1 text-xs font-bold text-slate-500">
                     {isBn ? "আরও হোটেল ও ভ্রমণ বিকল্প:" : "More hotel and trip options:"}
                   </span>
                   {isKlookHotelsActive && (
@@ -926,7 +926,7 @@ export function TravelpayoutsCustomWidget({
                       data-affiliate-placement={affiliatePlacement}
                       target="_blank"
                       rel="noopener noreferrer sponsored"
-                      className="inline-flex items-center gap-1 font-semibold text-brand-navy hover:text-amber-700 bg-amber-50/90 hover:bg-amber-100/80 border border-amber-200/80 px-2.5 py-1 rounded-lg transition-colors"
+                      className="inline-flex items-center gap-1 font-semibold text-brand-navy hover:text-amber-700 bg-amber-50/90 hover:bg-amber-100/80 border border-amber-200/80 px-2.5 py-1 rounded-card transition-colors"
                     >
                       <span>{isBn ? "Klook-এ হোটেল তালিকা" : "Browse Klook hotel collection"}</span>
                       <ExternalLink size={11} />
@@ -938,7 +938,7 @@ export function TravelpayoutsCustomWidget({
                       data-affiliate-placement={affiliatePlacement}
                       target="_blank"
                       rel="noopener noreferrer sponsored"
-                      className="inline-flex items-center gap-1 font-semibold text-brand-navy hover:text-emerald-700 bg-slate-100 hover:bg-slate-200/80 px-2.5 py-1 rounded-lg transition-colors"
+                      className="inline-flex items-center gap-1 font-semibold text-brand-navy hover:text-emerald-700 bg-slate-100 hover:bg-slate-200/80 px-2.5 py-1 rounded-card transition-colors"
                     >
                       <span>{isBn ? "KKday হোটেল তালিকা" : "Search KKday hotel collection"}</span>
                       <ExternalLink size={11} />
@@ -948,7 +948,7 @@ export function TravelpayoutsCustomWidget({
                     href={goCityPassUrl}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
-                    className="inline-flex items-center gap-1 font-semibold text-brand-navy hover:text-emerald-700 bg-slate-100 hover:bg-slate-200/80 px-2.5 py-1 rounded-lg transition-colors"
+                    className="inline-flex items-center gap-1 font-semibold text-brand-navy hover:text-emerald-700 bg-slate-100 hover:bg-slate-200/80 px-2.5 py-1 rounded-card transition-colors"
                   >
                     <span>Go City All-Inclusive &amp; Explorer Pass</span>
                     <ExternalLink size={11} />
@@ -957,7 +957,7 @@ export function TravelpayoutsCustomWidget({
                     href={resolvePartnerUrl(AFFILIATE_LINKS.radicalStorage)}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
-                    className="inline-flex items-center gap-1 font-semibold text-brand-navy hover:text-emerald-700 bg-slate-100 hover:bg-slate-200/80 px-2.5 py-1 rounded-lg transition-colors"
+                    className="inline-flex items-center gap-1 font-semibold text-brand-navy hover:text-emerald-700 bg-slate-100 hover:bg-slate-200/80 px-2.5 py-1 rounded-card transition-colors"
                   >
                     <span>Luggage Storage (Radical)</span>
                     <ExternalLink size={11} />
@@ -967,7 +967,7 @@ export function TravelpayoutsCustomWidget({
                       href={uralFlightWlDeepUrl}
                       target="_blank"
                       rel="noopener noreferrer sponsored"
-                      className="inline-flex items-center gap-1 font-semibold text-slate-600 hover:text-brand-navy px-2 py-1 rounded-lg transition-colors"
+                      className="inline-flex items-center gap-1 font-semibold text-slate-600 hover:text-brand-navy px-2 py-1 rounded-card transition-colors"
                     >
                       <span>{isBn ? "URAL-এর পূর্ণাঙ্গ ফ্লাইট সার্চ খুলুন" : "Open URAL full flight search"}</span>
                       <ExternalLink size={11} />
@@ -980,7 +980,7 @@ export function TravelpayoutsCustomWidget({
                   href={aviasalesDeepUrl}
                   target="_blank"
                   rel="noopener noreferrer sponsored"
-                  className="inline-flex items-center gap-1 font-semibold text-brand-navy hover:text-amber-700 bg-amber-50/90 hover:bg-amber-100/80 border border-amber-200/80 px-2.5 py-1 rounded-lg transition-colors"
+                  className="inline-flex items-center gap-1 font-semibold text-brand-navy hover:text-amber-700 bg-amber-50/90 hover:bg-amber-100/80 border border-amber-200/80 px-2.5 py-1 rounded-card transition-colors"
                 >
                   <span>{isBn ? "Aviasales-এ ফ্লাইট তুলনা করুন" : "Compare flights on Aviasales"}</span>
                   <ExternalLink size={11} />
@@ -993,7 +993,7 @@ export function TravelpayoutsCustomWidget({
 
       {/* Results List & Live Partner Dispatch (Only rendered if showInlineResults is explicitly enabled) */}
       {showInlineResults && (
-        <div className="p-4 sm:p-6 bg-white space-y-4 rounded-b-2xl">
+        <div className="p-4 sm:p-6 bg-white space-y-4 rounded-b-panel">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div className="flex items-center gap-2">
               <CheckCircle2 size={15} className="text-[#07C369]" />
@@ -1018,7 +1018,7 @@ export function TravelpayoutsCustomWidget({
                       data-affiliate-placement={affiliatePlacement}
                       target="_blank"
                       rel="noopener noreferrer sponsored"
-                      className="inline-flex items-center gap-1.5 bg-brand-navy hover:bg-slate-800 text-[#F6B73C] px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 bg-brand-navy hover:bg-slate-800 text-[#F6B73C] px-3 py-1.5 rounded-card text-xs font-bold transition-colors cursor-pointer"
                     >
                       <span>
                         {isBn ? "Klook-এ হোটেল তালিকা দেখুন" : "Browse Klook hotel collection"}
@@ -1030,7 +1030,7 @@ export function TravelpayoutsCustomWidget({
                     href={goCityPassUrl}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
-                    className="inline-flex items-center gap-1.5 bg-[#07C369] hover:bg-[#06ad5d] text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 bg-[#07C369] hover:bg-[#06ad5d] text-white px-3 py-1.5 rounded-card text-xs font-bold transition-colors cursor-pointer"
                   >
                     <span>Go City All-Inclusive Pass</span>
                     <ExternalLink size={12} />
@@ -1042,7 +1042,7 @@ export function TravelpayoutsCustomWidget({
                     href={uralFlightWlDeepUrl}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
-                    className="inline-flex items-center gap-1.5 bg-[#07C369] hover:bg-[#06ad5d] text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 bg-[#07C369] hover:bg-[#06ad5d] text-white px-3 py-1.5 rounded-card text-xs font-bold transition-colors cursor-pointer"
                   >
                     <span>{isBn ? 'লাইভ টিকিট সার্চ' : 'Search Live Fares'}</span>
                     <ExternalLink size={12} />
@@ -1051,7 +1051,7 @@ export function TravelpayoutsCustomWidget({
                     href={aviasalesDeepUrl}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
-                    className="inline-flex items-center gap-1.5 bg-brand-navy hover:bg-slate-800 text-[#F6B73C] px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 bg-brand-navy hover:bg-slate-800 text-[#F6B73C] px-3 py-1.5 rounded-card text-xs font-bold transition-colors cursor-pointer"
                   >
                     <span>Aviasales Global ({currency})</span>
                     <ExternalLink size={12} />
@@ -1068,10 +1068,10 @@ export function TravelpayoutsCustomWidget({
                 ? results.map((flight: any) => (
                     <div
                       key={flight.id}
-                      className="border border-slate-200 hover:border-slate-300 p-4 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all hover:bg-slate-50/60"
+                      className="border border-slate-200 hover:border-slate-300 p-4 rounded-panel flex flex-col md:flex-row md:items-center justify-between gap-4 transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:bg-slate-50/60"
                     >
                       <div className="flex items-start gap-3">
-                        <div className="p-2.5 bg-brand-navy text-[#F6B73C] rounded-xl shrink-0 mt-0.5">
+                        <div className="p-2.5 bg-brand-navy text-[#F6B73C] rounded-panel shrink-0 mt-0.5">
                           <Plane size={18} />
                         </div>
                         <div>
@@ -1092,7 +1092,7 @@ export function TravelpayoutsCustomWidget({
                             <strong>{flight.arrives}</strong> ({flight.duration}{" "}
                             · {flight.stops})
                           </p>
-                          <p className="text-[11px] text-slate-500 mt-0.5 flex items-center gap-1">
+                          <p className="text-xs text-slate-500 mt-0.5 flex items-center gap-1">
                             <Luggage size={12} /> {flight.baggage}
                           </p>
                         </div>
@@ -1103,7 +1103,7 @@ export function TravelpayoutsCustomWidget({
                           <div className="text-lg font-black text-brand-navy tabular-nums">
                             {formatPrice(flight.priceBdt)}
                           </div>
-                          <span className="text-[11px] text-slate-500 block">
+                          <span className="text-xs text-slate-500 block">
                             Round-trip incl. taxes
                           </span>
                         </div>
@@ -1113,7 +1113,7 @@ export function TravelpayoutsCustomWidget({
                           onClick={() =>
                             setSelectedItem({ type: "flight", ...flight })
                           }
-                          className="bg-[#07C369] hover:bg-[#06ad5d] text-white px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
+                          className="bg-[#07C369] hover:bg-[#06ad5d] text-white px-4 py-2 rounded-card text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
                         >
                           Select Flight
                           <ExternalLink size={12} />
@@ -1124,10 +1124,10 @@ export function TravelpayoutsCustomWidget({
                 : results.map((hotel: any) => (
                     <div
                       key={hotel.id}
-                      className="border border-slate-200 hover:border-slate-300 p-4 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all hover:bg-slate-50/60"
+                      className="border border-slate-200 hover:border-slate-300 p-4 rounded-panel flex flex-col md:flex-row md:items-center justify-between gap-4 transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:bg-slate-50/60"
                     >
                       <div className="flex items-start gap-3">
-                        <div className="p-2.5 bg-slate-100 text-brand-navy rounded-xl shrink-0 mt-0.5">
+                        <div className="p-2.5 bg-slate-100 text-brand-navy rounded-panel shrink-0 mt-0.5">
                           <Building size={18} />
                         </div>
                         <div>
@@ -1147,7 +1147,7 @@ export function TravelpayoutsCustomWidget({
                             <MapPin size={12} className="text-slate-400" />{" "}
                             {hotel.neighborhood}
                           </p>
-                          <div className="flex flex-wrap items-center gap-2 mt-1.5 text-[11px] text-slate-500">
+                          <div className="flex flex-wrap items-center gap-2 mt-1.5 text-xs text-slate-500">
                             {hotel.features.map(
                               (feature: string, idx: number) => (
                                 <React.Fragment key={idx}>
@@ -1161,7 +1161,7 @@ export function TravelpayoutsCustomWidget({
                       </div>
 
                       <div className="flex items-center justify-between md:flex-col md:items-end gap-2 border-t md:border-t-0 border-slate-100 pt-3 md:pt-0">
-                        <div className="text-left md:text-right text-[11px] text-slate-500">
+                        <div className="text-left md:text-right text-xs text-slate-500">
                           Check the current total and room terms on the provider site.
                         </div>
                         <a
@@ -1170,7 +1170,7 @@ export function TravelpayoutsCustomWidget({
                           data-affiliate-placement={affiliatePlacement}
                           target="_blank"
                           rel="noopener noreferrer sponsored"
-                          className="bg-brand-navy hover:bg-slate-800 text-[#F6B73C] px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
+                          className="bg-brand-navy hover:bg-slate-800 text-[#F6B73C] px-4 py-2 rounded-card text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
                         >
                           Browse Klook hotel collection
                           <ExternalLink size={12} />
@@ -1181,8 +1181,8 @@ export function TravelpayoutsCustomWidget({
             </div>
           ) : (
             /* Global City / Route Live Partner Dispatch Card when user searches any other city on Earth */
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-3">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider bg-brand-navy text-[#F6B73C] px-2.5 py-1 rounded-md">
+            <div className="bg-slate-50 border border-slate-200 rounded-panel p-5 space-y-3">
+              <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold bg-brand-navy text-[#F6B73C] px-2.5 py-1 rounded-control">
                 <span>
                   {searchTab === "hotels"
                     ? "Partner hotel collections"
@@ -1209,7 +1209,7 @@ export function TravelpayoutsCustomWidget({
                       data-affiliate-placement={affiliatePlacement}
                       target="_blank"
                       rel="noopener noreferrer sponsored"
-                      className="bg-brand-navy hover:bg-slate-800 text-[#F6B73C] px-4 py-2.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+                      className="bg-brand-navy hover:bg-slate-800 text-[#F6B73C] px-4 py-2.5 rounded-card text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
                     >
                       <span>{isBn ? "Klook-এ হোটেল তালিকা দেখুন" : "Browse Klook hotel collection"}</span>
                       <ExternalLink size={13} />
@@ -1219,7 +1219,7 @@ export function TravelpayoutsCustomWidget({
                       data-affiliate-placement={affiliatePlacement}
                       target="_blank"
                       rel="noopener noreferrer sponsored"
-                      className="bg-[#07C369] hover:bg-[#06ad5d] text-white px-4 py-2.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+                      className="bg-[#07C369] hover:bg-[#06ad5d] text-white px-4 py-2.5 rounded-card text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
                     >
                       <span>{isBn ? "KKday হোটেল তালিকা" : "Search KKday hotel collection"}</span>
                       <ExternalLink size={13} />
@@ -1231,7 +1231,7 @@ export function TravelpayoutsCustomWidget({
                       href={uralFlightWlDeepUrl}
                       target="_blank"
                       rel="noopener noreferrer sponsored"
-                      className="bg-[#07C369] hover:bg-[#06ad5d] text-white px-4 py-2.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+                      className="bg-[#07C369] hover:bg-[#06ad5d] text-white px-4 py-2.5 rounded-card text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
                     >
                       <span>{isBn ? 'লাইভ ফ্লাইট সার্চ' : 'Search Live Flights'}</span>
                       <ExternalLink size={13} />
@@ -1240,7 +1240,7 @@ export function TravelpayoutsCustomWidget({
                       href={aviasalesDeepUrl}
                       target="_blank"
                       rel="noopener noreferrer sponsored"
-                      className="bg-brand-navy hover:bg-slate-800 text-[#F6B73C] px-4 py-2.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+                      className="bg-brand-navy hover:bg-slate-800 text-[#F6B73C] px-4 py-2.5 rounded-card text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
                     >
                       <span>Compare on Aviasales Global</span>
                       <ExternalLink size={13} />
@@ -1253,7 +1253,7 @@ export function TravelpayoutsCustomWidget({
 
           {/* Selected flight handoff only; hotel searches never show static sample cards. */}
           {selectedItem?.type === "flight" && (
-            <div className="mt-4 p-4 bg-emerald-50 border border-emerald-200 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div className="mt-4 p-4 bg-emerald-50 border border-emerald-200 rounded-panel flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div className="space-y-1">
                 <div className="text-xs font-bold text-emerald-950 flex items-center gap-1.5">
                   <CheckCircle2 size={15} className="text-[#07C369]" />
@@ -1266,7 +1266,7 @@ export function TravelpayoutsCustomWidget({
                   href={uralFlightWlDeepUrl}
                   target="_blank"
                   rel="noopener noreferrer sponsored"
-                  className="bg-[#07C369] hover:bg-[#06ad5d] text-white px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="bg-[#07C369] hover:bg-[#06ad5d] text-white px-4 py-2 rounded-card text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <span>{isBn ? "লাইভ ফ্লাইট সার্চ" : "Search current flights"}</span>
                   <ExternalLink size={13} />
@@ -1275,7 +1275,7 @@ export function TravelpayoutsCustomWidget({
                   href={aviasalesDeepUrl}
                   target="_blank"
                   rel="noopener noreferrer sponsored"
-                  className="bg-brand-navy hover:bg-slate-800 text-[#F6B73C] px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="bg-brand-navy hover:bg-slate-800 text-[#F6B73C] px-4 py-2 rounded-card text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <span>Compare on Aviasales</span>
                   <ExternalLink size={13} />

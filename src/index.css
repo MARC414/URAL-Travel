@@ -47,13 +47,9 @@ html {
 :root {
   --font-primary: 'Inter', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* === BORDER RADIUS === */
-  --radius-sm:   6px;    /* Small tags, badges */
-  --radius-md:   10px;   /* Input fields, small cards */
-  --radius-lg:   16px;   /* Standard cards */
-  --radius-xl:   20px;   /* Large cards, panels */
-  --radius-2xl:  24px;   /* Hero search widget */
-  --radius-full: 9999px; /* Pills, round buttons */
+  /* BORDER RADIUS lives in the @theme scale below (6 / 10 / 12 / 16 / 24 /
+     9999px). The legacy --radius-sm/md/lg/xl/2xl/full values, including the
+     retired 20px step, were removed by the Phase 1 radius codemod. */
 
   /* === SECTION PADDING === */
   --section-py: 5rem;      /* 80px vertical padding for all sections */
@@ -155,6 +151,10 @@ html {
    */
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
 
+  /* Meta line height: text-xs (0.75rem) pairs with 1.5 for 18px lines
+     (DESIGN.md -> Typography). */
+  --text-xs--line-height: 1.5;
+
   --color-brand-navy: #0B1426;
   --color-brand-emerald: #0F4A3F;
   --color-brand-ivory: #F5F1E8;
@@ -197,10 +197,9 @@ html {
   --color-text-white: #FFFFFF;
 
   /* === SHAPE, ELEVATION, MOTION (design system v2) ===
-     Radius scale 6 / 10 / 12 / 16 / 24 / 9999px (DESIGN.md -> Shapes). These
-     are new names, so the legacy :root --radius-sm/md/lg/xl/2xl values stay
-     untouched until the Phase 1 radius codemod; nothing consumes these yet
-     outside the internal design catalogue.
+     The radius scale 6 / 10 / 12 / 16 / 24 / 9999px (DESIGN.md -> Shapes) is
+     the only radius scale; the legacy :root --radius-* values (including the
+     retired 20px step) were replaced by these in the Phase 1 codemod.
      Shadows: flat (no shadow), card, float — the three-shadow limit in
      DESIGN.md -> Elevation. No shadow on chips, tabs or inputs. */
   --radius-chip: 6px;
@@ -256,11 +255,11 @@ html {
 /* Shared surface roles keep card geometry consistent while leaving border
    colors and hover/focus states to the local semantic Tailwind utilities. */
 .ural-card {
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
 }
 
 .ural-panel {
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-panel);
 }
 
 /* Page-level route rhythm: 40px on desktop, 28px on small screens. */

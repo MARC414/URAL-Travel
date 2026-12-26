@@ -54,7 +54,7 @@ export function EditorialCard({
 
   const Icon = href.endsWith("visa-assistance") ? LifeBuoy : href.endsWith("costs") ? Wallet : href.endsWith("flights") ? PlaneTakeoff : ListChecks;
   const mediaClass = variant === "horizontal"
-    ? "relative m-3 mr-0 aspect-[4/3] w-[88px] shrink-0 self-start overflow-hidden rounded-lg bg-slate-50 sm:m-4 sm:mr-0 sm:w-28 lg:m-0 lg:aspect-auto lg:w-2/5 lg:self-stretch lg:rounded-none"
+    ? "relative m-3 mr-0 aspect-[4/3] w-[88px] shrink-0 self-start overflow-hidden rounded-card bg-slate-50 sm:m-4 sm:mr-0 sm:w-28 lg:m-0 lg:aspect-auto lg:w-2/5 lg:self-stretch lg:rounded-none"
     : "relative aspect-[4/3] w-full overflow-hidden bg-slate-50";
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -70,7 +70,7 @@ export function EditorialCard({
     <a
       href={href}
       onClick={handleClick}
-      className={`ural-card group block h-full overflow-hidden rounded-xl border border-border-subtle bg-white no-underline hover:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy ${layout}`}
+      className={`ural-card group block h-full overflow-hidden rounded-panel border border-border-subtle bg-white no-underline hover:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy ${layout}`}
       data-editorial-card=""
       data-variant={variant}
     >

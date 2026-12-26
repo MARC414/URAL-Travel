@@ -1,7 +1,7 @@
 /** Source-linked examples, not a quotation or an exchange-rate feed. */
 export function JapanBudget() {
   return (
-    <section aria-labelledby="japan-budget-title" className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+    <section aria-labelledby="japan-budget-title" className="rounded-panel border border-slate-200 bg-slate-50 p-4">
       <h2 id="japan-budget-title" className="ural-section-title font-serif text-lg font-bold text-slate-900">Japan budget examples in GBP</h2>
       <p className="mt-2 text-sm leading-6 text-slate-600">Illustrations only, using an assumed £1 = ¥200 to make the arithmetic easy; this is not a live exchange rate. Divide the yen price by your actual yen-per-pound rate and add card, exchange and booking fees. Examples checked 7 December 2026; prices and availability change.</p>
       <div className="mt-3 overflow-x-auto"><table className="w-full min-w-[440px] text-left text-sm">
