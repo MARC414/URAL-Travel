@@ -10,9 +10,9 @@ categoryBn: হজ্জ ও ওমরাহ
 journeyStage: prepare
 author: Farhan Momen (Founder & Travel Editor)
 authorBn: ফারহান মোমেন (ফাউন্ডার ও ট্রাভেল এডিটর)
-readTime: 9 min read
-readTimeBn: ৯ মিনিট পঠন
-updatedAt: "2026-11-14"
+readTime: 10 min read
+readTimeBn: ১০ মিনিট পঠন
+updatedAt: "2026-12-26"
 publishDate: "2026-11-17"
 coverImage: ramadan_umrah_uk_20261117
 coverAltEn: "Worshippers stand in rows for night prayer in the floodlit courtyard, a couple in the foreground facing the Kaaba."
@@ -71,6 +71,15 @@ references:
   - name: "TravelHealthPro — Hajj and Umrah health guidance, including the ACWY requirement (checked 14 November 2026)"
     nameBn: "ট্রাভেলহেলথপ্রো — হজ্জ ও ওমরাহ স্বাস্থ্য নির্দেশনা, এসিডব্লিউওয়াই শর্তসহ (১৪ নভেম্বর ২০২৬-এ যাচাই)"
     url: "https://travelhealthpro.org.uk/hajj-and-umrah"
+  - name: "Ahad Travel — 7-day Umrah packages page, the £543 4-star lead-in quote (page dated 7 December 2026; accessed 23 December 2026)"
+    nameBn: "আহাদ ট্র্যাভেল — ৭-দিনের ওমরাহ প্যাকেজ পেজ, £৫৪৩ ৪-স্টার লিড-ইন কোটেশন (পেজের তারিখ ৭ ডিসেম্বর ২০২৬; ২৩ ডিসেম্বর ২০২৬-এ দেখা)"
+    url: "https://www.ahadtravel.co.uk/umrah-packages/7-days/"
+  - name: "Islamic Travel Agency — 7-nights 5-star December Umrah package page, the £929 lead-in quote, indirect flights unless a direct flight is requested (accessed 23 December 2026)"
+    nameBn: "ইসলামিক ট্র্যাভেল এজেন্সি — ৭-রাত ৫-স্টার ডিসেম্বরের ওমরাহ প্যাকেজ পেজ, £৯২৯ লিড-ইন কোটেশন, ডাইরেক্ট চাইলেই ইন্ডিরেক্ট ফ্লাইট (২৩ ডিসেম্বর ২০২৬-এ দেখা)"
+    url: "https://www.islamictravelagency.co.uk/umrah/7-nights-5-star-december-umrah-package.html"
+  - name: "Rawdha Tours — December 3-star 7-nights Umrah package page, the £860 lead-in quote, Millennium Taiba and Jabal Omar Marriott (last checked November 2026; accessed 23 December 2026)"
+    nameBn: "রাউদাহ ট্যুরস — ডিসেম্বরের ৩-স্টার ৭-রাতের ওমরাহ প্যাকেজ পেজ, £৮৬০ লিড-ইন কোটেশন, মিলিনিয়াম তাইবা ও জাবাল ওমান মারিয়ট (সর্বশেষ নভেম্বর ২০২৬-এ দেখা; ২৩ ডিসেম্বর ২০২৬-এ দেখা)"
+    url: "https://rawdhahtoursltd.co.uk/umrah-packages/december/3-star-7-nights/"
 internalLinksEn:
   - text: "The UK pillar: visa routes, Nusuk and ATOL"
     path: /blog/umrah-hajj-guide-united-kingdom-2026
@@ -82,6 +91,12 @@ internalLinksEn:
     path: /blog/makkah-hotel-walking-time-vs-map-distance
   - text: "Which UK airports actually fly non-stop to Jeddah"
     path: /blog/uk-to-saudi-flights-umrah-direct-or-connecting
+  - text: "Vet a package: ATOL and operator checks"
+    path: /blog/uk-umrah-packages-atol-operator-checks
+  - text: "Umrah rules for women: visa, Rawdah and religious guidance"
+    path: /blog/umrah-rules-for-women-bangladesh-mahram-visa-ladies-gates
+  - text: "Ihram and miqat: when to enter on the way to Makkah"
+    path: /blog/wearing-ihram-dhaka-airport-vs-transit-flight-miqat-rules
   - text: "Search live hotel rates in Makkah and Madinah"
     path: /hotels
 internalLinksBn:
@@ -95,6 +110,12 @@ internalLinksBn:
     path: /blog/makkah-hotel-walking-time-vs-map-distance
   - text: "কোন যুক্তরাজ্যের বিমানবন্দর থেকে জেদ্দার নন-স্টপ ফ্লাইট আছে"
     path: /blog/uk-to-saudi-flights-umrah-direct-or-connecting
+  - text: "প্যাকেজ যাচাই: এটিওএল ও অপারেটর-চেক"
+    path: /blog/uk-umrah-packages-atol-operator-checks
+  - text: "নারীদের জন্য ওমরাহর নিয়ম: ভিসা, রওদা ও ধর্মীয় নির্দেশনা"
+    path: /blog/umrah-rules-for-women-bangladesh-mahram-visa-ladies-gates
+  - text: "ইহরাম ও মিকাত: মক্কার পথে কখন পরবেন"
+    path: /blog/wearing-ihram-dhaka-airport-vs-transit-flight-miqat-rules
   - text: "মক্কা ও মদিনার লাইভ হোটেল ভাড়া দেখুন"
     path: /hotels
 affiliateCtaProvider: klookHotels
@@ -181,6 +202,18 @@ Every figure below is KAYAK's route page on **14 November 2026**: economy, one a
 | Manchester–Jeddah | £326 (three stops) | £515 | £631–£936 |
 
 Saudia's Heathrow–Jeddah service runs daily at an average **6h05m**, and the Manchester non-stop averages **6h27m**. Two things follow. First, the cheapest fare on the page was for the week Ramadan opens, which tells you demand has not yet peaked in the airline's own inventory — the last ten nights usually price later and higher. Second, a fare that arrives at 00:55 in Jeddah is not a bargain if your permit slot is at 09:00 and your hotel check-in is at 15:00; the first night is part of the price.
+
+### Off-peak packages: the baseline
+
+Most UK pilgrims buy those seven nights as a package rather than piecing the flights and hotels together, and the off-Ramadan package is the line the rest of the month is measured against. Three UK operators' own 7-night pages, as accessed on **23 December 2026**:
+
+| Operator (7 nights) | Departure & hotel | Dates | From (per person) | Inclusions |
+| --- | --- | --- | --- | --- |
+| Ahad Travel | Departs Manchester; 4-star, 4 nights Makkah + 3 nights Madinah | 23 December 2026 | £543 | Return flights, both hotels, Saudi Umrah visa |
+| Rawdha Tours | London, Manchester or Birmingham; 3-star, Millennium Taiba & Jabal Omar Marriott | December 2026 | £860 | Flights, visa, transfers and ziyarat; breakfast at the listed hotels |
+| Islamic Travel Agency | UK departure; 5-star, 3 nights Madinah + 4 nights Makkah | 19 December 2026 | £929 | Return UK flights (indirect unless a direct flight is requested) |
+
+Three things keep these honest. They are **lead-in quotes based on four people sharing a room**, not live booking prices, and each operator states that prices and availability can change. The "from" figure is per person on that four-share basis, so two people splitting one room pay more per head. And the Islamic Travel Agency package flies indirect unless you request a direct flight. That is the off-peak baseline: the same trip in Ramadan — and the last ten nights above all — prices above these numbers, which is the argument for fixing your window before you compare prices. Vet the operator before you pay: [the ATOL and operator-checks guide](/blog/uk-umrah-packages-atol-operator-checks) sets out how to confirm a package is actually protected.
 
 ## 7. Where to sleep when you are fasting
 
@@ -313,6 +346,18 @@ Your dates and your flight, in that order, then the visa route, the ACWY vaccina
 | ম্যানচেস্টার–জেদ্দা | £৩২৬ (তিন স্টপ) | £৫১৫ | £৬৩১–£৯৩৬ |
 
 সৌদিয়ার হিথরো-জেদ্দা সার্ভিস প্রতিদিন, গড়ে **৬ ঘণ্টা ০৫ মিনিট**; ম্যানচেস্টারের নন-স্টপ গড়ে **৬ ঘণ্টা ২৭ মিনিট**। দুটি কথা দাঁড়ায়। প্রথমত, পেজের সবচেয়ে কম ভাড়াটি রমজান শুরুর সপ্তাহের — অর্থাৎ এয়ারলাইনের নিজের ইনভেন্টরিতে চাহিদা তখনো শীর্ষে ওঠেনি; শেষ দশ রাত সাধারণত পরে ও বেশি দামে ওঠে। দ্বিতীয়ত, জেদ্দায় ০০:৫৫-এ নামা ভাড়া তখন সস্তা নয়, যখন পারমিটের স্লট সকাল ০৯:০০-এ আর হোটেল চেক-ইন বিকেল ১৫:০০-এ — প্রথম রাতটাও দামের অংশ।
+
+### অফ-পিক প্যাকেজ: বেসলাইন
+
+যুক্তরাজ্যের বেশিরভাগ তীর্থযাত্রী এই সাত রাতে প্যাকেজই নেন, ফ্লাইট-হোটেল আলাদা করে না। আর রমজান-বাইরের প্যাকেজের দামই হলো বেসলাইন, এর বিপরীতেই মাসের বাকি সময়ের দাম হিসাব হয়। তিনটি যুক্তরাজ্যের অপারেটরের নিজের ৭-রাতের পেজ, **২৩ ডিসেম্বর ২০২৬**-এ দেখা:
+
+| অপারেটর (৭ রাত) | বিমানবন্দর ও হোটেল | তারিখ | প্রতি ব্যক্তি থেকে | যা যা থাকে |
+| --- | --- | --- | --- | --- |
+| আহাদ ট্র্যাভেল | ম্যানচেস্টার থেকে; ৪-স্টার, ৪ রাত মক্কা + ৩ রাত মদিনা | ২৩ ডিসেম্বর ২০২৬ | £৫৪৩ | রিটার্ন ফ্লাইট, দুটি হোটেল, সৌদি ওমরাহ ভিসা |
+| রাউদাহ ট্যুরস | লন্ডন, ম্যানচেস্টার বা বার্মিংহ্যাম; ৩-স্টার, মিলিনিয়াম তাইবা ও জাবাল ওমান মারিয়ট | ডিসেম্বর ২০২৬ | £৮৬০ | ফ্লাইট, ভিসা, ট্রান্সফার ও জিয়ারা; উল্লিখিত হোটেলে নাস্তা |
+| ইসলামিক ট্র্যাভেল এজেন্সি | যুক্তরাজ্য থেকে; ৫-স্টার, ৩ রাত মদিনা + ৪ রাত মক্কা | ১৯ ডিসেম্বর ২০২৬ | £৯২৯ | রিটার্ন যুক্তরাজ্য ফ্লাইট (ডাইরেক্ট চাইলেই পরে নিতে হবে, নাহলে ইন্ডিরেক্ট) |
+
+এগুলোকে সঠিক ধরে রাখতে তিনটি কথা। এগুলো **চারজনের এক রুম শেয়ার করে হিসাব করা লিড-ইন কোটেশন**, লাইভ বুকিংয়ের দাম নয়, আর প্রতিটি অপারেটরই বলে দাম ও উপলব্ধতা বদলে যেতে পারে। "ফ্রম" মানে সেই চার-শেয়ার ভিত্তিতে প্রতি ব্যক্তির দাম — দু'জনে এক রুম ভাগ করলে মাথার হিসাবে বেশি লাগে। আর ইসলামিক ট্র্যাভেল এজেন্সির প্যাকেজে ডাইরেক্ট চাইলে বলতে হবে, নাহলে ইন্ডিরেক্ট ফ্লাইট। এটাই অফ-পিকের বেসলাইন: একই সফর রমজানে — বিশেষ করে উপরের শেষ দশ রাতে — এই সংখ্যাগুলোর ওপরে দাম হয়, তাই দাম মিলানোর আগে জানালা ঠিক করাই যুক্তি। টাকা দেওয়ার আগে অপারেটর যাচাই করুন: [এটিওএল ও অপারেটর-চেক গাইডে](/blog/uk-umrah-packages-atol-operator-checks) দেখানো আছে প্যাকেজ আসলে কীভাবে সুরক্ষিত তা কীভাবে নিশ্চিত হবে।
 
 ## ৭. রোজা রেখে কোথায় থাকবেন
 
