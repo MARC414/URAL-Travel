@@ -1,6 +1,6 @@
 # Design system v2 — Phase 2/3 surfaces record (26 December 2026)
 
-Status: **merged to `main` (PR #224) — concrete PR 3 surfaces only; no copy, content, price, partner or consent-text change and nothing is deployed.**
+Status: **merged to `main` (PR #224, `070c798`) — concrete PR 3 surfaces only; no copy, content, price, partner or consent-text change and nothing is deployed.**
 This is the record of what landed and what it does not authorise. Deployment still needs the owner's separate explicit approval (`AGENTS.md`). Owner instruction for this work: "proceed to Phase 2/3 and it is totally up to you to check and other follow up" (26 December 2026).
 
 ## 1. Merge facts
@@ -8,12 +8,12 @@ This is the record of what landed and what it does not authorise. Deployment sti
 | Item | Value |
 |---|---|
 | Pull request | #224, head `design/phase-2-3-surfaces` → base `main` |
-| Merged at | TBD |
-| Merge commit | TBD |
-| Branch commit | TBD |
+| Merged at | 2026-12-26T16:31:31Z (26 Dec 2026) |
+| Merge commit | `070c798` (`070c7987ee4bfa2fdd0ee19bfe99f54cd49ebaf3`) |
+| Branch commits | `cac0d5f` — "Apply the Phase 2/3 design surfaces: FilterTabs, CheckedStamp, header, consent and WhatsApp"; `9557c99` — "Record PR #224 in the Phase 2/3 docs" |
 | Base | `3ccc964` (`main`, after PR #221/#222 and the Phase 1 record) |
-| Files changed | TBD |
-| CI | TBD |
+| Files changed | 19 (+1056 / −232) |
+| CI | `Type-check, build and verify prerender output` pass (1m55s); `Cloudflare Pages` pass (preview, not a production deploy) |
 
 The branch was developed in a separate git worktree off `main` so the owner's dirty `docs/growth/*` files and `lint.out` in the main worktree were never touched; nothing under `docs/growth/` was staged, altered or reverted.
 
@@ -71,8 +71,8 @@ No route was added, removed or renamed; the build still produces 364 routes (187
 | `npm run test:signup-cta` | exit 0 — 7/7 checks passed |
 | `npm run test:route-preservation` | exit 0 — 8/8 checks passed |
 | `npm run preflight:fast` | exit 0 — all 60 CI steps passed in 1004.4s |
-| GitHub CI — `Type-check, build and verify prerender output` | TBD |
-| GitHub CI — `Cloudflare Pages` | TBD |
+| GitHub CI — `Type-check, build and verify prerender output` | pass (1m55s) |
+| GitHub CI — `Cloudflare Pages` | pass (preview; not a production deploy) |
 
 No manual 390/768/1280 visual diff was captured as part of this merge; the owner's eye remains the visual gate. The red/gold direction and Checked Stamp had not received a separate written visual sign-off before this branch; the owner's 26 December instruction was to proceed.
 
