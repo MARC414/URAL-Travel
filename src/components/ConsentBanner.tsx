@@ -182,23 +182,40 @@ export function ConsentBanner({
       role="region"
       aria-labelledby="ural-consent-heading"
       data-consent-banner
-      className="fixed bottom-0 inset-x-0 z-[70] max-h-[85dvh] overflow-y-auto overscroll-contain p-3 sm:p-4 md:p-6 bg-slate-950/95 backdrop-blur-xl border-t border-[#F6B73C]/30 shadow-[0_-10px_35px_rgba(0,0,0,0.6)] text-slate-200 animate-fade-in font-sans"
+      className="fixed bottom-0 inset-x-0 z-[70] max-h-[34dvh] md:max-h-[85dvh] overflow-y-auto overscroll-contain p-3 sm:p-4 md:p-6 bg-slate-950/95 backdrop-blur-xl border-t border-[#F6B73C]/30 shadow-[0_-10px_35px_rgba(0,0,0,0.6)] text-slate-200 animate-fade-in font-sans"
     >
-      <div className="max-w-7xl mx-auto space-y-4">
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-          <div className="flex items-start gap-3.5 max-w-3xl">
-            <div className="p-2.5 bg-[#F6B73C]/10 border border-[#F6B73C]/30 text-[#F6B73C] rounded-panel shrink-0 mt-0.5">
+      <div className="max-w-7xl mx-auto space-y-2.5 md:space-y-4">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 md:gap-4">
+          <div className="flex items-start gap-3 md:gap-3.5 max-w-3xl">
+            <div className="hidden sm:block p-2.5 bg-[#F6B73C]/10 border border-[#F6B73C]/30 text-[#F6B73C] rounded-panel shrink-0 mt-0.5">
               <ShieldCheck className="w-5 h-5" aria-hidden="true" />
             </div>
-            <div className="space-y-1 text-xs leading-relaxed">
-              <h2
-                id="ural-consent-heading"
-                ref={headingRef}
-                tabIndex={-1}
-                className="font-bold text-white text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] rounded-chip"
-              >
-                {isBn ? "কুকি ও গোপনীয়তা পছন্দ" : "Cookie & Privacy Preferences"}
-              </h2>
+            <div className="min-w-0 flex-1 space-y-1 text-xs leading-relaxed">
+              <div className="flex items-center justify-between gap-3">
+                <h2
+                  id="ural-consent-heading"
+                  ref={headingRef}
+                  tabIndex={-1}
+                  className="font-bold text-white text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B73C] rounded-chip"
+                >
+                  {isBn ? "কুকি ও গোপনীয়তা পছন্দ" : "Cookie & Privacy Preferences"}
+                </h2>
+                <button
+                  type="button"
+                  onClick={handleToggleCustomize}
+                  aria-expanded={showCustomize}
+                  aria-controls="ural-consent-categories"
+                  className={`min-h-11 shrink-0 inline-flex items-center gap-1 rounded-control px-2 text-xs font-semibold text-slate-200 hover:text-white underline underline-offset-2 transition-colors cursor-pointer ${BTN_FOCUS}`}
+                >
+                  <Settings2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{isBn ? "কাস্টমাইজ" : "Customize"}</span>
+                  {showCustomize ? (
+                    <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+                  ) : (
+                    <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+                  )}
+                </button>
+              </div>
               <p className="text-slate-300">
                 {isBn ? (
                   <>
@@ -229,24 +246,8 @@ export function ConsentBanner({
             </div>
           </div>
 
-          {/* Equal single-click Reject All and Accept All, plus Customize */}
-          <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full lg:w-auto shrink-0">
-            <button
-              type="button"
-              onClick={handleToggleCustomize}
-              aria-expanded={showCustomize}
-              aria-controls="ural-consent-categories"
-              className={`col-span-2 sm:col-span-1 min-h-11 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs font-semibold rounded-panel bg-slate-900 border border-slate-500 hover:border-slate-300 text-slate-100 hover:text-white transition-colors cursor-pointer ${BTN_FOCUS}`}
-            >
-              <Settings2 className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{isBn ? "কাস্টমাইজ" : "Customize"}</span>
-              {showCustomize ? (
-                <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
-              ) : (
-                <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
-              )}
-            </button>
-
+          {/* Equal single-click Reject All and Accept All; Customize sits in the heading row */}
+          <div className="grid grid-cols-2 gap-2 w-full lg:w-auto shrink-0 lg:min-w-[260px]">
             <button
               type="button"
               onClick={handleRejectAll}

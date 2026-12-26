@@ -1,6 +1,7 @@
 import React from "react";
 import type { TripCostData } from "../types";
 import { QuickAnswer } from "./QuickAnswer";
+import { CheckedStamp } from "./ui";
 import { TripCostEstimator } from "./TripCostEstimator";
 import { DestinationRate } from "./RatesNotice";
 import { ESTIMATOR_COUNTRIES } from "../utils/tripCostEstimator";
@@ -59,6 +60,14 @@ export function CostPlanningGuide({ cost, isBn }: { cost: TripCostData; isBn: bo
     <header className="space-y-4">
       <h1 className="ural-page-title text-2xl text-slate-900 sm:text-4xl">{title}</h1>
       <QuickAnswer id="cost-aeo-text-box" label={isBn ? "সংক্ষিপ্ত উত্তর" : "Quick answer"}>{cost.quickAnswer}</QuickAnswer>
+      {cost.updatedAt && cost.references.length > 0 ? (
+        <CheckedStamp
+          updatedAt={cost.updatedAt}
+          sourceCount={cost.references.length}
+          sourceHref="#cost-sources"
+          locale={isBn ? "bn" : "en"}
+        />
+      ) : null}
     </header>
     <nav aria-label={isBn ? "এই গাইডে" : "In this guide"} className="flex flex-wrap gap-x-5 gap-y-3 text-sm">
       <a className={linkClass} href="#cost-breakdown">{isBn ? "খরচের খাত" : "Cost categories"}</a>

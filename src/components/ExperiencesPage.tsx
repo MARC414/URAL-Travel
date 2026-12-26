@@ -24,6 +24,7 @@ import { KKdayPromoBanner } from "./KKdayPromoBanner";
 import { TiqetsEmbedWidget } from "./TiqetsEmbedWidget";
 import { TravelIntelligence } from "./AeoInspector";
 import { Language } from "../translations";
+import { FilterTabs } from "./ui";
 
 interface ExperiencesPageProps {
   lang: Language;
@@ -543,6 +544,35 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
   const bundleTotalBdt = bundlePerPersonBdt * ticketCount;
   const bundleTotalUsd = Math.round(bundleTotalBdt / 120);
 
+  const regionTabs = [
+    {
+      id: "all" as const,
+      path: "/experiences",
+      label: isBn ? "সব গ্লোবাল হাব (7 শহর)" : "All Global Hubs (7 Cities)",
+    },
+    {
+      id: "west" as const,
+      path: "/experiences/europe",
+      label: isBn
+        ? "Europe, UK ও USA — Tiqets (4)"
+        : "Europe, UK & USA — Tiqets (4)",
+    },
+    {
+      id: "asia" as const,
+      path: "/experiences/asia",
+      label: isBn
+        ? "Asia ও Middle East — Klook + KKday (3)"
+        : "Asia & Middle East — Klook + KKday (3)",
+    },
+  ];
+  const cityTabs = [
+    { id: "all", label: isBn ? "সব শহর" : "All Cities" },
+    ...CITY_HUBS.filter((c) => regionFilter === "all" || c.region === regionFilter).map((hub) => ({
+      id: hub.id,
+      label: hub.city.split(",")[0],
+    })),
+  ];
+
   return (
     <div className="space-y-14 animate-fade-in">
       {/* 1. HERO SECTION — GLOBAL ATTRACTIONS & SKIP-THE-LINE HUB */}
@@ -802,87 +832,44 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
       <div className="space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-4">
           {/* Region Filter Tabs */}
-          <div className="flex items-center gap-1.5 p-1.5 bg-slate-200/75 rounded-panel overflow-x-auto">
-            {[
-              {
-                id: "all" as const,
-                path: "/experiences",
-                label: isBn ? "সব গ্লোবাল হাব (7 শহর)" : "All Global Hubs (7 Cities)",
-              },
-              {
-                id: "west" as const,
-                path: "/experiences/europe",
-                label: isBn
-                  ? "Europe, UK ও USA — Tiqets (4)"
-                  : "Europe, UK & USA — Tiqets (4)",
-              },
-              {
-                id: "asia" as const,
-                path: "/experiences/asia",
-                label: isBn
-                  ? "Asia ও Middle East — Klook + KKday (3)"
-                  : "Asia & Middle East — Klook + KKday (3)",
-              },
-            ].map((tab) => {
-              const localizedHref = isBn ? `/bn${tab.path}` : tab.path;
-              const isActive = regionFilter === tab.id;
-              return (
-                <a
-                  key={tab.id}
-                  href={localizedHref}
-                  aria-current={isActive ? "page" : undefined}
-                  onClick={(e) => {
-                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                    e.preventDefault();
-                    setRegionFilter(tab.id);
-                    setSelectedCityId("all");
-                    onNavigate(tab.path);
-                  }}
-                  className={`px-4 py-2 rounded-card text-xs font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] whitespace-nowrap cursor-pointer ${
-                    isActive
-                      ? "bg-brand-navy text-white shadow-xs"
-                      : "text-slate-700 hover:text-slate-900"
-                  }`}
-                >
-                  {tab.label}
-                </a>
-              );
-            })}
-          </div>
+          <FilterTabs
+            tabs={regionTabs.map(({ id, label }) => ({ id, label }))}
+            activeId={regionFilter}
+            onChange={(id) => {
+              const tab = regionTabs.find((item) => item.id === id);
+              if (!tab) return;
+              setRegionFilter(tab.id);
+              setSelectedCityId("all");
+              onNavigate(tab.path);
+            }}
+            label={isBn ? "অঞ্চল অনুযায়ী অভিজ্ঞতা ফিল্টার করুন" : "Filter experiences by region"}
+            panelId="experiences-results-panel"
+            idPrefix="experiences-region"
+            moreLabel={isBn ? "আরও অঞ্চল" : "More regions"}
+            className="min-w-0 max-w-full"
+          />
 
           {/* City Quick Selector */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
-            <button
-              type="button"
-              onClick={() => setSelectedCityId("all")}
-              className={`px-3 py-1.5 rounded-card text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
-                selectedCityId === "all"
-                  ? "bg-slate-900 text-white"
-                  : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
-              }`}
-            >
-              {isBn ? "সব শহর" : "All Cities"}
-            </button>
-            {CITY_HUBS.filter((c) => regionFilter === "all" || c.region === regionFilter).map(
-              (hub) => (
-                <button
-                  key={hub.id}
-                  type="button"
-                  onClick={() => setSelectedCityId(hub.id)}
-                  className={`px-3 py-1.5 rounded-card text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
-                    selectedCityId === hub.id
-                      ? "bg-slate-900 text-white"
-                      : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
-                  }`}
-                >
-                  {hub.city.split(",")[0]}
-                </button>
-              )
-            )}
-          </div>
+          <FilterTabs
+            tabs={cityTabs}
+            activeId={selectedCityId}
+            onChange={setSelectedCityId}
+            label={isBn ? "শহর অনুযায়ী অভিজ্ঞতা ফিল্টার করুন" : "Filter experiences by city"}
+            panelId="experiences-results-panel"
+            idPrefix="experiences-city"
+            moreLabel={isBn ? "আরও শহর" : "More cities"}
+            className="min-w-0 max-w-full"
+          />
         </div>
       </div>
 
+      <div
+        id="experiences-results-panel"
+        role="tabpanel"
+        tabIndex={0}
+        aria-label={isBn ? "অভিজ্ঞতার ফলাফল" : "Experience results"}
+        className="space-y-14 rounded-action focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2"
+      >
       {/* 2A. CROSS-LINK: EXPLORE MORE ON ATTRACTIONS HUB */}
       <div className="bg-emerald-50 border border-emerald-200 rounded-panel p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="space-y-1.5">
@@ -1121,6 +1108,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
             </section>
           );
         })}
+      </div>
       </div>
 
       {/* 4. DUAL-CURRENCY CARD VS. PLATFORM CHECKOUT PAYMENT GUIDANCE BANNER */}

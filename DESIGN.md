@@ -648,14 +648,22 @@ establish new hotel facts.
   capped to the remaining viewport and scroll internally, including native
   no-JS disclosures; lower links must stay reachable in short desktop windows
   such as 1280×600.
-- Gold marks active tasks and Email Updates/ইমেইল আপডেট, which focuses the
-  existing subscription card rather than implying an account. Consent and full
+- Gold marks active primary tasks. Email Updates/ইমেইল আপডেট is a utility-row
+  text link (and the same text link in the mobile drawer), not a gold fill; it focuses
+  the existing subscription card rather than implying an account. Consent and full
   search take priority over navigation. Explicit first-party overlays carry
   `data-ural-overlay`; unmarked third-party spillover remains suppressed.
-- The 112px two-row header uses a shared 120px jump offset on touched anchor
-  utilities. `StaticSiteNavigation.tsx` supplies native `<details>` and real
-  links without JavaScript, then React replaces the shell. Its directory link
-  is not a simulated search; interactive search/signup require JavaScript.
+- **Phase 2/3 layout (26 December 2026, PR #TBD):** desktop is a 40px utility row plus a
+  64px primary row (104px); below 1280px the header is a single 64px row and the utility
+  row is hidden. Past 120px of scroll `.is-shrunk` hides the desktop utility row. Touched
+  anchor utilities clear the shared `--ural-header-offset` (6.5rem desktop, 4rem mobile).
+  The mobile consent sheet caps at 34dvh (85dvh from `md`) with Customize in the heading
+  row, one-click Reject All / Accept All and unchanged copy; the WhatsApp launcher is a
+  44px icon button at `bottom-4 right-4` that renders nothing while consent is open, with
+  back-to-top raised to `bottom-[4.5rem] right-4`. `StaticSiteNavigation.tsx` supplies
+  native `<details>` and real links without JavaScript, then React replaces the shell.
+  Its directory link is not a simulated search; interactive search/signup require
+  JavaScript.
 - Fragment-bearing routing restores the real section after lazy/localized
   rendering and font readiness instead of scrolling to page top. Locale switching
   and Back preserve the query/fragment and section clearance; stale pending work
@@ -690,7 +698,7 @@ Generated utilities the primitives use: `rounded-chip|control|action|card|panel|
 | `Badge` | `Badge.tsx` | Chips / Badges | `rounded-full`, 12px/600, `gold` / `neutral` / `navy`, optional uppercase at `0.12em`. |
 | `Card`, `CardMeta`, `CardTitle`, `CardExcerpt` | `Card.tsx` | Cards / Containers | 16px card or 24px panel; flat at rest; 2px lift + float shadow only when `interactive`; 2-line clamps. |
 | `FilterTabs` | `FilterTabs.tsx` | FilterTabs | tablist / tab, roving tab index, Arrow / Home / End keys, 36px (40px main-nav) tabs at 13px/600, 32px edge fade + "More topics" chevron on hover-capable pointers, scroll-snap on touch. |
-| `CheckedStamp` (+ `hasCheckedStampData`) | `CheckedStamp.tsx` | The Checked Stamp | 28px square and 14px cross beside 12px/600 `Checked <date> · N sources`. Red only on the square border and cross (navy tone: gold border, red cross, ivory text). No date renders nothing; a zero count omits the number; button with `aria-expanded` or anchor to sources. |
+| `CheckedStamp` (+ `hasCheckedStampData`) | `CheckedStamp.tsx` | The Checked Stamp | 28px square and 14px cross beside 12px/600 `Checked <date> · N sources`. Red only on the square border and cross (navy tone: gold border, red cross, ivory text). No date renders nothing; a zero count omits the number; button with `aria-expanded` or anchor to sources. Adopted after QuickAnswer in `BlogArticleHeader` and `CostPlanningGuide` when real `updatedAt` + reference count exist. |
 | `DeadlineStrip` | `DeadlineStrip.tsx` | Deadline strip | `bg-bg-subtle` surface, 2px `brand-red` top rule, `brand-red` calendar mark, navy 14px/600 text. |
 | `CrossRule` | `CrossRule.tsx` | Cross Rule and Next step | 1px `border-subtle` hairline broken by a 14px `brand-red` cross; light / navy. |
 | `Accordion` | `Accordion.tsx` | FAQ / Callouts | Native `<details>/<summary>`, 48px summary, rotating plus mark; reserved for the deferred blog FAQ pass. |

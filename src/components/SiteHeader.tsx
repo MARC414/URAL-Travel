@@ -30,6 +30,7 @@ export function SiteHeader({ lang, currentPath, model, getHref, onNavigate, onLa
   const [openMenu, setOpenMenu] = useState<NavigationMenuId | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerGroup, setDrawerGroup] = useState<NavigationMenuId | null>(null);
+  const [shrunk, setShrunk] = useState(false);
   const headerRef = useRef<HTMLDivElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const burgerRef = useRef<HTMLButtonElement>(null);
@@ -53,6 +54,12 @@ export function SiteHeader({ lang, currentPath, model, getHref, onNavigate, onLa
 
   useEffect(() => { closeNavigation(); setDrawerGroup(activeNavigationMenu(currentPath)); }, [routeKey]);
   useEffect(() => { if (overlaysOpen) closeNavigation(); }, [overlaysOpen]);
+  useEffect(() => {
+    const updateShrink = () => setShrunk(window.scrollY > 120);
+    updateShrink();
+    window.addEventListener("scroll", updateShrink, { passive: true });
+    return () => window.removeEventListener("scroll", updateShrink);
+  }, []);
   useEffect(() => {
     const outside = (event: PointerEvent) => { if (!headerRef.current?.contains(event.target as Node)) setOpenMenu(null); };
     const focusOutside = (event: FocusEvent) => { if (!headerRef.current?.contains(event.target as Node)) setOpenMenu(null); };
@@ -107,13 +114,13 @@ export function SiteHeader({ lang, currentPath, model, getHref, onNavigate, onLa
   const language = <LanguageSwitcher lang={lang} onToggle={onLanguageChange} enHref={localeHrefs.en} bnHref={localeHrefs.bn} />;
 
   return (
-    <div id="sticky-site-header" ref={headerRef} className="ural-site-header sticky top-0 z-50" onKeyDown={event => {
+    <div id="sticky-site-header" ref={headerRef} className={`ural-site-header sticky top-0 z-50${shrunk ? " is-shrunk" : ""}`} onKeyDown={event => {
       if (event.key === "Escape" && openMenu) { event.preventDefault(); const trigger = triggers.current[openMenu]; setOpenMenu(null); trigger?.focus(); }
     }}>
       <div className="ural-utility-row"><div className="ural-header-container ural-utility-inner">
         <nav className="ural-utility-links" aria-label={isBn ? "URAL সম্পর্কে" : "About URAL"}>{model.utility.map((item, index) => <React.Fragment key={item.id}><span className={index > 1 ? "ural-desktop-trust" : undefined}>{anchor(item, "ural-utility-link")}</span></React.Fragment>)}</nav>
         <div className="ural-utility-search">{utilitySearch}</div>
-        <div className="ural-utility-controls"><div className="ural-header-help ural-desktop-trust"><TopBarWhatsApp lang={lang} /></div>{language}</div>
+        <div className="ural-utility-controls"><div className="ural-header-help ural-desktop-trust"><TopBarWhatsApp lang={lang} /></div><button type="button" id="btn-signup-cta" className="ural-utility-link ural-email-cta" onClick={emailUpdates} aria-controls="sitewide-subscription">{translations[lang].signUpCta}</button>{language}</div>
       </div></div>
       <header id="main-navbar-sticky" className="ural-primary-row"><div className="ural-header-container ural-primary-inner">
         <a className="ural-header-brand" href={getHref("/")} onClick={event => follow(event, "/")} aria-label={isBn ? "URAL হোম" : "URAL home"}><img src="/assets/brand/svg/ural-wordmark-v1.svg" alt="URAL" width="98" height="34" /><span>{BRAND_TAGLINE}</span></a>
@@ -123,7 +130,6 @@ export function SiteHeader({ lang, currentPath, model, getHref, onNavigate, onLa
             {item.menu && <button type="button" id={`nav-${item.menu}-toggle`} ref={element => { triggers.current[item.menu!] = element; }} className="ural-disclosure" onClick={() => toggle(item.menu!)} aria-label={isBn ? `${item.label} মেনু খুলুন বা বন্ধ করুন` : `Toggle ${item.label} menu`} aria-controls={`nav-${item.menu}-panel`} aria-expanded={openMenu === item.menu}><ChevronDown size={13} aria-hidden="true" /></button>}
           </div>
         ))}</nav>
-        <button type="button" id="btn-signup-cta" className="ural-email-cta ural-desktop-email" onClick={emailUpdates} aria-controls="sitewide-subscription">{translations[lang].signUpCta}</button>
         <div className="ural-mobile-actions"><button type="button" id="mobile-site-search" className="ural-header-icon" aria-label={isBn ? "গাইড খুঁজুন" : "Search guides"} aria-haspopup="dialog" onClick={event => requestSearch(event.currentTarget)}><Search size={20} aria-hidden="true" /></button><button type="button" id="mobile-menu-burger" ref={burgerRef} className="ural-header-icon" onClick={openDrawer} aria-label={isBn ? "নেভিগেশন মেনু খুলুন" : "Open navigation menu"} aria-expanded={drawerOpen} aria-controls="mobile-intent-drawer"><Menu size={22} aria-hidden="true" /></button></div>
         {Object.values(model.menus).map(menu => menu.id === "umrah" ? (
           // Compact vertical panel: the two market pages stacked, no head block
@@ -173,7 +179,7 @@ export function SiteHeader({ lang, currentPath, model, getHref, onNavigate, onLa
                   </div>
                 )
               ) : <a key={item.id} className="ural-drawer-direct" href={getHref(item.path)} onClick={event => follow(event, item.path)} aria-current={isNavigationPathCurrent(item.path, currentPath) ? "page" : undefined}>{item.label}<ArrowRight size={16} aria-hidden="true" /></a>)}</nav>
-            </div><div className="ural-drawer-foot"><div className="ural-header-help"><TopBarWhatsApp lang={lang} /></div><button type="button" id="mobile-email-updates" className="ural-email-cta" onClick={emailUpdates} aria-controls="sitewide-subscription">{translations[lang].signUpCta}</button></div>
+            </div><div className="ural-drawer-foot"><div className="ural-header-help"><TopBarWhatsApp lang={lang} /></div><button type="button" id="mobile-email-updates" className="ural-utility-link ural-email-cta" onClick={emailUpdates} aria-controls="sitewide-subscription">{translations[lang].signUpCta}</button></div>
           </div>
         </div>, document.body,
       )}

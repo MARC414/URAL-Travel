@@ -87,9 +87,9 @@ export function CheckedStamp({
   if (!formatted) return null;
 
   const hasCount = typeof sourceCount === "number" && Number.isFinite(sourceCount) && sourceCount > 0;
-  const label = [stampVerb(locale), formatted, hasCount ? sourceText(sourceCount, locale) : null]
-    .filter(Boolean)
-    .join(" · ");
+  const label = hasCount
+    ? `${stampVerb(locale)} ${formatted} · ${sourceText(sourceCount, locale)}`
+    : `${stampVerb(locale)} ${formatted}`;
 
   const isNavy = tone === "navy";
   const boxClass = isNavy
