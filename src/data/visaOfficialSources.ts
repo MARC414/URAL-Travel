@@ -34,6 +34,11 @@ export const VISA_OFFICIAL_SOURCES: Record<string, { label: string; labelBn: str
     { label: "Visit Saudi-listed provider Reserval: package conditions (provider information)", labelBn: "Visit Saudi-তালিকাভুক্ত প্রোভাইডার Reserval: প্যাকেজের শর্ত (প্রোভাইডারের তথ্য)", url: "https://www.reserval.com/packagevisa" },
     { label: "Saudi Ministry of Health: Umrah health requirements", labelBn: "সৌদি স্বাস্থ্য মন্ত্রণালয়: ওমরাহর স্বাস্থ্য-শর্ত", url: "https://www.moh.gov.sa/en/HealthAwareness/Pilgrims-Health/Documents/Health-Regulations-Umrah-EN.pdf" },
   ],
+  "kenya-visa": [
+    { label: "Kenya official eTA portal", labelBn: "কেনিয়ার অফিসিয়াল eTA পোর্টাল", url: "https://www.etakenya.go.ke/" },
+    { label: "Kenya eTA: how to apply", labelBn: "কেনিয়া eTA: কীভাবে আবেদন করবেন", url: "https://www.etakenya.go.ke/en/how-to-apply" },
+    { label: "Kenya eTA: eligibility", labelBn: "কেনিয়া eTA: যোগ্যতা", url: "https://www.etakenya.go.ke/en/eligibility" },
+  ],
   "maldives-visa": [
     { label: "Maldives Immigration: tourist visa on arrival and entry requirements", labelBn: "মালদ্বীপ ইমিগ্রেশন: অন-অ্যারাইভাল ট্যুরিস্ট ভিসা ও প্রবেশের শর্ত", url: "https://www.immigration.gov.mv/visa/tourist-visa" },
     { label: "Maldives Immigration: Traveller Declaration instructions", labelBn: "মালদ্বীপ ইমিগ্রেশন: Traveller Declaration নির্দেশনা", url: "https://www.immigration.gov.mv/traveller-declaration" },

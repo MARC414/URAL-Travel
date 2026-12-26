@@ -13,6 +13,7 @@ import { HotelHero as ImageOverlayHero } from "../components/HotelHero";
 import { VisaDirectoryCards, getVisaCountryLabel } from "../components/VisaDirectoryCards";
 import { EvisaBanner, EvisaVisaPanel } from "../components/EvisaPanels";
 import { VISA_OFFICIAL_SOURCES } from "../data/visaOfficialSources";
+import { getBengaliRouteSeo } from "../data/bengaliContent";
 import { LANDING_VISA_FAQS } from "../utils/faqSchema";
 import { BN_LANDING_VISA_FAQS } from "../utils/bn-faq-schema";
 
@@ -83,7 +84,7 @@ export default function VisaRouteView({ context }: RouteViewProps) {
         <a href={isBn ? "/bn/visa" : "/visa"} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-navy hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy">← {isBn ? "সব ভিসা গাইড" : "All visa guides"}</a>
         <ImageOverlayHero
           eyebrow={isBn ? "বাংলাদেশি নাগরিকদের প্রবেশ-নিয়ম" : "ENTRY GUIDANCE FOR BANGLADESHI CITIZENS"}
-          title={isBn ? (activeVisa.id === "saudi-arabia-visa" ? "সৌদি ভিসা (বাংলাদেশি পাসপোর্ট): কোন পথটি আপনার জন্য প্রযোজ্য" : `${countryLabel} ভিসা (বাংলাদেশি পাসপোর্ট): নিয়ম, ডকুমেন্ট ও খরচ (২০২৬)`) : `${activeVisa.country} Visa Requirements for Bangladeshi Citizens`}
+          title={isBn ? (getBengaliRouteSeo(`/visa/${activeVisa.id}`)?.h1 ?? `${countryLabel} ভিসা (বাংলাদেশি পাসপোর্ট): নিয়ম, ডকুমেন্ট ও খরচ (২০২৬)`) : `${activeVisa.country} Visa Requirements for Bangladeshi Citizens`}
           description={isBn ? `${countryLabel}-এ প্রবেশের ধরন, প্রয়োজনীয় নথি ও আবেদন ধাপ পর্যালোচনা করুন। নিয়ম ও ফি বদলাতে পারে—আবেদনের আগে সরকারি নির্দেশনা যাচাই করুন।` : `Review the entry route, required documents and application steps for ${activeVisa.country}. Rules and fees can change, so verify current instructions with official sources before applying.`}
           imageSrc="/assets/images/visa_directory_hero_20261112-1200.webp"
           imageAlt={isBn ? "বিমানবন্দরে ভ্রমণের নথির AI-তৈরি চিত্র" : "AI-generated illustration of travel documents at an airport"}

@@ -69,7 +69,8 @@ try {
     assert.ok(saved.includes(prefix ? "নতুন ট্যাবে" : "new tab"));
     assert.ok(saved.includes("visa_directory_hero_20261112-1200.avif"));
     for (const guide of VISA_DATA) {
-      const bnCountries = { "nepal-visa": "নেপাল", "thailand-visa": "থাইল্যান্ড", "malaysia-visa": "মালয়েশিয়া", "dubai-visa": "সংযুক্ত আরব আমিরাত", "singapore-visa": "সিঙ্গাপুর", "maldives-visa": "মালদ্বীপ", "saudi-arabia-visa": "সৌদি" };
+      const bnCountries = { "nepal-visa": "নেপাল", "thailand-visa": "থাইল্যান্ড", "malaysia-visa": "মালয়েশিয়া", "dubai-visa": "সংযুক্ত আরব আমিরাত", "singapore-visa": "সিঙ্গাপুর", "maldives-visa": "মালদ্বীপ", "saudi-arabia-visa": "সৌদি", "kenya-visa": "কেনিয়া" };
+      if (prefix) assert.ok(bnCountries[guide.id], `bnCountries is missing ${guide.id}, so this page would not be located`);
       const expected = prefix ? `${bnCountries[guide.id]} ভিসা` : `${guide.country} Visa Requirements`;
       await visit(`${prefix}/visa/${guide.id}`, expected);
       assert.doesNotMatch(document.querySelector("main").textContent, /AI-generated illustration|AI-তৈরি চিত্র|Pexels · hotel room photo/);

@@ -4898,16 +4898,29 @@ for (const hotel of getLocalizedHotels("bn")) {
 // Visas — requirements/cost/processing stay in the body; the quick answer is
 // already a Bengali summary of the whole process.
 for (const visa of getLocalizedVisas("bn")) {
-  if (!BENGALI_VISA_OVERRIDES[visa.id]) continue;
+  // Bengali copy for a guide lives in BENGALI_VISA_OVERRIDES or, for the newer
+  // guides, only in BENGALI_VISA_DETAILS; either way the route gets its own SEO.
+  if (!BENGALI_VISA_OVERRIDES[visa.id] && !BENGALI_VISA_DETAILS[visa.id]) continue;
   const country = bnPlace(visa.country);
-  // The Saudi page publishes no fee and no document list on purpose. The generic
-  // template promises "নিয়ম ও খরচ" (rules and cost) and "ডকুমেন্ট", which would
-  // put a promise in the search snippet that the page then refuses to keep.
-  if (visa.id === "saudi-arabia-visa") {
-    BENGALI_ROUTE_SEO[`/visa/${visa.id}`] = {
-      title: bnTitle("সৌদি ভিসা: বাংলাদেশি পাসপোর্টে কোন পথ প্রযোজ্য (২০২৬)"),
-      description: bnClamp(visa.quickAnswer, 160),
+  // Some pages publish no fee on purpose. The generic template promises "নিয়ম ও
+  // খরচ" (rules and cost), which would put a promise in the search snippet that
+  // the page then refuses to keep — so those routes carry their own wording.
+  const feeLessSeo: Record<string, { title: string; h1: string }> = {
+    "saudi-arabia-visa": {
+      title: "সৌদি ভিসা: বাংলাদেশি পাসপোর্টে কোন পথ প্রযোজ্য (২০২৬)",
       h1: "সৌদি ভিসা (বাংলাদেশি পাসপোর্ট): কোন পথটি আপনার জন্য প্রযোজ্য",
+    },
+    "kenya-visa": {
+      title: "কেনিয়া ভিসা: বাংলাদেশি পাসপোর্টে eTA-র নিয়ম ও নথি (২০২৬)",
+      h1: "কেনিয়া ভিসা (বাংলাদেশি পাসপোর্ট): eTA, নথি ও আবেদনের ধাপ",
+    },
+  };
+  const own = feeLessSeo[visa.id];
+  if (own) {
+    BENGALI_ROUTE_SEO[`/visa/${visa.id}`] = {
+      title: bnTitle(own.title),
+      description: bnClamp(visa.quickAnswer, 160),
+      h1: own.h1,
     };
     continue;
   }

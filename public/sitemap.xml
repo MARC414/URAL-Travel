@@ -350,6 +350,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/visa/maldives-visa" />
   </url>
   <url>
+    <loc>https://uraltravel.co.uk/visa/kenya-visa</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/visa/kenya-visa" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://uraltravel.co.uk/bn/visa/kenya-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/visa/kenya-visa" />
+  </url>
+  <url>
     <loc>https://uraltravel.co.uk/visa/saudi-arabia-visa</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -1728,6 +1737,15 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/visa/maldives-visa" />
     <xhtml:link rel="alternate" hreflang="bn" href="https://uraltravel.co.uk/bn/visa/maldives-visa" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/visa/maldives-visa" />
+  </url>
+  <url>
+    <loc>https://uraltravel.co.uk/bn/visa/kenya-visa</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/visa/kenya-visa" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://uraltravel.co.uk/bn/visa/kenya-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/visa/kenya-visa" />
   </url>
   <url>
     <loc>https://uraltravel.co.uk/bn/visa/saudi-arabia-visa</loc>
