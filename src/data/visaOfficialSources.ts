@@ -44,4 +44,9 @@ export const VISA_OFFICIAL_SOURCES: Record<string, { label: string; labelBn: str
     { label: "Maldives Immigration: Traveller Declaration instructions", labelBn: "মালদ্বীপ ইমিগ্রেশন: Traveller Declaration নির্দেশনা", url: "https://www.immigration.gov.mv/traveller-declaration" },
     { label: "Official IMUGA Traveller Declaration portal", labelBn: "অফিসিয়াল IMUGA Traveller Declaration পোর্টাল", url: "https://imuga.immigration.gov.mv/traveller" },
   ],
+  "sri-lanka-visa": [
+    { label: "Sri Lanka official ETA portal", labelBn: "শ্রীলঙ্কার অফিসিয়াল ETA পোর্টাল", url: "https://www.eta.gov.lk/slvisa/" },
+    { label: "Sri Lanka ETA: fee page (no fee table is printed)", labelBn: "শ্রীলঙ্কা ETA: ফি পেজ (কোনো ফি টেবিল ছাপা নেই)", url: "https://www.eta.gov.lk/slvisa/visainfo/fees.jsp" },
+    { label: "Sri Lanka ETA: nationalities eligible for the free ETA", labelBn: "শ্রীলঙ্কা ETA: কোন জাতীয়তারা ফ্রি ETA পান", url: "https://www.eta.gov.lk/slvisa/visainfo/center.jsp" },
+  ],
 };

@@ -28,6 +28,9 @@ const CARDS: Record<string, { nameBn: string; image: string; en: string; bn: str
   "saudi-arabia-visa": { nameBn: "সৌদি আরব", image: "passport",
     en: "Explore Saudi visa routes and the importance of checking your own eligibility, travel purpose and the appropriate application channel. Requirements and fees vary by route. Confirm current rules with Saudi authorities and accredited providers before paying, applying or making non-refundable bookings.",
     bn: "সৌদি ভিসার সম্ভাব্য পথ এবং নিজের যোগ্যতা, ভ্রমণের উদ্দেশ্য ও সঠিক আবেদনপদ্ধতি যাচাইয়ের গুরুত্ব সম্পর্কে জানুন। পথভেদে শর্ত ও ফি ভিন্ন হতে পারে। টাকা দেওয়া, আবেদন বা অফেরতযোগ্য বুকিংয়ের আগে সৌদি কর্তৃপক্ষ ও অনুমোদিত সেবাদাতার কাছে বর্তমান নিয়ম নিশ্চিত করুন।" },
+  "sri-lanka-visa": { nameBn: "শ্রীলঙ্কা", image: "passport",
+    en: "Plan a Sri Lanka trip around the electronic travel authorisation (ETA) that must be approved before departure, applied for on the official portal at eta.gov.lk. The ETA is free for 40 named nationalities but Bangladesh is not on that list, and the portal publishes no fee for it — read the amount at the payment step of your own application and treat any third-party price as a service charge on top. Check the portal's nationality list before paying.",
+    bn: "শ্রীলঙ্কা ভ্রমণের জন্য যাত্রার আগে অনুমোদিত ETA লাগে, যা অফিসিয়াল পোর্টাল eta.gov.lk-তে আবেদন করতে হয়। ETA একটি নির্দিষ্ট ৪০টি জাতীয়তার জন্য ফ্রি, তবে বাংলাদেশ তালিকায় নেই, আর পোর্টাল তার জন্য কোনো ফি প্রকাশ করে না — নিজের আবেদনের payment ধাপে অঙ্কটি পড়ুন এবং তৃতীয় পক্ষের যেকোনো দামকে তার উপরে সার্ভিস চার্জ হিসেবে ধরুন। টাকা দেওয়ার আগে portal-এর জাতীয়তা তালিকা দেখুন।" },
 };
 
 export function getVisaCountryLabel(guide: VisaGuide, isBn: boolean): string {

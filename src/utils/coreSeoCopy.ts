@@ -180,6 +180,11 @@ export const CORE_PRIORITY_SEO_COPY: Record<string, SeoCopy> = {
     description:
       "Review Kenya eTA requirements for Bangladeshi passport holders: the official etakenya.go.ke portal, documents and why no fee is printed because Kenya publishes none.",
   },
+  "/visa/sri-lanka-visa": {
+    title: "Sri Lanka ETA for Bangladeshi Citizens: Apply, Documents | URAL",
+    description:
+      "Review Sri Lanka ETA requirements for Bangladeshi passport holders: the official eta.gov.lk portal, documents and why no fee is printed because the portal publishes none for Bangladesh.",
+  },
   "/destinations": {
     title: "Destination Guides from Bangladesh | URAL",
     description:
@@ -579,6 +584,11 @@ export const CORE_BENGALI_SEO_COPY: Record<string, SeoCopy> = {
     title: "বাংলাদেশি নাগরিকদের জন্য কেনিয়া ভিসা: eTA | URAL",
     description:
       "বাংলাদেশি পাসপোর্টধারীদের জন্য কেনিয়া eTA-র দিকনির্দেশনা — অফিসিয়াল etakenya.go.ke পোর্টাল, কাগজপত্র, আর কেন কোনো ফি ছাপা হয়নি।",
+  },
+  "/visa/sri-lanka-visa": {
+    title: "বাংলাদেশি নাগরিকদের জন্য শ্রীলঙ্কা ভিসা: ETA | URAL",
+    description:
+      "বাংলাদেশি পাসপোর্টধারীদের জন্য শ্রীলঙ্কা ETA-র দিকনির্দেশনা — অফিসিয়াল eta.gov.lk পোর্টাল, কাগজপত্র, আর কেন কোনো ফি ছাপা হয়নি।",
   },
   "/visa/nepal-visa": {
     title: "বাংলাদেশি নাগরিকদের জন্য নেপাল ভিসা | URAL",
