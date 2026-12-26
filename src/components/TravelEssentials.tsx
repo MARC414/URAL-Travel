@@ -1,11 +1,12 @@
-import React, { useState } from "react";
-import { ExternalLink, Compass, Wifi, Car, KeyRound, ArrowRight } from "lucide-react";
+import React, { useId, useState } from "react";
+import { ExternalLink, ArrowRight } from "lucide-react";
 import { KlookEmbed } from "./KlookEmbed";
 import { KiwitaxiEmbed } from "./KiwitaxiEmbed";
 import { AiraloEmbed } from "./AiraloEmbed";
 import { QeeqEmbed } from "./QeeqEmbed";
 import { WelcomePickupsEmbed } from "./WelcomePickupsEmbed";
 import { AFFILIATE_LINKS, resolvePartnerUrl } from "./AffiliatePartners";
+import { FilterTabs } from "./ui";
 
 export type EssentialsTab = "transfers" | "activities" | "esim" | "rentals";
 
@@ -25,36 +26,33 @@ export function TravelEssentials({
   const [activeTab, setActiveTab] = useState<EssentialsTab>(defaultTab);
   const [transferProvider, setTransferProvider] = useState<"welcome" | "kiwitaxi">("welcome");
   const isBn = lang === "bn";
+  const instanceId = `essentials-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const panelId = `${instanceId}-panel`;
 
   const tabs: Array<{
     id: EssentialsTab;
     label: string;
     partnerSummary: string;
-    icon: React.ReactNode;
   }> = [
     {
       id: "transfers",
       label: isBn ? "Airport Transfer ও Pickup" : "Airport Pickups",
       partnerSummary: "Welcome Pickups · Kiwitaxi",
-      icon: <Car size={15} />,
     },
     {
       id: "activities",
       label: isBn ? "Tours ও Theme Park Pass" : "Tours & Passes",
       partnerSummary: "Klook · KKday",
-      icon: <Compass size={15} />,
     },
     {
       id: "esim",
       label: isBn ? "Travel eSIM (ডাটা)" : "Travel eSIM",
       partnerSummary: "Airalo Instant Data",
-      icon: <Wifi size={15} />,
     },
     {
       id: "rentals",
       label: isBn ? "Car Rental (গাড়ি ভাড়া)" : "Car Rental",
       partnerSummary: "QEEQ Global Fleet",
-      icon: <KeyRound size={15} />,
     },
   ];
 
@@ -84,36 +82,25 @@ export function TravelEssentials({
         </div>
 
         {/* Interactive Segmented Tab Bar */}
-        <div
-          role="tablist"
-          aria-label="Travel Essentials Categories"
-          className="flex items-center gap-1 p-1 bg-slate-100 rounded-panel overflow-x-auto shrink-0"
-        >
-          {tabs.map((tab) => {
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setActiveTab(tab.id)}
-                className={`px-3.5 py-2 rounded-card text-xs font-medium transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${
-                  isActive
-                    ? "bg-brand-navy text-white font-semibold shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                <span className={isActive ? "text-[#F6B73C]" : "text-slate-500"}>
-                  {tab.icon}
-                </span>
-                <span>{tab.label}</span>
-              </button>
-            );
-          })}
-        </div>
+        <FilterTabs
+          tabs={tabs.map(({ id, label }) => ({ id, label }))}
+          activeId={activeTab}
+          onChange={(id) => setActiveTab(id as EssentialsTab)}
+          label={isBn ? "ট্রাভেল এসেনশিয়ালসের ধরন" : "Travel Essentials Categories"}
+          panelId={panelId}
+          idPrefix={instanceId}
+          moreLabel={isBn ? "আরও সেবা" : "More essentials"}
+          className="min-w-0 max-w-full shrink-0"
+        />
       </div>
 
+      <div
+        id={panelId}
+        role="tabpanel"
+        tabIndex={0}
+        aria-label={isBn ? "ট্রাভেল এসেনশিয়ালসের বিষয়বস্তু" : "Travel Essentials content"}
+        className="rounded-action focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2"
+      >
       {/* TAB 1: AIRPORT PICKUPS & TRANSFERS (Welcome Pickups + Kiwitaxi) */}
       {activeTab === "transfers" && (
         <div className="space-y-4 animate-fade-in">
@@ -294,6 +281,8 @@ export function TravelEssentials({
           </div>
         </div>
       )}
+
+      </div>
 
       {/* Quiet Quick-Access Partner Bar at Bottom */}
       <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">

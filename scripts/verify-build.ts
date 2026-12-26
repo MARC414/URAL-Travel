@@ -10121,7 +10121,78 @@ checkBangladeshHubBuild(DIST_DIR, check);
     "FilterTabs keeps the tablist/tab semantics, the edge fade and the overflow control (DESIGN.md -> FilterTabs)"
   );
 
+  // Phase 2/3 surfaces (26 December 2026): the shared primitives only count
+  // when public pages adopt them, and the header/consent layout contracts must
+  // not quietly regress after review.
+  const blogIndexSource = read(path.join(ROOT_DIR, "src", "routes", "BlogIndexRouteView.tsx")) ?? "";
+  const experiencesSource = read(path.join(ROOT_DIR, "src", "components", "ExperiencesPage.tsx")) ?? "";
+  const travelEssentialsSource = read(path.join(ROOT_DIR, "src", "components", "TravelEssentials.tsx")) ?? "";
+  const blogHeaderSource = read(path.join(ROOT_DIR, "src", "components", "BlogArticleHeader.tsx")) ?? "";
+  const costGuideSource = read(path.join(ROOT_DIR, "src", "components", "CostPlanningGuide.tsx")) ?? "";
+  const siteHeaderSource = read(path.join(ROOT_DIR, "src", "components", "SiteHeader.tsx")) ?? "";
+  const whatsAppSource = read(path.join(ROOT_DIR, "src", "components", "WhatsAppSupport.tsx")) ?? "";
+  const consentSheetSource = read(path.join(ROOT_DIR, "src", "components", "ConsentBanner.tsx")) ?? "";
+  const headerCss = read(path.join(ROOT_DIR, "src", "index.css")) ?? "";
   const appSource = read(path.join(ROOT_DIR, "src", "App.tsx")) ?? "";
+  const headerCtaAt = siteHeaderSource.indexOf('id="btn-signup-cta"');
+  const phase23SurfaceChecks: Array<[string, boolean]> = [
+    [
+      "FilterTabs adopted on /blog, both /experiences strips and Travel Essentials with tabpanels",
+      blogIndexSource.includes("FilterTabs") &&
+        /id="blog-directory-panel"[\s\S]{0,160}role="tabpanel"[\s\S]{0,160}tabIndex=\{0\}/.test(blogIndexSource) &&
+        (experiencesSource.match(/<FilterTabs\b/g) ?? []).length === 2 &&
+        experiencesSource.includes('panelId="experiences-results-panel"') &&
+        /id="experiences-results-panel"[\s\S]{0,160}role="tabpanel"[\s\S]{0,160}tabIndex=\{0\}/.test(experiencesSource) &&
+        travelEssentialsSource.includes("<FilterTabs") &&
+        travelEssentialsSource.includes('role="tabpanel"') &&
+        travelEssentialsSource.includes("tabIndex={0}") &&
+        travelEssentialsSource.includes("useId"),
+    ],
+    [
+      "FilterTabs emits clean DOM ids for category names with spaces/ampersands",
+      filterTabsSource.includes("tabDomId") && filterTabsSource.includes('replace(/[^a-z0-9]+/g, "-")'),
+    ],
+    [
+      "CheckedStamp adopted after QuickAnswer on dated guides with references only",
+      blogHeaderSource.includes("CheckedStamp") &&
+        blogHeaderSource.includes('sourceHref="#article-reference-links-heading"') &&
+        blogHeaderSource.includes("sourceCount > 0") &&
+        costGuideSource.includes("CheckedStamp") &&
+        costGuideSource.includes('sourceHref="#cost-sources"') &&
+        costGuideSource.includes("cost.references.length > 0"),
+    ],
+    [
+      "header: Email Updates sits in the utility row, the 40+64px rows shrink after 120px and mobile hides the utility row",
+      headerCtaAt > siteHeaderSource.indexOf("ural-utility-controls") &&
+        headerCtaAt < siteHeaderSource.indexOf('id="main-navbar-sticky"') &&
+        siteHeaderSource.includes("is-shrunk") &&
+        siteHeaderSource.includes("window.scrollY > 120") &&
+        /:root\s*\{\s*--ural-header-offset:\s*6\.5rem;\s*\}/.test(headerCss) &&
+        /\.ural-utility-inner\s*\{[^}]*min-height:\s*40px/.test(headerCss) &&
+        /\.ural-primary-inner\s*\{[^}]*min-height:\s*64px/.test(headerCss) &&
+        /\.ural-site-header\.is-shrunk\s+\.ural-utility-row\s*\{[^}]*display:\s*none/.test(headerCss) &&
+        /@media \(max-width: 1279px\)\s*\{[\s\S]*?--ural-header-offset:\s*4rem/.test(headerCss) &&
+        /\.ural-email-cta\s*\{[^}]*background:\s*transparent/.test(headerCss),
+    ],
+    [
+      "consent sheet is a compact mobile bottom sheet and WhatsApp is a 44px launcher hidden while consent is open",
+      consentSheetSource.includes("max-h-[34dvh] md:max-h-[85dvh]") &&
+        whatsAppSource.includes("consentOpen") &&
+        whatsAppSource.includes("if (consentOpen) return null;") &&
+        whatsAppSource.includes("bottom-4 right-4") &&
+        whatsAppSource.includes("h-11 w-11") &&
+        appSource.includes("<WhatsAppSupport lang={lang} consentOpen={consentBannerVisible} />") &&
+        appSource.includes("bottom-[4.5rem] right-4"),
+    ],
+  ];
+  const phase23Failures = phase23SurfaceChecks.filter(([, ok]) => !ok).map(([label]) => label);
+  check(
+    phase23Failures.length === 0,
+    phase23Failures.length === 0
+      ? "Phase 2/3 surfaces: FilterTabs on /blog, /experiences and Travel Essentials; CheckedStamp on dated guides; demoted Email Updates with 40+64px shrinking header; compact consent sheet and hidden-while-consent WhatsApp launcher"
+      : `Phase 2/3 surface regression: ${phase23Failures.join("; ")}`
+  );
+
   const catalogueWiring =
     /const DesignCatalogue = React\.lazy\(\(\) => import\("\.\/components\/DesignCatalogue"\)\)/.test(appSource) &&
     /const designCatalogue = isAdmin && searchParams\.has\("design"\)/.test(appSource) &&

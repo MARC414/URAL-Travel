@@ -28,6 +28,15 @@ export interface FilterTab {
   count?: number;
 }
 
+/** Stable HTML id: ids such as "Hajj & Umrah" must not leak spaces into the DOM. */
+function tabDomId(idPrefix: string, id: string): string {
+  const slug = id
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return `${idPrefix}-tab-${slug || "tab"}`;
+}
+
 export interface FilterTabsProps {
   tabs: FilterTab[];
   activeId: string;
@@ -59,6 +68,15 @@ export function FilterTabs({
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const [edges, setEdges] = useState({ left: false, right: false });
+  const domIds = (() => {
+    const seen = new Map<string, number>();
+    return tabs.map((tab) => {
+      const base = tabDomId(idPrefix, tab.id);
+      const seenCount = seen.get(base) ?? 0;
+      seen.set(base, seenCount + 1);
+      return seenCount === 0 ? base : `${base}-${seenCount + 1}`;
+    });
+  })();
 
   const updateEdges = useCallback(() => {
     const el = scrollerRef.current;
@@ -132,7 +150,7 @@ export function FilterTabs({
               }}
               type="button"
               role="tab"
-              id={`${idPrefix}-tab-${tab.id}`}
+              id={domIds[index]}
               aria-selected={active}
               aria-controls={panelId}
               tabIndex={active ? 0 : -1}

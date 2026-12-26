@@ -5,6 +5,7 @@ import { ArrowRight, ExternalLink } from "lucide-react";
 import { ResponsiveImage } from "../components/ResponsiveImage";
 
 import { TravelIntelligence } from "../components/AeoInspector";
+import { FilterTabs } from "../components/ui";
 
 import { generateBlogCoverAltText } from "../utils/blogAltText";
 import { getBlogCoverImage as defaultGetBlogCoverImage } from "../utils/blogCoverImages";
@@ -144,38 +145,19 @@ export default function BlogIndexRouteView({ context }: RouteViewProps) {
 
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 pb-4">
 
-                <div
-
-                  role="tablist"
-
-                  aria-label="Filter travel guides by topic"
-
-                  className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 p-1.5 bg-slate-200/75 rounded-panel"
-
-                >
-
-                  {BLOG_CATEGORY_TABS.map((tab) => {
-                    const isActive = blogCategoryFilter === tab.id;
-                    const label = isBn ? tab.labelBn : tab.labelEn;
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        onClick={() => setBlogCategoryFilter(tab.id)}
-                        className={`px-3.5 py-2 rounded-card text-xs font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] whitespace-nowrap shrink-0 cursor-pointer ${
-                          isActive
-                            ? "bg-brand-navy text-white shadow-xs"
-                            : "text-slate-700 hover:text-slate-900 hover:bg-white/60"
-                        }`}
-                      >
-                        {label}
-                      </button>
-                    );
-                  })}
-
-                </div>
+                <FilterTabs
+                  tabs={BLOG_CATEGORY_TABS.map((tab) => ({
+                    id: tab.id,
+                    label: isBn ? tab.labelBn : tab.labelEn,
+                  }))}
+                  activeId={blogCategoryFilter}
+                  onChange={setBlogCategoryFilter}
+                  label={isBn ? "বিষয় অনুযায়ী ট্রাভেল গাইড ফিল্টার করুন" : "Filter travel guides by topic"}
+                  panelId="blog-directory-panel"
+                  idPrefix="blog-category"
+                  moreLabel={isBn ? "আরও বিষয়" : "More topics"}
+                  className="min-w-0 flex-1"
+                />
 
 
 
@@ -232,6 +214,14 @@ export default function BlogIndexRouteView({ context }: RouteViewProps) {
 
 
             {/* 3. 3-CARDS-PER-ROW BLOG GRID (UNIQUE THUMBNAIL + DARK H2 TITLE + ~50-WORD AEO SNIPPET + 'READ FULL BLOG' BUTTON) */}
+
+            <div
+              id="blog-directory-panel"
+              role="tabpanel"
+              tabIndex={0}
+              aria-label={isBn ? "ট্রাভেল গাইডের ফলাফল" : "Travel guide results"}
+              className="rounded-action focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2"
+            >
 
             {(() => {
 
@@ -541,6 +531,8 @@ export default function BlogIndexRouteView({ context }: RouteViewProps) {
               );
 
             })()}
+
+            </div>
 
 
 

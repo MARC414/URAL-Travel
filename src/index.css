@@ -734,7 +734,7 @@ footer ul li a[href] {
 .ural-guide-jump-target,
 #travel-intelligence-panel,
 #interactive-tools-panel {
-  scroll-margin-top: 7.5rem;
+  scroll-margin-top: var(--ural-header-offset);
 }
 
 /* Quote tools: visible field boundaries override the shell's unlayered reset. */
@@ -757,20 +757,25 @@ footer ul li a[href] {
   outline-color: var(--color-brand-gold);
 }
 
-/* Approved two-row navigation: scoped to the shell, not editorial page styling. */
-:root { --ural-header-offset: 7.5rem; }
+/* Approved two-row navigation: scoped to the shell, not editorial page styling.
+   Desktop: 40px utility row + 64px primary row = 104px; the utility row hides
+   after 120px of scroll. Below 1280px the header is a single 64px row. */
+:root { --ural-header-offset: 6.5rem; }
 .ural-site-header { background: var(--color-brand-navy); color: var(--color-brand-ivory); font-family: var(--font-sans); border-bottom: 1px solid rgb(245 241 232 / 15%); }
 .ural-site-header [hidden], .ural-drawer [hidden] { display: none !important; }
 .ural-header-container { max-width: 1200px; margin-inline: auto; padding-inline: 24px; }
 .ural-utility-row { border-bottom: 1px solid rgb(245 241 232 / 8%); }
-.ural-utility-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 48px; }
+.ural-site-header.is-shrunk .ural-utility-row { display: none; }
+.ural-utility-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 40px; }
 .ural-utility-links, .ural-utility-controls { display: flex; align-items: center; gap: 24px; }
 .ural-utility-controls { gap: 16px; }
 .ural-utility-link { display: flex; align-items: center; min-height: 44px; font-size: 14px; color: rgb(245 241 232 / 80%); }
+.ural-utility-row .ural-utility-link { min-height: 40px; }
 .ural-utility-link:hover, .ural-utility-link[aria-current="page"] { color: var(--color-brand-gold); }
 .ural-utility-search { width: 300px; flex: 0 1 300px; }
 .ural-utility-search form { max-width: 100%; border-radius: 9999px; }
 .ural-header-help a { min-height: 44px; padding: 8px 0; background: transparent; border: 0; font-size: 12px; white-space: nowrap; }
+.ural-utility-row .ural-header-help a { min-height: 40px; padding: 0; }
 .ural-header-help a span:last-child { display: none; }
 .ural-header-help a svg { fill: none; }
 .ural-site-header [hrefLang], .ural-drawer [hrefLang] { min-width: 44px; min-height: 32px; justify-content: center; font-size: 12px; border-radius: 16px; }
@@ -787,8 +792,9 @@ footer ul li a[href] {
 .ural-disclosure { width: 28px; min-height: 44px; display: flex; align-items: center; justify-content: center; color: rgb(245 241 232 / 80%); border-radius: 6px; }
 .ural-disclosure:hover { background: rgb(245 241 232 / 8%); color: var(--color-brand-gold); }
 .ural-disclosure[aria-expanded="true"] svg, .ural-drawer-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
-.ural-email-cta { flex: none; min-height: 40px; padding: 10px 16px; border-radius: 9999px; background: var(--color-brand-gold); color: var(--color-brand-navy); font-size: 12px; font-weight: 700; white-space: nowrap; }
-.ural-email-cta:hover { background: var(--color-brand-gold-dark); }
+.ural-email-cta { flex: none; min-height: 44px; padding: 0; border-radius: 0; background: transparent; color: rgb(245 241 232 / 80%); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.ural-email-cta:hover { background: transparent; color: var(--color-brand-ivory); text-decoration: underline; }
+.ural-utility-row .ural-email-cta { min-height: 40px; }
 .ural-mobile-actions { display: none; align-items: center; gap: 8px; }
 .ural-header-icon { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 10px; border-radius: 10px; color: inherit; }
 .ural-header-icon:hover { background: rgb(245 241 232 / 8%); }
@@ -847,18 +853,16 @@ footer ul li a[href] {
 .ural-site-header input { caret-color: var(--color-brand-gold); }
 html[lang^="bn"] .ural-mega-column h3, html[lang^="bn"] .ural-drawer-group h3 { letter-spacing: 0; text-transform: none; }
 html[lang^="bn"] .ural-navigation-title { line-height: 1.7; }
-/* Existing in-page anchor utilities must clear both 48px + 64px rows. */
+/* Existing in-page anchor utilities must clear the sticky header rows. */
 [id][class*="scroll-mt-"], .ural-guide-jump-target, #travel-intelligence-panel, #interactive-tools-panel { scroll-margin-top: var(--ural-header-offset); }
 @media (max-width: 1279px) {
-  .ural-primary-nav, .ural-desktop-email, .ural-desktop-trust, .ural-utility-search, .ural-mega-panel { display: none; }
+  :root { --ural-header-offset: 4rem; }
+  .ural-utility-row { display: none; }
+  .ural-primary-nav, .ural-desktop-trust, .ural-utility-search, .ural-mega-panel { display: none; }
   .ural-mobile-actions { display: flex; }
   .ural-static-mobile-navigation { display: block; }
   .ural-primary-inner { justify-content: space-between; }
   .ural-header-brand { width: auto; }
-  .ural-utility-inner { gap: 12px; }
-  .ural-utility-links { gap: 16px; }
-  .ural-utility-link { font-size: 12px; }
-  .ural-utility-controls { gap: 0; }
   .ural-site-header [hrefLang], .ural-drawer [hrefLang] { min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {

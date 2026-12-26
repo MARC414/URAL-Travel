@@ -5,6 +5,7 @@ import { toIsoDate } from "../utils/schema";
 import { generateBlogCoverAltText } from "../utils/blogAltText";
 import { QuickAnswer } from "./QuickAnswer";
 import { ResponsiveImage } from "./ResponsiveImage";
+import { CheckedStamp } from "./ui";
 
 interface BlogArticleHeaderProps {
   post: BlogPost;
@@ -18,6 +19,7 @@ export function BlogArticleHeader({ post, canonicalPost, locale, coverImage }: B
   const isBn = locale === "bn";
   const publishedIso = toIsoDate(canonicalPost.date);
   const updatedAt = canonicalPost.updatedAt || post.updatedAt;
+  const sourceCount = post.references?.length ?? 0;
   const statusDate = updatedAt
     ? new Intl.DateTimeFormat(isBn ? "bn-BD" : "en-BD", {
         day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Dhaka",
@@ -64,6 +66,14 @@ export function BlogArticleHeader({ post, canonicalPost, locale, coverImage }: B
       >
         {post.summary}
       </QuickAnswer>
+      {updatedAt && sourceCount > 0 ? (
+        <CheckedStamp
+          updatedAt={updatedAt}
+          sourceCount={sourceCount}
+          sourceHref="#article-reference-links-heading"
+          locale={locale}
+        />
+      ) : null}
     </header>
   );
 }

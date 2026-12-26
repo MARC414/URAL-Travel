@@ -4501,7 +4501,7 @@ export default function App() {
       )}
 
       {/* Direct Floating WhatsApp Contact Launcher */}
-      <WhatsAppSupport lang={lang} />
+      <WhatsAppSupport lang={lang} consentOpen={consentBannerVisible} />
 
       {/* Flight Price Drop Alert Modal */}
       {isPriceAlertOpen && (
@@ -4532,8 +4532,8 @@ export default function App() {
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         aria-label={isBn ? "পৃষ্ঠার শীর্ষে যান" : "Scroll back to top"}
-        className={`fixed bottom-6 right-6 z-50 w-11 h-11 rounded-full bg-brand-navy text-white shadow-lg flex items-center justify-center transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 cursor-pointer hover:bg-brand-gold hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold ${
-          showBackToTop ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
+        className={`fixed bottom-[4.5rem] right-4 z-50 w-11 h-11 rounded-full bg-brand-navy text-white shadow-lg flex items-center justify-center transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 cursor-pointer hover:bg-brand-gold hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold ${
+          showBackToTop && !consentBannerVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
         }`}
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">

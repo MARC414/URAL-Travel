@@ -4,9 +4,11 @@ import { Language } from "../translations";
 
 interface WhatsAppSupportProps {
   lang: Language;
+  /** Hides the launcher while the consent sheet is open so it never covers it. */
+  consentOpen?: boolean;
 }
 
-export function WhatsAppSupport({ lang }: WhatsAppSupportProps) {
+export function WhatsAppSupport({ lang, consentOpen = false }: WhatsAppSupportProps) {
   const [isOpen, setIsOpen] = useState(false);
   const phoneNumber = "8801784385335";
   const displayPhone = "01784385335";
@@ -28,13 +30,15 @@ export function WhatsAppSupport({ lang }: WhatsAppSupportProps) {
     return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(text)}`;
   };
 
+  if (consentOpen) return null;
+
   return (
     <>
-      {/* Floating Action Button Bottom Right */}
-      <aside aria-label="Customer Support" className="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+      {/* Floating Action Button Bottom Right: 44px, 16px inset */}
+      <aside aria-label="Customer Support" className="fixed bottom-4 right-4 z-50 flex flex-col items-end">
         {/* Expandable Support Popup */}
         {isOpen && (
-          <div className="mb-3 w-80 sm:w-88 bg-white rounded-panel shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200">
+          <div className="mb-3 w-80 max-w-[calc(100vw-2rem)] bg-white rounded-panel shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200">
             {/* Header */}
             <div className="bg-brand-emerald text-white p-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -116,21 +120,12 @@ export function WhatsAppSupport({ lang }: WhatsAppSupportProps) {
         {/* Main Floating Trigger Button */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="group flex items-center gap-2.5 bg-brand-emerald text-white px-4 py-3 rounded-full shadow-2xl hover:shadow-brand-emerald/30 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 transform hover:scale-105 cursor-pointer border-2 border-white/20"
+          className="group relative flex h-11 w-11 items-center justify-center bg-brand-emerald text-white rounded-full shadow-float border-2 border-white/20 hover:shadow-brand-emerald/30 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 transform hover:scale-105 cursor-pointer"
           aria-label="Open WhatsApp Chat Support"
+          aria-expanded={isOpen}
         >
-          <div className="relative flex items-center justify-center">
-            <MessageCircle className="w-6 h-6 fill-white" />
-            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-amber-300 rounded-full"></span>
-          </div>
-          <div className="text-left hidden sm:block">
-            <div className="text-xs font-bold leading-tight flex items-center gap-1">
-              <span>{lang === "bn" ? "হোয়াটসঅ্যাপ সাপোর্ট" : "WhatsApp Support"}</span>
-            </div>
-            <div className="text-xs text-brand-ivory font-mono leading-none">
-              {displayPhone}
-            </div>
-          </div>
+          <MessageCircle className="w-6 h-6 fill-white" />
+          <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-amber-300 rounded-full"></span>
         </button>
       </aside>
     </>
