@@ -1,13 +1,13 @@
 # Design system v2 — Phase 2/3 surfaces record (26 December 2026)
 
-Status: **merged to `main` (PR #TBD) — concrete PR 3 surfaces only; no copy, content, price, partner or consent-text change and nothing is deployed.**
+Status: **merged to `main` (PR #224) — concrete PR 3 surfaces only; no copy, content, price, partner or consent-text change and nothing is deployed.**
 This is the record of what landed and what it does not authorise. Deployment still needs the owner's separate explicit approval (`AGENTS.md`). Owner instruction for this work: "proceed to Phase 2/3 and it is totally up to you to check and other follow up" (26 December 2026).
 
 ## 1. Merge facts
 
 | Item | Value |
 |---|---|
-| Pull request | #TBD, head `design/phase-2-3-surfaces` → base `main` |
+| Pull request | #224, head `design/phase-2-3-surfaces` → base `main` |
 | Merged at | TBD |
 | Merge commit | TBD |
 | Branch commit | TBD |

@@ -1,6 +1,6 @@
 # Design system v2 — code layer (foundation)
 
-Status: **foundation merged to `main` (PR #210, `a44140e`) — code layer only; nothing is deployed.** Phase 1 codemod landed in `main` (PR #221, `1225295`): the repo-wide 12px floor, named transitions and semantic radius scale are applied and guarded. Phase 2/3 surfaces landed in `main` (PR #TBD): FilterTabs on `/blog`, `/experiences` and Travel Essentials; CheckedStamp on dated guides with real reference counts; Email Updates demoted to a utility-row text link with a 40+64px shrinking header; compact mobile consent sheet and 44px WhatsApp launcher. No copy, data or price change and nothing deployed. Deployment needs the owner's separate explicit approval (`AGENTS.md`). Merge records: [`docs/handoff/2026-12-24-design-system-foundation.md`](../handoff/2026-12-24-design-system-foundation.md) (PR #210), [`docs/handoff/2026-12-24-design-system-one-red-token.md`](../handoff/2026-12-24-design-system-one-red-token.md) (PR #212), [`docs/handoff/2026-12-24-design-system-critical-reset-layer.md`](../handoff/2026-12-24-design-system-critical-reset-layer.md) (PR #214), [`docs/handoff/2026-12-26-design-system-phase-1-codemod.md`](../handoff/2026-12-26-design-system-phase-1-codemod.md) (PR #221), [`docs/handoff/2026-12-26-design-system-phase-2-3-surfaces.md`](../handoff/2026-12-26-design-system-phase-2-3-surfaces.md) (PR #TBD).
+Status: **foundation merged to `main` (PR #210, `a44140e`) — code layer only; nothing is deployed.** Phase 1 codemod landed in `main` (PR #221, `1225295`): the repo-wide 12px floor, named transitions and semantic radius scale are applied and guarded. Phase 2/3 surfaces landed in `main` (PR #224): FilterTabs on `/blog`, `/experiences` and Travel Essentials; CheckedStamp on dated guides with real reference counts; Email Updates demoted to a utility-row text link with a 40+64px shrinking header; compact mobile consent sheet and 44px WhatsApp launcher. No copy, data or price change and nothing deployed. Deployment needs the owner's separate explicit approval (`AGENTS.md`). Merge records: [`docs/handoff/2026-12-24-design-system-foundation.md`](../handoff/2026-12-24-design-system-foundation.md) (PR #210), [`docs/handoff/2026-12-24-design-system-one-red-token.md`](../handoff/2026-12-24-design-system-one-red-token.md) (PR #212), [`docs/handoff/2026-12-24-design-system-critical-reset-layer.md`](../handoff/2026-12-24-design-system-critical-reset-layer.md) (PR #214), [`docs/handoff/2026-12-26-design-system-phase-1-codemod.md`](../handoff/2026-12-26-design-system-phase-1-codemod.md) (PR #221), [`docs/handoff/2026-12-26-design-system-phase-2-3-surfaces.md`](../handoff/2026-12-26-design-system-phase-2-3-surfaces.md) (PR #224).
 
 **Palette correction, 24 December 2026 (owner ruling, one red token):** every existing URAL brand colour stays and there is exactly one red token, `--color-brand-red: #CE1124`, used for shapes and text at 24px and above only. The four derived red variants from the Phase 0 foundation (`brand-red-dark`, `brand-red-ink`, `brand-red-soft`, `brand-red-on-navy`) were removed from `src/index.css` and every consumer; this file, `DESIGN.md` and the strategy are amended in place.
 
@@ -116,7 +116,7 @@ block) checks:
     `transition-all` and 0 legacy radius classes or `var(--radius-*)`; and the QuickAnswer
     label uses the Meta step (`text-xs`, `font-semibold`, `uppercase`,
     `tracking-[0.12em]`).
-11. **Phase 2/3 surface guard (blocking since 26 December 2026, PR #TBD):** FilterTabs is
+11. **Phase 2/3 surface guard (blocking since 26 December 2026, PR #224):** FilterTabs is
     adopted on `/blog`, both `/experiences` strips and Travel Essentials with a matching
     `role=tabpanel` (`tabindex=0`); `FilterTabs` slugs category ids; `CheckedStamp` is
     adopted on `BlogArticleHeader` and `CostPlanningGuide` only when a real `updatedAt`
@@ -155,7 +155,7 @@ regression. The legacy `:root --radius-*` declarations are gone as well.
 ## 3. What this foundation does NOT do
 
 - **Public pages are not restyled beyond the Phase 2/3 surfaces.** *(Resolved 26 December
-  2026, PR #TBD: `FilterTabs` is now on `/blog`, both `/experiences` strips and Travel
+  2026, PR #224: `FilterTabs` is now on `/blog`, both `/experiences` strips and Travel
   Essentials; `CheckedStamp` is placed after QuickAnswer on dated guides with references;
   the header, consent sheet and WhatsApp launcher adopt the §6.6 layout. No other public
   page is restyled; card clamps, prose-link rollout, section rhythm and the rest of the
@@ -182,7 +182,7 @@ regression. The legacy `:root --radius-*` declarations are gone as well.
    properties ≤200ms, radius classes to the 6/10/12/16/24/pill scale, QuickAnswer label
    to Meta; the repo-wide sub-12px, named-motion and radius guards are now blocking.
    Record: [`docs/handoff/2026-12-26-design-system-phase-1-codemod.md`](../handoff/2026-12-26-design-system-phase-1-codemod.md).
-2. **Landed 26 December 2026 (PR #TBD) — Phase 2/3 surfaces (concrete PR 3 scope):**
+2. **Landed 26 December 2026 (PR #224) — Phase 2/3 surfaces (concrete PR 3 scope):**
    FilterTabs in `BlogIndexRouteView` (all 10 `BLOG_CATEGORY_TABS`), `ExperiencesPage`
    (region + city strips sharing one results tabpanel) and `TravelEssentials` (4 tabs,
    `useId`-scoped ids); CheckedStamp after QuickAnswer in `BlogArticleHeader` and

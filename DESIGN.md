@@ -653,7 +653,7 @@ establish new hotel facts.
   the existing subscription card rather than implying an account. Consent and full
   search take priority over navigation. Explicit first-party overlays carry
   `data-ural-overlay`; unmarked third-party spillover remains suppressed.
-- **Phase 2/3 layout (26 December 2026, PR #TBD):** desktop is a 40px utility row plus a
+- **Phase 2/3 layout (26 December 2026, PR #224):** desktop is a 40px utility row plus a
   64px primary row (104px); below 1280px the header is a single 64px row and the utility
   row is hidden. Past 120px of scroll `.is-shrunk` hides the desktop utility row. Touched
   anchor utilities clear the shared `--ural-header-offset` (6.5rem desktop, 4rem mobile).
