@@ -235,6 +235,10 @@ The 24 December 2026 ruling replaces the old 10px floor. Eight steps, nothing be
 > would inflate pages that are already 28 mobile screens long or force content cuts.
 > Raising type is not the same as adding words.
 >
+> **Landed 26 December 2026 (Phase 1, PR #221):** the 442 sub-12px utilities are now
+> `text-xs`, `--text-xs--line-height` is 1.5, and `verify:build` fails on any sub-12px
+> arbitrary text utility in `src/` or `scripts/prerender.ts`.
+>
 > **Tracking and case.** Letter spacing is 0 below 16px, −0.01em from 28px, −0.02em from
 > 40px, −0.03em only at 56px+. Uppercase is limited to the one page eyebrow and the
 > QuickAnswer label: tags, table heads, metadata, chips and buttons are sentence case.
@@ -365,7 +369,7 @@ not used anywhere in this system.**
 - Badges are **labels, not sentences** — keep them under six words.
 
 ### Cards / Containers
-- **Corner Style:** `rounded-lg` (16px) standard, `rounded-xl` (24px) panels.
+- **Corner Style:** `rounded-card` (16px) standard, `rounded-panel` (24px) panels. The old `rounded-lg` / `rounded-xl` class names were retired in the Phase 1 codemod (26 December 2026, PR #221); the 6/10/12/16/24/pill scale is the only radius scale.
 - **Background:** white on soft-white sections; `bg-brand-navy/5` for inset callouts.
 - **Shadow Strategy:** see Elevation. Flat at rest (border-defined), soft offset lift on hover only.
 - **Border:** `border-subtle` `#E2E8F0` where a boundary is needed. **Never a thick
@@ -442,12 +446,13 @@ the home "Travel Essentials" strip.
   **before** any affiliate CTA — see PRODUCT.md, Product Principles #1.
 - **Markup:** `src/components/QuickAnswer.tsx`. Props: `id` (preserve verbatim — GuideJumpNav
   and the guide-map checks depend on these anchors), `label`, `children`, `bodyClassName`.
-- **Style:** `rounded-xl`, `bg-bg-subtle` (the warm ivory surface), `p-5`, and a
+- **Style:** `rounded-panel` (24px), `bg-bg-subtle` (the warm ivory surface), `p-5`, and a
   `ring-1 ring-brand-navy/[0.07]` edge. Label is Inter at the Meta size (12px/600),
   uppercase, `tracking-[0.12em]`; it is the one other permitted uppercase label beside the
-  page eyebrow. The component in `src/components/QuickAnswer.tsx` still renders the retired
-  11px `tracking-[0.1em]` label; the Phase 1 codemod migrates it to this line (see
-  `docs/design/12-design-system-code-layer.md`).
+  page eyebrow. **Landed 26 December 2026 (Phase 1, PR #221):** the component in
+  `src/components/QuickAnswer.tsx` now renders this Meta step (`text-xs font-semibold
+  uppercase tracking-[0.12em]`) and a build guard asserts it; the retired 11px
+  `tracking-[0.1em]` label is gone (see `docs/design/12-design-system-code-layer.md`).
 - **It has no side stripe.** The seven copies it replaced each carried a 4px left border,
   which is the most recognisable generated-UI tell and the most common detector finding on
   this repo. The tinted surface, the defined edge and the label carry the block instead.
@@ -670,8 +675,8 @@ never prerendered, and absent from every sitemap and the site-search index.
 | Layer | Where | What |
 |---|---|---|
 | Primitives / theme | `@theme` | Brand navy, emerald, ivory, gold and the single St George's red token (`brand-red`, shapes and ≥24px text only); `--color-bg-*`, `--color-text-*`, `--color-border-*`, `--color-surface-soft`; shape, elevation and easing (`--radius-chip/control/action/card/panel/pill`, `--shadow-card/float`, `--ease-out-soft`). |
-| Legacy scale | `:root` | `--text-*`, `--fw-*`, `--lh-*`, `--ls-*`, the legacy `--radius-sm/md/lg/xl/2xl/full` values and `--container-*`. The legacy radius values stay untouched until the Phase 1 codemod. |
-| Rhythm | `:root` + `@media (max-width: 767px)` | `--section-py` (5rem / 3.5rem), `--section-py-sm` (3rem / 2.5rem), `--section-py-lg` (8rem / 5rem). Declared; consumed from Phase 1. |
+| Legacy scale | `:root` | `--text-*`, `--fw-*`, `--lh-*`, `--ls-*` and `--container-*`. The legacy `--radius-sm/md/lg/xl/2xl/full` declarations were **removed in Phase 1** (26 December 2026, PR #221); radius tokens now come only from the semantic `@theme` scale. |
+| Rhythm | `:root` + `@media (max-width: 767px)` | `--section-py` (5rem / 3.5rem), `--section-py-sm` (3rem / 2.5rem), `--section-py-lg` (8rem / 5rem). Declared; still zero consumers (adoption is Phase 2/3). |
 | Motion | `:root` | `--motion-fast: 150ms`, `--motion-base: 200ms`. Components use Tailwind's `duration-150` / `duration-200`. |
 
 Generated utilities the primitives use: `rounded-chip|control|action|card|panel|pill`,
@@ -701,8 +706,8 @@ The design-system section of `verify:build` asserts that:
 
 - the single red token (`--color-brand-red: #CE1124`, with no derived red variant
   anywhere in `src/`) plus the shape, shadow, easing, motion and section-rhythm token
-  declarations are present in `src/index.css`, and the legacy `:root` radius values
-  have not changed;
+  declarations are present in `src/index.css`, and no legacy `:root` `--radius-*`
+  declarations remain (the 6/10/12/16/24/pill scale is the only radius scale);
 - the primitive files exist; `src/styles/ui.css` never uses `brand-red` as a text
   colour; and `src/components/ui/**` contains no raw hex, no sub-12px arbitrary text
   class, no `transition-all` and no thick coloured side stripe;
@@ -711,17 +716,24 @@ The design-system section of `verify:build` asserts that:
 - `DesignCatalogue` stays lazy, gated behind `isAdmin + ?design`, ships as its own chunk,
   and appears in no built HTML, XML or site-search-index file;
 - the built CSS actually emits the new radius, shadow and easing utilities and the motion
-  variables.
+  variables;
+- **Phase 1 (blocking since 26 December 2026, PR #221):** `--text-xs--line-height: 1.5`
+  is declared; a repo-wide scan of `src/` and `scripts/prerender.ts` finds 0 sub-12px
+  arbitrary text utilities, 0 `transition-all` and 0 legacy radius classes or
+  `var(--radius-*)`; and the QuickAnswer label uses the Meta step.
 
-The repo-wide 12px-floor and `transition-all` gates are **not blocking yet**: 442 legacy
-sub-12px usages and 111 `transition-all` usages remain across the rest of `src/`. They
-become blocking in Phase 1 after the codemod
+The repo-wide 12px-floor, named-motion and radius gates are **blocking** since Phase 1
+(PR #221): before the codemod the source held 442 sub-12px usages and 107 code
+`transition-all` usages outside `src/components/ui/`; the codemod removed them and
+`verify:build` (683 checks) fails on any regression
 (`docs/design/12-design-system-code-layer.md`).
 
 ### Adoption status
 
-Foundation only. No public page consumes the primitives yet; the internal catalogue does.
-The adoption sequence is in `docs/design/11-design-strategy-2026-12-24.md` § 11 and
+Phase 1 codemod landed (26 December 2026, PR #221) — the type floor, named transitions
+and semantic radius scale are applied and guarded. No public page consumes the shared
+primitives yet; the internal catalogue does. The adoption sequence is in
+`docs/design/11-design-strategy-2026-12-24.md` § 11 and
 `docs/design/12-design-system-code-layer.md`; blog bodies wait for the content upgrade.
 
 ## Do's and Don'ts
