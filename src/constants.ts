@@ -1091,6 +1091,94 @@ export const VISA_DATA: VisaGuide[] = [
 }`
     }
   },
+  {
+    id: "sri-lanka-visa",
+    country: "Sri Lanka",
+    requirementType: "ETA (electronic travel authorisation)",
+    costBdt:
+      "Sri Lanka's ETA portal publishes no fee for a Bangladeshi applicant — Bangladesh is not on the list of 40 nationalities that receive a free ETA, so the amount is shown when you apply at eta.gov.lk. Apply only there",
+    processingTime:
+      "No guaranteed processing time is published; apply several days before departure and monitor the application status on the portal",
+    documentChecklist: [
+      {
+        category: "Official ETA checklist (verify on the portal before you apply)",
+        items: [
+          "Passport valid beyond your planned stay, with at least two blank pages; the portal's own rules govern minimum validity, so confirm them at application and meet any stricter airline requirement",
+          "A completed ETA application submitted through the official portal at eta.gov.lk only — there is no Sri Lankan visa on arrival at the airport",
+          "A recent photograph and the travel and accommodation details the application form requests",
+          "A confirmed return or onward ticket and evidence that you can fund the stay",
+          "Check the portal's nationality list before paying: 40 named nationalities receive a free 30-day ETA, and Bangladesh is not among them, so expect a fee to be shown at the payment step",
+          "Do not rely on any 'free ETA' or 'SAARC rate' figure from a third-party site: the free-ETA list is nationality-specific and a Bangladeshi passport is not on it"
+        ]
+      }
+    ],
+    stepByStep: [
+      "Go to the official Sri Lanka ETA portal at eta.gov.lk and read its nationality notice. Do not start from a search result, an agent's page or a third-party 'Sri Lanka visa' site — those charge a service fee on top of whatever the government charges, and some claim the ETA is free when it is not free for a Bangladeshi passport.",
+      "Complete the application on the official portal and upload the photograph and travel documents it asks for. The form requests your itinerary and accommodation details.",
+      "Pay only on the official portal. The fee is displayed at the payment step; this guide does not print an amount because the ETA portal publishes no fee for a Bangladeshi applicant. Read your own total there, and treat any third-party figure as a service charge on top of the government fee.",
+      "Wait for the ETA before you book anything non-refundable. The portal publishes no guaranteed processing time, so apply several days ahead of your travel date and check the application status rather than assuming a decision has been made.",
+      "Travel with the approved ETA, your passport, your return or onward ticket and your accommodation details. An ETA is an authorisation to travel; the immigration officer at the port of entry still makes the final admission decision."
+    ],
+    quickAnswer:
+      "A Bangladeshi passport holder needs an ETA (electronic travel authorisation) for Sri Lanka, applied for online at the official portal eta.gov.lk before departure — there is no visa on arrival. The ETA is free for 40 named nationalities, but Bangladesh is not on that list, and the portal publishes no fee for it, so this guide prints no amount: the figure appears at the payment step of your own application. Apply only on the official portal, and treat any third-party price — including an agency's 'from $129' — as a service charge on top of the government fee, not the fee itself.",
+    keyFacts: [
+      { label: "Entry Route", value: "ETA approved before departure via eta.gov.lk; no visa on arrival" },
+      { label: "Fee", value: "Not published for Bangladesh; shown at the portal's payment step" },
+      { label: "Permitted Stay", value: "30 days, extendable in-country if the portal's rules still apply" },
+      { label: "Where To Apply", value: "Official portal only; third-party sites add a service fee" }
+    ],
+    faqs: [
+      {
+        question: "How much is the Sri Lanka ETA for a Bangladeshi passport holder?",
+        answer:
+          "The official ETA portal does not publish a fee for a Bangladeshi applicant: it states that 40 named nationalities receive a free ETA, and Bangladesh is not one of them, and the fee page prints no table. So this guide does not print one either. The amount is shown at the payment step of your own application on eta.gov.lk. GOV.UK's 'ETA is free' refers to British citizens, and an agency's quoted price is a service charge, not the government fee."
+      },
+      {
+        question: "Do Bangladeshi citizens need a visa for Sri Lanka?",
+        answer:
+          "You need an ETA before you travel, and there is no visa on arrival — Sri Lanka ended it for most nationalities. Apply through the official portal at eta.gov.lk, the only place the application is made. Confirm your own nationality against the portal's list rather than relying on a summary from another site, because the free-ETA list is nationality-specific."
+      },
+      {
+        question: "How long does the Sri Lanka ETA take to process?",
+        answer:
+          "The portal publishes no guaranteed processing time, so no honest figure can be given. Apply several days before your travel date, monitor the application status on the portal, and do not book non-refundable flights or accommodation until the ETA is approved."
+      },
+      {
+        question: "Is it safe to apply for a Sri Lanka ETA through an agent?",
+        answer:
+          "The application is made on the official portal at eta.gov.lk. An agent can help you assemble documents, but any price they quote includes a service charge on top of the government fee, and some sites are not affiliated with the Sri Lankan government at all. If you use help, apply the same test as anywhere else: ask for the government fee and the service fee as two separate numbers in writing."
+      }
+    ],
+    schemaMarkup: {
+      type: "GovernmentService + FAQPage",
+      description: "Sri Lanka ETA guide for Bangladeshi citizens, with no fee published by the official portal",
+      code: `{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "GovernmentService",
+      "name": "Sri Lanka ETA for Bangladeshi Citizens",
+      "serviceType": "Electronic Travel Authorization",
+      "provider": {
+        "@type": "GovernmentOrganization",
+        "name": "Government of Sri Lanka"
+      },
+      "areaServed": "Bangladesh"
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to apply for a Sri Lanka ETA from Bangladesh",
+      "step": [
+        { "@type": "HowToStep", "text": "Read the nationality notice on the official Sri Lanka ETA portal at eta.gov.lk." },
+        { "@type": "HowToStep", "text": "Complete the application on the official portal and upload the photograph and travel documents it requests." },
+        { "@type": "HowToStep", "text": "Pay on the official portal and read the fee shown at the payment step, because the portal publishes no fee for a Bangladeshi applicant." },
+        { "@type": "HowToStep", "text": "Wait for the ETA before booking anything non-refundable, and travel with the approved ETA, passport, return ticket and accommodation details." }
+      ]
+    }
+  ]
+}`
+    }
+  },
   SAUDI_VISA,
 ];
 

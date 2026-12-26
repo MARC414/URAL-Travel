@@ -540,6 +540,7 @@ function getCountryVisaId(country: string): string {
   if (c === "singapore") return "singapore-visa";
   if (c === "maldives") return "maldives-visa";
   if (c === "kenya") return "kenya-visa";
+  if (c === "sri lanka") return "sri-lanka-visa";
   return "nepal-visa";
 }
 
