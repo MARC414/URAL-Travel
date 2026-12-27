@@ -424,7 +424,7 @@ export default function BlogIndexRouteView({ context }: RouteViewProps) {
                               <span>
                                 {isBn ? "সম্পূর্ণ ব্লগ পড়ুন · Read Full Blog" : "Read Full Blog"}
                               </span>
-                              <ArrowRight size={14} className="text-[#F6B73C] group-hover:text-brand-navy transition-transform group-hover:translate-x-0.5" />
+                              <ArrowRight size={14} className="text-brand-gold group-hover:text-brand-navy transition-transform group-hover:translate-x-0.5" />
                             </span>
                             <span className="mt-2 flex items-center gap-1 text-xs font-medium text-slate-500">
                               <ExternalLink size={11} aria-hidden="true" />

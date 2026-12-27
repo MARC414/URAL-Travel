@@ -36,6 +36,9 @@ This register records the source and attribution obligations for the site's loca
 | `uk_tp_flights_hero` | `/uk` flight-partner card | AI-generated for URAL Travel; modern terminal departures display with all flight information intentionally unreadable | No third-party photo attribution required. |
 | `uk_tp_hotels_hero` | `/uk` hotel-partner card | AI-generated for URAL Travel; warm boutique hotel lobby with lounge seating and floral arrangement | No third-party photo attribution required. |
 | `uk_tp_experiences_hero` | `/uk` tours-and-attractions partner card | AI-generated for URAL Travel; diverse adult walking-tour group beside Westminster and Big Ben | No third-party photo attribution required. |
+| `uae_green_visa_freelancer_20261227` | UAE Green visa freelancer/self-employed blog cover, EN/BN | AI-generated illustrative cover for URAL Travel; a laptop worker beside a Dubai skyline window | No third-party photo attribution required; illustrative, not documentary photography. |
+| `uae_retirement_jobseeker_20261227` | UAE retirement/jobseeker blog cover, EN/BN | AI-generated illustrative cover for URAL Travel; an older writer with a notebook, passport and reading lamp | No third-party photo attribution required; illustrative, not documentary photography. |
+| `uae_blue_visa_environment_20261227` | UAE Blue visa environmental-contributor blog cover, EN/BN | AI-generated illustrative cover for URAL Travel; a woman holding a young plant beside a Dubai skyline window | No third-party photo attribution required; illustrative, not documentary photography. |
 
 Visible credit overlays are omitted for the currently used public-domain flight image, Pexels hotel photo, and generated artwork; source links remain here for provenance. The former Changi image is CC BY-SA 4.0 and requires appropriate attribution and licence information if used again. Re-check licence requirements before using, replacing or re-licensing any source image.
 

@@ -1,7 +1,7 @@
 ---
 slug: uae-green-visa-freelancers-bangladesh-2027
 status: scheduled
-publishDate: "2026-12-31"
+publishDate: "2026-12-27"
 title: "UAE Green visa for Bangladeshis: the 5-year self-sponsored residence, checked against u.ae (24 Dec 2026)"
 titleBn: "বাংলাদেশিদের জন্য UAE গ্রিন ভিসা: ৫ বছরের স্ব-স্পনসর বাসস্থান, u.ae যাচাই (২৪ ডিসে ২০২৬)"
 summary: "Checked 24 December 2026. The UAE Green visa is a renewable 5-year residence visa that needs no sponsor and lets you sponsor your family. u.ae lists three eligible categories — skilled workers, freelancers and self-employed, and investors and business partners — and the page was updated on 28 July 2026. This article separates those three categories from the remote-work visa, which is a separate one-year route with a USD 3,500 monthly salary threshold."
@@ -17,9 +17,9 @@ authorBn: ফারহান মোমেন (ফাউন্ডার ও ট�
 readTime: 8 min read
 readTimeBn: ৮ মিনিট পঠন
 updatedAt: "2026-12-24"
-coverImage: passport_card_travel_desk_1790430035290
-coverAltEn: "A passport, bank card and travel folder on a desk — the documents a Green visa applicant has to assemble."
-coverAltBn: "ডেস্কে পাসপোর্ট, ব্যাংক কার্ড ও ট্রাভেল ফোল্ডার — গ্রিন ভিসা আবেদনকারীর যে নথিগুলো জোগাড় করতে হয়।"
+coverImage: uae_green_visa_freelancer_20261227
+coverAltEn: "A man working on a laptop beside a window overlooking the Dubai skyline."
+coverAltBn: "জানালার বাইরে দুবাইয়ের স্কাইলাইন দেখে ল্যাপটপে কাজ করছেন একজন ব্যক্তি।"
 seoTitle: "UAE Green Visa for Bangladeshis (2026): Categories, 5-Year Residence and the Remote-Work Difference"
 seoDescription: "What u.ae actually publishes about the Green visa: the three eligible categories, the 5-year renewable term, no sponsor and family sponsorship. How it differs from the one-year remote-work visa and its USD 3,500 salary threshold (checked 24 Dec 2026)."
 seoTitleBn: "বাংলাদেশিদের জন্য UAE গ্রিন ভিসা (২০২৬): ক্যাটাগরি, ৫ বছরের বাসস্থান আর রিমোট-ওয়ার্কের পার্থক্য"

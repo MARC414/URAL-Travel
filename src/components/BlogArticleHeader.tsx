@@ -56,7 +56,7 @@ export function BlogArticleHeader({ post, canonicalPost, locale, coverImage }: B
           loading="eager"
           fetchPriority="high"
           decoding="async"
-          className="aspect-[16/9] w-full object-cover object-center"
+          className="aspect-[16/10] w-full object-cover object-center"
         />
       </figure>
       <QuickAnswer

@@ -1,7 +1,7 @@
 ---
 slug: uae-blue-visa-bangladesh-2027
 status: scheduled
-publishDate: "2027-01-12"
+publishDate: "2026-12-29"
 title: "UAE Blue visa for Bangladeshis: the 10-year residence for environmental contributors, checked against u.ae (24 Dec 2026)"
 titleBn: "বাংলাদেশিদের জন্য UAE ব্লু ভিসা: পরিবেশকর্মীদের জন্য ১০ বছরের বাসস্থান, u.ae যাচাই (২৪ ডিসে ২০২৬)"
 summary: "Checked 24 December 2026. The UAE Blue visa is a 10-year residence visa for people who have made an exceptional contribution to environmental protection and sustainability, inside or outside the UAE. u.ae (updated 20 October 2026) lists who it covers — members of international organisations and companies, association and NGO members, global award winners, and distinguished activists and researchers — and states that applications go to the ICP or through nomination by competent UAE authorities."
@@ -17,9 +17,9 @@ authorBn: ফারহান মোমেন (ফাউন্ডার ও ট�
 readTime: 7 min read
 readTimeBn: ৭ মিনিট পঠন
 updatedAt: "2026-12-24"
-coverImage: dubai_destination_1781544180311
-coverAltEn: "The Dubai skyline at night, with the Burj Khalifa lit against the city."
-coverAltBn: "রাতে দুবাইয়ের স্কাইলাইন, শহরের পটভূমিতে আলোকিত বুর্জ খলিফা।"
+coverImage: uae_blue_visa_environment_20261227
+coverAltEn: "A woman holding a young plant beside a window overlooking Dubai."
+coverAltBn: "দুবাইয়ের স্কাইলাইন দেখা জানালার পাশে একটি ছোট গাছ হাতে ধরে আছেন এক নারী।"
 seoTitle: "UAE Blue Visa for Bangladeshis (2026): 10-Year Residence for Environmental Contributors"
 seoDescription: "What u.ae actually publishes about the Blue visa (updated 20 Oct 2026): a 10-year residence visa for environmental and sustainability contributors, who it covers and how to apply. Checked 24 Dec 2026."
 seoTitleBn: "বাংলাদেশিদের জন্য UAE ব্লু ভিসা (২০২৬): পরিবেশকর্মীদের জন্য ১০ বছরের বাসস্থান"
