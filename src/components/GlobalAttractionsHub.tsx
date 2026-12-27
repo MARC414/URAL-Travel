@@ -144,7 +144,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
             >
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono uppercase tracking-wider font-extrabold px-2 py-0.5 rounded-chip bg-black/15">
+                  <span className="text-xs font-mono font-extrabold px-2 py-0.5 rounded-chip bg-black/15">
                     {isBn ? "Tiqets ইঞ্জিন" : "Powered by Tiqets"}
                   </span>
                   <span className="text-xs font-bold">🇬🇧 🇫🇷 🇮🇹 🇺🇸 🇳🇱 🇵🇹</span>
@@ -175,7 +175,7 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
             >
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono uppercase tracking-wider font-extrabold px-2 py-0.5 rounded-chip bg-black/15">
+                  <span className="text-xs font-mono font-extrabold px-2 py-0.5 rounded-chip bg-black/15">
                     {isBn ? "Klook ইঞ্জিন" : "Powered by Klook"}
                   </span>
                   <span className="text-xs font-bold">🇦🇪 🇹🇭 🇲🇾 🇸🇬 🇲🇻 🇳🇵</span>
@@ -207,10 +207,10 @@ export const GlobalAttractionsHub: React.FC<GlobalAttractionsHubProps> = ({
           {/* 1. 9-CITY SELECTOR BAR */}
           <div className="bg-white border border-slate-200 rounded-panel p-4 sm:p-5 shadow-sm space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500">
+              <span className="text-xs font-mono font-bold text-slate-500">
                 {isBn
                   ? "১. আপনার গন্তব্য শহর নির্বাচন করুন (৯টি গ্লোবাল হাব):"
-                  : "1. SELECT YOUR CITY HUB (9 ICONIC WESTERN DESTINATIONS):"}
+                  : "1. Select your city hub (9 iconic western destinations):"}
               </span>
               <a
                 href={TIQETS_PARTNER_LINK}

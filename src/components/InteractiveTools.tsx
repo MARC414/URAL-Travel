@@ -362,7 +362,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
                 const categoricalItems = checklist.filter(item => item.category === category);
                 return (
                   <div key={category} className="space-y-2">
-                    <span className="text-xs font-bold text-brand-navy font-mono uppercase tracking-wider block border-l-2 border-brand-navy pl-2 mb-2">{category} Items</span>
+                    <span className="text-xs font-bold text-brand-navy font-mono block border-l-2 border-brand-navy pl-2 mb-2">{category} Items</span>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
                       {categoricalItems.map((item) => (
                         <button
@@ -751,7 +751,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
 
             {/* Travel Agent Tip */}
             <div className="ural-panel bg-slate-50 border border-border-subtle p-5 space-y-2">
-              <div className="flex items-center gap-2 text-xs font-bold text-brand-navy uppercase tracking-wider">
+              <div className="flex items-center gap-2 text-xs font-bold text-brand-navy">
                 <span>Senior Ticketing Consultant Advice for Inbound Callers</span>
               </div>
               <p className="text-xs text-slate-700 leading-relaxed">

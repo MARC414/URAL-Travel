@@ -1,6 +1,6 @@
 # Design system v2 — code layer (foundation)
 
-Status: **foundation merged to `main` (PR #210, `a44140e`) — code layer only; nothing is deployed.** Phase 1 codemod landed in `main` (PR #221, `1225295`): the repo-wide 12px floor, named transitions and semantic radius scale are applied and guarded. Phase 2/3 surfaces landed in `main` (PR #224, `070c798`): FilterTabs on `/blog`, `/experiences` and Travel Essentials; CheckedStamp on dated guides with real reference counts; Email Updates demoted to a utility-row text link with a 40+64px shrinking header; compact mobile consent sheet and 44px WhatsApp launcher. No copy, data or price change and nothing deployed. Deployment needs the owner's separate explicit approval (`AGENTS.md`). Merge records: [`docs/handoff/2026-12-24-design-system-foundation.md`](../handoff/2026-12-24-design-system-foundation.md) (PR #210), [`docs/handoff/2026-12-24-design-system-one-red-token.md`](../handoff/2026-12-24-design-system-one-red-token.md) (PR #212), [`docs/handoff/2026-12-24-design-system-critical-reset-layer.md`](../handoff/2026-12-24-design-system-critical-reset-layer.md) (PR #214), [`docs/handoff/2026-12-26-design-system-phase-1-codemod.md`](../handoff/2026-12-26-design-system-phase-1-codemod.md) (PR #221), [`docs/handoff/2026-12-26-design-system-phase-2-3-surfaces.md`](../handoff/2026-12-26-design-system-phase-2-3-surfaces.md) (PR #224).
+Status: **foundation merged to `main` (PR #210, `a44140e`) — code layer only; nothing is deployed.** Phase 1 codemod landed in `main` (PR #221, `1225295`): the repo-wide 12px floor, named transitions and semantic radius scale are applied and guarded. Phase 2/3 surfaces landed in `main` (PR #224, `070c798`): FilterTabs on `/blog`, `/experiences` and Travel Essentials; CheckedStamp on dated guides with real reference counts; Email Updates demoted to a utility-row text link with a 40+64px shrinking header; compact mobile consent sheet and 44px WhatsApp launcher. Phase 3 visual moments landed in `main` (PR #226, `18dd4eb`): door-page photo heroes, cost-ledger calculator styling, blog-body FAQ accordion/tables/prose links through the shared parser, card clamps, section-rhythm adoption and T5 label normalisation — owner visual sign-off still pending; not deployed. No copy, data or price change and nothing deployed. Deployment needs the owner's separate explicit approval (`AGENTS.md`). Merge records: [`docs/handoff/2026-12-24-design-system-foundation.md`](../handoff/2026-12-24-design-system-foundation.md) (PR #210), [`docs/handoff/2026-12-24-design-system-one-red-token.md`](../handoff/2026-12-24-design-system-one-red-token.md) (PR #212), [`docs/handoff/2026-12-24-design-system-critical-reset-layer.md`](../handoff/2026-12-24-design-system-critical-reset-layer.md) (PR #214), [`docs/handoff/2026-12-26-design-system-phase-1-codemod.md`](../handoff/2026-12-26-design-system-phase-1-codemod.md) (PR #221), [`docs/handoff/2026-12-26-design-system-phase-2-3-surfaces.md`](../handoff/2026-12-26-design-system-phase-2-3-surfaces.md) (PR #224); Phase 3 record: [`docs/handoff/2026-12-27-design-system-phase-3-visual-moments.md`](../handoff/2026-12-27-design-system-phase-3-visual-moments.md).
 
 **Palette correction, 24 December 2026 (owner ruling, one red token):** every existing URAL brand colour stays and there is exactly one red token, `--color-brand-red: #CE1124`, used for shapes and text at 24px and above only. The four derived red variants from the Phase 0 foundation (`brand-red-dark`, `brand-red-ink`, `brand-red-soft`, `brand-red-on-navy`) were removed from `src/index.css` and every consumer; this file, `DESIGN.md` and the strategy are amended in place.
 
@@ -9,6 +9,8 @@ Status: **foundation merged to `main` (PR #210, `a44140e`) — code layer only; 
 **Phase 1 codemod, 26 December 2026 (the floor and the rhythms):** 442 sub-12px arbitrary text utilities became `text-xs` (with `--text-xs--line-height: 1.5` in `@theme`), 107 `transition-all` uses became named transitions at ≤200ms, 990 legacy radius classes/variables moved to the 6/10/12/16/24/pill tokens and the legacy `:root --radius-*` declarations were removed. Converted labels are sentence case with tracking 0; the two page eyebrows and the QuickAnswer label keep the 12/600/0.12em uppercase step. The repo-wide floor/motion/radius gates are now blocking in `verify:build` (683 checks passed). Record: [`docs/handoff/2026-12-26-design-system-phase-1-codemod.md`](../handoff/2026-12-26-design-system-phase-1-codemod.md).
 
 **Phase 2/3 surfaces, 26 December 2026:** the concrete PR 3 surfaces from §4 item 2 are adopted — `FilterTabs` on `/blog`, both `/experiences` strips and Travel Essentials; `CheckedStamp` directly after QuickAnswer on `BlogArticleHeader` and `CostPlanningGuide` when real `updatedAt` and reference count exist; Email Updates demoted to a utility-row text link in a 40px utility + 64px primary (104px) header that hides the utility row after 120px of scroll and is a single 64px row below 1280px; compact mobile consent sheet (`max-h-[34dvh]`, copy unchanged) with Customize in the heading row; 44px WhatsApp launcher hidden while consent is open. `verify:build` is at 684 checks. Record: [`docs/handoff/2026-12-26-design-system-phase-2-3-surfaces.md`](../handoff/2026-12-26-design-system-phase-2-3-surfaces.md).
+
+**Phase 3 visual moments, 27 December 2026 (merged to `main` in PR #226, `18dd4eb`; owner visual sign-off still pending):** the remaining public-page adoption from §4 item 3 — photo heroes on `/destinations`, `/experiences`, `/tools` and `/costs` (shared `DOOR_PAGE_HEROES` data, AVIF LCP preloads, legacy text-only Bengali hubs excluded); the cost-ledger styling on `TripCostEstimator` and `UmrahBudgetCalculator` (`.ural-ledger*` helpers, data hooks kept); the shared blog-body parser `src/utils/blogBody.ts` driving `Accordion` FAQ details, `DataTable`/`.ural-table` tables and `.ural-prose-link` links in React and prerender; two-line card clamps on destination/visa/hotel/editorial/blog cards; `.ural-section-py*` utilities consuming the rhythm tokens; and T5 normalisation of every non-allowlisted uppercase/wide-tracking label. The three longest guides had no `inlineFigure` data, so the mid-page figure task was not applicable without new caption copy; the existing `[[figure]]` posts already had EN/BN parity and gained a guard. `verify:build` is at 691 checks and `test:phase3-visual-moments` covers 28 checks. Record: [`docs/handoff/2026-12-27-design-system-phase-3-visual-moments.md`](../handoff/2026-12-27-design-system-phase-3-visual-moments.md).
 
 The contract is [`DESIGN.md`](../../DESIGN.md). The audit is
 [`10-deep-audit-2026-12-24.md`](10-deep-audit-2026-12-24.md); the strategy and phase
@@ -27,7 +29,7 @@ All additive. Nothing already consumed by a public page changes value.
 | Elevation | `@theme` | `--shadow-card: 0 1px 2px rgba(11, 20, 38, 0.05)`, `--shadow-float: 0 12px 32px rgba(11, 20, 38, 0.10)` → `shadow-card`, `shadow-float`. Flat has no token. The three-shadow limit. |
 | Easing | `@theme` | `--ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1)` → `ease-out-soft`. |
 | Motion | `:root` | `--motion-fast: 150ms`, `--motion-base: 200ms` (plain custom properties: `--duration-*` is not a Tailwind namespace). |
-| Section rhythm | `:root` + `@media (max-width: 767px)` | Existing `--section-py` (5rem → 3.5rem), `--section-py-sm` (3rem → 2.5rem), `--section-py-lg` (8rem → 5rem). Still zero consumers. |
+| Section rhythm | `:root` + `@media (max-width: 767px)` | Existing `--section-py` (5rem → 3.5rem), `--section-py-sm` (3rem → 2.5rem), `--section-py-lg` (8rem → 5rem). **Consumed since Phase 3 (27 December 2026)** by the `.ural-section-py`, `.ural-section-py-sm` and `.ural-section-py-lg` utilities in `src/index.css`. |
 | Red token | `@theme` | `--color-brand-red: #CE1124` only — shapes and >=24px text (owner ruling, 24 December 2026). The four derived red variants listed in the foundation record were removed. |
 | Legacy radius | `:root` | **Resolved in Phase 1 (26 December 2026, PR #221):** the legacy `--radius-sm/md/lg/xl/2xl/full` declarations (including the retired 20px step) were removed from `src/index.css`, and every class/variable consumer moved to the semantic scale (`chip/control/card/panel/pill`). The 6/10/12/16/24/9999px scale is now the only radius scale. |
 
@@ -42,8 +44,8 @@ All additive. Nothing already consumed by a public page changes value.
 | `CheckedStamp`, `hasCheckedStampData` | `CheckedStamp.tsx` | The Checked Stamp | `updatedAt` (required to render), `sourceCount`, `sources`, `sourceHref`, `tone`, `locale: en \| bn`. 28px square, 1.5px border, 14px St George cross; 12px/600 line. Red only on the square border and cross (navy tone: gold border, red cross, ivory text). `sources` → button with `aria-expanded`; `sourceHref` → anchor; neither → static span. |
 | `DeadlineStrip` | `DeadlineStrip.tsx` | Deadline strip | `icon` override; `bg-bg-subtle` surface, 2px `brand-red` top rule, `brand-red` calendar mark, navy 14px/600 text. |
 | `CrossRule` | `CrossRule.tsx` | Cross Rule and Next step | `tone: light \| navy`; 1px hairline broken by a 14px red cross (two spans, no surface mask); `aria-hidden`. |
-| `Accordion` | `Accordion.tsx` | FAQ / Callouts | `items: { id, question, answer }[]`, optional `groupName` → HTML `name` for exclusive accordions where supported; native `<details>/<summary>`; 48px summary. |
-| `DataTable` | `DataTable.tsx` | Tables | `caption`, `hideCaption`, `className`; wraps the `.ural-table` defaults; horizontal scroll on narrow screens. |
+| `Accordion` | `Accordion.tsx` | FAQ / Callouts | `items: { id, question, answer }[]`, optional `groupName` → HTML `name` for exclusive accordions where supported; native `<details>/<summary>`; 48px summary. Adopted in Phase 3 for the blog FAQ section (prerender mirrors the `details`/`summary` markup). |
+| `DataTable` | `DataTable.tsx` | Tables | `caption`, `hideCaption`, `className`; wraps the `.ural-table` defaults; horizontal scroll on narrow screens. Adopted in Phase 3 for blog-body markdown tables and `UmrahBudgetTable` (prerender emits `.ural-table-wrap` + `ural-table`). |
 
 `src/components/ui/index.ts` is the barrel; the catalogue imports only from it.
 
@@ -129,6 +131,20 @@ block) checks:
     keeps back-to-top at `bottom-[4.5rem] right-4` hidden while consent is open. A
     behavioural suite, `npm run test:phase23-surfaces` (21 checks), covers the same
     surfaces in happy-dom/static markup.
+12. **Phase 3 visual moments guard (27 December 2026):** the shared blog parser
+    (`src/utils/blogBody.ts`) drives `BlogPostRouteView.tsx` and `scripts/prerender.ts`;
+    built EN/BN blog pages contain `ural-accordion__item`, `ural-table-wrap` +
+    `ural-table` and `ural-prose-link` markup and no raw `[[figure]]` marker; the four door
+    pages carry the matching AVIF LCP preload (sizes + `fetchpriority="high"`) and
+    `ural-page-title` hero markup while the legacy Bengali hubs do not preload unseen
+    photos; built CSS emits `.ural-ledger*`, `.line-clamp-2` and `.ural-section-py*`; the
+    calculator chunks keep `ural-ledger__total`, `data-trip-estimate-total`,
+    `data-trip-estimate-source` and `data-umrah-budget-total`; the documented files carry
+    card clamps and section-rhythm adoption; and a source scan finds 0 non-allowlisted
+    `uppercase` / `tracking-wide|wider|widest|[...]` utilities, only `.section-eyebrow`
+    keeps `text-transform: uppercase` in CSS, and the CSS-only labels are normalised. A
+    behavioural suite, `npm run test:phase3-visual-moments` (29 checks), covers parser,
+    markup, door heroes, ledger, clamps, rhythm, T5 labels and `[[figure]]` parity.
 
 **Resolved in Phase 1 (26 December 2026, PR #221):** the repo-wide 12px floor and
 `transition-all` bans are now **blocking**. Before the codemod the source held 442
@@ -157,18 +173,26 @@ regression. The legacy `:root --radius-*` declarations are gone as well.
 - **Public pages are not restyled beyond the Phase 2/3 surfaces.** *(Resolved 26 December
   2026, PR #224: `FilterTabs` is now on `/blog`, both `/experiences` strips and Travel
   Essentials; `CheckedStamp` is placed after QuickAnswer on dated guides with references;
-  the header, consent sheet and WhatsApp launcher adopt the §6.6 layout. No other public
-  page is restyled; card clamps, prose-link rollout, section rhythm and the rest of the
-  Phase 3 programme remain open. See
-  [`docs/handoff/2026-12-26-design-system-phase-2-3-surfaces.md`](../handoff/2026-12-26-design-system-phase-2-3-surfaces.md).)*
+  the header, consent sheet and WhatsApp launcher adopt the §6.6 layout. Further resolved
+  27 December 2026 (PR #226, `18dd4eb`): door-page photo heroes, cost
+  ledger, blog-body FAQ/tables/prose links, card clamps, section rhythm and T5 label
+  normalisation are implemented and merged; owner visual sign-off is still pending. See
+  [`docs/handoff/2026-12-26-design-system-phase-2-3-surfaces.md`](../handoff/2026-12-26-design-system-phase-2-3-surfaces.md)
+  and [`docs/handoff/2026-12-27-design-system-phase-3-visual-moments.md`](../handoff/2026-12-27-design-system-phase-3-visual-moments.md).)*
 - **No repo-wide codemod.** Sub-12px classes, `transition-all`, radius normalisation and
   section-rhythm adoption are Phase 1. *(Resolved 26 December 2026: the Phase 1 codemod
-  landed in PR #221 — floor, named transitions and radius scale are done and guarded;
-  section-rhythm tokens still have zero consumers. See
+  landed in PR #221 - floor, named transitions and radius scale are done and guarded.
+  Resolved 27 December 2026: the section-rhythm tokens are consumed by the
+  `.ural-section-py*` utilities adopted on the page frame, home, door pages and cost
+  guides. See
   [`docs/handoff/2026-12-26-design-system-phase-1-codemod.md`](../handoff/2026-12-26-design-system-phase-1-codemod.md).)*
-- **No blog bodies, FAQ, accordion or tables touched.** The blog-body pass (FAQ accordion
-  adoption, styled tables, run-on/pipe parsing, photo heroes) waits for the content
-  upgrade to land; `Accordion` and `DataTable` are ready for it.
+- **No blog bodies, FAQ, accordion or tables touched.** *(Resolved 27 December 2026 on
+  (PR #226, `18dd4eb`): the blog-body pass landed - shared parser, FAQ
+  via `Accordion`/`details`, tables via `DataTable`/`.ural-table-wrap`, `.ural-prose-link`
+  inline links in React and prerender, in both locales. No article copy was rewritten and
+  no new figure caption was authored; the existing `[[figure]]` posts already had EN/BN
+  parity. See
+  [`docs/handoff/2026-12-27-design-system-phase-3-visual-moments.md`](../handoff/2026-12-27-design-system-phase-3-visual-moments.md).)*
 - **No copy pass, no new facts, no number or price edits**, no partner data, disclaimers or
   consent text changed. `src/data/blogContent.ts`, `bengaliContent.ts` and
   `content/blog/*.md` are untouched.
@@ -194,9 +218,16 @@ regression. The legacy `:root --radius-*` declarations are gone as well.
    `bottom-4 right-4` hidden while consent is open, back-to-top raised to
    `bottom-[4.5rem] right-4`. Record:
    [`docs/handoff/2026-12-26-design-system-phase-2-3-surfaces.md`](../handoff/2026-12-26-design-system-phase-2-3-surfaces.md).
-3. **After the content upgrade lands:** blog-body pass — FAQ accordion adoption via
-   `Accordion`, styled tables via `DataTable`, run-on block and inline-pipe row parsing in
-   prerender, blog photo heroes and mid-page moments.
+3. **Landed 27 December 2026 (PR #226, `18dd4eb`) - Phase 3 visual moments:** door-page photo heroes on
+   `/destinations`, `/experiences`, `/tools` and `/costs` (`DOOR_PAGE_HEROES`,
+   `EditorialPageHero`, AVIF LCP preloads; `/visa` already had its hero photo); cost-ledger
+   styling for `TripCostEstimator` and `UmrahBudgetCalculator`; blog-body FAQ accordion,
+   tables and prose links through `src/utils/blogBody.ts` in React and prerender; card
+   clamps; `.ural-section-py*` rhythm adoption; T5 label normalisation. The mid-page figure
+   item was not applicable (the three longest guides carry no `inlineFigure` data and
+   adding one would be new image/caption copy); the existing `[[figure]]` posts already had
+   EN/BN parity and gained a guard. Record:
+   [`docs/handoff/2026-12-27-design-system-phase-3-visual-moments.md`](../handoff/2026-12-27-design-system-phase-3-visual-moments.md).
 
 ## 5. Gate commands
 

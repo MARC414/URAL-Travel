@@ -101,6 +101,9 @@ export const RESPONSIVE_IMAGE_HEIGHTS: Readonly<Record<string, number>> = {
   "partners_hero_20261117": 675,
   "visas_hero_20261117": 675,
   "zamzam_ajwa_dates_1790484440926": 896,
+  "uae_blue_visa_environment_20261227": 800,
+  "uae_green_visa_freelancer_20261227": 800,
+  "uae_retirement_jobseeker_20261227": 800,
 };
 
 const RESPONSIVE_IMAGE_WIDTH = 1200;

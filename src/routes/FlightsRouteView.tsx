@@ -91,7 +91,7 @@ export default function FlightsRouteView({ context }: RouteViewProps) {
       <header className="space-y-4 lg:col-start-2 lg:col-span-3 lg:row-start-1">
 
         <EditorialPageHero
-          eyebrow={isBn ? "ফ্লাইট রুট গাইড" : "FLIGHT ROUTE GUIDE"}
+          eyebrow={isBn ? "ফ্লাইট রুট গাইড" : "Flight route guide"}
           title={isBn
             ? `${routeInfo?.fromBn ?? activeRoute.from} → ${routeInfo?.toBn ?? activeRoute.to} বিমান ভাড়া, সময় ও ভিসা গাইড`
             : `Flights from ${activeRoute.from} to ${activeRoute.to}`}
@@ -156,9 +156,9 @@ export default function FlightsRouteView({ context }: RouteViewProps) {
 
         <nav className="rounded-panel border border-slate-200 bg-white p-4 shadow-sm lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
 
-          <label htmlFor="mobile-flight-route-select" className="mb-3 block font-mono text-xs font-bold uppercase tracking-wider text-slate-600">
+          <label htmlFor="mobile-flight-route-select" className="mb-3 block font-mono text-xs font-bold text-slate-600">
 
-            {isBn ? "ফ্লাইট রুট নির্বাচন করুন:" : "SELECT FLIGHT ROUTE:"}
+            {isBn ? "ফ্লাইট রুট নির্বাচন করুন:" : "Select flight route:"}
 
           </label>
 

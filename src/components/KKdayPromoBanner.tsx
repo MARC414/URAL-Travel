@@ -263,7 +263,7 @@ export const KKdayPromoBanner: React.FC<KKdayPromoBannerProps> = ({
                         )}
                       </span>
                     </div>
-                    <div className="font-mono text-sm font-bold text-white tracking-wider flex items-center gap-1.5">
+                    <div className="font-mono text-sm font-bold text-white flex items-center gap-1.5">
                       <IconComponent size={14} className="text-cyan-400" />
                       <span>{v.code}</span>
                     </div>
@@ -306,7 +306,7 @@ export const KKdayPromoBanner: React.FC<KKdayPromoBannerProps> = ({
                   : "10.10 FLASH"
                 : isBn
                   ? "অফিশিয়াল ট্রাভেল পার্টনার"
-                  : "OFFICIAL TRAVEL PARTNER"}
+                  : "Official travel partner"}
             </span>
           </div>
 

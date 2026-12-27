@@ -129,7 +129,7 @@ export function HomeEditorialCardsSection({
       ref={revealRef}
       aria-labelledby="home-start-here"
       data-home-editorial-cards=""
-      className="ural-section w-full py-6 sm:py-8"
+      className="ural-section w-full ural-section-py-sm"
     >
       <div className="space-y-3">
         <p className="border-l-[3px] border-brand-gold pl-3 text-xs font-semibold text-amber-800">{t.eyebrow}</p>

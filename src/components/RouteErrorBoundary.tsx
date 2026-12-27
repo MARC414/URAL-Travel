@@ -107,7 +107,7 @@ export class RouteErrorBoundary extends React.Component<
           <button
             type="button"
             onClick={this.reload}
-            className="min-h-11 rounded-panel bg-[#F6B73C] px-5 py-3 text-sm font-black uppercase tracking-wider text-brand-navy transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="min-h-11 rounded-panel bg-[#F6B73C] px-5 py-3 text-sm font-black text-brand-navy transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             {isBn ? "পৃষ্ঠাটি আবার লোড করুন" : "Reload the page"}
           </button>

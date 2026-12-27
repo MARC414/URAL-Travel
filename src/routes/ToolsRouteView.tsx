@@ -8,6 +8,8 @@ import { BN_SERVICE_TOOLS_FAQS } from "../utils/bn-faq-schema";
 import { TravelIntelligence } from "../components/AeoInspector";
 
 import { SLUG_TO_TOOL_TAB, TOOL_PAGE_SEO, type ToolTabId } from "../utils/toolRoutes";
+import { EditorialPageHero } from "../components/EditorialPageHero";
+import { DOOR_PAGE_HEROES } from "../data/doorPageHeroes";
 
 
 
@@ -26,27 +28,45 @@ export default function ToolsRouteView({ context }: RouteViewProps) {
 
   return (
 
-          <div className="ural-route-stack">
+          <div className="ural-route-stack ural-section-py-sm">
 
-            <div className="border-b border-slate-200 pb-4">
+            {toolCopy ? (
 
-              <h1 className="ural-page-title font-serif text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              <div className="border-b border-slate-200 pb-4">
 
-                {toolCopy
-                  ? (isBn ? toolCopy.h1Bn : toolCopy.h1En)
-                  : (isBn ? "ট্রাভেল টুলস" : "Travel Tools")}
+                <h1 className="ural-page-title font-serif text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
 
-              </h1>
+                  {isBn ? toolCopy.h1Bn : toolCopy.h1En}
 
-              <p className="mt-3 max-w-prose text-sm leading-relaxed text-slate-600">
+                </h1>
 
-                {toolCopy
-                  ? (isBn ? toolCopy.subBn : toolCopy.subEn)
-                  : (isBn ? "কোটেশনভিত্তিক ট্রিপের হিসাব, তারিখসহ কারেন্সি রূপান্তর, বিমানবন্দরের কোড ও প্যাকিং চেকলিস্ট।" : "Quote-based trip estimates, dated currency conversion, airport codes and a packing checklist.")}
+                <p className="mt-3 max-w-prose text-sm leading-relaxed text-slate-600">
 
-              </p>
+                  {isBn ? toolCopy.subBn : toolCopy.subEn}
 
-            </div>
+                </p>
+
+              </div>
+
+            ) : (
+
+              <EditorialPageHero
+
+                eyebrow={isBn ? "ভ্রমণ পরিকল্পনার টুল" : "Travel planning tools"}
+
+                title={isBn ? "ট্রাভেল টুলস" : "Travel Tools"}
+
+                description={isBn ? "কোটেশনভিত্তিক ট্রিপের হিসাব, তারিখসহ কারেন্সি রূপান্তর, বিমানবন্দরের কোড ও প্যাকিং চেকলিস্ট।" : "Quote-based trip estimates, dated currency conversion, airport codes and a packing checklist."}
+
+                imageSrc={DOOR_PAGE_HEROES.tools.src}
+
+                imageAlt={isBn ? DOOR_PAGE_HEROES.tools.altBn : DOOR_PAGE_HEROES.tools.altEn}
+
+                imageSizes={DOOR_PAGE_HEROES.tools.sizes}
+
+              />
+
+            )}
 
 
 

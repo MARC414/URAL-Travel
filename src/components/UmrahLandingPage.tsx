@@ -1103,7 +1103,7 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
               },
             ].map((g) => (
               <div key={g.group} className="space-y-2">
-                <h4 className="text-xs font-mono font-semibold text-brand-navy uppercase tracking-wider">
+                <h4 className="text-xs font-mono font-semibold text-brand-navy">
                   {g.group}
                 </h4>
                 <ul className="space-y-2">

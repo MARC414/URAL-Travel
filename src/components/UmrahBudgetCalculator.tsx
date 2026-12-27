@@ -128,13 +128,13 @@ export function UmrahBudgetCalculator({ isBn, originCode }: { isBn: boolean; ori
           </button>
         </div>
         <div className="space-y-5">
-          <div role="status" aria-live="polite" aria-atomic="true" className="rounded-panel bg-brand-navy p-5 text-white space-y-3">
+          <div role="status" aria-live="polite" aria-atomic="true" className="ural-ledger rounded-panel bg-brand-navy p-5 text-white space-y-3">
             <h3 className="font-bold">
               {isBn ? "আপনার লেখা অঙ্কের যোগফল" : "Sum of your entered amounts"}
             </h3>
             {result.complete ? (
               <>
-                <p data-umrah-budget-total="true" className="text-2xl font-bold text-[#F6B73C]">
+                <p data-umrah-budget-total="true" className="ural-ledger__figure ural-ledger__total text-2xl font-bold text-brand-gold">
                   {displayCurrency === "USD"
                     ? formatConverted(result.totalBdt!, "USD", rates, isBn) ??
                       format(result.totalBdt!, "BDT")

@@ -1,7 +1,7 @@
 ---
 slug: uae-jobseeker-retirement-visa-bangladesh-2027
 status: scheduled
-publishDate: "2027-01-07"
+publishDate: "2026-12-28"
 title: "UAE retirement visa for Bangladeshis, and what u.ae actually publishes about jobseeker routes (24 Dec 2026)"
 titleBn: "বাংলাদেশিদের জন্য UAE রিটায়ারমেন্ট ভিসা, আর জবসিকার রুট নিয়ে u.ae আসলে কী প্রকাশ করে (২৪ ডিসে ২০২৬)"
 summary: "Checked 24 December 2026. The UAE retirement visa is a 5-year residence visa for people aged 55 or over who have worked at least 15 years and meet an income or savings threshold. u.ae (updated 28 July 2026) publishes the exact figures: AED 1 million in property plus AED 1 million in savings, or an annual income of AED 180,000, with Dubai requiring AED 240,000. For jobseekers, u.ae's visa index does not list a dedicated jobseeker residence page, so this article says that rather than quoting an agent's version of one."
@@ -17,9 +17,9 @@ authorBn: ফারহান মোমেন (ফাউন্ডার ও ট�
 readTime: 8 min read
 readTimeBn: ৮ মিনিট পঠন
 updatedAt: "2026-12-24"
-coverImage: passport_card_travel_desk_1790430035290
-coverAltEn: "A passport, bank card and travel folder on a desk — the documents a retirement or jobseeker applicant has to assemble."
-coverAltBn: "ডেস্কে পাসপোর্ট, ব্যাংক কার্ড ও ট্রাভেল ফোল্ডার — রিটায়ারমেন্ট বা জবসিকার আবেদনকারীর যে নথিগুলো জোগাড় করতে হয়।"
+coverImage: uae_retirement_jobseeker_20261227
+coverAltEn: "An older man writing in a notebook beside a passport and reading lamp."
+coverAltBn: "পাসপোর্ট ও পড়ার বাতির পাশে নোটবুকে লিখছেন একজন প্রবীণ ব্যক্তি।"
 seoTitle: "UAE Retirement Visa for Bangladeshis (2026): Age, Income and Savings Thresholds from u.ae"
 seoDescription: "The exact UAE retirement visa conditions from u.ae (updated 28 July 2026): age 55, 15 years' work, AED 1m property plus AED 1m savings or AED 180,000 income, and Dubai's AED 240,000 rule. Plus why no jobseeker residence page is published (checked 24 Dec 2026)."
 seoTitleBn: "বাংলাদেশিদের জন্য UAE রিটায়ারমেন্ট ভিসা (২০২৬): u.ae থেকে বয়স, আয় ও সঞ্চয়ের শর্ত"

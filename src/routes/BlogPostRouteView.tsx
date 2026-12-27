@@ -34,6 +34,8 @@ import { getArticleRelatedPosts } from "../utils/blogPresentation";
 import JourneyHelpPanel from "../components/JourneyHelpPanel";
 
 import { getVisibleBlogFaqSection } from "../utils/blogStructuredData";
+import { parseMarkdownTableBlock, splitBlogBlocks } from "../utils/blogBody";
+import { Accordion, DataTable } from "../components/ui";
 import { getBlogCoverImage as defaultGetBlogCoverImage } from "../utils/blogCoverImages";
 import { getBlogAeoSnippet50Words as defaultGetBlogAeoSnippet50Words } from "../utils/blogSnippets";
 
@@ -86,7 +88,7 @@ function HajjResourceDownloadCard({ isBengali }: { isBengali: boolean }) {
       className="my-5 rounded-panel border border-emerald-300 bg-emerald-50 p-5 shadow-sm"
       aria-label={isBengali ? "হজ প্রস্তুতির ডাউনলোড" : "Hajj preparation download"}
     >
-      <p className="mb-1 text-xs font-bold uppercase tracking-wide text-emerald-900">
+      <p className="mb-1 text-xs font-bold text-emerald-900">
         {isBengali ? "ডাউনলোড রিসোর্স · ইংরেজি PDF" : "Download resource · English PDF"}
       </p>
       <h2 className="ural-section-title font-serif text-lg font-bold leading-snug text-brand-navy">
@@ -121,85 +123,47 @@ function UmrahBudgetTable({ isBengali }: { isBengali: boolean }) {
           ? "১৪ অক্টোবর ২০২৬-এ রাখা চারজনের পরিবারের রুম-শেয়ারের পুরোনো reference বহাল আছে; ১৯ অক্টোবর ২০২৬-এ নতুন দাম যাচাই করা হয়নি।"
           : "The family-of-four-sharing reference carried forward on 14 October 2026 is retained; it was not re-priced on 19 October 2026."}
       </p>
-      <div className="overflow-x-auto rounded-panel border border-slate-200">
-        <table className="min-w-[42rem] w-full border-collapse text-left text-sm">
-          <caption className="sr-only">
-            {isBengali
-              ? "আগের প্রকাশিত ১০ দিনের Umrah পরিকল্পনা-হিসাব ও quote তুলনার সীমাবদ্ধতা"
-              : "Previously published 10-day Umrah estimate and comparison limitation"}
-          </caption>
-          <thead className="bg-slate-100 text-brand-navy">
-            <tr>
-              <th scope="col" className="border-b border-slate-200 px-4 py-3 font-semibold">
-                {isBengali ? "পরিকল্পনার বিষয়" : "Planning item"}
-              </th>
-              <th scope="col" className="border-b border-slate-200 px-4 py-3 font-semibold">
-                {isBengali ? "প্রকাশিত অঙ্ক / অবস্থা" : "Published figure / status"}
-              </th>
-              <th scope="col" className="border-b border-slate-200 px-4 py-3 font-semibold">
-                {isBengali ? "ভিত্তি ও সীমাবদ্ধতা" : "Basis and limitation"}
-              </th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-200">
-            <tr>
-              <th scope="row" className="px-4 py-3 font-semibold text-slate-800">
-                {isBengali ? "DIY Umrah মোট (জনপ্রতি)" : "DIY Umrah total (per person)"}
-              </th>
-              <td className="px-4 py-3 font-semibold text-brand-navy">BDT 1,16,000–1,32,000</td>
-              <td className="px-4 py-3 text-slate-700">
-                {isBengali
-                  ? "১০ দিন; চারজনের পরিবারের রুম-শেয়ার। আগের পরিকল্পনা-হিসাব; live quote নয়।"
-                  : "10 days; family of four sharing. Inherited planning estimate, not a live quote."}
-              </td>
-            </tr>
-            <tr>
-              <th scope="row" className="px-4 py-3 font-semibold text-slate-800">
-                {isBengali ? "এজেন্সি package-এর সঙ্গে তুলনা" : "Comparison with an agency package"}
-              </th>
-              <td className="px-4 py-3 text-slate-700">
-                {isBengali ? "একই ভিত্তির quote পাওয়া যায়নি" : "No matched quote captured"}
-              </td>
-              <td className="px-4 py-3 text-slate-700">
-                {isBengali
-                  ? "একই তারিখ, সময়কাল, room occupancy, flight ও অন্তর্ভুক্ত সেবা ধরে itemized quote ছাড়া সাশ্রয় অনুমান করা যাবে না।"
-                  : "Do not infer savings without an itemized quote on the same dates, duration, room occupancy, flight and inclusions."}
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <DataTable
+        hideCaption
+        className="[&>table]:min-w-[42rem]"
+        caption={
+          isBengali
+            ? "আগের প্রকাশিত ১০ দিনের Umrah পরিকল্পনা-হিসাব ও quote তুলনার সীমাবদ্ধতা"
+            : "Previously published 10-day Umrah estimate and comparison limitation"
+        }
+      >
+        <thead>
+          <tr>
+            <th scope="col">{isBengali ? "পরিকল্পনার বিষয়" : "Planning item"}</th>
+            <th scope="col">{isBengali ? "প্রকাশিত অঙ্ক / অবস্থা" : "Published figure / status"}</th>
+            <th scope="col">{isBengali ? "ভিত্তি ও সীমাবদ্ধতা" : "Basis and limitation"}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">{isBengali ? "DIY Umrah মোট (জনপ্রতি)" : "DIY Umrah total (per person)"}</th>
+            <td className="font-semibold text-brand-navy">BDT 1,16,000–1,32,000</td>
+            <td>
+              {isBengali
+                ? "১০ দিন; চারজনের পরিবারের রুম-শেয়ার। আগের পরিকল্পনা-হিসাব; live quote নয়।"
+                : "10 days; family of four sharing. Inherited planning estimate, not a live quote."}
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">{isBengali ? "এজেন্সি package-এর সঙ্গে তুলনা" : "Comparison with an agency package"}</th>
+            <td>{isBengali ? "একই ভিত্তির quote পাওয়া যায়নি" : "No matched quote captured"}</td>
+            <td>
+              {isBengali
+                ? "একই তারিখ, সময়কাল, room occupancy, flight ও অন্তর্ভুক্ত সেবা ধরে itemized quote ছাড়া সাশ্রয় অনুমান করা যাবে না।"
+                : "Do not infer savings without an itemized quote on the same dates, duration, room occupancy, flight and inclusions."}
+            </td>
+          </tr>
+        </tbody>
+      </DataTable>
     </section>
   );
 }
 
-
-/**
- * Markdown tables in a blog body.
- *
- * Every block used to render as a paragraph, so authored pipe tables reached
- * readers as literal `| Item | Source |` text. A real <table> is what the
- * content standard requires (and what AI extractors can read as rows).
- */
-const MD_TABLE_SEPARATOR = /^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?$/;
-
-function parseMarkdownTableBlock(block: string): { header: string[]; rows: string[][] } | null {
-  const lines = block
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter(Boolean);
-  if (lines.length < 2) return null;
-  if (!lines.every((line) => line.startsWith("|"))) return null;
-  if (!MD_TABLE_SEPARATOR.test(lines[1])) return null;
-  const cells = (line: string) =>
-    line
-      .replace(/^\|/, "")
-      .replace(/\|$/, "")
-      .split("|")
-      .map((cell) => cell.trim());
-  const [header, , ...rest] = lines;
-  return { header: cells(header), rows: rest.map(cells) };
-}
 
 export default function BlogPostRouteView({ context }: RouteViewProps) {
 
@@ -239,7 +203,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
               const articleBlocks = articleBody
 
-                ? resolveOfferTokens(sanitizeExpiredPromoText(articleBody), isBn ? "bn" : "en").split("\n\n")
+                ? splitBlogBlocks(resolveOfferTokens(sanitizeExpiredPromoText(articleBody), isBn ? "bn" : "en"))
 
                 : [];
 
@@ -694,7 +658,7 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
 
                           }}
 
-                          className="text-brand-navy font-semibold underline decoration-[#D4941A] decoration-2 underline-offset-3 hover:text-brand-emerald transition-colors cursor-pointer"
+                          className="ural-prose-link cursor-pointer"
 
                         >
 
@@ -781,9 +745,9 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
                     if (target.startsWith("/")) {
                       const pathKey = target.split(/[?#]/, 1)[0];
                       if (pathKey !== currentBlogPath) usedInternalPaths.add(pathKey);
-                      nodes.push(<a key={`${keyPrefix}-link-${index}`} href={getLocalizedRouteHref(target)} onClick={(e) => { e.preventDefault(); navigateTo(target); }} className="text-brand-navy font-semibold underline decoration-[#D4941A] decoration-2 underline-offset-3 hover:text-brand-emerald transition-colors cursor-pointer">{match[1]}</a>);
+                      nodes.push(<a key={`${keyPrefix}-link-${index}`} href={getLocalizedRouteHref(target)} onClick={(e) => { e.preventDefault(); navigateTo(target); }} className="ural-prose-link cursor-pointer">{match[1]}</a>);
                     } else {
-                      nodes.push(<a key={`${keyPrefix}-link-${index}`} href={target} target="_blank" rel={outboundLinkRel(target)} className="text-brand-navy font-semibold underline decoration-[#D4941A] decoration-2 underline-offset-3 hover:text-brand-emerald transition-colors">{match[1]}</a>);
+                      nodes.push(<a key={`${keyPrefix}-link-${index}`} href={target} target="_blank" rel={outboundLinkRel(target)} className="ural-prose-link">{match[1]}</a>);
                     }
                     cursor = match.index + match[0].length;
                     index += 1;
@@ -1060,50 +1024,34 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
                           if (markdownTable) {
                             const [head, ...bodyRows] = [markdownTable.header, ...markdownTable.rows];
                             return (
-                              <div
-                                key={bIdx}
-                                className="my-6 overflow-x-auto rounded-panel border border-slate-200"
-                              >
-                                <table className="min-w-[36rem] w-full border-collapse text-left text-sm">
-                                  <thead className="bg-slate-100 text-brand-navy">
-                                    <tr>
-                                      {head.map((cell, cellIndex) => (
-                                        <th
-                                          key={`th-${cellIndex}`}
-                                          scope="col"
-                                          className="border-b border-slate-200 px-4 py-3 align-top font-semibold"
-                                        >
-                                          {renderFormattedText(cell)}
-                                        </th>
-                                      ))}
-                                    </tr>
-                                  </thead>
-                                  <tbody>
-                                    {bodyRows.map((row, rowIndex) => (
-                                      <tr key={`tr-${rowIndex}`} className="border-b border-slate-100 last:border-0">
-                                        {row.map((cell, cellIndex) =>
-                                          cellIndex === 0 ? (
-                                            <th
-                                              key={`rh-${cellIndex}`}
-                                              scope="row"
-                                              className="px-4 py-3 align-top font-semibold text-slate-800"
-                                            >
-                                              {renderFormattedText(cell)}
-                                            </th>
-                                          ) : (
-                                            <td
-                                              key={`td-${cellIndex}`}
-                                              className="px-4 py-3 align-top text-slate-700"
-                                            >
-                                              {renderFormattedText(cell)}
-                                            </td>
-                                          )
-                                        )}
-                                      </tr>
+                              <DataTable key={bIdx} className="[&>table]:min-w-[36rem]">
+                                <thead>
+                                  <tr>
+                                    {head.map((cell, cellIndex) => (
+                                      <th key={`th-${cellIndex}`} scope="col">
+                                        {renderFormattedText(cell)}
+                                      </th>
                                     ))}
-                                  </tbody>
-                                </table>
-                              </div>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  {bodyRows.map((row, rowIndex) => (
+                                    <tr key={`tr-${rowIndex}`}>
+                                      {row.map((cell, cellIndex) =>
+                                        cellIndex === 0 ? (
+                                          <th key={`rh-${cellIndex}`} scope="row">
+                                            {renderFormattedText(cell)}
+                                          </th>
+                                        ) : (
+                                          <td key={`td-${cellIndex}`}>
+                                            {renderFormattedText(cell)}
+                                          </td>
+                                        )
+                                      )}
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </DataTable>
                             );
                           }
 
@@ -1178,59 +1126,27 @@ export default function BlogPostRouteView({ context }: RouteViewProps) {
                           );
 
                           if (faqSection) {
-
                             return (
-
                               <section
-
                                 key={bIdx}
-
                                 aria-labelledby="blog-article-faq-heading"
-
                                 className="space-y-4 pt-5"
-
                               >
-
                                 <h2
-
                                   id="blog-article-faq-heading"
-
                                   className="ural-section-title font-serif text-[22px] sm:text-[26px] font-bold text-brand-navy leading-[1.3] pb-2 border-b border-slate-200"
-
                                 >
-
                                   {faqSection.heading}
-
                                 </h2>
-
-                                <div className="space-y-4">
-
-                                  {faqSection.questions.map((faq, faqIdx) => (
-
-                                    <div key={faqIdx} className="space-y-1.5">
-
-                                      <h3 className="ural-card-title font-serif font-semibold text-brand-navy leading-[1.5]">
-
-                                        {faq.question}
-
-                                      </h3>
-
-                                      <p className="leading-[1.8] text-slate-800">
-
-                                        {faq.answer}
-
-                                      </p>
-
-                                    </div>
-
-                                  ))}
-
-                                </div>
-
+                                <Accordion
+                                  items={faqSection.questions.map((faq, faqIdx) => ({
+                                    id: `blog-faq-${bIdx}-${faqIdx}`,
+                                    question: faq.question,
+                                    answer: faq.answer,
+                                  }))}
+                                />
                               </section>
-
                             );
-
                           }
 
 

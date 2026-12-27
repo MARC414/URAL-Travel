@@ -25,6 +25,8 @@ import { TiqetsEmbedWidget } from "./TiqetsEmbedWidget";
 import { TravelIntelligence } from "./AeoInspector";
 import { Language } from "../translations";
 import { FilterTabs } from "./ui";
+import { ResponsiveImage } from "./ResponsiveImage";
+import { DOOR_PAGE_HEROES } from "../data/doorPageHeroes";
 
 interface ExperiencesPageProps {
   lang: Language;
@@ -574,10 +576,21 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
   ];
 
   return (
-    <div className="space-y-14 animate-fade-in">
+    <div className="ural-section-py-sm space-y-14 animate-fade-in">
       {/* 1. HERO SECTION — GLOBAL ATTRACTIONS & SKIP-THE-LINE HUB */}
-      <div className="bg-brand-navy text-white rounded-panel p-6 sm:p-10 lg:p-12 border border-slate-800 shadow-xl space-y-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div className="relative overflow-hidden bg-brand-navy text-white rounded-panel p-6 sm:p-10 lg:p-12 border border-slate-800 shadow-xl space-y-8">
+        <div className="pointer-events-none absolute inset-0">
+          <ResponsiveImage
+            src={DOOR_PAGE_HEROES.experiences.src}
+            alt={isBn ? DOOR_PAGE_HEROES.experiences.altBn : DOOR_PAGE_HEROES.experiences.altEn}
+            sizes={DOOR_PAGE_HEROES.experiences.sizes}
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-brand-navy via-brand-navy/85 to-brand-navy/60" aria-hidden="true" />
+        </div>
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
 
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300">

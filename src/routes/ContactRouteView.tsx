@@ -66,7 +66,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
             <div className="relative z-10 p-8 sm:p-12 max-w-3xl space-y-4">
 
-              <div className="inline-flex items-center gap-2 bg-[#F6B73C]/15 text-[#F6B73C] text-xs font-mono font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full">
+              <div className="inline-flex items-center gap-2 bg-[#F6B73C]/15 text-[#F6B73C] text-xs font-mono font-bold px-3.5 py-1.5 rounded-full">
 
                 <span className="w-2 h-2 rounded-full bg-[#F6B73C]"></span>
 
@@ -616,7 +616,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
                     disabled={contactLoading}
 
-                    className="w-full bg-brand-navy hover:bg-slate-800 text-[#F6B73C] font-black text-xs uppercase py-3.5 rounded-panel shadow-md tracking-wider transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full bg-brand-navy hover:bg-slate-800 text-[#F6B73C] font-black text-xs py-3.5 rounded-panel shadow-md transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer flex items-center justify-center gap-2"
 
                   >
 
@@ -767,7 +767,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
                   <div className="bg-surface-soft p-4 rounded-panel border border-slate-300 text-center space-y-1">
 
                     <span className="text-xs font-mono text-slate-500 block font-bold">
-                      {isBn ? "সরাসরি ফোন ও হোয়াটসঅ্যাপ" : "DIRECT DIAL DESK"}
+                      {isBn ? "সরাসরি ফোন ও হোয়াটসঅ্যাপ" : "Direct dial desk"}
                     </span>
 
                     <a
@@ -786,7 +786,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
                   <div className="bg-surface-soft p-4 rounded-panel border border-slate-300 text-center space-y-1">
 
                     <span className="text-xs font-mono text-slate-500 block font-bold">
-                      {isBn ? "অফিসিয়াল সাপোর্ট ইমেইল" : "OFFICIAL SUPPORT EMAIL"}
+                      {isBn ? "অফিসিয়াল সাপোর্ট ইমেইল" : "Official support email"}
                     </span>
 
                     <a

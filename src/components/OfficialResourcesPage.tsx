@@ -159,8 +159,6 @@ export default function OfficialResourcesPage({ lang, onNavigate }: OfficialReso
   const groups = useMemo(() => groupOfficialSources(filtered), [filtered]);
   const count = (value: number) => formatResourceCount(value, locale);
   const localPath = (path: string) => (isBn && hasBengaliCounterpart(path) ? toBengaliPath(path) : path);
-  // Bengali has no capitals, and letter-spacing breaks its conjuncts.
-  const labelCase = isBn ? "" : "uppercase tracking-[0.12em]";
   // JetBrains Mono has no Bengali digits; Bengali counts use the body face.
   const numberFont = isBn ? "font-sans" : "font-mono";
 
@@ -329,7 +327,7 @@ export default function OfficialResourcesPage({ lang, onNavigate }: OfficialReso
 
       {/* ── Starting point: the whole page adapts to it ──────────────────── */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <p id="official-sources-audience" className={`text-xs font-semibold text-text-secondary ${labelCase}`}>
+        <p id="official-sources-audience" className="text-xs font-semibold text-text-secondary">
           {copy.audienceLabel}
         </p>
         <div
@@ -632,7 +630,7 @@ export default function OfficialResourcesPage({ lang, onNavigate }: OfficialReso
           <div className="mt-5 space-y-7">
             {group.countries.map(({ code, organisations }) => (
               <div key={code}>
-                <h3 className={`text-xs font-semibold text-brand-emerald ${labelCase}`}>
+                <h3 className="text-xs font-semibold text-brand-emerald">
                   {OFFICIAL_SOURCE_COUNTRIES[code][locale]}
                 </h3>
                 <div className="mt-3 grid gap-4 md:grid-cols-2">

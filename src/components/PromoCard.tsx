@@ -48,7 +48,7 @@ export function PromoCard({ partner, lang = "en" }: { partner: PromoPartner; lan
       <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-16 h-40 w-40 rounded-full border-[24px] border-white/5" />
       <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="max-w-xl space-y-2">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-300"><Icon size={16} aria-hidden="true" /> {isBn ? "সীমিত সময়ের পার্টনার অফার" : "Limited-time partner offer"}</div>
+          <div className="flex items-center gap-2 text-xs font-bold text-amber-300"><Icon size={16} aria-hidden="true" /> {isBn ? "সীমিত সময়ের পার্টনার অফার" : "Limited-time partner offer"}</div>
           <h3 className="font-serif text-xl font-bold leading-tight sm:text-2xl">{airhelp ? (isBn ? "TravelPass by AirHelp-এ ৯% ছাড়" : "9% off TravelPass by AirHelp") : (isBn ? "Yesim eSIM-এ ২০% ছাড়" : "20% off with Yesim")}</h3>
           <p className="text-sm leading-relaxed text-slate-200">{airhelp
             ? (isBn ? "Silver, Gold ও Platinum মেম্বারশিপে প্রযোজ্য। এটি ফ্লাইট দাবি-সেবা থেকে আলাদা। প্রোমো কোড দেখতে লিংকে যান।" : "For Silver, Gold and Platinum memberships, separate from the flight claims service. Follow the link to reveal the promo code.")

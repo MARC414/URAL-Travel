@@ -534,13 +534,15 @@ const bnDestinationsHubHtml = read(path.join(DIST_DIR, "bn", "destinations.html"
 const hotelsHubHtml = read(path.join(DIST_DIR, "hotels.html")) ?? "";
 const bnHotelsHubHtml = read(path.join(DIST_DIR, "bn", "hotels.html")) ?? "";
 check(
-  destinationsHubHtml.includes("<h1>Destination Guides from Bangladesh</h1>") &&
+  /<h1 class="ural-page-title[^"]*">Destination Guides from Bangladesh<\/h1>/.test(destinationsHubHtml) &&
     (destinationsHubHtml.match(/class="group overflow-hidden rounded-panel border border-slate-200 bg-white shadow-sm"/g)?.length ?? 0) >= 10 &&
     (bnDestinationsHubHtml.match(/class="group overflow-hidden rounded-panel border border-slate-200 bg-white shadow-sm"/g)?.length ?? 0) >= 10 &&
-    destinationsHubHtml.includes('alt="The Annapurna Himalayan range above Phewa Lake at dawn in Nepal" loading="eager" decoding="async" fetchpriority="high"') &&
-    destinationsHubHtml.includes('href="/assets/images/destination_nepal_hero_20261101-1200.avif"') &&
+    destinationsHubHtml.includes('alt="The Annapurna Himalayan range above Phewa Lake at dawn in Nepal" loading="lazy" decoding="async"') &&
+    !destinationsHubHtml.includes('loading="eager"') &&
+    destinationsHubHtml.includes('href="/assets/images/ayutthaya_wat_phra_si_sanphet_chedis_1791427300000-1200.avif"') &&
+    bnDestinationsHubHtml.includes('href="/assets/images/destination_nepal_hero_20261101-1200.avif"') &&
     bnDestinationsHubHtml.includes('alt="নেপালের ফেওয়া লেকের ওপরে ভোরের আলোয় অন্নপূর্ণা হিমালয় পর্বতমালা" loading="eager" decoding="async" fetchpriority="high"'),
-  "English and Bengali destination directories prerender all 10 localized photo cards and prioritize/preload the first card as the likely LCP image"
+  "English destination directory shows its photo hero (Ayutthaya preload) and all 10 photo cards lazy; the legacy Bengali directory keeps its preloaded, prioritized first card"
 );
 const destinationFlightWidgetSource = read(path.join(ROOT_DIR, "src", "components", "TravelpayoutsCustomWidget.tsx")) ?? "";
 const destinationMappingsValid = DESTINATIONS_DATA.every((destination) => {
@@ -6335,7 +6337,7 @@ function cancelsMainTopPadding(className: string): boolean {
   return classes.has("-mt-10") && classes.has("sm:-mt-12");
 }
 const mainTopPaddingIsKnown =
-  /<main id="main-content" className="[^"]*py-10 sm:py-12/.test(appSpacingSource);
+  /<main id="main-content" className="[^"]*ural-section-py-sm/.test(appSpacingSource);
 const blogHeroOffsetClasses = classNameAfter(blogIndexSource, 'aria-labelledby="blog-hero-h1"');
 const blogPostBreadcrumbOffsetClasses = classNameAfter(blogPostSource, "data-blog-breadcrumb");
 const blogSpacingClassContractHolds =
@@ -6345,8 +6347,8 @@ const blogSpacingClassContractHolds =
 check(
   blogSpacingClassContractHolds,
   blogSpacingClassContractHolds
-    ? "blog hero and article breadcrumb cancel main's py-10/sm:py-12 padding at class level (pixels checked in browser)"
-    : "blog hero and article breadcrumb must offset main's full py-10/sm:py-12 top padding"
+    ? "blog hero and article breadcrumb cancel main's ural-section-py-sm (48/40px) padding at class level (pixels checked in browser)"
+    : "blog hero and article breadcrumb must offset main's full ural-section-py-sm (48/40px) top padding"
 );
 const oldPartialOffsetNegativeControlRejectsRegression =
   !cancelsMainTopPadding("-mt-6 sm:-mt-8");
@@ -10268,6 +10270,215 @@ checkBangladeshHubBuild(DIST_DIR, check);
     missingBuiltClasses.length === 0
       ? `design tokens compile: the built CSS emits ${builtDesignClasses.length} shape/elevation/easing utilities and the motion variables`
       : `design tokens compile: built CSS is missing ${missingBuiltClasses.join(", ")}`
+  );
+
+  // --- Phase 3 visual moments (27 December 2026) ----------------------------
+  // Blog body parser/Accordion/DataTable/prose links, door-page photo heroes
+  // with LCP preloads, calculator ledgers, card clamps, section rhythm and the
+  // T5 uppercase/tracking label normalisation. DESIGN.md is the contract.
+
+  const p3Read = (rel: string) => read(path.join(ROOT_DIR, rel)) ?? "";
+  const p3Dist = (rel: string) => read(path.join(DIST_DIR, rel)) ?? "";
+  const p3BlogBody = p3Read("src/utils/blogBody.ts");
+  const p3BlogView = p3Read("src/routes/BlogPostRouteView.tsx");
+  const p3Prerender = p3Read("scripts/prerender.ts");
+
+  const p3BlogBodyWiring =
+    p3BlogBody.includes("export function parseMarkdownTableBlock") &&
+    p3BlogBody.includes("export function splitBlogBlocks") &&
+    p3BlogView.includes('from "../utils/blogBody"') &&
+    p3Prerender.includes("utils/blogBody") &&
+    p3BlogView.includes("<Accordion") &&
+    p3BlogView.includes("<DataTable") &&
+    p3BlogView.includes("ural-prose-link") &&
+    p3Prerender.includes('class="ural-accordion__item"') &&
+    p3Prerender.includes('class="ural-table-wrap') &&
+    p3Prerender.includes('class="ural-prose-link');
+  check(
+    p3BlogBodyWiring,
+    p3BlogBodyWiring
+      ? "Phase 3 blog body: one shared parser drives React + prerender; FAQ -> Accordion/details, tables -> DataTable/ural-table, inline links -> .ural-prose-link"
+      : "Phase 3 blog body: parser, Accordion, DataTable or .ural-prose-link wiring is missing in BlogPostRouteView.tsx / scripts/prerender.ts"
+  );
+
+  const p3BlogStats = { en: { accordion: 0, table: 0, prose: 0, marker: 0 }, bn: { accordion: 0, table: 0, prose: 0, marker: 0 } };
+  let p3BlogPages = 0;
+  for (const locale of ["en", "bn"] as const) {
+    const dir = locale === "en" ? path.join(DIST_DIR, "blog") : path.join(DIST_DIR, "bn", "blog");
+    if (!fs.existsSync(dir)) continue;
+    for (const name of fs.readdirSync(dir).filter((entry) => entry.endsWith(".html"))) {
+      const html = fs.readFileSync(path.join(dir, name), "utf8");
+      p3BlogPages += 1;
+      if (html.includes("ural-accordion__item")) p3BlogStats[locale].accordion += 1;
+      if (html.includes("ural-table-wrap") && html.includes('<table class="ural-table">')) p3BlogStats[locale].table += 1;
+      if (html.includes("ural-prose-link")) p3BlogStats[locale].prose += 1;
+      if (html.includes("[[figure]]")) p3BlogStats[locale].marker += 1;
+    }
+  }
+  const p3BlogBuilt = ["en", "bn"].every((locale) => {
+    const stats = p3BlogStats[locale as "en" | "bn"];
+    return stats.accordion > 0 && stats.table > 0 && stats.prose > 0 && stats.marker === 0;
+  });
+  check(
+    p3BlogBuilt,
+    p3BlogBuilt
+      ? `Phase 3 blog body built: EN/BN pages render FAQ accordions, wrapped ural-table tables and .ural-prose-link links; no raw [[figure]] markers leak (${p3BlogPages} blog pages)`
+      : `Phase 3 blog body built: missing accordion/table/prose-link or a raw [[figure]] marker leaked (${JSON.stringify(p3BlogStats)})`
+  );
+
+  const p3Heroes: Array<[string, string, string, string]> = [
+    ["destinations", "ayutthaya_wat_phra_si_sanphet_chedis_1791427300000", "(min-width: 1024px) 45vw, 100vw", "destinations.html"],
+    ["experiences", "bangkok_wat_arun_chao_phraya_1790486821534", "100vw", "experiences.html"],
+    ["tools", "home_trip_budget", "(min-width: 1024px) 45vw, 100vw", "tools.html"],
+    ["costs", "home_trip_budget", "(min-width: 1024px) 45vw, 100vw", "costs.html"],
+  ];
+  const p3HeroFailures: string[] = [];
+  for (const [key, stem, sizes, file] of p3Heroes) {
+    const html = p3Dist(file);
+    const preload = `<link rel="preload" as="image" type="image/avif" href="/assets/images/${stem}-1200.avif"`;
+    if (!html.includes(preload)) p3HeroFailures.push(`/${key}: missing AVIF LCP preload`);
+    if (!html.includes(`imagesizes="${sizes}"`)) p3HeroFailures.push(`/${key}: preload sizes mismatch`);
+    if (!new RegExp(`<link[^>]+href="/assets/images/${stem}-1200\\.avif"[^>]*fetchpriority="high"`).test(html)) {
+      p3HeroFailures.push(`/${key}: preload lacks fetchpriority=high`);
+    }
+    if (!/<h1 class="ural-page-title\b/.test(html)) p3HeroFailures.push(`/${key}: editorial photo hero h1 not present`);
+    if (!html.includes(`${stem}-640.webp`) && !html.includes(`${stem}-640.avif`)) p3HeroFailures.push(`/${key}: hero image is not rendered in the page body`);
+  }
+  {
+    const bnCosts = p3Dist("bn/costs.html");
+    if (!bnCosts.includes('<link rel="preload" as="image" type="image/avif" href="/assets/images/home_trip_budget-1200.avif"') || !/<h1 class="ural-page-title\b/.test(bnCosts)) {
+      p3HeroFailures.push("/bn/costs: missing hero preload or hero markup");
+    }
+    // The legacy Bengali hub bodies are text-only; they must not preload a
+    // photo they never render (shared React/prerendered hubs like /bn/costs do).
+    for (const [key, stem] of [
+      ["experiences", "bangkok_wat_arun_chao_phraya_1790486821534"],
+      ["tools", "home_trip_budget"],
+      ["destinations", "ayutthaya_wat_phra_si_sanphet_chedis_1791427300000"],
+    ] as const) {
+      const bnLegacy = p3Dist(`bn/${key}.html`);
+      if (bnLegacy.includes(`<link rel="preload" as="image" type="image/avif" href="/assets/images/${stem}-1200.avif"`)) {
+        p3HeroFailures.push(`/bn/${key}: preloads an EN hero the Bengali body does not render`);
+      }
+    }
+  }
+  check(
+    p3HeroFailures.length === 0,
+    p3HeroFailures.length === 0
+      ? "Phase 3 door heroes: /destinations, /experiences, /tools and /costs render the EditorialPageHero with the matching AVIF LCP preload and sizes; BN legacy hubs do not preload unseen photos"
+      : `Phase 3 door heroes: ${p3HeroFailures.join("; ")}`
+  );
+
+  const p3LedgerCss = [".ural-ledger", ".ural-ledger__figure", ".ural-ledger__value", ".ural-ledger__row", ".ural-ledger__total"]
+    .filter((cls) => !builtCss.includes(cls));
+  const p3Chunk = (prefix: string) =>
+    assetNames
+      .filter((name) => new RegExp(`^${prefix}-.*\\.js$`).test(name))
+      .map((name) => fs.readFileSync(path.join(assetsDir, name), "utf8"))
+      .join("\n");
+  const p3TripChunk = p3Chunk("TripCostEstimator");
+  const p3UmrahChunk = p3Chunk("UmrahLandingPage");
+  const p3LedgerOk =
+    p3LedgerCss.length === 0 &&
+    p3Dist("tools/budget-calculator.html").includes("ural-ledger") &&
+    p3Dist("umrah.html").includes("ural-ledger") &&
+    p3TripChunk.includes("ural-ledger__total") &&
+    p3TripChunk.includes("data-trip-estimate-total") &&
+    p3TripChunk.includes("data-trip-estimate-source") &&
+    p3UmrahChunk.includes("ural-ledger__total") &&
+    p3UmrahChunk.includes("data-umrah-budget-total");
+  check(
+    p3LedgerOk,
+    p3LedgerOk
+      ? "Phase 3 cost ledger: built CSS emits the ledger helpers; TripCostEstimator and UmrahBudgetCalculator render the ledger with their total/source data hooks intact"
+      : `Phase 3 cost ledger: missing helpers ${p3LedgerCss.join(", ") || "(none)"} or estimator/umrah ledger markup/hooks`
+  );
+
+  const p3ClampFiles = [
+    ["src/routes/DestinationsRouteView.tsx", "font-serif text-xl"],
+    ["src/components/VisaDirectoryCards.tsx", "ural-card-title"],
+    ["src/components/HotelDirectoryCards.tsx", "ural-card-title"],
+    ["src/components/EditorialCard.tsx", "font-serif text-lg"],
+    ["src/routes/BlogIndexRouteView.tsx", "ural-card-title"],
+  ];
+  const p3ClampFailures: string[] = [];
+  for (const [file, needle] of p3ClampFiles) {
+    const source = p3Read(file);
+    const title = source.match(new RegExp(`<(?:h2|h3)[^>]*className="([^"]*${needle}[^"]*)"`));
+    const paras = [...source.matchAll(/<p[^>]*className="([^"]*)"[^>]*>/g)].map((match) => match[1]);
+    if (!title || !/\bline-clamp-2\b/.test(title[1])) p3ClampFailures.push(`${file}: title not clamped`);
+    if (!paras.some((cls) => /\bline-clamp-2\b/.test(cls))) p3ClampFailures.push(`${file}: excerpt not clamped`);
+  }
+  if (!builtCss.includes(".line-clamp-2")) p3ClampFailures.push("built CSS missing .line-clamp-2");
+  check(
+    p3ClampFailures.length === 0,
+    p3ClampFailures.length === 0
+      ? "Phase 3 card clamps: landing/directory/editorial/blog cards clamp titles and excerpts to two lines; .line-clamp-2 compiles"
+      : `Phase 3 card clamps: ${p3ClampFailures.join("; ")}`
+  );
+
+  const p3RhythmCss =
+    builtCss.includes(".ural-section-py{padding-block:var(--section-py)}") &&
+    builtCss.includes(".ural-section-py-sm{padding-block:var(--section-py-sm)}") &&
+    builtCss.includes(".ural-section-py-lg{padding-block:var(--section-py-lg)}") &&
+    !indexCss.includes("today these tokens have no consumers");
+  const p3RhythmAdopted =
+    /<main[^>]*ural-section-py-sm/.test(appSource) &&
+    !appSource.includes("py-10 sm:py-12") &&
+    /if\s*\(isLanding \|\| !activeCost\)/.test(p3Read("src/routes/CostsRouteView.tsx")) &&
+    p3Read("src/components/HomeEditorialCardsSection.tsx").includes("ural-section-py") &&
+    ["src/routes/DestinationsRouteView.tsx", "src/components/ExperiencesPage.tsx", "src/routes/ToolsRouteView.tsx", "src/components/CostPlanningGuide.tsx"]
+      .every((file) => p3Read(file).includes("ural-section-py"));
+  check(
+    p3RhythmCss && p3RhythmAdopted,
+    p3RhythmCss && p3RhythmAdopted
+      ? "Phase 3 section rhythm: .ural-section-py/-sm/-lg read the three tokens and are adopted by the page frame, home, door pages and cost guides"
+      : "Phase 3 section rhythm: built CSS utilities or the documented consumers are missing"
+  );
+
+  const p3T5Allowlist = new Set([
+    "src/components/DesignCatalogue.tsx",
+    "src/components/AeoInspector.tsx",
+    "src/components/TravelpayoutsOnboarding.tsx",
+    "src/components/EditorialPageHero.tsx",
+    "src/components/HotelHero.tsx",
+    "src/components/QuickAnswer.tsx",
+  ]);
+  const p3T5Offenders: string[] = [];
+  (function walkT5(dir: string) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      const rel = path.relative(ROOT_DIR, full).replace(/\\/g, "/");
+      if (entry.isDirectory()) {
+        if (rel === "src/components/ui") continue;
+        walkT5(full);
+      } else if (/\.(ts|tsx)$/.test(entry.name) && !p3T5Allowlist.has(rel)) {
+        const text = fs.readFileSync(full, "utf8");
+        text.split(/\r?\n/).forEach((line, index) => {
+          if (/\buppercase\b|tracking-(wide|wider|widest|\[)/.test(line)) p3T5Offenders.push(`${rel}:${index + 1}`);
+        });
+      }
+    }
+  })(path.join(ROOT_DIR, "src"));
+  const p3T5CssOk =
+    (indexCss.match(/text-transform:\s*uppercase/g) ?? []).length === 1 &&
+    /\.section-eyebrow\s*\{[\s\S]*?text-transform:\s*uppercase;[\s\S]*?\}/.test(indexCss) &&
+    /\.eyebrow-badge\s*\{[\s\S]*?font-size:\s*12px;[\s\S]*?letter-spacing:\s*0;[\s\S]*?text-transform:\s*none;/.test(indexCss) &&
+    !/text-transform:\s*uppercase/.test(p3Read("src/styles/hotel-partner.css")) &&
+    p3Read("src/components/EditorialPageHero.tsx").includes("uppercase") &&
+    p3Read("src/components/HotelHero.tsx").includes("uppercase") &&
+    p3Read("src/components/QuickAnswer.tsx").includes("uppercase") &&
+    !p3Read("src/components/BlogArticleHeader.tsx").includes('"UPDATED"') &&
+    !p3Read("src/components/BlogArticleHeader.tsx").includes('"PUBLISHED"') &&
+    !p3Read("src/data/evisaProgram.ts").includes('"PAID APPLICATION SERVICE"') &&
+    !p3Read("src/routes/VisaRouteView.tsx").includes('"THE VISA DIRECTORY"') &&
+    !p3Read("src/routes/HotelsRouteView.tsx").includes('"THE STAY DIRECTORY"') &&
+    !p3Read("src/components/SitemapPage.tsx").includes("📋 INTERACTIVE PRE-FLIGHT VERIFICATION");
+  check(
+    p3T5Offenders.length === 0 && p3T5CssOk,
+    p3T5Offenders.length === 0 && p3T5CssOk
+      ? "Phase 3 T5 labels: no non-allowlisted <=12px uppercase/wide-tracking utilities; only page eyebrows/.section-eyebrow/QuickAnswer/catalogue/admin keep uppercase; CSS-only labels normalised"
+      : `Phase 3 T5 labels: offenders ${p3T5Offenders.slice(0, 8).join(", ") || "(none)"}; CSS/allowlist check ${p3T5CssOk ? "ok" : "failed"}`
   );
 }
 

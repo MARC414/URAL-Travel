@@ -408,11 +408,11 @@ export default function BlogIndexRouteView({ context }: RouteViewProps) {
                                 </span>
                               </div>
 
-                              <h2 className="ural-card-title font-serif text-[20px] sm:text-[22px] font-bold text-brand-navy group-hover:text-brand-emerald leading-[1.3] text-balance">
+                              <h2 className="ural-card-title line-clamp-2 font-serif text-[20px] sm:text-[22px] font-bold text-brand-navy group-hover:text-brand-emerald leading-[1.3] text-balance">
                                 {post.title}
                               </h2>
 
-                              <p className="text-[14px] text-slate-700 leading-[1.65]">
+                              <p className="line-clamp-2 text-[14px] text-slate-700 leading-[1.65]">
                                 {aeoSnippet50Words}
                               </p>
                             </div>
@@ -424,7 +424,7 @@ export default function BlogIndexRouteView({ context }: RouteViewProps) {
                               <span>
                                 {isBn ? "সম্পূর্ণ ব্লগ পড়ুন · Read Full Blog" : "Read Full Blog"}
                               </span>
-                              <ArrowRight size={14} className="text-[#F6B73C] group-hover:text-brand-navy transition-transform group-hover:translate-x-0.5" />
+                              <ArrowRight size={14} className="text-brand-gold group-hover:text-brand-navy transition-transform group-hover:translate-x-0.5" />
                             </span>
                             <span className="mt-2 flex items-center gap-1 text-xs font-medium text-slate-500">
                               <ExternalLink size={11} aria-hidden="true" />
