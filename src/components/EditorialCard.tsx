@@ -98,12 +98,12 @@ export function EditorialCard({
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col gap-2 p-4 sm:p-5">
-        <p className={`flex items-center gap-2 text-xs font-semibold text-amber-800 ${isBn ? "" : "tracking-wide"}`}>
+        <p className="flex items-center gap-2 text-xs font-semibold text-amber-800">
           <Icon size={14} strokeWidth={1.9} className="shrink-0 text-brand-emerald" aria-hidden="true" />
           {eyebrow}
         </p>
-        <h3 className="font-serif text-lg font-black leading-snug text-brand-navy">{title}</h3>
-        <p className="text-sm leading-relaxed text-slate-600">{description}</p>
+        <h3 className="line-clamp-2 font-serif text-lg font-black leading-snug text-brand-navy">{title}</h3>
+        <p className="line-clamp-2 text-sm leading-relaxed text-slate-600">{description}</p>
         <span className="mt-auto inline-flex min-h-[44px] items-center gap-1 pt-2 text-sm font-semibold text-brand-emerald">
           {ctaLabel}
           <span aria-hidden="true" className="transition-transform duration-150 group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5 motion-reduce:transition-none">→</span>

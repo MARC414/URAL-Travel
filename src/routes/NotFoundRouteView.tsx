@@ -22,7 +22,7 @@ export default function NotFoundRouteView({ context }: RouteViewProps) {
 
             <div className="font-mono text-6xl sm:text-7xl font-black text-[#F6B73C] opacity-20 select-none leading-none" aria-hidden="true">404</div>
 
-            <div className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#F6B73C]">
+            <div className="font-mono text-xs font-bold text-[#F6B73C]">
 
               {isBn ? "পৃষ্ঠা পাওয়া যায়নি" : "Page Not Found"}
 

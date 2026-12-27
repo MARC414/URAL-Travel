@@ -200,7 +200,7 @@ export function GlobalSiteSearch({ isBn, initialQuery, onClose, navigateTo, trig
 
           {!loadError && !trimmedQuery ? (
             <div className="space-y-3">
-              <h2 className="text-xs font-bold uppercase tracking-wide text-slate-500">
+              <h2 className="text-xs font-bold text-slate-500">
                 {isBn ? "বিভাগ ব্রাউজ করুন" : "Browse a section"}
               </h2>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">

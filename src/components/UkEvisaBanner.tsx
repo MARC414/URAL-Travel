@@ -41,7 +41,7 @@ export default function UkEvisaBanner() {
           </div>
 
           <div className="lg:col-span-1 text-center lg:text-right space-y-3">
-            <p className="text-xs font-semibold tracking-wider text-brand-gold/90 uppercase">
+            <p className="text-xs font-semibold text-brand-gold/90">
               Trusted by UK travellers
             </p>
             <p className="text-sm text-slate-200/80">

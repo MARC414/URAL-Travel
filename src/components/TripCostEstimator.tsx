@@ -100,7 +100,7 @@ export function TripCostEstimator({ isBn, initialCountry = "thailand" }: { isBn:
                 <datalist id="trip-airport-options"><option value="DAC">Dhaka</option><option value="CGP">Chattogram</option><option value="ZYL">Sylhet</option><option value="LHR">London Heathrow</option><option value="JFK">New York JFK</option><option value="DXB">Dubai</option><option value="SIN">Singapore</option><option value="KUL">Kuala Lumpur</option></datalist>
               </label>
             </div>
-            <p id="trip-origin-help" className="text-xs leading-relaxed text-slate-600">{isBn ? "যেকোনো বিমানবন্দরের ৩ অক্ষরের কোড লিখুন।" : "Enter any airport’s three-letter code."} <a href={`${prefix}/tools/airport-codes`} className="underline underline-offset-2">{isBn ? "বিমানবন্দরের কোড খুঁজুন" : "Look up an airport code"}</a></p>
+            <p id="trip-origin-help" className="text-xs leading-relaxed text-slate-600">{isBn ? "যেকোনো বিমানবন্দরের ৩ অক্ষরের কোড লিখুন।" : "Enter any airport’s three-letter code."} <a href={`${prefix}/tools/airport-codes`} className="ural-prose-link">{isBn ? "বিমানবন্দরের কোড খুঁজুন" : "Look up an airport code"}</a></p>
             <div className="grid grid-cols-3 gap-3">
               {([
                 ["adults", isBn ? "প্রাপ্তবয়স্ক" : "Adults", adults, setAdults, 1],
@@ -162,7 +162,7 @@ export function TripCostEstimator({ isBn, initialCountry = "thailand" }: { isBn:
         </form>
 
         <aside aria-label={isBn ? "আপনার ট্রিপের হিসাব" : "Your trip estimate"} className="min-w-0 space-y-5 xl:sticky xl:top-24">
-          <div ref={resultRef} className="scroll-mt-40 space-y-4 rounded-panel bg-brand-navy p-5 text-white sm:p-6">
+          <div ref={resultRef} className="ural-ledger scroll-mt-40 space-y-4 rounded-panel bg-brand-navy p-5 text-white sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h3 className="font-sans text-lg font-bold">{isBn ? "আপনার পরিকল্পনার হিসাব" : "Your trip estimate"}</h3>
               <label htmlFor="trip-display-currency" className="text-xs text-white/80">{isBn ? "ফল দেখানোর মুদ্রা" : "Display currency"}
@@ -171,7 +171,7 @@ export function TripCostEstimator({ isBn, initialCountry = "thailand" }: { isBn:
             </div>
             <div role="status" aria-live="polite" aria-atomic="true" className="space-y-3">
               {showResult ? <>
-                <p data-trip-estimate-total className="break-words text-2xl font-bold tabular-nums text-brand-gold sm:text-3xl">{amount(result.totalBdt!)}</p>
+                <p data-trip-estimate-total className="ural-ledger__figure break-words text-2xl font-bold tabular-nums text-brand-gold sm:text-3xl">{amount(result.totalBdt!)}</p>
                 <p className="text-sm text-white/80">{isBn ? "পুরো দলের জন্য আপনার লেখা খরচের হিসাব।" : "Calculated from your entries for the whole party."}</p>
                 <p className="text-sm text-white/80">{isBn ? "সমান ভাগে জনপ্রতি: " : "Equal share per traveller: "}<strong className="text-white">{amount(result.perPersonBdt!)}</strong></p>
                 <p className="text-xs leading-relaxed text-white/80">{isBn ? "ইনফ্যান্টসহ সবার সমান ভাগ; এটি আসল শিশু/প্রাপ্তবয়স্ক ভাড়ার ভাগ নয়।" : "Equal division includes infants; it is not the actual adult/child fare allocation."}</p>
@@ -193,16 +193,21 @@ export function TripCostEstimator({ isBn, initialCountry = "thailand" }: { isBn:
             {displayCurrency === "USD" && effectiveCurrency === "BDT" && <p className="text-xs leading-relaxed text-white/80">{isBn ? "USD রেফারেন্স রেট পাওয়া যায়নি। ফল BDT-তে দেখানো হবে।" : "USD reference rates are unavailable. Results are shown in BDT."}</p>}
           </div>
           {effectiveCurrency === "USD" && <RatesNotice rates={rates} isBn={isBn} fromCode="BDT" toCode="USD" />}
-          {showResult && <section aria-labelledby="trip-breakdown-heading" className="space-y-3">
+          {showResult && <section aria-labelledby="trip-breakdown-heading" className="ural-ledger space-y-3">
             <h3 id="trip-breakdown-heading" className="text-base font-bold text-slate-900">{isBn ? "খরচের ভাঙন" : "Cost breakdown"}</h3>
-            <dl className="divide-y divide-slate-200 text-sm">{activeLines.map(({ key, multiplier, totalBdt }) => <div key={key} className="flex flex-wrap justify-between gap-x-3 gap-y-1 py-3"><dt className="min-w-0 flex-1 text-slate-700">{labels[key].title}<span className="mt-1 block text-xs text-slate-600">{labels[key].unit} × {number(multiplier)}</span></dt><dd className="font-semibold tabular-nums text-slate-900">{amount(totalBdt!)}</dd></div>)}</dl>
+            <dl className="divide-y divide-slate-200 text-sm">{activeLines.map(({ key, multiplier, totalBdt }) => <div key={key} className="ural-ledger__row"><dt className="min-w-0 flex-1 text-slate-700">{labels[key].title}<span className="mt-1 block text-xs text-slate-600">{labels[key].unit} × {number(multiplier)}</span></dt><dd className="ural-ledger__value font-semibold text-slate-900">{amount(totalBdt!)}</dd></div>)}
+              <div className="ural-ledger__row ural-ledger__total">
+                <dt className="font-semibold text-slate-900">{isBn ? "মোট" : "Total"}</dt>
+                <dd className="ural-ledger__value text-base font-bold text-brand-navy">{amount(result.totalBdt!)}</dd>
+              </div>
+            </dl>
           </section>}
           <div className="space-y-3 border-t border-slate-200 pt-5 text-sm text-slate-700">
             <h3 className="font-bold text-slate-900">{isBn ? "বর্তমান কোটেশন সংগ্রহ করুন" : "Gather current quotes"}</h3>
             <a href={flightUrl} target="_blank" rel="noopener noreferrer sponsored" data-affiliate-placement="trip_estimator" className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-panel bg-brand-emerald px-4 py-3 text-sm font-bold text-white hover:bg-brand-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-emerald"><Plane size={16} aria-hidden="true" />{flightSearch ? (isBn ? "এই রুটের ফ্লাইট খুঁজুন" : "Search this flight route") : (isBn ? "ফ্লাইট সার্চ খুলুন" : "Open flight search")}</a>
             <p className="text-xs leading-relaxed text-slate-600">{isBn ? "Affiliate partner-এ সার্চ খুলবে। সেখানে শিশু/ইনফ্যান্ট, বয়স, তারিখ ও ব্যাগেজ মিলিয়ে নিন। ৯ জনের বেশি দলের জন্য airline-এর group quote নিন।" : "Opens our affiliate partner’s search. Add children/infants and check ages, dates and baggage there. For more than nine travellers, request an airline group quote."}</p>
-            <a className="block py-1 font-semibold underline underline-offset-4" href={`${prefix}/costs/${selected.costId}`}>{isBn ? `${selected.labelBn}: বাজেটে কী রাখবেন` : `${selected.labelEn}: what to include in your budget`}</a>
-            <a className="block py-1 font-semibold underline underline-offset-4" href={`${prefix}/hotels`}>{isBn ? "হোটেল এলাকা ও partner collection" : "Hotel areas & partner collections"}</a>
+            <a className="ural-prose-link block py-1" href={`${prefix}/costs/${selected.costId}`}>{isBn ? `${selected.labelBn}: বাজেটে কী রাখবেন` : `${selected.labelEn}: what to include in your budget`}</a>
+            <a className="ural-prose-link block py-1" href={`${prefix}/hotels`}>{isBn ? "হোটেল এলাকা ও partner collection" : "Hotel areas & partner collections"}</a>
             <p className="text-xs leading-relaxed text-slate-600">{isBn ? "এই হিসাব আপনার লেখা খরচের জন্য; booking quote বা সব খরচ অন্তর্ভুক্ত থাকার নিশ্চয়তা নয়। অঙ্ক ও কোটেশনের নোট সংরক্ষণ বা পাঠানো হয় না; রিফ্রেশ করলে মুছে যায়।" : "This estimate covers your entries; it is not a booking quote or an all-inclusive guarantee. Amounts and quote notes are not saved or sent; refreshing clears them."}</p>
           </div>
         </aside>

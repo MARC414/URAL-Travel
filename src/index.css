@@ -106,14 +106,27 @@ html {
 
 /* Mobile section rhythm, declared with the desktop values in :root above:
    56 / 40 / 80px for the 24 Dec 2026 design system v2 (DESIGN.md -> Layout).
-   Consumed from Phase 1 onward; today these tokens have no consumers, so this
-   block changes nothing visible. */
+   Consumed by the .ural-section-py / -sm / -lg utilities in @layer utilities,
+   which the page frame, door pages, cost guides and home sections adopt. */
 @media (max-width: 767px) {
   :root {
     --section-py: 3.5rem;
     --section-py-sm: 2.5rem;
     --section-py-lg: 5rem;
   }
+}
+
+/* === SECTION RHYTHM === */
+/* The only vertical padding utilities for top-level sections. Each reads one of
+   the three rhythm tokens so desktop/mobile values stay in one place. */
+.ural-section-py {
+  padding-block: var(--section-py);
+}
+.ural-section-py-sm {
+  padding-block: var(--section-py-sm);
+}
+.ural-section-py-lg {
+  padding-block: var(--section-py-lg);
 }
 
 /* === SECTION BADGE EYEBROW === */
@@ -491,10 +504,10 @@ html {
   background: var(--color-brand-gold-light);
   color: var(--color-brand-emerald);
   border-radius: 9999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   margin-bottom: 0.75rem;
 }
 
@@ -817,7 +830,7 @@ footer ul li a[href] {
 .ural-mega-surface.ural-mega-surface-compact { min-width: 232px; padding: 10px; }
 .ural-mega-compact-links { display: flex; flex-direction: column; gap: 4px; }
 .ural-mega-compact-link { min-height: 44px; display: flex; align-items: center; }
-.ural-mega-column h3, .ural-drawer-group h3 { font-family: var(--font-sans); font-size: 12px; line-height: 1.6; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--color-brand-gold); margin: 0 8px 12px; }
+.ural-mega-column h3, .ural-drawer-group h3 { font-family: var(--font-sans); font-size: 12px; line-height: 1.6; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--color-brand-gold); margin: 0 8px 12px; }
 .ural-mega-column ul, .ural-drawer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
 .ural-navigation-link { display: block; min-height: 52px; padding: 8px; border-radius: 10px; text-underline-offset: 3px; }
 .ural-navigation-link:hover, .ural-navigation-link[aria-current="page"] { background: rgb(245 241 232 / 7%); }

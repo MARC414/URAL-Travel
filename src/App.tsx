@@ -608,7 +608,7 @@ function AuthorBioCard({
           </p>
           {profile.creativeWorks.length > 0 && (
             <div className="pt-1">
-              <p className="text-xs font-bold uppercase tracking-wide text-slate-600">
+              <p className="text-xs font-bold text-slate-600">
                 {isBengali ? "নির্বাচিত সৃজনশীল ও মিডিয়া কাজ" : "Selected creative & media work"}
               </p>
               <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
@@ -2806,7 +2806,7 @@ export default function App() {
       <a href="#main-content" className="skip-link">
         {isBn ? "মূল বিষয়বস্তুতে যান" : "Skip to main content"}
       </a>
-      <main id="main-content" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <main id="main-content" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ural-section-py-sm">
         {/* A failed route chunk must not blank the page or take the navigation
             with it: this keeps the shell and shows a reload prompt. `resetKey`
             is the current path, so leaving the broken route clears the error. */}
@@ -2834,7 +2834,7 @@ export default function App() {
             🏠 VIEW 1: HOME PAGE (CONVERSION HUB)
         ------------------------------------------------------------- */}
         {section === "home" && (
-          <div className="space-y-12 sm:space-y-14 lg:space-y-16">
+          <div className="ural-section-py space-y-12 sm:space-y-14 lg:space-y-16">
 
             {/* SEARCH & FLIGHT PLANNING */}
             <div className="space-y-6 sm:space-y-7">
@@ -3201,7 +3201,7 @@ export default function App() {
                     key={airport.code}
                     className="flex min-h-[68px] flex-col justify-center rounded-panel border border-slate-200/90 bg-slate-50/80 px-3 py-2.5"
                   >
-                    <span className="font-mono text-base font-black tracking-wide text-brand-navy">
+                    <span className="font-mono text-base font-black text-brand-navy">
                       {airport.code}
                     </span>
                     <span className="text-xs font-medium text-slate-600">
@@ -3303,7 +3303,7 @@ export default function App() {
                 {/* Currency tools load on their own route, keeping the home entry light. */}
                 <div className="ural-card bg-white p-5 border border-border-subtle flex flex-col justify-between">
                   <div>
-                    <span className="text-xs font-bold text-brand-navy font-mono uppercase tracking-widest inline-flex items-center gap-1.5 mb-2">
+                    <span className="text-xs font-bold text-brand-navy font-mono inline-flex items-center gap-1.5 mb-2">
                       <DollarSign size={13} className="text-[#F6B73C]" />
                       <span>{isBn ? "কারেন্সি কনভার্টার" : "Currency Converter"}</span>
                     </span>
@@ -3315,7 +3315,7 @@ export default function App() {
                 {/* 2. Packing Checklist (Interactive checkboxes) */}
                 <div className="ural-card bg-white p-5 border border-border-subtle flex flex-col justify-between">
                   <div>
-                    <span className="text-xs font-bold text-brand-navy font-mono uppercase tracking-widest inline-flex items-center gap-1.5 mb-1">
+                    <span className="text-xs font-bold text-brand-navy font-mono inline-flex items-center gap-1.5 mb-1">
                       <FileText size={13} className="text-[#F6B73C]" />
                       <span>{isBn ? "ডকুমেন্ট ও প্যাকিং চেকলিস্ট" : "Packing Checklist"}</span>
                     </span>
@@ -3346,7 +3346,7 @@ export default function App() {
                 {/* 3. Budget Planner Tool */}
                 <div className="ural-card bg-white p-5 border border-border-subtle flex flex-col justify-between">
                   <div>
-                    <span className="text-xs font-bold text-brand-navy font-mono uppercase tracking-widest inline-flex items-center gap-1.5 mb-2">
+                    <span className="text-xs font-bold text-brand-navy font-mono inline-flex items-center gap-1.5 mb-2">
                       <Calculator size={13} className="text-[#F6B73C]" />
                       <span>{isBn ? "ট্রিপ কস্ট এস্টিমেটর" : "Trip Cost Estimator"}</span>
                     </span>
@@ -3386,7 +3386,7 @@ export default function App() {
               </div>
               <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-3 max-w-5xl mx-auto w-full text-left">
                 <div className="space-y-1 p-4 bg-slate-900/40 rounded-panel border border-slate-800">
-                  <span className="text-[#F6B73C] font-semibold text-xs inline-flex items-center gap-1.5 uppercase tracking-wider font-mono">
+                  <span className="text-[#F6B73C] font-semibold text-xs inline-flex items-center gap-1.5 font-mono">
                     <Plane size={13} className="text-[#F6B73C]" />
                     <span>{isBn ? "লাইভ Flight ভাড়া" : "Real Flight Prices"}</span>
                   </span>
@@ -3402,7 +3402,7 @@ export default function App() {
                   </p>
                 </div>
                 <div className="space-y-1 p-4 bg-slate-900/40 rounded-panel border border-slate-800">
-                  <span className="text-[#F6B73C] font-semibold text-xs inline-flex items-center gap-1.5 uppercase tracking-wider font-mono">
+                  <span className="text-[#F6B73C] font-semibold text-xs inline-flex items-center gap-1.5 font-mono">
                     <span>{isBn ? "দ্রুত ও সম্পূর্ণ ফ্রি" : "Fast and Free"}</span>
                   </span>
                   <p className="text-xs text-[#F6B73C] font-bold mt-1">
@@ -3415,7 +3415,7 @@ export default function App() {
                   </p>
                 </div>
                 <div className="space-y-1 p-4 bg-[#F6B73C]/10 rounded-panel border border-[#F6B73C]/30">
-                  <span className="text-[#F6B73C] font-semibold text-xs inline-flex items-center gap-1.5 uppercase tracking-wider font-mono">
+                  <span className="text-[#F6B73C] font-semibold text-xs inline-flex items-center gap-1.5 font-mono">
                     <ShieldCheck size={13} className="text-[#F6B73C]" />
                     <span>{isBn ? "বিশ্বস্ত আন্তর্জাতিক পার্টনার" : "Trusted Partners"}</span>
                   </span>
@@ -3664,7 +3664,7 @@ export default function App() {
       {section !== "blog" && section !== "notFound" && (
         <section
           id="content-and-growth-hub"
-          className="mt-16 pt-12 border-t border-slate-200/80 space-y-6"
+          className="ural-section-py border-t border-slate-200/80 space-y-6"
         >
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-1.5 max-w-2xl">
@@ -3786,7 +3786,7 @@ export default function App() {
           describing text that was no longer on the page.
       ------------------------------------------------------------- */}
       {section === "home" && (
-        <section aria-labelledby="home-faqs" className="mt-10 space-y-4">
+        <section aria-labelledby="home-faqs" className="ural-section-py-sm space-y-4">
           <h2 id="home-faqs" className="ural-section-title font-serif text-2xl font-black text-brand-navy sm:text-3xl">
             {getHomeFaqHeading(lang)}
           </h2>
@@ -3946,7 +3946,7 @@ export default function App() {
                   aria-describedby={emailSubscribeError ? "sitewide-subscription-error" : undefined}
                   className="space-y-3"
                 >
-                  <legend className="text-xs font-bold uppercase tracking-wider text-slate-200">
+                  <legend className="text-xs font-bold text-slate-200">
                     {isBn ? "একটি বা দুটিই বেছে নিন" : "Select one or both"}
                   </legend>
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -4077,7 +4077,7 @@ export default function App() {
             {/* SUPPORT BAND — one row, three channels, phone number never printed */}
             <div className="md:col-span-2 lg:col-span-12 rounded-panel border border-slate-800 bg-slate-900/60 px-4 py-4 sm:px-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div className="space-y-1">
-                <span className="text-white font-bold uppercase text-xs tracking-[0.12em] block">
+                <span className="text-white font-bold text-xs block">
                   {isBn ? "URAL-এর সাথে যোগাযোগ" : "Talk to URAL"}
                 </span>
                 <p className="text-xs text-slate-400">
@@ -4230,7 +4230,7 @@ export default function App() {
 
             {/* COLUMN 2 (3 of 12) — Explore: six discovery rows, one gold exit */}
             <div className="lg:col-span-3 space-y-3">
-              <span className="text-white font-bold uppercase text-xs tracking-[0.12em] block">
+              <span className="text-white font-bold text-xs block">
                 {isBn ? "এক্সপ্লোর" : "Explore"}
               </span>
               <ul className="space-y-2">
@@ -4293,7 +4293,7 @@ export default function App() {
 
             {/* COLUMN 3 (2 of 12) — Visas & Planning: four rows, one gold exit */}
             <div className="lg:col-span-2 space-y-3">
-              <span className="text-white font-bold uppercase text-xs tracking-[0.12em] block">
+              <span className="text-white font-bold text-xs block">
                 {isBn ? "ভিসা ও প্ল্যানিং" : "Visas & Planning"}
               </span>
               <ul className="space-y-2">
@@ -4339,7 +4339,7 @@ export default function App() {
             {/* COLUMN 4 (3 of 12) — Hubs & Partners: UK hub + five earning partners,
                 partner-first labels, one word each, external arrows muted */}
             <div className="lg:col-span-3 space-y-3">
-              <span className="text-white font-bold uppercase text-xs tracking-[0.12em] block">
+              <span className="text-white font-bold text-xs block">
                 {isBn ? "হাব ও পার্টনার" : "Hubs & Partners"}
               </span>
               <ul className="space-y-2">
@@ -4489,7 +4489,7 @@ export default function App() {
         <div id="converter-toast" className="fixed bottom-6 right-6 z-50 max-w-sm bg-brand-navy text-white p-4 rounded-panel shadow-2xl border border-[#F6B73C] animate-fade-in flex items-start gap-4">
           <div className="p-1.5 bg-[#F6B73C] text-brand-navy rounded-card shrink-0"><AscentMark size={18} variant="monoNavy" /></div>
           <div className="space-y-1 text-xs">
-            <span className="font-mono font-bold text-[#F6B73C] block uppercase tracking-wide font-sans">Secure Partner Dispatch</span>
+            <span className="font-mono font-bold text-[#F6B73C] block font-sans">Secure Partner Dispatch</span>
             <p className="leading-relaxed font-sans text-slate-300">{affiliateToast}</p>
             <div className="flex items-center gap-1.5 text-xs text-slate-300 font-mono mt-1">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>

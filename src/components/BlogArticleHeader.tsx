@@ -41,7 +41,7 @@ export function BlogArticleHeader({ post, canonicalPost, locale, coverImage }: B
         <span className="inline-flex items-center gap-1.5 rounded-control border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-semibold text-emerald-800">
           <CalendarDays size={12} aria-hidden="true" className="shrink-0" />
           <time dateTime={updatedAt ? toIsoDate(updatedAt) : publishedIso}>
-            {updatedAt ? (isBn ? "হালনাগাদ" : "UPDATED") : (isBn ? "প্রকাশিত" : "PUBLISHED")} · {statusDate}
+            {updatedAt ? (isBn ? "হালনাগাদ" : "Updated") : (isBn ? "প্রকাশিত" : "Published")} · {statusDate}
           </time>
         </span>
       </div>

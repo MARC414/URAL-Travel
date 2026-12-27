@@ -33,7 +33,7 @@ export default function HotelsRouteView({ context }: RouteViewProps) {
     return (
       <div className="space-y-12 sm:space-y-16">
         <HotelHero
-          eyebrow={isBn ? "থাকার জায়গা বেছে নিন" : "STAY A LITTLE SMARTER"}
+          eyebrow={isBn ? "থাকার জায়গা বেছে নিন" : "Stay a little smarter"}
           title={isBn ? "বাংলাদেশি ভ্রমণকারীদের জন্য হোটেল এলাকা গাইড" : "Hotel Area Guides for Trips from Bangladesh"}
           description={isBn
             ? "গন্তব্য অনুযায়ী থাকার এলাকা তুলনা করুন। আপনার ভ্রমণসূচি, যাতায়াত ও পছন্দের পরিবেশের সঙ্গে মেলে এমন জায়গা বেছে নিতে আমাদের গাইড দেখুন।"
@@ -44,7 +44,7 @@ export default function HotelsRouteView({ context }: RouteViewProps) {
 
         <section aria-labelledby="hotel-guide-index-title" className="space-y-7">
           <div className="max-w-3xl space-y-3">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-800">{isBn ? "এলাকা অনুসারে গাইড" : "THE STAY DIRECTORY"}</p>
+            <p className="text-xs font-bold text-emerald-800">{isBn ? "এলাকা অনুসারে গাইড" : "The stay directory"}</p>
             <h2 id="hotel-guide-index-title" className="ural-section-title text-2xl text-brand-navy sm:text-3xl">{isBn ? "গন্তব্য অনুযায়ী থাকার গাইড" : "Where would you like to stay?"}</h2>
             <p className="text-sm leading-relaxed text-slate-600 sm:text-base">{isBn ? "প্রতিটি গাইডে থাকার এলাকার পার্থক্য ও বুকিংয়ের আগে কী যাচাই করবেন তা দেখুন। এগুলো নির্দিষ্ট হোটেলের যাচাইকৃত তালিকা নয়।" : "Explore neighborhood trade-offs and practical booking checks for each destination. These are area guides, not a directory of independently verified hotels."}</p>
           </div>
@@ -86,7 +86,7 @@ export default function HotelsRouteView({ context }: RouteViewProps) {
 
         <a href={isBn ? "/bn/hotels" : "/hotels"} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-navy hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy">← {isBn ? "সব হোটেল গাইড" : "All hotel guides"}</a>
         <HotelHero
-          eyebrow={isBn ? "শহরভিত্তিক থাকার গাইড" : "CITY STAY GUIDE"}
+          eyebrow={isBn ? "শহরভিত্তিক থাকার গাইড" : "City stay guide"}
           title={isBn
             ? `${activeHotel.city}-এ কোথায় থাকবেন: এলাকা তুলনা ও বুকিং চেকলিস্ট`
             : `Where to Stay in ${activeHotel.city}: Neighborhoods & Booking Checklist`}
@@ -236,7 +236,7 @@ export default function HotelsRouteView({ context }: RouteViewProps) {
 
                       <span className="text-xs font-bold text-brand-navy font-mono block">
 
-                        <Zap size={12} className="inline-block mr-1.5 -mt-0.5" />{isBn ? "ফ্লাইট রুট ও ভিসা গাইড:" : "FLIGHT ROUTING & ENTRY DETAILS:"}
+                        <Zap size={12} className="inline-block mr-1.5 -mt-0.5" />{isBn ? "ফ্লাইট রুট ও ভিসা গাইড:" : "Flight routing & entry details:"}
 
                       </span>
 

@@ -1,6 +1,8 @@
 import React from "react";
 
 import { GuideJumpNav } from "../components/GuideJumpNav";
+import { EditorialPageHero } from "../components/EditorialPageHero";
+import { DOOR_PAGE_HEROES } from "../data/doorPageHeroes";
 import { ResponsiveImage } from "../components/ResponsiveImage";
 import { DESTINATION_HERO_IMAGES } from "../data/destinationHeroImages";
 import { DESTINATION_HOTEL_GUIDES } from "../data/hotelGuideDestinations";
@@ -57,24 +59,23 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
         : isBn ? `/bn${path}` : path;
 
     return (
-      <main className="space-y-7">
-        <header className="max-w-3xl space-y-3">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-emerald">
-            {isBn ? "বাংলাদেশ থেকে ভ্রমণ পরিকল্পনা" : "PLAN A TRIP FROM BANGLADESH"}
-          </p>
-          <h1 className="ural-page-title font-serif text-3xl font-black text-slate-900 sm:text-4xl">
-            {isBn ? "গন্তব্য গাইড" : "Destination Guides from Bangladesh"}
-          </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-            {isBn
+      <main className="ural-section-py-sm space-y-7">
+        <EditorialPageHero
+          eyebrow={isBn ? "বাংলাদেশ থেকে ভ্রমণ পরিকল্পনা" : "Plan a trip from Bangladesh"}
+          title={isBn ? "গন্তব্য গাইড" : "Destination Guides from Bangladesh"}
+          description={
+            isBn
               ? "বিদ্যমান গন্তব্য গাইডগুলো তুলনা করুন—দিনভিত্তিক রুট, স্থানীয় যাতায়াত এবং আপনার ভ্রমণ পরিকল্পনার জন্য প্রাসঙ্গিক পরামর্শসহ।"
-              : "Browse our existing destination guides for itinerary outlines, local transport context and practical next steps. Each guide is a starting point to adapt to your dates and needs."}
-          </p>
-        </header>
+              : "Browse our existing destination guides for itinerary outlines, local transport context and practical next steps. Each guide is a starting point to adapt to your dates and needs."
+          }
+          imageSrc={DOOR_PAGE_HEROES.destinations.src}
+          imageAlt={isBn ? DOOR_PAGE_HEROES.destinations.altBn : DOOR_PAGE_HEROES.destinations.altEn}
+          imageSizes={DOOR_PAGE_HEROES.destinations.sizes}
+        />
 
         <section aria-label={isBn ? "গন্তব্য গাইডের তালিকা" : "Destination guide directory"}>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {DESTINATIONS_DATA.map((guide: any, index: number) => {
+            {DESTINATIONS_DATA.map((guide: any) => {
               const image = DESTINATION_HERO_IMAGES[guide.id];
               if (!image) return null;
               const path = `/destinations/${guide.id}`;
@@ -90,8 +91,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
                       src={image.src}
                       alt={isBn ? image.altBn : image.altEn}
                       sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw"
-                      loading={index === 0 ? "eager" : "lazy"}
-                      fetchPriority={index === 0 ? "high" : undefined}
+                      loading="lazy"
                       decoding="async"
                       className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
                     />
@@ -100,8 +100,8 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
                     </span>
                   </div>
                   <div className="space-y-2 p-4 sm:p-5">
-                    <h2 className="font-serif text-xl font-bold text-brand-navy">{guide.title || guide.country}</h2>
-                    <p className="line-clamp-3 text-sm leading-relaxed text-slate-600">{guide.quickAnswer}</p>
+                    <h2 className="line-clamp-2 font-serif text-xl font-bold text-brand-navy">{guide.title || guide.country}</h2>
+                    <p className="line-clamp-2 text-sm leading-relaxed text-slate-600">{guide.quickAnswer}</p>
                     <span className="inline-flex items-center gap-2 pt-1 text-sm font-bold text-brand-navy">
                       {isBn ? "গাইড খুলুন" : "Open destination guide"}
                       <ArrowRight size={15} aria-hidden="true" className="transition group-hover:translate-x-1" />
@@ -147,7 +147,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
             <div className="space-y-4 font-mono">
 
-              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block font-sans">OUTBOUND ROUTE SUITES:</span>
+              <span className="text-xs font-bold text-slate-500 block font-sans">Outbound route suites:</span>
 
               <div className="space-y-2 text-xs">
 
@@ -332,7 +332,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                           <div className="border-l-4 border-brand-navy pl-3">
 
-                            <h2 className="font-serif font-black text-sm text-brand-navy uppercase tracking-wider">Dubai Quick Snapshot</h2>
+                            <h2 className="font-serif font-black text-sm text-brand-navy">Dubai Quick Snapshot</h2>
 
                             <p className="text-xs text-slate-500 font-mono font-light">Instant travel context before you search accommodation options below.</p>
 
@@ -934,7 +934,7 @@ export default function DestinationsRouteView({ context }: RouteViewProps) {
 
                           <div className="border-l-4 border-brand-navy pl-3">
 
-                            <h2 className="font-serif font-black text-sm text-brand-navy uppercase tracking-wider">Quick Facts</h2>
+                            <h2 className="font-serif font-black text-sm text-brand-navy">Quick Facts</h2>
 
                             <p className="text-xs text-slate-500 font-mono">Quick decision support parameters before searching accommodation.</p>
 

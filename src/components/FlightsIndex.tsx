@@ -39,7 +39,7 @@ export function FlightsIndex({ routes, isBn, navigateTo, searchSlot }: FlightsIn
   return (
     <section aria-label={isBn ? "ঢাকা থেকে ফ্লাইট গাইড" : "Flight guides from Dhaka"} className="space-y-6">
       <EditorialPageHero
-        eyebrow={isBn ? "ঢাকা থেকে ফ্লাইট গাইড" : "FLIGHT GUIDES FROM DHAKA"}
+        eyebrow={isBn ? "ঢাকা থেকে ফ্লাইট গাইড" : "Flight guides from Dhaka"}
         title={isBn ? "ঢাকা থেকে ফ্লাইট: রুট, ভাড়া ও এয়ারলাইন্স" : "International Flights from Dhaka: Routes, Fares & Airlines"}
         description={isBn
           ? "বিশ্বের যেকোনো রুটের ফ্লাইট লাইভ সার্চে খুঁজুন। নিচের নির্বাচিত গাইডগুলো ঢাকা থেকে জনপ্রিয় ফ্লাইট নিয়ে — রুট, যাত্রার সময় ও এয়ারলাইন্স তুলনা করে আপনার তারিখের লাইভ ভাড়া দেখুন।"

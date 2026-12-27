@@ -5,8 +5,9 @@
  * markers, edge fades, scroll-snap, details/summary reset and table element
  * defaults. Every value reads a token from src/index.css; no raw hex.
  * Spec: DESIGN.md -> Components. Map: docs/design/12-design-system-code-layer.md.
- * Nothing in the public pages imports these classes until Phase 2/3 adopts
- * the primitives; the lazy internal catalogue is the first consumer.
+ * Consumed by the public pages from Phase 2/3 onward: FilterTabs, CheckedStamp,
+ * Accordion, DataTable, .ural-prose-link, .ural-ledger and the internal
+ * DesignCatalogue.
  */
 
 /* --- Prose links: navy ink, red underline (red stays a shape) ----------- */
@@ -177,6 +178,39 @@
 .ural-table tbody tr:last-child th,
 .ural-table tbody tr:last-child td {
   border-bottom: 0;
+}
+
+/* --- Cost ledger (calculator result panels) ------------------------------ */
+/* One cost estimator styled like a ledger, not a dashboard (strategy §4.5):
+   labelled rows, monospaced tabular figures and a ruled total line. */
+
+.ural-ledger {
+  font-variant-numeric: tabular-nums;
+}
+
+.ural-ledger__figure,
+.ural-ledger__value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.ural-ledger__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--color-border-faint);
+}
+
+.ural-ledger__row:last-child {
+  border-bottom: 0;
+}
+
+.ural-ledger__total {
+  border-top: 2px solid var(--color-brand-gold);
+  padding-top: 0.75rem;
 }
 
 /* --- Reduced motion ------------------------------------------------------ */

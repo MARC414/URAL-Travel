@@ -408,11 +408,11 @@ export default function BlogIndexRouteView({ context }: RouteViewProps) {
                                 </span>
                               </div>
 
-                              <h2 className="ural-card-title font-serif text-[20px] sm:text-[22px] font-bold text-brand-navy group-hover:text-brand-emerald leading-[1.3] text-balance">
+                              <h2 className="ural-card-title line-clamp-2 font-serif text-[20px] sm:text-[22px] font-bold text-brand-navy group-hover:text-brand-emerald leading-[1.3] text-balance">
                                 {post.title}
                               </h2>
 
-                              <p className="text-[14px] text-slate-700 leading-[1.65]">
+                              <p className="line-clamp-2 text-[14px] text-slate-700 leading-[1.65]">
                                 {aeoSnippet50Words}
                               </p>
                             </div>
