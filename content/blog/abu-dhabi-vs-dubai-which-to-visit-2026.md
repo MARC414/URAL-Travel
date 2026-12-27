@@ -17,9 +17,9 @@ authorBn: ফারহান মোমেন (ফাউন্ডার ও ট�
 readTime: 8 min read
 readTimeBn: ৮ মিনিট পঠন
 updatedAt: "2026-12-21"
-coverImage: dubai_skyline_burj_twilight_1790485747967
-coverAltEn: "The Dubai skyline at twilight, with the Burj Khalifa lit against a deep blue sky."
-coverAltBn: "গোধূলিতে দুবাইয়ের স্কাইলাইন, গাঢ় নীল আকাশে আলোকিত বুর্জ খলিফা।"
+coverImage: abu_dhabi_corniche_20261227
+coverAltEn: "Abu Dhabi corniche at sunset with Sheikh Zayed Grand Mosque and the city skyline across the water."
+coverAltBn: "পানিতে প্রতিফলনসহ সূর্যাস্তে আবুধাবির কর্নিশ, শেখ জায়েদ গ্র্যান্ড মসজিদ ও শহরের স্কাইলাইন।"
 seoTitle: "Abu Dhabi vs Dubai (2026): Which to Visit First, and What Actually Differs"
 seoDescription: "Abu Dhabi or Dubai for a first UAE trip? Compare attractions, transport, tolls and the rules that genuinely differ between the two emirates (checked 21 Dec 2026)."
 seoTitleBn: "আবুধাবি বনাম দুবাই (২০২৬): প্রথমে কোনটি দেখবেন, আর আসলে কী আলাদা"

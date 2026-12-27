@@ -26,7 +26,7 @@ import { ResponsiveImage } from "./ResponsiveImage";
  *
  * PHOTOGRAPH HONESTY
  * ------------------
- * The alt text describes what the frame shows — wide-body airliners on the
+ * The alt text describes what the frame shows — passenger aircraft on the
  * apron, seen from the terminal — and never claims an airport, an airline or a
  * terminal by name. Two library files whose names say "Dhaka airport" and
  * "Bangladesh e-passport" actually show Heathrow and British passports; the
@@ -36,15 +36,14 @@ import { ResponsiveImage } from "./ResponsiveImage";
  * ---------------
  * Every section page already holds its own hero (flights: Heathrow take-off,
  * visa: visa desk, hotels: room). This hub had none. The apron of parked
- * wide-bodies is the one picture in the library that shows the aircraft a reader
- * leaving Dhaka actually boards, and it is not carried as a hero anywhere else.
+ * aircraft provides airport-arrival imagery without naming a location or airline.
  */
 const HERO_IMAGE =
-  "/assets/images/dhaka_airport_widebody_airlines_tarmac_1790520836931-1200.webp";
+  "/assets/images/airport_apron_unbranded_20261227-1200.webp";
 
 const HERO_ALT: Record<Language, string> = {
-  en: "Wide-body airliners lined up on the apron, seen from the terminal windows before a long-haul departure.",
-  bn: "দীর্ঘ দূরত্বের যাত্রার আগে টার্মিনালের জানালা থেকে অ্যাপ্রনে সারিবদ্ধ উড়োজাহাজ।",
+  en: "Plain passenger aircraft parked at airport gates beside a terminal at sunset.",
+  bn: "সূর্যাস্তে টার্মিনালের পাশে গেটে রাখা যাত্রীবাহী বিমান।",
 };
 
 export function BangladeshHubHero({

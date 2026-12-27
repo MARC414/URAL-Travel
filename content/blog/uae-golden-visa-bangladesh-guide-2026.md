@@ -17,9 +17,9 @@ authorBn: ফারহান মোমেন (ফাউন্ডার ও ট�
 readTime: 8 min read
 readTimeBn: ৮ মিনিট পঠন
 updatedAt: "2026-12-24"
-coverImage: passport_card_travel_desk_1790430035290
-coverAltEn: "A passport, bank card and travel folder on a desk — the documents a Golden visa applicant has to assemble."
-coverAltBn: "ডেস্কে পাসপোর্ট, ব্যাংক কার্ড ও ট্রাভেল ফোল্ডার — গোল্ডেন ভিসা আবেদনকারীর যে নথিগুলো জোগাড় করতে হয়।"
+coverImage: uae_golden_visa_20261227
+coverAltEn: "Dubai skyline and waterfront at blue hour beneath the Burj Khalifa."
+coverAltBn: "বুর্জ খলিফার নিচে ব্লু-আওয়ারে দুবাইয়ের স্কাইলাইন ও জলধার।"
 seoTitle: "UAE Golden Visa for Bangladeshis (2026): Categories, Durations and the AED 2m Rule"
 seoDescription: "Which Golden visa categories u.ae actually publishes, what each requires and how long it lasts, why the AED 2m figure is a minimum not a price, and the agent claims with no official source (checked 24 Dec 2026)."
 seoTitleBn: "বাংলাদেশিদের জন্য UAE গোল্ডেন ভিসা (২০২৬): ক্যাটাগরি, মেয়াদ আর AED ২ মিলিয়ন নিয়ম"

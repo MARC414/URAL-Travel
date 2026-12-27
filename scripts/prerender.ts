@@ -19,6 +19,8 @@ import { TripCostEstimator } from "../src/components/TripCostEstimator";
 import { CurrencyConverter } from "../src/components/CurrencyConverter";
 import { VISA_OFFICIAL_SOURCES } from "../src/data/visaOfficialSources";
 import { VisaDirectoryCards } from "../src/components/VisaDirectoryCards";
+import { DeadlineStrip } from "../src/components/ui";
+import { getVisaDeadlineFact } from "../src/utils/visaDeadlines";
 import { HotelDirectoryCards } from "../src/components/HotelDirectoryCards";
 import { CostPlanningGuide, CostPlanningHub } from "../src/components/CostPlanningGuide";
 import { EditorialPageHero } from "../src/components/EditorialPageHero";
@@ -209,6 +211,22 @@ const SEARCH_INDEX_ONLY = process.argv.includes("--search-index-only");
 const OPTIMIZED_SOCIAL_IMAGES_DIR = path.join(ROOT_DIR, "src", "assets", "optimized-social");
 
 const BLOG_IMAGE_MAP: Record<string, string> = {
+  "uk-passport-umrah-visa-eta-evisa-waiver-step-by-step": "uk_umrah_visa_routes_20261227.jpg",
+  "uk-visa-logistics-bangladeshi-passport-brp-evidence": "uk_brp_documents_20261227.jpg",
+  "uk-to-saudi-flights-umrah-direct-or-connecting": "uk_saudi_route_20261227.jpg",
+  "uk-to-dhaka-flights-diaspora-fare-sanity-gbp": "uk_dhaka_diaspora_20261227.jpg",
+  "turn-travel-experience-into-income-without-a-website": "travel_stories_income_20261227.jpg",
+  "abu-dhabi-vs-dubai-which-to-visit-2026": "abu_dhabi_corniche_20261227.jpg",
+  "bangkok-day-trips-attractions-bangladesh-guide": "bangkok_day_trips_20261227.jpg",
+  "travel-creator-resources": "travel_creator_resources_20261227.jpg",
+  "kathmandu-to-coxs-bazar-flights-route-status-booking": "kathmandu_coxs_bazar_route_20261227.jpg",
+  "coxs-bazar-travel-guide-flights-train-hotels-costs-bangladesh": "coxs_bazar_guide_20261227.jpg",
+  "uae-golden-visa-bangladesh-guide-2026": "uae_golden_visa_20261227.jpg",
+  "evisas-service-review-worth-paying-2026": "evisa_service_review_20261227.jpg",
+  "pakistan-evisa-uk-passport-nadra-online-visa-walkthrough": "pakistan_evisa_islamabad_20261227.jpg",
+  "travelpayouts-promo-offers-gigsky-yesim-airhelp-travel-guide": "travel_offers_checklist_20261227.jpg",
+  "can-you-make-money-travel-affiliate-marketing-ural-experiment": "travel_affiliate_experiment_20261227.jpg",
+  "uk-muslim-travellers-halal-china-japan-guide": "halal_china_japan_asia_20261227.jpg",
   "mount-fuji-lake-kawaguchiko-day-tour-from-tokyo": "destination_japan_fuji.jpg",
   "havana-cuba-travel-guide-bangladesh": "havana_gran_teatro_classic_cars_1791427200000.jpg",
   "chefchaouen-morocco-travel-guide-bangladesh": "chefchaouen_blue_fountain_alley_1791427400000.jpg",
@@ -226,7 +244,7 @@ const BLOG_IMAGE_MAP: Record<string, string> = {
   "official-zamzam-water-dates-gold-customs-rules-jeddah-dhaka-airport": "zamzam_ajwa_dates_1790484440926.jpg",
   "bangladeshi-halal-food-guide-makkah-madinah-budget-meals": "makkah_halal_cuisine_1790484456326.jpg",
   "makkah-madinah-badr-taif-historical-ziyarah-taxi-guide": "quba_mosque_taif_ziyarah_1790485732985.jpg",
-  "umrah-dubai-10-day-combo-trip-dhaka-multi-city-guide": "dubai_skyline_burj_twilight_1790485747967.jpg",
+  "umrah-dubai-10-day-combo-trip-dhaka-multi-city-guide": "dubai_umrah_combo_20261227.jpg",
   "abu-dhabi-sheikh-zayed-mosque-day-trip-from-dubai-guide": "sheikh_zayed_grand_mosque_1790485758750.jpg",
   "malaysia-islamic-heritage-putrajaya-halal-family-tour-guide": "putrajaya_pink_mosque_malaysia_1790485770212.jpg",
   "europe-uk-usa-sightseeing-skip-the-line-passes-bangladesh-guide": "paris_louvre_london_landmarks_1790485782111.jpg",
@@ -235,26 +253,26 @@ const BLOG_IMAGE_MAP: Record<string, string> = {
   "cash-sar-usd-vs-dual-currency-card-dcc-fee-money-exchange-guide": "pos_card_terminal_currency_1790486792551.jpg",
   "thailand-evisa-bangladesh-thaievisa-document-bank-balance-guide": "bangkok_wat_arun_chao_phraya_1790486821534.jpg",
   "malaysia-evisa-mdac-arrival-card-guide-bangladesh-klia-immigration": "kuala_lumpur_petronas_twilight_1790486835902.jpg",
-  "fresh-bangladeshi-passport-travel-history-ladder-nepal-maldives-malaysia": "passport_stamps_boarding_window_1790486849797.jpg",
+  "fresh-bangladeshi-passport-travel-history-ladder-nepal-maldives-malaysia": "passport_travel_history_20261227.jpg",
   "singapore-4-day-budget-itinerary-mrt-simplygo-mustafa-halal-guide": "singapore_mrt_gardens_bay_1790520762227.jpg",
   "bumrungrad-bangkok-hospital-medical-checkup-visa-guide-bangladesh": "bangkok_medical_hospital_lobby_1790520775439.jpg",
   "best-travel-esim-and-schengen-travel-insurance-bangladesh-guide": "travel_esim_smartphone_insurance_1790520786938.jpg",
   "sri-lanka-maldives-combo-tour-from-bangladesh-eta-bdt-cost": "sri_lanka_nine_arch_train_1790520800518.jpg",
   "bangladesh-epassport-application-renewal-64-districts-fee-guide": "bangladesh_epassport_biometric_desk_1790520813052.jpg",
   "flight-delay-cancellation-lost-baggage-compensation-bangladesh-airhelp": "airport_departure_board_delay_claim_1790520824658.jpg",
-  "top-airlines-from-dhaka-baggage-rules-biman-saudia-emirates-qatar-us-bangla": "dhaka_airport_widebody_airlines_tarmac_1790520836931.jpg",
-  "dual-currency-card-endorsement-bangladesh": "passport_card_travel_desk_1790430035290.jpg",
+  "top-airlines-from-dhaka-baggage-rules-biman-saudia-emirates-qatar-us-bangla": "airport_apron_unbranded_20261227.jpg",
+  "dual-currency-card-endorsement-bangladesh": "dual_currency_card_bangladesh_20261227.jpg",
   "dhaka-airport-outbound-immigration-checklist-noc-go": "ural_hero_bg_1781543111624.jpg",
   "nepal-pokhara-itinerary-bangladesh": "nepal_destination_1781544132297.jpg",
-  "nepal-vs-thailand-first-trip": "coxs_bazar_sunrise_1781620718331.jpg",
-  "halal-food-guide-bangkok-bangladesh": "bangkok_destination_1781544149435.jpg",
+  "nepal-vs-thailand-first-trip": "nepal_thailand_first_trip_20261227.jpg",
+  "halal-food-guide-bangkok-bangladesh": "bangkok_halal_food_20261227.jpg",
   "top-budget-family-destinations-from-dhaka": "kl_destination_1781544164707.jpg",
   "hotel-savings-guide-bangkok-kl-dubai": "dubai_destination_1781544180311.jpg",
   "singapore-visa-guide-bangladesh-agents": "singapore_destination_1790387270177.jpg",
   "maldives-budget-trip-bangladesh-maafushi": "maldives_destination_1790387286896.jpg",
-  "cheap-flight-booking-hacks-dhaka": "blog_editorial_hero_banner_1790429994056.jpg",
-  "bangladesh-travelers-iata-airport-codes-directory-guide": "dhaka_airport_widebody_airlines_tarmac_1790520836931.jpg",
-  "chattogram-to-dubai-middle-east-direct-flights-cgp-dxb-biman-flydubai": "dubai_skyline_burj_twilight_1790485747967.jpg",
+  "cheap-flight-booking-hacks-dhaka": "cheap_flights_dhaka_20261227.jpg",
+  "bangladesh-travelers-iata-airport-codes-directory-guide": "airport_codes_directory_20261227.jpg",
+  "chattogram-to-dubai-middle-east-direct-flights-cgp-dxb-biman-flydubai": "chattogram_dubai_flights_20261227.jpg",
   "dhaka-kolkata-train-bus-benapole-border-bdt-cost-guide": "dhaka_kolkata_benapole_border_train_1791500000000.jpg",
   ...SCHEDULED_BLOG_IMAGE_MAP,
 };
@@ -1462,6 +1480,14 @@ function renderLandingFaqs(
 }
 
 
+function renderVisaDeadlineHtml(visa: Parameters<typeof getVisaDeadlineFact>[0]): string {
+  const fact = getVisaDeadlineFact(visa);
+  if (!fact) return "";
+  return renderToStaticMarkup(
+    React.createElement(DeadlineStrip, null, `${fact.label}: ${fact.value}`),
+  );
+}
+
 function renderVisaOfficialSources(routeId: string): string {
   const sources = VISA_OFFICIAL_SOURCES[routeId] || [];
   if (!sources.length) return "";
@@ -1899,7 +1925,7 @@ function buildAllRoutes(): PrerenderRoute[] {
     title: bangladeshHub.copy.en.title,
     description: bangladeshHub.copy.en.description,
     imageUrl: defaultOgImage,
-    lcpImageUrl: `/assets/images/dhaka_airport_widebody_airlines_tarmac_1790520836931-1200.webp`,
+    lcpImageUrl: `/assets/images/airport_apron_unbranded_20261227-1200.webp`,
     lcpImageSizes: "100vw",
     lastmod: bangladeshHub.updatedAt,
     breadcrumbs: [
@@ -2470,6 +2496,7 @@ function buildAllRoutes(): PrerenderRoute[] {
           ${saudiVisa ? `<p>For Umrah-specific planning, see the <a href="/blog/umrah-hajj-guide-bangladesh-nusuk-bdt-cost">Umrah visa guide</a>.</p>` : ""}
           <p>${escapeHtml(description)}</p>
           <p>${escapeHtml(v.quickAnswer || description)}</p>
+          ${renderVisaDeadlineHtml(v)}
           <p><strong>Entry route:</strong> ${escapeHtml(v.requirementType)} | <strong>Published fee/entry guidance:</strong> ${escapeHtml(v.costBdt)} | <strong>Indicative processing guidance:</strong> ${escapeHtml(v.processingTime)}</p>
           <p>Comparing this route with the rest of the region? See <a href="/visa-free-countries">which countries a Bangladeshi passport can enter without a prior visa</a>.</p>
           <p>These details are an editorial planning summary, not an official decision. Rules, fees, forms and processing windows can change; verify the current requirements with the linked authority before applying or making non-refundable plans.</p>
@@ -4050,6 +4077,7 @@ function buildBengaliBody(
       if (visa) {
         parts.push(`<p><a href="/bn/visa">সব ভিসা গাইড</a></p>`);
         if (id === "saudi-arabia-visa") parts.push(`<p>ওমরাহ পরিকল্পনার বিস্তারিত <a href="/bn/blog/umrah-hajj-guide-bangladesh-nusuk-bdt-cost">ওমরাহ ভিসা গাইডে</a> দেখুন।</p>`);
+        parts.push(renderVisaDeadlineHtml(visa));
         parts.push(
           bnFactList([
             { label: "ভিসার ধরন", value: visa.requirementType },

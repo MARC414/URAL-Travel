@@ -2,6 +2,8 @@ import React from "react";
 
 import { GuideJumpNav } from "../components/GuideJumpNav";
 import { QuickAnswer } from "../components/QuickAnswer";
+import { DeadlineStrip } from "../components/ui";
+import { getVisaDeadlineFact } from "../utils/visaDeadlines";
 
 import { PartnerLinkButton, AFFILIATE_LINKS, AiraloEsimWidget } from "../components/AffiliatePartners";
 
@@ -29,6 +31,7 @@ export default function VisaRouteView({ context }: RouteViewProps) {
 
   const activeVisa = localizedVisas.find((visa) => visa.id === parameterId) || localizedVisas[0];
   const countryLabel = activeVisa ? getVisaCountryLabel(activeVisa, isBn) : "";
+  const deadlineFact = activeVisa ? getVisaDeadlineFact(activeVisa) : undefined;
   const contentLanguage = (text: string) => isBn && !/[\u0980-\u09ff]/.test(text) ? "en" : undefined;
 
   if (!parameterId) {
@@ -97,6 +100,12 @@ export default function VisaRouteView({ context }: RouteViewProps) {
         >
           <span lang={contentLanguage(activeVisa.quickAnswer)}>{activeVisa.quickAnswer}</span>
         </QuickAnswer>
+
+        {deadlineFact ? (
+          <DeadlineStrip className="max-w-4xl">
+            {`${deadlineFact.label}: ${deadlineFact.value}`}
+          </DeadlineStrip>
+        ) : null}
 
         <GuideJumpNav
 
