@@ -802,8 +802,8 @@ The repo-wide 12px-floor, named-motion and radius gates are **blocking** since P
 - **Phase 2/3 surfaces (26 December 2026, PR #224):** `FilterTabs` on `/blog`,
   `/experiences` and Travel Essentials; `CheckedStamp` on dated guides; Email Updates
   demoted in the 40+64px shrinking header; compact consent sheet; 44px WhatsApp launcher.
-- **Phase 3 visual moments (27 December 2026, branch `design/phase-3-visual-moments`,
-  pending owner visual sign-off and merge):** door-page photo heroes, calculator ledger,
+- **Phase 3 visual moments (27 December 2026, PR #226, `18dd4eb`, owner visual
+  sign-off pending):** door-page photo heroes, calculator ledger,
   blog-body FAQ accordion/tables/prose links through the shared parser, card clamps,
   section-rhythm utilities, T5 label normalisation. `DesignCatalogue` remains the internal
   catalogue only.
