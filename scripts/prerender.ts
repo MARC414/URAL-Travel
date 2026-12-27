@@ -21,6 +21,8 @@ import { VISA_OFFICIAL_SOURCES } from "../src/data/visaOfficialSources";
 import { VisaDirectoryCards } from "../src/components/VisaDirectoryCards";
 import { HotelDirectoryCards } from "../src/components/HotelDirectoryCards";
 import { CostPlanningGuide, CostPlanningHub } from "../src/components/CostPlanningGuide";
+import { EditorialPageHero } from "../src/components/EditorialPageHero";
+import { DOOR_PAGE_HEROES } from "../src/data/doorPageHeroes";
 import { BlogArticleHeader } from "../src/components/BlogArticleHeader";
 import { BlogPlanningLinks, BlogPlanningHubs, BlogRelatedArticles } from "../src/components/BlogArticleNavigation";
 import { TravelIntelligence } from "../src/components/AeoInspector";
@@ -103,6 +105,7 @@ import {
   getVisibleBlogHowTos,
 } from "../src/utils/blogStructuredData";
 import { getSeoCopy, stripBrandSuffix } from "../src/utils/seoCopy";
+import { parseMarkdownTableBlock, splitBlogBlocks } from "../src/utils/blogBody";
 import { TOOL_PAGE_SEO, TOOL_SLUGS } from "../src/utils/toolRoutes";
 import { buildResponsiveSrcSet, getResponsiveImageDimensions } from "../src/utils/imageAssets";
 import { sortBlogsNewestFirst } from "../src/utils/blogOrdering";
@@ -312,10 +315,10 @@ function renderInlineMarkdownLinksHtml(escapedText: string, bengali = false): st
     (_match, text: string, target: string) => {
       if (target.startsWith("/")) {
         const href = bengali && hasBengaliCounterpart(target) ? toBengaliPath(target) : target;
-        return `<a href="${href}" class="text-brand-navy font-semibold underline decoration-[#D4941A] decoration-2 underline-offset-3 hover:text-brand-emerald transition-colors cursor-pointer">${text}</a>`;
+        return `<a href="${href}" class="ural-prose-link cursor-pointer">${text}</a>`;
       }
       const rel = outboundLinkRel(target);
-      return `<a href="${target}" target="_blank" rel="${rel}" class="text-brand-navy font-semibold underline decoration-[#D4941A] decoration-2 underline-offset-3 hover:text-brand-emerald transition-colors">${text}</a>`;
+      return `<a href="${target}" target="_blank" rel="${rel}" class="ural-prose-link">${text}</a>`;
     },
   );
 }
@@ -330,24 +333,6 @@ function renderInlineMarkdownLinksHtml(escapedText: string, bengali = false): st
  * structure instead of a run-on sentence. Cells run through the same inline
  * pipeline as paragraphs (escaped, emphasis, markdown links).
  */
-function parseMarkdownTableBlock(paragraph: string): { header: string[]; rows: string[][] } | null {
-  const lines = paragraph
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter(Boolean);
-  if (lines.length < 2) return null;
-  if (!lines.every((line) => line.startsWith("|"))) return null;
-  if (!/^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?$/.test(lines[1])) return null;
-  const cells = (line: string) =>
-    line
-      .replace(/^\|/, "")
-      .replace(/\|$/, "")
-      .split("|")
-      .map((cell) => cell.trim());
-  const [header, , ...rest] = lines;
-  return { header: cells(header), rows: rest.map(cells) };
-}
-
 function renderMarkdownTableHtml(paragraph: string, bengali = false): string {
   const table = parseMarkdownTableBlock(paragraph);
   if (!table) return "";
@@ -365,7 +350,7 @@ function renderMarkdownTableHtml(paragraph: string, bengali = false): string {
           .join("")}</tr>`,
     )
     .join("")}</tbody>`;
-  return `<div class="overflow-x-auto"><table>${head}${body}</table></div>`;
+  return `<div class="ural-table-wrap my-6 rounded-card border border-border-subtle bg-bg-white text-text-primary"><table class="ural-table">${head}${body}</table></div>`;
 }
 
 /**
@@ -432,12 +417,17 @@ function renderVisibleFaqHtml(
   section: ReturnType<typeof getVisibleBlogFaqSection>
 ): string {
   if (!section) return "";
-  return `<section aria-labelledby="blog-article-faq-heading"><h2 id="blog-article-faq-heading">${escapeHtml(section.heading)}</h2>${section.questions
+  const items = section.questions
     .map(
-      (faq) =>
-        `<div><h3>${stripInlineEmphasis(escapeHtml(faq.question))}</h3><p>${stripInlineEmphasis(escapeHtml(faq.answer))}</p></div>`
+      (faq, index) =>
+        `<details class="ural-accordion__item" id="blog-faq-${index}"><summary class="ural-accordion__summary text-text-primary"><span class="text-base font-semibold leading-snug tracking-normal">${stripInlineEmphasis(
+          escapeHtml(faq.question)
+        )}</span><span class="ural-accordion__mark inline-flex h-5 w-5 shrink-0 items-center justify-center text-text-muted" aria-hidden="true"></span></summary><div class="pb-4 text-sm font-normal leading-normal text-text-secondary">${stripInlineEmphasis(
+          escapeHtml(faq.answer)
+        )}</div></details>`
     )
-    .join("")}</section>`;
+    .join("");
+  return `<section aria-labelledby="blog-article-faq-heading"><h2 id="blog-article-faq-heading">${escapeHtml(section.heading)}</h2><div class="ural-accordion">${items}</div></section>`;
 }
 
 const UMRAH_GUIDE_SLUG = "umrah-hajj-guide-bangladesh-nusuk-bdt-cost";
@@ -453,7 +443,7 @@ function renderUmrahBudgetTableHtml(locale: "en" | "bn"): string {
     isBengali
       ? "১৪ অক্টোবর ২০২৬-এ রাখা চারজনের পরিবারের রুম-শেয়ারের পুরোনো reference বহাল আছে; ১৯ অক্টোবর ২০২৬-এ নতুন দাম যাচাই করা হয়নি।"
       : "The family-of-four-sharing reference carried forward on 14 October 2026 is retained; it was not re-priced on 19 October 2026."
-  }</p><div class="overflow-x-auto"><table><caption class="sr-only">${
+  }</p><div class="ural-table-wrap my-6 rounded-card border border-border-subtle bg-bg-white text-text-primary"><table class="ural-table"><caption class="sr-only">${
     isBengali
       ? "আগের প্রকাশিত ১০ দিনের Umrah পরিকল্পনা-হিসাব ও quote তুলনার সীমাবদ্ধতা"
       : "Previously published 10-day Umrah estimate and comparison limitation"
@@ -494,7 +484,7 @@ function renderHajjResourceDownloadHtml(locale: "en" | "bn"): string {
     : "Download URAL’s English Hajj preparation checklist PDF";
   return `<section class="my-5 rounded-panel border border-emerald-300 bg-emerald-50 p-5 shadow-sm" aria-label="${
     isBengali ? "হজ প্রস্তুতির ডাউনলোড" : "Hajj preparation download"
-  }"><p class="mb-1 text-xs font-bold uppercase tracking-wide text-emerald-900">${
+  }"><p class="mb-1 text-xs font-bold text-emerald-900">${
     isBengali ? "ডাউনলোড রিসোর্স · ইংরেজি PDF" : "Download resource · English PDF"
   }</p><h2 class="font-serif text-lg font-bold leading-snug text-brand-navy">${escapeHtml(
     heading
@@ -1595,7 +1585,7 @@ function renderDestinationDirectoryCards(locale: "en" | "bn"): string {
       locale === "bn" && hasBengaliCounterpart(englishPath) ? `/bn${englishPath}` : englishPath;
     const title = guide.title || guide.country;
     const alt = locale === "bn" ? image.altBn : image.altEn;
-    return `<a href="${escapeHtml(path)}" class="group overflow-hidden rounded-panel border border-slate-200 bg-white shadow-sm"><div class="relative aspect-[16/9] overflow-hidden bg-slate-100">${renderResponsiveSearchImage(image.src, alt, "(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw", index === 0)}<span class="absolute left-3 top-3 rounded-full border border-white/70 bg-white/95 px-2.5 py-1 text-xs font-semibold text-brand-navy">${escapeHtml(guide.country)}</span></div><div class="space-y-2 p-4 sm:p-5"><h2 class="font-serif text-xl font-bold text-brand-navy">${escapeHtml(title)}</h2><p class="line-clamp-3 text-sm leading-relaxed text-slate-600">${escapeHtml(guide.quickAnswer)}</p><span class="inline-flex items-center gap-2 pt-1 text-sm font-bold text-brand-navy">${locale === "bn" ? "গাইড খুলুন" : "Open destination guide"}</span></div></a>`;
+    return `<a href="${escapeHtml(path)}" class="group overflow-hidden rounded-panel border border-slate-200 bg-white shadow-sm"><div class="relative aspect-[16/9] overflow-hidden bg-slate-100">${renderResponsiveSearchImage(image.src, alt, "(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw", locale === "bn" && index === 0)}<span class="absolute left-3 top-3 rounded-full border border-white/70 bg-white/95 px-2.5 py-1 text-xs font-semibold text-brand-navy">${escapeHtml(guide.country)}</span></div><div class="space-y-2 p-4 sm:p-5"><h2 class="font-serif text-xl font-bold text-brand-navy">${escapeHtml(title)}</h2><p class="line-clamp-3 text-sm leading-relaxed text-slate-600">${escapeHtml(guide.quickAnswer)}</p><span class="inline-flex items-center gap-2 pt-1 text-sm font-bold text-brand-navy">${locale === "bn" ? "গাইড খুলুন" : "Open destination guide"}</span></div></a>`;
   }).join("")}</div>`;
 }
 
@@ -1660,6 +1650,24 @@ function renderVisaHubBody(title: string, description: string, faqSchema: Return
   </article>`;
 }
 
+function renderDoorPageHeroHtml(
+  key: "destinations" | "experiences" | "tools" | "costs",
+  copy: { eyebrow: string; title: string; description: string },
+  bengali = false
+): string {
+  const hero = DOOR_PAGE_HEROES[key];
+  return renderToStaticMarkup(
+    React.createElement(EditorialPageHero, {
+      eyebrow: copy.eyebrow,
+      title: copy.title,
+      description: copy.description,
+      imageSrc: hero.src,
+      imageAlt: bengali ? hero.altBn : hero.altEn,
+      imageSizes: hero.sizes,
+    })
+  );
+}
+
 function renderDestinationsHubBody(title: string, description: string, faqSchema: ReturnType<typeof getFaqSchemaForPage>): string {
   const guideDetails = DESTINATIONS_DATA.map(
     (guide) => `
@@ -1670,8 +1678,11 @@ function renderDestinationsHubBody(title: string, description: string, faqSchema
   ).join("");
 
   return `<article>
-    <h1>Destination Guides from Bangladesh</h1>
-    <p>${escapeHtml(description)}</p>
+    ${renderDoorPageHeroHtml("destinations", {
+      eyebrow: "Plan a trip from Bangladesh",
+      title: "Destination Guides from Bangladesh",
+      description,
+    })}
     <p>Use these destination guides to turn a broad idea into a practical trip plan from Bangladesh. Each linked page combines a day-by-day outline with seasonal context, local transport notes and budget context where available, so you can compare the pace and style of different destinations before deciding where to go. The outlines are starting points rather than fixed tours: adjust them for flight arrival times, family mobility, prayer and meal needs, local opening days and weather. Confirm entry requirements separately, then recheck transport schedules, attraction access and prices close to travel.</p>
     <section><h2>Destination itineraries for Bangladeshi travelers</h2>${renderDestinationDirectoryCards("en")}</section>
     <section><h2>Compare sample itineraries and local planning notes</h2>${guideDetails}</section>
@@ -2494,8 +2505,8 @@ function buildAllRoutes(): PrerenderRoute[] {
     title: destHubTitle,
     description: destHubDesc,
     imageUrl: defaultOgImage,
-    lcpImageUrl: DESTINATION_HERO_IMAGES[DESTINATIONS_DATA[0].id].src,
-    lcpImageSizes: "(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw",
+    lcpImageUrl: DOOR_PAGE_HEROES.destinations.src,
+    lcpImageSizes: DOOR_PAGE_HEROES.destinations.sizes,
     breadcrumbs: [
       { name: "Home", url: `${BASE_URL}/` },
       { name: "Destinations", url: `${BASE_URL}/destinations` },
@@ -2625,6 +2636,8 @@ function buildAllRoutes(): PrerenderRoute[] {
     title: costsHubTitle,
     description: costsHubDesc,
     imageUrl: defaultOgImage,
+    lcpImageUrl: DOOR_PAGE_HEROES.costs.src,
+    lcpImageSizes: DOOR_PAGE_HEROES.costs.sizes,
     breadcrumbs: [
       { name: "Home", url: `${BASE_URL}/` },
       { name: "Trip Costs", url: `${BASE_URL}/costs` },
@@ -2681,6 +2694,8 @@ function buildAllRoutes(): PrerenderRoute[] {
     description:
       "Browse attraction and activity listings for Europe, the UK, the USA and Asia. Compare current dates, inclusions, checkout totals, entry instructions and cancellation terms before booking.",
     imageUrl: defaultOgImage,
+    lcpImageUrl: DOOR_PAGE_HEROES.experiences.src,
+    lcpImageSizes: DOOR_PAGE_HEROES.experiences.sizes,
     breadcrumbs: [
       { name: "Home", url: `${BASE_URL}/` },
       { name: "Attractions & Passes", url: `${BASE_URL}/experiences` },
@@ -2688,8 +2703,12 @@ function buildAllRoutes(): PrerenderRoute[] {
     extraGraphNodes: [],
     bodyHtml: `
       <article>
-        <h1>Europe, UK, USA &amp; Asian Attraction Passes (Tiqets &amp; Klook Hub)</h1>
-        <p>Browse attraction and activity listings for Europe, the UK, the USA and Asia. Before booking, compare the specific dates, inclusions, checkout totals, entry instructions and cancellation terms shown by the relevant operator.</p>
+        ${renderDoorPageHeroHtml("experiences", {
+          eyebrow: "Attractions & passes",
+          title: "Europe, UK, USA & Asian Attraction Passes (Tiqets & Klook Hub)",
+          description:
+            "Browse attraction and activity listings for Europe, the UK, the USA and Asia. Before booking, compare the specific dates, inclusions, checkout totals, entry instructions and cancellation terms shown by the relevant operator.",
+        })}
         <section aria-labelledby="experiences-region-directory">
           <h2 id="experiences-region-directory">Browse attraction and activity guides by region</h2>
           <ul>
@@ -2910,6 +2929,8 @@ function buildAllRoutes(): PrerenderRoute[] {
     description:
       "Plan with a quote-based Trip Cost Estimator, dated currency conversion, packing checklist, airport-code lookup and flight-disruption guidance.",
     imageUrl: defaultOgImage,
+    lcpImageUrl: DOOR_PAGE_HEROES.tools.src,
+    lcpImageSizes: DOOR_PAGE_HEROES.tools.sizes,
     breadcrumbs: [
       { name: "Home", url: `${BASE_URL}/` },
       { name: "Travel Tools", url: `${BASE_URL}/tools` },
@@ -2927,8 +2948,11 @@ function buildAllRoutes(): PrerenderRoute[] {
     ],
     bodyHtml: `
       <article>
-        <h1>Travel Tools</h1>
-        <p>Build a quote-based trip estimate, convert BDT using dated reference rates, look up airport codes and prepare a packing checklist.</p>
+        ${renderDoorPageHeroHtml("tools", {
+          eyebrow: "Travel planning tools",
+          title: "Travel Tools",
+          description: "Build a quote-based trip estimate, convert BDT using dated reference rates, look up airport codes and prepare a packing checklist.",
+        })}
         ${renderToStaticMarkup(React.createElement(TripCostEstimator, { isBn: false }))}
         <section><h2>Flight Disruption Checks</h2><p>You can check which details may affect a flight-disruption claim. AirHelp is an optional service; review the provider’s eligibility rules, terms and fees.</p></section>
         ${renderLandingFaqs("tools-hub-faqs", "Travel planning tool questions for Bangladeshi travelers", toolsFaq)}
@@ -3391,8 +3415,7 @@ function buildAllRoutes(): PrerenderRoute[] {
           ${renderToStaticMarkup(React.createElement(BlogArticleHeader, {
             post, canonicalPost: post, locale: "en", coverImage: postLcpImageUrl,
           }))}
-          ${resolveOfferTokens(blogBody, "en")
-            .split("\n\n")
+          ${splitBlogBlocks(resolveOfferTokens(blogBody, "en"))
             .map((para) => {
               const trimmedPara = String(para).trim();
               if (post.slug === UMRAH_GUIDE_SLUG && trimmedPara === UMRAH_BUDGET_TABLE_MARKER) {
@@ -3563,8 +3586,7 @@ function bnParagraphs(
   slug?: string,
   referenceCount = 0
 ): string {
-  return resolveOfferTokens(String(text || ""), "bn")
-    .split(/\n{2,}/)
+  return splitBlogBlocks(resolveOfferTokens(String(text || ""), "bn"))
     .map((rawParagraph) => {
       if (
         slug === UMRAH_GUIDE_SLUG &&
@@ -5187,6 +5209,31 @@ function buildBengaliRoutes(enRoutes: PrerenderRoute[]): PrerenderRoute[] {
         })
       : en.imageAlt;
 
+    const bnBodyHtml = buildBengaliBody(englishPath, copy.h1, copy.description);
+    // Bengali twins normally share the EN LCP image. The legacy Bengali hub
+    // bodies differ: /bn/experiences and /bn/tools are text-only (preloading a
+    // photo they never show would waste the LCP fetch), while /bn/destinations
+    // keeps the directory's first photo card as its LCP instead of the EN photo
+    // hero the React page gained in Phase 3. The shared React/prerendered hubs
+    // (e.g. /bn/costs) and detail pages render the EN-designated image.
+    const bnLegacyDestinationsLcp =
+      englishPath === "/destinations"
+        ? {
+            url: DESTINATION_HERO_IMAGES[DESTINATIONS_DATA[0].id].src,
+            sizes: "(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw",
+          }
+        : null;
+    const bnTextOnlyHub = englishPath === "/experiences" || englishPath === "/tools";
+    const bnLcpUrl = bnLegacyDestinationsLcp
+      ? bnLegacyDestinationsLcp.url
+      : bnTextOnlyHub
+        ? undefined
+        : en.lcpImageUrl;
+    const bnLcpSizes = bnLegacyDestinationsLcp
+      ? bnLegacyDestinationsLcp.sizes
+      : bnTextOnlyHub
+        ? undefined
+        : en.lcpImageSizes;
     bnRoutes.push({
       routePath: bnPath,
       canonicalUrl,
@@ -5200,11 +5247,11 @@ function buildBengaliRoutes(enRoutes: PrerenderRoute[]): PrerenderRoute[] {
       articleModified: en.articleModified,
       articleSection: en.articleSection,
       articleAuthor: en.articleAuthor,
-      lcpImageUrl: en.lcpImageUrl,
-      lcpImageSizes: en.lcpImageSizes,
+      lcpImageUrl: bnLcpUrl,
+      lcpImageSizes: bnLcpSizes,
       breadcrumbs,
       extraGraphNodes,
-      bodyHtml: buildBengaliBody(englishPath, copy.h1, copy.description),
+      bodyHtml: bnBodyHtml,
       lastmod: en.lastmod,
     });
   }

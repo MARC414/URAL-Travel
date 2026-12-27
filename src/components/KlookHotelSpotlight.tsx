@@ -116,10 +116,10 @@ export function KlookHotelSpotlight({ city, guideId, lang = "en" }: KlookHotelSp
       <div className="hotel-partner-header">
         <span className="hotel-partner-eyebrow">
           <Building2 size={14} aria-hidden="true" />
-          {isBn ? "পার্টনার হোটেল তালিকা · Klook" : "PARTNER HOTEL COLLECTION · KLOOK"}
+          {isBn ? "পার্টনার হোটেল তালিকা · Klook" : "Partner hotel collection · Klook"}
         </span>
         <span className="hotel-partner-meta">
-          {isBn ? "নতুন ট্যাবে খুলবে" : "OPENS IN A NEW TAB"}
+          {isBn ? "নতুন ট্যাবে খুলবে" : "Opens in a new tab"}
         </span>
       </div>
 

@@ -62,9 +62,9 @@ export function HotelDirectoryCards({ guides, isBn }: { guides: HotelGuide[]; is
               {image && <ResponsiveImage src={image.src} alt={isBn ? image.altBn : image.altEn} sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw" loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" />}
             </div>
             <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
-              <p className="text-xs font-bold uppercase tracking-wider text-emerald-800">{country}</p>
-              <h3 className="ural-card-title font-serif text-xl text-brand-navy">{isBn ? `${BN_STAY_TITLES[hotel.id] ?? city} কোথায় থাকবেন` : `Where to stay in ${city}`}</h3>
-              <p className="text-sm leading-relaxed text-slate-600">{SUMMARIES[hotel.id]?.[isBn ? "bn" : "en"] ?? hotel.quickAnswer}</p>
+              <p className="text-xs font-bold text-emerald-800">{country}</p>
+              <h3 className="ural-card-title line-clamp-2 font-serif text-xl text-brand-navy">{isBn ? `${BN_STAY_TITLES[hotel.id] ?? city} কোথায় থাকবেন` : `Where to stay in ${city}`}</h3>
+              <p className="line-clamp-2 text-sm leading-relaxed text-slate-600">{SUMMARIES[hotel.id]?.[isBn ? "bn" : "en"] ?? hotel.quickAnswer}</p>
               <span className="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-bold text-brand-navy">
                 {isBn ? "গাইড খুলুন (নতুন ট্যাবে)" : "Open guide (new tab)"}<ArrowUpRight size={16} aria-hidden="true" />
               </span>

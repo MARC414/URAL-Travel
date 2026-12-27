@@ -239,11 +239,19 @@ The 24 December 2026 ruling replaces the old 10px floor. Eight steps, nothing be
 > `text-xs`, `--text-xs--line-height` is 1.5, and `verify:build` fails on any sub-12px
 > arbitrary text utility in `src/` or `scripts/prerender.ts`.
 >
-> **Tracking and case.** Letter spacing is 0 below 16px, −0.01em from 28px, −0.02em from
-> 40px, −0.03em only at 56px+. Uppercase is limited to the one page eyebrow and the
+> **Tracking and case.** Letter spacing is 0 below 16px, -0.01em from 28px, -0.02em from
+> 40px, -0.03em only at 56px+. Uppercase is limited to the one page eyebrow and the
 > QuickAnswer label: tags, table heads, metadata, chips and buttons are sentence case.
 > Bengali never takes tracking or uppercase (`letter-spacing: normal`), headings use
-> `line-height: 1.45`, body 1.65–1.75.
+> `line-height: 1.45`, body 1.65-1.75.
+>
+> **T5 normalisation (Phase 3, 27 December 2026).** Every pre-existing ≥12px uppercase
+> utility and `tracking-wide|wider|widest|[...]` utility outside the allowlist (page
+> eyebrows `EditorialPageHero`/`HotelHero`, `.section-eyebrow`, `QuickAnswer`, the internal
+> `DesignCatalogue` samples and the admin diagnostics) was removed, literal ALL-CAPS labels
+> became sentence case and CSS-only labels (`.eyebrow-badge`, mega-menu/drawer headings,
+> hotel partner labels, partner marquee eyebrow) now use tracking 0 and no uppercase.
+> `verify:build` scans for regressions.
 >
 > **Weights.** Serif section headings and page H1 are **700**; the hero is **800**
 > (Inter 900 only on the homepage hero); Inter headings are **600**. Black (900) is
@@ -296,6 +304,10 @@ against its siblings while type-checking cleanly.
   section. No section invents its own vertical padding (`py-6 sm:py-8`, `p-6`,
   `space-y-N` on top-level blocks all map to a token). The 24 December audit measured
   home section gaps from 291px to 1,888px; that spread is the thing this rule closes.
+  **Adopted in Phase 3 (27 December 2026):** the `.ural-section-py`, `.ural-section-py-sm`
+  and `.ural-section-py-lg` utilities in `src/index.css` read those three tokens and are
+  used by the `<main>` frame, the home page wrapper and editorial cards section, the
+  `/destinations`, `/experiences`, `/tools` and `/costs` door pages and the cost guides.
 - Backgrounds alternate to separate sections; the navy hero and footer bracket the page.
 - Prose measure is constrained to roughly 65–75ch in article bodies. Card excerpts
   clamp to two lines; body paragraphs never run past 75ch. Long-form guides breathe;
@@ -380,8 +392,31 @@ not used anywhere in this system.**
   (≤ 18 words) → optional one fact line 12px (e.g. a checked date). The whole card is
   one anchor; the title underlines on hover. The audit measured `/blog` cards at
   708–866px tall with 7-line headings; the clamps are what close that.
+  **Adopted in Phase 3 (27 December 2026):** `line-clamp-2` titles and excerpts ship in
+  `DestinationsRouteView` landing cards, `VisaDirectoryCards`, `HotelDirectoryCards`,
+  `EditorialCard` and `BlogIndexRouteView` cards (and the prerendered destination cards).
 - **Card heights in a row differ by no more than one text line.** If a clamp is not
   enough, the card title is too long — shorten the card title, not the guide's H1.
+
+### Door-page photo heroes
+- **Adopted in Phase 3 (27 December 2026):** `/destinations`, `/tools` and `/costs` open with
+  the shared `EditorialPageHero` (navy panel, serif page H1, photograph with gradient
+  overlay); `/experiences` keeps its navy hero panel with the photograph as an absolute
+  background layer under a navy gradient. `/visa` already carried its directory hero photo
+  before Phase 3.
+- **Image source:** `src/data/doorPageHeroes.ts` (`DOOR_PAGE_HEROES`) centralises the four
+  door hero images, sizes and EN/BN alt text. The hero image is the only eager LCP image
+  (`fetchpriority="high"`, AVIF preload in prerender); legacy text-only Bengali hub bodies
+  (`/bn/experiences`, `/bn/tools`) do not preload a photo they do not render, and the legacy
+  `/bn/destinations` body keeps its first directory card as the preloaded LCP image.
+
+### Cost ledger
+- **Adopted in Phase 3 (27 December 2026):** `TripCostEstimator` (result panel and cost
+  breakdown) and `UmrahBudgetCalculator` (result card) render as a ledger: `.ural-ledger`,
+  `.ural-ledger__figure`, `.ural-ledger__value`, `.ural-ledger__row`, `.ural-ledger__total`
+  in `src/styles/ui.css`; figures use mono/tabular numerals; the total line carries a top
+  rule. No copy, number, currency or source-date rule changed; `data-trip-estimate-total`,
+  `data-trip-estimate-source` and `data-umrah-budget-total` remain in place.
 
 ### FilterTabs (filter strips)
 
@@ -466,6 +501,17 @@ the home "Travel Essentials" strip.
 - **Colour carries the type**, so it stays. What changed: the 4px left stripe became a full
   1px border in the same colour, and the emoji that stood in for icons (💡 🔑 ⚠️ 🔎) became
   drawn Lucide icons at 14px. Emoji as an icon system is refused by this design system.
+
+### Blog FAQ and tables (blog body)
+- **Adopted in Phase 3 (27 December 2026).** The visible FAQ section renders through the
+  shared `Accordion` primitive in React and as native `<details class="ural-accordion__item">`
+  / `<summary class="ural-accordion__summary">` in prerendered HTML; the heading keeps
+  `id="blog-article-faq-heading"`. Markdown pipe tables and the `UmrahBudgetTable` marker
+  render through `DataTable` in React and as `.ural-table-wrap` + `<table class="ural-table">`
+  in prerender. Both paths share one parser, `src/utils/blogBody.ts`
+  (`splitBlogBlocks`, `parseMarkdownTableBlock`, `MD_TABLE_SEPARATOR`).
+- **Inline figures:** the `[[figure]]` marker renders the post's `inlineFigure` in both
+  locales; no marker renders in pages without `inlineFigure` data.
 
 ### Hotel partner panel (Klook)
 
@@ -622,6 +668,9 @@ establish new hotel facts.
   never the only signal.
 - Links in navigation, footer, cards and tabs are never red. Link text is descriptive
   ("Thailand e-Visa fee page", not "click here").
+- **Adopted in Phase 3 (27 December 2026):** the `.ural-prose-link` class is applied to
+  inline prose links inside blog bodies in both `BlogPostRouteView.tsx` and the
+  prerendered HTML (internal and outbound links), matching the red underline above.
 
 ### Navigation
 - **Local implementation, 19 November 2026; deployment requires separate owner approval.**
@@ -684,7 +733,7 @@ never prerendered, and absent from every sitemap and the site-search index.
 |---|---|---|
 | Primitives / theme | `@theme` | Brand navy, emerald, ivory, gold and the single St George's red token (`brand-red`, shapes and ≥24px text only); `--color-bg-*`, `--color-text-*`, `--color-border-*`, `--color-surface-soft`; shape, elevation and easing (`--radius-chip/control/action/card/panel/pill`, `--shadow-card/float`, `--ease-out-soft`). |
 | Legacy scale | `:root` | `--text-*`, `--fw-*`, `--lh-*`, `--ls-*` and `--container-*`. The legacy `--radius-sm/md/lg/xl/2xl/full` declarations were **removed in Phase 1** (26 December 2026, PR #221); radius tokens now come only from the semantic `@theme` scale. |
-| Rhythm | `:root` + `@media (max-width: 767px)` | `--section-py` (5rem / 3.5rem), `--section-py-sm` (3rem / 2.5rem), `--section-py-lg` (8rem / 5rem). Declared; still zero consumers (adoption is Phase 2/3). |
+| Rhythm | `:root` + `@media (max-width: 767px)` | `--section-py` (5rem / 3.5rem), `--section-py-sm` (3rem / 2.5rem), `--section-py-lg` (8rem / 5rem). **Consumed since Phase 3 (27 December 2026)** by the `.ural-section-py`, `.ural-section-py-sm` and `.ural-section-py-lg` utilities in `src/index.css`, adopted by the `<main>` frame, home, door pages and cost guides. |
 | Motion | `:root` | `--motion-fast: 150ms`, `--motion-base: 200ms`. Components use Tailwind's `duration-150` / `duration-200`. |
 
 Generated utilities the primitives use: `rounded-chip|control|action|card|panel|pill`,
@@ -701,12 +750,12 @@ Generated utilities the primitives use: `rounded-chip|control|action|card|panel|
 | `CheckedStamp` (+ `hasCheckedStampData`) | `CheckedStamp.tsx` | The Checked Stamp | 28px square and 14px cross beside 12px/600 `Checked <date> · N sources`. Red only on the square border and cross (navy tone: gold border, red cross, ivory text). No date renders nothing; a zero count omits the number; button with `aria-expanded` or anchor to sources. Adopted after QuickAnswer in `BlogArticleHeader` and `CostPlanningGuide` when real `updatedAt` + reference count exist. |
 | `DeadlineStrip` | `DeadlineStrip.tsx` | Deadline strip | `bg-bg-subtle` surface, 2px `brand-red` top rule, `brand-red` calendar mark, navy 14px/600 text. |
 | `CrossRule` | `CrossRule.tsx` | Cross Rule and Next step | 1px `border-subtle` hairline broken by a 14px `brand-red` cross; light / navy. |
-| `Accordion` | `Accordion.tsx` | FAQ / Callouts | Native `<details>/<summary>`, 48px summary, rotating plus mark; reserved for the deferred blog FAQ pass. |
-| `DataTable` | `DataTable.tsx` | Tables | Styled wrapper over the `.ural-table` element defaults; reserved for the deferred blog table pass. |
+| `Accordion` | `Accordion.tsx` | FAQ / Callouts | Native `<details>/<summary>`, 48px summary, rotating plus mark. **Adopted in Phase 3 (27 December 2026)** for the blog FAQ section in `BlogPostRouteView.tsx` (prerender emits the matching `details`/`summary` markup). |
+| `DataTable` | `DataTable.tsx` | Tables | Styled wrapper over the `.ural-table` element defaults. **Adopted in Phase 3 (27 December 2026)** for blog-body markdown tables and `UmrahBudgetTable` in `BlogPostRouteView.tsx` (prerender emits `.ural-table-wrap` + `ural-table`). |
 
 Shared CSS that Tailwind utilities cannot express lives in `src/styles/ui.css`
 (imported from `src/index.css`): `.ural-prose-link`, `.ural-filter-tabs__*`,
-`.ural-accordion__*`, `.ural-table*`, and the reduced-motion block.
+`.ural-accordion__*`, `.ural-table*`, `.ural-ledger*` and the reduced-motion block.
 
 ### Guards — `scripts/verify-build.ts`
 
@@ -729,20 +778,39 @@ The design-system section of `verify:build` asserts that:
   is declared; a repo-wide scan of `src/` and `scripts/prerender.ts` finds 0 sub-12px
   arbitrary text utilities, 0 `transition-all` and 0 legacy radius classes or
   `var(--radius-*)`; and the QuickAnswer label uses the Meta step.
+- **Phase 3 visual moments (blocking since 27 December 2026):** the shared blog parser
+  (`src/utils/blogBody.ts`) drives both `BlogPostRouteView.tsx` and `scripts/prerender.ts`;
+  built EN and BN blog pages render `ural-accordion__item` FAQ details, `ural-table-wrap` +
+  `ural-table` tables and `ural-prose-link` anchors, with no raw `[[figure]]` marker; the
+  four door pages carry their AVIF LCP preload with `fetchpriority="high"` and hero markup
+  while legacy text-only BN hubs do not preload unseen photos; the built CSS emits the
+  `.ural-ledger*` helpers and both calculators keep their total/source data hooks; the card
+  clamps and `.line-clamp-2` compile; `.ural-section-py*` read the rhythm tokens and are
+  adopted; and the T5 scan finds 0 non-allowlisted uppercase/wide-tracking utilities with
+  only `.section-eyebrow` keeping `text-transform: uppercase` in CSS.
 
 The repo-wide 12px-floor, named-motion and radius gates are **blocking** since Phase 1
 (PR #221): before the codemod the source held 442 sub-12px usages and 107 code
 `transition-all` usages outside `src/components/ui/`; the codemod removed them and
-`verify:build` (683 checks) fails on any regression
+`verify:build` fails on any regression
 (`docs/design/12-design-system-code-layer.md`).
 
 ### Adoption status
 
-Phase 1 codemod landed (26 December 2026, PR #221) — the type floor, named transitions
-and semantic radius scale are applied and guarded. No public page consumes the shared
-primitives yet; the internal catalogue does. The adoption sequence is in
-`docs/design/11-design-strategy-2026-12-24.md` § 11 and
-`docs/design/12-design-system-code-layer.md`; blog bodies wait for the content upgrade.
+- **Phase 1 (26 December 2026, PR #221):** type floor, named transitions and semantic
+  radius scale applied and guarded.
+- **Phase 2/3 surfaces (26 December 2026, PR #224):** `FilterTabs` on `/blog`,
+  `/experiences` and Travel Essentials; `CheckedStamp` on dated guides; Email Updates
+  demoted in the 40+64px shrinking header; compact consent sheet; 44px WhatsApp launcher.
+- **Phase 3 visual moments (27 December 2026, branch `design/phase-3-visual-moments`,
+  pending owner visual sign-off and merge):** door-page photo heroes, calculator ledger,
+  blog-body FAQ accordion/tables/prose links through the shared parser, card clamps,
+  section-rhythm utilities, T5 label normalisation. `DesignCatalogue` remains the internal
+  catalogue only.
+- **Not deployed.** Production deployment needs the owner's separate explicit approval
+  (`AGENTS.md`). The adoption sequence is in
+  `docs/design/11-design-strategy-2026-12-24.md` §11 and
+  `docs/design/12-design-system-code-layer.md`.
 
 ## Do's and Don'ts
 

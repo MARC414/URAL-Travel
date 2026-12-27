@@ -162,7 +162,7 @@ export const AttractionDetailPage: React.FC<AttractionDetailPageProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="inline-flex items-center gap-2 bg-[#F6B73C]/20 border border-[#F6B73C]/40 text-[#F6B73C] text-xs font-mono font-bold px-3.5 py-1.5 rounded-full">
               <Ticket size={13} />
-              <span>{isBn ? "অফিসিয়াল টিকেট পাস" : "OFFICIAL TICKET & PASS"}</span>
+              <span>{isBn ? "অফিসিয়াল টিকেট পাস" : "Official ticket & pass"}</span>
             </div>
             <div className="flex items-center gap-2 text-xs font-mono text-slate-300 bg-white/5 px-3 py-1.5 rounded-card border border-white/10">
               <span>💳 USD / EUR / GBP & BDT Support</span>

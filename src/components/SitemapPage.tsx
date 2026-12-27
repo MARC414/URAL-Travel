@@ -594,7 +594,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
           {/* Live Readiness Meter Card */}
           <div className="bg-slate-900/90 border border-slate-700/80 rounded-panel p-5 min-w-[260px] space-y-2.5 shrink-0">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-mono uppercase tracking-wider text-slate-400">
+              <span className="font-mono text-slate-400">
                 {isBn ? "আপনার ফ্লাইট প্রস্তুতি" : "Flight Readiness Score"}
               </span>
               <span className="font-mono font-bold text-[#F6B73C] text-sm tabular-nums">
@@ -696,7 +696,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
           </div>
 
           <div className="bg-slate-900/90 border border-slate-700/80 rounded-panel p-5 min-w-[260px] space-y-2.5 shrink-0">
-            <span className="text-xs font-mono uppercase tracking-wider text-slate-400 block">
+            <span className="text-xs font-mono text-slate-400 block">
               {isBn ? "প্রি-ডিপার্চার হাব" : "Pre-Departure Hub"}
             </span>
             <p className="text-xs text-slate-300 leading-relaxed">
@@ -725,8 +725,8 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
       <section className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div className="space-y-1">
-            <span className="text-xs font-mono font-bold text-brand-navy uppercase tracking-wider block">
-              {isBn ? "📋 ইন্টারেক্টিভ প্রি-ফ্লাইট চেকলিস্ট" : "📋 INTERACTIVE PRE-FLIGHT VERIFICATION"}
+            <span className="text-xs font-mono font-bold text-brand-navy block">
+              {isBn ? "📋 ইন্টারেক্টিভ প্রি-ফ্লাইট চেকলিস্ট" : "📋 Interactive pre-flight verification"}
             </span>
             <h2 className="ural-section-title font-serif text-xl sm:text-2xl font-bold text-slate-900">
               {isBn
@@ -825,8 +825,8 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
       {isPreDeparture && (
       <section className="bg-white border border-slate-200 rounded-panel p-6 sm:p-8 shadow-xs space-y-6">
         <div className="space-y-1">
-          <span className="text-xs font-mono font-bold text-brand-navy uppercase tracking-wider block">
-            {isBn ? "🧳 লাগেজ, কাস্টমস ও বিমানবন্দর নিয়মাবলী" : "🧳 DAC BAGGAGE, ZAMZAM & CUSTOMS RULES"}
+          <span className="text-xs font-mono font-bold text-brand-navy block">
+            {isBn ? "🧳 লাগেজ, কাস্টমস ও বিমানবন্দর নিয়মাবলী" : "🧳 DAC baggage, Zamzam & customs rules"}
           </span>
           <h2 className="ural-section-title font-serif text-xl sm:text-2xl font-bold text-slate-900">
             {isBn
@@ -906,10 +906,10 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
       {isPreDeparture && (
       <section className="space-y-5">
         <div className="space-y-1">
-          <span className="text-xs font-mono font-bold text-brand-navy uppercase tracking-wider block">
+          <span className="text-xs font-mono font-bold text-brand-navy block">
             {isBn
               ? "🇧🇩 প্রবাসে বাংলাদেশ দূতাবাস ও জরুরি হেল্পলাইন"
-              : "🇧🇩 BANGLADESH EMBASSY & CONSULAR HELPLINES ABROAD"}
+              : "🇧🇩 Bangladesh embassy & consular helplines abroad"}
           </span>
           <h2 className="ural-section-title font-serif text-xl sm:text-2xl font-bold text-slate-900">
             {isBn
@@ -993,8 +993,8 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
       <section className="bg-white border border-slate-200 rounded-panel p-6 sm:p-8 shadow-xs space-y-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1">
-            <span className="text-xs font-mono font-bold text-brand-navy uppercase tracking-wider block">
-              {isBn ? "🧭 এক ক্লিকে সব গন্তব্যের গাইড" : "🧭 ALL-IN-ONE DESTINATION QUICK FINDER"}
+            <span className="text-xs font-mono font-bold text-brand-navy block">
+              {isBn ? "🧭 এক ক্লিকে সব গন্তব্যের গাইড" : "🧭 All-in-one destination quick finder"}
             </span>
             <h2 className="ural-section-title font-serif text-xl sm:text-2xl font-bold text-slate-900">
               {isBn
@@ -1111,7 +1111,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
         {/* Bottom Popular Hubs Bar */}
         <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="font-mono font-bold text-slate-500 uppercase">
+            <span className="font-mono font-bold text-slate-500">
               {isBn ? "বিশেষ হাব:" : "More Essential Hubs:"}
             </span>
             <a
@@ -1168,10 +1168,10 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
       >
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
           <div className="space-y-1">
-            <span className="text-xs font-mono font-bold text-brand-navy uppercase tracking-wider block">
+            <span className="text-xs font-mono font-bold text-brand-navy block">
               {isBn
                 ? "❓ প্রি-ডিপার্চার ও ঢাকা এয়ারপোর্ট (DAC) সাধারণ জিজ্ঞাসা"
-                : "❓ PRE-FLIGHT READINESS & DHAKA AIRPORT (DAC) FAQS"}
+                : "❓ Pre-flight readiness & Dhaka airport (DAC) FAQs"}
             </span>
             <h2
               id="predeparture-faq-heading"
@@ -1260,10 +1260,10 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
       {isSitemapVariant && (
       <section className="bg-white border border-slate-200 rounded-panel p-6 sm:p-8 shadow-xs space-y-6">
         <div className="space-y-1">
-          <span className="text-xs font-mono font-bold text-brand-navy uppercase tracking-wider block">
+          <span className="text-xs font-mono font-bold text-brand-navy block">
             {isBn
               ? "📚 সম্পূর্ণ সাইট ডিরেক্টরি (ব্লগ গাইড ও হাব পেজ)"
-              : "📚 COMPLETE CRAWLABLE DIRECTORY · BLOG GUIDES & HUB PAGES"}
+              : "📚 Complete crawlable directory · blog guides & hub pages"}
           </span>
           <h2 className="ural-section-title font-serif text-xl sm:text-2xl font-bold text-slate-900">
             {isBn
@@ -1314,7 +1314,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
 
         {/* Core Platform Hubs & Legal Transparency */}
         <div className="pt-6 border-t border-slate-200">
-          <h3 className="ural-card-title text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">
+          <h3 className="ural-card-title text-xs font-bold text-slate-700 mb-3">
             {isBn ? "🏛️ মূল প্ল্যাটফর্ম হাব ও আইনগত তথ্য" : "🏛️ Core Platform Hubs & Legal Information"}
           </h3>
           <div className="flex flex-wrap gap-2 text-xs">

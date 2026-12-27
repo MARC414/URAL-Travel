@@ -116,7 +116,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
       <section className="bg-brand-navy text-white p-8 sm:p-12 rounded-panel relative overflow-hidden shadow-2xl border border-slate-800">
         <div className="absolute top-0 right-0 w-96 h-96 bg-[#F6B73C]/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 space-y-4 max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F6B73C]/15 border border-[#F6B73C]/30 text-[#F6B73C] text-xs font-mono font-bold tracking-wide uppercase">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F6B73C]/15 border border-[#F6B73C]/30 text-[#F6B73C] text-xs font-mono font-bold">
             <ShieldCheck className="w-4 h-4" />
             <span>{isBn ? "আইনগত স্বচ্ছতা ও ডেটা সুরক্ষা" : "Legal Transparency & Data Protection"}</span>
           </div>
@@ -205,7 +205,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
       <section id="manage-consent" className="bg-gradient-to-br from-slate-900 to-brand-navy border-2 border-[#F6B73C]/30 rounded-panel p-6 sm:p-8 space-y-6 shadow-xl">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="flex items-center gap-2 text-[#F6B73C] text-xs font-mono font-bold uppercase">
+            <div className="flex items-center gap-2 text-[#F6B73C] text-xs font-mono font-bold">
               <Sliders className="w-4 h-4" />
               <span>{isBn ? "ইন্টারেক্টিভ কন্ট্রোল হাব" : "Interactive Control Hub"}</span>
             </div>
@@ -375,7 +375,7 @@ export function PrivacyPolicyPage({ onNavigate, lang = "en" }: PrivacyPolicyPage
 
       {/* TABLE OF CONTENTS */}
       <section className="bg-slate-900/60 border border-slate-800 rounded-panel p-6 space-y-4">
-        <h2 className="text-sm font-bold uppercase text-[#F6B73C] tracking-wide">
+        <h2 className="text-sm font-bold text-[#F6B73C]">
           {isBn ? "সূচিপত্র (Table of Contents)" : "Table of Contents"}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 text-xs text-slate-300">

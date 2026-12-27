@@ -282,9 +282,7 @@ export const PartnerLogoMarquee: React.FC<PartnerLogoMarqueeProps> = ({ lang = "
           align-items: center;
           gap: 7px;
           color: #475569;
-          font: 700 10px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
-          letter-spacing: 0.09em;
-          text-transform: uppercase;
+          font: 600 12px/1.35 Inter, Arial, sans-serif;
         }
         .partner-marquee__eyebrow svg {
           color: #0F4A3F;

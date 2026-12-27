@@ -305,8 +305,8 @@ export default function CityDestinationLanding({
         className="mx-auto w-full max-w-6xl space-y-3 px-4 sm:px-6 lg:px-8"
       >
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-emerald">
-            {isBn ? "ঢাকা থেকে ফ্লাইট পরিকল্পনা" : isUkGuide ? "FLIGHT PLANNING FROM THE UK" : "FLIGHT PLANNING FROM DHAKA"}
+          <p className="text-xs font-bold text-brand-emerald">
+            {isBn ? "ঢাকা থেকে ফ্লাইট পরিকল্পনা" : isUkGuide ? "Flight planning from the UK" : "Flight planning from Dhaka"}
           </p>
           <h2 id="destination-flight-search-title" className="ural-section-title mt-1 font-serif text-xl font-bold text-slate-900 sm:text-2xl">
             {isBn ? `${guide.country}-এর ফ্লাইট অপশন খুঁজুন` : `Search flight options for ${guide.country}`}

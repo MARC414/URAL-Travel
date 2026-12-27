@@ -5,12 +5,17 @@ import { CostPlanningGuide, CostPlanningHub, costCountryLabel } from "../compone
 type RouteViewProps = { context: Record<string, any> };
 
 export default function CostsRouteView({ context }: RouteViewProps) {
-  const { isBn, localizedCosts, parameterId, lang, TravelEssentials, TravelpayoutsEmbed,
+  const { isBn, isLanding, localizedCosts, parameterId, lang, TravelEssentials, TravelpayoutsEmbed,
     TravelpayoutsWidgetSkeleton, areTpScriptsReady, setAreTpScriptsReady, getCountryIata } = context;
   const costs = localizedCosts as TripCostData[];
   const activeCost = costs.find((cost) => cost.id === parameterId);
+  // `/costs` is the hub landing (isLanding) even though getRouteDetails supplies
+  // the first guide id as a fallback parameter; without the isLanding check the
+  // hydrated hub was replaced by the Nepal guide, contradicting the prerendered
+  // hub and hiding the door-page hero.
+  if (isLanding || !activeCost) return <CostPlanningHub costs={costs} isBn={isBn} />;
+
   const prefix = isBn ? "/bn" : "";
-  if (!activeCost) return <CostPlanningHub costs={costs} isBn={isBn} />;
 
   return <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
     <nav aria-label={isBn ? "গন্তব্যের বাজেট গাইড" : "Destination budget guides"} className="space-y-2">

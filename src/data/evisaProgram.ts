@@ -231,7 +231,7 @@ function getThailandPanel(lang: EvisaLang): EvisaBlock {
 function getUaePanel(lang: EvisaLang): EvisaBlock {
   const isBn = lang === "bn";
   return {
-    badge: isBn ? "পেইড আবেদন সার্ভিস" : "PAID APPLICATION SERVICE",
+    badge: isBn ? "পেইড আবেদন সার্ভিস" : "Paid application service",
     headline: isBn
       ? "UAE ট্যুরিস্ট ই-ভিসা আবেদন সহায়তা"
       : "UAE tourist eVisa assistance",

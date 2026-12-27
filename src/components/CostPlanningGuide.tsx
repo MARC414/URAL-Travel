@@ -3,32 +3,39 @@ import type { TripCostData } from "../types";
 import { QuickAnswer } from "./QuickAnswer";
 import { CheckedStamp } from "./ui";
 import { TripCostEstimator } from "./TripCostEstimator";
+import { EditorialPageHero } from "./EditorialPageHero";
+import { DOOR_PAGE_HEROES } from "../data/doorPageHeroes";
 import { DestinationRate } from "./RatesNotice";
 import { ESTIMATOR_COUNTRIES } from "../utils/tripCostEstimator";
 import { LANDING_COST_FAQS } from "../utils/faqSchema";
 import { BN_LANDING_COST_FAQS } from "../utils/bn-faq-schema";
 
 const HOTEL_IDS: Record<string, string> = { nepal: "kathmandu", thailand: "bangkok", malaysia: "kuala-lumpur", dubai: "dubai", singapore: "singapore", maldives: "maldives" };
-const linkClass = "font-semibold text-brand-emerald underline underline-offset-4 hover:text-brand-navy";
+const linkClass = "ural-prose-link";
+const titleLinkClass = "text-brand-navy hover:underline";
 export const costCountryLabel = (cost: TripCostData, isBn: boolean) => isBn ? cost.countryBn : cost.country === "UAE" ? "Dubai, UAE" : cost.country;
 
 export function CostPlanningHub({ costs, isBn }: { costs: TripCostData[]; isBn: boolean }) {
   const prefix = isBn ? "/bn" : "";
-  return <article className="space-y-7">
-    <header className="space-y-4">
-      <h1 className="ural-page-title text-3xl text-slate-900 sm:text-4xl">{isBn ? "ট্রিপ বাজেট গাইড" : "Trip Budget Guides"}</h1>
-      <p className="max-w-prose text-base leading-relaxed text-slate-700">{isBn
+  return <article className="ural-section-py-sm space-y-7">
+    <EditorialPageHero
+      eyebrow={isBn ? "বাজেট পরিকল্পনা" : "Trip budgeting"}
+      title={isBn ? "ট্রিপ বাজেট গাইড" : "Trip Budget Guides"}
+      description={isBn
         ? "বাংলাদেশ থেকে নেপাল, থাইল্যান্ড, মালয়েশিয়া, দুবাই, সিঙ্গাপুর ও মালদ্বীপ যাত্রার BDT বাজেট পরিকল্পনা করুন নিজের তারিখ ও যাত্রী অনুযায়ী। প্রতিটি গাইডে কোটেশনের খাত, একক এবং কী মিলিয়ে দেখবেন তা আছে।"
-        : "Plan a BDT budget for journeys from Bangladesh to Nepal, Thailand, Malaysia, Dubai, Singapore or the Maldives around your own dates and travellers. Each guide explains which quotes to gather, their units and what to compare."}</p>
-      <p className="max-w-prose text-sm leading-relaxed text-slate-600">{isBn
-        ? "ফ্লাইট, রুম-রাত ও দৈনিক খরচ আলাদা করে যোগ করুন। একই তারিখ, দল, কর ও অন্তর্ভুক্ত সেবা ছাড়া দুটি মোট তুলনাযোগ্য নয়। কোটেশন সংগ্রহ হলে এস্টিমেটরে উৎস ও তারিখসহ হিসাব করুন।"
-        : "Add flights, room-nights and daily spending on their own basis. Two totals are comparable only when dates, party, taxes and inclusions match. Once you have quotes, calculate them with their sources and dates in the estimator."}</p>
-      <a className={linkClass} href={`${prefix}/tools/budget-calculator`}>{isBn ? "ট্রিপ কস্ট এস্টিমেটর খুলুন" : "Open the Trip Cost Estimator"}</a>
-    </header>
+        : "Plan a BDT budget for journeys from Bangladesh to Nepal, Thailand, Malaysia, Dubai, Singapore or the Maldives around your own dates and travellers. Each guide explains which quotes to gather, their units and what to compare."}
+      imageSrc={DOOR_PAGE_HEROES.costs.src}
+      imageAlt={isBn ? DOOR_PAGE_HEROES.costs.altBn : DOOR_PAGE_HEROES.costs.altEn}
+      imageSizes={DOOR_PAGE_HEROES.costs.sizes}
+    />
+    <p className="max-w-prose text-sm leading-relaxed text-slate-600">{isBn
+      ? "ফ্লাইট, রুম-রাত ও দৈনিক খরচ আলাদা করে যোগ করুন। একই তারিখ, দল, কর ও অন্তর্ভুক্ত সেবা ছাড়া দুটি মোট তুলনাযোগ্য নয়। কোটেশন সংগ্রহ হলে এস্টিমেটরে উৎস ও তারিখসহ হিসাব করুন।"
+      : "Add flights, room-nights and daily spending on their own basis. Two totals are comparable only when dates, party, taxes and inclusions match. Once you have quotes, calculate them with their sources and dates in the estimator."}</p>
+    <a className={linkClass} href={`${prefix}/tools/budget-calculator`}>{isBn ? "ট্রিপ কস্ট এস্টিমেটর খুলুন" : "Open the Trip Cost Estimator"}</a>
     <section aria-labelledby="costs-destinations-heading">
       <h2 id="costs-destinations-heading" className="ural-section-title mb-4 text-2xl text-slate-900">{isBn ? "গন্তব্য অনুযায়ী পরিকল্পনা" : "Plan by destination"}</h2>
       <div className="grid gap-x-8 sm:grid-cols-2">{costs.map((cost) => <div key={cost.id} className="space-y-3 border-t border-slate-200 py-6">
-        <h3 className="font-serif text-xl font-bold"><a className={linkClass} href={`${prefix}/costs/${cost.id}`}>{costCountryLabel(cost, isBn)}</a></h3>
+        <h3 className="font-serif text-xl font-bold"><a className={titleLinkClass} href={`${prefix}/costs/${cost.id}`}>{costCountryLabel(cost, isBn)}</a></h3>
         <p className="text-sm leading-relaxed text-slate-700">{cost.quickAnswer}</p>
       </div>)}</div>
     </section>
@@ -56,7 +63,7 @@ export function CostPlanningGuide({ cost, isBn }: { cost: TripCostData; isBn: bo
   const stem = cost.id.replace(/-costs$/, "");
   const estimatorCountry = ESTIMATOR_COUNTRIES.find((item) => item.costId === cost.id)!.key;
   const title = isBn ? `${country} ভ্রমণের বাজেট পরিকল্পনা` : `${country} Trip Budget Planning`;
-  return <article className="ural-route-stack">
+  return <article className="ural-route-stack ural-section-py-sm">
     <header className="space-y-4">
       <h1 className="ural-page-title text-2xl text-slate-900 sm:text-4xl">{title}</h1>
       <QuickAnswer id="cost-aeo-text-box" label={isBn ? "সংক্ষিপ্ত উত্তর" : "Quick answer"}>{cost.quickAnswer}</QuickAnswer>

@@ -253,7 +253,7 @@ export const TiqetsEmbedWidget: React.FC<TiqetsEmbedWidgetProps> = ({
                 <ShieldCheck size={20} />
               </div>
               <div className="space-y-1">
-                <div className="text-xs font-mono font-bold text-amber-800 uppercase tracking-wider">
+                <div className="text-xs font-mono font-bold text-amber-800">
                   {isBn ? "সরাসরি বুকিং নিশ্চয়তা" : "Direct Fast-Track Reservation Active"}
                 </div>
                 <h5 className="font-serif text-sm sm:text-base font-bold text-slate-900">

@@ -36,7 +36,7 @@ export default function VisaRouteView({ context }: RouteViewProps) {
     return (
       <div className="space-y-12 sm:space-y-16">
         <ImageOverlayHero
-          eyebrow={isBn ? "বাংলাদেশি পাসপোর্টধারীদের জন্য" : "FOR BANGLADESHI PASSPORT HOLDERS"}
+          eyebrow={isBn ? "বাংলাদেশি পাসপোর্টধারীদের জন্য" : "For Bangladeshi passport holders"}
           title={isBn ? "বাংলাদেশি নাগরিকদের জন্য ভিসা গাইড" : "Visa Guides & Travel Document Checklists"}
           description={isBn ? "গন্তব্য অনুযায়ী প্রবেশের পথ, প্রয়োজনীয় নথি ও আবেদন প্রক্রিয়া বুঝুন। নিয়ম বদলাতে পারে—আবেদনের আগে সরকারি কর্তৃপক্ষের বর্তমান নির্দেশনা যাচাই করুন।" : "Understand entry routes, documents and application steps for your destination. Rules can change, so check current official instructions before applying."}
           imageSrc="/assets/images/visa_directory_hero_20261112-1200.webp"
@@ -44,7 +44,7 @@ export default function VisaRouteView({ context }: RouteViewProps) {
         />
         <section aria-labelledby="visa-guide-index-title" className="space-y-7">
           <div className="max-w-3xl space-y-3">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-800">{isBn ? "গন্তব্য অনুসারে গাইড" : "THE VISA DIRECTORY"}</p>
+            <p className="text-xs font-bold text-emerald-800">{isBn ? "গন্তব্য অনুসারে গাইড" : "The visa directory"}</p>
             <h2 id="visa-guide-index-title" className="ural-section-title text-2xl text-brand-navy sm:text-3xl">{isBn ? "দেশ অনুযায়ী ভিসা গাইড" : "Where are you travelling?"}</h2>
             <p className="text-sm leading-relaxed text-slate-600 sm:text-base">{isBn ? "গন্তব্যভিত্তিক গাইডে আবেদন ও প্রবেশের শর্ত পড়ুন। ভিসার সিদ্ধান্ত ও চূড়ান্ত শর্ত সংশ্লিষ্ট কর্তৃপক্ষ নির্ধারণ করে।" : "Explore destination-specific entry guidance. The relevant authorities determine final requirements and visa decisions."}</p>
           </div>
@@ -83,7 +83,7 @@ export default function VisaRouteView({ context }: RouteViewProps) {
 
         <a href={isBn ? "/bn/visa" : "/visa"} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-navy hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy">← {isBn ? "সব ভিসা গাইড" : "All visa guides"}</a>
         <ImageOverlayHero
-          eyebrow={isBn ? "বাংলাদেশি নাগরিকদের প্রবেশ-নিয়ম" : "ENTRY GUIDANCE FOR BANGLADESHI CITIZENS"}
+          eyebrow={isBn ? "বাংলাদেশি নাগরিকদের প্রবেশ-নিয়ম" : "Entry guidance for Bangladeshi citizens"}
           title={isBn ? (getBengaliRouteSeo(`/visa/${activeVisa.id}`)?.h1 ?? `${countryLabel} ভিসা (বাংলাদেশি পাসপোর্ট): নিয়ম, ডকুমেন্ট ও খরচ (২০২৬)`) : `${activeVisa.country} Visa Requirements for Bangladeshi Citizens`}
           description={isBn ? `${countryLabel}-এ প্রবেশের ধরন, প্রয়োজনীয় নথি ও আবেদন ধাপ পর্যালোচনা করুন। নিয়ম ও ফি বদলাতে পারে—আবেদনের আগে সরকারি নির্দেশনা যাচাই করুন।` : `Review the entry route, required documents and application steps for ${activeVisa.country}. Rules and fees can change, so verify current instructions with official sources before applying.`}
           imageSrc="/assets/images/visa_directory_hero_20261112-1200.webp"
@@ -194,7 +194,7 @@ export default function VisaRouteView({ context }: RouteViewProps) {
 
                           <div key={cat.category} className="ural-card bg-slate-50 border border-border-subtle p-5">
 
-                            <span lang={contentLanguage(cat.category)} className="text-xs font-bold font-mono uppercase tracking-wider text-brand-navy block border-b border-slate-200 pb-2 mb-3"><FileText size={12} className="inline-block mr-1.5 -mt-0.5" />{cat.category}</span>
+                            <span lang={contentLanguage(cat.category)} className="text-xs font-bold font-mono text-brand-navy block border-b border-slate-200 pb-2 mb-3"><FileText size={12} className="inline-block mr-1.5 -mt-0.5" />{cat.category}</span>
 
                             <ul className="space-y-2 text-sm sm:text-[14.5px] text-slate-700">
 
@@ -273,7 +273,7 @@ export default function VisaRouteView({ context }: RouteViewProps) {
 
                       <div className="ural-panel bg-white border border-border-subtle p-5 shadow-sm space-y-3">
 
-                        <span className="text-xs font-bold text-slate-500 uppercase tracking-wider font-mono block">
+                        <span className="text-xs font-bold text-slate-500 font-mono block">
 
                           {isBn ? "ঢাকা থেকে ফ্লাইট খুঁজুন" : "Find flights from Dhaka"}
 
