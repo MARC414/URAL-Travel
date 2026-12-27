@@ -1,9 +1,21 @@
 # Design system v2 — Phase 3 visual moments record (27 December 2026)
 
-Status: **implemented on branch `design/phase-3-visual-moments` off `main` (`37fbea9`) — uncommitted work in the Phase 3 worktree; pending owner visual sign-off (390/768/1280) and merge; nothing is deployed.**
-This is the record of what was implemented and what it does not authorise. Deployment still needs the owner's separate explicit approval (`AGENTS.md`). Owner instruction for this work (27 December 2026): "Phase 3 work: photo heroes on door pages, cost-ledger styling for tools, blog-body FAQ accordion/table adoption and prose parsing, card clamps, site-wide prose-link rollout, section-rhythm adoption, and pre-existing ≥12px uppercase/tracking label normalisation (T5). Manual 390/768/1280 visual sign-off by you on the red/gold direction and Checked Stamp. Production deployment — this is the step that would make the merged design work appear on the live site. That remains pending your explicit approval."
+Status: **merged to `main` (PR #226, `18dd4eb`) — implemented and verified; owner visual sign-off (390/768/1280) still pending; nothing is deployed.**
+This is the record of what landed and what it does not authorise. Deployment still needs the owner's separate explicit approval (`AGENTS.md`). Owner instruction for this work (27 December 2026): "Phase 3 work: photo heroes on door pages, cost-ledger styling for tools, blog-body FAQ accordion/table adoption and prose parsing, card clamps, site-wide prose-link rollout, section-rhythm adoption, and pre-existing ≥12px uppercase/tracking label normalisation (T5). Manual 390/768/1280 visual sign-off by you on the red/gold direction and Checked Stamp. Production deployment — this is the step that would make the merged design work appear on the live site. That remains pending your explicit approval."
 
 The branch was developed in the separate git worktree `URAL-Travel-phase3` so the owner's untracked `docs/growth/*` files and `lint.out` in `URAL-Travel-main` were never touched.
+
+## Merge facts
+
+| Item | Value |
+|---|---|
+| Pull request | #226, head `design/phase-3-visual-moments` → base `main` |
+| Merged at | 2026-12-27T05:45:32Z (27 Dec 2026) |
+| Merge commit | `18dd4eb` (`18dd4eb670b797cd5ad0993d28bf063e54694eaf`) |
+| Branch commit | `1246f43` — "Apply the Phase 3 visual moments: door heroes, ledger, blog FAQ/tables, clamps, rhythm and T5" |
+| Base | `37fbea9` (`main`, after PR #225) |
+| Files changed | 53 (+1477 / −408) |
+| CI | `Type-check, build and verify prerender output` pass (1m47s); `Cloudflare Pages` pass (preview, not a production deploy) |
 
 ## 1. What landed
 
@@ -94,6 +106,6 @@ No manual 390/768/1280 visual diff has been signed off by the owner yet; the ass
 
 ## 5. Next steps
 
-1. Owner visual check at 390 / 768 / 1280 on `/`, `/destinations`, `/experiences`, `/tools`, `/costs`, `/blog` and one guide (FAQ + table + inline figure), plus a calculator result; sign off the red/gold direction and the Checked Stamp.
-2. Commit, push and open a PR from `design/phase-3-visual-moments`; merge only when CI is green and the owner has signed off.
-3. Deployment only after a separate explicit owner approval.
+1. Owner visual check at 390 / 768 / 1280 on `/`, `/destinations`, `/experiences`, `/tools`, `/costs`, `/blog` and one guide (FAQ + table + inline figure), plus a calculator result; sign off the red/gold direction and the Checked Stamp. The prepared screenshots are in `C:\Users\HP\AppData\Local\Temp\opencode\ural-phase3-screens\` (`index.html` contact sheet, `layout-report.json`).
+2. Production deployment only after a separate explicit owner approval ("deploy").
+3. Phase 4 copy pass (card excerpts, intros, QuickAnswer rewrites) remains a separate content task.
