@@ -13,9 +13,9 @@ authorBn: ফারহান মোমেন (প্রতিষ্ঠাতা 
 readTime: 10 min read
 readTimeBn: ১০ মিনিট পঠন
 updatedAt: "2026-10-24"
-coverImage: blog_editorial_hero_banner_1790429994056
-coverAltEn: Editorial travel-planning scene representing the work behind building a travel website.
-coverAltBn: ট্রাভেল ওয়েবসাইট তৈরির পেছনের কাজ বোঝাতে সম্পাদকীয় ভ্রমণ-পরিকল্পনার দৃশ্য।
+coverImage: travel_affiliate_experiment_20261227
+coverAltEn: "An open laptop with abstract travel analytics beside a notebook and camera."
+coverAltBn: "ক্যামেরা ও নোটবুকের পাশে ভ্রমণ বিশ্লেষণের বিমূর্ত গ্রাফ দেখা ল্যাপটপ।"
 seoTitle: "Can You Make Money With Travel Affiliate Marketing? An Honest Experiment"
 seoDescription: "A transparent account of building Ural Travel, interpreting real travel affiliate income reports, and the work and uncertainty behind affiliate revenue."
 seoTitleBn: "ট্রাভেল অ্যাফিলিয়েট মার্কেটিংয়ে কি আয় সম্ভব? বাস্তব পরীক্ষা"

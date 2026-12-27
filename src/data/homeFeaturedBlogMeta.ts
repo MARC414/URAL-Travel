@@ -75,9 +75,9 @@ export const HOME_FEATURED_BLOG_META: Readonly<Record<string, HomeFeaturedBlogCa
       "টাকা দেওয়ার আগে প্রযোজ্য ওমরাহ ভিসার পথ ও মৌসুম দেখুন। আবেদনে চাইলে বায়োমেট্রিক দিন; এরপর ইস্যু হওয়া ভিসা মিলিয়ে Nusuk ভিজিটর নিবন্ধন ও আলাদা পারমিট নিন। Package-এর শর্ত আলাদা। ১০ দিন/চারজনের sharing-এর BDT reference পুরোনো, বর্তমান কোট বা agency saving-এর প্রমাণ নয়।",
   },
   "dual-currency-card-endorsement-bangladesh": {
-    coverImage: "/assets/images/passport_card_travel_desk_1790430035290-1200.webp",
-    altEn: "A passport, boarding passes, and payment card beside a compass on a stone table.",
-    altBn: "পাথরের টেবিলে কম্পাসের পাশে রাখা পাসপোর্ট, বোর্ডিং পাস ও পেমেন্ট কার্ড।",
+    coverImage: "/assets/images/dual_currency_card_bangladesh_20261227-1200.webp",
+    altEn: "A blank contactless payment card beside a notebook and coffee on a clean desk.",
+    altBn: "সাদা ডেস্কে নোটবুক ও কফির পাশে ফাঁকা কনট্যাক্টলেস পেমেন্ট কার্ড।",
     snippetEn:
       "Since 6 September 2026, Bangladesh Bank allows up to USD 18,000 per calendar year in travel foreign exchange for an adult resident (FEPD-1 Circular No. 33), with at most USD 5,000 as dollar notes. Endorsement at an Authorized Dealer bank records the amount in your passport; you must also activate the card's foreign-currency and e-commerce part before it will pay online.",
     snippetBn:

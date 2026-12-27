@@ -27,16 +27,16 @@ export const CURATED_BLOG_SCENES: Readonly<
   Record<string, { en: string; bn: string }>
 > = {
   "uk-muslim-travellers-halal-china-japan-guide": {
-    en: "Beijing's Niujie Mosque, halal food street at dusk; Terracotta Army and distant Mount Fuji.",
-    bn: "সূর্যাস্তে বেইজিং নিয়ুজি মসজিদ, হ্যালাল খাবারের রাস্তা; টেরাকোটা আর্মি ও দূরে মাউন্ট ফুজি।",
+    en: "Beijing's Niujie Mosque and old hutong lanes at golden hour.",
+    bn: "সূর্যাস্তে বেইজিংয়ের নিয়ুজি মসজিদ ও পুরনো হুতং গলি।",
   },
   "mount-fuji-lake-kawaguchiko-day-tour-from-tokyo": {
     en: "AI-generated illustration inspired by Mount Fuji and Lake Kawaguchiko in spring.",
     bn: "বসন্তে মাউন্ট ফুজি ও কাওয়াগুচিকো লেক থেকে অনুপ্রাণিত এআই-তৈরি চিত্র।",
   },
   "bangkok-day-trips-attractions-bangladesh-guide": {
-    en: "Wat Arun's gilded prang glowing at sunset across the Chao Phraya, with longtail boats and the city skyline behind.",
-    bn: "সূর্যাস্তের আলোয় চাও ফ্রায়া নদীর ওপারে ওয়াট আরুণের সোনালি চূড়া; সামনে লংটেইল নৌকা ও ফেরি, পেছনে ব্যাংককের শহর।",
+    en: "Wooden boats loaded with tropical fruit and flowers cross the Amphawa floating market canal near Bangkok",
+    bn: "ব্যাংককের কাছে অ্যাম্ফাওয়া ভাসমান বাজারের খালে গ্রীষ্মমণ্ডলীয় ফল ও ফুলভর্তি কাঠের নৌকা",
   },
   "tawaf-sai-seven-circuits-step-by-step-guide": {
     en: "Pilgrims in white Ihram circle the Kaaba counter-clockwise inside the mataf of Masjid al-Haram at dusk",
@@ -47,8 +47,8 @@ export const CURATED_BLOG_SCENES: Readonly<
     bn: "ভোরের আলোয় আরাফার পেছনের পাহাড় পর্যন্ত বিস্তৃত মিনার সাদা তাঁবুর শহর",
   },
   "travel-creator-resources": {
-    en: "An open laptop, notebook, camera and world map arranged on a wooden desk",
-    bn: "কাঠের টেবিলে খোলা ল্যাপটপ, নোটবুক, ক্যামেরা ও বিশ্ব মানচিত্র",
+    en: "An open laptop with a blank workspace, camera, notebook, pen and world map on a wooden desk",
+    bn: "কাঠের টেবিলে খোলা ল্যাপটপ, ক্যামেরা, নোটবুক, কলম ও বিশ্ব মানচিত্র",
   },
   "umrah-hajj-guide-bangladesh-nusuk-bdt-cost": {
     en: "Pilgrims circle the Kaaba beneath Makkah Clock Tower at dusk",
@@ -103,8 +103,8 @@ export const CURATED_BLOG_SCENES: Readonly<
     bn: "খেজুরগাছের মাঝে দাঁড়িয়ে থাকা সাদা গম্বুজ ও উঁচু মিনারসমৃদ্ধ মসজিদ",
   },
   "umrah-dubai-10-day-combo-trip-dhaka-multi-city-guide": {
-    en: "A family walks beside Dubai's waterfront beneath the downtown skyline at dusk",
-    bn: "গোধূলিতে দুবাইয়ের ডাউনটাউন স্কাইলাইনের নিচে জলধারের পথ ধরে হাঁটছে একটি পরিবার",
+    en: "A traditional wooden dhow on Dubai Creek beneath the skyline at golden hour",
+    bn: "গোধূলির আলোয় দুবাই খাঁড়িতে কাঠের ঐতিহ্যবাহী নৌকা ও শহরের স্কাইলাইন",
   },
   "abu-dhabi-sheikh-zayed-mosque-day-trip-from-dubai-guide": {
     en: "White domes of Sheikh Zayed Grand Mosque reflect in the courtyard pool",
@@ -131,8 +131,8 @@ export const CURATED_BLOG_SCENES: Readonly<
     bn: "মানিব্যাগ, বৈদেশিক মুদ্রার নোট ও কার্ডের পাশে কন্ট্যাক্টলেস পেমেন্ট টার্মিনাল",
   },
   "pakistan-evisa-uk-passport-nadra-online-visa-walkthrough": {
-    en: "A passport and payment cards laid out on a travel desk",
-    bn: "ট্রাভেল ডেস্কে সাজানো পাসপোর্ট ও পেমেন্ট কার্ড",
+    en: "Faisal Mosque in Islamabad at sunrise beside a reflecting pool",
+    bn: "প্রতিফলনের জলাশয়ের পাশে সূর্যের আলোয় ইসলামাবাদের ফয়সাল মসজিদ",
   },
   "kashmir-itinerary-uk-passport-holders-azad-kashmir-visa-guide-2026": {
     en: "Mountain valley landscape with a river, pine forests and distant peaks",
@@ -147,8 +147,8 @@ export const CURATED_BLOG_SCENES: Readonly<
     bn: "রাতে পার্ক ও জলাশয়ের ওপরে মাথা তুলে দাঁড়িয়ে পেট্রোনাস টুইন টাওয়ার",
   },
   "fresh-bangladeshi-passport-travel-history-ladder-nepal-maldives-malaysia": {
-    en: "A green passport and boarding pass on an airplane tray beside snowy Himalayan peaks",
-    bn: "বরফঢাকা হিমালয়ের দৃশ্যের পাশে বিমানের ট্রে-টেবিলে রাখা সবুজ পাসপোর্ট ও বোর্ডিং পাস",
+    en: "A blank travel journal, world map and itinerary cards beside a suitcase on a clean desk",
+    bn: "ডেস্কে লাগেজের পাশে খালি ট্রাভেল জার্নাল, বিশ্ব মানচিত্র ও ফাঁকা যাত্রাসূচি কার্ড",
   },
   "singapore-4-day-budget-itinerary-mrt-simplygo-mustafa-halal-guide": {
     en: "A green MRT train passes Marina Bay Sands and Supertrees at sunset",
@@ -175,12 +175,12 @@ export const CURATED_BLOG_SCENES: Readonly<
     bn: "বিমানবন্দরের প্রস্থান বোর্ডের নিচে স্যুটকেস হাতে হাঁটছেন এক যাত্রী, বাইরে দেখা যায় বিমান",
   },
   "top-airlines-from-dhaka-baggage-rules-biman-saudia-emirates-qatar-us-bangla": {
-    en: "Passenger jets stand at airport gates on the apron at sunset",
-    bn: "সূর্যাস্তে বিমানবন্দরের এপ্রনে গেটের পাশে দাঁড়িয়ে থাকা যাত্রীবাহী বিমান",
+    en: "Plain passenger aircraft parked at airport gates beside a terminal at sunset",
+    bn: "সূর্যাস্তে টার্মিনালের পাশে গেটে রাখা যাত্রীবাহী বিমান",
   },
   "dual-currency-card-endorsement-bangladesh": {
-    en: "A passport, boarding passes, and payment card beside a compass on a stone table",
-    bn: "পাথরের টেবিলে কম্পাসের পাশে রাখা পাসপোর্ট, বোর্ডিং পাস ও পেমেন্ট কার্ড",
+    en: "A blank contactless payment card beside a notebook and coffee on a clean desk",
+    bn: "সাদা ডেস্কে নোটবুক ও কফির পাশে ফাঁকা কনট্যাক্টলেস পেমেন্ট কার্ড",
   },
   "dhaka-airport-outbound-immigration-checklist-noc-go": {
     en: "A passenger jet flies above a sea of clouds in warm golden light",
@@ -191,12 +191,12 @@ export const CURATED_BLOG_SCENES: Readonly<
     bn: "বরফঢাকা হিমালয়ের সামনে রঙিন প্রার্থনার পতাকায় ঘেরা কাঠমান্ডুর বৌদ্ধনাথ স্তূপ",
   },
   "nepal-vs-thailand-first-trip": {
-    en: "Sunrise lights a broad sandy beach as waves roll in and small boats sit offshore",
-    bn: "সূর্যোদয়ের আলোয় ঢেউয়ে ভেজা বিস্তৃত বালুকাবেলা, দূরে ছোট ছোট নৌকা",
+    en: "Sunrise lights snowy Himalayan peaks above a tropical palm-lined coast",
+    bn: "সূর্যোদয়ের আলোয় বরফঢাকা হিমালয় ও গ্রীষ্মমণ্ডলীয় পামগাছ ঘেরা উপকূল",
   },
   "halal-food-guide-bangkok-bangladesh": {
-    en: "Wat Arun rises beyond the Chao Phraya River, with boats on the water at sunset",
-    bn: "সূর্যাস্তে চাও ফ্রায়া নদীর ওপারে ওয়াট অরুণ, জলে কয়েকটি নৌকা",
+    en: "Bangkok street-food market with rice dishes, curries, satay, herbs and limes at dusk",
+    bn: "গোধূলিতে ব্যাংককের রাস্তার খাবারের বাজারে ভাত, কারি, সাতে, হার্ব ও লেবু",
   },
   "top-budget-family-destinations-from-dhaka": {
     en: "The Petronas Twin Towers rise over Kuala Lumpur at sunset",
@@ -215,12 +215,12 @@ export const CURATED_BLOG_SCENES: Readonly<
     bn: "খেজুরগাছে ঘেরা দ্বীপের পাশে ফিরোজা লেগুনে সারি সারি ওভারওয়াটার ভিলা",
   },
   "cheap-flight-booking-hacks-dhaka": {
-    en: "Split view of an airport terminal and airplane wing above clouds at sunset",
-    bn: "সূর্যাস্তে বিমানবন্দর টার্মিনাল ও মেঘের ওপর দিয়ে যাওয়া বিমানের ডানার পাশাপাশি দৃশ্য",
+    en: "A passenger with a suitcase checking a blank itinerary in a bright airport terminal",
+    bn: "উজ্জ্বল বিমানবন্দর টার্মিনালে স্যুটকেস নিয়ে ফাঁকা ভ্রমণসূচি দেখছেন এক যাত্রী",
   },
   "bangladesh-travelers-iata-airport-codes-directory-guide": {
-    en: "Passenger jets parked at multiple gates on an international airport apron",
-    bn: "আন্তর্জাতিক বিমানবন্দরের টার্মিনালের পাশে বিভিন্ন গেটে দাঁড়িয়ে থাকা যাত্রীবাহী বিমান",
+    en: "Several aircraft at gates beside an airport apron and a blurred departures display",
+    bn: "আন্তর্জাতিক বিমানবন্দরে বিভিন্ন গেটে দাঁড়িয়ে থাকা যাত্রীবাহী বিমান ও ঝাপসা প্রস্থান প্রদর্শন",
   },
   "havana-cuba-travel-guide-bangladesh": {
     en: "Classic American cars parked in a row outside the Gran Teatro de La Habana under a blue sky",
@@ -231,8 +231,8 @@ export const CURATED_BLOG_SCENES: Readonly<
     bn: "শেফশাওয়েনের নীল রঙের গলিতে খোদাই করা ফোয়ারা ও ঝুলে থাকা পোশাক",
   },
   "chattogram-to-dubai-middle-east-direct-flights-cgp-dxb-biman-flydubai": {
-    en: "A family walks beside Dubai's waterfront beneath the downtown skyline at dusk",
-    bn: "গোধূলিতে দুবাইয়ের ডাউনটাউন স্কাইলাইনের নিচে জলধারের পথ ধরে হাঁটছে একটি পরিবার",
+    en: "An airplane wing above clouds with the Dubai skyline at dusk",
+    bn: "মেঘের ওপরে বিমানের ডানা ও গোধূলিতে দুবাইয়ের স্কাইলাইন",
   },
   "dhaka-kolkata-train-bus-benapole-border-bdt-cost-guide": {
     en: "Families with suitcases walking beside a green and yellow cross-border train at the Benapole–Petrapole land border station",

@@ -13,9 +13,9 @@ authorBn: ফারহান মোমেন (ফাউন্ডার ও ট�
 readTime: 8 min read
 readTimeBn: ৮ মিনিট পঠন
 updatedAt: "2026-10-16"
-coverImage: coxs_bazar_sunrise_1781620718331
-coverAltEn: A low sunrise over waves breaking onto Cox's Bazar beach.
-coverAltBn: কক্সবাজার সমুদ্রসৈকতে ঢেউয়ের ওপর উদিত হচ্ছে নিচু সূর্য।
+coverImage: kathmandu_coxs_bazar_route_20261227
+coverAltEn: "An airplane wing crossing from Himalayan mountains toward a tropical coastline at dawn."
+coverAltBn: "সূর্যোদয়ে হিমালয় থেকে গ্রীষ্মমণ্ডলীয় উপকূলের দিকে উড়ন্ত বিমানের ডানা।"
 seoTitle: "Kathmandu–Cox's Bazar Flights: No Direct Route Yet | URAL"
 seoDescription: "No confirmed scheduled Kathmandu–Cox's Bazar service was found on 15 October 2026. Check the Dhaka connection search path, a dated domestic fare and Nepali visitor visa rules."
 seoTitleBn: "কাঠমান্ডু–কক্সবাজার ফ্লাইট: সরাসরি রুট নেই | URAL"

@@ -17,9 +17,9 @@ readTime: 7 min read
 readTimeBn: ৭ মিনিট পঠন
 updatedAt: "2026-12-19"
 publishDate: "2026-12-19"
-coverImage: passport_card_travel_desk_1790430035290
-coverAltEn: "A passport and a bank card on a desk beside travel documents."
-coverAltBn: "টেবিলে পাসপোর্ট, ব্যাংক কার্ড আর ভ্রমণনথি।"
+coverImage: evisa_service_review_20261227
+coverAltEn: "A laptop and blank checklist on a desk, with no personal or financial details visible."
+coverAltBn: "ডেস্কে ল্যাপটপ ও ফাঁকা চেকলিস্ট; কোনো ব্যক্তিগত বা আর্থিক তথ্য দেখা যাচ্ছে না।"
 seoTitle: "eVisas Review 2026: Coverage, Fees and When to Skip It"
 seoDescription: "eVisas covers 16 countries on a Bangladeshi passport and 29 on a UK passport. What the service fee buys, what is never refunded, and when the official portal is the better choice."
 seoTitleBn: "eVisas পর্যালোচনা ২০২৬: কারা সেবা পায়, খরচ আর কখন এড়িয়ে যাবেন"

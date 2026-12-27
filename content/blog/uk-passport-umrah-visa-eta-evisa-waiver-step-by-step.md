@@ -14,9 +14,9 @@ readTime: 8 min read
 readTimeBn: ৮ মিনিট পঠন
 updatedAt: "2026-12-24"
 publishDate: "2026-11-15"
-coverImage: uk_umrah_visa_20261114
-coverAltEn: "A navy passport, a blank vaccination card, glasses and a pen on a sunlit wooden desk beside an open travel folder."
-coverAltBn: "রোদ পড়া কাঠের টেবিলে নীল পাসপোর্ট, ফাঁকা টিকা-রেকর্ড কার্ড, চশমা ও কলম রাখা, পাশে খোলা একটি ট্রাভেল ফোল্ডার।"
+coverImage: uk_umrah_visa_routes_20261227
+coverAltEn: "A traveler holding a phone with a blank screen beside a blank notebook and an open booklet."
+coverAltBn: "খালি স্ক্রিনের ফোন হাতে একজন ভ্রমণকারী, পাশে খালি নোটবুক ও খোলা বুকলেট।"
 seoTitle: "Umrah Visa for UK Passports (2026): ETA vs e-Visa vs Waiver"
 seoDescription: "Which Saudi entry route a British passport should use for Umrah, the 730-day and 90-day limits, the six-month passport rule, the 10-day MenACWY clock and the cases that get refused."
 seoTitleBn: "যুক্তরাজ্যের পাসপোর্টে ওমরাহ ভিসা (২০২৬): ইটিএ, ই-ভিসা নাকি ওয়েভার"

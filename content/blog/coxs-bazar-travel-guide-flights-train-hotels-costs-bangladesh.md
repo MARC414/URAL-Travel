@@ -13,9 +13,9 @@ authorBn: ফারহান মোমেন (ফাউন্ডার ও ট�
 readTime: 12 min read
 readTimeBn: ১২ মিনিট পঠন
 updatedAt: "2026-10-16"
-coverImage: coxs_bazar_sunrise_1781620718331
-coverAltEn: A low sunrise over waves breaking onto Cox's Bazar beach.
-coverAltBn: কক্সবাজার সমুদ্রসৈকতে ঢেউয়ের ওপর উদিত হচ্ছে নিচু সূর্য।
+coverImage: coxs_bazar_guide_20261227
+coverAltEn: "A sunrise over Cox's Bazar beach with fishing boats offshore and distant hills."
+coverAltBn: "কক্সবাজার সমুদ্রসৈকতে সূর্যোদয়, দূরে মাছ ধরার নৌকা ও পাহাড়।"
 seoTitle: "Cox's Bazar Travel Guide 2026: Flights, Train, Hotels & Costs"
 seoDescription: "Verified October 2026 picture of reaching Cox's Bazar from Dhaka: nonstop flight times and fares, the new Mahanagar Express, buses, where to stay and what a trip costs."
 seoTitleBn: "কক্সবাজার ট্রাভেল গাইড ২০২৬: ফ্লাইট, ট্রেন, হোটেল ও খরচ"

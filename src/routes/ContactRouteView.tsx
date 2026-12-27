@@ -15,6 +15,28 @@ import { TurnstileWidget } from "../components/TurnstileWidget";
 
 type RouteViewProps = { context: Record<string, any> };
 
+/** Required fields keep a neutral shape; red is reserved for the error border. */
+function RequiredFieldMark() {
+  return (
+    <svg
+      className="ml-1 inline-block text-slate-700"
+      width="12"
+      height="12"
+      viewBox="0 0 12 12"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M6 1v10M1.5 3.5l9 5M10.5 3.5l-9 5"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 
 
 export default function ContactRouteView({ context }: RouteViewProps) {
@@ -374,7 +396,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
                       <label htmlFor="contact-full-name" className="font-bold text-slate-700 block">
 
-                        {isBn ? "আপনার নাম" : "Full Name"} <span className="text-red-500">*</span>
+                        {isBn ? "আপনার নাম" : "Full Name"} <RequiredFieldMark />
 
                       </label>
 
@@ -406,7 +428,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
                       <label htmlFor="contact-phone-number" className="font-bold text-slate-700 block">
 
-                        {isBn ? "ফোন বা WhatsApp নাম্বার" : "Phone or WhatsApp Number"} <span className="text-red-500">*</span>
+                        {isBn ? "ফোন বা WhatsApp নাম্বার" : "Phone or WhatsApp Number"} <RequiredFieldMark />
 
                       </label>
 
@@ -594,7 +616,7 @@ export default function ContactRouteView({ context }: RouteViewProps) {
 
                       role="alert"
 
-                      className="text-xs font-bold text-red-700 bg-red-50 border border-red-200 rounded-panel px-4 py-3"
+                      className="text-xs font-bold text-text-primary bg-bg-subtle border border-brand-red rounded-panel px-4 py-3"
 
                     >
 

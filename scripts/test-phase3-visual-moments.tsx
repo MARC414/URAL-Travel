@@ -20,8 +20,10 @@ import {
   parseMarkdownTableBlock,
   splitBlogBlocks,
 } from "../src/utils/blogBody";
-import { BLOG_DATA, DESTINATIONS_DATA as EN_DESTINATIONS_DATA } from "../src/constants";
+import { BLOG_DATA, DESTINATIONS_DATA as EN_DESTINATIONS_DATA, VISA_DATA } from "../src/constants";
 import { BLOG_BODY } from "../src/data/blogContent";
+import { BENGALI_VISA_DETAILS } from "../src/data/bengaliVisaDetails";
+import { getVisaDeadlineFact } from "../src/utils/visaDeadlines";
 import { TRIP_COSTS_DATA } from "../src/data/tripCosts";
 import { getLocalizedBlogs, getLocalizedHajjFaqs } from "../src/data/bengaliContent";
 import BlogPostRouteView from "../src/routes/BlogPostRouteView";
@@ -332,7 +334,29 @@ for (const [file, titleNeedle, excerptTag] of CLAMP_CARDS) {
 }
 
 // ---------------------------------------------------------------------------
-// E. Section rhythm
+// E. Red refinement: sourced deadline and neutral form feedback
+// ---------------------------------------------------------------------------
+
+test("Maldives Deadline Strip reuses only its existing localized Traveller Declaration fact", () => {
+  const visa = VISA_DATA.find((entry) => entry.id === "maldives-visa")!;
+  const fact = getVisaDeadlineFact(visa)!;
+  assert.ok(fact, "Maldives has a Traveller Declaration fact");
+  assert.equal(fact.label, "Traveller Declaration");
+  const bengaliVisa = { ...visa, ...BENGALI_VISA_DETAILS["maldives-visa"] };
+  assert.equal(getVisaDeadlineFact(bengaliVisa)?.value, "আগমনের আগে ৯৬ ঘণ্টার মধ্যে free IMUGA submission");
+  assert.equal(getVisaDeadlineFact(VISA_DATA.find((entry) => entry.id === "dubai-visa")!), undefined, "other visas stay unchanged");
+});
+
+test("no legacy checked red utility was reintroduced into source", () => {
+  const checkedRed = /(?:^|["'`\s])(?:[\w-]*:)?(?:(?:text|decoration|outline)-brand-red|(?:text|bg|border|fill|stroke|decoration|outline)-red-\d)(?:\b|-)/;
+  for (const file of listSourceFiles("src")) {
+    assert.equal(checkedRed.test(readSource(file)), false, `${file}: red text/decoration or legacy red utility`);
+  }
+  assert.equal(checkedRed.test(readSource("scripts/prerender.ts")), false, "prerender: red text/decoration or legacy red utility");
+});
+
+// ---------------------------------------------------------------------------
+// F. Section rhythm
 // ---------------------------------------------------------------------------
 
 test("index.css defines section-rhythm utilities that consume the three tokens", () => {
@@ -360,7 +384,7 @@ test("section-rhythm utilities are adopted by the page frame, door pages, guides
 });
 
 // ---------------------------------------------------------------------------
-// F. T5 label normalisation (>=12px uppercase/tracking labels)
+// G. T5 label normalisation (>=12px uppercase/tracking labels)
 // ---------------------------------------------------------------------------
 
 const T5_ALLOWLIST = new Set([

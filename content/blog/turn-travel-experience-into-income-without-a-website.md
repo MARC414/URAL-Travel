@@ -13,9 +13,9 @@ authorBn: ফারহান মোমেন (প্রতিষ্ঠাতা 
 readTime: 16 min read
 readTimeBn: ১৬ মিনিট পঠন
 updatedAt: "2026-10-26"
-coverImage: passport_stamps_boarding_window_1790486849797
-coverAltEn: A passport open to its stamped pages resting against an aircraft cabin window, with a boarding pass tucked beside it.
-coverAltBn: জানালার পাশে খোলা পাসপোর্টের সিল দেওয়া পাতাগুলো, পাশে রাখা একটি বোর্ডিং পাস।
+coverImage: travel_stories_income_20261227
+coverAltEn: "A traveler writing in a blank travel journal beside a camera and printed landscape photos."
+coverAltBn: "ক্যামেরা ও ল্যান্ডস্কেপ ছবির পাশে ফাঁকা ট্রাভেল জার্নালে লিখছেন একজন ভ্রমণকারী।"
 inlineFigure:
   imageSrc: /assets/images/traveller_phone_street_ugc_1792483200000-1200.webp
   altEn: A traveller stands in an old-quarter street at dusk, holding a phone up to photograph the shophouses, parked scooters and a passing tuk-tuk.

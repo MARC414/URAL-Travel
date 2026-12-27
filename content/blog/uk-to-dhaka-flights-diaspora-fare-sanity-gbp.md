@@ -14,9 +14,9 @@ authorBn: ফারহান মোমেন (ফাউন্ডার ও ট�
 readTime: 10 min read
 readTimeBn: ১০ মিনিট পঠন
 updatedAt: "2026-11-26"
-coverImage: uk_saudi_flights_20261114
-coverAltEn: A traveller with a suitcase watches a docked aircraft through a terminal window at dusk.
-coverAltBn: সন্ধ্যার আলোয় টার্মিনালের জানালার কাছে স্যুটকেস নিয়ে দাঁড়িয়ে গেটে রাখা বিমানের দিকে তাকিয়ে আছেন এক ভ্রমণকারী।
+coverImage: uk_dhaka_diaspora_20261227
+coverAltEn: "A family with suitcases walking through a bright airport terminal."
+coverAltBn: "উজ্জ্বল বিমানবন্দর টার্মিনালে লাগেজ নিয়ে হেঁটে যাচ্ছে একটি পরিবার।"
 seoTitle: "UK to Dhaka Flights (2026): Direct Routes, Fares & Baggage Rules"
 seoDescription: "Which UK airports fly non-stop to Dhaka, dated GBP fares from Heathrow, Manchester and Birmingham, multi-city vs roundtrip for Umrah return, baggage allowances and Zamzam rules."
 seoTitleBn: "যুক্তরাজ্য থেকে ঢাকা ফ্লাইট (২০২৬): সরাসরি রুট, ভাড়া ও লাগেজ নিয়ম"

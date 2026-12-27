@@ -19,7 +19,7 @@ export function AiraloEmbed({ lang = "en" }: { lang?: "en" | "bn" }) {
   return (
     <section className="w-full space-y-3.5 overflow-hidden rounded-panel border border-slate-100 bg-slate-50/80 p-4 font-sans sm:p-5">
       <div className="flex items-center gap-2.5">
-        <div className="rounded-card bg-red-500/10 p-1.5 text-red-600" aria-hidden="true">
+        <div className="rounded-card bg-surface-soft p-1.5 text-brand-navy" aria-hidden="true">
           <Wifi size={18} />
         </div>
         <div>

@@ -141,7 +141,7 @@ export function TripCostEstimator({ isBn, initialCountry = "thailand" }: { isBn:
                 {labels[key].title}
                 <span id={`trip-unit-${key}`} className="mt-1 block text-xs font-normal leading-relaxed text-slate-600">{labels[key].unit}</span>
                 <input id={`trip-quote-${key}`} type="text" inputMode="decimal" className={fieldClass} value={quotes[key]} maxLength={14} onChange={(e) => setQuotes((old) => ({ ...old, [key]: e.target.value }))} placeholder={isBn ? "অজানা হলে ফাঁকা রাখুন" : "Leave blank if unknown"} aria-invalid={result.invalid.includes(key)} aria-describedby={`trip-unit-${key}${result.invalid.includes(key) ? ` trip-error-${key}` : ""}`} />
-                {result.invalid.includes(key) && <span id={`trip-error-${key}`} className="mt-1 block text-xs font-normal text-red-700">{isBn ? "ধনাত্মক অঙ্ক বা 0 লিখুন; কমা ছাড়া সর্বোচ্চ ২ দশমিক ঘর।" : "Use a positive amount or 0, without commas, up to two decimal places."}</span>}
+                {result.invalid.includes(key) && <span id={`trip-error-${key}`} className="mt-1 block text-xs font-medium text-text-primary">{isBn ? "ধনাত্মক অঙ্ক বা 0 লিখুন; কমা ছাড়া সর্বোচ্চ ২ দশমিক ঘর।" : "Use a positive amount or 0, without commas, up to two decimal places."}</span>}
               </label>)}
             </div>
             <div className="space-y-4 border-t border-slate-200 pt-4">

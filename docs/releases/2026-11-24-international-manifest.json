@@ -109,8 +109,10 @@
     "/bn/hotels",
     "/bn/visa",
     "/visa/dubai-visa",
+    "/visa/maldives-visa",
     "/visa",
     "/bn/visa/dubai-visa",
+    "/bn/visa/maldives-visa",
     "/bn/contact",
     "/blog/nepal-vs-thailand-first-trip",
     "/blog/hotel-savings-guide-bangkok-kl-dubai",
@@ -327,6 +329,8 @@
     "/visa/kenya-visa": "Calendar day 13: new Kenya visa guide for Bangladeshi passport holders. Kenya's official eTA pages publish no fee, permitted stay, processing time or nationality-specific eligibility, so the guide prints no amount and says where the fee appears instead. Sources: etakenya.go.ke eligibility, how-to-apply, fees, general-information and FAQ pages, read 25 December 2026.",
     "/bn/visa/kenya-visa": "Calendar day 13: Bengali twin of the new Kenya visa guide, full parity of sections, checklist, steps and FAQs.",
     "/visa/dubai-visa": "UAE guide upgraded: seven FAQs, official u.ae facts, fee field left without an undated figure, and Bengali parity in BENGALI_VISA_DETAILS. Owner-directed UAE cluster work, 20 Dec 2026. 24 Dec 2026: added the long-term residence section (calendar day 20) linking the four UAE guides in both languages, and a matching FAQ answer.",
+    "/visa/maldives-visa": "Design system v2 red refinement (27 December 2026): the Deadline Strip reuses the guide's existing localized Traveller Declaration key fact and its sourced 96-hour rule. No visa rule, date, price, canonical, title or H1 changed.",
+    "/bn/visa/maldives-visa": "Design system v2 red refinement (27 December 2026): Bengali parity for the Maldives Deadline Strip, using the existing localized Traveller Declaration fact without changing the rule or any other content.",
     "/visa": "UAE cluster: /visa hub renders VISA_DATA, so the dubai-visa FAQ/keyFacts/fee changes alter the hub body. 25 Dec 2026: the hub also renders the new kenya-visa card and entry (calendar day 13). 26 Dec 2026: the hub also renders the new sri-lanka-visa card and entry (calendar day 10).",
     "/bn/visa/dubai-visa": "UAE cluster: the /bn/visa/dubai-visa twin carries the new Bengali FAQ parity. 24 Dec 2026: the long-term residence section and its Bengali FAQ answer.",
     "/bn/contact": "Bengali FAQ prose rewritten (src/utils/bn-faq-schema.ts): helpline number and 15-30 minute response promise kept; surrounding prose repaired. Owner-approved 3 Dec 2026.",
@@ -497,6 +501,14 @@
     "/bn/blog/turn-travel-experience-into-income-without-a-website": "Design system v2 Phase 1 codemod (26 December 2026): prerendered body markup classes moved to the 12px floor (text-xs), named transitions (<=200ms, no transition-all) and the semantic radius scale (6/10/12/16/24/pill); small labels sentence-cased. Visible copy content, facts, prices, canonicals, titles and H1s are unchanged."
   },
   "batches": {
+    "2026-12-27-design-system-red-refinement": {
+      "approvedOn": "2026-12-27",
+      "ownerApproval": "Owner asked to begin the design upgrade and find restrained additional uses of the single red token.",
+      "scope": "Two existing routes: the Maldives visa guide and its Bengali twin gain a Deadline Strip from their existing localized key fact. Both paths are listed explicitly in allowedChangedPaths.",
+      "whatChanged": "Red is used only as a deadline border/calendar shape and form-error border. No article copy, visa rule, date, price, source, canonical, title or H1 changed. Legacy small red text was also replaced with neutral messages and required-field shapes in React components. No Cross Rule was added to a multi-link article directory.",
+      "whyOneBatch": "The Deadline Strip is one application of the existing design language, with EN/BN parity handled by the same data and renderer helpers.",
+      "reviewNote": "Owner visual sign-off and production deployment remain separate gates; this record does not claim either."
+    },
     "2026-12-27-design-system-phase-3-visual-moments": {
       "approvedOn": "2026-12-27",
       "ownerApproval": "Owner asked for the Phase 3 design-programme items (door-page photo heroes, calculator ledger, blog-body FAQ/tables/prose links, card clamps, section rhythm and T5 label normalisation) on a branch off main.",

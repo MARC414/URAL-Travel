@@ -107,7 +107,7 @@ export function UmrahBudgetCalculator({ isBn, originCode }: { isBn: boolean; ori
                   placeholder={isBn ? "অজানা হলে ফাঁকা রাখুন" : "Leave blank if unknown"}
                   aria-invalid={result.invalid.includes(key)} className="mt-1 block w-full rounded-panel border border-slate-300 bg-white p-3 text-sm text-slate-900 focus:outline-2 focus:outline-brand-navy" />
                 {result.invalid.includes(key) && (
-                  <span className="block text-xs text-red-700 mt-1">
+                  <span className="block text-xs text-text-primary mt-1">
                     {isBn
                       ? "০–১,০০০,০০০,০০০ BDT; সর্বোচ্চ ২ দশমিক ঘর ব্যবহার করুন।"
                       : "Use 0–1,000,000,000 BDT with up to 2 decimal places."}

@@ -14,9 +14,9 @@ readTime: 8 min read
 readTimeBn: ৮ মিনিট পঠন
 updatedAt: "2026-11-14"
 publishDate: "2026-11-14"
-coverImage: uk_saudi_flights_20261114
-coverAltEn: "A traveller with a suitcase watches a docked aircraft through a terminal window at dusk."
-coverAltBn: "সন্ধ্যার আলোয় টার্মিনালের জানালার কাছে স্যুটকেস নিয়ে দাঁড়িয়ে গেটে রাখা বিমানের দিকে তাকিয়ে আছেন এক ভ্রমণকারী।"
+coverImage: uk_saudi_route_20261227
+coverAltEn: "An airliner climbing above a runway at sunrise with a second aircraft in the distance."
+coverAltBn: "সূর্যোদয়ের আলোয় রানওয়ে ছেড়ে উঠছে একটি বিমান, দূরে আরেকটি বিমান।"
 seoTitle: "UK to Saudi Flights for Umrah (2026): Direct Routes and Dated Fares"
 seoDescription: "Which UK airports actually fly non-stop to Saudi Arabia, dated GBP fares from Heathrow, Manchester and Birmingham, and the Hajj-season rule that can stop you boarding."
 seoTitleBn: "যুক্তরাজ্য থেকে সৌদি ফ্লাইট (২০২৬): কোন রুট ডাইরেক্ট, ভাড়া কত"

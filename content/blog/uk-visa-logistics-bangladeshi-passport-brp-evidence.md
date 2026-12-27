@@ -14,9 +14,9 @@ authorBn: ফারহান মোমেন (ফাউন্ডার ও ট�
 readTime: 12 min read
 readTimeBn: ১২ মিনিট পঠন
 updatedAt: "2026-11-26"
-coverImage: uk_umrah_visa_20261114
-coverAltEn: A navy passport, a blank vaccination card, glasses and a pen on a sunlit wooden desk beside an open travel folder.
-coverAltBn: রোদ পড়া কাঠের টেবিলে নীল পাসপোর্ট, ফাঁকা টিকা-রেকর্ড কার্ড, চশমা ও কলম রাখা, পাশে খোলা একটি ট্রাভেল ফোল্ডার।
+coverImage: uk_brp_documents_20261227
+coverAltEn: "A blank card and supporting-document folder beside an open blank booklet and a pen."
+coverAltBn: "খালি কার্ড ও নথি ফোল্ডারের পাশে খোলা ফাঁকা বুকলেট ও কলম।"
 seoTitle: "UK Visa Logistics for Bangladeshi Passport Holders (2026): BRP, Schengen, eVisa"
 seoDescription: "How a UK-resident Bangladeshi applies for Bangladesh e-visa, Schengen visa GBP evidence, dual-logistics paperwork, and what the Bangladesh High Commission London requires — verified 14 Nov 2026."
 seoTitleBn: "বাংলাদেশি পাসপোর্টধারীদের UK ভিসা লজিস্টিক্স (২০২৬): BRP, শেঙ্গেন, ই-ভিসা"

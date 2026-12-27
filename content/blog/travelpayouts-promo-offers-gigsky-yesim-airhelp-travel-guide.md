@@ -13,9 +13,9 @@ authorBn: ফারহান মোমেন (প্রতিষ্ঠাতা 
 readTime: 8 min read
 readTimeBn: ৮ মিনিট পঠন
 updatedAt: "2026-11-24"
-coverImage: blog_editorial_hero_banner_1790429994056
-coverAltEn: "Editorial travel planning desk with passport, phone and trip notes, representing pre-trip offer checks."
-coverAltBn: "পাসপোর্ট, ফোন ও ট্রিপ নোটসহ সম্পাদকীয় ভ্রমণ পরিকল্পনার ডেস্ক, ট্রিপের আগের অফার যাচাইকে প্রতিনিধিত্ব করছে।"
+coverImage: travel_offers_checklist_20261227
+coverAltEn: "A traveler reviewing blank travel documents beside a phone, camera and notebook."
+coverAltBn: "ফোন, ক্যামেরা ও নোটবুকের পাশে ভ্রমণের ফাঁকা নথিপত্র দেখছেন এক যাত্রী।"
 seoTitle: "GigSky, Yesim & AirHelp Promo Offers: Travel eSIM and Flight Compensation Checks"
 seoDescription: "Compare GigSky, Yesim and AirHelp promo offers before you travel. See who each service fits, key benefits, limits, fees, and what to verify on live terms."
 seoTitleBn: "GigSky, Yesim ও AirHelp প্রোমো অফার: ট্রাভেল eSIM ও ফ্লাইট ক্ষতিপূরণ যাচাই"

@@ -33,6 +33,14 @@
   outline-offset: 2px;
 }
 
+/* Form errors use red as a border shape only. Error copy remains navy; the
+   native aria-invalid state keeps the signal accessible without red text. */
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--color-brand-red);
+}
+
 /* --- FilterTabs ---------------------------------------------------------- */
 
 .ural-filter-tabs__scroller {
