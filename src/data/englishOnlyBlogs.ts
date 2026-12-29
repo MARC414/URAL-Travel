@@ -30,6 +30,10 @@ export const ENGLISH_ONLY_BLOG_SLUGS: readonly string[] = [
   // eSIM guidance belongs with the Bangladesh-facing Hajj posts (owner ruling,
   // 29 December 2026).
   "uk-umrah-esim-keep-uk-number-saudi-data",
+  // UK-market permit walkthrough: Nusuk registration, Masar bookings and the
+  // 30-day entry window for UK travellers. Written for UK passport holders;
+  // the Bengali cluster keeps its own Hajj/Umrah guidance.
+  "uk-umrah-nusuk-permit-booking-2026-27",
   "mount-fuji-lake-kawaguchiko-day-tour-from-tokyo",
   "uk-muslim-travellers-halal-china-japan-guide",
   // UK-market visa walkthrough: written for UK passport holders, not Bengali
