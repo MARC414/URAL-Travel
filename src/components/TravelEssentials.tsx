@@ -5,7 +5,7 @@ import { KiwitaxiEmbed } from "./KiwitaxiEmbed";
 import { AiraloEmbed } from "./AiraloEmbed";
 import { QeeqEmbed } from "./QeeqEmbed";
 import { WelcomePickupsEmbed } from "./WelcomePickupsEmbed";
-import { AFFILIATE_LINKS, resolvePartnerUrl } from "./AffiliatePartners";
+import { AFFILIATE_LINKS, goCityPlacementUrl, resolvePartnerUrl } from "./AffiliatePartners";
 import { FilterTabs } from "./ui";
 
 export type EssentialsTab = "transfers" | "activities" | "esim" | "rentals";
@@ -188,7 +188,7 @@ export function TravelEssentials({
                 <ExternalLink size={12} />
               </a>
               <a
-                href={resolvePartnerUrl(AFFILIATE_LINKS.goCity)}
+                href={goCityPlacementUrl("travel_essentials_tours")}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
                 className="bg-brand-navy text-[#F6B73C] hover:bg-slate-800 font-bold text-xs py-2.5 px-4 rounded-card transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"

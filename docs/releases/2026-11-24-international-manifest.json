@@ -265,7 +265,9 @@
     "/hotels/kuala-lumpur-hotels",
     "/hotels/dubai-hotels",
     "/hotels/singapore-hotels",
-    "/hotels/maldives-hotels"
+    "/hotels/maldives-hotels",
+    "/experiences/europe",
+    "/bn/experiences/europe"
   ],
   "reasons": {
     "/experiences": "Design system v2 Phase 3 visual moments (27 December 2026): blog-body/Accordion/DataTable/prose-link, cost-ledger, card-clamp, section-rhythm and T5 label normalisation; /experiences gained the photo hero and the hotel detail guides adopted sentence-case labels and clamped cards. Visible copy content, facts, prices, canonicals, titles and H1s are unchanged.",
@@ -498,7 +500,9 @@
     "/bn/blog/hajj-rites-mina-arafah-muzdalifah-day-by-day": "Design system v2 Phase 1 codemod (26 December 2026): prerendered body markup classes moved to the 12px floor (text-xs), named transitions (<=200ms, no transition-all) and the semantic radius scale (6/10/12/16/24/pill); small labels sentence-cased. Visible copy content, facts, prices, canonicals, titles and H1s are unchanged.",
     "/bn/blog/coxs-bazar-travel-guide-flights-train-hotels-costs-bangladesh": "Design system v2 Phase 1 codemod (26 December 2026): prerendered body markup classes moved to the 12px floor (text-xs), named transitions (<=200ms, no transition-all) and the semantic radius scale (6/10/12/16/24/pill); small labels sentence-cased. Visible copy content, facts, prices, canonicals, titles and H1s are unchanged.",
     "/bn/blog/kathmandu-to-coxs-bazar-flights-route-status-booking": "Design system v2 Phase 1 codemod (26 December 2026): prerendered body markup classes moved to the 12px floor (text-xs), named transitions (<=200ms, no transition-all) and the semantic radius scale (6/10/12/16/24/pill); small labels sentence-cased. Visible copy content, facts, prices, canonicals, titles and H1s are unchanged.",
-    "/bn/blog/turn-travel-experience-into-income-without-a-website": "Design system v2 Phase 1 codemod (26 December 2026): prerendered body markup classes moved to the 12px floor (text-xs), named transitions (<=200ms, no transition-all) and the semantic radius scale (6/10/12/16/24/pill); small labels sentence-cased. Visible copy content, facts, prices, canonicals, titles and H1s are unchanged."
+    "/bn/blog/turn-travel-experience-into-income-without-a-website": "Design system v2 Phase 1 codemod (26 December 2026): prerendered body markup classes moved to the 12px floor (text-xs), named transitions (<=200ms, no transition-all) and the semantic radius scale (6/10/12/16/24/pill); small labels sentence-cased. Visible copy content, facts, prices, canonicals, titles and H1s are unchanged.",
+    "/experiences/europe": "Go City placement attribution (29 December 2026): the hub's pass CTA now resolves through goCityPlacementUrl() so its click carries a goCity_experiences_hub_primary sub_id, and the Bengali label was brought to parity with the English one (it said '50% off' where the English said nothing; both now say 'save up to 50%', the partner's own public claim already used in the Go City callout). No attraction, price, inclusion, rule, canonical, title or H1 changed. URAL's commission and the offer end date still appear nowhere on the page.",
+    "/bn/experiences/europe": "Go City placement attribution (29 December 2026): the Bengali hub's pass CTA now resolves through goCityPlacementUrl() so its click carries a goCity_experiences_hub_primary sub_id, and the Bengali label was brought to parity with the English one (it said '50% off' where the English said nothing; both now say 'save up to 50%', the partner's own public claim already used in the Go City callout). No attraction, price, inclusion, rule, canonical, title or H1 changed. URAL's commission and the offer end date still appear nowhere on the page."
   },
   "batches": {
     "2026-12-27-design-system-red-refinement": {
@@ -532,6 +536,14 @@
       "whatChanged": "Body markup classes changed: sub-12px arbitrary text sizes -> text-xs; transition-all -> named properties <=200ms; legacy radius classes -> semantic 6/10/12/16/24/pill tokens. Visible copy is unchanged except sentence-casing of small labels.",
       "whyOneBatch": "The change is mechanical and repo-wide by nature, but only these routes render changed static body markup (React-rendered pretemplates and prerender.ts templates); every drifted path is listed explicitly so the guard still has an explicit record of each path.",
       "reviewNote": "Content, facts, prices, canonicals, titles and H1s are unchanged on all listed routes; the next body change to any of them is still caught."
+    },
+    "2026-12-29-go-city-placement-attribution": {
+      "approvedOn": "2026-12-29",
+      "ownerApproval": "Owner asked for the best of both partner-offer paths to be applied: the Go City Q1 activation plus the dated review the register records.",
+      "scope": "Two existing routes: /experiences/europe and its Bengali twin /bn/experiences/europe, both listed explicitly in allowedChangedPaths. Their Go City CTA URL and English/Bengali label are the only body changes.",
+      "whatChanged": "The Go City href gains ?sub_id=goCity_experiences_hub_primary, and both language labels state 'save up to 50%' (the Bengali label previously carried the discount claim alone). No reader-facing commission rate or offer end date was added anywhere.",
+      "whyOneBatch": "Every other Go City surface (home panel, experiences offers card, Travel Essentials, attraction pages, blog callouts, prerendered article paragraphs) also gained a placement tag, but those routes are not part of the preserved baseline set, so only this path needed approval.",
+      "reviewNote": "The tag is a placement label, not a reader identifier, and the guard in scripts/test-affiliate-offer-windows.ts fails if a Go City link is rendered without one."
     }
   }
 }

@@ -581,6 +581,7 @@ export function InteractiveTools({ initialTool, initialCountry }: InteractiveToo
                   Ready to send via WhatsApp: <strong className="text-white font-mono">{inquiryOrigin || "any origin"} → {inquiryDestination || "any destination"}</strong> ({inquiryDate || "Flexible date"})
                 </span>
                 <a
+                  data-whatsapp-purpose="tool_quote_handoff"
                   href={generateWhatsAppInquiryUrl()}
                   target="_blank"
                   rel="noopener noreferrer"

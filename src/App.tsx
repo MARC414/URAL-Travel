@@ -83,6 +83,7 @@ import { buildNavigation, navigationHref, navigationLocationPath, restoreNavigat
 import {
   AFFILIATE_LINKS,
   KKDAY_PROMO,
+  goCityPlacementUrl,
   isPromoActive,
   resolvePartnerUrl,
   sanitizeExpiredPromoText,
@@ -4396,7 +4397,7 @@ export default function App() {
                 </li>
                 <li>
                   <a
-                    href={resolvePartnerUrl(AFFILIATE_LINKS.goCity)}
+                    href={goCityPlacementUrl("home_city_break_panel")}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
                     className="inline-flex items-center gap-1 py-1 hover:text-white hover:underline"

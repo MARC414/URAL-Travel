@@ -16,7 +16,12 @@ import {
   TIQETS_PARTNER_LINK,
   type TiqetsAttractionItem,
 } from "../data/tiqetsAttractionsData";
-import { AFFILIATE_LINKS, AFFILIATE_OFFER_REGISTRY, resolvePartnerUrl } from "./AffiliatePartners";
+import {
+  AFFILIATE_LINKS,
+  AFFILIATE_OFFER_REGISTRY,
+  goCityPlacementUrl,
+  resolvePartnerUrl,
+} from "./AffiliatePartners";
 import { buildKlookSearchLink } from "./KlookHotelOffers";
 import { generateFaqSchema } from "../utils/faqSchema";
 import { breadcrumbSchema } from "../utils/schema";
@@ -333,7 +338,7 @@ export const AttractionDetailPage: React.FC<AttractionDetailPageProps> = ({
                 <span>{isBn ? "Airalo eSIM" : "Airalo eSIM"}</span>
               </a>
               <a
-                href={`${AFFILIATE_LINKS.goCity}?city=${cityId}`}
+                href={goCityPlacementUrl(`attraction_${cityId}`)}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white text-slate-700 font-bold rounded-panel border border-slate-200 hover:bg-slate-50 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm hover:shadow-md text-sm"

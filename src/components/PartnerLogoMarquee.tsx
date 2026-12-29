@@ -1,6 +1,6 @@
 import React from "react";
 import { ExternalLink, Plane } from "lucide-react";
-import { AFFILIATE_LINKS, resolvePartnerUrl } from "./AffiliatePartners";
+import { AFFILIATE_LINKS, goCityPlacementUrl, resolvePartnerUrl } from "./AffiliatePartners";
 import { Language } from "../translations";
 
 interface PartnerLogoMarqueeProps {
@@ -160,7 +160,7 @@ export const PartnerLogoMarquee: React.FC<PartnerLogoMarqueeProps> = ({ lang = "
       logoSrc: "/assets/partners/go-city.svg",
       roleEn: "City attraction passes",
       roleBn: "সিটি অ্যাট্রাকশন পাস",
-      href: resolvePartnerUrl(AFFILIATE_LINKS.goCity),
+      href: goCityPlacementUrl("partner_marquee"),
       brandColor: "#0B1426",
     },
   ];

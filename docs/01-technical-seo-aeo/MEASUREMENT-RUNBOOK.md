@@ -33,8 +33,43 @@ five events with these exact keys. GTM must be taught to forward them.
 | `page_view` | Initial load (inline, before GTM) | `page_path`, `page_title`, `page_location` |
 | `affiliate_partner_click` | Any partner CTA | `partner_name`, `link_label`, `outbound_url`, `destination`, `page_path`, `affiliate_placement` |
 | `travelpayouts_referral_click` | Creator-referral block only | `partner_name`, `link_label`, `outbound_url`, `page_path` |
-| `whatsapp_click` | WhatsApp button | `link_label`, `page_path` |
-| `whatsapp_inquiry` | WhatsApp enquiry intent | `link_label`, `page_path` |
+| `whatsapp_click` | Any WhatsApp link clicked (delegated listener) | `link_label`, `outbound_url`, `page_path`, `whatsapp_purpose` |
+| `whatsapp_inquiry` | A WhatsApp handoff that opens its own window (quote tool, price alert) | `inquiry_type`, `route`, `origin`, `destination`, `departure_date`, `passengers`, `cabin_class`, `whatsapp_purpose` |
+
+### 1.1 `whatsapp_purpose` — the value vocabulary
+
+Added 29 December 2026. One question, one field: **why did this reader open WhatsApp?**
+`whatsapp_click` alone cannot answer it, and the answer desk handles three different
+conversations — a visa question, a fare quote, a booking question.
+
+| Value | Means | Set by |
+| --- | --- | --- |
+| `floating_launcher` | The round WhatsApp button, main green action | `data-whatsapp-purpose` on the anchor |
+| `launcher_quick_question` | One of the three canned questions in that panel | `data-whatsapp-purpose` |
+| `header_phone_link` | The phone/WhatsApp chip in the site header | `data-whatsapp-purpose` |
+| `contact_page` | Anything on `/contact` or `/bn/contact` | route |
+| `umrah_page` | `/umrah` or `/bn/umrah` | route |
+| `about_page`, `partners_page`, `privacy_page` | Those pages | route |
+| `passes_page` | `/experiences/*` and `/attractions/*` | route |
+| `visa_page` | `/visa/*` | route |
+| `blog_post` | Any `/blog/*` article | route |
+| `costs_page`, `flights_page` | `/costs/*`, `/flights/*` | route |
+| `tool_quote_handoff` | The quote what-you-will-send card in the route/price tools | `data-whatsapp-purpose` + `trackWhatsAppInquiry` |
+| `price_alert` | The Flight Price Drop Alert handoff | `trackWhatsAppInquiry` |
+| `not_found_page` | The 404 help link | `data-whatsapp-purpose` |
+| `share_article` | **Not an enquiry.** The article share button (`wa.me/?text=`, no number) | derived from the href |
+| `site_wide_launcher` | Any other page's WhatsApp link | fallback |
+
+Resolution order, most explicit first: `data-whatsapp-purpose` → `data-affiliate-placement`
+→ the route table → `site_wide_launcher`. The list is a fixed vocabulary, not free text:
+GTM sends it as an event parameter and GA4 stores it as a custom dimension, so a renamed
+value silently splits the report. Rename it in `analytics.ts`, here, and in
+`scripts/test-whatsapp-purpose.ts` in one commit — that suite reads this file and fails if the
+two disagree.
+
+Nothing identifying is sent: no phone number, no message body, no reader-typed route. The
+price-alert payload deliberately excludes the reader's phone and budget target, which travel
+inside the WhatsApp message itself.
 
 Source of truth: `src/utils/analytics.ts` lines 15–230. If a key is renamed in
 code, the GTM variable silently goes empty — that is the failure mode to watch.
@@ -46,7 +81,7 @@ code, the GTM variable silently goes empty — that is the failure mode to watch
 Open <https://tagmanager.google.com> → container `GTM-TMPVL82B` → **Workspace**
 (create one called "measurement-fix").
 
-### 2.1 Variables (Data Layer Variables) — 6 of them
+### 2.1 Variables (Data Layer Variables) — 7 of them
 
 **Variables → New → Data Layer Variable**, one per key, named exactly:
 
@@ -58,6 +93,15 @@ Open <https://tagmanager.google.com> → container `GTM-TMPVL82B` → **Workspac
 | `DLV - destination` | `destination` |
 | `DLV - page_path` | `page_path` |
 | `DLV - affiliate_placement` | `affiliate_placement` |
+| `DLV - whatsapp_purpose` | `whatsapp_purpose` |
+
+`DLV - whatsapp_purpose` is the one that decides whether the answer desk can tell a visa
+question from a fare quote. Create it exactly as named: the variable name is what the tag
+reads, and the "Data Layer Variable Name" field must be `whatsapp_purpose` in lower case.
+
+While you are here, add these three for `whatsapp_inquiry` so the inquiry payload is fully
+forwarded (they are already emitted): `DLV - inquiry_type` (`inquiry_type`), `DLV - route`
+(`route`) and `DLV - cabin_class` (`cabin_class`).
 
 ### 2.2 Triggers (Custom Event) — 5 of them
 
@@ -79,8 +123,8 @@ Map the GA4 event name to something readable and stable:
 | --- | --- | --- |
 | `affiliate_partner_click` | `affiliate_click` | `partner_name`, `link_label`, `outbound_url`, `destination`, `affiliate_placement`, `page_path` |
 | `travelpayouts_referral_click` | `referral_click` | `partner_name`, `link_label`, `outbound_url`, `page_path` |
-| `whatsapp_click` | `whatsapp_click` | `link_label`, `page_path` |
-| `whatsapp_inquiry` | `whatsapp_inquiry` | `link_label`, `page_path` |
+| `whatsapp_click` | `whatsapp_click` | `link_label`, `page_path`, `whatsapp_purpose` |
+| `whatsapp_inquiry` | `whatsapp_inquiry` | `inquiry_type`, `route`, `whatsapp_purpose` (plus `origin`, `destination`, `departure_date`, `passengers`, `cabin_class` if you created those variables) |
 | `virtual_page_view` | `virtual_page_view` | `page_path`, and send the page location as the GA4 page_location override |
 
 **Consent settings:** on every one of these tags → *Advanced settings → Consent
@@ -97,9 +141,16 @@ requiring extra consent, analytics-goal clicks vanish until a second banner.
 3. Click an affiliate CTA and the WhatsApp button.
 4. In the Preview pane confirm each event appears with its variables filled —
    `partner_name` must show a real provider name, not `undefined`.
-5. In GA4 → **Admin → DebugView**, confirm `affiliate_click` and
+5. Open the floating WhatsApp button, click one canned question, and confirm
+   `whatsapp_click` carries `whatsapp_purpose` = `launcher_quick_question`; the main green
+   button must show `floating_launcher`. If the field is `undefined`, the DLV name and the
+   code key disagree — fix the DLV, never the code.
+6. Open a blog article, click the **share** icon, and confirm the purpose reads
+   `share_article`. That click is a share, not an enquiry; if GA4 reports it under
+   `whatsapp_inquiry`, the trigger was attached to the wrong tag.
+7. In GA4 → **Admin → DebugView**, confirm `affiliate_click` and
    `whatsapp_inquiry` arrive with their parameters.
-6. If a variable is empty, the code key and the DLV name disagree. Fix the DLV,
+8. If a variable is empty, the code key and the DLV name disagree. Fix the DLV,
    do not change the code.
 
 ### 2.5 Publish and mark conversions
@@ -110,7 +161,9 @@ requiring extra consent, analytics-goal clicks vanish until a second banner.
   Mark `affiliate_click` only if you intend to optimise against outbound clicks.
 - In GA4 → **Admin → Custom definitions**: register `partner_name`,
   `destination` and `affiliate_placement` as **event-scoped** custom dimensions,
-  or you will never be able to segment by partner.
+  or you will never be able to segment by partner. Register `whatsapp_purpose` the same way (event-scoped), or
+  the field reaches GA4 and is then not queryable — the most common way this task
+  looks finished while it is not.
 
 ### 2.6 Prove it works
 
@@ -223,6 +276,8 @@ Once the files are in, in one pass:
 - [ ] Five GA4 Event tags reference `G-2EWKHC1KE1`.
 - [ ] Preview shows non-empty `partner_name` and `page_path` on a real click.
 - [ ] GA4 DebugView receives `affiliate_click` and `whatsapp_inquiry`.
+- [ ] `whatsapp_purpose` registered as an event-scoped custom dimension and visible in a
+  DebugView event's parameters.
 - [ ] Container published with a version note.
 - [ ] `whatsapp_inquiry` marked as a conversion key.
 - [ ] `partner_name`, `destination`, `affiliate_placement` registered as custom dimensions.

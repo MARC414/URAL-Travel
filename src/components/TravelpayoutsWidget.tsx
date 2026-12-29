@@ -26,7 +26,7 @@ import {
   MicOff,
   TrendingDown,
 } from 'lucide-react';
-import { AFFILIATE_LINKS, resolvePartnerUrl } from './AffiliatePartners';
+import { AFFILIATE_LINKS, goCityPlacementUrl, resolvePartnerUrl } from './AffiliatePartners';
 
 // SpeechRecognition API type declarations (browser API, not in lib.dom by default)
 declare const SpeechRecognition: any;
@@ -3049,7 +3049,7 @@ export default function TravelpayoutsWidget({
                     <ExternalLink size={11} aria-hidden="true" />
                   </a>
                   <a
-                    href={resolvePartnerUrl(AFFILIATE_LINKS.goCity)}
+                    href={goCityPlacementUrl("widget_offer_row")}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
                     className="inline-flex min-h-8 items-center gap-1 text-slate-200 transition-colors hover:text-white"

@@ -13,6 +13,7 @@ import {
   AFFILIATE_LINKS,
   AFFILIATE_OFFER_REGISTRY,
   KKDAY_PROMO,
+  goCityPlacementUrl,
   isPromoActive,
   resolvePartnerUrl,
   RadicalStorageContextualCallout,
@@ -684,15 +685,15 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
                 </a>
               )}
               <a
-                href={resolvePartnerUrl(AFFILIATE_LINKS.goCity)}
+                href={goCityPlacementUrl("experiences_hub_primary")}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
                 className="bg-amber-400/15 hover:bg-amber-400/25 border border-[#F6B73C]/50 text-[#F6B73C] font-bold text-xs px-5 py-3 rounded-panel transition-colors inline-flex items-center gap-2 cursor-pointer"
               >
                 <span>
                   {isBn
-                    ? "Go City All-Inclusive ও Explorer Pass (৫০% ছাড়)"
-                    : "Go City All-Inclusive & Explorer Passes"}
+                    ? "Go City All-Inclusive ও Explorer Pass — ৫০% পর্যন্ত সাশ্রয়"
+                    : "Go City All-Inclusive & Explorer Passes — save up to 50%"}
                 </span>
                 <ExternalLink size={13} />
               </a>
@@ -1003,7 +1004,7 @@ export const ExperiencesPage: React.FC<ExperiencesPageProps> = ({ lang, onNaviga
                     </a>
                   )}
                   <a
-                    href={resolvePartnerUrl(AFFILIATE_LINKS.goCity)}
+                    href={goCityPlacementUrl("experiences_offers_card")}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
                     className="bg-amber-50 hover:bg-amber-100 text-brand-navy border border-amber-300 font-bold text-xs px-4 py-2.5 rounded-panel transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"

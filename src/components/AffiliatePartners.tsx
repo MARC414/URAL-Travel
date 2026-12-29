@@ -118,15 +118,53 @@ export const KKDAY_PROMO = {
   categories: "Japan Ski & Snow Tours, Airport Trains & Express Passes, Theme Park Tickets",
 };
 
+const OFFER_MONTH_NAMES = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+/**
+ * "2027-03-31" -> "March 31, 2027". No `Date` object, so there is no
+ * time-zone drift, and the label is derived rather than typed twice.
+ *
+ * The structured `expiresAt` is the single source of truth for a dated offer.
+ * A hand-typed twin is how the Go City boost stayed recorded as
+ * "December 31, 2026" after Travelpayouts extended it to 31 March 2027
+ * (partner email, 28 Dec 2026): the date moved in one string and not the other.
+ * `npm run test:affiliate-offer-windows` now fails when the two disagree and
+ * when a dated window has no row in
+ * [docs/04-monetization/PARTNER-OFFER-WINDOWS.md](../../docs/04-monetization/PARTNER-OFFER-WINDOWS.md).
+ */
+export function formatOfferDate(isoDate: string): string {
+  const [year, month, day] = isoDate.split("-").map(Number);
+  const monthName = OFFER_MONTH_NAMES[month - 1];
+  if (!monthName || !Number.isInteger(day) || !Number.isInteger(year)) return isoDate;
+  return `${monthName} ${day}, ${year}`;
+}
+
+const RADICAL_STORAGE_BOOST_ENDED_ON = "2026-10-31";
+
 export const RADICAL_STORAGE_PROMO = {
   affiliateUrl: "https://radicalstorage.tpo.li/7I3EWiUg",
   partnerName: "Radical Storage",
   commissionBoostRate: "15%",
   baseCommissionRate: "8%–10%",
-  commissionBoostValidUntil: "October 31, 2026",
-  expiresAt: "2026-10-31",
+  commissionBoostValidUntil: formatOfferDate(RADICAL_STORAGE_BOOST_ENDED_ON),
+  expiresAt: RADICAL_STORAGE_BOOST_ENDED_ON,
   pricePerBag: "From ~€5 / $6 per bag/day (insured up to €3,000)"
 };
+
+const KLOOK_BOOST_ENDS_ON = "2026-12-31";
 
 export const KLOOK_PROMO = {
   affiliateUrl: "https://klook.tpo.li/IYOU76Bn",
@@ -136,19 +174,30 @@ export const KLOOK_PROMO = {
   // Bengali twins of the two values above. Kept beside them so a rate or date
   // change cannot update the English disclosure and leave the Bengali stale.
   hotelsRateBn: "৮%",
-  validUntil: "December 31, 2026",
+  validUntil: formatOfferDate(KLOOK_BOOST_ENDS_ON),
   validUntilBn: "৩১ ডিসেম্বর ২০২৬",
-  expiresAt: "2026-12-31",
+  expiresAt: KLOOK_BOOST_ENDS_ON,
   categories: "Global Hotels & Resorts (8%), Tours & Sightseeing (12%), Activities & Experiences (12%)"
 };
+
+// Go City commission boost, extended by Travelpayouts from 31 Dec 2026 to
+// 31 Mar 2027 (partner email, 28 Dec 2026). All-Inclusive (AI) and Explorer (EXP)
+// earn 8.5%; Essential (ESS) and Single Sale (SS) earn 0% in the same window, so
+// Go City placements stay on the multi-attraction AI/EXP passes and single-ticket
+// intent keeps routing to Tiqets. These rates and the end date are URAL's deal
+// terms: they are recorded here for lifecycle tracking and are never rendered into
+// reader-facing copy (see DESIGN.md, "Disclosure is evergreen").
+const GO_CITY_BOOST_ENDS_ON = "2027-03-31";
 
 export const GO_CITY_PROMO = {
   affiliateUrl: "https://gocity.tpo.li/rpHETE4N",
   partnerName: "Go City All-Inclusive & Explorer Passes",
   allInclusiveRate: "8.5%",
   explorerRate: "8.5%",
-  validUntil: "December 31, 2026",
-  expiresAt: "2026-12-31",
+  // Display label derived from the structured date, so a re-dated boost cannot
+  // update `expiresAt` and leave "December 31, 2026" behind in the notes.
+  validUntil: formatOfferDate(GO_CITY_BOOST_ENDS_ON),
+  expiresAt: GO_CITY_BOOST_ENDS_ON,
   eligiblePasses: "All-Inclusive Pass (AI) & Explorer Pass (EXP)"
 };
 
@@ -337,8 +386,8 @@ export const AFFILIATE_OFFER_REGISTRY: Record<AffiliatePartnerKey, AffiliateOffe
     url: AFFILIATE_LINKS.goCity,
     fallbackPartner: "tiqets",
     expiresAt: GO_CITY_PROMO.expiresAt,
-    activeNote: `Boosted 8.5% Commission on All-Inclusive & Explorer Passes through ${GO_CITY_PROMO.validUntil} · 90-day cookie`,
-    expiredFallbackBehavior: "Keeps permanent Go City All-Inclusive & Explorer Pass link live after Dec 31, 2026; falls back to Tiqets if ever paused"
+    activeNote: `Boosted ${GO_CITY_PROMO.allInclusiveRate}/${GO_CITY_PROMO.explorerRate} Commission on All-Inclusive & Explorer Passes through ${GO_CITY_PROMO.validUntil} · Essential & Single Sale 0% in the same window · 90-day cookie`,
+    expiredFallbackBehavior: "Keeps permanent Go City All-Inclusive & Explorer Pass link live after Mar 31, 2027; falls back to Tiqets if ever paused"
   },
   evisas: {
     id: "evisas",
@@ -401,6 +450,33 @@ export function resolvePartnerUrl(hrefOrKey: string): string {
 }
 
 
+
+/**
+ * A Go City handoff, tagged with the surface that produced it.
+ *
+ * Go City's boosted rate runs to 2027-03-31 and its review date is 2027-02-15
+ * (docs/04-monetization/PARTNER-OFFER-WINDOWS.md). That review asks which surface
+ * actually earns, and an untagged `.tpo.li` click cannot answer it: every panel,
+ * card and article paragraph would collapse into one number. So each handoff
+ * carries a `goCity_<surface>` `sub_id`; the partner reports against it, and
+ * `sub_id` is a placement label, never a reader identifier.
+ *
+ * Resolution still goes through `resolvePartnerUrl`, so a paused programme falls
+ * back to Tiqets instead of shipping a dead link. A `city` query parameter is
+ * deliberately not appended: the tracked short link is not documented to filter
+ * by city, so the fake parameter is gone and the surface tag replaced it.
+ */
+export function goCityPlacementUrl(surface: string): string {
+  const url = resolvePartnerUrl(AFFILIATE_LINKS.goCity);
+  if (!url) return "";
+  const tag = `goCity_${surface}`.slice(0, 100);
+  if (url.includes("sub_id=")) return url;
+  // Go City's tracked short link carries no query string today, so the compact
+  // form beats importing `withSubId`'s URL parsing into the entry chunk: that
+  // import alone put eager JS 0.1 KB over its gzip budget. Providers whose links
+  // do carry a query string keep using `withSubId` in `src/utils/subId.ts`.
+  return `${url}${url.includes("?") ? "&" : "?"}sub_id=${encodeURIComponent(tag)}`;
+}
 
 /**
  * Automatically strips or replaces time-bound KKday campaign references
@@ -977,10 +1053,15 @@ export function MultiPartnerBlogCallout({
 
   const isBn = lang === "bn";
   const primaryHref =
-    primaryHrefOverride || resolvePartnerUrl(AFFILIATE_LINKS[placement.primaryPartner]);
+    primaryHrefOverride ||
+    (placement.primaryPartner === "goCity"
+      ? goCityPlacementUrl(`blogcallout_${slug}_primary`)
+      : resolvePartnerUrl(AFFILIATE_LINKS[placement.primaryPartner]));
   const primaryIsSameOrigin = isSameOriginCtaHref(primaryHref);
   const secondaryHref = placement.secondaryPartner
-    ? resolvePartnerUrl(AFFILIATE_LINKS[placement.secondaryPartner])
+    ? placement.secondaryPartner === "goCity"
+      ? goCityPlacementUrl(`blogcallout_${slug}_secondary`)
+      : resolvePartnerUrl(AFFILIATE_LINKS[placement.secondaryPartner])
     : undefined;
 
   return (

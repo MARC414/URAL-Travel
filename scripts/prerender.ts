@@ -155,6 +155,7 @@ import {
   AFFILIATE_LINKS,
   getAffiliateCtaButtonLabel,
   getBlogCtaDisclosure,
+  goCityPlacementUrl,
   isSameOriginCtaHref,
 } from "../src/components/AffiliatePartners";
 import { EvisaArticleCta, EvisaBanner, EvisaBlogBanner, EvisaBlogContextLink, EvisaDestinationPlacement, EvisaHomeSection, EvisaVisaPanel, EvisaWidgetPrivacyNote } from "../src/components/EvisaPanels";
@@ -2746,7 +2747,7 @@ function buildAllRoutes(): PrerenderRoute[] {
         </section>
         <section aria-labelledby="luggage-storage-tip">
           <h2 id="luggage-storage-tip">Museum Bag-Ban Rule, Go City All-Inclusive &amp; Explorer Passes &amp; Luggage Storage</h2>
-          <p>Major European, UK, and US attractions (Louvre, Eiffel Tower, Colosseum, Vatican, British Museum, and Statue of Liberty) strictly prohibit suitcases and large backpacks inside security. Store your bags for ~€5/day per bag (with €3,000 security guarantee) at verified hotels and shops near major stations via <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.radicalStorage))}" target="_blank" rel="noopener noreferrer sponsored">Radical Storage luggage storage network</a>, bundle 3 to 10+ city landmarks with <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.goCity))}" target="_blank" rel="noopener noreferrer sponsored">Go City All-Inclusive &amp; Explorer Passes</a>, browse Klook's curated hotel collection via <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.klookHotels))}" target="_blank" rel="noopener noreferrer sponsored">Klook Global Hotels</a>, or book sightseeing tours on <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.klook))}" target="_blank" rel="noopener noreferrer sponsored">Klook Activities</a>.</p>
+          <p>Major European, UK, and US attractions (Louvre, Eiffel Tower, Colosseum, Vatican, British Museum, and Statue of Liberty) strictly prohibit suitcases and large backpacks inside security. Store your bags for ~€5/day per bag (with €3,000 security guarantee) at verified hotels and shops near major stations via <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.radicalStorage))}" target="_blank" rel="noopener noreferrer sponsored">Radical Storage luggage storage network</a>, bundle 3 to 10+ city landmarks with <a href="${escapeHtml(goCityPlacementUrl("article_museum_security_paragraph"))}" target="_blank" rel="noopener noreferrer sponsored">Go City All-Inclusive &amp; Explorer Passes</a>, browse Klook's curated hotel collection via <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.klookHotels))}" target="_blank" rel="noopener noreferrer sponsored">Klook Global Hotels</a>, or book sightseeing tours on <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.klook))}" target="_blank" rel="noopener noreferrer sponsored">Klook Activities</a>.</p>
         </section>
       </article>
     `,
@@ -2781,7 +2782,7 @@ function buildAllRoutes(): PrerenderRoute[] {
         </section>
         <section aria-labelledby="europe-partner-options">
           <h2 id="europe-partner-options">Ticket, multi-attraction pass and bag-storage options</h2>
-          <p>Compare single-attraction timed-entry tickets on <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.tiqets))}" target="_blank" rel="noopener noreferrer sponsored">Tiqets</a>, check multi-attraction city pass inclusions on <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.goCity))}" target="_blank" rel="noopener noreferrer sponsored">Go City</a>, and review short-term bag drop locations near stations via <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.radicalStorage))}" target="_blank" rel="noopener noreferrer sponsored">Radical Storage</a> when museums restrict cabin suitcases or large backpacks. URAL may earn a commission on qualifying partner bookings at no extra cost to you.</p>
+          <p>Compare single-attraction timed-entry tickets on <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.tiqets))}" target="_blank" rel="noopener noreferrer sponsored">Tiqets</a>, check multi-attraction city pass inclusions on <a href="${escapeHtml(goCityPlacementUrl("article_city_pass_paragraph"))}" target="_blank" rel="noopener noreferrer sponsored">Go City</a>, and review short-term bag drop locations near stations via <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.radicalStorage))}" target="_blank" rel="noopener noreferrer sponsored">Radical Storage</a> when museums restrict cabin suitcases or large backpacks. URAL may earn a commission on qualifying partner bookings at no extra cost to you.</p>
           <p>Looking for Asia or Middle East trips instead? <a href="/experiences/asia">Browse Asia and Dubai attraction passes</a> or return to the <a href="/experiences">all-regions experiences hub</a>.</p>
         </section>
       </article>
@@ -3383,8 +3384,13 @@ function buildAllRoutes(): PrerenderRoute[] {
 
     const radicalStorageHtml = renderBlogLuggagePlacementHtml(post.slug, "en");
     const multiPlacement = MULTI_PARTNER_BLOG_PLACEMENTS[post.slug];
+    // Go City resolves through `goCityPlacementUrl` so the crawlable page and the
+    // hydrated React callout carry the SAME surface tag; two renderers inventing
+    // two tags would split one placement across two report rows.
     const multiPrimaryRaw = multiPlacement
-      ? resolveBookingCtaUrl(multiPlacement.primaryPartner, { slug: post.slug, locale: "en" })
+      ? multiPlacement.primaryPartner === "goCity"
+        ? goCityPlacementUrl(`blogcallout_${post.slug}_primary`)
+        : resolveBookingCtaUrl(multiPlacement.primaryPartner, { slug: post.slug, locale: "en" })
       : "";
     const multiPrimaryAttrs = isSameOriginCtaHref(multiPrimaryRaw)
       ? ""
@@ -3392,7 +3398,11 @@ function buildAllRoutes(): PrerenderRoute[] {
     const multiPartnerHtml = multiPlacement
       ? `<section aria-labelledby="partner-travel-tools"><h2 id="partner-travel-tools">${escapeHtml(multiPlacement.headlineEn)}</h2><p>${escapeHtml(multiPlacement.bodyBeforeAnchorEn)}<a href="${escapeHtml(multiPrimaryRaw)}"${multiPrimaryAttrs}>${escapeHtml(multiPlacement.anchorTextEn)}</a>${escapeHtml(multiPlacement.bodyAfterAnchorEn)} <a href="${escapeHtml(multiPrimaryRaw)}"${multiPrimaryAttrs}>${escapeHtml(multiPlacement.primaryButtonEn)}</a>${
           multiPlacement.secondaryPartner && multiPlacement.secondaryButtonEn
-            ? ` · <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS[multiPlacement.secondaryPartner]))}" target="_blank" rel="noopener noreferrer sponsored">${escapeHtml(multiPlacement.secondaryButtonEn)}</a>`
+            ? ` · <a href="${escapeHtml(
+                multiPlacement.secondaryPartner === "goCity"
+                  ? goCityPlacementUrl(`blogcallout_${post.slug}_secondary`)
+                  : resolvePartnerUrl(AFFILIATE_LINKS[multiPlacement.secondaryPartner])
+              )}" target="_blank" rel="noopener noreferrer sponsored">${escapeHtml(multiPlacement.secondaryButtonEn)}</a>`
             : ""
         }.</p></section>`
       : "";
@@ -3860,14 +3870,21 @@ function buildBengaliBody(
         // same partner next step as /blog/<slug>, using the placement's own
         // Bengali copy (the React callout already renders it after hydration;
         // without this block the crawlable BN page silently had none).
-        const multiRawBn = resolveBookingCtaUrl(multiPlacementBn.primaryPartner, { slug: id, locale: "bn" });
+        const multiRawBn =
+          multiPlacementBn.primaryPartner === "goCity"
+            ? goCityPlacementUrl(`blogcallout_${id}_primary`)
+            : resolveBookingCtaUrl(multiPlacementBn.primaryPartner, { slug: id, locale: "bn" });
         const multiUrlBn = escapeHtml(multiRawBn);
         const multiAttrsBn = isSameOriginCtaHref(multiRawBn)
           ? ""
           : ' target="_blank" rel="noopener noreferrer sponsored"';
         const multiSecondaryBn =
           multiPlacementBn.secondaryPartner && multiPlacementBn.secondaryButtonBn
-            ? ` · <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS[multiPlacementBn.secondaryPartner]))}" target="_blank" rel="noopener noreferrer sponsored">${escapeHtml(multiPlacementBn.secondaryButtonBn)}</a>`
+            ? ` · <a href="${escapeHtml(
+                multiPlacementBn.secondaryPartner === "goCity"
+                  ? goCityPlacementUrl(`blogcallout_${id}_secondary`)
+                  : resolvePartnerUrl(AFFILIATE_LINKS[multiPlacementBn.secondaryPartner])
+              )}" target="_blank" rel="noopener noreferrer sponsored">${escapeHtml(multiPlacementBn.secondaryButtonBn)}</a>`
             : "";
         parts.push(
           bnSection(
@@ -4563,7 +4580,7 @@ function buildBengaliBody(
       parts.push(
         bnSection(
           "প্যারিস, লন্ডন, রোম, মিলান, ভেনিস ও নিউ ইয়র্কের নির্ধারিত সময়ের টিকিট",
-          `<p>ইউরোপ, যুক্তরাজ্য ও যুক্তরাষ্ট্রের জনপ্রিয় জাদুঘর, প্রাসাদ ও ভিউপয়েন্টে প্রবেশের জন্য প্রায়ই আগে থেকে নির্ধারিত সময়ের (timed-entry) টিকিট প্রয়োজন হয়। ঢাকা থেকে রওনা হওয়ার আগে <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.tiqets))}" target="_blank" rel="noopener noreferrer sponsored">Tiqets</a> ও <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.goCity))}" target="_blank" rel="noopener noreferrer sponsored">Go City</a>-তে আপনার পছন্দের তারিখ, অন্তর্ভুক্ত সুবিধা, মোট মূল্য ও বাতিলের শর্ত মিলিয়ে নিন। বড় ব্যাগ নিয়ে জাদুঘরে প্রবেশ নিষিদ্ধ থাকলে স্টেশনের কাছে <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.radicalStorage))}" target="_blank" rel="noopener noreferrer sponsored">Radical Storage</a>-এর শর্ত দেখে নিতে পারেন। যোগ্য পার্টনার বুকিংয়ে আপনার অতিরিক্ত খরচ ছাড়াই URAL কমিশন পেতে পারে।</p>`
+          `<p>ইউরোপ, যুক্তরাজ্য ও যুক্তরাষ্ট্রের জনপ্রিয় জাদুঘর, প্রাসাদ ও ভিউপয়েন্টে প্রবেশের জন্য প্রায়ই আগে থেকে নির্ধারিত সময়ের (timed-entry) টিকিট প্রয়োজন হয়। ঢাকা থেকে রওনা হওয়ার আগে <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.tiqets))}" target="_blank" rel="noopener noreferrer sponsored">Tiqets</a> ও <a href="${escapeHtml(goCityPlacementUrl("article_city_pass_paragraph_bn"))}" target="_blank" rel="noopener noreferrer sponsored">Go City</a>-তে আপনার পছন্দের তারিখ, অন্তর্ভুক্ত সুবিধা, মোট মূল্য ও বাতিলের শর্ত মিলিয়ে নিন। বড় ব্যাগ নিয়ে জাদুঘরে প্রবেশ নিষিদ্ধ থাকলে স্টেশনের কাছে <a href="${escapeHtml(resolvePartnerUrl(AFFILIATE_LINKS.radicalStorage))}" target="_blank" rel="noopener noreferrer sponsored">Radical Storage</a>-এর শর্ত দেখে নিতে পারেন। যোগ্য পার্টনার বুকিংয়ে আপনার অতিরিক্ত খরচ ছাড়াই URAL কমিশন পেতে পারে।</p>`
         ),
         bnLinkList("শহরভিত্তিক গন্তব্য গাইড ও সম্পর্কিত পাতা", [
           { label: "সব অঞ্চলের অ্যাক্টিভিটি ও আকর্ষণ হাব", path: "/experiences" },

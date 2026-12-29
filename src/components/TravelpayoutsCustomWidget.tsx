@@ -12,7 +12,12 @@ import {
   Mic,
   MicOff,
 } from "lucide-react";
-import { AFFILIATE_LINKS, AFFILIATE_OFFER_REGISTRY, resolvePartnerUrl } from "./AffiliatePartners";
+import {
+  AFFILIATE_LINKS,
+  AFFILIATE_OFFER_REGISTRY,
+  goCityPlacementUrl,
+  resolvePartnerUrl,
+} from "./AffiliatePartners";
 import { buildFlightSearchCode, buildWhiteLabelUrl, preferredCurrencyForOrigin } from "../utils/flightSearch";
 
 interface TravelpayoutsCustomWidgetProps {
@@ -470,7 +475,7 @@ export function TravelpayoutsCustomWidget({
   const klookHotelsPartnerUrl = resolvePartnerUrl(AFFILIATE_LINKS.klookHotels);
   const kkdayHotelsPartnerUrl = resolvePartnerUrl(AFFILIATE_LINKS.kkdayHotels);
   const primaryHotelPartnerUrl = isKlookHotelsActive ? klookHotelsPartnerUrl : kkdayHotelsPartnerUrl;
-  const goCityPassUrl = resolvePartnerUrl(AFFILIATE_LINKS.goCity);
+  const goCityPassUrl = goCityPlacementUrl("widget_city_landing_strip");
   const [swapRotated, setSwapRotated] = useState(false);
 
   const formatPrice = (bdtAmount: number) => {

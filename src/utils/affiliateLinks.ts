@@ -83,19 +83,4 @@ export function outboundLinkRel(url: string): string {
   return isAffiliateUrl(url) ? "sponsored noopener noreferrer" : "noopener noreferrer";
 }
 
-/**
- * Attach the per-placement `sub_id` a partner reports against, without
- * destroying an existing query string (`tp.media` links already carry `marker`
- * and `u`, and eVisas carries `ref`).
- */
-export function withSubId(url: string, subId: string): string {
-  if (!url || !subId) return url;
-  try {
-    const parsed = new URL(url);
-    if (parsed.searchParams.has("sub_id")) return url;
-    parsed.searchParams.set("sub_id", subId.slice(0, 100));
-    return parsed.toString();
-  } catch {
-    return url;
-  }
-}
+export { withSubId } from "./subId";

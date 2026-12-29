@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Bell, X, CheckCircle, ExternalLink, ShieldCheck, Plane, ArrowRight, MessageCircle } from "lucide-react";
 import { Language } from "../translations";
 import { readOptionalStorage, writeOptionalStorage } from "../utils/consent";
+import { trackWhatsAppInquiry } from "../utils/analytics";
 
 interface PriceAlertModalProps {
   isOpen: boolean;
@@ -85,6 +86,11 @@ export function PriceAlertModal({ isOpen, onClose, lang, defaultDestination = "B
     }
 
     // Open WhatsApp in new tab
+    // This handoff opens its own window, so the delegated click listener never
+    // sees it: the purpose is reported here instead. Only the placement is sent —
+    // the reader's phone number and budget target stay in the message, not the
+    // dataLayer.
+    trackWhatsAppInquiry({ inquiryType: "price_alert", purpose: "price_alert" });
     window.open(waUrl, "_blank", "noopener,noreferrer");
     setIsSubmitted(true);
   };
