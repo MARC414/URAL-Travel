@@ -23,16 +23,20 @@
  */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { isAffiliateUrl } from "../src/utils/affiliateLinks";
 import {
   AFFILIATE_LINKS,
   AFFILIATE_OFFER_REGISTRY,
   GO_CITY_PROMO,
+  INTLROAM_OFFER,
   KLOOK_PROMO,
   RADICAL_STORAGE_PROMO,
   YESIM_PROMO,
+  ESIM_PARTNER_DISCLOSURE,
   formatOfferDate,
   getPromoDaysRemaining,
   goCityPlacementUrl,
+  intlroamPlacementUrl,
   isPromoActive,
 } from "../src/components/AffiliatePartners";
 
@@ -361,6 +365,86 @@ test("a window cannot rot for a month without a recorded decision", () => {
     }
   }
   assert.deepEqual(rotten, [], `overdue partner windows:\n  ${rotten.join("\n  ")}`);
+});
+
+test("the intlroam handoff is monetised, tagged and resolvable", () => {
+  // A direct affiliate is the easiest partner to add badly: the host is never
+  // registered, so the link ships without `rel="sponsored"` and the reader sees
+  // an undisclosed commercial handoff. Prove all three halves here.
+  const href = intlroamPlacementUrl("unit_test");
+  assert.ok(href.startsWith("https://intlroam.com/"), href);
+  assert.ok(href.includes(`ref=${INTLROAM_OFFER.referralCode}`), "the code is not in the link");
+  assert.ok(href.includes("utm_content=ural_unit_test"), "the surface tag is missing");
+  assert.ok(isAffiliateUrl(href), "intlroam.com is not registered as a monetised host");
+  assert.ok(isAffiliateUrl("https://intlroam.com/esim/saudi-arabia?ref=TBZHRJQB"));
+  // A plain intlroam page with no ref is a citation, not a sale.
+  assert.equal(isAffiliateUrl("https://intlroam.com/"), false);
+});
+
+test("the reader code lives in exactly one place", () => {
+  // The code is printed to readers. Two hardcoded copies is how a page keeps
+  // showing a code the account no longer uses.
+  const sources = ["src/components/UkEsimComparator.tsx", "src/components/AffiliatePartners.tsx"];
+  for (const file of sources) {
+    const source = readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
+    assert.ok(
+      file !== "src/components/UkEsimComparator.tsx" || !source.includes(INTLROAM_OFFER.referralCode),
+      `${file} hardcodes the referral code instead of reading INTLROAM_OFFER`
+    );
+    assert.ok(source.includes("INTLROAM_OFFER"), `${file} never reads INTLROAM_OFFER`);
+  }
+  const registry = readFileSync(new URL("../src/components/AffiliatePartners.tsx", import.meta.url), "utf8");
+  // Three occurrences, all in AffiliatePartners: one in the comment, one in the
+  // link, one in the offer constant. A fourth means someone re-typed it.
+  assert.equal(
+    (registry.match(/TBZHRJQB/g) ?? []).length,
+    3,
+    "expected the code exactly three times in AffiliatePartners (comment, link, offer constant)"
+  );
+});
+
+test("the comparator hands off with the disclosure and the reader benefit", () => {
+  const comparator = readFileSync(new URL("../src/components/UkEsimComparator.tsx", import.meta.url), "utf8");
+  assert.ok(comparator.includes("intlroamPlacementUrl("), "the comparator builds its own intlroam URL");
+  assert.ok(comparator.includes("ESIM_PARTNER_DISCLOSURE.en"), "no evergreen disclosure on the eSIM cards");
+  assert.ok(
+    /rel="noopener noreferrer sponsored"/.test(comparator),
+    "the sponsored rel is missing from the affiliate handoffs"
+  );
+  // URAL's rate and the partner's tier must never reach this page.
+  for (const forbidden of ["15%", "18%", "$1,000", "$1000"]) {
+    assert.ok(!comparator.includes(forbidden), `the comparator publishes ${forbidden}`);
+  }
+  // The intlroam card is the newest and the one most likely to attract a
+  // superlative. We do not price their plans, so we cannot rank them.
+  const card = comparator.slice(comparator.indexOf("intlroam (direct affiliate"));
+  const cardBody = card.slice(0, card.indexOf("Local SIM"));
+  assert.ok(cardBody.length > 200, "the intlroam card block could not be located");
+  for (const banned of ["Cheapest", "cheapest", "Best ", "best "]) {
+    assert.ok(!cardBody.includes(banned), `the intlroam card claims "${banned.trim()}" — unverifiable`);
+  }
+  assert.ok(
+    ESIM_PARTNER_DISCLOSURE.en.includes("commission") &&
+      !ESIM_PARTNER_DISCLOSURE.en.includes("15%"),
+    "the disclosure must say a commission may be earned without naming our rate"
+  );
+  assert.ok(ESIM_PARTNER_DISCLOSURE.bn.includes("কমিশন"), "the Bengali disclosure is missing");
+});
+
+test("the eSIM plan records the sequence and the gate that orders it", () => {
+  const plan = readFileSync(
+    new URL("../docs/04-monetization/ESIM-PARTNERSHIP-PLAN.md", import.meta.url),
+    "utf8"
+  );
+  for (const phrase of [
+    "UK first, UAE second, Saudi third",
+    "2027-01-31",
+    "Bangladeshi-issued card",
+    "One eSIM action per page",
+    "Never publish",
+  ]) {
+    assert.ok(plan.includes(phrase), `the eSIM plan lost: ${phrase}`);
+  }
 });
 
 console.log(`\n${assertions} checks passed; ${datedEntries.length} dated registry windows tracked.`);

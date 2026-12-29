@@ -30,7 +30,9 @@ export default function JourneyHelpPanel({
   /** Article slug, so a flight link can carry its own per-placement sub_id. */
   slug?: string;
 }) {
-  const config = getJourneyHelp(stage);
+  // `slug` decides which eSIM provider owns the connectivity row — see
+  // `esimRowPartnerForSlug`. It never changes whether the panel appears.
+  const config = getJourneyHelp(stage, slug);
   if (!config) return null;
 
   return (

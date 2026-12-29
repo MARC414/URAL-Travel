@@ -43,7 +43,12 @@ export type ToolId =
   | "flight-delay-claim"
   | "uk261-compensator"
   | "atol-checker"
-  | "esim-comparator";
+  | "esim-comparator"
+  // The same comparator, reported per partner card. `tool_name` is a controlled
+  // enum, so this stays inside the privacy contract; it exists so a later
+  // decision about which eSIM partner leads can rest on which card converts,
+  // not on which one we like. Values are controlled, never reader-typed.
+  | "esim-comparator-intlroam";
 
 /** Party size, coarsened so an exact traveller count never leaves the browser. */
 export function partySizeBand(people: number): string {

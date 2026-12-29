@@ -41,6 +41,9 @@ export const AFFILIATE_DOMAINS: readonly string[] = [
   "kkday.com",
   "tiqets.com",
   "airalo.com",
+  // intlroam is a direct affiliate (its own account and payout), not a
+  // Travelpayouts programme: the tracked link is `intlroam.com/?ref=<code>`.
+  "intlroam.com",
   "kiwitaxi.com",
   "welcomepickups.com",
   "qeeq.com",

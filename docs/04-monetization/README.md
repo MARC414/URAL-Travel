@@ -13,6 +13,7 @@ URAL's model is editorial travel intelligence with affiliate referrals and a hum
 ## Implementation references
 
 - [eVisas placements](EVISAS.md) records the supplied destination campaigns and homepage widget, responsive banner map, Bengali treatment, shared prerendering and widget-consent behavior.
+- [eSIM partnership plan](ESIM-PARTNERSHIP-PLAN.md) records the intlroam direct affiliate: UK first, UAE second, the BD–Saudi wave gated on card acceptance, the measurement plan (per-surface codes, because the partner documents no sub-id), and the thresholds that decide each wave.
 - [Partner offer windows](PARTNER-OFFER-WINDOWS.md) is the schedule of dated commission and customer-promo windows, each with a review date and a recorded decision. Rates and end dates are deal terms: they never appear in reader-facing copy, so this file plus `npm run test:affiliate-offer-windows` is what keeps the registry honest.
 - `src/components/AffiliatePartners.tsx` owns the canonical partner registry, fallback rules and promotion-expiry helpers. `formatOfferDate()` derives every human-readable window label from the structured `expiresAt`.
 - `src/components/KlookHotelOffers.tsx` owns the route-lazy Klook deep-link helpers and curated picks; keep them out of the eager registry module. `HOTELS_DATA` in `src/constants.ts` defines published hotel guides, not the search widget's city suggestions.

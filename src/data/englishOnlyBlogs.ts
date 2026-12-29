@@ -24,6 +24,12 @@
  * copy, so nothing is excluded from `/bn/`.
  */
 export const ENGLISH_ONLY_BLOG_SLUGS: readonly string[] = [
+  // UK-market connectivity decision: carrier roaming versus a data eSIM, and how
+  // a UK number survives it. It cites Apple and the partner's own plan page, and
+  // its audience is a UK reader with a UK carrier — the Bengali cluster's
+  // eSIM guidance belongs with the Bangladesh-facing Hajj posts (owner ruling,
+  // 29 December 2026).
+  "uk-umrah-esim-keep-uk-number-saudi-data",
   "mount-fuji-lake-kawaguchiko-day-tour-from-tokyo",
   "uk-muslim-travellers-halal-china-japan-guide",
   // UK-market visa walkthrough: written for UK passport holders, not Bengali

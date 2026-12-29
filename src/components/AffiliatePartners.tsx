@@ -21,6 +21,10 @@ export const AFFILIATE_LINKS = {
   welcomePickups:
     "https://tp.media/r?marker=675992&trs=589561&p=8951&u=https%3A%2F%2Fwww.welcomepickups.com&campaign_id=627",
   airalo: "https://airalo.tpo.li/mV2QXsXK",
+  // Direct affiliate (code TBZHRJQB). The `ref` parameter is the account-level
+  // tag; per-surface attribution comes from separate codes, asked for on
+  // 29 Dec 2026, because this partner documents no sub-id.
+  intlroam: "https://intlroam.com/?ref=TBZHRJQB",
   qeeq: "https://qeeq.tpo.li/nooi5oSG",
   radicalStorage: "https://radicalstorage.tpo.li/7I3EWiUg",
   yesim: "https://yesim.tpo.li/O8Zvqr73",
@@ -151,6 +155,31 @@ export function formatOfferDate(isoDate: string): string {
   if (!monthName || !Number.isInteger(day) || !Number.isInteger(year)) return isoDate;
   return `${monthName} ${day}, ${year}`;
 }
+
+/**
+ * intlroam — the direct eSIM affiliate (applied 29 December 2026).
+ *
+ * Evergreen: no window, no end date, and the code never expires on the partner's
+ * side. URAL's commission (15%, 18% above a monthly sales threshold on low-margin
+ * plans excepted) is a deal term and never appears in reader copy; the 5% code
+ * does appear, because that is a benefit the reader can use.
+ *
+ * Per-surface attribution: the partner documents no sub-id, so the measurement
+ * plan is a code per surface (`INTLROAM_SURFACE_CODES`) requested on 29 Dec 2026.
+ * Until those arrive every handoff carries the one code and the partner's
+ * dashboard cannot say which page earned — the reason
+ * docs/04-monetization/ESIM-PARTNERSHIP-PLAN.md gates the Saudi wave on it.
+ */
+export const INTLROAM_OFFER = {
+  referralCode: "TBZHRJQB",
+  readerDiscount: "5%",
+  readerDiscountWording: {
+    en: "5% off any eSIM with the code",
+    bn: "কোড দিয়ে যেকোনো eSIM-এ ৫% ছাড়",
+  },
+  /** Surfaces that have their own code. Empty until the partner issues them. */
+  surfaceCodes: {} as Record<string, string>,
+} as const;
 
 const RADICAL_STORAGE_BOOST_ENDED_ON = "2026-10-31";
 
@@ -389,6 +418,16 @@ export const AFFILIATE_OFFER_REGISTRY: Record<AffiliatePartnerKey, AffiliateOffe
     activeNote: `Boosted ${GO_CITY_PROMO.allInclusiveRate}/${GO_CITY_PROMO.explorerRate} Commission on All-Inclusive & Explorer Passes through ${GO_CITY_PROMO.validUntil} · Essential & Single Sale 0% in the same window · 90-day cookie`,
     expiredFallbackBehavior: "Keeps permanent Go City All-Inclusive & Explorer Pass link live after Mar 31, 2027; falls back to Tiqets if ever paused"
   },
+  intlroam: {
+    id: "intlroam",
+    partnerName: "intlroam eSIM (direct affiliate)",
+    status: "active",
+    offerType: "evergreen",
+    url: AFFILIATE_LINKS.intlroam,
+    fallbackPartner: "airalo",
+    activeNote: `Direct eSIM affiliate with a ${INTLROAM_OFFER.readerDiscount} reader code (${INTLROAM_OFFER.referralCode}); 30-day link, code never expires, 24-month repeat earnings on the partner's side`,
+    expiredFallbackBehavior: "Falls back to Airalo eSIM if ever paused"
+  },
   evisas: {
     id: "evisas",
     partnerName: "eVisas (TravelRox, Inc.) Visa Application Service",
@@ -479,6 +518,41 @@ export function goCityPlacementUrl(surface: string): string {
 }
 
 /**
+ * An intlroam handoff, tagged with the surface that produced it.
+ *
+ * The partner documents no `sub_id`, so nothing here can force per-placement
+ * attribution: this helper exists so that (a) every surface goes through one
+ * place, and (b) the day the partner issues per-surface codes, adding them to
+ * `INTLROAM_OFFER.surfaceCodes` changes every handoff at once instead of
+ * touching nine files. Until then the tag is carried as `utm_content`, which the
+ * partner may or may not report — treat the code, not the URL, as the source of
+ * truth, exactly as docs/04-monetization/ESIM-PARTNERSHIP-PLAN.md records.
+ */
+export function intlroamPlacementUrl(surface: string): string {
+  const base = resolvePartnerUrl(AFFILIATE_LINKS.intlroam);
+  if (!base) return "";
+  const code = INTLROAM_OFFER.surfaceCodes[surface] || INTLROAM_OFFER.referralCode;
+  try {
+    const parsed = new URL(base);
+    parsed.searchParams.set("ref", code);
+    parsed.searchParams.set("utm_content", `ural_${surface}`.slice(0, 100));
+    return parsed.toString();
+  } catch {
+    return base;
+  }
+}
+
+/**
+ * The eSIM handoff disclosure. Distinct from the other partner notes because the
+ * reader here is better off than the list price: the code reduces their bill. The
+ * sentence still never states URAL's rate and still says who sells the product.
+ */
+export const ESIM_PARTNER_DISCLOSURE = {
+  en: "URAL may earn a commission if you buy through this link or use the code. The code reduces the price you pay, and the eSIM is sold and supported by the partner, not by URAL.",
+  bn: "এই লিংক দিয়ে কিনলে বা কোড ব্যবহার করলে URAL কমিশন পেতে পারে। কোড আপনার পরিশোধযোগ্য দাম কমায়, আর eSIM বিক্রি ও সাপোর্ট করে পার্টনার — URAL নয়।",
+} as const;
+
+/**
  * Automatically strips or replaces time-bound KKday campaign references
  * inside blog body paragraphs and CTA headlines once their
  * `expiresAt` date has passed in Bangladesh Standard Time (UTC+06:00).
@@ -520,6 +594,8 @@ const AFFILIATE_CTA_LABELS: Record<string, { en: string; bn: string }> = {
   kiwitaxi: { en: "Check Private Car & Pickup Rates", bn: "প্রাইভেট কার ও পিকআপ ভাড়া দেখুন" },
   welcomePickups: { en: "Check Private Car & Pickup Rates", bn: "প্রাইভেট কার ও পিকআপ ভাড়া দেখুন" },
   airalo: { en: "Check Travel eSIM Plans", bn: "Saudi / ট্রাভেল eSIM দেখুন" },
+  // Same promise, different partner: the code is the reader's reason to pick this one.
+  intlroam: { en: "Compare eSIM Plans (5% code)", bn: "eSIM প্ল্যান দেখুন (৫% কোড)" },
   airhelp: { en: "Check Flight Compensation Eligibility", bn: "ফ্লাইট ক্ষতিপূরণের যোগ্যতা দেখুন" },
   qeeq: { en: "Compare Car Rental Rates", bn: "গাড়ি ভাড়ার দাম তুলনা করুন" },
   klookHotels: { en: "Compare Hotel Rates & Availability", bn: "হোটেলের ভাড়া ও রুমের Availability দেখুন" },

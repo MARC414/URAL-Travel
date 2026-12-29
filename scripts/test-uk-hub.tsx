@@ -19,6 +19,7 @@ const { CORE_PRIORITY_SEO_COPY } = await import("../src/utils/coreSeoCopy");
 const { hasBengaliCounterpart } = await import("../src/utils/localeRoutes");
 const { UK_HUB_UPDATED, CONTENT_UPDATED } = await import("../src/data/contentMeta");
 const { BLOG_DATA } = await import("../src/constants");
+const { SCHEDULED_BLOG_BODY } = await import("../src/data/scheduledBlogBodies.generated");
 
 const built = process.argv.includes("--built");
 const distDir = "dist";
@@ -141,7 +142,132 @@ test("uk_has_no_bengali_counterpart", () => {
   );
 });
 
+test("uk_hub_carries_one_esim_entry_point_and_no_partner_url", () => {
+  // The hub is a planning page. It may point at OUR comparator; it may not sell
+  // in place. One entry point also means one decision, which is what the reader
+  // needs — two eSIM buttons would ask them to choose before they know the facts.
+  // Canonical tool path, not the legacy `?tab=` query: verify:build rejects
+  // internal query links, because they split the same page across two URLs.
+  const esimLinks = [...hubHtml.matchAll(/href="(\/tools\/[^"]*)"/g)].map((m) => m[1]);
+  assert.equal(esimLinks.length, 1, `expected one /tools/ entry point, found ${esimLinks.length}`);
+  assert.equal(esimLinks[0], "/tools/esim-comparison", "the entry point must deep-link to the eSIM tool");
+  // eSIM hosts only: the partner strip legitimately carries tracked travel links.
+  for (const host of ["airalo.com", "intlroam.com", "yesim.com", "esim.holafly.com"]) {
+    assert.equal(
+      hubHtml.includes(host),
+      false,
+      `the UK hub hands off to ${host} directly — the comparator owns that handoff`,
+    );
+  }
+  assert.ok(
+    /UK SIM|UK number/.test(hubHtml),
+    "the entry point must answer the keep-your-UK-number question, not just sell data",
+  );
+  assert.ok(
+    hubHtml.includes("roaming"),
+    "the entry point must name the alternative the reader may already own",
+  );
+});
+
+const ESIM_DECISION_SLUG = "uk-umrah-esim-keep-uk-number-saudi-data";
+
+test("the uk esim decision page cites primary sources and claims only what they support", () => {
+  const post = BLOG_DATA.find((candidate) => candidate.slug === ESIM_DECISION_SLUG);
+  assert.ok(post, "the UK eSIM decision page is not in BLOG_DATA");
+  assert.equal(post!.category, "Hajj & Umrah", "it belongs in the pilgrimage cluster");
+  assert.equal(post!.journeyStage, "travel", "connectivity is a travel-stage problem");
+  assert.equal(post!.affiliateCTA?.provider, "intlroam", "the page must hand off to the eSIM partner");
+
+  // Every cited page must be a page we actually read. A reference list is the
+  // page's evidence, so an invented or unvisited host fails here rather than
+  // reaching a reader.
+  const allowedHosts = new Set(["support.apple.com", "intlroam.com"]);
+  const references = post!.references ?? [];
+  assert.ok(references.length >= 3, `only ${references.length} references`);
+  for (const reference of references) {
+    const host = new URL(reference.url).host;
+    assert.ok(allowedHosts.has(host), `unverified citation host: ${host}`);
+    assert.ok(/checked 29 December 2026|linked from/i.test(reference.name), `${host}: reference is undated`);
+  }
+
+  const body = SCHEDULED_BLOG_BODY[ESIM_DECISION_SLUG];
+  assert.ok(body, "the article body is missing");
+  // The reader code is the one commercial fact the page may print.
+  assert.ok(body.includes("TBZHRJQB"), "the reader code is missing");
+  // URAL's economics and unverifiable superlatives stay out.
+  for (const banned of ["15%", "18%", "$1,000", "best eSIM", "cheapest", "instant 5G", "three times cheaper"]) {
+    assert.equal(
+      body.toLowerCase().includes(banned.toLowerCase()),
+      false,
+      `the decision page publishes "${banned}"`,
+    );
+  }
+  // No carrier roaming price: the page deliberately does not reprint them.
+  assert.equal(/£\s?\d/.test(body), false, "the page prints a carrier price it could not verify");
+  // One eSIM action: one comparison link in the article's own link strip.
+  const comparisonLinks = (post!.internalLinks ?? []).filter((link) => link.path === "/tools/esim-comparison");
+  assert.equal(comparisonLinks.length, 1, "the page must offer one eSIM action");
+});
+
+test("the built decision page carries the sourced facts and one tracked handoff", () => {
+  const html = readFileSync(`${distDir}/blog/${ESIM_DECISION_SLUG}.html`, "utf8");
+  assert.ok(html.includes("TBZHRJQB"), "the saved page lost the reader code");
+  assert.ok(html.includes("support.apple.com/en-gb/109317"), "the Apple Dual SIM source is not cited");
+  assert.ok(html.includes("intlroam.com/esim/saudi-arabia-internet"), "the partner plan page is not cited");
+  assert.ok(
+    html.includes(`sub_id=intlroam_blog_${ESIM_DECISION_SLUG}`),
+    "the page's eSIM handoff is untraceable",
+  );
+  // The one eSIM action per page rule, seen from the outside: the article CTA is
+  // the only place the tracked short link appears, because the Journey Help panel
+  // drops its connectivity row on this page.
+  const tracked = (html.match(/ref=TBZHRJQB&amp;sub_id=/g) ?? []).length;
+  assert.equal(tracked, 1, `expected one tracked eSIM handoff, found ${tracked}`);
+  assert.equal(html.includes("airalo.com"), false, "a second eSIM provider appears on the page");
+});
+
+test("the esim entry point highlights once, in the brand's own device", () => {
+  // DESIGN.md calls gold a highlighter: "small, warm, decisive — never a large
+  // fill". One mark, on the sentence that carries the argument. A second mark
+  // would mean the panel has two arguments, which is the failure this counts.
+  const marks = (hubHtml.match(/class="ural-highlight"/g) ?? []).length;
+  assert.equal(marks, 1, `expected exactly one highlighter mark, found ${marks}`);
+  assert.ok(
+    /<mark class="ural-highlight">[^<]*UK SIM stays in the phone/.test(hubHtml),
+    "the highlighter must land on the keep-your-number sentence, not a decoration",
+  );
+  const source = readFileSync("src/components/UkEsimEntryPoint.tsx", "utf8");
+  // "Never gray on colour": grey on navy reads as disabled.
+  assert.ok(
+    !/text-slate-[1-9]/.test(source),
+    "the navy panel uses neutral grey for secondary text; use white/75–white/80",
+  );
+  assert.ok(
+    source.includes('"text-white/75"') || source.includes("text-white/80"),
+    "the panel lost its tinted-white secondary text",
+  );
+});
+
+test("the esim entry point never becomes the affiliate surface", () => {
+  const source = readFileSync("src/components/UkEsimEntryPoint.tsx", "utf8");
+  assert.ok(!/https:\/\//.test(source.replace(/localhost/g, "")), "the entry point must not contain an external URL");
+  assert.ok(
+    !/rel="[^"]*sponsored/.test(source),
+    "a same-origin handoff must not claim a sponsored relationship",
+  );
+  assert.ok(!/15%|18%|\$1,000/i.test(source), "the entry point publishes our commission rate");
+  assert.ok(
+    source.includes('"/tools/esim-comparison"'),
+    "the entry point lost its same-origin target",
+  );
+  assert.ok(
+    !/href="[^"]*\?tab=/.test(source),
+    "the entry point links a legacy query URL",
+  );
+});
+
 if (built) {
+
   const ukPath = `${distDir}/uk.html`;
   assert.ok(existsSync(ukPath), "dist/uk.html must exist after a build");
   const ukHtml = readFileSync(ukPath, "utf8");
@@ -180,6 +306,20 @@ if (built) {
     for (const slug of ["nusuk-app-saudi-visa-bio-guide-bangladesh-rawdah-permit", "umrah-hajj-guide-bangladesh-nusuk-bdt-cost"]) {
       assert.equal(ukHtml.includes(`/blog/${slug}`), false, `the saved hub must not list ${slug}`);
     }
+  });
+
+  test("the highlighter device compiles into the shipped stylesheet", () => {
+    // A utility that never reaches dist/ is a comment, not a design system: the
+    // mark would render as browser-default black-on-yellow with no geometry.
+    const assets = readFileSync(`${distDir}/index.html`, "utf8");
+    const cssFile = assets.match(/\/assets\/[^"]+\.css/)?.[0];
+    assert.ok(cssFile, "the built page references a stylesheet");
+    const css = readFileSync(`${distDir}${cssFile}`, "utf8");
+    for (const device of [".ural-highlight{", ".ural-highlight-soft{"]) {
+      assert.ok(css.includes(device), `the shipped CSS is missing ${device}`);
+    }
+    assert.ok(css.includes("--color-brand-gold"), "the highlighter lost the gold token");
+    assert.ok(ukHtml.includes("ural-highlight"), "the saved hub lost the mark");
   });
 
   test("built_uk_metadata_matches_the_shared_table", () => {

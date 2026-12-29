@@ -1,6 +1,12 @@
 import React, { useState } from "react";
 import { Wifi, ExternalLink, Info, MapPin } from "lucide-react";
-import { AFFILIATE_LINKS, resolvePartnerUrl } from "./AffiliatePartners";
+import {
+  AFFILIATE_LINKS,
+  ESIM_PARTNER_DISCLOSURE,
+  INTLROAM_OFFER,
+  intlroamPlacementUrl,
+  resolvePartnerUrl,
+} from "./AffiliatePartners";
 import { trackToolResult } from "../utils/toolAnalytics";
 
 /**
@@ -29,10 +35,21 @@ export function UkEsimComparator() {
 
   const airaloHref = resolvePartnerUrl(AFFILIATE_LINKS.airalo);
   const yesimHref = resolvePartnerUrl(AFFILIATE_LINKS.yesim);
+  const intlroamHref = intlroamPlacementUrl("uk_comparator");
 
   const reportResult = () => {
     // Coarse only: the region band the reader is travelling to, not a city.
     trackToolResult("esim-comparator", { tier: region ? "high" : "low" });
+  };
+
+  /**
+   * The intlroam card reports the region band as well, so a later decision to
+   * make one partner primary can be taken on evidence (which band converts)
+   * rather than on opinion.
+   */
+  const reportIntlroamResult = () => {
+    reportResult();
+    trackToolResult("esim-comparator-intlroam", { tier: region ? "high" : "low" });
   };
 
   return (
@@ -74,7 +91,7 @@ export function UkEsimComparator() {
         </div>
 
         {/* Option cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
           {/* eSIM — Airalo */}
           <div className="ural-card bg-white border border-slate-200 hover:border-brand-gold transition-colors p-4 flex flex-col gap-3">
             <div>
@@ -133,6 +150,55 @@ export function UkEsimComparator() {
             <p className="text-xs text-slate-400">URAL may earn a commission. URAL doesn't sell the eSIM.</p>
           </div>
 
+          {/* eSIM — intlroam (direct affiliate, reader code) */}
+          <div className="ural-card bg-white border border-brand-gold hover:border-brand-gold transition-colors p-4 flex flex-col gap-3">
+            <div>
+              <span className="text-xs font-mono font-bold text-brand-gold-dark block">
+                Code: {INTLROAM_OFFER.readerDiscount} off
+              </span>
+              <h4 className="text-sm font-bold text-brand-navy mt-0.5">eSIM — intlroam</h4>
+            </div>
+            <p className="text-xs text-slate-600 leading-relaxed flex-1">
+              The same kind of data-only eSIM, with a code that takes {INTLROAM_OFFER.readerDiscount} off at
+              their checkout. Used on Saudi, UAE and south-east Asia trips — open the plan's country list
+              and confirm the countries you actually transit before you buy.
+            </p>
+            {/* The code is the one thing on this card the reader can act on
+                without us, so it gets the highlighter treatment and nothing
+                else does. Dashed edge, gold-light fill, gold-ink label: the
+                Gold Ink Rule forbids gold text here, so the label is gold-ink. */}
+            <div className="rounded-panel border border-dashed border-brand-gold-dark/60 bg-brand-gold-light px-3 py-2">
+              <span className="block text-xs font-semibold text-brand-gold-ink">Your code</span>
+              <code className="text-base font-mono font-bold text-brand-navy select-all">
+                {INTLROAM_OFFER.referralCode}
+              </code>
+              <span className="block text-xs text-brand-gold-ink/90 mt-0.5">
+                Apply it at their checkout — it works without the link too.
+              </span>
+            </div>
+            <ul className="space-y-1 text-xs text-slate-600">
+              <li>· {INTLROAM_OFFER.readerDiscountWording.en}</li>
+              <li>
+                · Data only, so{" "}
+                <mark className="ural-highlight-soft">your UK number stays in the phone</mark> for
+                bank codes
+              </li>
+              <li>· Buy and activate before you fly</li>
+            </ul>
+            <a
+              href={intlroamHref}
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              data-affiliate-placement="esim_comparator_intlroam"
+              onClick={reportIntlroamResult}
+              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-panel bg-brand-navy hover:bg-slate-900 text-white font-bold text-xs px-3 py-2.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
+            >
+              <span>See plans on intlroam</span>
+              <ExternalLink size={11} aria-hidden="true" />
+            </a>
+            <p className="text-xs text-slate-400">URAL may earn a commission. URAL doesn't sell the eSIM.</p>
+          </div>
+
           {/* Local SIM */}
           <div className="ural-card bg-white border border-slate-200 hover:border-slate-400 transition-colors p-4 flex flex-col gap-3">
             <div>
@@ -186,11 +252,15 @@ export function UkEsimComparator() {
 
         <div className="flex items-start gap-2 rounded-panel bg-amber-50 border border-amber-200 p-3">
           <Info size={16} className="mt-0.5 shrink-0 text-amber-600" />
-          <p className="text-xs leading-relaxed text-amber-800">
-            URAL shows the option, not a price: every fee above changes daily, so follow the links to the live
-            source. The eSIM partners are third-party services — URAL may earn a commission, and neither
-            option is sold by URAL.
-          </p>
+          <div className="space-y-1.5">
+            <p className="text-xs leading-relaxed text-amber-800">
+              {ESIM_PARTNER_DISCLOSURE.en}
+            </p>
+            <p className="text-xs leading-relaxed text-amber-800">
+              URAL shows the option, not a price: every fee above changes daily, so follow the links to the live
+              source. None of these eSIMs is sold by URAL.
+            </p>
+          </div>
         </div>
       </div>
     </section>
