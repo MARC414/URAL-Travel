@@ -11,6 +11,7 @@ This directory retains stable paths cited by source code, tests and article evid
 - **Open owner decisions:** [UI clutter inventory](UI-CLUTTER-INVENTORY-2026-11-15.md) — proposal awaiting approval, with the measured counts behind each repeated row, badge and disclaimer. Regenerate with `node scripts/ui-clutter-inventory.mjs`.
 - **Historical pointers:** `CONTENT-QUEUE.md`, `01-indexing-crawling.md`, `06-core-web-vitals.md` and `08-site-cleanup.md` preserve references from code/configuration, not active tasks.
 - **Archives:** the [former master index](../history/2026-10-strategy-baseline/growth/README.md), cluster plans, posting calendars and older audits are listed in the [archive manifest](../history/2026-10-strategy-baseline/README.md).
+- **Outside review:** [senior-mentor traffic & income audit, 29 December 2026](SENIOR-MENTOR-TRAFFIC-INCOME-AUDIT-2026-12-29.md) — advisory read on distribution, measurement and the earning wedge; approves no code, content or campaign changes.
 
 Current direction is international travel intelligence with Bangladesh as the home market and priority
 (updated 6 November 2026; see [`PRODUCT.md`](../../PRODUCT.md) and

@@ -2,7 +2,7 @@
 https://uraltravel.co.uk
 
 ## About
-URAL provides practical travel intelligence for Bangladeshi outbound travelers — visa rules, BDT-priced flight/hotel/Umrah planning, and bilingual (English/Bengali) guidance.
+URAL is an editorial travel intelligence and affiliate referral platform. It publishes source-backed planning guides — visa rules, flight and hotel comparisons, DIY Umrah and Hajj guidance, and trip budgets — for travellers flying from Bangladesh and the UK, in English and Bengali. Every published money figure carries a date and a source. URAL does not sell or issue tickets, accommodation or visas; partner providers handle booking, payment and support.
 
 ## Key Pages
 - Bangladesh travel hub: https://uraltravel.co.uk/bangladesh
@@ -14,13 +14,24 @@ URAL provides practical travel intelligence for Bangladeshi outbound travelers �
 - Hotel guides: https://uraltravel.co.uk/hotels
 - Trip costs: https://uraltravel.co.uk/costs
 - Destinations: https://uraltravel.co.uk/destinations
+- Planning tools (airport codes, packing list, currency tools): https://uraltravel.co.uk/tools
+- Travel glossary: https://uraltravel.co.uk/glossary
+- RSS feed: https://uraltravel.co.uk/rss.xml
+- Sitemap: https://uraltravel.co.uk/sitemap.xml
 
 ## Affiliate Partners (disclosed)
-- Travelpayouts white-label flights
-- Klook activities & hotels
-- Aviasales flights
-- AirHelp compensation
-- Airalo eSIM
+URAL earns commission from some partner links; see each provider's terms before paying.
+- Travelpayouts white-label flight search (flights.uraltravel.co.uk)
+- Aviasales / Kiwi.com flight booking
+- Klook activities, attractions & hotels
+- KKday tours, passes & hotels
+- Go City city passes
+- Tiqets attraction tickets
+- KiwiTaxi / Welcome Pickups / GetTransfer airport transfers
+- Airalo and Yesim travel eSIMs
+- Qeeq and Radical Storage services
+- AirHelp flight compensation claims
+- eVisas (private, paid visa-application assistance service)
 
 ## Contact
 support@uraltravel.co.uk
