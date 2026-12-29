@@ -498,6 +498,53 @@ html {
   border-radius: 12px;
 }
 
+/* ---------------------------------------------------------------------------
+   The Highlighter.
+
+   DESIGN.md: "gold used as a *highlighter* — small, warm, decisive — never as
+   a large fill". This is that device, in one place, so a highlight means the
+   same thing wherever a reader meets it: this sentence is the reason.
+
+   The swipe stops at 62% of the line box instead of filling it, so it sits
+   under the words like a marker pen rather than behind the whole line. `<mark>`
+   carries the same meaning to assistive technology, and navy-on-gold is 11.7:1,
+   which is why the device works on a light card and on the navy ground alike —
+   the gold is the fill, never the text (the Gold Ink Rule).
+
+   Restraint is enforced, not encouraged: `test:uk-hub` counts the marks per
+   block. A highlighter that marks everything marks nothing.
+--------------------------------------------------------------------------- */
+.ural-highlight {
+  background: linear-gradient(
+    to top,
+    var(--color-brand-gold) 0%,
+    var(--color-brand-gold) 62%,
+    transparent 62%
+  );
+  color: var(--color-brand-navy);
+  padding: 0 0.18em;
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Quieter twin for light cards, where a full gold wipe competes with the CTA
+   that sits beside it. Same geometry, gold-light fill, emerald hairline. */
+.ural-highlight-soft {
+  background: linear-gradient(
+    to top,
+    var(--color-brand-gold-light) 0%,
+    var(--color-brand-gold-light) 62%,
+    transparent 62%
+  );
+  color: var(--color-brand-navy);
+  padding: 0 0.18em;
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  box-shadow: inset 0 -1px 0 0 var(--color-brand-gold);
+}
+
 .eyebrow-badge {
   display: inline-block;
   padding: 4px 12px;

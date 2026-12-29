@@ -163,18 +163,26 @@ export function UkEsimComparator() {
               their checkout. Used on Saudi, UAE and south-east Asia trips — open the plan's country list
               and confirm the countries you actually transit before you buy.
             </p>
-            <div className="rounded-panel border border-dashed border-brand-gold bg-amber-50/60 px-3 py-2">
-              <span className="block text-xs font-semibold text-brand-navy">Your code</span>
-              <code className="text-sm font-mono font-bold text-brand-navy select-all">
+            {/* The code is the one thing on this card the reader can act on
+                without us, so it gets the highlighter treatment and nothing
+                else does. Dashed edge, gold-light fill, gold-ink label: the
+                Gold Ink Rule forbids gold text here, so the label is gold-ink. */}
+            <div className="rounded-panel border border-dashed border-brand-gold-dark/60 bg-brand-gold-light px-3 py-2">
+              <span className="block text-xs font-semibold text-brand-gold-ink">Your code</span>
+              <code className="text-base font-mono font-bold text-brand-navy select-all">
                 {INTLROAM_OFFER.referralCode}
               </code>
-              <span className="block text-xs text-slate-600 mt-0.5">
+              <span className="block text-xs text-brand-gold-ink/90 mt-0.5">
                 Apply it at their checkout — it works without the link too.
               </span>
             </div>
             <ul className="space-y-1 text-xs text-slate-600">
               <li>· {INTLROAM_OFFER.readerDiscountWording.en}</li>
-              <li>· Data only, so your UK number stays in the phone for bank codes</li>
+              <li>
+                · Data only, so{" "}
+                <mark className="ural-highlight-soft">your UK number stays in the phone</mark> for
+                bank codes
+              </li>
               <li>· Buy and activate before you fly</li>
             </ul>
             <a

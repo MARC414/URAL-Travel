@@ -168,6 +168,28 @@ test("uk_hub_carries_one_esim_entry_point_and_no_partner_url", () => {
   );
 });
 
+test("the esim entry point highlights once, in the brand's own device", () => {
+  // DESIGN.md calls gold a highlighter: "small, warm, decisive — never a large
+  // fill". One mark, on the sentence that carries the argument. A second mark
+  // would mean the panel has two arguments, which is the failure this counts.
+  const marks = (hubHtml.match(/class="ural-highlight"/g) ?? []).length;
+  assert.equal(marks, 1, `expected exactly one highlighter mark, found ${marks}`);
+  assert.ok(
+    /<mark class="ural-highlight">[^<]*UK SIM stays in the phone/.test(hubHtml),
+    "the highlighter must land on the keep-your-number sentence, not a decoration",
+  );
+  const source = readFileSync("src/components/UkEsimEntryPoint.tsx", "utf8");
+  // "Never gray on colour": grey on navy reads as disabled.
+  assert.ok(
+    !/text-slate-[1-9]/.test(source),
+    "the navy panel uses neutral grey for secondary text; use white/75–white/80",
+  );
+  assert.ok(
+    source.includes('"text-white/75"') || source.includes("text-white/80"),
+    "the panel lost its tinted-white secondary text",
+  );
+});
+
 test("the esim entry point never becomes the affiliate surface", () => {
   const source = readFileSync("src/components/UkEsimEntryPoint.tsx", "utf8");
   assert.ok(!/https:\/\//.test(source.replace(/localhost/g, "")), "the entry point must not contain an external URL");
@@ -226,6 +248,20 @@ if (built) {
     for (const slug of ["nusuk-app-saudi-visa-bio-guide-bangladesh-rawdah-permit", "umrah-hajj-guide-bangladesh-nusuk-bdt-cost"]) {
       assert.equal(ukHtml.includes(`/blog/${slug}`), false, `the saved hub must not list ${slug}`);
     }
+  });
+
+  test("the highlighter device compiles into the shipped stylesheet", () => {
+    // A utility that never reaches dist/ is a comment, not a design system: the
+    // mark would render as browser-default black-on-yellow with no geometry.
+    const assets = readFileSync(`${distDir}/index.html`, "utf8");
+    const cssFile = assets.match(/\/assets\/[^"]+\.css/)?.[0];
+    assert.ok(cssFile, "the built page references a stylesheet");
+    const css = readFileSync(`${distDir}${cssFile}`, "utf8");
+    for (const device of [".ural-highlight{", ".ural-highlight-soft{"]) {
+      assert.ok(css.includes(device), `the shipped CSS is missing ${device}`);
+    }
+    assert.ok(css.includes("--color-brand-gold"), "the highlighter lost the gold token");
+    assert.ok(ukHtml.includes("ural-highlight"), "the saved hub lost the mark");
   });
 
   test("built_uk_metadata_matches_the_shared_table", () => {
