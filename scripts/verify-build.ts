@@ -4927,7 +4927,13 @@ if (rss) {
   // in — the Japan guide body still ships in the lazy DestinationsRouteView
   // chunk. Follow-up: move homepage card data behind a lazy chunk to reclaim it.
   // Raised to 190 KB on 17 December 2026 for UK Umrah page entry.
-  const EAGER_JS_BUDGET_KB = 190;
+  // Raised to 191 KB on 29 December 2026 for Go City placement attribution:
+  // goCityPlacementUrl() plus its nine call sites add ~0.2 KB of eager code, and
+  // the home city-break panel lives in App.tsx, which is entry. Measured 190.1 KB.
+  // Follow-up (not a reason to grow again): move AFFILIATE_CTA_LABELS and
+  // getAffiliateCtaButtonLabel out of AffiliatePartners into a route-level module;
+  // both callers are route-level and that reclaims ~0.6 KB.
+  const EAGER_JS_BUDGET_KB = 191;
   const contentDataIsEager = [...new Set([...eagerScripts, ...eagerPreloads])].some((url) =>
     /content-data/i.test(url)
   );
@@ -9888,6 +9894,61 @@ checkBangladeshHubBuild(DIST_DIR, check);
         : `route preservation: ${current.routes.length} built routes match the baseline plus only approved additions and changes`
     );
   }
+}
+
+// --- Go City placement attribution -----------------------------------------
+// Go City pays 8.5% on All-Inclusive and Explorer passes and its review date is
+// 2027-02-15 (docs/04-monetization/PARTNER-OFFER-WINDOWS.md). That review can
+// only say which surface earned if every handoff carries a `sub_id`, so the six
+// surfaces that shipped untagged are tagged and the built output is checked,
+// not just the source: the first pass at this missed the prerendered callout
+// template, the city-landing widget, the logo marquee and the legacy offer row.
+{
+  const goCityHref = /href="(https:\/\/gocity\.tpo\.li\/[^"]*)"/g;
+  // The partner directory lists who URAL works with and is not a placement; it
+  // keeps the plain tracked link so the reader can verify the destination.
+  const directoryOnly = new Set(["partners.html", "bn/partners.html"]);
+  const untagged: string[] = [];
+  let taggedCount = 0;
+  for (const file of distHtmlFiles) {
+    const rel = path.relative(DIST_DIR, file).split(path.sep).join("/");
+    const html = read(file);
+    if (!html) continue;
+    for (const match of html.matchAll(goCityHref)) {
+      if (match[1].includes("sub_id=goCity_")) {
+        taggedCount++;
+        continue;
+      }
+      if (directoryOnly.has(rel)) continue;
+      untagged.push(`${rel}: ${match[1]}`);
+    }
+  }
+  // The two Go City products that pay 0% in this window (Essential/ESS and Single
+  // Sale/SS) must never be marketed: a placement that sells them earns nothing and
+  // still spends the reader's attention. Single-ticket intent belongs to Tiqets.
+  const zeroPayCopy = ["Essential Pass", "Single Sale", "8.5%"];
+  const zeroPayHits: string[] = [];
+  for (const file of distHtmlFiles) {
+    const html = read(file);
+    if (!html) continue;
+    for (const phrase of zeroPayCopy) {
+      if (html.includes(phrase)) {
+        zeroPayHits.push(`${path.relative(DIST_DIR, file).split(path.sep).join("/")}: "${phrase}"`);
+      }
+    }
+  }
+  check(
+    zeroPayHits.length === 0,
+    zeroPayHits.length === 0
+      ? "no built page markets Go City's 0% products (Essential Pass, Single Sale) or publishes URAL's 8.5% rate"
+      : `Go City zero-pay/rate copy reached a reader: ${zeroPayHits.slice(0, 4).join(", ")}`
+  );
+  check(
+    untagged.length === 0 && taggedCount > 0,
+    untagged.length === 0
+      ? `Go City handoffs: all ${taggedCount} built links carry a goCity_<surface> sub_id (partner directory excepted)`
+      : `Go City handoffs without a placement sub_id: ${untagged.slice(0, 6).join(", ")}${untagged.length > 6 ? ` (+${untagged.length - 6} more)` : ""}`
+  );
 }
 
 // --- Design system v2: token layer, code layer and catalogue guards ---------

@@ -157,6 +157,65 @@ export function trackAffiliateClick({
   });
 }
 
+/**
+ * Why a reader opened WhatsApp, as a stable machine value.
+ *
+ * `whatsapp_click` alone says "a WhatsApp button was clicked" — which is useless
+ * for a business that answers three different kinds of message: a visa question,
+ * a fare quote, a hotel or pass booking. The purpose answers "which of those",
+ * without recording who the reader is or what they typed.
+ *
+ * Resolution order, most explicit first:
+ *   1. `data-whatsapp-purpose` on the anchor — the author states it;
+ *   2. `data-affiliate-placement`, which some CTAs already carry;
+ *   3. the route, for entry points that are unambiguous by page;
+ *   4. `site_wide_launcher` for the floating button on any other page.
+ *
+ * A `wa.me/?text=` link with no phone number is the article share button, not an
+ * enquiry, and is reported as `share_article` so a share never inflates the
+ * enquiry signal the answer desk is judged on.
+ *
+ * This is a fixed vocabulary, not free text: GTM maps it as an event parameter
+ * and GA4 registers it as a custom dimension. Adding a value is fine; renaming
+ * one silently splits the report, so rename it here and in
+ * docs/01-technical-seo-aeo/MEASUREMENT-RUNBOOK.md §1 in the same commit.
+ */
+const WHATSAPP_PURPOSE_BY_ROUTE: Array<[RegExp, string]> = [
+  [/^\/(?:bn\/)?contact\/?$/, "contact_page"],
+  [/^\/(?:bn\/)?umrah\/?$/, "umrah_page"],
+  [/^\/(?:bn\/)?about\/?$/, "about_page"],
+  [/^\/(?:bn\/)?partners\/?$/, "partners_page"],
+  [/^\/(?:bn\/)?privacy\/?$/, "privacy_page"],
+  [/^\/(?:bn\/)?(?:experiences|attractions)/, "passes_page"],
+  [/^\/(?:bn\/)?visa/, "visa_page"],
+  [/^\/(?:bn\/)?blog\//, "blog_post"],
+  [/^\/(?:bn\/)?costs/, "costs_page"],
+  [/^\/(?:bn\/)?flights/, "flights_page"],
+];
+
+type WhatsAppAnchorLike = {
+  href?: string | null;
+  dataset?: { whatsappPurpose?: string; affiliatePlacement?: string } | null;
+  getAttribute?: (name: string) => string | null;
+};
+
+/** @see WHATSAPP_PURPOSE_BY_ROUTE for the vocabulary and the resolution order. */
+export function resolveWhatsAppPurpose(anchor: WhatsAppAnchorLike, pathname: string): string {
+  const explicit = (anchor.dataset?.whatsappPurpose || "").trim();
+  if (explicit) return explicit;
+  const placement = (anchor.dataset?.affiliatePlacement || "").trim();
+  if (placement) return placement;
+
+  const href = anchor.href ?? anchor.getAttribute?.("href") ?? "";
+  const number = /wa\.me\/(\d*)/.exec(href)?.[1] ?? "";
+  if (href.includes("wa.me/") && number === "") return "share_article";
+
+  for (const [pattern, purpose] of WHATSAPP_PURPOSE_BY_ROUTE) {
+    if (pattern.test(pathname)) return purpose;
+  }
+  return "site_wide_launcher";
+}
+
 /** Track WhatsApp inquiry */
 export function trackWhatsAppInquiry(details: {
   origin?: string;
@@ -165,9 +224,12 @@ export function trackWhatsAppInquiry(details: {
   passengers?: string;
   cabinClass?: string;
   inquiryType?: string;
+  /** Where the enquiry started. Defaults to the tool quote handoff, the only caller today. */
+  purpose?: string;
 }) {
   pushDataLayerEvent("whatsapp_inquiry", {
     inquiry_type: details.inquiryType || "flight_fare_quote",
+    whatsapp_purpose: details.purpose || "tool_quote_handoff",
     route: details.origin && details.destination ? `${details.origin}-${details.destination}` : undefined,
     origin: details.origin,
     destination: details.destination,
@@ -185,7 +247,7 @@ export function initGlobalClickTracking(): () => void {
   if (typeof window === "undefined") return () => {};
 
   const handleClick = (e: MouseEvent) => {
-    const target = (e.target as HTMLElement)?.closest("a");
+    const target = (e.target as HTMLElement)?.closest("a") as HTMLAnchorElement | null;
     if (!target) return;
 
     const href = target.getAttribute("href") || "";
@@ -201,6 +263,7 @@ export function initGlobalClickTracking(): () => void {
         link_label: text || "WhatsApp Button",
         outbound_url: href,
         page_path: window.location.pathname,
+        whatsapp_purpose: resolveWhatsAppPurpose(target, window.location.pathname),
       });
       return;
     }

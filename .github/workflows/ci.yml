@@ -69,6 +69,11 @@ jobs:
       - name: Verify tool-usage events exist and cannot carry reader data
         run: npm run test:tool-analytics
 
+      # The owner configures GTM from the runbook; this proves the code emits the
+      # same key and the same value vocabulary the runbook documents.
+      - name: Verify whatsapp_purpose vocabulary and its runbook documentation
+        run: npm run test:whatsapp-purpose
+
       - name: Verify Trip Cost Estimator quote logic and totals
         run: npm run test:trip-estimator
 
@@ -120,6 +125,12 @@ jobs:
 
       - name: Verify the expired KKday menu card cannot render
         run: npm run test:kkday-card
+
+      # Dated partner windows: note dates must match the structured expiry, and
+      # every window must own a review date. Runs before the build because it
+      # reads source and docs only.
+      - name: Verify partner offer windows and their review dates
+        run: npm run test:affiliate-offer-windows
 
       - name: Verify promotional card rules and disclosures
         run: npm run test:promo-cards

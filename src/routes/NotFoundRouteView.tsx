@@ -170,6 +170,7 @@ export default function NotFoundRouteView({ context }: RouteViewProps) {
 
             <a
 
+              data-whatsapp-purpose="not_found_page"
               href="https://wa.me/8801784385335?text=Hi%20URAL%2C%20I%20was%20looking%20for%20something%20on%20your%20site%20but%20got%20a%20404%20error"
 
               target="_blank"

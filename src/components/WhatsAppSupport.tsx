@@ -90,6 +90,7 @@ export function WhatsAppSupport({ lang, consentOpen = false }: WhatsAppSupportPr
                 {quickMessages.map((item, idx) => (
                   <a
                     key={idx}
+                    data-whatsapp-purpose="launcher_quick_question"
                     href={getWaLink(item.text)}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -105,6 +106,7 @@ export function WhatsAppSupport({ lang, consentOpen = false }: WhatsAppSupportPr
 
               {/* Main Green Action Button */}
               <a
+                data-whatsapp-purpose="floating_launcher"
                 href={getWaLink()}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -143,6 +145,7 @@ export function TopBarWhatsApp({ lang }: WhatsAppSupportProps) {
 
   return (
     <a
+      data-whatsapp-purpose="header_phone_link"
       href={waUrl}
       target="_blank"
       rel="noopener noreferrer"
