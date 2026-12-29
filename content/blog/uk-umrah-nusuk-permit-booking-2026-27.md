@@ -25,7 +25,7 @@ aeoFacts:
   - label: Entry-visa validity
     value: 30 days from issue under the 2026–27 rules — the Umrah stay must fit inside that window
   - label: "No booking, no visa"
-    value: Visa issuance requires confirmed Nusuk-approved hotel and ground-transport bookings before the application is approved
+    value: Visa issuance requires confirmed Nusuk-approved hotel and ground-transport bookings before the application is approved — reported July 2026
 references:
   - name: "Nusuk — Your visa and Umrah permit (official platform, checked 29 December 2026)"
     url: https://www.nusuk.sa/en/coming-for-umrah/visa-and-permit/
