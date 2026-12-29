@@ -51,7 +51,7 @@ number for OTP and bKash; when to install.
 | **0 — codes** | Ask for per-surface codes (`URALUK`, `URALUAE`, `URALSA`) so the partner's own dashboard becomes the attribution system | **Open — needs the partner's reply** |
 | **1 — comparator** | intlroam card in `UkEsimComparator` (code, keep-your-number, per-card tracking via `esim-comparator-intlroam`), `INTLROAM_OFFER`, `intlroamPlacementUrl`, `ESIM_PARTNER_DISCLOSURE`, registry entry with Airalo fallback, host registered as monetised | **Shipped 29 Dec 2026** |
 | **1a — UK routing** | one eSIM entry point on `/uk` (`UkEsimEntryPoint`, same-origin handoff to `/tools/esim-comparison`), and Journey Help's connectivity row follows the reader's market: UK posts get the intlroam row with the code, pages already showing the Airalo widget keep Airalo | **Shipped 29 Dec 2026** |
-| **1b — UK decision page** | "eSIM for Umrah from the UK — Saudi data without losing your UK number", English-first, six-gate standard | **Blocked: needs primary sources** (see §5) |
+| **1b — UK decision page** | `/blog/uk-umrah-esim-keep-uk-number-saudi-data` — "eSIM for Umrah from the UK: Saudi data without losing your UK number". English-only, single intent, dated to 29 December 2026, citing Apple's Dual SIM guide and the partner's own Saudi plan page; prints no carrier roaming prices | **Shipped 29 Dec 2026** |
 | **2 — UAE** | intlroam on `/visa/dubai-visa`, `abu-dhabi-vs-dubai`, Dubai destination/flights/hotels/costs; then a "Dubai stopover on the UK→Dhaka flight" page | Not started |
 | **3 — BD–Saudi** | Journey Help eSIM rows (27 pages at once) plus the Bengali eSIM guide | **Gated on the partner's BD-card answer** |
 | **4 — SEA** | Thailand → Malaysia → Singapore | Not started |
@@ -69,23 +69,35 @@ number for OTP and bKash; when to install.
 quarter on UK + UAE is 30–60 sales (roughly £50–£180). The 24-month repeat clause and code
 sharing are upside, never the plan.
 
-## 5. What Phase 1b needs before a word is written
+## 5. What the decision page rests on, and what it refuses to claim
 
-The UK decision page is an article, so it needs primary sources URAL can cite — not partner
-marketing. Collect, with dates:
+The page exists because the UK reader's real question is not "which eSIM is cheapest" but
+"does buying data cost me my number". Its evidence is deliberately narrow:
 
-1. Each major UK carrier's current inclusive-roaming position for Saudi Arabia, the UAE,
-   Thailand, Malaysia and Singapore (EE, Vodafone, Three, O2, and at least one MVNO).
-2. Ofcom guidance on unlocked handsets and SIM locking (already linked by the comparator).
-3. The partner's own terms: what the 5% code applies to, whether the plan is data-only, and
-   what happens to an unused eSIM.
-4. A bank-2FA explanation from the reader's side: whether a data-only eSIM leaves the UK number
-   reachable for SMS, and why that differs from removing the SIM.
+| Claim on the page | Source | Date |
+| --- | --- | --- |
+| Both numbers stay reachable under Dual SIM; one line at a time carries data; you choose the data line; data switching can cause roaming charges | Apple Support, *Using Dual SIM with an eSIM* (en-gb/109317) | checked 29 Dec 2026 |
+| A phone needs carrier support and (for two providers) must be unlocked | Apple Support, same page | checked 29 Dec 2026 |
+| The Saudi eSIM is data only; 90-day activation window; throttle vs terminate rules; daily reset at 00:00 UTC+8; roaming toggle required; hotspot; do not delete | the partner's own Saudi plan page | checked 29 Dec 2026 |
+| Four Saudi plan families, networks, from-prices in USD | the partner's Saudi plan listing | checked 29 Dec 2026 |
 
-Do not publish until each claim has a dated official URL. The C2 review
-([`../growth/C2-ESIM-INSURANCE-REVIEW-2026-10-16.md`](../growth/C2-ESIM-INSURANCE-REVIEW-2026-10-16.md))
-records the overclaims this topic has already produced once: "best", "instant 5G", universal
-free OTP, queue times and "three times cheaper" are banned.
+**What the page refuses to do** — and why this is the whole point of the phase:
+
+1. **It does not reprint EE, O2, Three or Vodafone's Saudi roaming prices.** On 29 December 2026
+   those numbers could not be verified from the carriers' own published price guides (their
+   roaming pages either blocked retrieval or published no destination price). The page tells the
+   reader to check their own carrier and lists the three questions to answer. That is the same
+   rule the rest of the site applies to fares, and it is what the C2 review demanded after this
+   topic produced overclaims once already.
+2. **It does not print "best", "cheapest" or "instant".** Those words are asserted absent by
+   `test:uk-hub`, as is any `£` figure.
+3. **It does not print our rate or the partner's tier.** Also asserted absent.
+4. **It states the limitations first.** A data-only eSIM cannot receive a bank OTP on its own,
+   cannot give a Saudi number, and cannot replace a Bangladeshi number for a UK→Dhaka trip.
+
+**Still open, and it is the honest gap:** what each UK carrier currently charges, and whether a
+Bangladeshi-issued card is accepted by the partner. The first is a research task with no gate
+attached (the page is written to work without it); the second is the Phase 3 gate in §4.
 
 ## 6. Operating rules
 

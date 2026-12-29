@@ -365,6 +365,10 @@ export const NON_OFFICIAL_HOSTS: readonly string[] = [
   // news and trade press (a state-owned news agency reporting a rule is still a news report)
   "bangladeshmonitor.com.bd", "bdnews24.com", "bssnews.net", "dhakatribune.com", "tbsnews.net",
   "thedailystar.net", "tob.news", "viewsbangladesh.com", "saudigazette.com.sa",
+  // eSIM retailer: a commercial partner whose plan page is cited as the
+  // primary source for its own prices, networks and conditions (checked on
+  // 29 December 2026 for the UK Umrah eSIM decision page).
+  "intlroam.com",
   // private companies, agencies, platforms and listed commercial providers
   "airalo.com", "airhelp.com", "albaik.com", "bindawood.sa", "bindawoodholding.com",
   "blog.wego.com", "booking.com", "csmadinah.com", "deltalife.org", "ebl.com.bd",

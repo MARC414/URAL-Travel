@@ -19,6 +19,7 @@ const { CORE_PRIORITY_SEO_COPY } = await import("../src/utils/coreSeoCopy");
 const { hasBengaliCounterpart } = await import("../src/utils/localeRoutes");
 const { UK_HUB_UPDATED, CONTENT_UPDATED } = await import("../src/data/contentMeta");
 const { BLOG_DATA } = await import("../src/constants");
+const { SCHEDULED_BLOG_BODY } = await import("../src/data/scheduledBlogBodies.generated");
 
 const built = process.argv.includes("--built");
 const distDir = "dist";
@@ -166,6 +167,63 @@ test("uk_hub_carries_one_esim_entry_point_and_no_partner_url", () => {
     hubHtml.includes("roaming"),
     "the entry point must name the alternative the reader may already own",
   );
+});
+
+const ESIM_DECISION_SLUG = "uk-umrah-esim-keep-uk-number-saudi-data";
+
+test("the uk esim decision page cites primary sources and claims only what they support", () => {
+  const post = BLOG_DATA.find((candidate) => candidate.slug === ESIM_DECISION_SLUG);
+  assert.ok(post, "the UK eSIM decision page is not in BLOG_DATA");
+  assert.equal(post!.category, "Hajj & Umrah", "it belongs in the pilgrimage cluster");
+  assert.equal(post!.journeyStage, "travel", "connectivity is a travel-stage problem");
+  assert.equal(post!.affiliateCTA?.provider, "intlroam", "the page must hand off to the eSIM partner");
+
+  // Every cited page must be a page we actually read. A reference list is the
+  // page's evidence, so an invented or unvisited host fails here rather than
+  // reaching a reader.
+  const allowedHosts = new Set(["support.apple.com", "intlroam.com"]);
+  const references = post!.references ?? [];
+  assert.ok(references.length >= 3, `only ${references.length} references`);
+  for (const reference of references) {
+    const host = new URL(reference.url).host;
+    assert.ok(allowedHosts.has(host), `unverified citation host: ${host}`);
+    assert.ok(/checked 29 December 2026|linked from/i.test(reference.name), `${host}: reference is undated`);
+  }
+
+  const body = SCHEDULED_BLOG_BODY[ESIM_DECISION_SLUG];
+  assert.ok(body, "the article body is missing");
+  // The reader code is the one commercial fact the page may print.
+  assert.ok(body.includes("TBZHRJQB"), "the reader code is missing");
+  // URAL's economics and unverifiable superlatives stay out.
+  for (const banned of ["15%", "18%", "$1,000", "best eSIM", "cheapest", "instant 5G", "three times cheaper"]) {
+    assert.equal(
+      body.toLowerCase().includes(banned.toLowerCase()),
+      false,
+      `the decision page publishes "${banned}"`,
+    );
+  }
+  // No carrier roaming price: the page deliberately does not reprint them.
+  assert.equal(/£\s?\d/.test(body), false, "the page prints a carrier price it could not verify");
+  // One eSIM action: one comparison link in the article's own link strip.
+  const comparisonLinks = (post!.internalLinks ?? []).filter((link) => link.path === "/tools/esim-comparison");
+  assert.equal(comparisonLinks.length, 1, "the page must offer one eSIM action");
+});
+
+test("the built decision page carries the sourced facts and one tracked handoff", () => {
+  const html = readFileSync(`${distDir}/blog/${ESIM_DECISION_SLUG}.html`, "utf8");
+  assert.ok(html.includes("TBZHRJQB"), "the saved page lost the reader code");
+  assert.ok(html.includes("support.apple.com/en-gb/109317"), "the Apple Dual SIM source is not cited");
+  assert.ok(html.includes("intlroam.com/esim/saudi-arabia-internet"), "the partner plan page is not cited");
+  assert.ok(
+    html.includes(`sub_id=intlroam_blog_${ESIM_DECISION_SLUG}`),
+    "the page's eSIM handoff is untraceable",
+  );
+  // The one eSIM action per page rule, seen from the outside: the article CTA is
+  // the only place the tracked short link appears, because the Journey Help panel
+  // drops its connectivity row on this page.
+  const tracked = (html.match(/ref=TBZHRJQB&amp;sub_id=/g) ?? []).length;
+  assert.equal(tracked, 1, `expected one tracked eSIM handoff, found ${tracked}`);
+  assert.equal(html.includes("airalo.com"), false, "a second eSIM provider appears on the page");
 });
 
 test("the esim entry point highlights once, in the brand's own device", () => {

@@ -64,7 +64,8 @@
     "/visa/kenya-visa",
     "/bn/visa/kenya-visa",
     "/visa/sri-lanka-visa",
-    "/bn/visa/sri-lanka-visa"
+    "/bn/visa/sri-lanka-visa",
+    "/blog/uk-umrah-esim-keep-uk-number-saudi-data"
   ],
   "allowedRemovedPaths": [
     "/bn/blog/umrah-hajj-guide-united-kingdom-2026",
@@ -502,7 +503,8 @@
     "/bn/blog/kathmandu-to-coxs-bazar-flights-route-status-booking": "Design system v2 Phase 1 codemod (26 December 2026): prerendered body markup classes moved to the 12px floor (text-xs), named transitions (<=200ms, no transition-all) and the semantic radius scale (6/10/12/16/24/pill); small labels sentence-cased. Visible copy content, facts, prices, canonicals, titles and H1s are unchanged.",
     "/bn/blog/turn-travel-experience-into-income-without-a-website": "Design system v2 Phase 1 codemod (26 December 2026): prerendered body markup classes moved to the 12px floor (text-xs), named transitions (<=200ms, no transition-all) and the semantic radius scale (6/10/12/16/24/pill); small labels sentence-cased. Visible copy content, facts, prices, canonicals, titles and H1s are unchanged.",
     "/experiences/europe": "Go City placement attribution (29 December 2026): the hub's pass CTA now resolves through goCityPlacementUrl() so its click carries a goCity_experiences_hub_primary sub_id, and the Bengali label was brought to parity with the English one (it said '50% off' where the English said nothing; both now say 'save up to 50%', the partner's own public claim already used in the Go City callout). No attraction, price, inclusion, rule, canonical, title or H1 changed. URAL's commission and the offer end date still appear nowhere on the page.",
-    "/bn/experiences/europe": "Go City placement attribution (29 December 2026): the Bengali hub's pass CTA now resolves through goCityPlacementUrl() so its click carries a goCity_experiences_hub_primary sub_id, and the Bengali label was brought to parity with the English one (it said '50% off' where the English said nothing; both now say 'save up to 50%', the partner's own public claim already used in the Go City callout). No attraction, price, inclusion, rule, canonical, title or H1 changed. URAL's commission and the offer end date still appear nowhere on the page."
+    "/bn/experiences/europe": "Go City placement attribution (29 December 2026): the Bengali hub's pass CTA now resolves through goCityPlacementUrl() so its click carries a goCity_experiences_hub_primary sub_id, and the Bengali label was brought to parity with the English one (it said '50% off' where the English said nothing; both now say 'save up to 50%', the partner's own public claim already used in the Go City callout). No attraction, price, inclusion, rule, canonical, title or H1 changed. URAL's commission and the offer end date still appear nowhere on the page.",
+    "/blog/uk-umrah-esim-keep-uk-number-saudi-data": "eSIM partnership Phase 1b (29 December 2026): new English-only UK decision page on Saudi data and keeping a UK number, sourced to Apple's Dual SIM guide and the partner's own Saudi plan page. Single intent, no carrier roaming prices reprinted because they could not be verified from primary sources that day. New route, not in the baseline revision."
   },
   "batches": {
     "2026-12-27-design-system-red-refinement": {
@@ -544,6 +546,14 @@
       "whatChanged": "The Go City href gains ?sub_id=goCity_experiences_hub_primary, and both language labels state 'save up to 50%' (the Bengali label previously carried the discount claim alone). No reader-facing commission rate or offer end date was added anywhere.",
       "whyOneBatch": "Every other Go City surface (home panel, experiences offers card, Travel Essentials, attraction pages, blog callouts, prerendered article paragraphs) also gained a placement tag, but those routes are not part of the preserved baseline set, so only this path needed approval.",
       "reviewNote": "The tag is a placement label, not a reader identifier, and the guard in scripts/test-affiliate-offer-windows.ts fails if a Go City link is rendered without one."
+    },
+    "2026-12-29-uk-esim-decision-page": {
+      "approvedOn": "2026-12-29",
+      "ownerApproval": "Owner directed the eSIM build to continue with the best decision; Phase 1b of docs/04-monetization/ESIM-PARTNERSHIP-PLAN.md.",
+      "scope": "One new route, /blog/uk-umrah-esim-keep-uk-number-saudi-data. No existing route's body, copy, facts, canonical, title or H1 changed by this batch.",
+      "whatChanged": "A new English-only article. It adds no Bengali twin by design (owner rule for UK-market articles), prints no carrier roaming prices, no URAL commission rate and no partner tier, and names the partner's 5% reader code with the evergreen disclosure.",
+      "whyOneBatch": "The article, its cover image and its Journey Help wiring are one publishing decision; the manifest records the single route it adds.",
+      "reviewNote": "The page's claims are dated 29 December 2026 and cite Apple Support and intlroam.com only. Carrier prices remain unverified and are therefore absent."
     }
   }
 }

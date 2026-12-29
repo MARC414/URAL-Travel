@@ -226,17 +226,44 @@ export function isUkReaderPost(slug: string | undefined): boolean {
 }
 
 /**
- * Pages that already carry the Airalo eSIM widget further down. They keep Airalo
- * in Journey Help too: a second provider on the same page splits the reader's
- * choice instead of informing it.
+ * Pages whose article-level call to action IS the eSIM. On those pages the panel
+ * drops its connectivity row entirely: two eSIM buttons on one page ask the
+ * reader to choose a partner before they have understood the choice, which is
+ * the exact failure the one-offer rule exists to prevent.
+ *
+ * This list is a prediction, not a second source of truth — a slug belongs here
+ * if and only if its `affiliateCtaProvider` is an eSIM partner.
+ * `test:journey-help` derives that set from BLOG_DATA and fails with the missing
+ * or extra slug, so publishing an eSIM-CTA article cannot quietly ship two
+ * offers on one page.
  */
-const ESIM_WIDGET_POSTS = new Set<string>([
-  "gbp-budget-templates-uk-bangladesh-trips",
+export const ESIM_OWNED_PAGES: ReadonlySet<string> = new Set<string>([
+  // Pages whose article CTA is an Airalo eSIM, derived from BLOG_DATA on
+  // 29 December 2026.
+  "singapore-visa-guide-bangladesh-agents",
+  "dhaka-airport-outbound-immigration-checklist-noc-go",
+  "hajj-registration-bangladesh-government-vs-private-package-cost",
+  "saudi-stopover-visa-96-hours-bangladesh-saudia-flynas-umrah",
+  "nusuk-app-saudi-visa-bio-guide-bangladesh-rawdah-permit",
+  "ramadan-umrah-itikaf-guide-bangladesh-booking-budget",
+  "bangladeshi-halal-food-guide-makkah-madinah-budget-meals",
+  "cash-sar-usd-vs-dual-currency-card-dcc-fee-money-exchange-guide",
+  "best-travel-esim-and-schengen-travel-insurance-bangladesh-guide",
   "hajj-2027-uk-dates-nusuk-registration-cost",
+  "gbp-budget-templates-uk-bangladesh-trips",
+  // The UK connectivity decision page: its own CTA is the comparison.
+  "uk-umrah-esim-keep-uk-number-saudi-data",
 ]);
 
-export function esimRowPartnerForSlug(slug: string | undefined): "airalo" | "intlroam" {
-  if (!slug || ESIM_WIDGET_POSTS.has(slug)) return "airalo";
+export type EsimRowDecision = "airalo" | "intlroam" | null;
+
+/**
+ * Which eSIM partner owns the connectivity row — or `null` when the page already
+ * has an eSIM offer of its own and the row must not exist.
+ */
+export function esimRowPartnerForSlug(slug: string | undefined): EsimRowDecision {
+  if (slug && ESIM_OWNED_PAGES.has(slug)) return null;
+  if (!slug) return "airalo";
   return isUkReaderPost(slug) ? "intlroam" : "airalo";
 }
 
@@ -254,14 +281,24 @@ const UK_ESIM_ROW = {
   reasonBn: `UK সিম ফোনেই রাখুন — ব্যাংকের কোড আর নুসুক লগইনের জন্য নম্বরটি চালু থাকে, ডেটা আসে সৌদি প্ল্যান থেকে। ${INTLROAM_OFFER.referralCode} কোডে ${INTLROAM_OFFER.readerDiscountWording.bn}।`,
 } as const satisfies JourneyHelpLink;
 
-/** Swap the connectivity row for the market's provider, in place. */
+/**
+ * Retarget or remove the connectivity row for this page.
+ *
+ * Removing it can leave a single link (`perform` has only the transfer row left),
+ * which is deliberate: the contract is a maximum of three, never a quota that
+ * must be filled with a partner the page already offers.
+ */
 function retargetEsimRow(
   config: JourneyStageConfig,
   slug: string | undefined,
 ): JourneyStageConfig {
-  if (esimRowPartnerForSlug(slug) !== "intlroam") return config;
+  const owner = esimRowPartnerForSlug(slug);
   const index = config.links.findIndex((link) => link.partner === "airalo");
   if (index === -1) return config;
+  if (owner === null) {
+    return { ...config, links: config.links.filter((link) => link.partner !== "airalo") };
+  }
+  if (owner === "airalo") return config;
   const links = config.links.slice();
   links[index] = UK_ESIM_ROW;
   return { ...config, links };
