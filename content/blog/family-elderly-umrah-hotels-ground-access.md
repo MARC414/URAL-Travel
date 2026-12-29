@@ -67,6 +67,8 @@ internalLinksEn:
     path: /hotels
   - text: "The DIY Umrah planning hub and budget calculator"
     path: /umrah
+  - text: "Umrah with young children: food, strollers, eSIMs and scams from one family's trip"
+    path: /blog/umrah-with-young-children-family-trip-notes
 internalLinksBn:
   - text: "বয়স্ক বাবা-মাকে নিয়ে বাংলাদেশ থেকে ওমরাহ: সহায়তা, চলাচল ও চিকিৎসার প্রস্তুতি"
     path: /blog/umrah-with-elderly-parents-bangladesh-wheelchair-medical-guide
@@ -80,6 +82,8 @@ internalLinksBn:
     path: /hotels
   - text: "DIY ওমরাহ প্ল্যানিং হাব ও বাজেট ক্যালকুলেটর"
     path: /umrah
+  - text: "ছোট শিশুদের নিয়ে ওমরাহ: খাবার, স্ট্রলার, ই-সিম ও প্রতারণা নিয়ে এক পরিবারের অভিজ্ঞতা"
+    path: /blog/umrah-with-young-children-family-trip-notes
 affiliateCtaProvider: klookHotels
 affiliateCtaHeadline: "Compare the ground floor of each hotel, not the photos"
 affiliateCtaBody: "Ask every shortlisted property the same three questions about step-free access, room-side lifts and bed count. The answers, not the star ratings, decide whether your parents enjoy this trip."

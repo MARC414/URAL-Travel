@@ -253,6 +253,8 @@ export const ESIM_OWNED_PAGES: ReadonlySet<string> = new Set<string>([
   "gbp-budget-templates-uk-bangladesh-trips",
   // The UK connectivity decision page: its own CTA is the comparison.
   "uk-umrah-esim-keep-uk-number-saudi-data",
+  // UK family experience guide: its own CTA is the eSIM comparison.
+  "umrah-with-young-children-family-trip-notes",
 ]);
 
 export type EsimRowDecision = "airalo" | "intlroam" | null;

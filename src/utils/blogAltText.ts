@@ -30,6 +30,10 @@ export const CURATED_BLOG_SCENES: Readonly<
     en: "A hand holds a phone showing a QR code beside a passport, with the Makkah skyline blurred in dawn light.",
     bn: "ভোরের আলোয় ঝাপসা মক্কার স্কাইলাইনের সামনে পাসপোর্টের পাশে হাতে ধরা ফোনের স্ক্রিনে QR কোড।",
   },
+  "umrah-with-young-children-family-trip-notes": {
+    en: "A hand holds a phone showing a QR code beside a passport, with the Makkah skyline blurred in dawn light.",
+    bn: "ভোরের আলোয় ঝাপসা মক্কার স্কাইলাইনের সামনে পাসপোর্টের পাশে হাতে ধরা ফোনের স্ক্রিনে QR কোড।",
+  },
   "uk-muslim-travellers-halal-china-japan-guide": {
     en: "Beijing's Niujie Mosque and old hutong lanes at golden hour.",
     bn: "সূর্যাস্তে বেইজিংয়ের নিয়ুজি মসজিদ ও পুরনো হুতং গলি।",
