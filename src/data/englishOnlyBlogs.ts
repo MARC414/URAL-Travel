@@ -34,6 +34,9 @@ export const ENGLISH_ONLY_BLOG_SLUGS: readonly string[] = [
   // 30-day entry window for UK travellers. Written for UK passport holders;
   // the Bengali cluster keeps its own Hajj/Umrah guidance.
   "uk-umrah-nusuk-permit-booking-2026-27",
+  // UK-market family experience guide: based on one family's recent trip with a
+  // five-year-old; English-only for the UK Umrah cluster (owner request, 29 December 2026).
+  "umrah-with-young-children-family-trip-notes",
   "mount-fuji-lake-kawaguchiko-day-tour-from-tokyo",
   "uk-muslim-travellers-halal-china-japan-guide",
   // UK-market visa walkthrough: written for UK passport holders, not Bengali

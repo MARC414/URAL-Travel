@@ -70,6 +70,8 @@ internalLinksEn:
     path: /hotels
   - text: "The DIY Umrah planning hub and budget calculator"
     path: /umrah
+  - text: "Umrah with young children: food, strollers, eSIMs and scams from one family's trip"
+    path: /blog/umrah-with-young-children-family-trip-notes
 internalLinksBn:
   - text: "মক্কার হোটেল সেক্টর: টাওয়ার, পোডিয়াম ব্লক ও শাটল জোন"
     path: /blog/makkah-hotel-sectors-abraj-al-bait-jabal-omar
@@ -83,6 +85,8 @@ internalLinksBn:
     path: /hotels
   - text: "DIY ওমরাহ প্ল্যানিং হাব ও বাজেট ক্যালকুলেটর"
     path: /umrah
+  - text: "ছোট শিশুদের নিয়ে ওমরাহ: খাবার, স্ট্রলার, ই-সিম ও প্রতারণা নিয়ে এক পরিবারের অভিজ্ঞতা"
+    path: /blog/umrah-with-young-children-family-trip-notes
 affiliateCtaProvider: klookHotels
 affiliateCtaHeadline: "Compare the four stages, then the price"
 affiliateCtaBody: "Two hotels at the same distance can differ by fifteen minutes at Fajr. Shortlist by lift arrangement and gate alignment first, then look at what each one costs for your dates."

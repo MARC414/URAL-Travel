@@ -50,6 +50,8 @@ internalLinksEn:
     path: /blog/uk-umrah-esim-keep-uk-number-saudi-data
   - text: "Saudi Arabia visa routes and the official portal"
     path: /visa/saudi-arabia-visa
+  - text: "Umrah with young children: food, strollers, eSIMs and scams from one family's trip"
+    path: /blog/umrah-with-young-children-family-trip-notes
 affiliateCtaProvider: evisas
 affiliateCtaHeadline: "Want a human to check the paperwork before you book?"
 affiliateCtaBody: "eVisas is a private, paid visa-assistance service — optional, and its fee is separate from any government fee. Use its checker to see which documents and routes apply to your passport before you commit to Masar bookings."
