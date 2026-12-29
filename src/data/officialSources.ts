@@ -365,6 +365,9 @@ export const NON_OFFICIAL_HOSTS: readonly string[] = [
   // news and trade press (a state-owned news agency reporting a rule is still a news report)
   "bangladeshmonitor.com.bd", "bdnews24.com", "bssnews.net", "dhakatribune.com", "tbsnews.net",
   "thedailystar.net", "tob.news", "viewsbangladesh.com", "saudigazette.com.sa",
+  // UK Umrah trade press: reporting the 2026–27 Nusuk and Masar changes, not an
+  // issuing authority or government portal.
+  "thehajj.guide", "wadanago.com",
   // eSIM retailer: a commercial partner whose plan page is cited as the
   // primary source for its own prices, networks and conditions (checked on
   // 29 December 2026 for the UK Umrah eSIM decision page).
