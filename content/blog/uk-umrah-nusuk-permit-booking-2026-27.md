@@ -55,6 +55,7 @@ affiliateCtaHeadline: "Want a human to check the paperwork before you book?"
 affiliateCtaBody: "eVisas is a private, paid visa-assistance service — optional, and its fee is separate from any government fee. Use its checker to see which documents and routes apply to your passport before you commit to Masar bookings."
 ---
 
+> **Affiliate disclosure:** URAL may earn a commission if you use the eVisas link on this page. eVisas is a private, paid service; its fee is separate from any government fee, and URAL does not sell or issue visas.
 > **Checked on:** 29 December 2026. Permit rules, platform channels and booking requirements change between seasons; re-verify every official link in this guide before you book or apply.
 
 ## The short answer: two documents, one pipeline
