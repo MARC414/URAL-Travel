@@ -159,7 +159,7 @@ Compare the options on one page rather than three tabs: carrier passes, two trav
 
 Check two things before paying: that the countries you actually transit are on the plan's own list, and what the total becomes in pounds once your bank's FX fee is applied.
 
-## Frequently Asked Questions
+Frequently Asked Questions
 
 **Will I lose my UK number if I install a Saudi eSIM?**
 No. You are adding a second line, not porting a number. Your UK SIM stays in the phone and your UK number keeps receiving calls and texts through your carrier, as long as that line is active and has coverage in Saudi Arabia.
