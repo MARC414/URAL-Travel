@@ -7,7 +7,15 @@ import { AFFILIATE_LINKS, resolvePartnerUrl } from "../src/components/AffiliateP
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { JOURNEY_HELP, getJourneyHelp, type JourneyStage } from "../src/utils/journeyHelp";
+import {
+  JOURNEY_HELP,
+  esimRowPartnerForSlug,
+  getJourneyHelp,
+  isUkReaderPost,
+  type JourneyStage,
+} from "../src/utils/journeyHelp";
+import { isUkHubPost } from "../src/components/UkHubView";
+import { INTLROAM_OFFER } from "../src/components/AffiliatePartners";
 
 /**
  * Journey Help acceptance test — docs/growth/10-CONTENT-UPGRADE-STANDARD.md §4.4.
@@ -264,6 +272,91 @@ test("every assigned stage is one the panel knows", () => {
     if (!post.journeyStage) continue;
     assert.ok(known.includes(post.journeyStage), `${post.slug}: unknown stage ${post.journeyStage}`);
   }
+});
+
+test("the eSIM row follows the reader's market, and never doubles up", () => {
+  // Which provider owns the connectivity row is a market question, not a stage
+  // question. Two things must hold for EVERY post, now and after the next one is
+  // written: a UK reader is handed the UK row, and no page that already shows the
+  // Airalo widget further down gets a second eSIM provider in this panel.
+  let ukPosts = 0;
+  for (const post of BLOG_DATA) {
+    // The row owner is a property of the PAGE, not the stage: the panel only
+    // renders on staged posts, but a slug-shaped decision keeps one rule.
+    const expected =
+      isUkHubPost(post.slug) && post.affiliateCTA?.provider !== "airalo" ? "intlroam" : "airalo";
+    assert.equal(
+      esimRowPartnerForSlug(post.slug),
+      expected,
+      `${post.slug}: eSIM row is ${esimRowPartnerForSlug(post.slug)}, expected ${expected}`,
+    );
+    // The market rule here and the hub's rule must agree, or a page can be UK for
+    // this panel and not-UK in the hub — the reader sees two different answers.
+    assert.equal(
+      isUkReaderPost(post.slug),
+      isUkHubPost(post.slug),
+      `${post.slug}: isUkReaderPost and isUkHubPost disagree`,
+    );
+    if (expected === "intlroam" && post.journeyStage) ukPosts += 1;
+  }
+  assert.ok(ukPosts >= 8, `only ${ukPosts} UK posts route to the UK eSIM row`);
+});
+
+test("the UK eSIM row keeps the panel's contract", () => {
+  for (const stage of STAGES) {
+    const uk = getJourneyHelp(stage, "uk-to-saudi-flights-umrah-direct-or-connecting")!;
+    const bd = getJourneyHelp(stage, "tawaf-sai-seven-circuits-step-by-step-guide")!;
+    assert.ok(uk.links.length >= 2 && uk.links.length <= 3, `${stage}: UK panel link count`);
+    assert.equal(uk.links.length, bd.links.length, `${stage}: the swap changed the link count`);
+    const keys = uk.links.map((l) => l.partner);
+    assert.equal(new Set(keys).size, keys.length, `${stage}: UK panel repeats a partner`);
+    // The return leg has no connectivity row at all — coming home is not when a
+    // reader buys Saudi data — so there is nothing to retarget there.
+    const baseHasEsim = JOURNEY_HELP[stage].links.some((l) => l.partner === "airalo");
+    if (!baseHasEsim) {
+      assert.ok(!keys.includes("intlroam" as never), `${stage}: UK panel invented an eSIM row`);
+      continue;
+    }
+    assert.ok(!keys.includes("airalo" as never), `${stage}: UK panel still offers Airalo`);
+    const row = uk.links.find((l) => l.partner === "intlroam");
+    assert.ok(row, `${stage}: UK panel lost the intlroam row`);
+    // A discount the reader cannot read is not an offer: the code travels with it.
+    assert.ok(row!.reasonEn.includes(INTLROAM_OFFER.referralCode), `${stage}: UK row hides the code`);
+    assert.ok(
+      row!.reasonEn.includes("UK SIM"),
+      `${stage}: UK row does not answer the keep-your-number fear`,
+    );
+    assert.ok(/[\u0980-\u09FF]/.test(row!.reasonBn), `${stage}: UK row has no Bengali`);
+    assert.ok(row!.reasonBn.length > 40, `${stage}: UK Bengali row is a stub`);
+  }
+});
+
+test("a UK post renders the intlroam handoff, a widget post keeps Airalo", () => {
+  const ukHtml = renderToStaticMarkup(
+    React.createElement(JourneyHelpPanel, {
+      stage: "prepare" as JourneyStage,
+      isBn: false,
+      slug: "uk-umrah-packages-atol-operator-checks",
+    }),
+  );
+  assert.ok(ukHtml.includes("intlroam.com"), "the UK panel does not hand off to intlroam");
+  assert.ok(ukHtml.includes(`ref=${INTLROAM_OFFER.referralCode}`), "the UK handoff lost the code");
+  assert.ok(!ukHtml.includes("airalo.com"), "the UK panel still carries an Airalo handoff");
+  assert.ok(
+    (ukHtml.match(/data-affiliate-placement="journey_help"/g) ?? []).length >= 1,
+    "the UK handoff is unattributable",
+  );
+
+  // The page already shows the Airalo widget; a second eSIM provider here would
+  // split the choice instead of informing it.
+  const widgetHtml = renderToStaticMarkup(
+    React.createElement(JourneyHelpPanel, {
+      stage: "prepare" as JourneyStage,
+      isBn: false,
+      slug: "hajj-2027-uk-dates-nusuk-registration-cost",
+    }),
+  );
+  assert.ok(!widgetHtml.includes("intlroam.com"), "a widget page got a second eSIM provider");
 });
 
 console.log(`\n${count} checks passed for Journey Help`);

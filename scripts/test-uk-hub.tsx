@@ -141,7 +141,53 @@ test("uk_has_no_bengali_counterpart", () => {
   );
 });
 
+test("uk_hub_carries_one_esim_entry_point_and_no_partner_url", () => {
+  // The hub is a planning page. It may point at OUR comparator; it may not sell
+  // in place. One entry point also means one decision, which is what the reader
+  // needs — two eSIM buttons would ask them to choose before they know the facts.
+  // Canonical tool path, not the legacy `?tab=` query: verify:build rejects
+  // internal query links, because they split the same page across two URLs.
+  const esimLinks = [...hubHtml.matchAll(/href="(\/tools\/[^"]*)"/g)].map((m) => m[1]);
+  assert.equal(esimLinks.length, 1, `expected one /tools/ entry point, found ${esimLinks.length}`);
+  assert.equal(esimLinks[0], "/tools/esim-comparison", "the entry point must deep-link to the eSIM tool");
+  // eSIM hosts only: the partner strip legitimately carries tracked travel links.
+  for (const host of ["airalo.com", "intlroam.com", "yesim.com", "esim.holafly.com"]) {
+    assert.equal(
+      hubHtml.includes(host),
+      false,
+      `the UK hub hands off to ${host} directly — the comparator owns that handoff`,
+    );
+  }
+  assert.ok(
+    /UK SIM|UK number/.test(hubHtml),
+    "the entry point must answer the keep-your-UK-number question, not just sell data",
+  );
+  assert.ok(
+    hubHtml.includes("roaming"),
+    "the entry point must name the alternative the reader may already own",
+  );
+});
+
+test("the esim entry point never becomes the affiliate surface", () => {
+  const source = readFileSync("src/components/UkEsimEntryPoint.tsx", "utf8");
+  assert.ok(!/https:\/\//.test(source.replace(/localhost/g, "")), "the entry point must not contain an external URL");
+  assert.ok(
+    !/rel="[^"]*sponsored/.test(source),
+    "a same-origin handoff must not claim a sponsored relationship",
+  );
+  assert.ok(!/15%|18%|\$1,000/i.test(source), "the entry point publishes our commission rate");
+  assert.ok(
+    source.includes('"/tools/esim-comparison"'),
+    "the entry point lost its same-origin target",
+  );
+  assert.ok(
+    !/href="[^"]*\?tab=/.test(source),
+    "the entry point links a legacy query URL",
+  );
+});
+
 if (built) {
+
   const ukPath = `${distDir}/uk.html`;
   assert.ok(existsSync(ukPath), "dist/uk.html must exist after a build");
   const ukHtml = readFileSync(ukPath, "utf8");

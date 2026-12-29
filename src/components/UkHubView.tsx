@@ -10,6 +10,7 @@ import UkHubHero from "./UkHubHero";
 import UkEvisaBanner from "./UkEvisaBanner";
 import UkEvisaPanel from "./UkEvisaPanel";
 import UkPartnerStrip from "./UkPartnerStrip";
+import UkEsimEntryPoint from "./UkEsimEntryPoint";
 
 /**
  * True for a UK-reader guide. Matching on whole slug tokens is what keeps
@@ -188,6 +189,9 @@ export default function UkHubView() {
             ))}
           </div>
         </section>
+
+        {/* eSIM ENTRY POINT — one decision, one handoff (see the component header) */}
+        <UkEsimEntryPoint />
 
         {/* TRAVELPAYOUTS PARTNERS STRIP — visual handoff cards */}
         <UkPartnerStrip />

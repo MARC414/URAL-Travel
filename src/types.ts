@@ -161,7 +161,7 @@ export interface BlogPost {
   journeyStage?: "prepare" | "travel" | "perform" | "return";
   internalLinks: { text: string; path: string }[];
   affiliateCTA?: {
-    provider: "aviasales" | "klook" | "klookHotels" | "kkday" | "kkdayHotels" | "kiwitaxi" | "welcomePickups" | "airalo" | "qeeq" | "tiqets" | "airhelp" | "radicalStorage" | "yesim" | "kiwi" | "getTransfer" | "goCity" | "evisas";
+    provider: "aviasales" | "klook" | "klookHotels" | "kkday" | "kkdayHotels" | "kiwitaxi" | "welcomePickups" | "airalo" | "qeeq" | "tiqets" | "airhelp" | "radicalStorage" | "yesim" | "kiwi" | "getTransfer" | "goCity" | "intlroam" | "evisas";
     headline: string;
     body: string;
     /** Optional eVisas destination campaign, copied from the partner dashboard. */

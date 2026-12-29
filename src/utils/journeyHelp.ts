@@ -1,4 +1,4 @@
-import type { AffiliatePartnerKey } from "../components/AffiliatePartners";
+import { INTLROAM_OFFER, type AffiliatePartnerKey } from "../components/AffiliatePartners";
 
 /**
  * Journey Help — stage-gated partner guidance.
@@ -195,7 +195,87 @@ export const JOURNEY_HELP: Readonly<Record<JourneyStage, JourneyStageConfig>> = 
   },
 };
 
-export function getJourneyHelp(stage: JourneyStage | undefined): JourneyStageConfig | null {
+/**
+ * Which eSIM partner owns the connectivity row.
+ *
+ * The row is chosen by stage, but WHICH provider suits the reader depends on the
+ * market they start from, because the problem is different. A reader leaving
+ * Dhaka needs a Saudi data plan that accepts a Bangladeshi card. A reader leaving
+ * the UK already owns a UK number their bank texts and their Nusuk login run on,
+ * so the real question is whether adding a data eSIM keeps that number alive —
+ * and the answer is the reason the UK row exists at all.
+ *
+ * ONE OFFER PER PAGE
+ * ------------------
+ * A page that already renders the Airalo eSIM widget must not also hand off to a
+ * second eSIM provider in this panel. Those pages are excluded here by construction
+ * (`pageAlreadyOffersEsimBelow`), and `scripts/test-journey-help.ts` proves the
+ * exclusion list is complete against BLOG_DATA — a new Airalo-widget page fails the
+ * suite instead of quietly shipping two eSIM offers.
+ *
+ * `isUkReaderPost` deliberately mirrors `isUkHubPost` in UkHubView (same token
+ * rule, same exclusions). The test asserts the two agree for every post, so the
+ * copy cannot drift into a page that the UK hub does not claim.
+ */
+const UK_HUB_ALLOWLIST = new Set(["halal-london-city-guide"]);
+
+export function isUkReaderPost(slug: string | undefined): boolean {
+  if (!slug || slug.includes("bangladesh-guide") || slug.includes("uk-muslim-travellers")) return false;
+  if (UK_HUB_ALLOWLIST.has(slug)) return true;
+  return slug.split("-").includes("uk") || slug.includes("united-kingdom");
+}
+
+/**
+ * Pages that already carry the Airalo eSIM widget further down. They keep Airalo
+ * in Journey Help too: a second provider on the same page splits the reader's
+ * choice instead of informing it.
+ */
+const ESIM_WIDGET_POSTS = new Set<string>([
+  "gbp-budget-templates-uk-bangladesh-trips",
+  "hajj-2027-uk-dates-nusuk-registration-cost",
+]);
+
+export function esimRowPartnerForSlug(slug: string | undefined): "airalo" | "intlroam" {
+  if (!slug || ESIM_WIDGET_POSTS.has(slug)) return "airalo";
+  return isUkReaderPost(slug) ? "intlroam" : "airalo";
+}
+
+/**
+ * The UK connectivity row. Written for the four fears a UK reader actually has:
+ * losing the UK number their bank uses, paying for roaming they already own,
+ * installing at the wrong moment on a package trip, and the reverse Dhaka leg.
+ * The code is named because a discount the reader cannot read is not an offer.
+ */
+const UK_ESIM_ROW = {
+  partner: "intlroam",
+  labelEn: "Get the Saudi eSIM on your UK phone",
+  labelBn: "আপনার UK ফোনে সৌদি eSIM নিন",
+  reasonEn: `Keep your UK SIM in the phone: the number stays reachable for bank codes and Nusuk logins while data comes from a Saudi plan. Code ${INTLROAM_OFFER.referralCode} takes ${INTLROAM_OFFER.readerDiscount} off.`,
+  reasonBn: `UK সিম ফোনেই রাখুন — ব্যাংকের কোড আর নুসুক লগইনের জন্য নম্বরটি চালু থাকে, ডেটা আসে সৌদি প্ল্যান থেকে। ${INTLROAM_OFFER.referralCode} কোডে ${INTLROAM_OFFER.readerDiscountWording.bn}।`,
+} as const satisfies JourneyHelpLink;
+
+/** Swap the connectivity row for the market's provider, in place. */
+function retargetEsimRow(
+  config: JourneyStageConfig,
+  slug: string | undefined,
+): JourneyStageConfig {
+  if (esimRowPartnerForSlug(slug) !== "intlroam") return config;
+  const index = config.links.findIndex((link) => link.partner === "airalo");
+  if (index === -1) return config;
+  const links = config.links.slice();
+  links[index] = UK_ESIM_ROW;
+  return { ...config, links };
+}
+
+/**
+ * @param slug Article slug. It never changes whether the panel appears — only
+ * which eSIM provider the connectivity row points at.
+ */
+export function getJourneyHelp(
+  stage: JourneyStage | undefined,
+  slug?: string,
+): JourneyStageConfig | null {
   if (!stage) return null;
-  return JOURNEY_HELP[stage] ?? null;
+  const config = JOURNEY_HELP[stage] ?? null;
+  return config ? retargetEsimRow(config, slug) : null;
 }

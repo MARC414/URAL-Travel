@@ -61,6 +61,21 @@ Dates are ISO (`YYYY-MM-DD`), evaluated in Bangladesh Standard Time (`UTC+06:00`
 | kkday | KKday tours, transport, attractions | customer-promo | 2026-10-31 | 2026-10-31 | **Closed.** Expired; menu card retired 6 Nov 2026, partner link retained |
 | radicalStorage | Radical Storage luggage storage | commission-boost | 2026-10-31 | 2026-10-31 | **Closed.** Boost ended; permanent link stays live at the base rate |
 
+### Evergreen partners with a reader code
+
+Not every partner needs a window. intlroam
+([plan](ESIM-PARTNERSHIP-PLAN.md)) has no end date and its code never expires, so it is
+recorded here rather than in the table above — but it still carries a review date, because a
+partner with no expiry is the one most likely to be forgotten.
+
+| Partner | Reader benefit | Review by | Why that date |
+|---|---|---|---|
+| intlroam (`intlroam.com/?ref=TBZHRJQB`) | 5% off any eSIM with code `TBZHRJQB` | 2027-01-31 | One month of UK comparator data: is the code being redeemed, and does the partner report per-surface codes? Gates the UAE wave |
+
+The moment intlroam offers a dated promotion or a rate deadline, it gains a row in the table
+above with a review date on or before that window's end — `npm run test:affiliate-offer-windows`
+enforces exactly that for any entry that acquires an `expiresAt`.
+
 ## 2. Go City — decision recorded 28 December 2026
 
 **Evidence:** Travelpayouts partner email, 28 December 2026, "Go City extends increased
