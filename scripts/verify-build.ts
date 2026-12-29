@@ -9923,6 +9923,26 @@ checkBangladeshHubBuild(DIST_DIR, check);
       untagged.push(`${rel}: ${match[1]}`);
     }
   }
+  // The two Go City products that pay 0% in this window (Essential/ESS and Single
+  // Sale/SS) must never be marketed: a placement that sells them earns nothing and
+  // still spends the reader's attention. Single-ticket intent belongs to Tiqets.
+  const zeroPayCopy = ["Essential Pass", "Single Sale", "8.5%"];
+  const zeroPayHits: string[] = [];
+  for (const file of distHtmlFiles) {
+    const html = read(file);
+    if (!html) continue;
+    for (const phrase of zeroPayCopy) {
+      if (html.includes(phrase)) {
+        zeroPayHits.push(`${path.relative(DIST_DIR, file).split(path.sep).join("/")}: "${phrase}"`);
+      }
+    }
+  }
+  check(
+    zeroPayHits.length === 0,
+    zeroPayHits.length === 0
+      ? "no built page markets Go City's 0% products (Essential Pass, Single Sale) or publishes URAL's 8.5% rate"
+      : `Go City zero-pay/rate copy reached a reader: ${zeroPayHits.slice(0, 4).join(", ")}`
+  );
   check(
     untagged.length === 0 && taggedCount > 0,
     untagged.length === 0

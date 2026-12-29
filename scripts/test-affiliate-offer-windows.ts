@@ -237,6 +237,8 @@ test("the review doc carries the decision rules it claims to enforce", () => {
     "resolvePartnerUrl",
     "formatOfferDate",
     "test:affiliate-offer-windows",
+    "Essential (ESS) | 0%",
+    "goCityPlacementUrl('attraction_<cityId>')",
   ]) {
     assert.ok(WINDOWS_DOC.includes(phrase), `PARTNER-OFFER-WINDOWS.md lost: ${phrase}`);
   }

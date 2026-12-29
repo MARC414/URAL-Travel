@@ -81,6 +81,13 @@ the registry's boost note and its "live after …" sentence follow the same cons
 **What deliberately did not change:** every reader-facing Go City surface. There is no
 reader countdown to update, and no rate to publish.
 
+**Task state:** complete and shipped in one change set — registry re-dated, labels derived,
+schedule and review date recorded, every handoff attributed, and `verify:build` now fails if
+a built page ever markets the two 0% products or prints the rate. The only open items are
+calendar ones: the GTM/GA4 dashboard work is unrelated to this task (see
+[the measurement runbook](../01-technical-seo-aeo/MEASUREMENT-RUNBOOK.md)), and the Go City
+review is due **2027-02-15**.
+
 **Placement rule that follows from the 0% pair:** Go City stays positioned on
 multi-attraction AI/EXP intent ("3+ landmarks in London, Paris, Rome, New York", the Dubai
 pass, the city-pass article). Single-attraction or single-museum intent belongs to Tiqets,
