@@ -843,6 +843,26 @@ const STANDALONE_PAGE_LINKS: Record<string, InternalLinkItem[]> = {
       text: "Makkah Hotel Sectors: Abraj Al-Bait, Jabal Omar or a Shuttle Zone",
     },
     {
+      href: "/blog/where-to-stay-madinah-markazia-gate-guide",
+      text: "Where to Stay in Madinah: Markazia Sides and the Gate You Will Use",
+    },
+    {
+      href: "/blog/makkah-budget-shuttle-hotels-prayer-timing",
+      text: "Budget Hotels in Makkah: Making a Shuttle Work at Prayer Time",
+    },
+    {
+      href: "/blog/makkah-to-madinah-haramain-train-vs-bus-taxi",
+      text: "Makkah to Madinah: Haramain Train, VIP Bus or Private Van",
+    },
+    {
+      href: "/blog/family-elderly-umrah-hotels-ground-access",
+      text: "Family and Elderly Umrah Hotels: Ground Access and Real Quad Rooms",
+    },
+    {
+      href: "/blog/makkah-hotel-walking-time-vs-map-distance",
+      text: "Makkah Walking Times: What Map Distance Does Not Tell You",
+    },
+    {
       href: "/blog/umrah-hajj-guide-united-kingdom-2026",
       text: "UK passport visa routes, Nusuk permits and ATOL checks",
     },
@@ -4272,6 +4292,11 @@ function buildBengaliBody(
         { label: "ঢাকা বিমানবন্দরে না মিকাতে ইহরাম", path: "/blog/wearing-ihram-dhaka-airport-vs-transit-flight-miqat-rules" },
         { label: "হজ্জ ও ওমরাহর আবাসন: কোথায় ঘুমাবেন তা কীভাবে ঠিক করবেন", path: "/blog/hajj-umrah-accommodation-guide-makkah-madinah" },
         { label: "মক্কার হোটেল সেক্টর: আবরাজ আল-বাইত, জাবাল ওমর নাকি শাটল জোন", path: "/blog/makkah-hotel-sectors-abraj-al-bait-jabal-omar" },
+        { label: "মদিনায় কোথায় থাকবেন: মারকাজিয়ার পাশ ও আপনার গেট", path: "/blog/where-to-stay-madinah-markazia-gate-guide" },
+        { label: "মক্কার বাজেট শাটল হোটেল: নামাজের সময়ে শাটল কীভাবে কাজ করে", path: "/blog/makkah-budget-shuttle-hotels-prayer-timing" },
+        { label: "মক্কা থেকে মদিনা: হারামাইন ট্রেন, ভিআইপি বাস নাকি প্রাইভেট ভ্যান", path: "/blog/makkah-to-madinah-haramain-train-vs-bus-taxi" },
+        { label: "পরিবার ও বয়স্কদের হোটেল: গ্রাউন্ড অ্যাক্সেস ও আসল কোয়াড রুম", path: "/blog/family-elderly-umrah-hotels-ground-access" },
+        { label: "মক্কার হাঁটার সময়: ম্যাপের দূরত্ব যেটা বলে না", path: "/blog/makkah-hotel-walking-time-vs-map-distance" },
       ])
     );
     return `<article>${parts.join("")}</article>`;
