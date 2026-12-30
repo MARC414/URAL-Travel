@@ -183,7 +183,10 @@ export function checkArticlePresentation(dist: string, check: Check): void {
   const changedLocale = getLocalizedBlogs("bn").map((post) => ({ ...post, title: "সম্পূর্ণ আলাদা শিরোনাম", category: "আলাদা বিভাগ", internalLinks: [] }));
   const bengaliAvailable = new Set(changedLocale.map((post) => post.slug));
   const expectedRanking = (post: BlogPost) =>
-    getRelatedBlogPosts(post, BLOG_DATA, 3).filter((entry) => bengaliAvailable.has(entry.slug)).map((entry) => entry.slug);
+    getRelatedBlogPosts(post, BLOG_DATA, BLOG_DATA.length)
+      .filter((entry) => bengaliAvailable.has(entry.slug))
+      .slice(0, 3)
+      .map((entry) => entry.slug);
   check(BLOG_DATA.every((post) => equal(
     getArticleRelatedPosts(post.slug, BLOG_DATA, changedLocale).map((entry) => entry.slug),
     expectedRanking(post),
