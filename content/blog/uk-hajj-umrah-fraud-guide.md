@@ -67,6 +67,8 @@ internalLinksEn:
     path: /blog/hajj-2027-uk-dates-nusuk-registration-cost
   - text: UK planning hub
     path: /uk
+  - text: "Umrah with young children: food, strollers, eSIMs and scams from one family's trip"
+    path: /blog/umrah-with-young-children-family-trip-notes
 internalLinksBn:
   - text: যুক্তরাজ্যের হজ্জ ও ওমরাহ পরিকল্পনা
     path: /blog/umrah-hajj-guide-united-kingdom-2026
@@ -76,6 +78,8 @@ internalLinksBn:
     path: /blog/hajj-2027-uk-dates-nusuk-registration-cost
   - text: যুক্তরাজ্যের পরিকল্পনা হাব
     path: /uk
+  - text: "ছোট শিশুদের নিয়ে ওমরাহ: খাবার, স্ট্রলার, ই-সিম ও প্রতারণা নিয়ে এক পরিবারের অভিজ্ঞতা"
+    path: /blog/umrah-with-young-children-family-trip-notes
 aeoSummary: "For UK Hajj, book through official Nusuk Hajj; for a flight-inclusive Umrah package, verify the actual ATOL holder and certificate. If you suspect fraud, contact your bank immediately. Reviewed 26 November 2026: Section 75 uses the qualifying purchase price, not the deposit, while chargeback, APP reimbursement and ATOL claims have different conditions. Five historical cases show why adverts, logos and similar company names are not verification."
 aeoSummaryBn: "যুক্তরাজ্য থেকে হজ্জে অফিসিয়াল Nusuk Hajj ব্যবহার করুন; ফ্লাইটসহ ওমরাহ প্যাকেজে আসল ATOL হোল্ডার ও সার্টিফিকেট যাচাই করুন। প্রতারণা সন্দেহ হলে সঙ্গে সঙ্গে ব্যাংকে জানান। ২৬ নভেম্বর ২০২৬-এ পর্যালোচিত: Section 75-এ ডিপোজিট নয়, যোগ্য ক্রয়ের মূল্য বিবেচ্য; chargeback, APP ফেরত ও ATOL দাবির শর্ত আলাদা। পাঁচটি পুরোনো মামলা দেখায়, বিজ্ঞাপন, লোগো বা কাছাকাছি নাম যাচাইয়ের বিকল্প নয়।"
 aeoFacts:

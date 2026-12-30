@@ -73,6 +73,8 @@ internalLinksEn:
     path: /hotels
   - text: "The DIY Umrah planning hub and budget calculator"
     path: /umrah
+  - text: "Umrah with young children: food, strollers, eSIMs and scams from one family's trip"
+    path: /blog/umrah-with-young-children-family-trip-notes
 internalLinksBn:
   - text: "নুসুক হোটেল BRN ও রওদা পারমিট: গেট আসলে কীসে খোলে"
     path: /blog/nusuk-hotel-brn-rawdah-gate-guide
@@ -92,6 +94,8 @@ internalLinksBn:
     path: /hotels
   - text: "DIY ওমরাহ প্ল্যানিং হাব ও বাজেট ক্যালকুলেটর"
     path: /umrah
+  - text: "ছোট শিশুদের নিয়ে ওমরাহ: খাবার, স্ট্রলার, ই-সিম ও প্রতারণা নিয়ে এক পরিবারের অভিজ্ঞতা"
+    path: /blog/umrah-with-young-children-family-trip-notes
 affiliateCtaProvider: klookHotels
 affiliateCtaHeadline: "Decide the zone, then compare live rates"
 affiliateCtaBody: "Zone decides your daily routine; the room decides your rest. Pick the zone from the gates you will actually use, then compare live availability for your dates in both cities before you commit to an itinerary."

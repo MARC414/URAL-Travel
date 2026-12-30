@@ -841,7 +841,7 @@ export const UkUmrahLandingPage: React.FC<UkUmrahLandingPageProps> = ({
       />
 
       {/* =====================================================================
-          10. UK EDITORIAL PLAYBOOKS (6 UK-audience guides)
+          10. UK EDITORIAL PLAYBOOKS (9 UK-audience guides)
       ===================================================================== */}
       <section className="space-y-4">
         <h2 className="ural-section-title font-serif text-xl sm:text-2xl font-bold text-slate-900">
@@ -863,6 +863,21 @@ export const UkUmrahLandingPage: React.FC<UkUmrahLandingPageProps> = ({
               slug: "uk-passport-umrah-visa-eta-evisa-waiver-step-by-step",
               label: "UK passport Umrah visa: ETA, eVisa & waiver step-by-step",
               note: "The three FCDO-listed routes, validity, insurance and the MenACWY requirement.",
+            },
+            {
+              slug: "uk-umrah-nusuk-permit-booking-2026-27",
+              label: "Umrah permit & Nusuk booking for 2026–27",
+              note: "Mandatory Nusuk registration, the 30-day visa clock, Masar bookings and the free permit.",
+            },
+            {
+              slug: "uk-umrah-esim-keep-uk-number-saudi-data",
+              label: "eSIM for Umrah: keep your UK number",
+              note: "Saudi data on a second line, the settings that keep your UK number reachable, and the carrier check to do first.",
+            },
+            {
+              slug: "umrah-with-young-children-family-trip-notes",
+              label: "Umrah with young children: one family's honest trip notes",
+              note: "Food, strollers, eSIM vs local SIM in the Haram, scam scripts and the kindness that balanced them.",
             },
             {
               slug: "uk-hajj-umrah-fraud-guide",

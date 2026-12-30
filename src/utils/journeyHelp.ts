@@ -217,7 +217,10 @@ export const JOURNEY_HELP: Readonly<Record<JourneyStage, JourneyStageConfig>> = 
  * rule, same exclusions). The test asserts the two agree for every post, so the
  * copy cannot drift into a page that the UK hub does not claim.
  */
-const UK_HUB_ALLOWLIST = new Set(["halal-london-city-guide"]);
+const UK_HUB_ALLOWLIST = new Set([
+  "halal-london-city-guide",
+  "umrah-with-young-children-family-trip-notes",
+]);
 
 export function isUkReaderPost(slug: string | undefined): boolean {
   if (!slug || slug.includes("bangladesh-guide") || slug.includes("uk-muslim-travellers")) return false;

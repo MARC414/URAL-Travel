@@ -26,6 +26,9 @@ import UkEsimEntryPoint from "./UkEsimEntryPoint";
  */
 const UK_HUB_ALLOWLIST = new Set([
   "halal-london-city-guide",
+  // UK-market family experience guide: the slug does not contain "uk", but its
+  // audience is UK travellers and it belongs with the UK Umrah cluster.
+  "umrah-with-young-children-family-trip-notes",
 ]);
 
 export function isUkHubPost(slug: string): boolean {
