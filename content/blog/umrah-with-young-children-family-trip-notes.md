@@ -48,6 +48,8 @@ internalLinksEn:
     path: /blog/uk-hajj-umrah-fraud-guide
   - text: "The Umrah Permit Side, Step by Step for UK Readers: Nusuk, Masar Bookings and the 30-Day Clock (2026–27)"
     path: /blog/uk-umrah-nusuk-permit-booking-2026-27
+  - text: "Airalo vs STC in Makkah: What One Family's Signal Test Showed"
+    path: /blog/airalo-vs-stc-makkah-esim-test
 affiliateCtaProvider: intlroam
 affiliateCtaHeadline: "Compare Saudi eSIM plans with the reader code applied"
 affiliateCtaBody: "Our comparison tool puts carrier roaming, two travel eSIM providers and a local SIM on one page, with the 5% code beside the plan it applies to. Check the plan's country list and the price in your own currency before you pay."

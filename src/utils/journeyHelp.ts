@@ -258,6 +258,8 @@ export const ESIM_OWNED_PAGES: ReadonlySet<string> = new Set<string>([
   "uk-umrah-esim-keep-uk-number-saudi-data",
   // UK family experience guide: its own CTA is the eSIM comparison.
   "umrah-with-young-children-family-trip-notes",
+  // UK eSIM signal test: its own CTA is the IntlRoam comparison.
+  "airalo-vs-stc-makkah-esim-test",
 ]);
 
 export type EsimRowDecision = "airalo" | "intlroam" | null;
