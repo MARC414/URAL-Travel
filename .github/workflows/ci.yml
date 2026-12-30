@@ -29,7 +29,7 @@ jobs:
   build:
     name: Type-check, build and verify prerender output
     # Pin the OS image so ubuntu-latest migrations do not silently change the build environment.
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     steps:
       - name: Checkout
         uses: actions/checkout@v7
