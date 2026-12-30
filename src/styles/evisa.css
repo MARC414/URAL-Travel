@@ -1,3 +1,9 @@
+/* Long English/Bengali partner labels may wrap without shrinking the 44px target. */
+.evisa-cta-wrap {
+  white-space: normal;
+  text-wrap: balance;
+}
+
 /* Fixed partner artwork is art-directed, never routed through the photo pipeline. */
 .evisa-creative {
   display: block;
@@ -210,11 +216,19 @@
   margin: 0.75rem auto 0;
 }
 
-.home-evisa-skeleton-cta {
-  width: 100%;
-  height: 2.75rem;
+.home-evisa-skeleton-actions {
+  display: grid;
+  gap: 0.75rem;
   margin-top: 0.75rem;
+}
+
+.home-evisa-skeleton-actions::before,
+.home-evisa-skeleton-actions::after {
+  display: block;
+  height: 2.75rem;
   border-radius: var(--radius-control);
+  background: var(--color-border-faint);
+  content: "";
 }
 
 .home-evisa-ad {
@@ -227,7 +241,7 @@
   min-height: 250px;
 }
 
-/* One caption doubles as the ad disclosure; the action sits under the creative. */
+/* One caption doubles as the ad disclosure; primary and secondary actions sit under the creative. */
 .home-evisa-ad-caption {
   margin-top: 0.75rem;
   text-align: center;
@@ -237,6 +251,8 @@
 }
 
 .home-evisa-ad-cta {
+  display: grid;
+  gap: 0.75rem;
   margin-top: 0.75rem;
 }
 

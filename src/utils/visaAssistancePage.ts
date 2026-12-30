@@ -17,6 +17,7 @@ import {
   EVISAS_DISCLOSURE,
   EVISAS_WIDGET_PRIVACY,
   evisasDestinationUrl,
+  evisasPersonalPageUrl,
   type EvisaLang,
 } from "../data/evisaProgram";
 import {
@@ -65,6 +66,7 @@ export function renderVisaAssistanceStaticHtml(
   const h1 = escapeHtml(h1Override ?? copy.h1);
   const lang: EvisaLang = locale;
   const applyHref = evisasDestinationUrl();
+  const personalPageHref = evisasPersonalPageUrl();
   const privacy = EVISAS_WIDGET_PRIVACY[lang];
 
   const bullets = (items: readonly string[], indent = "          ") =>
@@ -184,8 +186,12 @@ ${
         <section id="visa-assistance-apply">
           <h2>${escapeHtml(copy.applyHeading)}</h2>
           <p>${escapeHtml(copy.applyBody)}</p>
-          <p><a href="${escapeHtml(applyHref)}" target="_blank" rel="noopener noreferrer sponsored">${escapeHtml(copy.applyLinkLabel)}</a></p>
-          <p><small>${escapeHtml(EVISAS_DISCLOSURE[lang])}</small></p>
+          <p><a href="${escapeHtml(applyHref)}" target="_blank" rel="noopener noreferrer sponsored" data-affiliate-placement="evisas_visa_assistance_primary">${escapeHtml(copy.applyLinkLabel)}</a></p>
+${
+  personalPageHref
+    ? `          <p><a href="${escapeHtml(personalPageHref)}" target="_blank" rel="noopener noreferrer sponsored" data-affiliate-placement="evisas_visa_assistance_personal_page" data-evisa-personal-page="" data-evisa-action="secondary">${escapeHtml(copy.personalPageLinkLabel)}</a></p>\n`
+    : ""
+}          <p><small>${escapeHtml(EVISAS_DISCLOSURE[lang])}</small></p>
         </section>
 `
     : ""

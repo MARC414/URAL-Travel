@@ -2947,7 +2947,7 @@ export default function App() {
                         <div className="home-evisa-ad">
                           <div className="home-evisa-skeleton-block home-evisa-skeleton-square" />
                           <div className="home-evisa-skeleton-block home-evisa-skeleton-caption" />
-                          <div className="home-evisa-skeleton-block home-evisa-skeleton-cta" />
+                          <div className="home-evisa-skeleton-actions" />
                         </div>
                       </div>
                     </div>
