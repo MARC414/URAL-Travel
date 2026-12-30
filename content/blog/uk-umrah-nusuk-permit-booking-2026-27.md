@@ -1,8 +1,8 @@
 ---
 slug: uk-umrah-nusuk-permit-booking-2026-27
 status: scheduled
-coverImage: nusuk_gate_permit_20261108
-coverAltEn: "A pilgrim in white ihram holds a smartphone showing a green QR code in front of an illuminated arched gateway at dusk."
+coverImage: uk_umrah_nusuk_permit_20261231
+coverAltEn: "The Green Dome and illuminated minarets of the Prophet's Mosque in Madinah at dusk, with pilgrims crossing the courtyard."
 englishOnly: true
 publishDate: "2026-12-29"
 title: "The Umrah Permit Side, Step by Step for UK Readers: Nusuk, Masar Bookings and the 30-Day Clock (2026–27)"

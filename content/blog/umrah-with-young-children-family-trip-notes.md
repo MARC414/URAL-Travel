@@ -10,8 +10,8 @@ journeyStage: travel
 author: Farhan Momen (Founder & Travel Editor)
 readTime: 9 min read
 updatedAt: "2026-12-29"
-coverImage: uk_umrah_esim_20261229
-coverAltEn: "A hand holds a phone showing a QR code beside a passport, with the Makkah skyline blurred in dawn light."
+coverImage: umrah_family_young_children_20261231
+coverAltEn: "The marble courtyard and giant shade umbrellas of the Prophet's Mosque in Madinah at golden hour."
 seoTitle: "Umrah With Young Children: Honest Tips From a Family Trip"
 seoDescription: "A family's first-hand Umrah with a five-year-old: food near your hotel, stroller and Tawaf tips, eSIM vs local SIM in the Haram, and scam scripts to ignore."
 snippet: "One family's recent Umrah trip with a five-year-old: shortlist food within a 5–10 minute walk, bring a stroller and a soft carrier because prams are not allowed on the Mataaf ground floor, agree a fixed meeting point, and test your data plan where you will actually use it. In this account an Airalo eSIM had no usable signal inside the Haram while a local STC SIM worked almost everywhere; treat that as one test, not a verdict."
