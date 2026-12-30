@@ -841,7 +841,7 @@ export const UkUmrahLandingPage: React.FC<UkUmrahLandingPageProps> = ({
       />
 
       {/* =====================================================================
-          10. UK EDITORIAL PLAYBOOKS (9 UK-audience guides)
+          10. UK EDITORIAL PLAYBOOKS (12 UK-audience guides)
       ===================================================================== */}
       <section className="space-y-4">
         <h2 className="ural-section-title font-serif text-xl sm:text-2xl font-bold text-slate-900">
@@ -849,6 +849,21 @@ export const UkUmrahLandingPage: React.FC<UkUmrahLandingPageProps> = ({
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {[
+            {
+              slug: "umrah-hajj-guide-united-kingdom-2026",
+              label: "Umrah & Hajj from the United Kingdom 2026",
+              note: "The full UK-audience planning guide: British-passport visas, Nusuk and ATOL.",
+            },
+            {
+              slug: "hajj-2027-uk-dates-nusuk-registration-cost",
+              label: "Hajj 2027 from the UK: dates, Nusuk registration and cost",
+              note: "Expected dates, the Nusuk-only channel, what a place includes and what is still unpriced.",
+            },
+            {
+              slug: "ramadan-umrah-2027-uk-dates-fares-last-ten-nights",
+              label: "Ramadan Umrah 2027 from the UK: dates, fares and the last ten nights",
+              note: "When Ramadan falls, how the last ten nights price out, and the permit-first booking order.",
+            },
             {
               slug: "uk-umrah-packages-atol-operator-checks",
               label: "UK Umrah packages: how to check an ATOL operator",
@@ -875,6 +890,11 @@ export const UkUmrahLandingPage: React.FC<UkUmrahLandingPageProps> = ({
               note: "Saudi data on a second line, the settings that keep your UK number reachable, and the carrier check to do first.",
             },
             {
+              slug: "airalo-vs-stc-makkah-esim-test",
+              label: "Airalo vs STC in Makkah: one family's signal test",
+              note: "What worked inside the Haram, what worked on the Makkah–Madinah road, and why one test is not a verdict.",
+            },
+            {
               slug: "umrah-with-young-children-family-trip-notes",
               label: "Umrah with young children: one family's honest trip notes",
               note: "Food, strollers, eSIM vs local SIM in the Haram, scam scripts and the kindness that balanced them.",
@@ -888,11 +908,6 @@ export const UkUmrahLandingPage: React.FC<UkUmrahLandingPageProps> = ({
               slug: "madinah-first-uk-umrah-routings-open-jaw-stopover",
               label: "Madinah-first & open-jaw routings from the UK",
               note: "When to start in Madinah instead, and how open-jaw and stopovers price out.",
-            },
-            {
-              slug: "umrah-hajj-guide-united-kingdom-2026",
-              label: "Umrah & Hajj from the United Kingdom 2026",
-              note: "The full UK-audience planning guide: British-passport visas, Nusuk and ATOL.",
             },
           ].map((card) => (
             <a
