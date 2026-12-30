@@ -48,6 +48,8 @@ internalLinksEn:
     path: /blog/umrah-hajj-guide-united-kingdom-2026
   - text: "Umrah with young children: food, strollers, eSIMs and scams from one family's trip"
     path: /blog/umrah-with-young-children-family-trip-notes
+  - text: "Airalo vs STC in Makkah: What One Family's Signal Test Showed"
+    path: /blog/airalo-vs-stc-makkah-esim-test
 affiliateCtaProvider: intlroam
 affiliateCtaHeadline: "Compare Saudi eSIM plans with the reader code applied"
 affiliateCtaBody: "The comparison table puts carrier roaming, two travel eSIM providers and an airport SIM on one page, with the 5% code beside the plan it applies to. Check the plan's country list and the price in your own currency before you pay."
