@@ -69,7 +69,13 @@ export const UkUmrahLandingPage: React.FC<UkUmrahLandingPageProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Left: H1, value prop, CTAs, benchmark strip */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+                <a
+                  href="/uk"
+                  className="inline-flex items-center gap-1 font-semibold text-slate-200 underline-offset-4 hover:text-white hover:underline"
+                >
+                  <span aria-hidden="true">←</span> United Kingdom travel hub
+                </a>
                 <span className="font-mono text-xs text-emerald-300">
                   UK fares &amp; visa routes reviewed: 14 November 2026
                 </span>
