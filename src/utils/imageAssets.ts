@@ -110,6 +110,7 @@ export const RESPONSIVE_IMAGE_HEIGHTS: Readonly<Record<string, number>> = {
   "hotel_cluster_pillar_20261108": 800,
   "uk_umrah_hajj_guide_20261112": 800,
   "uk_umrah_esim_20261229": 800,
+  "airalo_vs_stc_makkah_esim_20261230": 800,
   "uk_umrah_packages_atol_20261112": 800,
   "madinah_first_uk_20261118": 800,
   "ramadan_umrah_uk_20261117": 800,

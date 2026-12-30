@@ -10,8 +10,8 @@ journeyStage: travel
 author: Farhan Momen (Founder & Travel Editor)
 readTime: 6 min read
 updatedAt: "2026-12-30"
-coverImage: uk_umrah_esim_20261229
-coverAltEn: "A phone split in two: weak signal inside the Haram, strong signal on the Makkah to Madinah road."
+coverImage: airalo_vs_stc_makkah_esim_20261230
+coverAltEn: "Makkah at dusk behind a comparison card showing Airalo with no signal and STC at full signal."
 seoTitle: "Airalo vs STC in Makkah: One Family's Signal Test"
 seoDescription: "One family's Makkah signal test: Airalo had no usable signal inside the Haram, while a local STC SIM worked almost everywhere; how to choose between an eSIM and a local SIM for Umrah."
 snippet: "In one traveler's Makkah test, an Airalo eSIM had no usable signal inside the Haram and Clock Tower, while a local STC SIM bought on arrival worked almost everywhere. This is one test, not a verdict."
