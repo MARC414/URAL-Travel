@@ -22,7 +22,11 @@
  *   link carries rel="noopener noreferrer sponsored" and the site disclosure.
  */
 
-import { EVISAS_BANGLADESH_DESTINATIONS, EVISAS_CONDITIONAL_DESTINATIONS } from "../data/evisaProgram";
+import {
+  EVISAS_BANGLADESH_DESTINATIONS,
+  EVISAS_CONDITIONAL_DESTINATIONS,
+  EVISAS_PERSONAL_PAGE_COPY,
+} from "../data/evisaProgram";
 
 export type VisaAssistanceLocale = "en" | "bn";
 
@@ -63,6 +67,7 @@ export interface VisaAssistanceCopy {
   applyHeading: string;
   applyBody: string;
   applyLinkLabel: string;
+  personalPageLinkLabel: string;
   disclosure: string;
   faqHeading: string;
   faqs: readonly VisaAssistanceFaq[];
@@ -158,8 +163,9 @@ export const VISA_ASSISTANCE_COPY: Record<VisaAssistanceLocale, VisaAssistanceCo
 
     applyHeading: "Applying through eVisas",
     applyBody:
-      "The link below is an affiliate link and is marked as one. It opens eVisas' own destination chooser, where eligibility for your passport, the documents required and the full fee are shown before you commit to anything. URAL never sees your application or your documents.",
+      "The primary affiliate link below opens eVisas' destination chooser, where eligibility for your passport, the documents required and the full fee are shown before you commit to anything. The secondary link opens the personal partner page eVisas supplied for URAL. URAL never sees your application or your documents.",
     applyLinkLabel: "Check visa options and apply through eVisas",
+    personalPageLinkLabel: EVISAS_PERSONAL_PAGE_COPY.en.label,
 
     disclosure:
       "URAL may earn a commission if you apply through the link above, at no extra cost to you. eVisas is a private, paid visa-application service operated by TravelRox, Inc. It is not a government agency, does not issue visas, and does not decide outcomes. Check the official government route and the provider's full fees before applying.",
@@ -283,8 +289,9 @@ export const VISA_ASSISTANCE_COPY: Record<VisaAssistanceLocale, VisaAssistanceCo
 
     applyHeading: "eVisas-এর মাধ্যমে আবেদন",
     applyBody:
-      "নিচের লিংকটি একটি অ্যাফিলিয়েট লিংক এবং তা চিহ্নিতও করা আছে। এটি eVisas-এর নিজের destination chooser-এ খোলে, যেখানে আপনার পাসপোর্টের যোগ্যতা, প্রয়োজনীয় নথি ও সম্পূর্ণ ফি দেখানো হয় — কোনো কিছুর জন্য টাকা দেওয়ার আগেই। আপনার আবেদন বা নথি URAL কখনো দেখে না।",
+      "নিচের প্রধান অ্যাফিলিয়েট লিংকটি eVisas-এর destination chooser-এ খোলে, যেখানে আপনার পাসপোর্টের যোগ্যতা, প্রয়োজনীয় নথি ও সম্পূর্ণ ফি দেখানো হয় — কোনো কিছুর জন্য টাকা দেওয়ার আগেই। দ্বিতীয় লিংকটি URAL-এর জন্য eVisas-এর দেওয়া personal partner page খোলে। আপনার আবেদন বা নথি URAL কখনো দেখে না।",
     applyLinkLabel: "ভিসার সুযোগ দেখুন ও eVisas-এর মাধ্যমে আবেদন করুন",
+    personalPageLinkLabel: EVISAS_PERSONAL_PAGE_COPY.bn.label,
 
     disclosure:
       "উপরের লিংকের মাধ্যমে আবেদন করলে URAL কমিশন পেতে পারে, আপনার কোনো বাড়তি খরচ ছাড়াই। eVisas TravelRox, Inc.-এর পরিচালিত একটি বেসরকারি, পেইড ভিসা-আবেদন সেবা। এটি সরকারি সংস্থা নয়, ভিসা ইস্যু করে না, এবং সিদ্ধান্তও দেয় না। আবেদনের আগে সরকারি পথ এবং সেবাদাতার সম্পূর্ণ ফি দেখে নিন।",

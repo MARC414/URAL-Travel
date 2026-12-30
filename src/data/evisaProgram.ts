@@ -103,6 +103,31 @@ export function evisasAccountUrl(): string {
 }
 
 /**
+ * Provider-supplied personal page for URAL, received 30 December 2026.
+ *
+ * This is deliberately separate from the confirmed account referral URL above:
+ * `/c/uraltravel` rendered empty when checked on 15 November 2026, and its
+ * attribution behaviour has not been independently verified since eVisas sent
+ * the page to the owner. It is therefore a secondary handoff on the dedicated
+ * assistance page, never a replacement for `?ref=uraltravel` or a destination
+ * campaign. Preserve the supplied URL exactly; do not append an invented `ref`
+ * or `sid` parameter.
+ */
+export const EVISAS_PERSONAL_PAGE_URL = "https://evisas.com/c/uraltravel";
+
+export const EVISAS_PERSONAL_PAGE_COPY: Record<EvisaLang, { label: string }> = {
+  en: { label: "Visit URAL’s eVisas partner page" },
+  bn: { label: "URAL-এর eVisas পার্টনার পেজ দেখুন" },
+};
+
+/** The personal page, or `""` when the eVisas programme is paused. */
+export function evisasPersonalPageUrl(): string {
+  return AFFILIATE_OFFER_REGISTRY.evisas.status === "active"
+    ? EVISAS_PERSONAL_PAGE_URL
+    : "";
+}
+
+/**
  * Destination for one eVisas surface: the campaign link when the page is tied to
  * a destination, the account-level chooser otherwise. Returns `""` when the
  * programme is paused, so every caller can drop the element instead of shipping

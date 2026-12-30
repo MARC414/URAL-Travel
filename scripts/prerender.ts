@@ -1507,7 +1507,13 @@ function renderEvisaBannerHtml(
   campaign?: EvisaCampaignKey,
   locale: "en" | "bn" = "en"
 ): string {
-  return renderToStaticMarkup(React.createElement(EvisaBanner, { size, campaign, lang: locale, placement: "evisas_visa_hub_banner" }));
+  return renderToStaticMarkup(React.createElement(EvisaBanner, {
+    size,
+    campaign,
+    lang: locale,
+    placement: "evisas_visa_hub_banner",
+    showPersonalPageLink: !campaign,
+  }));
 }
 
 function renderVisaRouteContext(routeId: string): string {

@@ -16,6 +16,7 @@ import {
   EVISAS_DISCLOSURE,
   EVISAS_WIDGET_PRIVACY,
   evisasDestinationUrl,
+  evisasPersonalPageUrl,
 } from "../data/evisaProgram";
 import {
   VISA_ASSISTANCE_COPY,
@@ -23,7 +24,7 @@ import {
   type VisaAssistanceLocale,
 } from "../utils/visaAssistanceCopy";
 
-import { EvisaBanner, EvisaWidgetPanel } from "../components/EvisaPanels";
+import { EvisaBanner, EvisaWidgetPanel, evisaCtaClassName } from "../components/EvisaPanels";
 import { useConsent } from "../utils/consent";
 
 /**
@@ -66,6 +67,7 @@ export default function VisaAssistancePage({ lang, onNavigate }: VisaAssistanceP
   const isBn = locale === "bn";
   const copy = VISA_ASSISTANCE_COPY[locale];
   const applyHref = evisasDestinationUrl();
+  const personalPageHref = evisasPersonalPageUrl();
   const privacy = EVISAS_WIDGET_PRIVACY[locale];
   const hasConsent = useConsent("marketing");
   const local = (path: string) => (isBn ? `/bn${path}` : path);
@@ -255,21 +257,46 @@ export default function VisaAssistancePage({ lang, onNavigate }: VisaAssistanceP
 
       {/* Apply */}
       {applyHref && (
-        <section className="bg-brand-navy rounded-panel p-5 sm:p-6 space-y-3">
+        <section data-evisa-assistance-apply="" className="space-y-3 rounded-panel bg-brand-navy p-5 sm:p-6">
           <h2 className="ural-section-title text-white font-serif text-lg font-bold">
             {copy.applyHeading}
           </h2>
-          <p className="text-slate-300 text-sm leading-relaxed">{copy.applyBody}</p>
-          <a
-            href={applyHref}
-            target="_blank"
-            rel="noopener noreferrer sponsored"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-panel bg-brand-gold hover:bg-brand-gold-dark text-brand-navy font-bold text-sm px-5 py-3 transition-colors"
-          >
-            {copy.applyLinkLabel}
-            <ArrowUpRight className="w-4 h-4" aria-hidden="true" strokeWidth={2.4} />
-          </a>
-          <p className="text-xs text-slate-400 leading-relaxed">
+          <p data-evisa-assistance-copy="body" className="text-sm leading-relaxed text-white/75">{copy.applyBody}</p>
+          <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
+            <a
+              href={applyHref}
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              data-affiliate-placement="evisas_visa_assistance_primary"
+              className={evisaCtaClassName({
+                variant: "primary",
+                tone: "navy",
+                className: "evisa-cta-wrap py-3 text-center leading-snug",
+              })}
+            >
+              {copy.applyLinkLabel}
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" strokeWidth={2.4} />
+            </a>
+            {personalPageHref && (
+              <a
+                href={personalPageHref}
+                target="_blank"
+                rel="noopener noreferrer sponsored"
+                data-affiliate-placement="evisas_visa_assistance_personal_page"
+                data-evisa-personal-page=""
+                data-evisa-action="secondary"
+                className={evisaCtaClassName({
+                  variant: "secondary",
+                  tone: "navy",
+                  className: "evisa-cta-wrap py-3 text-center leading-snug",
+                })}
+              >
+                {copy.personalPageLinkLabel}
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" strokeWidth={2.4} />
+              </a>
+            )}
+          </div>
+          <p data-evisa-assistance-copy="disclosure" className="text-xs leading-relaxed text-white/70">
             {EVISAS_DISCLOSURE[locale]}
           </p>
         </section>

@@ -6,9 +6,11 @@ import {
   EVISAS_DESTINATION_CAMPAIGNS,
   EVISAS_DISCLOSURE,
   EVISAS_HOME_COPY,
+  EVISAS_PERSONAL_PAGE_COPY,
   EVISAS_WIDGET,
   EVISAS_WIDGET_PRIVACY,
   evisasDestinationUrl,
+  evisasPersonalPageUrl,
   getEvisaContext,
   getEvisaOfficialAction,
   getEvisaVisaPanel,
@@ -22,21 +24,53 @@ import { getAffiliateCtaButtonLabel, sanitizeExpiredPromoText } from "./Affiliat
 import { openConsentPreferences, useConsent } from "../utils/consent";
 
 const LINK_FOCUS = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-navy";
+const EVISA_CTA_BASE = "inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm tracking-normal transition-[background-color,border-color,color,box-shadow] duration-150 ease-out-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2";
+const EVISA_CTA_STYLES = {
+  primary: {
+    light: "min-h-11 sm:min-h-12 rounded-action bg-brand-gold px-5 font-bold text-brand-navy hover:bg-brand-gold-dark hover:shadow-float active:bg-brand-gold-dark focus-visible:ring-brand-gold-dark focus-visible:ring-offset-bg-white",
+    navy: "min-h-11 sm:min-h-12 rounded-action bg-brand-gold px-5 font-bold text-brand-navy hover:bg-brand-gold-dark hover:shadow-float active:bg-brand-gold-dark focus-visible:ring-brand-gold focus-visible:ring-offset-brand-navy",
+  },
+  secondary: {
+    light: "min-h-11 rounded-control border border-border-default bg-bg-white px-5 font-semibold text-brand-navy hover:bg-bg-subtle active:bg-surface-soft focus-visible:ring-brand-gold-dark focus-visible:ring-offset-bg-white",
+    navy: "min-h-11 rounded-control border border-white/30 bg-white/10 px-5 font-semibold text-white hover:bg-white/15 active:bg-white/20 focus-visible:ring-brand-gold focus-visible:ring-offset-brand-navy",
+  },
+} as const;
 
-function EvisaActionLink({ action, lang, placement }: {
+/** Design-system v2 anchor treatment without importing another lazy UI chunk. */
+export function evisaCtaClassName({
+  variant,
+  tone,
+  className = "",
+}: {
+  variant: keyof typeof EVISA_CTA_STYLES;
+  tone: "light" | "navy";
+  className?: string;
+}) {
+  return `${EVISA_CTA_BASE} ${EVISA_CTA_STYLES[variant][tone]} ${className}`.trim();
+}
+
+function EvisaActionLink({ action, lang, placement, generalCtaStyle = false }: {
   action: EvisaBlock["actions"][number];
   lang: EvisaLang;
   placement: string;
+  /** Opt-in only for general account surfaces; preserves destination markup. */
+  generalCtaStyle?: boolean;
 }) {
   const external = /^https?:/i.test(action.href);
   const primary = action.emphasis === "primary";
   const style = primary
-    ? `inline-flex min-h-11 items-center justify-center gap-2 rounded-card px-4 py-3 text-sm font-bold transition-colors ${
-        action.sponsored
-          ? "bg-brand-gold text-brand-navy hover:bg-brand-gold-dark active:bg-brand-gold-dark"
-          : "bg-brand-navy text-white hover:bg-slate-700 active:bg-slate-800"
-      }`
-    : "inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-navy underline underline-offset-4 hover:text-brand-gold-ink active:text-brand-navy";
+    ? generalCtaStyle && action.sponsored
+      ? evisaCtaClassName({
+          variant: "primary",
+          tone: "light",
+          className: "evisa-cta-wrap py-3 text-center leading-snug",
+        })
+      : `inline-flex min-h-11 items-center justify-center gap-2 rounded-card px-4 py-3 text-sm font-bold transition-colors ${
+          action.sponsored
+            ? "bg-brand-gold text-brand-navy hover:bg-brand-gold-dark active:bg-brand-gold-dark"
+            : "bg-brand-navy text-white hover:bg-slate-700 active:bg-slate-800"
+        } ${LINK_FOCUS}`
+    : `inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-navy underline underline-offset-4 hover:text-brand-gold-ink active:text-brand-navy ${LINK_FOCUS}`;
 
   return (
     <a
@@ -45,10 +79,45 @@ function EvisaActionLink({ action, lang, placement }: {
       rel={external ? `noopener noreferrer${action.sponsored ? " sponsored" : ""}` : undefined}
       data-affiliate-placement={action.sponsored ? placement : undefined}
       data-evisa-action={primary ? "primary" : "text"}
-      className={`${style} ${LINK_FOCUS}`}
+      className={style}
     >
       {action.label}
       {external && <><ExternalLink size={14} className="shrink-0" aria-hidden="true" /><span className="sr-only">{lang === "bn" ? " (নতুন ট্যাবে খুলবে)" : " (opens in a new tab)"}</span></>}
+    </a>
+  );
+}
+
+/**
+ * Secondary handoff to the provider-supplied URAL personal page.
+ *
+ * This only belongs on general eVisas surfaces. Destination panels keep their
+ * verified campaign or official-government route so this account-level page
+ * cannot blur passport eligibility or destination attribution.
+ */
+export function EvisaPersonalPageLink({ lang, placement }: {
+  lang: EvisaLang;
+  placement: string;
+}) {
+  const href = evisasPersonalPageUrl();
+  if (!href) return null;
+
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer sponsored"
+      data-affiliate-placement={placement}
+      data-evisa-personal-page=""
+      data-evisa-action="secondary"
+      className={evisaCtaClassName({
+        variant: "secondary",
+        tone: "light",
+        className: "evisa-cta-wrap py-3 text-center leading-snug",
+      })}
+    >
+      {EVISAS_PERSONAL_PAGE_COPY[lang].label}
+      <ExternalLink size={14} className="shrink-0" aria-hidden="true" />
+      <span className="sr-only">{lang === "bn" ? " (নতুন ট্যাবে খুলবে)" : " (opens in a new tab)"}</span>
     </a>
   );
 }
@@ -246,6 +315,11 @@ export function EvisaHomeSection({ lang = "en" }: { lang?: EvisaLang }) {
               action={{ href, label: copy.direct, sponsored: true, emphasis: "primary" }}
               lang={lang}
               placement="evisas_home_banner_cta"
+              generalCtaStyle
+            />
+            <EvisaPersonalPageLink
+              lang={lang}
+              placement="evisas_home_personal_page"
             />
           </div>
         </figure>
@@ -367,12 +441,14 @@ export function EvisaWidgetPrivacyNote({ lang }: { lang: EvisaLang }) {
 }
 
 /** One ad per placement; Bengali uses localized native copy, not English art. */
-export function EvisaBanner({ size, campaign, lang = "en", placement, omitCommissionLine = false }: {
+export function EvisaBanner({ size, campaign, lang = "en", placement, omitCommissionLine = false, showPersonalPageLink = false }: {
   size: EvisaBannerSize;
   campaign?: EvisaCampaignKey;
   lang?: EvisaLang;
   placement: string;
   omitCommissionLine?: boolean;
+  /** General surfaces only; destination campaigns must keep their qualified handoff. */
+  showPersonalPageLink?: boolean;
 }) {
   if (!evisasDestinationUrl(campaign)) return null;
   return (
@@ -384,6 +460,11 @@ export function EvisaBanner({ size, campaign, lang = "en", placement, omitCommis
           <p>{lang === "bn" ? "এই লিংকের মাধ্যমে আবেদন করলে URAL কমিশন পেতে পারে।" : "URAL may earn a commission if you apply through this link."}</p>
         )}
       </figcaption>
+      {showPersonalPageLink && !campaign && (
+        <div className="mt-3 flex justify-center">
+          <EvisaPersonalPageLink lang={lang} placement={`${placement}_personal_page`} />
+        </div>
+      )}
     </figure>
   );
 }

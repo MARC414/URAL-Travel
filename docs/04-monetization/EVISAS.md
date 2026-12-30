@@ -1,6 +1,6 @@
 # eVisas integration
 
-**Lifecycle: current implementation reference · updated 16 November 2026**
+**Lifecycle: current implementation reference · updated 30 December 2026**
 
 Scope: the owner's request for prominent, contextual eVisas placements on the
 homepage and related guides, varied banner formats, supplied destination campaigns
@@ -15,8 +15,9 @@ Essentials. It replaces both the old horizontal ad and the lower handoff card.
 
 | Surface | Creative | Campaign |
 |---|---|---|
-| Homepage, directly below the flight search | Prominent H2 and short introduction; actual widget left, 250×250 square right with the single partner button under it; stacked below 1024px | Account-level widget and destination chooser |
-| Visa directory, after country cards | Horizontal; square below 768px | Account-level destination chooser |
+| Homepage, directly below the flight search | Prominent H2 and short introduction; actual widget left, 250×250 square right with the primary destination-chooser button and secondary URAL personal-page button under it; stacked below 1024px | Account URL + `/c/uraltravel` |
+| Visa directory, after country cards | Horizontal creative followed by a secondary URAL personal-page button; square creative below 768px | Account URL + `/c/uraltravel` |
+| Visa Assistance apply panel | Primary account-level destination chooser; secondary text-style button to the provider-supplied URAL personal page | Account URL + `/c/uraltravel` |
 | UAE visa checklist | 120×240 vertical inside the assistance panel | `sid=dubai` |
 | Dubai destination guide | 250×250 square and descriptive visa-assistance link | `sid=dubai` |
 | Chefchaouen/Morocco article | Square inside the declared article CTA | `sid=morocco` |
@@ -45,9 +46,11 @@ internal links retain their reading destinations.
 - `src/components/AffiliatePartners.tsx` owns the account-level URL and programme
   status. The evergreen consumer handoff is independent of any private commission
   boost. Its self-referential fallback resolves to an empty URL on pause.
-- `src/data/evisaProgram.ts` owns supplied campaigns, dated catalogue observations,
-  contextual copy and explicit placement maps. Locale never determines passport
-  eligibility.
+- `src/data/evisaProgram.ts` owns supplied campaigns, the provider-supplied URAL
+  personal-page URL, dated catalogue observations, contextual copy and explicit
+  placement maps. Locale never determines passport eligibility. The personal
+  page follows programme pause state but remains separate from the confirmed
+  account referral URL because its attribution behaviour is unverified.
 - `src/components/EvisaPanels.tsx` renders the assistance panels, descriptive
   links and creatives. `scripts/prerender.ts` renders these same components,
   including `EvisaHomeSection` on both homepages; JavaScript is not needed to
@@ -66,10 +69,24 @@ internal links retain their reading destinations.
   `data-affiliate-placement`. These first-party placement IDs are not appended to
   eVisas URLs. The existing delegated tracker identifies the partner as `eVisas`
   and can read an image link's accessible label.
+- The account referral keeps the Design System v2 primary treatment (gold/navy,
+  12px action radius, 44–48px target); `/c/uraltravel` uses the outlined secondary
+  treatment (10px control radius). Both use the shared eVisas CTA class builder
+  aligned with the Button v2 tokens, brand focus rings and wrap-safe English/Bengali
+  labels without adding another shared JavaScript chunk. On the navy Assistance
+  panel, supporting copy uses tinted white rather than prohibited grey-on-colour.
 
 ## Supplied links and evidence
 
 Account link: `https://evisas.com/?ref=uraltravel`.
+
+Personal page: `https://evisas.com/c/uraltravel`. The owner supplied this page
+again on 30 December 2026. It had rendered empty in the earlier 15 November 2026
+check, and an independent live response check could not be completed from the
+implementation environment on 30 December. It is therefore used only as a
+secondary CTA on `/visa-assistance`; the confirmed account link remains primary.
+No copy claims that the personal URL carries affiliate attribution, and no
+invented `ref` or `sid` parameter is appended to it.
 
 The owner supplied three campaign links. Earlier browser verification in this
 task on 15 November 2026 observed their destination routing and referral cookie:
@@ -157,10 +174,11 @@ the widget slot enters the visible viewport (falling back immediately if
 `IntersectionObserver` is unavailable), preventing premature slow-load messages
 while a `loading="lazy"` iframe remains below the fold.
 
-The direct partner link remains usable while the checker is loading, unavailable
-or consent-blocked, and it is the section's only action: one button placed under
-the square creative. There is no separate guide link, no footer recap and no
-load-date stamp. The only in-block disclosure is the caption under the creative
+The direct account link and the secondary URAL personal-page link remain usable
+while the checker is loading, unavailable or consent-blocked. Both buttons sit
+under the square creative; the account referral stays the sole primary gold
+action. There is no separate guide link, no footer recap and no load-date stamp.
+The only in-block disclosure is the caption under the creative
 ("Advertisement · Private, paid visa service"); the commission statement stays in
 the sitewide footer and the privacy policy instead of being repeated inside the
 section. Both privacy pages describe the optional embed, its data handling and
@@ -237,12 +255,13 @@ headless Microsoft Edge/Chromium, not physical devices or a production deploymen
 
 The owner then moved the section directly below the flight search, swapped the
 quick airport-code reference down under the "Where Are You Flying Next?" cards,
-removed the three footer lines, and kept a single partner button under the square
-creative (the guide link was deleted). The same date's checks assert that order in
-`src/App.tsx`, that the section carries exactly one partner action inside the
-creative's figure, that no disclosure footer or `/visa` link is reintroduced there,
-and that every page either labels the ad beside it or carries the commission
-statement. No URAL-authored date, price or processing time appears in the section.
+removed the three footer lines, and at that time kept one partner button under the
+square creative (the guide link was deleted). The same date's checks asserted that
+order in `src/App.tsx`, no disclosure footer or `/visa` link, and a labelled ad or
+commission statement on each placement. On 30 December 2026, the owner added the
+provider-supplied URAL personal page as a visually secondary second action on the
+homepage, `/visa`, and `/visa-assistance`; destination campaigns remain unchanged.
+No URAL-authored date, price or processing time appears in the section.
 
 The [initial proposal](../history/2026-11-evisas/EVISAS-AFFILIATE-PLAN-2026-11-15.md),
 [initial placement spec](../history/2026-11-evisas/EVISAS-PLACEMENT-SPEC-2026-11-15.md)

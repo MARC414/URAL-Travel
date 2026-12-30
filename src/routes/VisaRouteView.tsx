@@ -53,7 +53,12 @@ export default function VisaRouteView({ context }: RouteViewProps) {
           </div>
           <VisaDirectoryCards guides={localizedVisas} isBn={isBn} />
         </section>
-        <EvisaBanner size="horizontal" lang={isBn ? "bn" : "en"} placement="evisas_visa_hub_banner" />
+        <EvisaBanner
+          size="horizontal"
+          lang={isBn ? "bn" : "en"}
+          placement="evisas_visa_hub_banner"
+          showPersonalPageLink
+        />
         <section className="max-w-4xl space-y-4 border-t border-slate-200 pt-9">
           <h2 className="ural-section-title text-2xl text-brand-navy sm:text-3xl">{isBn ? "আবেদনের আগে সরকারি নিয়ম দেখুন" : "Before you apply"}</h2>
           <p className="text-sm leading-relaxed text-slate-600 sm:text-base">{isBn ? "ভ্রমণের উদ্দেশ্য ও পাসপোর্ট অনুযায়ী ভিসার ধরন বেছে নিন। সরকারি পোর্টাল বা দূতাবাসে বর্তমান নথি, ফি, পেমেন্ট ও প্রসেসিং নির্দেশনা যাচাই করুন। অনুমোদন নিশ্চিত নয়; অফেরতযোগ্য বুকিংয়ের আগে শর্ত বুঝে নিন।" : "Choose the route that fits your passport and purpose of travel. Check the current documents, fees, payment and processing instructions with the official portal or embassy. Approval is not guaranteed; understand the terms before making non-refundable bookings."}</p>

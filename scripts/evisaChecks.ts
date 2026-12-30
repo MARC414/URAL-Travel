@@ -5,8 +5,9 @@ import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Window } from "happy-dom";
 import { AFFILIATE_OFFER_REGISTRY } from "../src/components/AffiliatePartners";
-import { EVISAS_WIDGET_SLOW_MS, EvisaArticleCta, EvisaBanner, EvisaBlogBanner, EvisaBlogContextLink, EvisaDestinationPlacement, EvisaHomeSection, EvisaVisaPanel, EvisaWidgetPrivacyNote } from "../src/components/EvisaPanels";
-import { EVISAS_BANGLADESH_DESTINATIONS, EVISAS_BANNERS, EVISAS_BLOG_PLACEMENTS, EVISAS_DESTINATION_CAMPAIGNS, EVISAS_GUIDE_COUNTRY, EVISAS_HOME_COPY, EVISAS_QUALIFIED_GUIDES, EVISAS_WIDGET, EVISAS_WIDGET_PRIVACY, evisasCampaignUrl, type EvisaLang } from "../src/data/evisaProgram";
+import { EVISAS_WIDGET_SLOW_MS, EvisaArticleCta, EvisaBanner, EvisaBlogBanner, EvisaBlogContextLink, EvisaDestinationPlacement, EvisaHomeSection, EvisaPersonalPageLink, EvisaVisaPanel, EvisaWidgetPrivacyNote } from "../src/components/EvisaPanels";
+import VisaAssistancePage from "../src/components/VisaAssistancePage";
+import { EVISAS_BANGLADESH_DESTINATIONS, EVISAS_BANNERS, EVISAS_BLOG_PLACEMENTS, EVISAS_DESTINATION_CAMPAIGNS, EVISAS_GUIDE_COUNTRY, EVISAS_HOME_COPY, EVISAS_PERSONAL_PAGE_COPY, EVISAS_PERSONAL_PAGE_URL, EVISAS_QUALIFIED_GUIDES, EVISAS_WIDGET, EVISAS_WIDGET_PRIVACY, evisasCampaignUrl, evisasPersonalPageUrl, type EvisaLang } from "../src/data/evisaProgram";
 import { getLocalizedBlogs } from "../src/data/bengaliContent";
 import { resolveBlogAffiliateUrl } from "../src/utils/blogAffiliate";
 import type { EvisaCampaignKey } from "../src/types";
@@ -42,7 +43,8 @@ export function checkEvisaIntegration(dist: string, check: (ok: boolean, label: 
     india: "https://evisas.com/?ref=uraltravel&sid=india",
   };
   const inspectLinks = (html: string, expected: string) => {
-    const links = [...parse(html).querySelectorAll('a[href^="https://evisas.com/"]')];
+    const links = [...parse(html).querySelectorAll('a[href^="https://evisas.com/"]')]
+      .filter((link) => !link.hasAttribute("data-evisa-personal-page"));
     return links.length > 0 && links.every((link) =>
       link.getAttribute("href") === expected &&
       link.getAttribute("target") === "_blank" &&
@@ -53,7 +55,7 @@ export function checkEvisaIntegration(dist: string, check: (ok: boolean, label: 
   type Case = { file: string; campaign: keyof typeof expectedUrls; banner: boolean; render: (lang: EvisaLang) => string };
   const cases: Case[] = [
     { file: "index.html", campaign: "general", banner: true, render: (lang) => render(React.createElement(EvisaHomeSection, { lang })) },
-    { file: "visa.html", campaign: "general", banner: true, render: (lang) => render(React.createElement(EvisaBanner, { size: "horizontal", lang, placement: "evisas_visa_hub_banner" })) },
+    { file: "visa.html", campaign: "general", banner: true, render: (lang) => render(React.createElement(EvisaBanner, { size: "horizontal", lang, placement: "evisas_visa_hub_banner", showPersonalPageLink: true })) },
     ...["thailand-visa", "dubai-visa"].map((visaId): Case => ({ file: `visa/${visaId}.html`, campaign: visaId === "dubai-visa" ? "uae" : "thailand", banner: visaId === "dubai-visa", render: (lang) => render(React.createElement(EvisaVisaPanel, { visaId, lang })) })),
     ...["thailand-guide", "dubai-guide"].map((guideId): Case => ({ file: `destinations/${guideId}.html`, campaign: guideId === "dubai-guide" ? "uae" : "thailand", banner: guideId === "dubai-guide", render: (lang) => render(React.createElement(EvisaDestinationPlacement, { guideId, lang })) })),
     ...Object.entries(EVISAS_BLOG_PLACEMENTS).map(([slug, placement]): Case => ({
@@ -135,10 +137,17 @@ export function checkEvisaIntegration(dist: string, check: (ok: boolean, label: 
     if (root.querySelectorAll('#home-evisas-check').length !== 1 || section?.querySelector("h2")?.textContent !== EVISAS_HOME_COPY[lang].headline || section?.querySelector("h3")?.textContent !== EVISAS_HOME_COPY[lang].hook) homeIssues.push(`${lang}: heading or hook differs`);
     if (root.querySelector('[data-evisa-creative="horizontal"]') || !section?.querySelector('[data-evisa-creative="square"]')) homeIssues.push(`${lang}: not a single square creative`);
     if (root.querySelector(`iframe[src="${EVISAS_WIDGET.src}"]`) || section?.querySelector("[data-evisa-widget-src]")?.getAttribute("data-evisa-widget-src") !== EVISAS_WIDGET.src) homeIssues.push(`${lang}: unsafe initial iframe or wrong embed`);
-    if (!section?.querySelector('a[data-affiliate-placement="evisas_home_banner_cta"]')) homeIssues.push(`${lang}: missing the eVisas button under the square`);
+    if (!section?.querySelector('a[data-affiliate-placement="evisas_home_banner_cta"]')) homeIssues.push(`${lang}: missing the primary eVisas button under the square`);
+    const personalPageCta = section?.querySelector('a[data-affiliate-placement="evisas_home_personal_page"][data-evisa-personal-page]');
+    if (
+      !personalPageCta ||
+      personalPageCta.getAttribute("href") !== EVISAS_PERSONAL_PAGE_URL ||
+      personalPageCta.textContent !== `${EVISAS_PERSONAL_PAGE_COPY[lang].label}${lang === "bn" ? " (নতুন ট্যাবে খুলবে)" : " (opens in a new tab)"}` ||
+      personalPageCta.getAttribute("data-evisa-action") !== "secondary"
+    ) homeIssues.push(`${lang}: missing or incorrect secondary URAL personal-page button`);
     if ((section?.querySelector("figcaption")?.textContent ?? "") !== EVISAS_HOME_COPY[lang].bannerCaption) homeIssues.push(`${lang}: square caption is not the single ad label`);
     const partnerActions = section ? [...section.querySelectorAll('a[href^="https://evisas.com/"]')].filter((link) => !link.hasAttribute("data-evisa-creative")) : [];
-    if (partnerActions.length !== 1 || !partnerActions[0]?.closest(".home-evisa-ad")) homeIssues.push(`${lang}: partner action is not the single button under the creative`);
+    if (partnerActions.length !== 2 || partnerActions.some((link) => !link.closest(".home-evisa-ad"))) homeIssues.push(`${lang}: primary and secondary partner buttons are not both under the creative`);
     const primaryCtaClass = section?.querySelector('a[data-affiliate-placement="evisas_home_banner_cta"]')?.getAttribute("class") ?? "";
     const consentBtn = section?.querySelector("button[data-evisa-consent-trigger]");
     const consentBtnClass = consentBtn?.getAttribute("class") ?? "";
@@ -147,18 +156,51 @@ export function checkEvisaIntegration(dist: string, check: (ok: boolean, label: 
     }
     if (section?.querySelector("footer, .home-evisa-links") || section?.querySelector('a[href="/visa"], a[href="/bn/visa"]')) homeIssues.push(`${lang}: removed disclosure footer or guide button came back`);
   }
-  check(homeIssues.length === 0, `both homepages contain one large-heading eVisas section, a short hook, square creative and consent-safe widget fallback [${homeIssues.join("; ")}]`);
+  check(homeIssues.length === 0, `both homepages contain one large-heading eVisas section, a short hook, square creative, two partner handoffs and consent-safe widget fallback [${homeIssues.join("; ")}]`);
+
+  const personalPageIssues: string[] = [];
+  for (const lang of ["en", "bn"] as const) {
+    for (const file of ["index.html", "visa.html", "visa-assistance.html"]) {
+      const saved = fs.readFileSync(path.join(dist, lang === "bn" ? "bn" : "", file), "utf8");
+      const page = parse(saved);
+      const links = page.querySelectorAll('a[data-evisa-personal-page]');
+      const link = links[0];
+      if (
+        links.length !== 1 ||
+        !link ||
+        link.getAttribute("href") !== EVISAS_PERSONAL_PAGE_URL ||
+        link.getAttribute("target") !== "_blank" ||
+        link.getAttribute("data-evisa-action") !== "secondary" ||
+        !["noopener", "noreferrer", "sponsored"].every((token) => link.getAttribute("rel")?.split(/\s+/).includes(token)) ||
+        !link.textContent.includes(EVISAS_PERSONAL_PAGE_COPY[lang].label)
+      ) personalPageIssues.push(`${lang}/${file}: missing or incorrect personal-page CTA`);
+    }
+  }
+  for (const entry of cases.filter((item) => item.campaign !== "general")) {
+    for (const lang of ["en", "bn"] as const) {
+      const saved = fs.readFileSync(path.join(dist, lang === "bn" ? "bn" : "", entry.file), "utf8");
+      if (parse(saved).querySelector('a[data-evisa-personal-page]')) {
+        personalPageIssues.push(`${lang}/${entry.file}: generic personal-page CTA leaked into destination campaign`);
+      }
+    }
+  }
+  check(
+    personalPageIssues.length === 0,
+    `URAL personal-page CTA appears once on each general eVisas surface and never on destination campaigns [${personalPageIssues.join("; ")}]`,
+  );
+
   const repoRoot = path.join(dist, "..");
   const appSource = fs.readFileSync(path.join(repoRoot, "src", "App.tsx"), "utf8");
   check((appSource.match(/<EvisaHomeSection\b/g) ?? []).length === 1 && !/EvisaHome(?:Card|Banner)/.test(appSource) && appSource.indexOf("<EvisaHomeSection") < appSource.indexOf('id="destinations-section"') && appSource.indexOf('id="airport-code-reference"') > appSource.indexOf('id="destinations-section"') && appSource.indexOf("<EvisaHomeSection") < appSource.indexOf('<TravelEssentials country='), "the homepage runs flight search, then eVisas, then the destination cards and the airport-code reference, then Travel Essentials");
-  const evisaSuspenseWindow = appSource.slice(Math.max(0, appSource.indexOf("<EvisaHomeSection") - 1800), appSource.indexOf("<EvisaHomeSection") + 120);
+  const evisaSuspenseWindow = appSource.slice(Math.max(0, appSource.indexOf("<EvisaHomeSection") - 2400), appSource.indexOf("<EvisaHomeSection") + 120);
   check(
     !/fallback=\{\s*null\s*\}/.test(evisaSuspenseWindow) &&
       evisaSuspenseWindow.includes("resolvePartnerUrl(AFFILIATE_LINKS.evisas)") &&
       evisaSuspenseWindow.includes("data-evisa-skeleton") &&
       evisaSuspenseWindow.includes('aria-hidden="true"') &&
       evisaSuspenseWindow.includes("home-evisa-widget-slot--live") &&
-      evisaSuspenseWindow.includes("home-evisa-skeleton-square"),
+      evisaSuspenseWindow.includes("home-evisa-skeleton-square") &&
+      evisaSuspenseWindow.includes("home-evisa-skeleton-actions"),
     "homepage EvisaHomeSection uses a pause-gated, aria-hidden, dimension-matched Suspense placeholder instead of fallback={null}",
   );
   const evisaCss = fs.readFileSync(path.join(repoRoot, "src", "styles", "evisa.css"), "utf8");
@@ -175,10 +217,43 @@ export function checkEvisaIntegration(dist: string, check: (ok: boolean, label: 
       containerRules.includes("500px") &&
       containerRules.includes("580px") &&
       !containerRules.includes(".home-evisa-consent") &&
-      evisaCss.includes(".home-evisa-skeleton"),
+      evisaCss.includes(".home-evisa-skeleton") &&
+      evisaCss.includes(".home-evisa-skeleton-actions::before") &&
+      evisaCss.includes(".home-evisa-skeleton-actions::after"),
     "evisa.css keeps 500px/580px mobile height for the live iframe while keeping the unconsented fallback compact, zoom-safe (no fixed height) and 340px-balanced on desktop",
   );
   const evisaPanelSrc = fs.readFileSync(path.join(repoRoot, "src", "components", "EvisaPanels.tsx"), "utf8");
+
+  // Design-system review for the two-level CTA hierarchy. These assertions use
+  // rendered markup rather than source strings so a future class-builder change
+  // must preserve the actual public affordance on both light and navy surfaces.
+  {
+    const hasClasses = (node: { getAttribute(name: string): string | null } | null, tokens: string[]) => {
+      const classes = node?.getAttribute("class")?.split(/\s+/) ?? [];
+      return tokens.every((token) => classes.includes(token));
+    };
+    const home = parse(render(React.createElement(EvisaHomeSection, { lang: "bn" })));
+    const homePrimary = home.querySelector('[data-affiliate-placement="evisas_home_banner_cta"]');
+    const homeSecondary = home.querySelector('[data-affiliate-placement="evisas_home_personal_page"]');
+    const visaHubSecondary = parse(render(React.createElement(EvisaPersonalPageLink, { lang: "en", placement: "design-check" }))).querySelector("a");
+    const assistance = parse(render(React.createElement(VisaAssistancePage, { lang: "en", onNavigate: () => undefined })));
+    const assistancePrimary = assistance.querySelector('[data-affiliate-placement="evisas_visa_assistance_primary"]');
+    const assistanceSecondary = assistance.querySelector('[data-affiliate-placement="evisas_visa_assistance_personal_page"]');
+    const assistanceBody = assistance.querySelector('[data-evisa-assistance-copy="body"]');
+    const assistanceDisclosure = assistance.querySelector('[data-evisa-assistance-copy="disclosure"]');
+    check(
+      hasClasses(homePrimary, ["min-h-11", "sm:min-h-12", "rounded-action", "bg-brand-gold", "font-bold", "evisa-cta-wrap", "focus-visible:ring-brand-gold-dark"]) &&
+        hasClasses(homeSecondary, ["min-h-11", "rounded-control", "border-border-default", "bg-bg-white", "font-semibold", "evisa-cta-wrap", "focus-visible:ring-brand-gold-dark"]) &&
+        hasClasses(visaHubSecondary, ["min-h-11", "rounded-control", "border-border-default", "bg-bg-white", "font-semibold", "evisa-cta-wrap"]) &&
+        hasClasses(assistancePrimary, ["min-h-11", "sm:min-h-12", "rounded-action", "bg-brand-gold", "font-bold", "evisa-cta-wrap", "focus-visible:ring-offset-brand-navy"]) &&
+        hasClasses(assistanceSecondary, ["min-h-11", "rounded-control", "border-white/30", "bg-white/10", "font-semibold", "text-white", "evisa-cta-wrap", "focus-visible:ring-offset-brand-navy"]) &&
+        hasClasses(assistanceBody, ["text-white/75"]) &&
+        hasClasses(assistanceDisclosure, ["text-white/70"]) &&
+        /\.evisa-cta-wrap\s*\{[^}]*white-space:\s*normal;[^}]*text-wrap:\s*balance;/s.test(evisaCss),
+      "eVisas CTAs follow URAL v2 primary/secondary hierarchy, brand tones, focus rings, tap targets and wrap-safe EN/BN labels",
+    );
+  }
+
   {
     const prevWin = (globalThis as { window?: unknown }).window;
     const prevDoc = (globalThis as { document?: unknown }).document;
@@ -478,6 +553,7 @@ export function checkEvisaIntegration(dist: string, check: (ok: boolean, label: 
       render(React.createElement(EvisaHomeSection, { lang: "en" })) === "" &&
       Object.keys(EVISAS_BLOG_PLACEMENTS).every((slug) => render(React.createElement(EvisaBlogBanner, { slug, lang: "bn" })) === "") &&
       Object.keys(expectedUrls).filter((key) => key !== "general").every((key) => evisasCampaignUrl(key as EvisaCampaignKey) === "") &&
+      evisasPersonalPageUrl() === "" &&
       resolveBlogAffiliateUrl({ provider: "evisas", campaign: "morocco", headline: "", body: "" }) === "";
     check(allHidden, "pausing eVisas removes account/campaign links and their panels across both renderers");
   } finally {
@@ -552,9 +628,26 @@ export function checkEvisaIntegration(dist: string, check: (ok: boolean, label: 
       const caption = bannerContainer.querySelector("figcaption")?.textContent ?? "";
       if (!adWords.every((word) => caption.includes(word))) vaIssues.push(`${lang}: ad not labelled`);
     }
-    if (!active && bannerContainer) vaIssues.push(`${lang}: banner present while paused`);
+    const primaryApplyLink = root.querySelector('[data-affiliate-placement="evisas_visa_assistance_primary"]');
+    const personalPageLinks = root.querySelectorAll('[data-affiliate-placement="evisas_visa_assistance_personal_page"]');
+    const personalPageLink = personalPageLinks[0];
+    if (active && (
+      !primaryApplyLink ||
+      primaryApplyLink.getAttribute("href") !== expectedUrls.general ||
+      primaryApplyLink.getAttribute("target") !== "_blank" ||
+      !["noopener", "noreferrer", "sponsored"].every((token) => primaryApplyLink.getAttribute("rel")?.split(/\s+/).includes(token))
+    )) vaIssues.push(`${lang}: primary application anchor incorrect`);
+    if (active && (
+      personalPageLinks.length !== 1 ||
+      !personalPageLink ||
+      personalPageLink.getAttribute("href") !== EVISAS_PERSONAL_PAGE_URL ||
+      personalPageLink.getAttribute("target") !== "_blank" ||
+      !["noopener", "noreferrer", "sponsored"].every((token) => personalPageLink.getAttribute("rel")?.split(/\s+/).includes(token)) ||
+      !personalPageLink.textContent.includes(lang === "bn" ? "URAL-এর eVisas পার্টনার পেজ দেখুন" : "Visit URAL’s eVisas partner page")
+    )) vaIssues.push(`${lang}: secondary personal-page anchor incorrect`);
+    if (!active && (bannerContainer || primaryApplyLink || personalPageLink)) vaIssues.push(`${lang}: eVisas placement present while paused`);
   }
-  check(vaIssues.length === 0, `eVisas /visa-assistance placement matches React, keeps exact campaign URL and shows disclosed ad [${vaIssues.join("; ")}]`);
+  check(vaIssues.length === 0, `eVisas /visa-assistance placement matches React, keeps exact primary and secondary partner URLs, and shows disclosed ads [${vaIssues.join("; ")}]`);
   const fixture = '<a href="https://evisas.com/?ref=uraltravel&amp;sid=dubai" target="_blank" rel="noopener noreferrer sponsored" data-affiliate-placement="test">UAE visa options</a>';
   check(inspectLinks(fixture, expectedUrls.uae) && !inspectLinks(fixture.replace("sid=dubai", "sid=thailand"), expectedUrls.uae) && !inspectLinks(fixture.replace(" noreferrer sponsored", " noreferrer"), expectedUrls.uae), "eVisas attribution guard rejects a wrong destination campaign and a missing sponsored label (negative controls)");
   window.happyDOM.abort();
