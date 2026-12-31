@@ -22,6 +22,8 @@ seoTitleBn: "ট্রাভেল অ্যাফিলিয়েট মা�
 seoDescriptionBn: "Ural Travel তৈরির স্বচ্ছ বিবরণ, বাস্তব আয়ের রিপোর্টের অর্থ এবং অ্যাফিলিয়েট আয়ের পেছনের কাজ ও অনিশ্চয়তা।"
 snippet: "Travel affiliate marketing can generate income, but a click is not a commission and results are not guaranteed. This account explains the publishing work, partner terms and evidence needed to evaluate the model. URAL publishes travel information, official-source links and affiliate handoffs, with questions answered through WhatsApp or the contact form."
 snippetBn: "ট্রাভেল অ্যাফিলিয়েট মার্কেটিং থেকে আয় হতে পারে, কিন্তু ক্লিক মানেই কমিশন নয় এবং ফল নিশ্চিত নয়। এই লেখায় প্রকাশনার কাজ, পার্টনারের শর্ত ও মডেলটি মূল্যায়নের প্রমাণ ব্যাখ্যা করা হয়েছে। URAL ভ্রমণের তথ্য, সরকারি সূত্র ও অ্যাফিলিয়েট লিংক প্রকাশ করে; প্রশ্নের উত্তর দেয় WhatsApp বা contact form-এ।"
+faqHeadingEn: "Frequently Asked Questions"
+faqHeadingBn: "সচরাচর জিজ্ঞাসা"
 references:
   - name: "Travelpayouts — For bloggers and website owners"
     nameBn: "Travelpayouts — ব্লগার ও ওয়েবসাইট মালিকদের জন্য"
@@ -159,8 +161,17 @@ I don't want to sell you a dream. I want to document the experiment. **Ural Trav
 
 **This is only the beginning. Let's see where this road goes.**
 
-<!-- lang:bn -->
+Frequently Asked Questions
+Does travel affiliate marketing guarantee income?
+No. A click is not money: a booking may stay pending, be cancelled or fail to qualify, and any step from useful content to payout can fail.
+Is travel affiliate marketing passive income?
+Not in the early stage. Research, writing, building, traffic, updates and waiting all take work; any passive element is a possible result of building an asset, not a shortcut.
+How much does it cost to start?
+You can begin cheaply, but starting for free is not the same as running it seriously. Hosting, tools, design, content and travel may all cost money, and time is another cost.
+What has Ural Travel earned so far?
+No meaningful affiliate income yet. This article is a record of the attempt; the numbers will be published when they are real.
 
+<!-- lang:bn -->
 এখনো জানি না।
 
 সত্যি বলতে, এই কথাটিই দিয়ে শুরু করা সবচেয়ে সৎ। ট্রাভেল অ্যাফিলিয়েট মার্কেটিং সত্যিকারের ব্যবসা হতে পারে কি না, তা জানতেই আমি **Ural Travel** তৈরি করছি—অন্য কারও আয়ের স্ক্রিনশট বা ঘুমিয়ে ঘুমিয়ে হাজার ডলার আয়ের প্রতিশ্রুতি নয়। এখন পর্যন্ত Ural Travel থেকে আমার উল্লেখযোগ্য অ্যাফিলিয়েট আয় হয়নি। তবে বুঝেছি, এই মডেল বাস্তব; আর অনেকে যতটা সহজ বলে, বাস্তবে তার চেয়ে অনেক কঠিন।
@@ -252,3 +263,13 @@ Ural Travel-এ আমি যে নেটওয়ার্ক ব্যবহ�
 আমি স্বপ্ন বিক্রি করতে চাই না। পরীক্ষাটি নথিভুক্ত করতে চাই। **Ural Travel আমার পরীক্ষা।** তৈরি করছি, উন্নত করছি, যাচাই করছি এবং ফল দেখছি। হয়তো এক বছর পর অন্য সংখ্যা নিয়ে ফিরব; হয়তো নয়। অন্তত সংখ্যাগুলো সত্য হবে। “৩০ দিনে $10,000 আয়” গল্পের চেয়ে আমার কাছে সেটিই মূল্যবান।
 
 **এটি কেবল শুরু। দেখা যাক, এই পথ কোথায় নিয়ে যায়।**
+
+সচরাচর জিজ্ঞাসা
+ট্রাভেল অ্যাফিলিয়েট মার্কেটিং কি আয়ের নিশ্চয়তা দেয়?
+না। ক্লিক মানেই টাকা নয়: বুকিং পেন্ডিং থাকতে পারে, বাতিল হতে পারে বা যোগ্যতা পূরণ না করতে পারে—উপকারী কনটেন্ট থেকে পেআউট পর্যন্ত প্রতিটি ধাপ ব্যর্থ হতে পারে।
+ট্রাভেল অ্যাফিলিয়েট মার্কেটিং কি প্যাসিভ ইনকাম?
+শুরুতেই নয়। গবেষণা, লেখা, সাইট তৈরি, ট্রাফিক, হালনাগাদ ও অপেক্ষা—সবই শ্রমসাপেক্ষ; প্যাসিভ অংশ সম্পদ তৈরির সম্ভাব্য ফল, শর্টকাট নয়।
+শুরু করতে কত খরচ হয়?
+কম খরচে শুরু করা যায়, কিন্তু “বিনামূল্যে শুরু সম্ভব” আর “গুরুত্ব দিয়ে চালানো” এক কথা নয়। হোস্টিং, টুল, ডিজাইন, কনটেন্ট ও ভ্রমণে খরচ হতে পারে, আর সময়ও একটি খরচ।
+Ural Travel থেকে এখন পর্যন্ত কত আয় হয়েছে?
+উল্লেখযোগ্য অ্যাফিলিয়েট আয় এখনো হয়নি। এই লেখা চেষ্টার বিবরণ; বাস্তব সংখ্যা এলে তা প্রকাশ করা হবে।
