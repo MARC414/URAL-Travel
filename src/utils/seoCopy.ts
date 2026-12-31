@@ -32,7 +32,7 @@ export const PRIORITY_SEO_COPY: Record<string, SeoCopy> = {
   "/blog/hajj-registration-bangladesh-government-vs-private-package-cost": {
     title: "Hajj Registration in Bangladesh: Process & Packages | URAL",
     description:
-      "Hajj 2027 registration from Bangladesh: the supplied MoRA notice lists a 24 September 2026 cutoff. Check hajj.gov.bd for later notices; 2027 package prices were not established in the supplied sources.",
+      "Hajj 2027 registration from Bangladesh: the MoRA notice lists a 24 September 2026 cutoff. Check hajj.gov.bd for later notices; no 2027 price was established.",
   },
   "/blog/dual-currency-card-endorsement-bangladesh": {
     title: "Dual-Currency Card Endorsement in Bangladesh | URAL",
@@ -40,7 +40,7 @@ export const PRIORITY_SEO_COPY: Record<string, SeoCopy> = {
       "Learn how foreign-currency endorsement works for Bangladeshi travelers, what to ask your bank and how to prepare a card for overseas payments.",
   },
   "/blog/thailand-evisa-bangladesh-thaievisa-document-bank-balance-guide": {
-    title: "Thailand e-Visa from Bangladesh: Documents & Bank Balance Guide | URAL",
+    title: "Thailand e-Visa: Documents & Bank Balance | URAL",
     description:
       "Review Thailand visa planning from Bangladesh, including document preparation, financial evidence and application steps. Confirm current rules.",
   },
@@ -70,14 +70,14 @@ export const PRIORITY_SEO_COPY: Record<string, SeoCopy> = {
       "Compare family-trip ideas from Dhaka by destination, entry requirements and broad budget considerations before choosing where to go.",
   },
   "/blog/bangladesh-epassport-application-renewal-64-districts-fee-guide": {
-    title: "Bangladesh e-Passport Fees 2026: 48 vs 64 Pages, Renewal & RPO List | URAL",
+    title: "Bangladesh e-Passport Fees 2026 | URAL",
     description:
       "Review Bangladesh e-passport application and renewal steps, required documents and official guidance before booking international travel.",
   },
   "/blog/flight-delay-cancellation-lost-baggage-compensation-bangladesh-airhelp": {
-    title: "Flight Delay, Cancellation & Baggage Compensation Guide | URAL",
+    title: "Flight Delay & Baggage Compensation | URAL",
     description:
-      "Understand international passenger rights for flight disruptions and baggage under EC 261, UK 261, Turkey's SHY-YOLCU regulation, Saudi GACA rules and the Montreal Convention.",
+      "Passenger rights for flight disruption and baggage under EC 261, UK 261, Turkey's SHY-YOLCU regulation, Saudi GACA rules and the Montreal Convention.",
   },
   "/blog/top-airlines-from-dhaka-baggage-rules-biman-saudia-emirates-qatar-us-bangla": {
     title: "Airlines from Dhaka: Routes & Baggage Guide | URAL",
@@ -90,7 +90,7 @@ export const PRIORITY_SEO_COPY: Record<string, SeoCopy> = {
       "Compare Nepal and Thailand for a first international trip from Bangladesh across visa rules, BDT flight and hotel costs, halal food and family comfort.",
   },
   "/blog/hotel-savings-guide-bangkok-kl-dubai": {
-    title: "Compare Hotel Areas and Booking Terms in Bangkok, Kuala Lumpur & Dubai | URAL",
+    title: "Compare Hotel Areas: Bangkok, KL & Dubai | URAL",
     description:
       "Compare hotel areas, then review the same room/date basis and checkout total on partner sites. No fixed rates or savings claims are presented.",
   },
@@ -110,7 +110,7 @@ export const PRIORITY_SEO_COPY: Record<string, SeoCopy> = {
       "Compare exact Makkah/Madinah rooms and access routes; check HHR baggage, basic fares, transfers and ticket conditions before booking.",
   },
   "/blog/umrah-with-elderly-parents-bangladesh-wheelchair-medical-guide": {
-    title: "Umrah with Elderly Parents: Wheelchair & Mobility Guide | URAL",
+    title: "Umrah with Elderly Parents: Mobility | URAL",
     description:
       "Request airline wheelchair help at booking, check device approval, use the Grand Mosque's free wheelchairs or Tanaqol carts, and verify the actual hotel route.",
   },
@@ -147,13 +147,13 @@ export const PRIORITY_SEO_COPY: Record<string, SeoCopy> = {
   "/blog/official-zamzam-water-dates-gold-customs-rules-jeddah-dhaka-airport": {
     title: "Zamzam, Dates & Gold Limits for Dhaka Arrivals | URAL",
     description:
-      "One 5L Zamzam bottle at SAR 12.50, no dates kilogram allowance, and 100 g of gold ornaments or a declared 117 g bar once a year — what the operators and NBR actually publish.",
+      "One 5L Zamzam bottle at SAR 12.50, no dates kilogram allowance, and 100 g of gold ornaments or a declared 117 g bar once a year — per the operators and NBR.",
   },
 
   "/blog/bangladeshi-halal-food-guide-makkah-madinah-budget-meals": {
     title: "Bangladeshi & Pakistani Food in Makkah & Madinah | URAL",
     description:
-      "Where the documented South Asian kitchens are, how to check a restaurant at the door, and why this guide prints no per-plate price — verified against SFDA, Balady and the operators.",
+      "Where the South Asian kitchens are, how to check a restaurant at the door, and why this guide prints no per-plate price — verified with SFDA and Balady.",
   },
 
   "/blog/makkah-madinah-badr-taif-historical-ziyarah-taxi-guide": {
@@ -212,7 +212,7 @@ export const PRIORITY_SEO_COPY: Record<string, SeoCopy> = {
       "Plan a Bangkok medical checkup from Bangladesh: booking Bumrungrad or Bangkok Hospital appointments, free Bengali interpreters, visas and BDT package costs.",
   },
   "/blog/best-travel-esim-and-schengen-travel-insurance-bangladesh-guide": {
-    title: "Travel eSIM & Insurance from Bangladesh: Oman & Schengen | URAL",
+    title: "Travel eSIM & Insurance from Bangladesh | URAL",
     description:
       "Compare travel eSIM options with mobile roaming, check Oman data packages, review EUR 30,000 Schengen visa medical insurance rules and family policy exclusions.",
   },

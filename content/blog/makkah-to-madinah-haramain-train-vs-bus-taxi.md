@@ -17,10 +17,10 @@ updatedAt: "2026-11-08"
 coverImage: haramain_platform_20261108
 coverAltEn: A high-speed Haramain train at a desert station platform in late afternoon light.
 coverAltBn: বিকেলের আলোয় মরুভূমির স্টেশন প্ল্যাটফর্মে হারামাইন হাই-স্পিড ট্রেন।
-seoTitle: "Makkah to Madinah Transport: Train vs VIP Bus vs Private Van (2026)"
-seoDescription: "The Haramain train is quick on the rails but slower door to door. Compare station transfers, the 25 kg one-bag rule, VIP coach luggage space and private van group pricing."
+seoTitle: "Makkah to Madinah: Train vs Bus vs Private Van (2026)"
+seoDescription: "The Haramain train is quick on the rails but slower door to door. Compare station transfers, the 25 kg one-bag rule, VIP coach luggage and private van pricing."
 seoTitleBn: "মক্কা থেকে মদিনা: ট্রেন, ভিআইপি বাস ও প্রাইভেট ভ্যান (২০২৬)"
-seoDescriptionBn: "হারামাইন ট্রেন লাইনে দ্রুত, কিন্তু দরজা-থেকে-দরজা ধীর। স্টেশন ট্রান্সফার, ২৫ কেজি এক-ব্যাগ নিয়ম, ভিআইপি কোচের লাগেজ জায়গা আর প্রাইভেট ভ্যানের দলগত দাম মিলিয়ে দেখুন।"
+seoDescriptionBn: "হারামাইন ট্রেন লাইনে দ্রুত, কিন্তু দরজা-থেকে-দরজা ধীর। স্টেশন ট্রান্সফার, ২৫ কেজি এক-ব্যাগ নিয়ম, ভিআইপি কোচের লাগেজ আর প্রাইভেট ভ্যানের দাম।"
 snippet: "The Haramain high-speed train covers Makkah to Madinah in about two hours and twenty minutes on the rails, but station transfers, security and taxi queues stretch the real door-to-door time to roughly four and a half to five and a half hours. The train also enforces a strict one-bag, 25 kg limit per passenger, which matters more than the timetable for a family with heavy luggage. For five or more travellers a private van is often cheaper and gentler; for solo travellers and couples the train still wins."
 snippetBn: "হারামাইন হাই-স্পিড ট্রেন মক্কা থেকে মদিনা লাইনে প্রায় দুই ঘণ্টা বিশ মিনিটে যায়, কিন্তু স্টেশন ট্রান্সফার, নিরাপত্তা ও ট্যাক্সির লাইন মিলিয়ে আসল দরজা-থেকে-দরজা সময় প্রায় সাড়ে চার থেকে সাড়ে পাঁচ ঘণ্টা। ট্রেনে প্রতি যাত্রীর জন্য এক ব্যাগ, ২৫ কেজি—এই কঠিন নিয়মটি ভারী লাগেজের পরিবারের জন্য সময়সূচির চেয়েও জরুরি। পাঁচজন বা বেশি হলে প্রাইভেট ভ্যান প্রায়ই সস্তা ও সহজ; একা বা দম্পতির জন্য ট্রেনই এগিয়ে।"
 faqHeadingEn: "8. Frequently Asked Questions"

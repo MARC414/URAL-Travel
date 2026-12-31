@@ -17,7 +17,7 @@ coverImage: kathmandu_coxs_bazar_route_20261227
 coverAltEn: "An airplane wing crossing from Himalayan mountains toward a tropical coastline at dawn."
 coverAltBn: "সূর্যোদয়ে হিমালয় থেকে গ্রীষ্মমণ্ডলীয় উপকূলের দিকে উড়ন্ত বিমানের ডানা।"
 seoTitle: "Kathmandu–Cox's Bazar Flights: No Direct Route Yet | URAL"
-seoDescription: "No confirmed scheduled Kathmandu–Cox's Bazar service was found on 15 October 2026. Check the Dhaka connection search path, a dated domestic fare and Nepali visitor visa rules."
+seoDescription: "No confirmed scheduled Kathmandu–Cox's Bazar service was found on 15 October 2026. Check the Dhaka connection path, a domestic fare and Nepali visa rules."
 seoTitleBn: "কাঠমান্ডু–কক্সবাজার ফ্লাইট: সরাসরি রুট নেই | URAL"
 seoDescriptionBn: "১৫ অক্টোবর ২০২৬-এ কাঠমান্ডু–কক্সবাজার নির্ধারিত ফ্লাইট নিশ্চিত হয়নি। ঢাকা হয়ে সংযোগ, domestic fare-এর নমুনা এবং নেপালি পর্যটকদের ভিসা-নিয়ম দেখুন।"
 snippet: "As of 15 October 2026, our review found no confirmed scheduled passenger service from Kathmandu (KTM) to Cox's Bazar (CXB). The reported route is a proposal, not a published flight. Test KTM–DAC–CXB in Biman's multi-city search, but verify a priced itinerary, ticket/PNR, baggage and connection terms. NOVOAIR's dated BDT 5,349 result covers only the DAC–CXB domestic leg."

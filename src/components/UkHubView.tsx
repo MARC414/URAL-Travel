@@ -29,6 +29,9 @@ const UK_HUB_ALLOWLIST = new Set([
   // UK-market family experience guide: the slug does not contain "uk", but its
   // audience is UK travellers and it belongs with the UK Umrah cluster.
   "umrah-with-young-children-family-trip-notes",
+  // UK eSIM signal test: slug has no "uk" token, but /uk/umrah already lists it
+  // among the 12 UK Umrah guides, so /uk must not link 11 of the 12.
+  "airalo-vs-stc-makkah-esim-test",
 ]);
 
 export function isUkHubPost(slug: string): boolean {
@@ -112,9 +115,9 @@ export default function UkHubView() {
         {/* GUIDES SECTION — blog-index card pattern with thumbnails */}
         <section id="uk-guides-section" aria-labelledby="uk-hub-title" className="mb-16">
           <div className="mb-8">
-            <h1 id="uk-hub-title" className="font-serif text-3xl sm:text-4xl font-bold text-brand-navy">
+            <h2 id="uk-hub-title" className="font-serif text-3xl sm:text-4xl font-bold text-brand-navy">
               Guides for UK Travellers
-            </h1>
+            </h2>
             <p className="text-slate-600 mt-3 max-w-2xl leading-relaxed">
               {desc}
             </p>

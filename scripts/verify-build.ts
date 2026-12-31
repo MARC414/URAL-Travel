@@ -475,7 +475,9 @@ check(
   // structural (new routes), not prose.
   // Raised to 145 KB on 31 December 2026 for the Airalo vs STC Makkah eSIM
   // guide, a new English-only route at 141 KB measured; this is the same
-  // structural entry growth described above.
+  // structural entry growth described above. The women's guide clothing
+  // upgrade (calendar day 19) also landed that day and took the index from
+  // 143,319 to 143,400 bytes gzip on its own.
   searchIndexGzipBytes <= 145 * 1024,
   `the bilingual site-search index stays under 145 KB gzip (${Math.ceil(searchIndexGzipBytes / 1024)} KB)`
 );
@@ -4631,6 +4633,27 @@ if (rss) {
   );
 }
 
+// --- llms.txt: the AI answer-engine index (doc 12 §5) -----------------------
+
+const llms = read(path.join(DIST_DIR, "llms.txt"));
+check(llms !== null, "dist/llms.txt generated");
+if (llms) {
+  const listed = new Set(
+    [...llms.matchAll(/https:\/\/uraltravel\.co\.uk\/blog\/([a-z0-9-]+)/g)].map((m) => m[1])
+  );
+  const missing = BLOG_DATA.map((post) => post.slug).filter((slug) => !listed.has(slug));
+  check(
+    missing.length === 0,
+    missing.length === 0
+      ? `llms.txt lists all ${BLOG_DATA.length} English articles with their last-updated date`
+      : `${missing.length} article(s) missing from llms.txt: ${missing.slice(0, 5).join(", ")}`
+  );
+  check(
+    /^Last updated: \d{4}-\d{2}-\d{2}$/m.test(llms),
+    "llms.txt carries a dated 'Last updated' line (doc 12 §5)"
+  );
+}
+
 // --- 13. Blog body split (constants.ts -> lazily loaded blogContent.ts) ------
 //
 // The 43 English article bodies used to sit in constants.ts, which every page
@@ -5241,6 +5264,63 @@ check(
     ? `all ${prerenderedRouteFiles.length} route meta descriptions are distinct`
     : `${duplicateRouteDescriptions.length} duplicate meta description(s): ` +
         duplicateRouteDescriptions.slice(0, 3).join("; ")
+);
+
+// Blog meta descriptions: a hand-written `seoDescription` / `seoDescriptionBn`
+// is emitted verbatim, bypassing compactDescription. SERPs truncate past ~160
+// characters mid-sentence, so the blog routes are held to that ceiling (doc 18
+// §2 B). Non-blog route copy is not gated here.
+const longBlogMetaDescriptions: string[] = [];
+for (const file of prerenderedRouteFiles) {
+  const rel = path.relative(DIST_DIR, file);
+  if (!/(^|\/)blog\/[^/]+\.html$/.test(rel)) continue;
+  const html = read(file) ?? "";
+  const raw = html.match(/<meta name="description" content="([^"]*)"\s*\/>/)?.[1] ?? "";
+  const description = raw.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+  if (description.length > 160) longBlogMetaDescriptions.push(`${rel} (${description.length})`);
+}
+check(
+  longBlogMetaDescriptions.length === 0,
+  longBlogMetaDescriptions.length === 0
+    ? "every blog route meta description fits the 160-character SERP budget"
+    : `${longBlogMetaDescriptions.length} blog meta description(s) exceed 160 characters: ` +
+        longBlogMetaDescriptions.slice(0, 5).join("; ")
+);
+
+// Same SERP budget for the blog <title>: Google truncates around 60 characters,
+// and a hand-written `seoTitle` / `seoTitleBn` bypasses compactTitle.
+const longBlogTitles: string[] = [];
+for (const file of prerenderedRouteFiles) {
+  const rel = path.relative(DIST_DIR, file);
+  if (!/(^|\/)blog\/[^/]+\.html$/.test(rel)) continue;
+  const html = read(file) ?? "";
+  const raw = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
+  const title = raw.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+  if (title.length > 60) longBlogTitles.push(`${rel} (${title.length}): ${title.slice(0, 64)}`);
+}
+check(
+  longBlogTitles.length === 0,
+  longBlogTitles.length === 0
+    ? "every blog route <title> fits the 60-character SERP budget"
+    : `${longBlogTitles.length} blog title(s) exceed 60 characters: ` +
+        longBlogTitles.slice(0, 5).join("; ")
+);
+
+// One <h1> per page: /uk shipped two ("United Kingdom Travel Hub" hero + a
+// demoted-now "Guides for UK Travellers") until doc 18 §2 E. verify:build had
+// no global guard, so the same drift on any other route went unnoticed.
+const multiH1Routes: string[] = [];
+for (const file of prerenderedRouteFiles) {
+  const html = read(file) ?? "";
+  const count = (html.match(/<h1\b/gi) ?? []).length;
+  if (count !== 1) multiH1Routes.push(`${path.relative(DIST_DIR, file)} (${count} h1)`);
+}
+check(
+  multiH1Routes.length === 0,
+  multiH1Routes.length === 0
+    ? "every prerendered route carries exactly one <h1>"
+    : `${multiH1Routes.length} route(s) do not carry exactly one <h1>: ` +
+        multiH1Routes.slice(0, 5).join("; ")
 );
 
 
@@ -7768,13 +7848,13 @@ for (const locale of ["en", "bn"] as const) {
     return Boolean(note && candidate.includes(normalizeStructuredText(note.title)) && candidate.includes(normalizeStructuredText(note.text)));
   };
   check(
-    post?.updatedAt === "2026-10-19" && post.references?.length === 10 &&
+    post?.updatedAt === "2026-12-31" && post.references?.length === 13 &&
       post.references.every((reference) => html.includes(`href="${reference.url}"`)) &&
       procedures.length === 1 && procedures[0]["@id"] === `${SITE_ORIGIN}${locale === "bn" ? "/bn" : ""}/blog/${WOMEN_UMRAH_SLUG}#howto-women-rawdah-preparation` &&
       Array.isArray(procedures[0].step) && procedures[0].step.length === 4 &&
       Array.isArray(faq?.mainEntity) && faq.mainEntity.length === 7 &&
       notes.every((note) => !JSON.stringify(procedures).includes(note.text)),
-    `${locale} women-specific output preserves ten sources, update, four appointment-preparation steps and seven FAQs`
+    `${locale} women-specific output preserves thirteen sources, update, four appointment-preparation steps and seven FAQs`
   );
   check(
     [...html.matchAll(/data-traveller-check="([^"]+)"/g)].map((match) => match[1]).join(",") === WOMEN_NOTE_KEYS.join(",") &&
@@ -7874,11 +7954,11 @@ for (const locale of ["en", "bn"] as const) {
     return Boolean(note && candidate.includes(normalizeStructuredText(note.title)) && candidate.includes(normalizeStructuredText(note.text)));
   };
   check(
-    post?.updatedAt === "2026-10-19" && post.references?.length === 6 &&
+    post?.updatedAt === "2026-12-31" && post.references?.length === 7 &&
       post.references.every((reference) => html.includes(reference.url.replace(/&/g, "&amp;")) || html.includes(reference.url)) &&
       procedures.length === 0 &&
       Array.isArray(faq?.mainEntity) && faq.mainEntity.length === 6,
-    `${locale} Ihram guide output preserves six sources, update, six FAQs and no procedure schema`
+    `${locale} Ihram guide output preserves seven sources, update, six FAQs and no procedure schema`
   );
   check(
     [...html.matchAll(/data-traveller-check="([^"]+)"/g)].map((match) => match[1]).join(",") === IHRAM_NOTE_KEYS.join(",") &&

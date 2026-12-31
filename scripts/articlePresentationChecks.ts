@@ -14,7 +14,7 @@ import { isUkAudiencePost } from "../src/utils/blogAeoPanel";
 import { getBlogCoverImage } from "../src/utils/blogCoverImages";
 import { getBlogAeoSnippet50Words } from "../src/utils/blogSnippets";
 import { getRelatedBlogPosts } from "../src/utils/blogLinks";
-import { toIsoDate } from "../src/utils/schema";
+import { modifiedOnOrAfterPublished, toIsoDate } from "../src/utils/schema";
 import { toBengaliPath } from "../src/utils/localeRoutes";
 import { AFFILIATE_LINKS, RADICAL_STORAGE_BLOG_PLACEMENTS, resolvePartnerUrl } from "../src/components/AffiliatePartners";
 import type { BlogPost } from "../src/types";
@@ -43,7 +43,7 @@ function presentationProblems(html: string, post: BlogPost, canonical: BlogPost,
     problems.push("byline fields missing");
   }
   const dates = [...header.matchAll(/<time\b[^>]*dateTime="([^"]+)"/gi)].map((match) => match[1]);
-  if (!equal(dates, [toIsoDate(canonical.date), toIsoDate(canonical.updatedAt || canonical.date)])) problems.push("canonical publication/update dates changed");
+  if (!equal(dates, [toIsoDate(canonical.date), modifiedOnOrAfterPublished(canonical.date, canonical.updatedAt)])) problems.push("canonical publication/update dates changed");
   if (!header.includes(`src="${getBlogCoverImage(post.slug)}"`) || !header.includes('type="image/avif"') ||
       !/\bwidth="\d+"/.test(header) || !/\bheight="\d+"/.test(header) || !header.includes('loading="eager"')) {
     problems.push("responsive article cover missing");

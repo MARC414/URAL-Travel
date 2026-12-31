@@ -98,6 +98,37 @@ test("no built page publishes a future datePublished or dateModified", () => {
   assert.deepEqual(offenders, [], `built pages advertise a future date:\n  ${offenders.join("\n  ")}`);
 });
 
+test("no built page advertises a dateModified earlier than its datePublished", () => {
+  // `updatedAt` is the source-check date and may precede a scheduled publish
+  // date. Emitted as dateModified it would claim the page was modified before
+  // it existed, which Google discounts; the emission layer clamps it.
+  const offenders: string[] = [];
+  const walk = (dir: string): string[] =>
+    fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+      entry.isDirectory() ? walk(path.join(dir, entry.name)) : [path.join(dir, entry.name)],
+    );
+  const pages = fs.existsSync(DIST) ? walk(DIST).filter((file) => file.endsWith(".html")) : [];
+  assert.ok(pages.length > 100, `expected built HTML in dist/ (found ${pages.length}) — run npm run build first`);
+  for (const file of pages) {
+    const html = fs.readFileSync(file, "utf8");
+    const published = html.match(/"datePublished":"([^"]+)"/)?.[1]?.slice(0, 10);
+    if (!published) continue;
+    for (const match of html.matchAll(/"(dateModified|article:modified_time)":"?([^"<]+)"?/g)) {
+      const modified = match[2].slice(0, 10);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(modified) && modified < published) {
+        offenders.push(`${path.relative(DIST, file)}: ${match[1]}=${modified} < datePublished=${published}`);
+      }
+    }
+    for (const match of html.matchAll(/property="article:modified_time" content="([^"]+)"/g)) {
+      const modified = match[1].slice(0, 10);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(modified) && modified < published) {
+        offenders.push(`${path.relative(DIST, file)}: article:modified_time=${modified} < datePublished=${published}`);
+      }
+    }
+  }
+  assert.deepEqual(offenders, [], `built pages claim modification before publication:\n  ${offenders.join("\n  ")}`);
+});
+
 test("RSS date-only entries do not invent a future morning time", () => {
   const earlyDhaka = Date.parse("2026-12-08T18:01:00Z"); // 00:01 on 9 December in Dhaka
   const dateOnly = rssPublicationDate("December 9, 2026", false);

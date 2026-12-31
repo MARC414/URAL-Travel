@@ -12,14 +12,14 @@ author: Farhan Momen (Founder & Travel Editor)
 authorBn: ফারহান মোমেন (ফাউন্ডার ও ট্রাভেল এডিটর)
 readTime: 8 min read
 readTimeBn: ৮ মিনিট পঠন
-updatedAt: "2026-12-24"
+updatedAt: "2026-12-31"
 publishDate: "2026-11-15"
 coverImage: uk_umrah_visa_routes_20261227
 coverAltEn: "A traveler holding a phone with a blank screen beside a blank notebook and an open booklet."
 coverAltBn: "খালি স্ক্রিনের ফোন হাতে একজন ভ্রমণকারী, পাশে খালি নোটবুক ও খোলা বুকলেট।"
 seoTitle: "Umrah Visa for UK Passports (2026): ETA vs e-Visa vs Waiver"
-seoDescription: "Which Saudi entry route a British passport should use for Umrah, the 730-day and 90-day limits, the six-month passport rule, the 10-day MenACWY clock and the cases that get refused."
-seoTitleBn: "যুক্তরাজ্যের পাসপোর্টে ওমরাহ ভিসা (২০২৬): ইটিএ, ই-ভিসা নাকি ওয়েভার"
+seoDescription: "Which Saudi entry route a British passport should use for Umrah: the 730-day and 90-day limits, six-month passport rule, MenACWY clock and refusal cases."
+seoTitleBn: "যুক্তরাজ্যের পাসপোর্টে ওমরাহ ভিসা (২০২৬)"
 seoDescriptionBn: "ওমরাহর জন্য ব্রিটিশ পাসপোর্টে কোন সৌদি প্রবেশ রুট, ৭৩০ ও ৯০ দিনের সীমা, ছয় মাসের পাসপোর্ট নিয়ম, ১০ দিনের মেনিনজেসি সময়সীমা আর কোন ক্ষেত্রে আবেদন আটকে যায়।"
 snippet: "For Umrah outside Hajj season a British passport has three routes: ETA (730 days, 180 days in total, no health insurance), e-visa (365 days, 90 days in total, insurance to SAR 100,000) and an electronic visa waiver (single entry, up to 180 days, applied for 48 hours to 90 days before the flight). Your passport needs six months left after arrival, the ACWY meningitis certificate must be dated at least 10 days before arrival, Hajj needs its own non-extendable visa through Nusuk Hajj, and a Bangladeshi passport held in the UK is not covered by these published rules — the FCDO directs those readers to the Saudi Embassy."
 snippetBn: "হজ্জ মৌসুমের বাইরে ওমরাহর জন্য ব্রিটিশ পাসপোর্টে তিনটি রুট: ইটিএ (৭৩০ দিন, মোট ১৮০ দিন, স্বাস্থ্যবিমা নেই), ই-ভিসা (৩৬৫ দিন, মোট ৯০ দিন, ১ লাখ রিয়াল পর্যন্ত বিমা) আর ইলেকট্রনিক ভিসা ওয়েভার (এক-entry, ১৮০ দিন পর্যন্ত, ফ্লাইটের ৪৮ ঘণ্টা থেকে ৯০ দিন আগে আবেদন)। পাসপোর্টে পৌঁছানোর পরে ছয় মাস মেয়াদ লাগে, এসিডব্লিউওয়াই সার্টিফিকেট পৌঁছানোর অন্তত ১০ দিন আগের হতে হবে, হজ্জের জন্য নুসুক হজ্জ দিয়ে আলাদা ও বাড়ানো-অযোগ্য ভিসা লাগে, আর যুক্তরাজ্যে থাকা বাংলাদেশি পাসপোর্ট এই প্রকাশিত নিয়মের আওতায় নয় — এফসিডিও তাদের সৌদি দূতাবাসে যেতে বলে।"
@@ -62,6 +62,15 @@ references:
   - name: "Nusuk Hajj platform — the only channel the FCDO names for booking a Hajj place (checked 14 November 2026)"
     nameBn: "নুসুক হজ্জ প্ল্যাটফর্ম — হজ্জের স্থান বুকিংয়ের একমাত্র চ্যানেল, যা এফসিডিও উল্লেখ করে (১৪ নভেম্বর ২০২৬-এ যাচাই)"
     url: "https://hajj.nusuk.sa/"
+  - name: "Saudi Ministry of Hajj and Umrah — registration opened on 1 December 2026 for the 1448 AH season; package viewing and digital wallet on 15 Rajab 1448, package bookings on 1 Sha'ban 1448 (published 1 December 2026; checked 31 December 2026)"
+    nameBn: "সৌদি হজ্জ ও ওমরাহ মন্ত্রণালয় — ১ ডিসেম্বর ২০২৬-এ ১৪৪৮ হিজরি মৌসুমের নিবন্ধন খুলেছে; প্যাকেজ দেখা ও ডিজিটাল ওয়ালেট ১৫ রজব ১৪৪৮, প্যাকেজ বুকিং ১ শাবান ১৪৪৮ (প্রকাশ ১ ডিসেম্বর ২০২৬; যাচাই ৩১ ডিসেম্বর ২০২৬)"
+    url: "https://haj.gov.sa/en/Media-Center/Ministry-News/2026/The-Ministry-of-Hajj-and-Umrah-Announces-the-Opening-of-Registration-Under-the-Direct-Haj"
+  - name: "Nusuk Hajj — serviced countries list, headed \"1448 H – 2027 G\", with the United Kingdom included (checked 31 December 2026)"
+    nameBn: "নুসুক হজ্জ — সেবা-প্রাপ্ত দেশের তালিকা, শিরোনাম \"১৪৪৮ হিজরি – ২০২৭ খ্রিষ্টাব্দ\", যাতে যুক্তরাজ্য আছে (৩১ ডিসেম্বর ২০২৬-এ যাচাই)"
+    url: "https://hajj.nusuk.sa/ServicedCountries"
+  - name: "Nusuk Hajj — help centre: Nusuk Hajj is the only approved platform, and packages or visas cannot be booked or obtained from any external platform or entity (checked 31 December 2026)"
+    nameBn: "নুসুক হজ্জ — সহায়তা কেন্দ্র: নুসুক হজ্জই একমাত্র অনুমোদিত প্ল্যাটফর্ম, কোনো বাইরের প্ল্যাটফর্ম বা প্রতিষ্ঠান থেকে প্যাকেজ বা ভিসা নেওয়া যায় না (৩১ ডিসেম্বর ২০২৬-এ যাচাই)"
+    url: "https://hajj.nusuk.sa/FAQ"
 internalLinksEn:
   - text: "The UK pillar: which route, which airline, what it costs"
     path: /blog/umrah-hajj-guide-united-kingdom-2026
@@ -195,7 +204,7 @@ Yellow fever vaccination is required if you arrive from a country with a transmi
 
 A Hajj place can only be booked through the official **Nusuk Hajj platform** — the FCDO's own wording, repeated in its fraud guidance, because fake "Hajj packages" are one of the ways UK pilgrims lose money. The Hajj visa runs for a **set length and cannot be extended**; overstaying can mean fines, detention, deportation and a ban.
 
-No 2027 dates are published. The Ministry of Hajj and Umrah's homepage on 14 November 2026 still advertised **operator licensing for the 1448 AH season** — preparation, not a calendar of rites. Anyone quoting confirmed Hajj dates is quoting an expectation.
+**Registration for the 1448 AH (2027) season opened on Nusuk Hajj on 1 December 2026**, and the ministry's announcement sets package viewing and eWallet activation for 15 Rajab 1448 AH — **24 December 2026** — and package bookings for 1 Sha'ban 1448 AH — **9 January 2027** (Ministry of Hajj and Umrah announcement, 1 December 2026; checked 31 December 2026). The United Kingdom is on the platform's serviced-country list for "1448 H – 2027 G", and Nusuk Hajj's help centre states that packages or visas cannot be booked or obtained from any external platform or entity (checked 31 December 2026). Hajj 2027 is **projected for 14–19 May 2027** — Arafah on 15 May and Eid al-Adha on 16 May — on the Umm al-Qura calendar and subject to the Saudi crescent confirmation, so anyone quoting a confirmed Hajj date is still quoting an expectation. The dated projection and the registration steps are in [Hajj 2027 from the UK: dates, Nusuk Hajj registration and what it costs](/blog/hajj-2027-uk-dates-nusuk-registration-cost).
 
 ## 7. If you hold a Bangladeshi passport and live in the UK
 
@@ -328,7 +337,7 @@ No. It is a commercial all-in price. The official portals for the three routes a
 
 হজ্জের স্থান বুক করা যায় শুধু অফিসিয়াল **নুসুক হজ্জ প্ল্যাটফর্ম** দিয়ে — এফসিডিওর নিজের ভাষা এটাই, আর তাদের প্রতারণা-নির্দেশনাতেও তা পুনরাবৃত্তি হয়, কারণ ভুয়া "হজ্জ প্যাকেজ" যুক্তরাজ্যের তীর্থযাত্রীদের টাকা হারানোর একটি বড় পথ। হজ্জ ভিসা **নির্দিষ্ট মেয়াদের এবং বাড়ানো যায় না**; মেয়াদ ছাড়িয়ে থাকলে জরিমানা, আটক, নির্বাসন এবং ভবিষ্যতে সৌদিতে ফেরার নিষেধ হতে পারে।
 
-২০২৭-এর কোনো তারিখ প্রকাশিত হয়নি। ১৪ নভেম্বর ২০২৬-এ সৌদি হজ্জ ও ওমরাহ মন্ত্রণালয়ের হোমপেজে ছিল **১৪৪৮ হিজরি মৌসুমের অপারেটর লাইসেন্সিংয়ের আবেদন খোলা** — এটি মৌসুম প্রস্তুতির সংকেত, আনুষ্ঠানিকতার ক্যালেন্ডার বা যুক্তরাজ্যের নিবন্ধন উইন্ডো নয়। কেউ নিশ্চিত হজ্জ তারিখ বললে তিনি অনুমানই বলছেন।
+**১ ডিসেম্বর ২০২৬**-এ সৌদি হজ্জ ও ওমরাহ মন্ত্রণালয় নুসুক হজ্জে ১৪৪৮ হিজরি (২০২৭) মৌসুমের নিবন্ধন খুলেছে, আর মন্ত্রণালয়ের ঘোষণায় প্যাকেজ দেখা ও ই-ওয়ালেট চালু **১৫ রজব ১৪৪৮ — ২৪ ডিসেম্বর ২০২৬**, প্যাকেজ বুকিং **১ শাবান ১৪৪৮ — ৯ জানুয়ারি ২০২৭** (সৌদি হজ্জ ও ওমরাহ মন্ত্রণালয়ের ঘোষণা, ১ ডিসেম্বর ২০২৬; যাচাই ৩১ ডিসেম্বর ২০২৬)। "১৪৪৮ হিজরি – ২০২৭ খ্রিষ্টাব্দ" শিরোনামের সেবা-প্রাপ্ত দেশের তালিকায় যুক্তরাজ্য আছে, আর নুসুক হজ্জের সহায়তা কেন্দ্রের ভাষায় কোনো বাইরের প্ল্যাটফর্ম বা প্রতিষ্ঠান থেকে প্যাকেজ বা ভিসা বুক বা নেওয়া যায় না (৩১ ডিসেম্বর ২০২৬-এ যাচাই)। হজ্জ ২০২৭ **সম্ভাব্য ১৪–১৯ মে ২০২৭** — আরাফাহ ১৫ মে, ঈদুল আজহা ১৬ মে — উম্মুল কুরা ক্যালেন্ডারে, সৌদি চাঁদ দেখার নিশ্চিতকরণ সাপেক্ষে; তাই কেউ নিশ্চিত হজ্জ তারিখ বললে তিনি এখনো একটি সম্ভাবনাই বলছেন। তারিখের হিসাব ও নিবন্ধনের ধাপ আছে [যুক্তরাজ্য থেকে হজ্জ ২০২৭: তারিখ, নুসুক হজ্জ নিবন্ধন ও খরচ](/blog/hajj-2027-uk-dates-nusuk-registration-cost) গাইডে।
 
 ## ৭. বাংলাদেশি পাসপোর্ট নিয়ে যুক্তরাজ্যে থাকলে
 

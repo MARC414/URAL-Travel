@@ -2441,11 +2441,11 @@ export const BLOG_DATA: BlogPost[] = [
     slug: "umrah-rules-for-women-bangladesh-mahram-visa-ladies-gates",
     title: "Umrah for Bangladeshi Women: Mahram, Visa, Rawdah & Ihram Checks (2026)",
     summary:
-      "Source review, 19 October 2026: distinguish the Ministry’s no-mahram Umrah answer from visa/age eligibility and personal religious advice. Check actual Rawdah bookings, hotel routes, Ihram, menstrual contingencies and private Taqsir—not universal gates or personal rulings.",
+      "Source review, 19 October 2026; clothing answer added 31 December 2026: distinguish the Ministry’s no-mahram Umrah answer from visa/age eligibility and personal religious advice. A dated clothing table answers the underwear (bra) question through Jordan’s Iftaa Department and the Ministry’s Ihram guide. Check actual Rawdah bookings, hotel routes, menstrual contingencies and private Taqsir—not universal gates or personal rulings.",
     category: "Hajj & Umrah",
     journeyStage: "prepare",
     date: "September 27, 2026",
-    updatedAt: "2026-10-19",
+    updatedAt: "2026-12-31",
     author: "Farhan Momen (Founder & Travel Editor)",
     readTime: "11 min read",
     references: [
@@ -2498,6 +2498,21 @@ export const BLOG_DATA: BlogPost[] = [
         name: "Sunan Abi Dawud 1985 — women’s clipping rather than shaving",
         nameBn: "Sunan Abi Dawud 1985 — নারীর shaving নয় clipping",
         url: "https://sunnah.com/abudawud:1985",
+      },
+      {
+        name: "Jordan General Iftaa Department — fatwa 1261: is it permissible for a woman to wear underwear while performing Umrah? (checked 31 December 2026)",
+        nameBn: "জর্ডান General Iftaa Department — ফতোয়া ১২৬১: ওমরাহর সময় নারীর অন্তর্বাস পরা কি বৈধ? (যাচাই ৩১ ডিসেম্বর ২০২৬)",
+        url: "https://www.aliftaa.jo/brief-fatwa-english/1261/Is-it-permissible-for-a-woman-to-have-her-underwear-on-while-performing-Umrah",
+      },
+      {
+        name: "Saudi Ministry of Hajj and Umrah — Ihram Awareness Guide: women’s Ihram clothing conditions and the two prohibitions named for women (PDF read 31 December 2026)",
+        nameBn: "সৌদি হজ ও ওমরাহ মন্ত্রণালয় — Ihram Awareness Guide: নারীর Ihram পোশাকের শর্ত ও নারীর জন্য নির্দিষ্ট দুটি নিষেধ (পিডিএফ পড়া ৩১ ডিসেম্বর ২০২৬)",
+        url: "https://haj.gov.sa/-/media/Project/HAJJ/PDF-and-FILES/Awareness-Guides/Ihram-Guide/English/en-ihram-guide.pdf",
+      },
+      {
+        name: "Saudi Ministry of Hajj and Umrah — Umrah and Visit Guide: “a woman wears whatever permissible and modest clothing she wishes (without adornment)”; guide page last updated 8 November 2026 (PDF read 31 December 2026)",
+        nameBn: "সৌদি হজ ও ওমরাহ মন্ত্রণালয় — Umrah and Visit Guide: “a woman wears whatever permissible and modest clothing she wishes (without adornment)”; গাইড পেজ সর্বশেষ হালনাগাদ ৮ নভেম্বর ২০২৬ (পিডিএফ পড়া ৩১ ডিসেম্বর ২০২৬)",
+        url: "https://haj.gov.sa/-/media/Project/HAJJ/PDF-and-FILES/Awareness-Guides/UMRAH-VISIT-GUIDE/English/EN-Umrah-visit-Guide.pdf",
       },
     ],
     internalLinks: [
@@ -2638,11 +2653,11 @@ export const BLOG_DATA: BlogPost[] = [
     id: "blog-20",
     slug: "wearing-ihram-dhaka-airport-vs-transit-flight-miqat-rules",
     title: "Ihram & Miqat Rules for Flights from Bangladesh (2026): Direct to Jeddah, Gulf Transit or Madinah First",
-    summary: "Where exactly do you enter Ihram when flying from Dhaka? Checked on 19 October 2026 against the Saudi Ministry of Hajj and Umrah's Miqat page and its official Ihram guide, this explains the published boundary rule, why Jeddah airport is not a place for entering Ihram, how the point parallel to the Miqat works on a connecting route, why a Madinah-first flight needs no Ihram on board, and what the Ministry says happens if the boundary is crossed without Ihram.",
+    summary: "Source review, 19 October 2026; men's and women's Ihram-clothing table added 31 December 2026: where exactly do you enter Ihram when flying from Dhaka? Checked against the Saudi Ministry of Hajj and Umrah's Miqat page, its Ihram guide and its Umrah and Visit Guide, this explains the published boundary rule, why Jeddah airport is not a place for entering Ihram, how the point parallel to the Miqat works on a connecting route, why a Madinah-first flight needs no Ihram on board, and what the Ministry says happens if the boundary is crossed without Ihram.",
     category: "Hajj & Umrah",
     journeyStage: "travel",
     date: "September 27, 2026",
-    updatedAt: "2026-10-19",
+    updatedAt: "2026-12-31",
     author: "Farhan Momen (Founder & Travel Editor)",
     readTime: "9 min read",
     references: [
@@ -2675,6 +2690,11 @@ export const BLOG_DATA: BlogPost[] = [
         name: "Jordan General Iftaa Department, Fatwa 2982 (29 September 2014) — wearing Ihram garments before the flight and making the intention at the point parallel to the Miqat",
         nameBn: "জর্ডান জেনারেল ইফতা বিভাগ, ফতোয়া ২৯৮২ (২৯ সেপ্টেম্বর ২০১৪) — উড়ানের আগে ইহরামের কাপড় এবং মিকাতের সমান্তরাল বিন্দুতে নিয়ত",
         url: "https://aliftaa.jo/research-fatwa-english/2982/A-Pilgrim-Traveling-by-Plane-Assumes-Ihram-upon-Reaching-the-Miqat",
+      },
+      {
+        name: "Ministry of Hajj and Umrah — Umrah and Visit Guide: men’s izar and rida, and “a woman wears whatever permissible and modest clothing she wishes (without adornment)” (PDF read 31 December 2026)",
+        nameBn: "সৌদি হজ ও ওমরাহ মন্ত্রণালয় — Umrah and Visit Guide: পুরুষের ইজার ও রিদা, এবং “a woman wears whatever permissible and modest clothing she wishes (without adornment)” (পিডিএফ পড়া ৩১ ডিসেম্বর ২০২৬)",
+        url: "https://haj.gov.sa/-/media/Project/HAJJ/PDF-and-FILES/Awareness-Guides/UMRAH-VISIT-GUIDE/English/EN-Umrah-visit-Guide.pdf",
       },
     ],
     internalLinks: [

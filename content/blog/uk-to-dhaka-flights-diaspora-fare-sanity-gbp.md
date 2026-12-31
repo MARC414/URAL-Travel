@@ -17,10 +17,10 @@ updatedAt: "2026-11-26"
 coverImage: uk_dhaka_diaspora_20261227
 coverAltEn: "A family with suitcases walking through a bright airport terminal."
 coverAltBn: "উজ্জ্বল বিমানবন্দর টার্মিনালে লাগেজ নিয়ে হেঁটে যাচ্ছে একটি পরিবার।"
-seoTitle: "UK to Dhaka Flights (2026): Direct Routes, Fares & Baggage Rules"
-seoDescription: "Which UK airports fly non-stop to Dhaka, dated GBP fares from Heathrow, Manchester and Birmingham, multi-city vs roundtrip for Umrah return, baggage allowances and Zamzam rules."
-seoTitleBn: "যুক্তরাজ্য থেকে ঢাকা ফ্লাইট (২০২৬): সরাসরি রুট, ভাড়া ও লাগেজ নিয়ম"
-seoDescriptionBn: "কোন যুক্তরাজ্যের বিমানবন্দর থেকে ঢাকা সরাসরি যায়, হিথরো-ম্যানচেস্টার-বার্মিংহামের তারিখসহ পাউন্ড ভাড়া, ওমরাহ ফেরাতে মাল্টি-সিটি বনাম রাউন্ডট্রিপ, বাগেজ ভাতা ও জমজম নিয়ম।"
+seoTitle: "UK to Dhaka Flights (2026): Routes, Fares, Baggage"
+seoDescription: "Which UK airports fly non-stop to Dhaka, dated GBP fares from Heathrow, Manchester and Birmingham, multi-city vs roundtrip, baggage and Zamzam rules."
+seoTitleBn: "যুক্তরাজ্য থেকে ঢাকা ফ্লাইট (২০২৬): ভাড়া ও লাগেজ"
+seoDescriptionBn: "কোন UK বিমানবন্দর থেকে ঢাকা সরাসরি যায়, হিথরো-ম্যানচেস্টার-বার্মিংহামের তারিখসহ পাউন্ড ভাড়া, ওমরাহ ফেরাতে মাল্টি-সিটি বনাম রাউন্ডট্রিপ, বাগেজ ও জমজম নিয়ম।"
 snippet: "Direct UK→Dhaka flights from Heathrow (Biman, Virgin) and Manchester seasonal; no Birmingham direct. 14 Nov 2026 snapshot: £489 one-stop, £749 non-stop return. Multi-city UK→JED→DAC often beats roundtrip for Umrah return. Biman 30 kg + 5 L Zamzam on some fares; agent quotes can exceed direct by £100–£200."
 snippetBn: "সরাসরি যুক্তরাজ্য→ঢাকা ফ্লাইট হিথরো (বিমান, ভার্জিন) এবং ম্যানচেস্টার মৌসুমানুসারী; বার্মিংহাম থেকে সরাসরি নেই। ১৪ নভেম্বর ২০২৬ স্ন্যাপশট: £৪৮৯ এক-স্টপ, £৭৪৯ নন-স্টপ রিটার্ন। ওমরাহ ফেরাতে মাল্টি-সিটি প্রায়শই রাউন্ডট্রিপের চেয়ে ভালো। বিমানে কিছু ভাড়ায় ৩০ কেজি + ৫ লিটার জমজম; এজেন্টের কোটেশন সরাসরি থেকে £১০০–২০০ বেশি হতে পারে।"
 faqHeadingEn: "10. Frequently Asked Questions"
@@ -314,6 +314,32 @@ Many UK policies exclude travel against FCDO advice. Read the policy wording bef
 | **কাস্টমার সার্ভিস** | সরাসরি এয়ারলাইন | এজেন্টের ওপর নির্ভর করতে হয় |
 
 **পরামর্শ:** প্রথমে এয়ারলাইনের অফিসিয়াল সাইট বা স্কাইস্ক্যানারে দাম দেখুন। এজেন্ট যদি তার চেয়ে কম দেয় বা ভালো অফার দেয় (যেমন নমনীয় পেমেন্ট বা প্যাকেজ), তবেই এজেন্টের কাছে যান।
+
+---
+
+## ৭. ভিসা, পাসপোর্ট ও প্রবেশের নিয়ম (UK পাসপোর্টধারীদের জন্য)
+
+- **UK পাসপোর্ট** → ঢাকায় **ভিসা অন অ্যারাইভাল** (৩০ দিন, বর্ধনযোগ্য)। ভিসা ডেস্কে নগদ বা কার্ডে ফি **$৫১ / £৪০**। [UK FCDO, যাচাই ১৪ নভেম্বর ২০২৬](https://www.gov.uk/foreign-travel-advice/bangladesh/entry-requirements)।
+- **বাংলাদেশি পাসপোর্ট + UK BRP/ভিসা** → বাংলাদেশে প্রবেশে **ভিসা লাগে না**।
+- **পাসপোর্টের মেয়াদ** — বাংলাদেশের জন্য আগমনের তারিখ থেকে ৬ মাস।
+- **রিটার্ন/অনওয়ার্ড টিকিট** — ইমিগ্রেশন চাইতে পারে।
+
+---
+
+## ৮. কোন মৌসুম এড়াবেন (নয়তো আগে বুক করুন)
+
+| সময়কাল | সাধারণ ভাড়া বৃদ্ধি | বুক করার শেষ সময় |
+|---|---|---|
+| **ডিসেম্বরের শেষ (বড়দিন–নববর্ষ)** | +£১৫০–£২৫০ | অক্টোবরের শুরু |
+| **ঈদুল ফিতর (মার্চ ২০২৭)** | +£১০০–£২০০ | ৮–১০ সপ্তাহ আগে |
+| **ঈদুল আজহা (জুন ২০২৭)** | +£১০০–£২০০ | ৮–১০ সপ্তাহ আগে |
+| **গ্রীষ্মের ছুটির মৌসুম (জুলাই–আগস্ট)** | +£৮০–£১৫০ | মে মাসের শুরু |
+
+---
+
+## পরবর্তী পদক্ষেপ
+
+**[নিজের UK→ঢাকা তারিখে খুঁজুন — মাল্টি-সিটি বনাম রাউন্ডট্রিপ মিলিয়ে দেখুন →](/flights)** — লন্ডন, ম্যানচেস্টার বা বার্মিংহাম থেকে ঢাকার নিজের তারিখ বসান, অথবা ওমরাহ ফেরার জন্য UK→জেদ্দা→ঢাকা মাল্টি-সিটি চেষ্টা করুন। যে দাম দেখছেন সেটিই চলতি ভাড়া; এজেন্টের কোটেশন এর কাছাকাছি হওয়া উচিত।
 
 ---
 

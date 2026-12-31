@@ -17,10 +17,10 @@ updatedAt: "2026-11-26"
 coverImage: destination_london_hero_20261101
 coverAltEn: The London skyline at dusk with Big Ben and the Thames river.
 coverAltBn: বিগ বেন ও থেমস নদীর সাথে সন্ধ্যার লন্ডন স্কাইলাইন।
-seoTitle: "Halal London City Guide (2026): Prayer, Food, Family-Friendly Hubs & Transport"
-seoDescription: "Practical London guide for UK-resident Muslim travellers: verified prayer rooms in hubs (Westfield, museums), Halal dining zones (Whitechapel, Edgware Rd), and easy TfL travel. Dated 14 Nov 2026."
-seoTitleBn: "হালাল লন্ডন সিটি গাইড (২০২৬): নামাজ, খাবার, পরিবার-বান্ধব হাব ও পরিবহন"
-seoDescriptionBn: "UK-বাসিন্দা মুসলিম যাত্রীদের জন্য ব্যবহারিক লন্ডন গাইড: হাবের নামাজের কক্ষ (ওয়েস্টফিল্ড, মিউজিয়াম), হালাল ডাইনিং জোন (হোয়াইটচ্যাপেল, এজওয়্যার রোড), আর সহজ TfL ভ্রমণ। ১৪ নভ ২০২৬ তারিখে।"
+seoTitle: "Halal London City Guide (2026): Prayer, Food, Travel"
+seoDescription: "London for UK-resident Muslims: verified prayer rooms in hubs (Westfield, museums), Halal zones (Whitechapel, Edgware Rd), TfL travel. 14 Nov 2026."
+seoTitleBn: "হালাল লন্ডন সিটি গাইড (২০২৬): নামাজ, খাবার, ভ্রমণ"
+seoDescriptionBn: "UK-বাসিন্দা মুসলিম যাত্রীদের লন্ডন গাইড: হাবের নামাজের কক্ষ (ওয়েস্টফিল্ড, মিউজিয়াম), হালাল জোন (হোয়াইটচ্যাপেল, এজওয়্যার রোড), TfL ভ্রমণ। ১৪ নভ ২০২৬।"
 snippet: "London city guide for Muslim travellers: verified prayer rooms in Westfield/museums, Halal food zones (Whitechapel/Edgware Rd), and easy TfL transport. 14 Nov 2026 verified."
 snippetBn: "মুসলিম যাত্রীদের জন্য লন্ডন সিটি গাইড: ওয়েস্টফিল্ড/মিউজিয়ামে নামাজের কক্ষ, হালাল খাবারের জোন (হোয়াইটচ্যাপেল/এজওয়্যার রোড), এবং সহজ TfL পরিবহন। ১৪ নভ ২০২৬ যাচাই।"
 faqHeadingEn: "12. Frequently Asked Questions"

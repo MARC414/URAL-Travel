@@ -23,11 +23,13 @@ inlineFigure:
   captionEn: "Every stage of that journey starts with someone standing in a street like this, looking properly. The recording is the raw material; the partner network is only the plumbing."
   captionBn: "সেই যাত্রার প্রতিটি ধাপ শুরু হয় এমন একটি রাস্তায় দাঁড়ানো একজনের থেকে, যিনি ঠিকভাবে দেখছেন। রেকর্ডটাই কাঁচামাল; পার্টনার নেটওয়ার্ক শুধু প্লাম্বিং।"
 seoTitle: "Turn Travel Stories Into Helpful Guides — and Maybe Income"
-seoDescription: "Your photos, videos and honest recommendations can help another traveller plan a trip — and a travel booking platform can let you earn from the bookings they make. Here is how the whole chain fits together, and where it still does not."
+seoDescription: "Your photos, videos and honest recommendations can help another traveller plan a trip — and a booking platform may pay you for the bookings made. How it fits."
 seoTitleBn: "ভ্রমণ-গল্প থেকে সহায়ক গাইড — আর সম্ভাব্য কিছু আয়"
-seoDescriptionBn: "আপনার ছবি, ভিডিও আর সৎ সুপারিশ অন্য একজন ভ্রমণকারীর পরিকল্পনায় কাজে লাগতে পারে — আর ট্রাভেল বুকিং প্ল্যাটফর্ম সেই বুকিং থেকে আপনাকে আয়ের সুযোগ দিতে পারে। পুরো চেইনটি কীভাবে কাজ করে, আর কোথায় এখনো ঘাটতি — সবই এখানে।"
+seoDescriptionBn: "আপনার ছবি, ভিডিও আর সৎ সুপারিশ অন্য ভ্রমণকারীর পরিকল্পনায় কাজে লাগতে পারে — আর বুকিং প্ল্যাটফর্ম বুকিং থেকে আয়ের সুযোগ দিতে পারে। চেইনটি কীভাবে চলে।"
 snippet: "You do not need a website, a niche or a marketing plan to start. You need a trip you actually took and one question you can answer better than a search result. Publish the answer where people already ask, recommend only what you would recommend for free, and if a booking platform such as Travelpayouts sits behind a link, say so plainly. Earnings are never guaranteed."
 snippetBn: "শুরু করতে ওয়েবসাইট, নিশ, মার্কেটিং প্ল্যান — কিছুই লাগে না। লাগে আপনি সত্যিই করা একটি ভ্রমণ, আর এমন একটি প্রশ্ন যার উত্তর সার্চ রেজাল্টের চেয়ে ভালো দিতে পারেন। যেখানে মানুষ ইতিমধ্যেই জিজ্ঞাসা করে সেখানেই উত্তর দিন, যা বিনা পয়সায় সুপারিশ করতেন কেবল তাই সুপারিশ করুন, আর কোনো লিংকের পেছনে Travelpayouts-এর মতো প্ল্যাটফর্ম থাকলে সেটি স্পষ্ট করে বলুন। আয় কখনোই নিশ্চিত নয়।"
+faqHeadingEn: "Frequently Asked Questions"
+faqHeadingBn: "সচরাচর জিজ্ঞাসা"
 references:
   - name: "Travelpayouts — For social media creators"
     nameBn: "Travelpayouts — সোশ্যাল মিডিয়া ক্রিয়েটরদের জন্য"
@@ -260,6 +262,18 @@ What pays, sometimes, is a specific person, mid-decision, finding a specific ans
 
 You already did the travelling. Start by writing down one thing you know that nobody told you before you went.
 
+Frequently Asked Questions
+Do I need a website to earn from travel content?
+No. Travelpayouts documents a separate on-ramp for social creators and says a website is not necessary: you register a project for your channel, and the brands that accept social traffic appear in your dashboard.
+How much can a new creator earn?
+Nothing is guaranteed. For most people earnings are small or zero for a long time, because a commission exists only when a specific person books, the booking confirms and the programme counts it.
+How long does the tracking cookie last?
+Most programmes on the network keep a 30-day cookie, with some running as long as 365 days, so a booking made weeks after the click can still count.
+When do payouts settle?
+Monthly, between the 11th and the 20th, once you pass the programme's minimum threshold.
+Do I have to disclose an affiliate link?
+Yes. Say it near the link, in plain language and before the click: this is an affiliate link, I may earn a commission, it does not change your price.
+
 <!-- lang:bn -->
 আপনি ইতিমধ্যেই ভ্রমণ করেন।
 
@@ -426,3 +440,15 @@ URAL Travel আংশিকভাবে একটি প্রশ্নের �
 যা টাকা দেয়, মাঝে মাঝে — নির্দিষ্ট একজন মানুষ, সিদ্ধান্তের মুহূর্তে, নির্দিষ্ট একটি উত্তর খুঁজে পেয়ে, ক্লিক করার মতো যথেষ্ট প্রাসঙ্গিক একটি লিংক দিয়ে পরের ধাপ নেন। তার আগের সবকিছু এখনো আপনার, আর সেটাই একমাত্র অংশ যেখানে মগ্ন হওয়ার মূল্য আছে।
 
 ভ্রমণটা আপনি ইতিমধ্যেই করেছেন। শুরু করুন একটি কথা লিখে — যে কথাটা যাওয়ার আগে কেউ আপনাকে বলেনি।
+
+সচরাচর জিজ্ঞাসা
+ট্রাভেল কনটেন্ট থেকে আয় করতে ওয়েবসাইট লাগে কি?
+না। Travelpayouts সোশ্যাল ক্রিয়েটরদের জন্য আলাদা পথ প্রকাশ করে এবং স্পষ্ট বলে ওয়েবসাইট বাধ্যতামূলক নয়: নিজের চ্যানেলের জন্য একটি প্রজেক্ট খুললে যে ব্র্যান্ডগুলো সোশ্যাল ট্রাফিক নেয় সেগুলো ড্যাশবোর্ডে দেখা যায়।
+নতুন ক্রিয়েটর কত আয় করতে পারে?
+কিছুই নিশ্চিত নয়। বেশিরভাগ মানুষের আয় দীর্ঘ সময় কম বা শূন্য থাকে, কারণ কমিশন কেবল তখনই তৈরি হয় যখন নির্দিষ্ট একজন ব্যক্তি বুক করেন, বুকিং নিশ্চিত হয় এবং প্রোগ্রাম সেটি গণনায় নেয়।
+ট্র্যাকিং কুকি কত দিন থাকে?
+এই নেটওয়ার্কের বেশিরভাগ প্রোগ্রামে ৩০ দিনের কুকি থাকে, কিছু ৩৬৫ দিন পর্যন্ত চলে, তাই ক্লিকের সপ্তাহখানেক পরের বুকিংও গণনায় আসতে পারে।
+পেআউট কখন মেলে?
+মাসিক, ১১ থেকে ২০ তারিখের মধ্যে, প্রোগ্রামের ন্যূনতম থ্রেশহোল্ড পেরোলে।
+অ্যাফিলিয়েট লিংক প্রকাশ করা কি বাধ্যতামূলক?
+হ্যাঁ। লিংকের কাছেই, সহজ ভাষায় এবং ক্লিকের আগে বলুন: এটি একটি অ্যাফিলিয়েট লিংক, আমি কমিশন পেতে পারি, এতে আপনার দাম বদলায় না।

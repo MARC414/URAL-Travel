@@ -2,11 +2,11 @@
 slug: uk-hajj-umrah-fraud-guide
 status: scheduled
 publishDate: 2026-11-26
-updatedAt: 2026-11-26
+updatedAt: 2026-12-31
 title: "The Ultimate UK Hajj & Umrah Fraud Guide: Real Cases, Scammer Tactics, Verification & Financial Recovery"
 titleBn: "যুক্তরাজ্যের হজ্জ ও ওমরাহ প্রতারণা গাইড: বাস্তব মামলা, প্রতারকের কৌশল, যাচাই ও টাকা ফেরতের পথ"
-summary: "For UK Hajj, book through official Nusuk Hajj; for a flight-inclusive Umrah package, verify the actual ATOL holder and certificate. If you suspect fraud, contact your bank immediately. Reviewed 26 November 2026: Section 75 uses the qualifying purchase price, not the deposit, while chargeback, APP reimbursement and ATOL claims have different conditions. Five historical cases show why adverts, logos and similar company names are not verification."
-summaryBn: "যুক্তরাজ্য থেকে হজ্জে অফিসিয়াল Nusuk Hajj ব্যবহার করুন; ফ্লাইটসহ ওমরাহ প্যাকেজে আসল ATOL হোল্ডার ও সার্টিফিকেট যাচাই করুন। প্রতারণা সন্দেহ হলে সঙ্গে সঙ্গে ব্যাংকে জানান। ২৬ নভেম্বর ২০২৬-এ পর্যালোচিত: Section 75-এ ডিপোজিট নয়, যোগ্য ক্রয়ের মূল্য বিবেচ্য; chargeback, APP ফেরত ও ATOL দাবির শর্ত আলাদা। পাঁচটি পুরোনো মামলা দেখায়, বিজ্ঞাপন, লোগো বা কাছাকাছি নাম যাচাইয়ের বিকল্প নয়।"
+summary: "For UK Hajj, book through official Nusuk Hajj; for a flight-inclusive Umrah package, verify the actual ATOL holder and certificate. If you suspect fraud, contact your bank immediately. Reviewed 26 November 2026: Section 75 uses the qualifying purchase price, not the deposit, while chargeback, APP reimbursement and ATOL claims have different conditions. Five historical cases show why adverts, logos and similar company names are not verification, and a dated table sets out what each agent check proves and what it does not."
+summaryBn: "যুক্তরাজ্য থেকে হজ্জে অফিসিয়াল Nusuk Hajj ব্যবহার করুন; ফ্লাইটসহ ওমরাহ প্যাকেজে আসল ATOL হোল্ডার ও সার্টিফিকেট যাচাই করুন। প্রতারণা সন্দেহ হলে সঙ্গে সঙ্গে ব্যাংকে জানান। ২৬ নভেম্বর ২০২৬-এ পর্যালোচিত: Section 75-এ ডিপোজিট নয়, যোগ্য ক্রয়ের মূল্য বিবেচ্য; chargeback, APP ফেরত ও ATOL দাবির শর্ত আলাদা। পাঁচটি পুরোনো মামলা দেখায়, বিজ্ঞাপন, লোগো বা কাছাকাছি নাম যাচাইয়ের বিকল্প নয়; সঙ্গে একটি তারিখযুক্ত টেবিলে আছে প্রতিটি এজেন্ট-যাচাই কী প্রমাণ করে আর কী করে না।"
 category: Hajj & Umrah
 categoryBn: হজ্জ ও ওমরাহ
 journeyStage: prepare
@@ -20,10 +20,10 @@ coverAltEn: Hands holding a document envelope beside a globe and a cup on a desk
 coverAltBn: ডেস্কে গ্লোব ও কাপের পাশে হাতে ধরা নথির খাম।
 seoTitle: "UK Hajj & Umrah Fraud: Checks, Cases & Money Recovery"
 seoTitleBn: "যুক্তরাজ্যে হজ্জ ও ওমরাহ প্রতারণা: যাচাই ও টাকা ফেরত"
-seoDescription: Five historical UK pilgrimage fraud cases, Nusuk and ATOL checks, and conditional recovery routes through Section 75, chargeback and APP claims.
-seoDescriptionBn: যুক্তরাজ্যের হজ্জ-ওমরাহ প্রতারণার পাঁচ পুরোনো মামলা, Nusuk ও ATOL যাচাই এবং Section 75, chargeback ও APP-তে শর্তসাপেক্ষ টাকা ফেরতের পথ।
-faqHeadingEn: 6. Frequently asked questions
-faqHeadingBn: ৬. সচরাচর জিজ্ঞাসা
+seoDescription: Five historical UK pilgrimage fraud cases, what a named-agent check proves and does not, and conditional recovery via Section 75, chargeback and APP claims.
+seoDescriptionBn: যুক্তরাজ্যের হজ্জ-ওমরাহ প্রতারণার পাঁচ পুরোনো মামলা, নামযুক্ত এজেন্ট-যাচাই কী প্রমাণ করে, এবং Section 75, chargeback ও APP-তে শর্তসাপেক্ষে ফেরতের পথ।
+faqHeadingEn: 7. Frequently asked questions
+faqHeadingBn: ৭. সচরাচর জিজ্ঞাসা
 references:
   - name: "FCDO — Saudi Arabia pilgrimage: official Hajj booking and payment safety"
     nameBn: এফসিডিও — সৌদি তীর্থযাত্রা ও পেমেন্ট নিরাপত্তা
@@ -31,6 +31,9 @@ references:
   - name: CAA — check ATOL holders
     nameBn: সিএএ — ATOL হোল্ডার যাচাই
     url: https://www.caa.co.uk/atol-protection/check-an-atol/search-atol-holders/
+  - name: "Companies House — search the register, which states it does not check the accuracy of the information filed (checked 31 December 2026)"
+    nameBn: "কোম্পানিজ হাউস — রেজিস্টার অনুসন্ধান, যা জানায় জমা দেওয়া তথ্যের নির্ভুলতা তারা যাচাই করে না (যাচাই ৩১ ডিসেম্বর ২০২৬)"
+    url: https://find-and-update.company-information.service.gov.uk/
   - name: MoneyHelper — Section 75 and chargeback
     nameBn: MoneyHelper — Section 75 ও chargeback
     url: https://www.moneyhelper.org.uk/en/everyday-money/credit/how-youre-protected-when-you-pay-by-card
@@ -80,8 +83,8 @@ internalLinksBn:
     path: /uk
   - text: "ছোট শিশুদের নিয়ে ওমরাহ: খাবার, স্ট্রলার, ই-সিম ও প্রতারণা নিয়ে এক পরিবারের অভিজ্ঞতা"
     path: /blog/umrah-with-young-children-family-trip-notes
-aeoSummary: "For UK Hajj, book through official Nusuk Hajj; for a flight-inclusive Umrah package, verify the actual ATOL holder and certificate. If you suspect fraud, contact your bank immediately. Reviewed 26 November 2026: Section 75 uses the qualifying purchase price, not the deposit, while chargeback, APP reimbursement and ATOL claims have different conditions. Five historical cases show why adverts, logos and similar company names are not verification."
-aeoSummaryBn: "যুক্তরাজ্য থেকে হজ্জে অফিসিয়াল Nusuk Hajj ব্যবহার করুন; ফ্লাইটসহ ওমরাহ প্যাকেজে আসল ATOL হোল্ডার ও সার্টিফিকেট যাচাই করুন। প্রতারণা সন্দেহ হলে সঙ্গে সঙ্গে ব্যাংকে জানান। ২৬ নভেম্বর ২০২৬-এ পর্যালোচিত: Section 75-এ ডিপোজিট নয়, যোগ্য ক্রয়ের মূল্য বিবেচ্য; chargeback, APP ফেরত ও ATOL দাবির শর্ত আলাদা। পাঁচটি পুরোনো মামলা দেখায়, বিজ্ঞাপন, লোগো বা কাছাকাছি নাম যাচাইয়ের বিকল্প নয়।"
+aeoSummary: "For UK Hajj, book through official Nusuk Hajj; for a flight-inclusive Umrah package, verify the actual ATOL holder and certificate. If you suspect fraud, contact your bank immediately. Reviewed 26 November 2026: Section 75 uses the qualifying purchase price, not the deposit, while chargeback, APP reimbursement and ATOL claims have different conditions. Five historical cases show why adverts, logos and similar company names are not verification, and a dated table sets out what each agent check proves and what it does not."
+aeoSummaryBn: "যুক্তরাজ্য থেকে হজ্জে অফিসিয়াল Nusuk Hajj ব্যবহার করুন; ফ্লাইটসহ ওমরাহ প্যাকেজে আসল ATOL হোল্ডার ও সার্টিফিকেট যাচাই করুন। প্রতারণা সন্দেহ হলে সঙ্গে সঙ্গে ব্যাংকে জানান। ২৬ নভেম্বর ২০২৬-এ পর্যালোচিত: Section 75-এ ডিপোজিট নয়, যোগ্য ক্রয়ের মূল্য বিবেচ্য; chargeback, APP ফেরত ও ATOL দাবির শর্ত আলাদা। পাঁচটি পুরোনো মামলা দেখায়, বিজ্ঞাপন, লোগো বা কাছাকাছি নাম যাচাইয়ের বিকল্প নয়; সঙ্গে একটি তারিখযুক্ত টেবিলে আছে প্রতিটি এজেন্ট-যাচাই কী প্রমাণ করে আর কী করে না।"
 aeoFacts:
   - label: Hajj booking
     labelBn: হজ্জ বুকিং
@@ -105,7 +108,7 @@ affiliateCtaBnBody: ব্যাংকে যোগাযোগ ও বুকি
 
 For a UK Hajj booking, start on the official Nusuk Hajj platform; for an Umrah package including flights, independently check the named ATOL holder and your certificate. If money has already gone missing, contact your bank immediately rather than waiting for the operator or a police reference. Recovery depends on how you paid, who contracted with you and whether this is fraud, insolvency or a service dispute—not simply on a religious-travel label.
 
-This guide adapts the owner's supplied research into practical checks and recovery steps. Guidance reviewed 26 November 2026. Historical court reporting below describes the named defendants at the time, not the current status of any similarly named business. This is general consumer information, not individual legal advice or a promise of reimbursement.
+This guide adapts the owner's supplied research into practical checks and recovery steps. Guidance reviewed 26 November 2026; the agent-check table in section 5 was opened against the CAA, Companies House and ABTA registers on 31 December 2026. Historical court reporting below describes the named defendants at the time, not the current status of any similarly named business. This is general consumer information, not individual legal advice or a promise of reimbursement.
 
 
 ## 1. Why Hajj and Umrah need different booking checks
@@ -173,7 +176,22 @@ BBC News reported on **10 July 2009** that Ahmed, who ran Qibla Hajj Kafela Serv
 
 Save the advert, legal name, invoice, ATOL check and certificate, full terms, emails/messages, booking references and payment receipts in one folder accessible to a trusted family member. Never publish passport scans or full bank details in a public complaint.
 
-## 5. If you suspect fraud: act in this order
+## 5. If an agent is named, what does each check prove — and what does it not?
+
+You searched a brand name, or someone recommended an agent in a group chat. Section 4 lists the checks to run before you pay; this table says what each check can actually establish. The three registers below were opened on **31 December 2026**.
+
+| Check | What it proves | What it does not prove |
+| --- | --- | --- |
+| [CAA ATOL holder search](https://www.caa.co.uk/atol-protection/check-an-atol/search-atol-holders/), by name or ATOL number | The company holds an ATOL and it is the one it is advertising; a holder must display the logo with its unique four or five-digit ATOL number | That your particular booking is protected, or that the person who took your payment is that company — the CAA says to ask the company whether your booking is protected and whether that covers all parts of the booking |
+| ATOL Certificate | Which holder protects the booking you paid for, and which services it lists | Hotel quality, visa issuance or that the flights exist — ATOL is insolvency protection, not travel insurance |
+| [Companies House search](https://find-and-update.company-information.service.gov.uk/) | The legal name, company number, status and directors of a UK company, plus the register of disqualified directors | Travel accreditation, ATOL protection, or that the trading name on the quote belongs to that company — the register states it does not check the accuracy of the information filed |
+| [ABTA member search](https://www.abta.com/find-a-member) | Current ABTA membership, and access to ABTA's complaints-resolution process | ATOL protection, which is a separate scheme, or that a logo you saw belongs to a member — ABTA publishes a list of companies using its logo without membership |
+| A recommendation, advert or group-chat post | That someone posted or shared it | The legal name, the ownership or the payment recipient |
+| Paying by credit card | The card provider's dispute routes, assessed on your actual transaction | That the booking exists, or that the operator will honour the written terms |
+
+**The brand-name caution.** This guide publishes no directory, ranking, endorsement or accusation about any named agent, and a familiar-sounding name or a sponsored listing is not a check. A Birmingham agent, a London agent and an online-only seller are tested against the same three registers — the CAA, Companies House and, where claimed, ABTA — and the [UK Umrah packages guide](/blog/uk-umrah-packages-atol-operator-checks) sets out the questions to ask before paying.
+
+## 6. If you suspect fraud: act in this order
 
 ### Contact your bank immediately
 
@@ -216,7 +234,7 @@ Do not pay an unsolicited 'recovery agent' an advance fee to release your refund
 
 **[Verify your operator on the CAA ATOL checker →](https://www.caa.co.uk/atol-protection/check-an-atol/search-atol-holders/)** — Before paying any Umrah package, search the exact legal name on the official register. If the name doesn't match, stop.
 
-6. Frequently asked questions
+7. Frequently asked questions
 
 Can a UK agent guarantee me a Hajj place outside Nusuk?
 No. The FCDO directs UK pilgrims to book Hajj places through the official Nusuk Hajj platform. Paid assistance with forms does not independently secure a place.
@@ -240,7 +258,7 @@ Pause until you have verified the replacement provider, payment recipient, docum
 
 যুক্তরাজ্য থেকে হজ্জ বুক করতে অফিসিয়াল Nusuk Hajj দিয়ে শুরু করুন; ফ্লাইটসহ ওমরাহ প্যাকেজে নির্দিষ্ট ATOL হোল্ডার ও নিজের সার্টিফিকেট স্বাধীনভাবে যাচাই করুন। টাকা খোয়া গেলে অপারেটরের উত্তর বা পুলিশের রেফারেন্সের অপেক্ষা না করে সঙ্গে সঙ্গে ব্যাংকে যোগাযোগ করুন। টাকা ফেরতের পথ নির্ভর করে কীভাবে পেমেন্ট করেছেন, কার সঙ্গে চুক্তি হয়েছে এবং ঘটনাটি প্রতারণা, দেউলিয়াত্ব নাকি সেবা নিয়ে বিরোধ—শুধু ধর্মীয় ভ্রমণ হলেই একই সুরক্ষা মেলে না।
 
-মালিকের সরবরাহ করা গবেষণা থেকে এই ব্যবহারিক নির্দেশনা তৈরি করা হয়েছে। নির্দেশনা পর্যালোচনা: ২৬ নভেম্বর ২০২৬। পুরোনো মামলাগুলো তৎকালীন নামযুক্ত আসামিদের নিয়ে প্রকাশিত প্রতিবেদন; একই রকম নামের কোনো বর্তমান প্রতিষ্ঠানের অবস্থা সম্পর্কে সিদ্ধান্ত নয়। এটি সাধারণ ভোক্তা-তথ্য, ব্যক্তিগত আইনি পরামর্শ বা টাকা ফেরতের নিশ্চয়তা নয়।
+মালিকের সরবরাহ করা গবেষণা থেকে এই ব্যবহারিক নির্দেশনা তৈরি করা হয়েছে। নির্দেশনা পর্যালোচনা: ২৬ নভেম্বর ২০২৬; ৫ নম্বর অংশের এজেন্ট-যাচাই টেবিলটি ৩১ ডিসেম্বর ২০২৬-এ সিএএ, Companies House ও ABTA রেজিস্টারে মিলিয়ে দেখা হয়েছে। পুরোনো মামলাগুলো তৎকালীন নামযুক্ত আসামিদের নিয়ে প্রকাশিত প্রতিবেদন; একই রকম নামের কোনো বর্তমান প্রতিষ্ঠানের অবস্থা সম্পর্কে সিদ্ধান্ত নয়। এটি সাধারণ ভোক্তা-তথ্য, ব্যক্তিগত আইনি পরামর্শ বা টাকা ফেরতের নিশ্চয়তা নয়।
 
 ## ১. হজ্জ ও ওমরাহ বুকিংয়ের যাচাই আলাদা কেন
 
@@ -307,7 +325,22 @@ BBC News-এর **১০ জুলাই ২০০৯**-এর প্রতি�
 
 বিজ্ঞাপন, আইনি নাম, ইনভয়েস, ATOL যাচাই ও সার্টিফিকেট, পূর্ণ শর্ত, ইমেইল-মেসেজ, রেফারেন্স ও রসিদ এক ফোল্ডারে রাখুন, যাতে বিশ্বস্ত পরিবারের সদস্যও পান। প্রকাশ্য অভিযোগে পাসপোর্ট স্ক্যান বা পূর্ণ ব্যাংক বিবরণ দেবেন না।
 
-## ৫. প্রতারণা সন্দেহ হলে এই ক্রমে কাজ করুন
+## ৫. এজেন্টের নাম এলে কোন যাচাই কী প্রমাণ করে, আর কী করে না?
+
+আপনি একটি ব্র্যান্ডের নাম লিখে খুঁজেছেন, বা গ্রুপ চ্যাটে কেউ একজন এজেন্টের নাম বলেছেন। টাকা দেওয়ার আগে কোন কোন যাচাই করবেন তা আছে ৪ নম্বর অংশে; এই টেবিলে দেখা যায় প্রতিটি যাচাই আসলে কী প্রমাণ করতে পারে। নিচের তিনটি রেজিস্টার **৩১ ডিসেম্বর ২০২৬**-এ খোলা হয়েছে।
+
+| যাচাই | কী প্রমাণ করে | কী প্রমাণ করে না |
+| --- | --- | --- |
+| [সিএএ ATOL হোল্ডার অনুসন্ধান](https://www.caa.co.uk/atol-protection/check-an-atol/search-atol-holders/), নাম বা ATOL নম্বর দিয়ে | কোম্পানিটি ATOL ধারণ করে এবং বিজ্ঞাপনে দেখানো নম্বরটি আসলে তারই; হোল্ডারকে নিজের অনন্য চার বা পাঁচ অঙ্কের ATOL নম্বরসহ লোগো দেখাতে হয় | আপনার নির্দিষ্ট বুকিংটি সুরক্ষিত, বা টাকা নেওয়া ব্যক্তি ওই কোম্পানিই — আপনার বুকিং সুরক্ষিত কি না এবং তাতে বুকিংয়ের সব অংশ আছে কি না, তা কোম্পানিকেই জিজ্ঞেস করতে বলে সিএএ |
+| ATOL সার্টিফিকেট | আপনার দেওয়া টাকার বুকিং কোন হোল্ডার সুরক্ষা দিচ্ছে এবং তাতে কোন কোন সেবা আছে | হোটেলের মান, ভিসা দেওয়া হবে কি না, বা ফ্লাইট সত্যিই আছে কি না — ATOL দেউলিয়াত্বের সুরক্ষা, ভ্রমণবীমা নয় |
+| [Companies House অনুসন্ধান](https://find-and-update.company-information.service.gov.uk/) | একটি যুক্তরাজ্য কোম্পানির আইনি নাম, কোম্পানি নম্বর, অবস্থা ও পরিচালক, সঙ্গে নিষিদ্ধ পরিচালকের রেজিস্টার | ভ্রমণ-স্বীকৃতি, ATOL সুরক্ষা, বা কোটেশনের ট্রেডিং নামটি ওই কোম্পানিরই — রেজিস্টার নিজেই জানায়, জমা দেওয়া তথ্যের নির্ভুলতা তারা যাচাই করে না |
+| [ABTA সদস্য অনুসন্ধান](https://www.abta.com/find-a-member) | বর্তমান ABTA সদস্যপদ এবং ABTA-র অভিযোগ-নিষ্পত্তি প্রক্রিয়ায় যাওয়ার পথ | ATOL সুরক্ষা, যা আলাদা স্কিম, বা আপনি যে লোগো দেখেছেন সেটি কোনো সদস্যেরই — সদস্য না হয়েও ABTA লোগো ব্যবহারকারী কোম্পানির তালিকা ABTA নিজেই প্রকাশ করে |
+| সুপারিশ, বিজ্ঞাপন বা গ্রুপ-চ্যাটের পোস্ট | কেউ এটি প্রকাশ্যে শেয়ার করেছে | আইনি নাম, মালিকানা বা টাকার প্রাপক |
+| ক্রেডিট কার্ডে পেমেন্ট | কার্ড প্রোভাইডারের বিরোধ-প্রক্রিয়া, যা আপনার প্রকৃত লেনদেনের ভিত্তিতে নির্ধারিত হয় | বুকিংটি সত্যিই আছে, বা অপারেটর লিখিত শর্ত মেনে চলবে |
+
+**ব্র্যান্ড-নামের সতর্কতা।** এই গাইড কোনো নামযুক্ত এজেন্টের তালিকা, ক্রম, সুপারিশ বা অভিযোগ প্রকাশ করে না; পরিচিত-শোনানো নাম বা স্পনসরড লিস্টিং কোনো যাচাই নয়। বার্মিংহামের এজেন্ট, লন্ডনের এজেন্ট আর শুধু অনলাইনে বিক্রি করা প্রতিষ্ঠান — সবাইকে একই তিনটি রেজিস্টারে যাচাই করতে হয়: সিএএ, Companies House এবং দাবি থাকলে ABTA। টাকা দেওয়ার আগে কী জিজ্ঞেস করবেন, তা আছে [যুক্তরাজ্যের ওমরাহ প্যাকেজ ও ATOL যাচাই গাইডে](/blog/uk-umrah-packages-atol-operator-checks)।
+
+## ৬. প্রতারণা সন্দেহ হলে এই ক্রমে কাজ করুন
 
 ### সঙ্গে সঙ্গে ব্যাংকে যোগাযোগ
 
@@ -344,7 +377,7 @@ APP সুরক্ষা স্বয়ংক্রিয়ভাবে ব�
 
 ফেরত ছাড়ানোর নামে অযাচিত 'recovery agent'-কে অগ্রিম ফি দেবেন না। পাসপোর্ট নিখোঁজ বা বিদেশে আটকা পড়লে টাকা দাবির পাশাপাশি ব্যক্তিগত নিরাপত্তা ও কনস্যুলার সহায়তা আলাদাভাবে সামলান।
 
-৬. সচরাচর জিজ্ঞাসা
+৭. সচরাচর জিজ্ঞাসা
 
 যুক্তরাজ্যের এজেন্ট কি Nusuk-এর বাইরে হজ্জ নিশ্চিত করতে পারেন?
 না। এফসিডিও যুক্তরাজ্যের যাত্রীদের অফিসিয়াল Nusuk Hajj-এ জায়গা বুক করতে বলে। টাকার বিনিময়ে ফর্ম পূরণের সহায়তা নিজে থেকে জায়গা নিশ্চিত করে না।

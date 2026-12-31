@@ -824,6 +824,25 @@ Sahih al-Bukhari 1838 contains the instruction that a woman in Ihram should not 
 
 Traveller check (womenIhram): Before entering Ihram, ask a qualified scholar about your intended clothing, face covering, footwear and any medical need, following the school you practise. This article does not prescribe a face-covering workaround, diagnose necessity or decide a penalty. Arrange any practical or clinical requirement separately; a visa or Rawdah appointment does not settle these questions.
 
+### Can I wear a bra during Umrah?
+
+Yes — under your usual clothing. Jordan's General Iftaa Department answers the underwear question directly: “Yes, it is permissible for a woman to wear underwear while performing Umrah,” because she keeps her regular clothes that cover her body and uncovers only her face and hands. A bra is underwear worn beneath that clothing; the answer is about underwear in general, not about one named garment. The Saudi Ministry of Hajj and Umrah's own guidance points the same way: a woman enters Ihram in clothing she chooses that is loose-fitting, covering and not ornamental, and the Ministry's list of prohibitions for women names the niqab and gloves, not underwear. [11][12][13]
+
+**This is guidance, not a fatwa.** These are published statements — a government iftaa department's general answer and the Ministry's own guidance — not a ruling on your circumstances, your school or a medical need. If a garment is uncomfortable, medicated or needed for a health reason, ask a qualified scholar about that case; the sources cited here do not decide it.
+
+Checked 31 December 2026: what the clothing sources say, item by item.
+
+| Clothing item | Allowed in Ihram? | Condition | Source |
+| --- | --- | --- | --- |
+| Ordinary modest clothing (abaya, shalwar kameez, long dress) | Yes | Loose-fitting, covering appropriately, not restricting movement, not ornamental or designed for adornment | Ministry Ihram Awareness Guide [12]; Umrah and Visit Guide [13] |
+| Bra and ordinary underwear | Yes | Worn beneath that regular clothing; the Jordan fatwa answers underwear in general, not a specific garment | Jordan Iftaa fatwa 1261 [11] |
+| Hijab or headscarf | Yes | The Ministry lists “a woman wearing a hijab” among things that are not prohibitions | Ministry Ihram Awareness Guide [12] |
+| Niqab (fitted face veil) | No — listed as a prohibition for women | A woman covering her face in front of non-mahram men is listed separately as not among the prohibitions; scholars apply the two statements differently, and this article rules for neither | Ministry Ihram Awareness Guide [12]; Sahih al-Bukhari 1838 [7] |
+| Gloves | No — listed as a prohibition for women | One of only two prohibitions the Ministry guide names specifically for women | Ministry Ihram Awareness Guide [12] |
+| Sandals and ordinary footwear | Allowed | “Wearing sandals” is listed among the things that are not prohibitions, and the guide names no footwear prohibition for women | Ministry Ihram Awareness Guide [12] |
+| Perfume and scented products | No | Listed among the general prohibitions for everyone; the Ministry recommends scent on the body, not on the clothing, before entering Ihram | Ministry Ihram Awareness Guide [12]; Umrah and Visit Guide [13] |
+| One particular colour or a special “Umrah outfit” | Neither required nor prohibited | Shaykh Ibn Baz says women have no special Ihram uniform; the Ministry says clothing of her choice, provided it meets the conditions | Ibn Baz fatwa 5222 [6]; Ministry Ihram Awareness Guide [12] |
+
 5. WHAT IF MENSTRUATION AFFECTS YOUR TRAVEL OR WORSHIP?
 In Sahih al-Bukhari 305, Aisha's report of Hajj includes the instruction not to perform Tawaf until she is pure. The report is a source for that specific religious point, not an individualized decision about every stage of an Umrah journey, irregular bleeding or mosque/Rawdah entry. A booked appointment or approaching flight does not itself determine ritual permission. [8]
 
@@ -1050,7 +1069,14 @@ A direct flight has one useful property: there is no transit terminal in which t
 
 Prepare before the airport where you can. The Ministry guide describes ghusl and fragrance as recommended before entering Ihram, and says the pilgrim should begin after an obligatory or voluntary prayer. Many pilgrims bathe at home or at their hotel and travel to the airport already prepared. If you plan to use a prayer room at Dhaka airport, check what is open and accessible on your date; this review did not inspect the terminal. [2]
 
-Have the garments reachable in the cabin. For men that is the Izar and Rida, with a belt or clips if you want them; white is recommended but not required. Women may wear any clothing that is loose, covering and not ornamental, as the Ministry guide puts it, and the women's guide covers the clothing and prohibition questions in more detail. Keep the garments in your cabin bag rather than the hold, within your carrier's allowance — no fixed kilogram figure is set by the rule. [2]
+Have the garments reachable in the cabin. For men that is the Izar and Rida, with a belt or clips if you want them; white is recommended but not required. Women may wear any clothing that is loose, covering and not ornamental, as the Ministry guide puts it, and [Umrah rules for Bangladeshi women: mahram, visa and Ihram clothing](/blog/umrah-rules-for-women-bangladesh-mahram-visa-ladies-gates) covers the clothing and prohibition questions in more detail. Keep the garments in your cabin bag rather than the hold, within your carrier's allowance — no fixed kilogram figure is set by the rule. [2]
+
+Checked 31 December 2026: the clothing conditions the Ministry publishes for men and women.
+
+| Traveller | Ihram clothing the Ministry describes | Condition | Source |
+| --- | --- | --- | --- |
+| Men | Izar (lower wrap) and Rida (upper wrap), with clips or a belt if you want them; white is recommended | The two garments are unstitched, and covering the head or wearing tailored or sewn garments is listed as a prohibition for men | Ministry Ihram Awareness Guide [2]; Umrah and Visit Guide [7] |
+| Women | Any clothing she chooses — loose-fitting, covering appropriately, not restricting movement, not ornamental or designed for adornment | The only two prohibitions the guide names for women are the niqab and gloves; a hijab and sandals are listed as not among the prohibitions | Ministry Ihram Awareness Guide [2]; Umrah and Visit Guide [7] |
 
 When the announcement comes, or when you judge you are approaching the point, declare the rite and begin the Talbiyah. The Ministry prints the formula "Labbayka Allahumma Umrah", and the Talbiyah that follows. Men raise the voice; women recite quietly. If no announcement comes and you are unsure, act earlier rather than drifting past the boundary, then settle any question with a scholar. [2]
 

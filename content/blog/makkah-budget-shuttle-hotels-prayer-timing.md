@@ -17,10 +17,10 @@ updatedAt: "2026-11-08"
 coverImage: shuttle_terminal_evening_20261108
 coverAltEn: An intercity coach waiting under a lit canopy at a bus terminal at night.
 coverAltBn: রাতে বাস টার্মিনালে আলোকিত ছাদের নিচে দাঁড়ানো আন্তঃনগর কোচ।
-seoTitle: "Budget Makkah Hotels and Shuttles: The Pre-Adhan Timing Rule (2026)"
-seoDescription: "Shuttle hotels in Makkah and Madinah save real money, but the bus stops before prayer. Learn the boarding rule, the Kudai and Jarwal terminals, and the room costs that erase the saving."
+seoTitle: "Budget Makkah Hotels and Shuttles: Pre-Adhan Rule"
+seoDescription: "Shuttle hotels in Makkah and Madinah save money, but the bus stops before prayer. The boarding rule, Kudai and Jarwal terminals, costs that erase the saving."
 seoTitleBn: "মক্কার বাজেট হোটেল ও শাটল: আজানের আগের সময়ের নিয়ম (২০২৬)"
-seoDescriptionBn: "মক্কা ও মদিনার শাটল হোটেল সত্যিই টাকা বাঁচায়, কিন্তু নামাজের আগেই বাস বন্ধ হয়। বাসে ওঠার নিয়ম, কুদাই ও জারওয়াল টার্মিনাল, আর সাশ্রয় খেয়ে ফেলা রুম-খরচগুলো জেনে নিন।"
+seoDescriptionBn: "মক্কা ও মদিনার শাটল হোটেল টাকা বাঁচায়, কিন্তু নামাজের আগেই বাস বন্ধ হয়। বাসে ওঠার নিয়ম, কুদাই ও জারওয়াল টার্মিনাল, আর সাশ্রয় খেয়ে ফেলা রুম-খরচ।"
 snippet: "A shuttle hotel is not a cheaper version of a Haram hotel; it is a different timetable. Traffic management closes the roads around Masjid al-Haram before each congregational prayer, so the bus you rely on has to be boarded well ahead of the adhan, and it will drop you at a municipal terminal such as Kudai or Jarwal rather than at a gate. Budget the 7 to 12 minute walk from the terminal, and check the bed configuration before you compare prices."
 snippetBn: "শাটল হোটেল হারামের হোটেলের সস্তা সংস্করণ নয়, এটি আলাদা সময়সূচি। প্রতিটি জামাতের আগে মাসজিদ আল-হারামের আশপাশের রাস্তা বন্ধ করা হয়, তাই যে বাসের ওপর ভরসা করছেন সেটিতে আজানের অনেক আগে উঠতে হয়, আর বাস গেটে নয়—কুদাই বা জারওয়ালের মতো পৌর টার্মিনালে নামায়। টার্মিনাল থেকে ৭–১২ মিনিট হাঁটা হিসাবে রাখুন, আর দাম তুলনার আগে বিছানার বিন্যাস দেখে নিন।"
 faqHeadingEn: "7. Frequently Asked Questions"

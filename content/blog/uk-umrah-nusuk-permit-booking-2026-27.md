@@ -12,8 +12,8 @@ journeyStage: prepare
 author: Farhan Momen (Founder & Travel Editor)
 readTime: 9 min read
 updatedAt: "2026-12-29"
-seoTitle: "Umrah Permit & Nusuk Booking for UK Readers (2026–27): No Booking, No Visa"
-seoDescription: "The permit side of the 2026–27 season for UK travellers: mandatory Nusuk registration, the 30-day entry-visa clock, confirmed hotel and transport bookings on Masar before visa issuance, the free Nusuk permit, and the MenACWY 10-day rule — sequenced step by step."
+seoTitle: "Umrah Permit & Nusuk Booking for UK Readers (2026–27)"
+seoDescription: "The 2026–27 permit sequence for UK travellers: Nusuk registration, the 30-day entry-visa clock, Masar hotel and transport bookings, MenACWY 10-day rule."
 snippet: "Three 2026–27 changes decide a UK Umrah application: Nusuk registration is mandatory for all pilgrims, the entry visa expires 30 days after issue, and the visa is not issued until a confirmed Nusuk-approved hotel and ground transport booking is recorded on Masar. The permit itself is free via Nusuk's web and app. Sequence: passport and MenACWY first, then the entry route (ETA, e-visa or waiver — see the sibling guide), then Masar bookings, then the permit, then travel inside the 30-day window."
 faqHeadingEn: "Frequently Asked Questions"
 audience: uk

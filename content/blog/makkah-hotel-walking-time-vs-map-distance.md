@@ -17,10 +17,10 @@ updatedAt: "2026-11-08"
 coverImage: makkah_walking_time_20261108
 coverAltEn: The edge of the Haram plaza at dusk, with long shadows and hotel towers silhouetted behind the arcades.
 coverAltBn: সন্ধ্যায় হারাম চত্বরের প্রান্ত, লম্বা ছায়া আর আর্কেডের পেছনে হোটেল টাওয়ারের ছায়ামূর্তি।
-seoTitle: "Makkah Walking Times vs Map Distance: Real Room-to-Haram Transit (2026)"
-seoDescription: "A 100-metre hotel can take twenty minutes. Break room-to-carpet time into lift wait, corridor walk, plaza walk and gate clearance, and compare Clock Tower, Jabal Omar and ground-access hotels."
-seoTitleBn: "মক্কায় হাঁটার সময় বনাম ম্যাপের দূরত্ব: রুম থেকে হারাম (২০২৬)"
-seoDescriptionBn: "১০০ মিটারের হোটেলে বিশ মিনিট লাগতে পারে। রুম থেকে সিজদা পর্যন্ত সময়কে লিফটের অপেক্ষা, করিডোর, চত্বর আর গেটে ভাগ করুন, তারপর ক্লক টাওয়ার, জাবাল ওমর ও মাটির স্তরের হোটেল তুলনা করুন।"
+seoTitle: "Makkah Walking Times vs Map Distance (2026)"
+seoDescription: "A 100-metre hotel can take twenty minutes. Break room-to-carpet time into lift wait, corridor, plaza walk and gate clearance; compare Clock Tower hotels."
+seoTitleBn: "মক্কায় হাঁটার সময় বনাম ম্যাপের দূরত্ব (২০২৬)"
+seoDescriptionBn: "১০০ মিটারের হোটেলে বিশ মিনিট লাগতে পারে। রুম থেকে সিজদার সময়কে লিফটের অপেক্ষা, করিডোর, চত্বর ও গেটে ভাগ করুন; ক্লক টাওয়ার হোটেল তুলনা করুন।"
 snippet: "Booking maps measure a straight line from a building to the mosque boundary. Your actual journey has four stages: the lift wait, the internal corridor, the plaza walk, and the gate clearance. In the Clock Tower towers the first stage can dominate; in Jabal Omar and the western plaza it shrinks to a few minutes. Compare hotels on those four stages rather than on the metres in the listing, and remember the return trip is usually the slower direction."
 snippetBn: "বুকিং ম্যাপ ভবন থেকে মসজিদের সীমানা পর্যন্ত সোজা রেখা মাপে। আপনার আসল যাত্রায় চারটি ধাপ: লিফটের অপেক্ষা, ভেতরের করিডোর, চত্বরে হাঁটা আর গেটে ছাড় পাওয়া। ক্লক টাওয়ারের হোটেলে প্রথম ধাপটাই সবচেয়ে বড় হতে পারে; জাবাল ওমর ও পশ্চিম চত্বরে সেটি কয়েক মিনিটে ছোট হয়ে যায়। লিস্টিংয়ের মিটারে নয়, এই চার ধাপে হোটেল তুলনা করুন, আর মনে রাখুন ফেরার পথ সাধারণত ধীর দিক।"
 faqHeadingEn: "7. Frequently Asked Questions"

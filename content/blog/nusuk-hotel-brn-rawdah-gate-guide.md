@@ -17,7 +17,7 @@ updatedAt: "2026-11-08"
 coverImage: nusuk_gate_permit_20261108
 coverAltEn: A traveller's hand holding a phone with a permit screen in front of a mosque entrance arcade at dusk.
 coverAltBn: সন্ধ্যার আলোয় মসজিদের প্রবেশপথের সামনে হাতে ধরা ফোনের স্ক্রিনে পারমিট দেখানো হচ্ছে।
-seoTitle: "Nusuk Hotel BRN and Rawdah Permits: What Opens the Gate (2026)"
+seoTitle: "Nusuk Hotel BRN and Rawdah Permits (2026)"
 seoDescription: "How the hotel BRN links to an Umrah visa, how to set up Nusuk, book the Umrah and Rawdah permits, and what to check first when a gate refusal happens."
 seoTitleBn: "নুসুক হোটেল BRN ও রওদা পারমিট: গেট খোলে কীসে (২০২৬)"
 seoDescriptionBn: "হোটেলের BRN কীভাবে ওমরাহ ভিসার সঙ্গে যুক্ত হয়, নুসুক প্রোফাইল কীভাবে সাজাবেন, ওমরাহ ও রওদা পারমিট কীভাবে নেবেন, আর গেটে আটকালে প্রথমে কী দেখবেন।"

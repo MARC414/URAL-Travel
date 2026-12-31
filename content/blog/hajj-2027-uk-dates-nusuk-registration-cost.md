@@ -3,33 +3,33 @@ slug: hajj-2027-uk-dates-nusuk-registration-cost
 status: scheduled
 title: "Hajj 2027 From the UK: Dates, Nusuk Hajj Registration and What a Place Really Costs"
 titleBn: "যুক্তরাজ্য থেকে হজ্জ ২০২৭: তারিখ, নুসুক হজ্জ নিবন্ধন ও একটি জায়গার আসল খরচ"
-summary: "Checked 14 November 2026: Hajj 2027 is expected from Friday 14 May to Wednesday 19 May, with Arafah on Saturday 15 May and Eid al-Adha on Sunday 16 May, subject to the Saudi crescent confirmation. Nothing is on sale yet — the Ministry has opened licensing for 1448 AH service companies, but Nusuk Hajj still shows 1447/2026 content, and the UK appears on its 1447 serviced-country list. Only Nusuk Hajj can sell a place, registering does not mean you are accepted, and the cheapest Heathrow–Jeddah return on the day was £347 with stops or £669 non-stop."
-summaryBn: "১৪ নভেম্বর ২০২৬-এ যাচাই করা: হজ্জ ২০২৭ চলবে শুক্রবার ১৪ মে থেকে বুধবার ১৯ মে পর্যন্ত, আরাফাহ শনিবার ১৫ মে ও ঈদুল আজহা রোববার ১৬ মে — সৌদি চাঁদ দেখার নিশ্চিতকরণ সাপেক্ষে। এখনো কিছুই বিক্রি হচ্ছে না: মন্ত্রণালয় ১৪৪৮ হিজরি সেবা কোম্পানির লাইসেন্সিং খুলেছে, কিন্তু নুসুক হজ্জ প্ল্যাটফর্মে এখনো ১৪৪৭/২০২৬-এর তথ্য, আর যুক্তরাজ্য আছে ১৪৪৭-এর সেবা-প্রাপ্ত দেশের তালিকায়। জায়গা বিক্রি করতে পারে শুধু নুসুক হজ্জ, নিবন্ধন মানেই নির্বাচিত হওয়া নয়, আর ওই দিন হিথরো-জেদ্দার সবচেয়ে কম রিটার্ন £৩৪৭ (স্টপসহ) বা নন-স্টপ £৬৬৯।"
+summary: "Checked 31 December 2026: Hajj 2027 is expected from Friday 14 May to Wednesday 19 May, with Arafah on Saturday 15 May and Eid al-Adha on Sunday 16 May, subject to the Saudi crescent confirmation. Registration on Nusuk Hajj opened on 1 December 2026, packages and the eWallet became visible on 24 December 2026, and package booking opens on 1 Sha'ban 1448 — 9 January 2027. The 1448 serviced-country list now includes the United Kingdom. Only Nusuk Hajj can sell a place, and registering does not mean you are accepted."
+summaryBn: "৩১ ডিসেম্বর ২০২৬-এ যাচাই করা: হজ্জ ২০২৭ চলবে শুক্রবার ১৪ মে থেকে বুধবার ১৯ মে পর্যন্ত, আরাফাহ শনিবার ১৫ মে ও ঈদুল আজহা রোববার ১৬ মে — সৌদি চাঁদ দেখার নিশ্চিতকরণ সাপেক্ষে। নুসুক হজ্জে নিবন্ধন খুলেছিল ১ ডিসেম্বর ২০২৬-এ, প্যাকেজ ও ই-ওয়ালেট দেখা গেছে ২৪ ডিসেম্বর ২০২৬ থেকে, আর প্যাকেজ বুকিং খুলবে ১ শাবান ১৪৪৮ — ৯ জানুয়ারি ২০২৭। ১৪৪৮-এর সেবা-প্রাপ্ত দেশের তালিকায় এখন যুক্তরাজ্য আছে। জায়গা বিক্রি করতে পারে শুধু নুসুক হজ্জ, আর নিবন্ধন মানেই নির্বাচিত হওয়া নয়।"
 category: Hajj & Umrah
 categoryBn: হজ্জ ও ওমরাহ
 journeyStage: prepare
 author: Farhan Momen (Founder & Travel Editor)
 authorBn: ফারহান মোমেন (ফাউন্ডার ও ট্রাভেল এডিটর)
-readTime: 9 min read
-readTimeBn: ৯ মিনিট পঠন
-updatedAt: "2026-11-14"
+readTime: 10 min read
+readTimeBn: ১০ মিনিট পঠন
+updatedAt: "2026-12-31"
 publishDate: "2026-11-16"
 coverImage: hajj_2027_uk_20261116
 coverAltEn: "A couple plan a pilgrimage at a kitchen table with a passport, notebook and laptop as evening light fills the room."
 coverAltBn: "সন্ধ্যার আলোয় রান্নাঘরের টেবিলে পাসপোর্ট ও ল্যাপটপ নিয়ে তীর্থযাত্রার পরিকল্পনায় এক দম্পতি।"
 seoTitle: "Hajj 2027 From the UK: Dates, Registration and Costs"
-seoDescription: "Hajj 2027 is expected 14–19 May. Nothing is on sale yet: only Nusuk Hajj can sell a place, its 1448 packages are unpublished, and dated fares from Heathrow."
+seoDescription: "Hajj 2027 is expected 14–19 May. Registration opened 1 Dec 2026, packages are visible, booking opens 9 Jan 2027, and only Nusuk Hajj can sell a place."
 seoTitleBn: "যুক্তরাজ্য থেকে হজ্জ ২০২৭: তারিখ, নিবন্ধন ও খরচ"
-seoDescriptionBn: "হজ্জ ২০২৭ সম্ভাব্য ১৪–১৯ মে। এখনো কোনো প্যাকেজ বিক্রি হচ্ছে না: জায়গা দিতে পারে শুধু নুসুক হজ্জ, ১৪৪৮-এর প্যাকেজ প্রকাশিত নয়, হিথরোর তারিখসহ ভাড়া।"
-snippet: "Hajj 2027 is expected from 14 to 19 May 2027, with Arafah on 15 May and Eid al-Adha on 16 May. On 14 November 2026 nothing was on sale: the Ministry had opened licensing for 1448 AH companies, but Nusuk Hajj still listed 1447/2026 packages and countries, and the UK appeared on that 1447 list. Only Nusuk Hajj can sell a place, registering does not guarantee acceptance, and a Hajj visa cannot be replaced by an ETA, e-visa or waiver. Heathrow–Jeddah was £347 return with stops or £669 non-stop."
-snippetBn: "হজ্জ ২০২৭ সম্ভাব্য ১৪ থেকে ১৯ মে ২০২৭, আরাফাহ ১৫ মে ও ঈদুল আজহা ১৬ মে। ১৪ নভেম্বর ২০২৬-এ কিছুই বিক্রি হচ্ছিল না: মন্ত্রণালয় ১৪৪৮ হিজরির কোম্পানির লাইসেন্সিং খুলেছিল, কিন্তু নুসুক হজ্জে তখনো ১৪৪৭/২০২৬ প্যাকেজ ও দেশের তালিকা, আর যুক্তরাজ্য ছিল ওই ১৪৪৭ তালিকায়। জায়গা দিতে পারে শুধু নুসুক হজ্জ, নিবন্ধনে গ্রহণ নিশ্চিত নয়, আর হজ্জ ভিসার বদলে ইটিএ, ই-ভিসা বা ওয়েভার নয়। হিথরো-জেদ্দা £৩৪৭ (স্টপসহ) বা নন-স্টপ £৬৬৯।"
+seoDescriptionBn: "হজ্জ ২০২৭ সম্ভাব্য ১৪–১৯ মে। নিবন্ধন খুলেছে ১ ডিসেম্বর ২০২৬-এ, প্যাকেজ দেখা যাচ্ছে, বুকিং খুলবে ৯ জানুয়ারি ২০২৭-এ, আর জায়গা দিতে পারে শুধু নুসুক হজ্জ।"
+snippet: "Hajj 2027 is expected from 14 to 19 May 2027, with Arafah on 15 May and Eid al-Adha on 16 May. On 31 December 2026, registration on Nusuk Hajj had been open since 1 December 2026, packages and the eWallet could be viewed from 24 December 2026, and booking opens on 9 January 2027 (1 Sha'ban 1448). The 1448 serviced-country list includes the United Kingdom. Only Nusuk Hajj can sell a place, registering does not guarantee acceptance, and a Hajj visa cannot be replaced by an ETA, e-visa or waiver."
+snippetBn: "হজ্জ ২০২৭ সম্ভাব্য ১৪ থেকে ১৯ মে ২০২৭, আরাফাহ ১৫ মে ও ঈদুল আজহা ১৬ মে। ৩১ ডিসেম্বর ২০২৬-এ নুসুক হজ্জে নিবন্ধন খোলা ছিল ১ ডিসেম্বর ২০২৬ থেকে, প্যাকেজ ও ই-ওয়ালেট দেখা যাচ্ছিল ২৪ ডিসেম্বর ২০২৬ থেকে, আর বুকিং খুলবে ৯ জানুয়ারি ২০২৭-এ (১ শাবান ১৪৪৮)। ১৪৪৮-এর সেবা-প্রাপ্ত দেশের তালিকায় যুক্তরাজ্য আছে। জায়গা দিতে পারে শুধু নুসুক হজ্জ, নিবন্ধনে গ্রহণ নিশ্চিত নয়, আর হজ্জ ভিসার বদলে ইটিএ, ই-ভিসা বা ওয়েভার নয়।"
 faqHeadingEn: "14. Frequently Asked Questions"
 faqHeadingBn: "১৪. সচরাচর জিজ্ঞাসা"
 audience: uk
 audienceLabelEn: UK pilgrims
 audienceLabelBn: যুক্তরাজ্যের হজ্জযাত্রীদের
-aeoSummary: "Hajj 2027 is expected from Friday 14 May to Wednesday 19 May 2027, with Arafah on Saturday 15 May and Eid al-Adha on Sunday 16 May, pending the Saudi crescent confirmation. On 14 November 2026 no 1448 package was on sale and Nusuk Hajj still showed 1447 content. Only Nusuk Hajj can sell a place, registering is not acceptance, and a Hajj visa cannot be replaced by an ETA, e-visa or waiver. Heathrow–Jeddah cost £347 return with stops or £669 non-stop, and an emergency travel document costs £125."
-aeoSummaryBn: "হজ্জ ২০২৭ সম্ভাব্য শুক্রবার ১৪ মে থেকে বুধবার ১৯ মে ২০২৭, আরাফাহ শনিবার ১৫ মে ও ঈদুল আজহা রোববার ১৬ মে — সৌদি চাঁদ দেখার নিশ্চিতকরণ সাপেক্ষে। ১৪ নভেম্বর ২০২৬-এ ১৪৪৮-এর কোনো প্যাকেজ বিক্রি হচ্ছিল না, নুসুক হজ্জে ছিল ১৪৪৭-এর তথ্য। জায়গা দিতে পারে শুধু নুসুক হজ্জ, নিবন্ধন মানেই গ্রহণ নয়, আর হজ্জ ভিসার বদলে ইটিএ, ই-ভিসা বা ওয়েভার চলে না। হিথরো-জেদ্দা £৩৪৭ (স্টপসহ) বা নন-স্টপ £৬৬৯, জরুরি ভ্রমণ দলিলের খরচ £১২৫।"
+aeoSummary: "Hajj 2027 is expected from Friday 14 May to Wednesday 19 May 2027, with Arafah on Saturday 15 May and Eid al-Adha on Sunday 16 May, pending the Saudi crescent confirmation. On 31 December 2026 registration had been open since 1 December 2026, packages could be viewed from 24 December 2026, and booking opens on 9 January 2027. Only Nusuk Hajj can sell a place, and a Hajj visa cannot be replaced by an ETA, e-visa or waiver."
+aeoSummaryBn: "হজ্জ ২০২৭ সম্ভাব্য শুক্রবার ১৪ মে থেকে বুধবার ১৯ মে ২০২৭, আরাফাহ শনিবার ১৫ মে ও ঈদুল আজহা রোববার ১৬ মে — সৌদি চাঁদ দেখার নিশ্চিতকরণ সাপেক্ষে। ৩১ ডিসেম্বর ২০২৬-এ নিবন্ধন খোলা ছিল ১ ডিসেম্বর ২০২৬ থেকে, প্যাকেজ দেখা যাচ্ছিল ২৪ ডিসেম্বর ২০২৬ থেকে, আর বুকিং খুলবে ৯ জানুয়ারি ২০২৭-এ। জায়গা দিতে পারে শুধু নুসুক হজ্জ, আর হজ্জ ভিসার বদলে ইটিএ, ই-ভিসা বা ওয়েভার চলে না।"
 aeoFacts:
   - label: Hajj 2027 dates
     labelBn: হজ্জ ২০২৭-এর তারিখ
@@ -37,30 +37,30 @@ aeoFacts:
     valueBn: সম্ভাব্য ১৪–১৯ মে ২০২৭, আরাফাহ ১৫ মে, ঈদুল আজহা ১৬ মে — ১৪ নভেম্বর ২০২৬-এ যাচাই
   - label: What is open now
     labelBn: এখন কী খোলা
-    value: 1448 AH licensing for foreign companies only; no 1448 packages on Nusuk Hajj — checked 14 Nov 2026
-    valueBn: শুধু বিদেশি কোম্পানির ১৪৪৮ হিজরি লাইসেন্সিং; নুসুক হজ্জে ১৪৪৮-এর প্যাকেজ নেই — ১৪ নভেম্বর ২০২৬-এ যাচাই
+    value: Registration open since 1 Dec 2026; packages and eWallet visible from 24 Dec 2026; booking opens 9 Jan 2027 — checked 31 Dec 2026
+    valueBn: নিবন্ধন খোলা ১ ডিসেম্বর ২০২৬ থেকে; প্যাকেজ ও ই-ওয়ালেট দেখা যাচ্ছে ২৪ ডিসেম্বর ২০২৬ থেকে; বুকিং খুলবে ৯ জানুয়ারি ২০২৭ — ৩১ ডিসেম্বর ২০২৬-এ যাচাই
   - label: Heathrow–Jeddah return
     labelBn: হিথরো–জেদ্দা রিটার্ন
     value: £347 with stops, £669 non-stop, typical non-stop £642–£949 — checked 14 Nov 2026
     valueBn: স্টপসহ £৩৪৭, নন-স্টপ £৬৬৯, নন-স্টপের সাধারণ পরিসর £৬৪২–£৯৪৯ — ১৪ নভেম্বর ২০২৬-এ যাচাই
 references:
-  - name: "UK FCDO — Saudi Arabia pilgrimage guidance: Nusuk Hajj is the only channel, the Hajj visa is not extendable (checked 14 November 2026)"
-    nameBn: "যুক্তরাজ্য এফসিডিও — সৌদি আরব তীর্থযাত্রা নির্দেশনা: শুধু নুসুক হজ্জ, হজ্জ ভিসা বাড়ানো যায় না (১৪ নভেম্বর ২০২৬-এ যাচাই)"
+  - name: "UK FCDO — Saudi Arabia pilgrimage guidance: Nusuk Hajj is the only channel, the Hajj visa is not extendable (checked 31 December 2026)"
+    nameBn: "যুক্তরাজ্য এফসিডিও — সৌদি আরব তীর্থযাত্রা নির্দেশনা: শুধু নুসুক হজ্জ, হজ্জ ভিসা বাড়ানো যায় না (৩১ ডিসেম্বর ২০২৬-এ যাচাই)"
     url: "https://www.gov.uk/foreign-travel-advice/saudi-arabia/pilgrimage"
-  - name: "UK FCDO — Saudi Arabia entry requirements: a separate Hajj visa, the six-month passport rule and the Hajj-season flight restriction (checked 14 November 2026)"
-    nameBn: "যুক্তরাজ্য এফসিডিও — সৌদি আরবের প্রবেশ শর্ত: আলাদা হজ্জ ভিসা, ছয় মাসের পাসপোর্ট নিয়ম ও হজ্জ মৌসুমের ফ্লাইট নিষেধ (১৪ নভেম্বর ২০২৬-এ যাচাই)"
+  - name: "UK FCDO — Saudi Arabia entry requirements: a separate Hajj visa, the six-month passport rule and the Hajj-season flight restriction (checked 31 December 2026)"
+    nameBn: "যুক্তরাজ্য এফসিডিও — সৌদি আরবের প্রবেশ শর্ত: আলাদা হজ্জ ভিসা, ছয় মাসের পাসপোর্ট নিয়ম ও হজ্জ মৌসুমের ফ্লাইট নিষেধ (৩১ ডিসেম্বর ২০২৬-এ যাচাই)"
     url: "https://www.gov.uk/foreign-travel-advice/saudi-arabia/entry-requirements"
-  - name: "Nusuk Hajj — serviced countries for 1447 AH / 2026, which lists the United Kingdom (checked 14 November 2026)"
-    nameBn: "নুসুক হজ্জ — ১৪৪৭ হিজরি / ২০২৬-এর সেবা-প্রাপ্ত দেশের তালিকা, যেখানে যুক্তরাজ্য আছে (১৪ নভেম্বর ২০২৬-এ যাচাই)"
+  - name: "Nusuk Hajj — serviced countries for 1448 AH / 2027, which lists the United Kingdom (checked 31 December 2026)"
+    nameBn: "নুসুক হজ্জ — ১৪৪৮ হিজরি / ২০২৭-এর সেবা-প্রাপ্ত দেশের তালিকা, যেখানে যুক্তরাজ্য আছে (৩১ ডিসেম্বর ২০২৬-এ যাচাই)"
     url: "https://hajj.nusuk.sa/ServicedCountries"
-  - name: "Nusuk Hajj — help centre: registration is not acceptance, and no other platform may sell a package or visa (checked 14 November 2026)"
-    nameBn: "নুসুক হজ্জ — সহায়তা কেন্দ্র: নিবন্ধন মানে গ্রহণ নয়, অন্য কোনো প্ল্যাটফর্ম প্যাকেজ বা ভিসা বিক্রি করতে পারে না (১৪ নভেম্বর ২০২৬-এ যাচাই)"
+  - name: "Nusuk Hajj — help centre: registration is not acceptance, and no other platform may sell a package or visa (checked 31 December 2026)"
+    nameBn: "নুসুক হজ্জ — সহায়তা কেন্দ্র: নিবন্ধন মানে গ্রহণ নয়, অন্য কোনো প্ল্যাটফর্ম প্যাকেজ বা ভিসা বিক্রি করতে পারে না (৩১ ডিসেম্বর ২০২৬-এ যাচাই)"
     url: "https://hajj.nusuk.sa/FAQ"
-  - name: "Nusuk Hajj — package categories, minimum stays, Makkah zones and Mina camps (checked 14 November 2026)"
-    nameBn: "নুসুক হজ্জ — প্যাকেজের শ্রেণি, সর্বনিম্ন অবস্থান, মক্কার জোন ও মিনার ক্যাম্প (১৪ নভেম্বর ২০২৬-এ যাচাই)"
+  - name: "Nusuk Hajj — package categories, minimum stays, Makkah zones and Mina camps (checked 31 December 2026)"
+    nameBn: "নুসুক হজ্জ — প্যাকেজের শ্রেণি, সর্বনিম্ন অবস্থান, মক্কার জোন ও মিনার ক্যাম্প (৩১ ডিসেম্বর ২০২৬-এ যাচাই)"
     url: "https://hajj.nusuk.sa/PackagesCategories"
-  - name: "Saudi Ministry of Hajj and Umrah — licensing applications open for the 1448 AH season, the only 1448 announcement on the portal (checked 14 November 2026)"
-    nameBn: "সৌদি হজ্জ ও ওমরাহ মন্ত্রণালয় — ১৪৪৮ হিজরি মৌসুমের লাইসেন্সিং আবেদন খোলা, পোর্টালে ১৪৪৮-এর একমাত্র ঘোষণা (১৪ নভেম্বর ২০২৬-এ যাচাই)"
+  - name: "Saudi Ministry of Hajj and Umrah — English portal, the index of 1448 AH Ministry announcements (checked 31 December 2026)"
+    nameBn: "সৌদি হজ্জ ও ওমরাহ মন্ত্রণালয় — ইংরেজি পোর্টাল, ১৪৪৮ হিজরির মন্ত্রণালয়ের ঘোষণার সূচি (৩১ ডিসেম্বর ২০২৬-এ যাচাই)"
     url: "https://haj.gov.sa/en"
   - name: "City of London Police — Hajj fraud warning, £150,000 of reported losses in 2024 (published 23 April 2025)"
     nameBn: "সিটি অব লন্ডন পুলিশ — হজ্জ জালিয়াতির সতর্কতা, ২০২৪ সালে রিপোর্টে ক্ষতি £১৫০,০০০ (প্রকাশ ২৩ এপ্রিল ২০২৫)"
@@ -71,6 +71,24 @@ references:
   - name: "Hajj 2027 day-by-day calendar: 1448 AH projected dates and the crescent confirmation (checked 14 November 2026)"
     nameBn: "হজ্জ ২০২৭ দিনভিত্তিক ক্যালেন্ডার: ১৪৪৮ হিজরির সম্ভাব্য তারিখ ও চাঁদ দেখার নিশ্চিতকরণ (১৪ নভেম্বর ২০২৬-এ যাচাই)"
     url: "https://www.assabile.com/hajj/dates"
+  - name: "Saudi Ministry of Hajj and Umrah — registration opened on 1 December 2026 for the 1448 AH season; package viewing and digital wallets on 15 Rajab 1448, package booking on 1 Sha'ban 1448 (published 1 December 2026; checked 31 December 2026)"
+    nameBn: "সৌদি হজ্জ ও ওমরাহ মন্ত্রণালয় — ১ ডিসেম্বর ২০২৬-এ ১৪৪৮ হিজরি মৌসুমের নিবন্ধন খুলেছে; প্যাকেজ দেখা ও ডিজিটাল ওয়ালেট ১৫ রজব ১৪৪৮, প্যাকেজ বুকিং ১ শাবান ১৪৪৮ (প্রকাশ ১ ডিসেম্বর ২০২৬; যাচাই ৩১ ডিসেম্বর ২০২৬)"
+    url: "https://haj.gov.sa/en/Media-Center/Ministry-News/2026/The-Ministry-of-Hajj-and-Umrah-Announces-the-Opening-of-Registration-Under-the-Direct-Haj"
+  - name: "r/hajj — \"Waiting period in Nusuk\" (posted 27 January 2026): an account of the 1447 sales day, its waiting room and the five-minute one-time code (read through search results on 31 December 2026)"
+    nameBn: "r/hajj — \"Waiting period in Nusuk\" (প্রকাশ ২৭ জানুয়ারি ২০২৬): ১৪৪৭ সালের বিক্রির দিন, অপেক্ষার ঘর ও পাঁচ মিনিটের এককালীন কোড নিয়ে একটি বিবরণ (সার্চ ফলাফলের মাধ্যমে পড়া, ৩১ ডিসেম্বর ২০২৬)"
+    url: "https://www.reddit.com/r/hajj/comments/1qoqzcq/waiting_period_in_nusuk/"
+  - name: "r/hajj — \"My first experience trying to by a Hajj package via Nusuk App\" (posted 2 February 2026): booking-day accounts of the queue, the code and flight choice (read through search results on 31 December 2026)"
+    nameBn: "r/hajj — \"My first experience trying to by a Hajj package via Nusuk App\" (প্রকাশ ২ ফেব্রুয়ারি ২০২৬): সারি, কোড ও ফ্লাইট পছন্দ নিয়ে বুকিং দিনের বিবরণ (সার্চ ফলাফলের মাধ্যমে পড়া, ৩১ ডিসেম্বর ২০২৬)"
+    url: "https://www.reddit.com/r/hajj/comments/1qtm2rs/my_first_experience_trying_to_by_a_hajj_package/"
+  - name: "r/hajj — \"Nusuk Hajj - Waiting room again for Hajj 2026\" (posted 1 February 2026): waiting-time estimates on the day and a reported quota reached in under three hours (read through search results on 31 December 2026)"
+    nameBn: "r/hajj — \"Nusuk Hajj - Waiting room again for Hajj 2026\" (প্রকাশ ১ ফেব্রুয়ারি ২০২৬): ওই দিনের অপেক্ষার সময়ের হিসাব ও তিন ঘণ্টার কমে কোটা পূর্ণ হওয়ার বিবরণ (সার্চ ফলাফলের মাধ্যমে পড়া, ৩১ ডিসেম্বর ২০২৬)"
+    url: "https://www.reddit.com/r/hajj/comments/1qsvxcv/nusuk_hajj_waiting_room_again_for_hajj_2026/"
+  - name: "r/hajj — \"Hajj 2026 – Nusuk Hajj sales opening (1 February 2026 – to be verified)\" (posted 29 January 2026): a sale time that moved from 1:00 PM to 3:00 PM Makkah time on the day (read through search results on 31 December 2026)"
+    nameBn: "r/hajj — \"Hajj 2026 – Nusuk Hajj sales opening (1 February 2026 – to be verified)\" (প্রকাশ ২৯ জানুয়ারি ২০২৬): ওই দিন মক্কার সময় দুপুর ১টা থেকে ৩টায় সরানো বিক্রির সময় (সার্চ ফলাফলের মাধ্যমে পড়া, ৩১ ডিসেম্বর ২০২৬)"
+    url: "https://www.reddit.com/r/hajj/comments/1qoolh7/hajj_2026_nusuk_hajj_sales_opening_1_february/"
+  - name: "r/hajj — \"Custom Hajj Package / Flights Questions\" (posted 1 February 2026): an account of custom versus group flight checkout and the queue on the 1447 sales day (read through search results on 31 December 2026)"
+    nameBn: "r/hajj — \"Custom Hajj Package / Flights Questions\" (প্রকাশ ১ ফেব্রুয়ারি ২০২৬): ১৪৪৭ সালের বিক্রির দিন কাস্টম বনাম গ্রুপ ফ্লাইট চেকআউট ও সারি নিয়ে একটি বিবরণ (সার্চ ফলাফলের মাধ্যমে পড়া, ৩১ ডিসেম্বর ২০২৬)"
+    url: "https://www.reddit.com/r/hajj/comments/1qt4ga9/custom_hajj_package_flights_questions/"
 internalLinksEn:
   - text: "The UK pillar: visa routes, Nusuk and ATOL"
     path: /blog/umrah-hajj-guide-united-kingdom-2026
@@ -113,9 +131,9 @@ affiliateCtaBnBody: "নুসুকের নোটিফিকেশন, প�
 
 **Hajj 2027 is expected to run from Friday 14 May to Wednesday 19 May 2027**, with the Day of Arafah on **Saturday 15 May** and Eid al-Adha on **Sunday 16 May**, according to the Umm al-Qura calendar. That is a projection, not a decree: the Saudi Supreme Court confirms the start of Dhul-Hijjah after the crescent is sighted on the evening of 29 Dhul-Qa'dah, so the real date can move by a day in either direction.
 
-**Nothing is on sale yet — checked 14 November 2026.** The Ministry of Hajj and Umrah has published only the supply side: licensing applications are open for foreign pilgrim service companies for the 1448 AH season (haj.gov.sa). Nusuk Hajj, the platform the FCDO names as the only way to book a Hajj place, is still showing 1447/2026 content — including a serviced-country list headed "1447 H – 2026 G" on which the **United Kingdom** appears.
+**Registration is open — checked 31 December 2026.** The Ministry of Hajj and Umrah opened registration for the 1448 AH season on **1 December 2026**, and its announcement sets package viewing and eWallet activation for **15 Rajab 1448 — 24 December 2026**, with package bookings opening on **1 Sha'ban 1448 — 9 January 2027** [6][10]. Nusuk Hajj, the platform the FCDO names as the only way to book a Hajj place, now heads its serviced-country list "1448 H – 2027 G", and the **United Kingdom** is on it [3].
 
-That leaves two rules that matter more than any price. **No agent can sell you a 2027 place today**, because the places have not been created yet; and **registering does not mean you are accepted** — the platform says so in its own help centre. What you can do now is the passport, the vaccine timing and the money, and each of those is dated below.
+That leaves two rules that matter more than any price. **No agent can sell you a place outside the platform**, and booking itself opens only on 9 January 2027; and **registering does not mean you are accepted** — the platform says so in its own help centre [4]. What you can do now is the account, the passport, the vaccine timing and the eWallet, and each of those is dated below.
 
 ---
 
@@ -126,8 +144,8 @@ That leaves two rules that matter more than any price. **No agent can sell you a
 | 1 | Check passport expires **after 6 November 2027** (6 months after arrival) | Renew now, not in March |
 | 2 | Schedule **MenACWY vaccine** for **late April 2027** (≥10 days before arrival) | Calendar it now — not the week before flying |
 | 3 | Create **dedicated savings pot** for the package | Write down what you can afford before packages appear |
-| 4 | **Subscribe to Nusuk Hajj updates** — don't create account until 1448 season opens | [hajj.nusuk.sa](https://hajj.nusuk.sa/) |
-| 5 | Watch **haj.gov.sa** and **Nusuk Hajj** for 1448 country list + package opening | Confirm UK is on the 1448 list when published |
+| 4 | **Register on Nusuk Hajj now** — open since 1 December 2026; one account can carry up to seven family members | [hajj.nusuk.sa](https://hajj.nusuk.sa/) |
+| 5 | Confirm **the UK is on the 1448 serviced-country list** — it is | [Serviced countries](https://hajj.nusuk.sa/ServicedCountries) |
 | 6 | Compare any UK quote against [live departures](/flights) + [non-stop routes guide](/blog/uk-to-saudi-flights-umrah-direct-or-connecting) | Have your own dated number before anyone quotes you |
 | 7 | Read [the rites day-by-day](/blog/hajj-rites-mina-arafah-muzdalifah-day-by-day) | So the package's day count means something |
 
@@ -146,14 +164,14 @@ Two planning consequences follow from that table. Because the platform's minimum
 
 ## 3. What has actually been published
 
-| Source | Status on 14 November 2026 |
+| Source | Status on 31 December 2026 |
 | --- | --- |
-| haj.gov.sa | 1448 AH licensing open for foreign pilgrim service companies; no ritual calendar, no quota figures, no UK allocation |
-| Nusuk Hajj platform | Still 1447/2026 inventory: "10 steps closer to 1447 Hajj" on the home page |
-| Nusuk Hajj serviced countries | Headed "1447 H – 2026 G"; United Kingdom listed |
+| haj.gov.sa | Registration for the 1448 AH season opened on 1 December 2026; the ministry's own announcement sets package viewing and the eWallet for 15 Rajab 1448 and booking for 1 Sha'ban 1448 |
+| Nusuk Hajj platform | Registration and account creation open; packages and the eWallet available to view from 24 December 2026; booking opens 9 January 2027 |
+| Nusuk Hajj serviced countries | Headed "1448 H – 2027 G"; United Kingdom listed |
 | UK FCDO travel advice | Hajj places booked only through Nusuk Hajj; Hajj visa fixed in length and not extendable |
 
-Read that table as a sequence, not a verdict. Licensing is how the ministry builds the supply chain — it qualifies the companies that will later appear as providers inside the platform. Packages appear after that, and the country list is refreshed for the new season. None of those steps is a promise about price or about your own application.
+Read that table as a sequence, not a verdict. The ministry announced it on 1 December 2026: account creation first, then package viewing and the eWallet on 15 Rajab, then booking on 1 Sha'ban [6][10]. None of those steps is a promise about price or about your own application, and the platform's help centre still says registering does not mean you are accepted [4].
 
 ## 4. The only channel, and what that means for agents
 
@@ -198,11 +216,11 @@ Two more details that decide comfort: rooms are mostly **shared** — double, tr
 9. Book it.
 10. Review the itinerary.
 
-The order is the useful part. Verification sits before category selection, so an incomplete or mismatched document set stops you before money moves; and the eWallet is topped up before you browse, which is why the platform warns that registering is not acceptance and that packages and payment open later.
+The order is the useful part. Verification sits before category selection, so an incomplete or mismatched document set stops you before money moves; and the eWallet is topped up before you browse, which is why the platform warns that registering is not acceptance. On 31 December 2026 the account and eWallet stages were open while booking was not: the eWallet (step 6) can be funded now, and booking (step 9) opens on 9 January 2027 [10].
 
 ## 8. What is priced today, and what is not
 
-No 1448 package price exists in public, because no 1448 package exists. Anyone quoting you a 2027 total today is estimating — and the estimate is doing the selling, not the platform.
+No 1448 package price is published in public. Packages and the eWallet became available to view inside the platform on 24 December 2026 [10], and the platform's own package pages describe categories, hotels, camps and minimum stays without listing a price [5]. Anyone quoting you a 2027 total outside the platform is estimating — and the estimate is doing the selling, not the platform.
 
 What is priced and checkable is the flight. On **14 November 2026** KAYAK listed, for economy, one adult, no checked bag:
 
@@ -241,14 +259,15 @@ If you have a package query that is not about money, Nusuk Hajj answers on **+96
 
 May in Makkah is hot rather than furnace-hot, but the FCDO warns that heat is a genuine risk and that summer temperatures can exceed 50°C; the advice — drink enough, avoid long exposure to direct sun — applies in May too. Respiratory illness spreads quickly during Hajj, so take the ACWY certificate seriously, carry enough of any regular medication for a delayed return, and check the FCDO health section before you pack medicines, since some are controlled.
 
-## 12. A working timeline, November 2026 to May 2027
+## 12. A working timeline, December 2026 to May 2027
 
 | When | What to do |
 | --- | --- |
-| Now | Check passport expiry against a 6 November 2027 return; start a dedicated savings pot; subscribe to Nusuk Hajj updates |
-| December 2026 – January 2027 | Watch haj.gov.sa and Nusuk Hajj for the 1448 country list and package opening; confirm the UK is on the 1448 list when it is published |
+| Now | Check passport expiry against a 6 November 2027 return; start a dedicated savings pot |
+| December 2026 | Register on Nusuk Hajj — open since 1 December 2026 — and upload the documents |
+| Until 8 January 2027 | Compare the packages visible in the account, choose a category and top up the eWallet |
+| 9 January 2027 | Booking opens (1 Sha'ban 1448): book the package inside the platform |
 | February – March 2027 | Book the ACWY vaccination inside its window; arrange insurance; collect documents |
-| When packages open | Register, upload, verify, choose category, top up the eWallet, book |
 | April 2027 | Confirm flight and visa dates line up with the package start; print copies |
 | 6–9 May 2027 | Arrive, enter ihram, begin the package |
 
@@ -257,7 +276,8 @@ Only one row on that table is fixed, and it is not yours to control: the crescen
 ## 13. What to do this week
 
 - Check the passport expiry date against 6 November 2027.
-- Create a Nusuk Hajj account only when the platform opens the 1448 season; until then, subscribe to its updates rather than paying anyone.
+- Register on Nusuk Hajj now: registration opened on 1 December 2026 and one account can carry up to seven family members.
+- Top up the eWallet before 9 January 2027, and shortlist two or three packages while booking is still closed.
 - Put the ACWY vaccination in the calendar for late April 2027, not before.
 - Write down what you can afford before you see a package, so the category chooses itself.
 - Compare any UK quote against [live departures from Heathrow, Manchester and Birmingham](/flights) and against [which UK airports actually fly non-stop to Jeddah](/blog/uk-to-saudi-flights-umrah-direct-or-connecting).
@@ -265,9 +285,25 @@ Only one row on that table is fixed, and it is not yours to control: the crescen
 
 ---
 
+## The sales day: what public accounts describe
+
+Booking opens on 9 January 2027, and the ministry's announcement gives no opening hour. What pilgrims wrote publicly about the last sales day is therefore the closest thing to a preparation guide. The threads cited here are on r/hajj, posted between 27 January and 2 February 2026 about the 1447 sale; they were read through search results on **31 December 2026**, and each carries its own limits [11][12][13][14][15].
+
+| What the accounts describe | What they say about the 1447 sale |
+| --- | --- |
+| The sale time moved | The opening was posted for 1:00 PM Makkah time on 1 February 2026, then moved to 3:00 PM the same day [14] |
+| A waiting room appeared | Posts on the day describe a virtual queue: estimates rose from about an hour to more than a day for people who joined early, while some were let in within minutes once the sale started [11][12][13] |
+| The one-time code decided it | In 2025, accounts say there was no real queue and the code arriving after its five-minute validity was the main hurdle; in 2026 one account says the code arrived within seconds for many people [11][12][13] |
+| Sell-out was quick | One thread reported the France quota reached in under three hours; another account says everything sold out in about five hours in 2025 [11][13] |
+| Flight choice mattered | One account says custom-flight checkouts failed while group-flight bookings went through; another advises not leaving the page until the confirmation email arrives [12][13] |
+
+**These are anecdotes about the 1447 season, not platform policy.** Accounts even disagree with each other — some say logging in hours early helped, others that it put them in a longer queue — and the platform changes between seasons. Nothing in those threads tells you what will happen on 9 January 2027. What carries over is preparation: an account that is already verified, an eWallet that is already funded, a shortlist of several packages in preference order, and a second device ready [11][12][13].
+
+---
+
 ## Your next action
 
-**[Watch for the 1448 country list →](https://hajj.nusuk.sa/ServicedCountries)** — Subscribe to Nusuk Hajj updates now. When the 1448 serviced-country list publishes, confirm the UK is on it before doing anything else.
+**[Check the 1448 serviced-country list →](https://hajj.nusuk.sa/ServicedCountries)** — the United Kingdom is on it. Registration has been open since 1 December 2026 and booking opens on 9 January 2027 (1 Sha'ban 1448), so finish the account and the eWallet now rather than on the day.
 
 14. Frequently Asked Questions
 
@@ -275,10 +311,10 @@ When is Hajj 2027?
 Expected from Friday 14 May to Wednesday 19 May 2027, with Arafah on Saturday 15 May and Eid al-Adha on Sunday 16 May, following the Umm al-Qura calendar. The Saudi Supreme Court confirms the start of Dhul-Hijjah by crescent sighting, so the dates can shift by a day (checked 14 November 2026).
 
 Is Hajj 2027 registration open for British pilgrims?
-Not on 14 November 2026. The Ministry of Hajj and Umrah has opened licensing for 1448 AH service companies, but Nusuk Hajj still shows 1447/2026 content and countries, so no 1448 packages are on sale. When they open, registration happens on Nusuk Hajj, and registering does not mean you are accepted.
+Yes, since 1 December 2026. The Ministry of Hajj and Umrah opened registration for the 1448 AH season on Nusuk Hajj, and packages and the eWallet could be viewed from 24 December 2026. Package booking opens on 1 Sha'ban 1448 — 9 January 2027. Registering does not mean you are accepted (checked 31 December 2026).
 
 How much will Hajj 2027 cost from the UK?
-No 1448 package price has been published, so any 2027 total today is an estimate. For scale, Heathrow–Jeddah was £347 return with stops or £669 non-stop on 14 November 2026, and the package adds visa, hotels, catering, transport and guidance. Treat quotes as estimates until the platform lists packages.
+No 1448 package price has been published in public, and the platform's package pages describe categories and minimum stays without prices. For scale, Heathrow–Jeddah was £347 return with stops or £669 non-stop on 14 November 2026, and the package adds visa, hotels, catering, transport and guidance. Treat a quote as an estimate until you see the package price on the platform.
 
 Can a UK travel agent book my Hajj place?
 An agent can help you prepare and can explain categories, but the place itself must be booked on Nusuk Hajj. The FCDO says a Hajj place can only be booked through that platform, and Nusuk Hajj states that packages and visas cannot be obtained from any external entity.
@@ -287,7 +323,7 @@ Do I need a Hajj visa if I already hold an ETA or e-visa?
 Yes. The ETA, the e-visa and the electronic visa waiver all cover Umrah outside Hajj season; the FCDO says you must obtain a separate Hajj visa, which runs for a set length and cannot be extended. The three Umrah routes, and their limits, are in the British passport visa walkthrough linked above.
 
 Can I fly to Jeddah during Hajj on a tourist visa?
-Expect to be stopped. Saudi authorities have stopped visitors who are not performing Hajj from flying to Jeddah, Madinah and Taif, and you may need a Hajj visa to board; entry through other airports remains possible (FCDO, checked 14 November 2026). Confirm with the airline before buying a non-refundable fare.
+Expect to be stopped. Saudi authorities have stopped visitors who are not performing Hajj from flying to Jeddah, Madinah and Taif, and you may need a Hajj visa to board; entry through other airports remains possible (FCDO, checked 31 December 2026). Confirm with the airline before buying a non-refundable fare.
 
 What is the single best protection against Hajj fraud?
 Booking only on Nusuk Hajj and paying by credit card. The City of London Police reported £150,000 of losses in 2024 Hajj-fraud cases and notes that criminals advertise through licensed companies, so a licence is not proof; report suspected fraud to Action Fraud on 0300 123 2040.
@@ -298,9 +334,9 @@ Booking only on Nusuk Hajj and paying by credit card. The City of London Police 
 
 **হজ্জ ২০২৭ সম্ভাব্য শুক্রবার ১৪ মে থেকে বুধবার ১৯ মে ২০২৭ পর্যন্ত**, আরাফাহর দিন **শনিবার ১৫ মে** এবং ঈদুল আজহা **রোববার ১৬ মে** — উম্মুল কুরা ক্যালেন্ডার অনুযায়ী। এটি সম্ভাব্য হিসাব, চূড়ান্ত ঘোষণা নয়: ২৯ জিলকদার সন্ধ্যায় চাঁদ দেখার পর সৌদি সুপ্রিম কোর্ট জিলহজ শুরু নিশ্চিত করে, তাই আসল তারিখ এক দিন এদিক-ওদিক হতে পারে।
 
-**এখনো কিছুই বিক্রি হচ্ছে না — ১৪ নভেম্বর ২০২৬-এ যাচাই করা।** হজ্জ ও ওমরাহ মন্ত্রণালয় প্রকাশ করেছে শুধু সরবরাহের দিক: ১৪৪৮ হিজরি মৌসুমের জন্য বিদেশি তীর্থযাত্রী সেবা কোম্পানির লাইসেন্সিং আবেদন খোলা (haj.gov.sa)। নুসুক হজ্জ — যাকে এফসিডিও হজ্জের জায়গা বুকিংয়ের একমাত্র পথ বলে উল্লেখ করে — এখনো ১৪৪৭/২০২৬-এর তথ্য দেখাচ্ছে, যার মধ্যে "১৪৪৭ হিজরি – ২০২৬ খ্রিস্টাব্দ" শিরোনামের সেবা-প্রাপ্ত দেশের তালিকাও আছে, আর সেই তালিকায় **যুক্তরাজ্য** আছে।
+**নিবন্ধন খোলা আছে — ৩১ ডিসেম্বর ২০২৬-এ যাচাই করা।** হজ্জ ও ওমরাহ মন্ত্রণালয় ১৪৪৮ হিজরি মৌসুমের নিবন্ধন খুলেছে **১ ডিসেম্বর ২০২৬**-এ, আর তার ঘোষণায় প্যাকেজ দেখা ও ই-ওয়ালেট চালু রাখা হয়েছে **১৫ রজব ১৪৪৮ — ২৪ ডিসেম্বর ২০২৬**, প্যাকেজ বুকিং **১ শাবান ১৪৪৮ — ৯ জানুয়ারি ২০২৭** [6][10]। নুসুক হজ্জ — যাকে এফসিডিও হজ্জের জায়গা বুকিংয়ের একমাত্র পথ বলে উল্লেখ করে — এখন সেবা-প্রাপ্ত দেশের তালিকার শিরোনাম দিচ্ছে "১৪৪৮ হিজরি – ২০২৭ খ্রিস্টাব্দ", আর সেই তালিকায় **যুক্তরাজ্য** আছে [3]।
 
-এখান থেকে দুটি নিয়ম যেকোনো দামের চেয়ে বেশি জরুরি। **আজ কোনো এজেন্ট আপনাকে ২০২৭-এর জায়গা বিক্রি করতে পারে না**, কারণ জায়গাগুলোই এখনো তৈরি হয়নি; আর **নিবন্ধন মানেই নির্বাচিত হওয়া নয়** — প্ল্যাটফর্মের নিজের সহায়তা কেন্দ্রেই তা লেখা। এখন আপনি যা করতে পারেন তা হলো পাসপোর্ট, টিকার সময় ও টাকা — প্রতিটির তারিখসহ সূত্র নিচে আছে।
+এখান থেকে দুটি নিয়ম যেকোনো দামের চেয়ে বেশি জরুরি। **প্ল্যাটফর্মের বাইরে কোনো এজেন্ট আপনাকে জায়গা বিক্রি করতে পারে না**, আর বুকিং খুলবেই ৯ জানুয়ারি ২০২৭-এ; এবং **নিবন্ধন মানেই নির্বাচিত হওয়া নয়** — প্ল্যাটফর্মের নিজের সহায়তা কেন্দ্রেই তা লেখা [4]। এখন আপনি যা করতে পারেন তা হলো অ্যাকাউন্ট, পাসপোর্ট, টিকার সময় ও ই-ওয়ালেট — প্রতিটির তারিখসহ সূত্র নিচে আছে।
 
 ## ২. তারিখ, দিনে দিনে
 
@@ -315,14 +351,14 @@ Booking only on Nusuk Hajj and paying by credit card. The City of London Police 
 
 ## ৩. আসলে কী প্রকাশ হয়েছে
 
-| সূত্র | ১৪ নভেম্বর ২০২৬-এ অবস্থা |
+| সূত্র | ৩১ ডিসেম্বর ২০২৬-এ অবস্থা |
 | --- | --- |
-| haj.gov.sa | বিদেশি তীর্থযাত্রী সেবা কোম্পানির ১৪৪৮ হিজরি লাইসেন্সিং খোলা; আনুষ্ঠানিক ক্যালেন্ডার, কোটা বা যুক্তরাজ্যের বরাদ্দ নেই |
-| নুসুক হজ্জ প্ল্যাটফর্ম | এখনো ১৪৪৭/২০২৬-এর তালিকা: হোম পেজে "১০ ধাপে ১৪৪৭ হজ্জ" |
-| নুসুক হজ্জ সেবা-প্রাপ্ত দেশ | শিরোনাম "১৪৪৭ হিজরি – ২০২৬ খ্রিস্টাব্দ"; তালিকায় যুক্তরাজ্য আছে |
+| haj.gov.sa | ১ ডিসেম্বর ২০২৬-এ ১৪৪৮ হিজরি মৌসুমের নিবন্ধন খুলেছে; মন্ত্রণালয়ের নিজের ঘোষণায় প্যাকেজ দেখা ও ই-ওয়ালেট ১৫ রজব ১৪৪৮, বুকিং ১ শাবান ১৪৪৮ |
+| নুসুক হজ্জ প্ল্যাটফর্ম | নিবন্ধন ও অ্যাকাউন্ট খোলা; প্যাকেজ ও ই-ওয়ালেট দেখা যাচ্ছে ২৪ ডিসেম্বর ২০২৬ থেকে; বুকিং খুলবে ৯ জানুয়ারি ২০২৭ |
+| নুসুক হজ্জ সেবা-প্রাপ্ত দেশ | শিরোনাম "১৪৪৮ হিজরি – ২০২৭ খ্রিস্টাব্দ"; তালিকায় যুক্তরাজ্য আছে |
 | যুক্তরাজ্য এফসিডিও | হজ্জের জায়গা শুধু নুসুক হজ্জে; হজ্জ ভিসা নির্দিষ্ট মেয়াদের, বাড়ানো যায় না |
 
-ছকটি ক্রম হিসেবে পড়ুন, রায় হিসেবে নয়। লাইসেন্সিং দিয়ে মন্ত্রণালয় সরবরাহ-শৃঙ্খল গড়ে — পরে যেসব কোম্পানি প্ল্যাটফর্মে প্রোভাইডার হিসেবে আসবে তাদের যোগ্যতা যাচাই হয় এখানেই। এরপর আসে প্যাকেজ, আর নতুন মৌসুমের জন্য হালনাগাদ হয় দেশের তালিকা। এর কোনোটিই দাম বা আপনার আবেদন নিয়ে কোনো প্রতিশ্রুতি নয়।
+ছকটি ক্রম হিসেবে পড়ুন, রায় হিসেবে নয়। মন্ত্রণালয় ১ ডিসেম্বর ২০২৬-এ ঘোষণা করেছে: আগে অ্যাকাউন্ট খোলা, তারপর ১৫ রজব প্যাকেজ দেখা ও ই-ওয়ালেট, তারপর ১ শাবানে বুকিং [6][10]। এর কোনোটিই দাম বা আপনার আবেদন নিয়ে প্রতিশ্রুতি নয়, আর প্ল্যাটফর্মের সহায়তা কেন্দ্র এখনো বলছে নিবন্ধন মানেই গ্রহণ নয় [4]।
 
 ## ৪. একমাত্র পথ, আর এজেন্টের ক্ষেত্রে তার মানে
 
@@ -367,11 +403,11 @@ Booking only on Nusuk Hajj and paying by credit card. The City of London Police 
 ৯. বুক করুন।
 ১০. ভ্রমণসূচি দেখে নিন।
 
-ক্রমটাই কাজের কথা। শ্রেণি বাছার আগেই যাচাই আসে, তাই অসম্পূর্ণ বা অসঙ্গত কাগজ টাকার লেনদেনের আগেই আপনাকে থামায়; আর ব্রাউজ করার আগেই ই-ওয়ালেট ভরতে হয় — সে কারণেই প্ল্যাটফর্ম সতর্ক করে, নিবন্ধন মানে গ্রহণ নয় এবং প্যাকেজ ও পেমেন্ট পরে খোলে।
+ক্রমটাই কাজের কথা। শ্রেণি বাছার আগেই যাচাই আসে, তাই অসম্পূর্ণ বা অসঙ্গত কাগজ টাকার লেনদেনের আগেই আপনাকে থামায়; আর ব্রাউজ করার আগেই ই-ওয়ালেট ভরতে হয় — সে কারণেই প্ল্যাটফর্ম সতর্ক করে, নিবন্ধন মানে গ্রহণ নয়। ৩১ ডিসেম্বর ২০২৬-এ অ্যাকাউন্ট ও ই-ওয়ালেটের ধাপ খোলা ছিল, বুকিং নয়: ই-ওয়ালেট (৬ নম্বর ধাপ) এখনই ভরা যায়, আর বুকিং (৯ নম্বর ধাপ) খুলবে ৯ জানুয়ারি ২০২৭-এ [10]।
 
 ## ৮. আজ কীসের দাম আছে, কী নেই
 
-১৪৪৮-এর কোনো প্যাকেজের দাম প্রকাশ্যে নেই, কারণ প্যাকেজই নেই। আজ কেউ ২০২৭-এর মোট খরচ বললে সেটি অনুমান — আর সেই অনুমানই বিক্রি করছে, প্ল্যাটফর্ম নয়।
+১৪৪৮-এর কোনো প্যাকেজের দাম প্রকাশ্যে নেই। প্যাকেজ ও ই-ওয়ালেট প্ল্যাটফর্মের ভেতরে দেখা যেতে শুরু করেছে ২৪ ডিসেম্বর ২০২৬-এ [10], আর প্ল্যাটফর্মের প্যাকেজ পেজগুলো শ্রেণি, হোটেল, ক্যাম্প ও সর্বনিম্ন অবস্থান লিখলেও দাম দেয় না [5]। প্ল্যাটফর্মের বাইরে কেউ আজ ২০২৭-এর মোট খরচ বললে সেটি অনুমান — আর সেই অনুমানই বিক্রি করছে, প্ল্যাটফর্ম নয়।
 
 যার দাম আছে এবং যাচাই করা যায় তা ফ্লাইট। **১৪ নভেম্বর ২০২৬**-এ কায়াক দেখিয়েছে, ইকোনমি, একজন যাত্রী, চেক-ইন ব্যাগ ছাড়া:
 
@@ -411,14 +447,15 @@ Booking only on Nusuk Hajj and paying by credit card. The City of London Police 
 
 মক্কায় মে গরম, তবে ভয়ানক গরম নয় — তবু এফসিডিও সতর্ক করে, গরম সত্যিই ঝুঁকি, আর গ্রীষ্মে তাপমাত্রা ৫০°সেলসিয়াস ছাড়াতে পারে; যথেষ্ট পানি পান করা ও দীর্ঘক্ষণ সরাসরি রোদ এড়ানোর পরামর্শ মে মাসেও খাটে। হজ্জে শ্বাসতন্ত্রের রোগ দ্রুত ছড়ায়, তাই এসিডব্লিউওয়াই সার্টিফিকেটকে হালকা নেবেন না, ফেরা দেরি হলে সেই হিসাবে নিয়মিত ওষুধ সঙ্গে রাখুন, আর ওষুধ বাঁধার আগে এফসিডিওর স্বাস্থ্য অংশ দেখে নিন — কিছু ওষুধ নিয়ন্ত্রিত।
 
-## ১২. কাজের সময়সূচি, নভেম্বর ২০২৬ থেকে মে ২০২৭
+## ১২. কাজের সময়সূচি, ডিসেম্বর ২০২৬ থেকে মে ২০২৭
 
 | কখন | কী করবেন |
 | --- | --- |
-| এখন | ৬ নভেম্বর ২০২৭ ফেরার হিসাবে পাসপোর্টের মেয়াদ দেখুন; আলাদা সঞ্চয় শুরু করুন; নুসুক হজ্জের আপডেটে যুক্ত হোন |
-| ডিসেম্বর ২০২৬ – জানুয়ারি ২০২৭ | haj.gov.sa ও নুসুক হজ্জে ১৪৪৮-এর দেশের তালিকা ও প্যাকেজ খোলার খবর দেখুন; তালিকা এলে যুক্তরাজ্য আছে কি না নিশ্চিত হোন |
+| এখন | ৬ নভেম্বর ২০২৭ ফেরার হিসাবে পাসপোর্টের মেয়াদ দেখুন; আলাদা সঞ্চয় শুরু করুন |
+| ডিসেম্বর ২০২৬ | নুসুক হজ্জে নিবন্ধন করুন — ১ ডিসেম্বর ২০২৬ থেকে খোলা — আর কাগজপত্র আপলোড করুন |
+| ৮ জানুয়ারি ২০২৭ পর্যন্ত | অ্যাকাউন্টে দেখা যাওয়া প্যাকেজ মিলিয়ে দেখুন, শ্রেণি বাছুন আর ই-ওয়ালেট ভরুন |
+| ৯ জানুয়ারি ২০২৭ | বুকিং খোলে (১ শাবান ১৪৪৮): প্ল্যাটফর্মের ভেতরেই প্যাকেজ বুক করুন |
 | ফেব্রুয়ারি – মার্চ ২০২৭ | নির্ধারিত সময়ের মধ্যে এসিডব্লিউওয়াই টিকা নিন; বীমা সাজান; কাগজপত্র গোছান |
-| প্যাকেজ খোলার পর | নিবন্ধন, আপলোড, যাচাই, শ্রেণি বাছাই, ই-ওয়ালেট, বুকিং |
 | এপ্রিল ২০২৭ | ফ্লাইট ও ভিসার তারিখ প্যাকেজ শুরুর সঙ্গে মিলছে কি না দেখুন; কপি প্রিন্ট করুন |
 | ৬–৯ মে ২০২৭ | পৌঁছান, ইহরাম পরুন, প্যাকেজ শুরু |
 
@@ -427,11 +464,28 @@ Booking only on Nusuk Hajj and paying by credit card. The City of London Police 
 ## ১৩. এই সপ্তাহে কী করবেন
 
 - ৬ নভেম্বর ২০২৭ ধরে পাসপোর্টের মেয়াদ যাচাই করুন।
-- ১৪৪৮ মৌসুম খোলার আগে নুসুক হজ্জে অ্যাকাউন্ট খুলবেন না; ততদিন আপডেটে যুক্ত থাকুন, কাউকে টাকা দেবেন না।
+- নুসুক হজ্জে এখনই নিবন্ধন করুন: নিবন্ধন খুলেছে ১ ডিসেম্বর ২০২৬-এ, আর এক অ্যাকাউন্টে সাতজন পরিবার সদস্য পর্যন্ত যোগ করা যায়।
+- ৯ জানুয়ারি ২০২৭-এর আগেই ই-ওয়ালেট ভরুন, আর বুকিং বন্ধ থাকতেই দুই-তিনটি প্যাকেজ পছন্দের তালিকায় রাখুন।
 - এসিডব্লিউওয়াই টিকা ২০২৭ সালের এপ্রিলের শেষে — তার আগে নয় — ক্যালেন্ডারে রাখুন।
 - প্যাকেজ দেখার আগেই লিখে ফেলুন কত সামর্থ্য আছে, তাহলে শ্রেণি নিজেই ঠিক হয়ে যাবে।
 - যুক্তরাজ্যের যেকোনো কোটেশন [হিথরো, ম্যানচেস্টার ও বার্মিংহামের লাইভ ডিপার্চারের](/flights) সঙ্গে এবং [কোন বিমানবন্দর থেকে জেদ্দার নন-স্টপ ফ্লাইট আছে](/blog/uk-to-saudi-flights-umrah-direct-or-connecting) তার সঙ্গে মিলিয়ে নিন।
 - [আনুষ্ঠানিকতা দিনে দিনে](/blog/hajj-rites-mina-arafah-muzdalifah-day-by-day) পড়ে নিন, যাতে প্যাকেজের দিনসংখ্যার মানে বোঝা যায়।
+
+## বিক্রির দিন: প্রকাশ্য বিবরণ কী বলে
+
+বুকিং খুলবে ৯ জানুয়ারি ২০২৭-এ, আর মন্ত্রণালয়ের ঘোষণায় খোলার কোনো সময় দেওয়া নেই। তাই গতবারের বিক্রির দিন নিয়ে তীর্থযাত্রীরা প্রকাশ্যে যা লিখেছেন, সেটাই প্রস্তুতির সবচেয়ে কাছের বিবরণ। এখানে উদ্ধৃত থ্রেডগুলো r/hajj-এ ২৭ জানুয়ারি থেকে ২ ফেব্রুয়ারি ২০২৬-এর মধ্যে ১৪৪৭ সালের বিক্রি নিয়ে লেখা; **৩১ ডিসেম্বর ২০২৬**-এ সার্চ ফলাফলের মাধ্যমে পড়া হয়েছে, আর প্রতিটির নিজের সীমাবদ্ধতা আছে [11][12][13][14][15]।
+
+| বিবরণ যা বলে | ১৪৪৭ সালের বিক্রি নিয়ে তারা যা জানায় |
+| --- | --- |
+| বিক্রির সময় বদলেছে | ১ ফেব্রুয়ারি ২০২৬-এ মক্কার সময় দুপুর ১টায় খোলার কথা জানানো হয়েছিল, পরে একই দিনে দুপুর ৩টায় সরানো হয় [14] |
+| অপেক্ষার ঘর (ওয়েটিং রুম) এসেছে | ওই দিনের পোস্টগুলো একটি অনলাইন সারির কথা বলে: আগেভাগে ঢোকাদের জন্য সময় দেখাচ্ছিল এক ঘণ্টা থেকে এক দিনের বেশি, আবার কেউ কেউ বিক্রি শুরুর পর মিনিটেই ঢুকেছেন [11][12][13] |
+| এককালীন কোডই নির্ণায়ক ছিল | ২০২৫ সালে বাস্তব কোনো সারি ছিল না, মূল বাধা ছিল পাঁচ মিনিটের মেয়াদ শেষ হওয়ার পর কোড আসা; ২০২৬-এ একটি বিবরণ বলছে অনেকের কোড সেকেন্ডেই এসেছে [11][12][13] |
+| দ্রুত শেষ হয়ে গিয়েছিল | একটি থ্রেডে ফ্রান্সের কোটা তিন ঘণ্টার কমে পূর্ণ হওয়ার কথা আছে; অন্য একটি বিবরণে ২০২৫ সালে সব প্রায় পাঁচ ঘণ্টায় বিক্রি হয়ে গিয়েছিল [11][13] |
+| ফ্লাইটের পছন্দ গুরুত্বপূর্ণ ছিল | একটি বিবরণ বলছে কাস্টম-ফ্লাইট চেকআউট ব্যর্থ হয়েছে, গ্রুপ-ফ্লাইট বুকিং হয়েছে; আরেকটি নিশ্চিতকরণ ইমেল না আসা পর্যন্ত পেজ না ছাড়ার পরামর্শ দেয় [12][13] |
+
+**এগুলো ১৪৪৭ মৌসুম নিয়ে ব্যক্তিগত বিবরণ, প্ল্যাটফর্মের নীতি নয়।** বিবরণগুলো একে অন্যের সঙ্গে মিলেও না — কেউ বলে কয়েক ঘণ্টা আগে ঢোকা কাজে দিয়েছে, কেউ বলে তাতে সারি আরও বেড়েছে — আর মৌসুম বদলে প্ল্যাটফর্মও বদলায়। ওই থ্রেডগুলোর কিছুই বলে না ৯ জানুয়ারি ২০২৭-এ কী হবে। যা কাজে আসে তা প্রস্তুতি: আগেই যাচাই করা অ্যাকাউন্ট, আগেই ভরা ই-ওয়ালেট, পছন্দের ক্রমে কয়েকটি প্যাকেজের তালিকা, আর একটি বাড়তি ডিভাইস প্রস্তুত রাখা [11][12][13]।
+
+---
 
 ১৪. সচরাচর জিজ্ঞাসা
 
@@ -439,10 +493,10 @@ Booking only on Nusuk Hajj and paying by credit card. The City of London Police 
 সম্ভাব্য শুক্রবার ১৪ মে থেকে বুধবার ১৯ মে ২০২৭, আরাফাহ শনিবার ১৫ মে ও ঈদুল আজহা রোববার ১৬ মে, উম্মুল কুরা ক্যালেন্ডার অনুযায়ী। সৌদি সুপ্রিম কোর্ট চাঁদ দেখে জিলহজ শুরু নিশ্চিত করে, তাই তারিখ এক দিন সরতে পারে (১৪ নভেম্বর ২০২৬-এ যাচাই)।
 
 ব্রিটিশ তীর্থযাত্রীদের জন্য হজ্জ ২০২৭-এর নিবন্ধন খোলা?
-১৪ নভেম্বর ২০২৬-এ নয়। হজ্জ ও ওমরাহ মন্ত্রণালয় ১৪৪৮ হিজরির সেবা কোম্পানির লাইসেন্সিং খুলেছে, কিন্তু নুসুক হজ্জে এখনো ১৪৪৭/২০২৬-এর তথ্য ও দেশের তালিকা, তাই ১৪৪৮-এর কোনো প্যাকেজ বিক্রি হচ্ছে না। খোলার পর নিবন্ধন হবে নুসুক হজ্জে, আর নিবন্ধন মানে গ্রহণ নয়।
+হ্যাঁ, ১ ডিসেম্বর ২০২৬ থেকে। হজ্জ ও ওমরাহ মন্ত্রণালয় নুসুক হজ্জে ১৪৪৮ হিজরি মৌসুমের নিবন্ধন খুলেছে, আর প্যাকেজ ও ই-ওয়ালেট দেখা গেছে ২৪ ডিসেম্বর ২০২৬ থেকে। প্যাকেজ বুকিং খুলবে ১ শাবান ১৪৪৮ — ৯ জানুয়ারি ২০২৭-এ। নিবন্ধন মানেই নির্বাচিত হওয়া নয় (৩১ ডিসেম্বর ২০২৬-এ যাচাই)।
 
 যুক্তরাজ্য থেকে হজ্জ ২০২৭-এ কত খরচ?
-১৪৪৮-এর কোনো প্যাকেজের দাম প্রকাশিত হয়নি, তাই আজকের যেকোনো মোট খরচ অনুমান। মাপ বোঝার জন্য, ১৪ নভেম্বর ২০২৬-এ হিথরো-জেদ্দা ছিল £৩৪৭ (স্টপসহ) বা নন-স্টপ £৬৬৯, আর প্যাকেজে যোগ হয় ভিসা, হোটেল, খাবার, যাতায়াত ও গাইড। প্ল্যাটফর্মে প্যাকেজ ওঠার আগে কোটেশনকে অনুমান ধরুন।
+১৪৪৮-এর কোনো প্যাকেজের দাম প্রকাশ্যে নেই, আর প্ল্যাটফর্মের প্যাকেজ পেজগুলো শ্রেণি ও সর্বনিম্ন অবস্থান লিখলেও দাম দেয় না। মাপ বোঝার জন্য, ১৪ নভেম্বর ২০২৬-এ হিথরো-জেদ্দা ছিল £৩৪৭ (স্টপসহ) বা নন-স্টপ £৬৬৯, আর প্যাকেজে যোগ হয় ভিসা, হোটেল, খাবার, যাতায়াত ও গাইড। প্ল্যাটফর্মে নিজের প্যাকেজের দাম না দেখা পর্যন্ত কোটেশনকে অনুমান ধরুন।
 
 যুক্তরাজ্যের এজেন্ট কি আমার হজ্জের জায়গা বুক করতে পারে?
 এজেন্ট প্রস্তুতি ও শ্রেণির ব্যাখ্যায় সাহায্য করতে পারে, কিন্তু জায়গা বুক করতে হবে নুসুক হজ্জে। এফসিডিও বলছে হজ্জের জায়গা শুধু ওই প্ল্যাটফর্মে বুক করা যায়, আর নুসুক হজ্জ বলছে কোনো বহিরাগত সংস্থা থেকে প্যাকেজ বা ভিসা পাওয়া যায় না।
@@ -451,7 +505,7 @@ Booking only on Nusuk Hajj and paying by credit card. The City of London Police 
 হ্যাঁ। ইটিএ, ই-ভিসা ও ইলেকট্রনিক ভিসা ওয়েভার — তিনটিই হজ্জ মৌসুমের বাইরে ওমরাহর জন্য; এফসিডিও বলছে হজ্জের জন্য আলাদা ভিসা নিতে হবে, যা নির্দিষ্ট মেয়াদের এবং বাড়ানো যায় না। তিনটি রুট ও তাদের সীমা উপরে দেওয়া ব্রিটিশ পাসপোর্ট ভিসা গাইডে আছে।
 
 হজ্জের সময় ট্যুরিস্ট ভিসায় জেদ্দায় উড়তে পারব?
-ধরে নিন আটকে যাবেন। সৌদি কর্তৃপক্ষ হজ্জ না করা দর্শনার্থীদের জেদ্দা, মদিনা ও তায়েফগামী ফ্লাইটে ওঠা বন্ধ করেছে, বোর্ডিংয়ের জন্য হজ্জ ভিসা লাগতে পারে; অন্য বিমানবন্দর দিয়ে প্রবেশ সম্ভব থাকে (এফসিডিও, ১৪ নভেম্বর ২০২৬-এ যাচাই)। অফেরতযোগ্য টিকিট কেনার আগে এয়ারলাইনের সঙ্গে নিশ্চিত করুন।
+ধরে নিন আটকে যাবেন। সৌদি কর্তৃপক্ষ হজ্জ না করা দর্শনার্থীদের জেদ্দা, মদিনা ও তায়েফগামী ফ্লাইটে ওঠা বন্ধ করেছে, বোর্ডিংয়ের জন্য হজ্জ ভিসা লাগতে পারে; অন্য বিমানবন্দর দিয়ে প্রবেশ সম্ভব থাকে (এফসিডিও, ৩১ ডিসেম্বর ২০২৬-এ যাচাই)। অফেরতযোগ্য টিকিট কেনার আগে এয়ারলাইনের সঙ্গে নিশ্চিত করুন।
 
 হজ্জ জালিয়াতি থেকে সুরক্ষার একক সেরা উপায় কী?
 কেবল নুসুক হজ্জে বুকিং আর ক্রেডিট কার্ডে পেমেন্ট। সিটি অব লন্ডন পুলিশ ২০২৪ সালের মামলায় £১৫০,০০০ ক্ষতির কথা বলেছে এবং উল্লেখ করেছে অপরাধীরা লাইসেন্সপ্রাপ্ত কোম্পানির আড়ালে বিজ্ঞাপন দেয়, তাই লাইসেন্সই প্রমাণ নয়; সন্দেহ হলে অ্যাকশন ফ্রডে ০৩০০ ১২৩ ২০৪০ নম্বরে জানান।

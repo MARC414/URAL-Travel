@@ -17,10 +17,10 @@ updatedAt: "2026-11-08"
 coverImage: madinah_plaza_sides_20261108
 coverAltEn: Closed shade umbrellas and arcades around the plaza of Masjid an-Nabawi at blue hour.
 coverAltBn: নীল সন্ধ্যায় মাসজিদ আন-নববীর চত্বরে বন্ধ ছাতা আর আর্কেড।
-seoTitle: "Where to Stay in Madinah: Markazia Sectors and Gate Access (2026)"
-seoDescription: "Northern Markazia suits women and families walking to the female gates; western and southern blocks sit nearer the male routes. Compare the three Madinah distance tiers before booking."
+seoTitle: "Where to Stay in Madinah: Markazia and Gates (2026)"
+seoDescription: "Northern Markazia suits women and families walking to the female gates; western and southern blocks sit nearer male routes. Compare Madinah's three tiers."
 seoTitleBn: "মদিনায় কোথায় থাকবেন: মারকাজিয়া সেক্টর ও গেট (২০২৬)"
-seoDescriptionBn: "মহিলা ও পরিবারের জন্য উত্তর মারকাজিয়া সুবিধাজনক, কারণ মহিলাদের গেটগুলো ওই দিকেই; পুরুষদের রুটের কাছে পশ্চিম ও দক্ষিণ ব্লক। বুকিংয়ের আগে মদিনার তিনটি দূরত্ব-স্তর মিলিয়ে নিন।"
+seoDescriptionBn: "মহিলা ও পরিবারের জন্য উত্তর মারকাজিয়া সুবিধাজনক, মহিলাদের গেট ওই দিকে; পুরুষদের রুটের কাছে পশ্চিম ও দক্ষিণ ব্লক। মদিনার তিনটি দূরত্ব-স্তর মিলিয়ে নিন।"
 snippet: "Madinah is flat and open, so distance is readable — but which side of Masjid an-Nabawi you sleep on decides which gate you walk to. Female prayer areas and the women's Rawdah assembly sit towards the northern and north-eastern perimeter, while the male greeting route and much of the commercial Markazia sit to the south and west. Pick the sector from the gate you will use every day, not from the metres on the listing."
 snippetBn: "মদিনা সমতল ও খোলা, তাই দূরত্ব বোঝা সহজ—কিন্তু মাসজিদ আন-নববীর কোন পাশে ঘুমাবেন, সেটাই ঠিক করে দেয় আপনি কোন গেটে হাঁটবেন। মহিলাদের নামাজের জায়গা ও রওদার সমাবেশ মূলত উত্তর ও উত্তর-পূর্ব ঘেরাও এলাকায়, আর পুরুষদের সালামের রুট ও বাণিজ্যিক মারকাজিয়ার বড় অংশ দক্ষিণ ও পশ্চিমে। লিস্টিংয়ের মিটার নয়, প্রতিদিন যে গেট ব্যবহার করবেন সেটি দেখে সেক্টর বাছুন।"
 faqHeadingEn: "9. Frequently Asked Questions"

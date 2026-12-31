@@ -220,6 +220,9 @@ export const JOURNEY_HELP: Readonly<Record<JourneyStage, JourneyStageConfig>> = 
 const UK_HUB_ALLOWLIST = new Set([
   "halal-london-city-guide",
   "umrah-with-young-children-family-trip-notes",
+  // Mirrors UkHubView: /uk/umrah lists this UK eSIM signal test among its 12
+  // guides, so the UK hub predicate must claim it too.
+  "airalo-vs-stc-makkah-esim-test",
 ]);
 
 export function isUkReaderPost(slug: string | undefined): boolean {
