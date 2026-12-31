@@ -18,7 +18,7 @@ coverImage: family_room_access_20261108
 coverAltEn: A hotel family room with four single beds and a wide clear walkway between them.
 coverAltBn: হোটেলের ফ্যামিলি রুম, চারটি একক বিছানা আর মাঝখানে চওড়া ফাঁকা পথ।
 seoTitle: "Family and Elderly Umrah Hotels: Ground Access and Quad Rooms (2026)"
-seoDescription: "Choose a Makkah or Madinah hotel for elderly parents and wheelchairs: step-free gate access, lift design, authentic quad beds, hidden extra-bed fees and a five-point check."
+seoDescription: "Choose a Makkah or Madinah hotel for elderly parents and wheelchairs: step-free gate access, lift design, quad beds, extra-bed fees and a five-point check."
 seoTitleBn: "পরিবার ও বয়স্কদের ওমরাহ হোটেল: মাটি থেকে প্রবেশ ও কোয়াড রুম (২০২৬)"
 seoDescriptionBn: "বয়স্ক বাবা-মা ও হুইলচেয়ারের জন্য মক্কা বা মদিনার হোটেল বাছুন: সিঁড়িবিহীন গেট, লিফটের নকশা, আসল কোয়াড বিছানা, লুকানো বাড়তি চার্জ আর পাঁচ দফা যাচাই।"
 snippet: "With elderly parents or a wheelchair in the group, the hotel decision is about the ground floor of the journey: which gate is step-free, how far the flat walk is, and how the building moves people when a prayer ends. In Makkah that usually points to the western plaza and the King Fahad Gate side rather than to a tall tower or a shuttle zone; in Madinah it points to the northern Markazia, where the women's gates and the flat plaza meet. Then check the beds: an authentic quad has four permanent singles, not two beds plus two folding cots."

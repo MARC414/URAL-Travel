@@ -23,9 +23,9 @@ inlineFigure:
   captionEn: "Every stage of that journey starts with someone standing in a street like this, looking properly. The recording is the raw material; the partner network is only the plumbing."
   captionBn: "সেই যাত্রার প্রতিটি ধাপ শুরু হয় এমন একটি রাস্তায় দাঁড়ানো একজনের থেকে, যিনি ঠিকভাবে দেখছেন। রেকর্ডটাই কাঁচামাল; পার্টনার নেটওয়ার্ক শুধু প্লাম্বিং।"
 seoTitle: "Turn Travel Stories Into Helpful Guides — and Maybe Income"
-seoDescription: "Your photos, videos and honest recommendations can help another traveller plan a trip — and a travel booking platform can let you earn from the bookings they make. Here is how the whole chain fits together, and where it still does not."
+seoDescription: "Your photos, videos and honest recommendations can help another traveller plan a trip — and a booking platform may pay you for the bookings made. How it fits."
 seoTitleBn: "ভ্রমণ-গল্প থেকে সহায়ক গাইড — আর সম্ভাব্য কিছু আয়"
-seoDescriptionBn: "আপনার ছবি, ভিডিও আর সৎ সুপারিশ অন্য একজন ভ্রমণকারীর পরিকল্পনায় কাজে লাগতে পারে — আর ট্রাভেল বুকিং প্ল্যাটফর্ম সেই বুকিং থেকে আপনাকে আয়ের সুযোগ দিতে পারে। পুরো চেইনটি কীভাবে কাজ করে, আর কোথায় এখনো ঘাটতি — সবই এখানে।"
+seoDescriptionBn: "আপনার ছবি, ভিডিও আর সৎ সুপারিশ অন্য ভ্রমণকারীর পরিকল্পনায় কাজে লাগতে পারে — আর বুকিং প্ল্যাটফর্ম বুকিং থেকে আয়ের সুযোগ দিতে পারে। চেইনটি কীভাবে চলে।"
 snippet: "You do not need a website, a niche or a marketing plan to start. You need a trip you actually took and one question you can answer better than a search result. Publish the answer where people already ask, recommend only what you would recommend for free, and if a booking platform such as Travelpayouts sits behind a link, say so plainly. Earnings are never guaranteed."
 snippetBn: "শুরু করতে ওয়েবসাইট, নিশ, মার্কেটিং প্ল্যান — কিছুই লাগে না। লাগে আপনি সত্যিই করা একটি ভ্রমণ, আর এমন একটি প্রশ্ন যার উত্তর সার্চ রেজাল্টের চেয়ে ভালো দিতে পারেন। যেখানে মানুষ ইতিমধ্যেই জিজ্ঞাসা করে সেখানেই উত্তর দিন, যা বিনা পয়সায় সুপারিশ করতেন কেবল তাই সুপারিশ করুন, আর কোনো লিংকের পেছনে Travelpayouts-এর মতো প্ল্যাটফর্ম থাকলে সেটি স্পষ্ট করে বলুন। আয় কখনোই নিশ্চিত নয়।"
 references:

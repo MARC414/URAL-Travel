@@ -32,7 +32,7 @@ export const PRIORITY_SEO_COPY: Record<string, SeoCopy> = {
   "/blog/hajj-registration-bangladesh-government-vs-private-package-cost": {
     title: "Hajj Registration in Bangladesh: Process & Packages | URAL",
     description:
-      "Hajj 2027 registration from Bangladesh: the supplied MoRA notice lists a 24 September 2026 cutoff. Check hajj.gov.bd for later notices; 2027 package prices were not established in the supplied sources.",
+      "Hajj 2027 registration from Bangladesh: the MoRA notice lists a 24 September 2026 cutoff. Check hajj.gov.bd for later notices; no 2027 price was established.",
   },
   "/blog/dual-currency-card-endorsement-bangladesh": {
     title: "Dual-Currency Card Endorsement in Bangladesh | URAL",
@@ -77,7 +77,7 @@ export const PRIORITY_SEO_COPY: Record<string, SeoCopy> = {
   "/blog/flight-delay-cancellation-lost-baggage-compensation-bangladesh-airhelp": {
     title: "Flight Delay, Cancellation & Baggage Compensation Guide | URAL",
     description:
-      "Understand international passenger rights for flight disruptions and baggage under EC 261, UK 261, Turkey's SHY-YOLCU regulation, Saudi GACA rules and the Montreal Convention.",
+      "Passenger rights for flight disruption and baggage under EC 261, UK 261, Turkey's SHY-YOLCU regulation, Saudi GACA rules and the Montreal Convention.",
   },
   "/blog/top-airlines-from-dhaka-baggage-rules-biman-saudia-emirates-qatar-us-bangla": {
     title: "Airlines from Dhaka: Routes & Baggage Guide | URAL",
@@ -147,13 +147,13 @@ export const PRIORITY_SEO_COPY: Record<string, SeoCopy> = {
   "/blog/official-zamzam-water-dates-gold-customs-rules-jeddah-dhaka-airport": {
     title: "Zamzam, Dates & Gold Limits for Dhaka Arrivals | URAL",
     description:
-      "One 5L Zamzam bottle at SAR 12.50, no dates kilogram allowance, and 100 g of gold ornaments or a declared 117 g bar once a year — what the operators and NBR actually publish.",
+      "One 5L Zamzam bottle at SAR 12.50, no dates kilogram allowance, and 100 g of gold ornaments or a declared 117 g bar once a year — per the operators and NBR.",
   },
 
   "/blog/bangladeshi-halal-food-guide-makkah-madinah-budget-meals": {
     title: "Bangladeshi & Pakistani Food in Makkah & Madinah | URAL",
     description:
-      "Where the documented South Asian kitchens are, how to check a restaurant at the door, and why this guide prints no per-plate price — verified against SFDA, Balady and the operators.",
+      "Where the South Asian kitchens are, how to check a restaurant at the door, and why this guide prints no per-plate price — verified with SFDA and Balady.",
   },
 
   "/blog/makkah-madinah-badr-taif-historical-ziyarah-taxi-guide": {

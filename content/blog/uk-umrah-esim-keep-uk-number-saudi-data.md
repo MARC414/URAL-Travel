@@ -13,7 +13,7 @@ updatedAt: "2026-12-29"
 coverImage: uk_umrah_esim_20261229
 coverAltEn: A traveller's hand holds a phone showing a QR code beside a passport and boarding pass, with the Makkah skyline blurred in the warm dawn light behind.
 seoTitle: "eSIM for Umrah From the UK (2026): Keep Your UK Number"
-seoDescription: "How a Saudi data eSIM works beside your UK SIM: what stays reachable on your UK number, the settings that decide it, dated plan facts checked 29 December 2026, and the carrier check to do first."
+seoDescription: "How a Saudi data eSIM works beside your UK SIM: what stays reachable on your UK number, the settings that decide it, dated plan facts (checked 29 Dec 2026)."
 snippet: "A travel eSIM is a second line for data; your UK SIM stays in the phone, so your existing number still receives calls and texts through your UK carrier. The Saudi eSIM itself is data only — it cannot make calls or send SMS. On 29 December 2026 IntlRoam listed four Saudi plan families on Zain, STC and Mobily from $1.80, priced in US dollars. Set the eSIM as mobile data, keep your UK line for calls and texts, and check your own carrier's Saudi roaming price first."
 faqHeadingEn: "Frequently Asked Questions"
 audience: uk

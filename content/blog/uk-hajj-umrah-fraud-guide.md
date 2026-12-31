@@ -20,8 +20,8 @@ coverAltEn: Hands holding a document envelope beside a globe and a cup on a desk
 coverAltBn: ডেস্কে গ্লোব ও কাপের পাশে হাতে ধরা নথির খাম।
 seoTitle: "UK Hajj & Umrah Fraud: Checks, Cases & Money Recovery"
 seoTitleBn: "যুক্তরাজ্যে হজ্জ ও ওমরাহ প্রতারণা: যাচাই ও টাকা ফেরত"
-seoDescription: Five historical UK pilgrimage fraud cases, what a named-agent check proves and does not, and conditional recovery routes through Section 75, chargeback and APP claims.
-seoDescriptionBn: যুক্তরাজ্যের হজ্জ-ওমরাহ প্রতারণার পাঁচ পুরোনো মামলা, নামযুক্ত এজেন্ট-যাচাই কী প্রমাণ করে ও করে না, এবং Section 75, chargeback ও APP-তে শর্তসাপেক্ষ টাকা ফেরতের পথ।
+seoDescription: Five historical UK pilgrimage fraud cases, what a named-agent check proves and does not, and conditional recovery via Section 75, chargeback and APP claims.
+seoDescriptionBn: যুক্তরাজ্যের হজ্জ-ওমরাহ প্রতারণার পাঁচ পুরোনো মামলা, নামযুক্ত এজেন্ট-যাচাই কী প্রমাণ করে, এবং Section 75, chargeback ও APP-তে শর্তসাপেক্ষে ফেরতের পথ।
 faqHeadingEn: 7. Frequently asked questions
 faqHeadingBn: ৭. সচরাচর জিজ্ঞাসা
 references:

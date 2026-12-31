@@ -5244,6 +5244,27 @@ check(
         duplicateRouteDescriptions.slice(0, 3).join("; ")
 );
 
+// Blog meta descriptions: a hand-written `seoDescription` / `seoDescriptionBn`
+// is emitted verbatim, bypassing compactDescription. SERPs truncate past ~160
+// characters mid-sentence, so the blog routes are held to that ceiling (doc 18
+// §2 B). Non-blog route copy is not gated here.
+const longBlogMetaDescriptions: string[] = [];
+for (const file of prerenderedRouteFiles) {
+  const rel = path.relative(DIST_DIR, file);
+  if (!/(^|\/)blog\/[^/]+\.html$/.test(rel)) continue;
+  const html = read(file) ?? "";
+  const raw = html.match(/<meta name="description" content="([^"]*)"\s*\/>/)?.[1] ?? "";
+  const description = raw.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+  if (description.length > 160) longBlogMetaDescriptions.push(`${rel} (${description.length})`);
+}
+check(
+  longBlogMetaDescriptions.length === 0,
+  longBlogMetaDescriptions.length === 0
+    ? "every blog route meta description fits the 160-character SERP budget"
+    : `${longBlogMetaDescriptions.length} blog meta description(s) exceed 160 characters: ` +
+        longBlogMetaDescriptions.slice(0, 5).join("; ")
+);
+
 
 const missingArticleSchema: string[] = [];
 const requiredArticleFields = [

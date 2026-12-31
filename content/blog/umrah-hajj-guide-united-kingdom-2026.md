@@ -13,7 +13,7 @@ updatedAt: "2026-12-31"
 coverImage: uk_umrah_hajj_guide_20261112
 coverAltEn: A family with suitcases walks through a sunlit airport departures hall at dawn.
 seoTitle: "Umrah and Hajj from the UK (2026): Visas, Nusuk & ATOL"
-seoDescription: "Umrah and Hajj from the UK: British passport visa routes, Nusuk permit, Hajj 2027 dates (checked 31 December 2026), dated cost benchmarks (18 December 2026), ATOL checks and FCDO advice."
+seoDescription: "Umrah and Hajj from the UK: British passport visa routes, Nusuk permit, Hajj 2027 dates (checked 31 Dec 2026), dated costs (18 Dec 2026), ATOL and FCDO advice."
 snippet: "A British citizen passport can perform Umrah outside Hajj season on an ETA, e-visa or visa waiver, with a Nusuk permit and an ACWY certificate dated at least 10 days before arrival. This guide covers Hajj 2027 registration dates, dated UK cost benchmarks, flights from Heathrow, Manchester and Birmingham, ATOL protection and the current FCDO advice."
 faqHeadingEn: "Frequently Asked Questions"
 audience: uk

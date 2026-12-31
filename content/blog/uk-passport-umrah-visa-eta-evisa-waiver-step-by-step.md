@@ -18,7 +18,7 @@ coverImage: uk_umrah_visa_routes_20261227
 coverAltEn: "A traveler holding a phone with a blank screen beside a blank notebook and an open booklet."
 coverAltBn: "খালি স্ক্রিনের ফোন হাতে একজন ভ্রমণকারী, পাশে খালি নোটবুক ও খোলা বুকলেট।"
 seoTitle: "Umrah Visa for UK Passports (2026): ETA vs e-Visa vs Waiver"
-seoDescription: "Which Saudi entry route a British passport should use for Umrah, the 730-day and 90-day limits, the six-month passport rule, the 10-day MenACWY clock and the cases that get refused."
+seoDescription: "Which Saudi entry route a British passport should use for Umrah: the 730-day and 90-day limits, six-month passport rule, MenACWY clock and refusal cases."
 seoTitleBn: "যুক্তরাজ্যের পাসপোর্টে ওমরাহ ভিসা (২০২৬): ইটিএ, ই-ভিসা নাকি ওয়েভার"
 seoDescriptionBn: "ওমরাহর জন্য ব্রিটিশ পাসপোর্টে কোন সৌদি প্রবেশ রুট, ৭৩০ ও ৯০ দিনের সীমা, ছয় মাসের পাসপোর্ট নিয়ম, ১০ দিনের মেনিনজেসি সময়সীমা আর কোন ক্ষেত্রে আবেদন আটকে যায়।"
 snippet: "For Umrah outside Hajj season a British passport has three routes: ETA (730 days, 180 days in total, no health insurance), e-visa (365 days, 90 days in total, insurance to SAR 100,000) and an electronic visa waiver (single entry, up to 180 days, applied for 48 hours to 90 days before the flight). Your passport needs six months left after arrival, the ACWY meningitis certificate must be dated at least 10 days before arrival, Hajj needs its own non-extendable visa through Nusuk Hajj, and a Bangladeshi passport held in the UK is not covered by these published rules — the FCDO directs those readers to the Saudi Embassy."

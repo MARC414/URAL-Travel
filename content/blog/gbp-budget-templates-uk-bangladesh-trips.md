@@ -18,9 +18,9 @@ coverImage: home_trip_budget
 coverAltEn: A budget spreadsheet on a laptop showing travel cost planning.
 coverAltBn: ল্যাপটপে বাজেট স্প্রেডশিট, ভ্রমণের খরচ পরিকল্পনা দেখাচ্ছে।
 seoTitle: "GBP Budget Templates for UK→Bangladesh Trips (2026): Flights, Stay, Gifts, Zakat"
-seoDescription: "Ready-to-use GBP budget spreadsheet for a 14-day UK→Bangladesh trip: flights, hotel, meals, transport, gifts, zakat, remittance. All bands dated 14 Nov 2026 — no guessed prices."
+seoDescription: "Ready-to-use GBP budget spreadsheet for a 14-day UK→Bangladesh trip: flights, hotel, meals, transport, gifts, zakat, remittance. Bands dated 14 Nov 2026."
 seoTitleBn: "UK→বাংলাদেশ ট্রিপের জিবিপি বাজেট টেমপ্লেট (২০২৬): ফ্লাইট, থাকাবাস, উপহার, যাকাত"
-seoDescriptionBn: "১৪ দিনের UK→বাংলাদেশ ট্রিপের জন্য প্রস্তুত জিবিপি বাজেট স্প্রেডশিট: ফ্লাইট, হোটেল, খাবার, পরিবহন, উপহার, যাকাত, রেমিট্যান্স। সকল ব্যান্ড ১৪ নভ ২০২৬ — অনুমান নেই।"
+seoDescriptionBn: "১৪ দিনের UK→বাংলাদেশ ট্রিপের জন্য প্রস্তুত GBP বাজেট স্প্রেডশিট: ফ্লাইট, হোটেল, খাবার, পরিবহন, উপহার, যাকাত, রেমিট্যান্স। ব্যান্ড ১৪ নভ ২০২৬।"
 snippet: "GBP budget template for 14-day UK→Bangladesh trip: flights £520–£890, hotel £28–£45/night, meals £8–£15/day, transport £5–£12/day, gifts £150–£300, zakat/remittance separate. Dated 14 Nov 2026. Copy-paste spreadsheet included."
 snippetBn: "১৪ দিনের UK→বাংলাদেশ ট্রিপের জিবিপি বাজেট: ফ্লাইট £৫২০–৮৯০, হোটেল £২৮–৪৫/রাত, খাবার £৮–১৫/দিন, পরিবহন £৫–১২/দিন, উপহার £১৫০–৩০০, যাকাত/রেমিট্যান্স আলাদা। ১৪ নভ ২০২৬ তারিখে। কপি-পেস্ট স্প্রেডশিট অন্তর্ভুক্ত।"
 faqHeadingEn: "10. Frequently Asked Questions"

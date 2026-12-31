@@ -18,7 +18,7 @@ coverImage: uk_saudi_route_20261227
 coverAltEn: "An airliner climbing above a runway at sunrise with a second aircraft in the distance."
 coverAltBn: "সূর্যোদয়ের আলোয় রানওয়ে ছেড়ে উঠছে একটি বিমান, দূরে আরেকটি বিমান।"
 seoTitle: "UK to Saudi Flights for Umrah (2026): Direct Routes and Dated Fares"
-seoDescription: "Which UK airports actually fly non-stop to Saudi Arabia, dated GBP fares from Heathrow, Manchester and Birmingham, and the Hajj-season rule that can stop you boarding."
+seoDescription: "Which UK airports fly non-stop to Saudi Arabia, dated GBP fares from Heathrow, Manchester and Birmingham, and the Hajj-season rule that can stop boarding."
 seoTitleBn: "যুক্তরাজ্য থেকে সৌদি ফ্লাইট (২০২৬): কোন রুট ডাইরেক্ট, ভাড়া কত"
 seoDescriptionBn: "কোন যুক্তরাজ্যের বিমানবন্দর থেকে সৌদি আরবে নন-স্টপ ফ্লাইট আছে, হিথরো-ম্যানচেস্টার-বার্মিংহামের তারিখসহ পাউন্ড ভাড়া, আর হজ্জ মৌসুমে বোর্ডিং আটকে যেতে পারে কেন।"
 snippet: "On 14 November 2026 Heathrow and Manchester sold non-stop flights to Jeddah; Birmingham had none and no UK airport had a non-stop to Madinah. Cheapest return was £347 from Heathrow (three stops) and £669 non-stop, £326 from Manchester (one stop) and £515 non-stop, £354 from Birmingham with two stops. Check the Hajj-season airport restriction before booking: non-Hajj visitors can be stopped from flying to Jeddah, Madinah and Taif, and a Hajj visa may be needed to board."
