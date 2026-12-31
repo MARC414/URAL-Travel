@@ -5265,6 +5265,25 @@ check(
         longBlogMetaDescriptions.slice(0, 5).join("; ")
 );
 
+// Same SERP budget for the blog <title>: Google truncates around 60 characters,
+// and a hand-written `seoTitle` / `seoTitleBn` bypasses compactTitle.
+const longBlogTitles: string[] = [];
+for (const file of prerenderedRouteFiles) {
+  const rel = path.relative(DIST_DIR, file);
+  if (!/(^|\/)blog\/[^/]+\.html$/.test(rel)) continue;
+  const html = read(file) ?? "";
+  const raw = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
+  const title = raw.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+  if (title.length > 60) longBlogTitles.push(`${rel} (${title.length}): ${title.slice(0, 64)}`);
+}
+check(
+  longBlogTitles.length === 0,
+  longBlogTitles.length === 0
+    ? "every blog route <title> fits the 60-character SERP budget"
+    : `${longBlogTitles.length} blog title(s) exceed 60 characters: ` +
+        longBlogTitles.slice(0, 5).join("; ")
+);
+
 
 const missingArticleSchema: string[] = [];
 const requiredArticleFields = [

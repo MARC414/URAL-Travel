@@ -17,7 +17,7 @@ updatedAt: "2026-11-08"
 coverImage: madinah_plaza_sides_20261108
 coverAltEn: Closed shade umbrellas and arcades around the plaza of Masjid an-Nabawi at blue hour.
 coverAltBn: নীল সন্ধ্যায় মাসজিদ আন-নববীর চত্বরে বন্ধ ছাতা আর আর্কেড।
-seoTitle: "Where to Stay in Madinah: Markazia Sectors and Gate Access (2026)"
+seoTitle: "Where to Stay in Madinah: Markazia and Gates (2026)"
 seoDescription: "Northern Markazia suits women and families walking to the female gates; western and southern blocks sit nearer male routes. Compare Madinah's three tiers."
 seoTitleBn: "মদিনায় কোথায় থাকবেন: মারকাজিয়া সেক্টর ও গেট (২০২৬)"
 seoDescriptionBn: "মহিলা ও পরিবারের জন্য উত্তর মারকাজিয়া সুবিধাজনক, মহিলাদের গেট ওই দিকে; পুরুষদের রুটের কাছে পশ্চিম ও দক্ষিণ ব্লক। মদিনার তিনটি দূরত্ব-স্তর মিলিয়ে নিন।"

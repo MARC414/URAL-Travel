@@ -16,7 +16,7 @@ updatedAt: "2026-10-16"
 coverImage: coxs_bazar_guide_20261227
 coverAltEn: "A sunrise over Cox's Bazar beach with fishing boats offshore and distant hills."
 coverAltBn: "কক্সবাজার সমুদ্রসৈকতে সূর্যোদয়, দূরে মাছ ধরার নৌকা ও পাহাড়।"
-seoTitle: "Cox's Bazar Travel Guide 2026: Flights, Train, Hotels & Costs"
+seoTitle: "Cox's Bazar Travel Guide 2026: Flights, Train, Hotels"
 seoDescription: "Verified October 2026 picture of reaching Cox's Bazar from Dhaka: nonstop flight times and fares, the Mahanagar Express, buses, hotels and trip costs."
 seoTitleBn: "কক্সবাজার ট্রাভেল গাইড ২০২৬: ফ্লাইট, ট্রেন, হোটেল ও খরচ"
 seoDescriptionBn: "অক্টোবর ২০২৬-এর যাচাই করা তথ্য: ঢাকা থেকে কক্সবাজারে nonstop ফ্লাইটের সময় ও ভাড়া, নতুন মহানগর এক্সপ্রেস, বাস, থাকার জায়গা এবং ভ্রমণের খরচ।"

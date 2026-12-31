@@ -17,7 +17,7 @@ updatedAt: "2026-11-08"
 coverImage: haramain_platform_20261108
 coverAltEn: A high-speed Haramain train at a desert station platform in late afternoon light.
 coverAltBn: বিকেলের আলোয় মরুভূমির স্টেশন প্ল্যাটফর্মে হারামাইন হাই-স্পিড ট্রেন।
-seoTitle: "Makkah to Madinah Transport: Train vs VIP Bus vs Private Van (2026)"
+seoTitle: "Makkah to Madinah: Train vs Bus vs Private Van (2026)"
 seoDescription: "The Haramain train is quick on the rails but slower door to door. Compare station transfers, the 25 kg one-bag rule, VIP coach luggage and private van pricing."
 seoTitleBn: "মক্কা থেকে মদিনা: ট্রেন, ভিআইপি বাস ও প্রাইভেট ভ্যান (২০২৬)"
 seoDescriptionBn: "হারামাইন ট্রেন লাইনে দ্রুত, কিন্তু দরজা-থেকে-দরজা ধীর। স্টেশন ট্রান্সফার, ২৫ কেজি এক-ব্যাগ নিয়ম, ভিআইপি কোচের লাগেজ আর প্রাইভেট ভ্যানের দাম।"

@@ -17,7 +17,7 @@ updatedAt: "2026-11-08"
 coverImage: hotel_cluster_pillar_20261108
 coverAltEn: The marble plaza and hotel towers around the Haram at dusk.
 coverAltBn: সন্ধ্যায় হারামের চারপাশে মার্বেল চত্বর ও হোটেল টাওয়ার।
-seoTitle: "Hajj and Umrah Accommodation Guide: Makkah and Madinah (2026)"
+seoTitle: "Hajj and Umrah Accommodation: Makkah and Madinah (2026)"
 seoDescription: "Where to sleep in Makkah and Madinah: the three Makkah zones, four Madinah Markazia sides, vertical transit, quad rooms, gate access and booking lead times."
 seoTitleBn: "হজ্জ ও ওমরাহর আবাসন গাইড: মক্কা ও মদিনা (২০২৬)"
 seoDescriptionBn: "মক্কা ও মদিনায় কোথায় ঘুমাবেন ঠিক করুন: মক্কার তিন জোন, মদিনার চার মারকাজিয়া পাশ, উল্লম্ব চলাচল, কোয়াড রুমের বিন্যাস, গেটে প্রবেশ আর কত আগে বুক করবেন।"

@@ -17,9 +17,9 @@ updatedAt: "2026-12-31"
 coverImage: family_room_access_20261108
 coverAltEn: A hotel family room with four single beds and a wide clear walkway between them.
 coverAltBn: হোটেলের ফ্যামিলি রুম, চারটি একক বিছানা আর মাঝখানে চওড়া ফাঁকা পথ।
-seoTitle: "Family and Elderly Umrah Hotels: Ground Access and Quad Rooms (2026)"
+seoTitle: "Umrah Hotels for Families and Elderly Parents (2026)"
 seoDescription: "Choose a Makkah or Madinah hotel for elderly parents and wheelchairs: step-free gate access, lift design, quad beds, extra-bed fees and a five-point check."
-seoTitleBn: "পরিবার ও বয়স্কদের ওমরাহ হোটেল: মাটি থেকে প্রবেশ ও কোয়াড রুম (২০২৬)"
+seoTitleBn: "পরিবার ও বয়স্কদের ওমরাহ হোটেল (২০২৬)"
 seoDescriptionBn: "বয়স্ক বাবা-মা ও হুইলচেয়ারের জন্য মক্কা বা মদিনার হোটেল বাছুন: সিঁড়িবিহীন গেট, লিফটের নকশা, আসল কোয়াড বিছানা, লুকানো বাড়তি চার্জ আর পাঁচ দফা যাচাই।"
 snippet: "With elderly parents or a wheelchair in the group, the hotel decision is about the ground floor of the journey: which gate is step-free, how far the flat walk is, and how the building moves people when a prayer ends. In Makkah that usually points to the western plaza and the King Fahad Gate side rather than to a tall tower or a shuttle zone; in Madinah it points to the northern Markazia, where the women's gates and the flat plaza meet. Then check the beds: an authentic quad has four permanent singles, not two beds plus two folding cots."
 snippetBn: "দলে বয়স্ক বাবা-মা বা হুইলচেয়ার থাকলে হোটেলের সিদ্ধান্ত আসলে যাত্রার মাটির স্তর নিয়ে: কোন গেট সিঁড়িবিহীন, সমতল হাঁটা কত দূর, আর নামাজ শেষ হলে ভবনটি মানুষকে কীভাবে সরায়। মক্কায় এটি সাধারণত পশ্চিম চত্বর ও কিং ফাহদ গেটের দিকেই নিয়ে যায়, উঁচু টাওয়ার বা শাটল জোনে নয়; মদিনায় নিয়ে যায় উত্তর মারকাজিয়ায়, যেখানে মহিলাদের গেট ও সমতল চত্বর একসঙ্গে মেলে। তারপর বিছানা দেখুন: আসল কোয়াডে চারটি স্থায়ী একক বিছানা, দুই বিছানা যোগ দুই ভাঁজ খাট নয়।"

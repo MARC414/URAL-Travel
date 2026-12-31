@@ -17,9 +17,9 @@ updatedAt: "2026-11-08"
 coverImage: sector_tiers_clockwise_20261108
 coverAltEn: Makkah's hotel towers and terraced podium blocks rising behind the marble courtyard at dusk.
 coverAltBn: সন্ধ্যায় মার্বেল চত্বরের পেছনে মক্কার হোটেল টাওয়ার আর সিঁড়ির মতো পোডিয়াম ব্লক।
-seoTitle: "Makkah Hotel Sectors Compared: Abraj Al-Bait vs Jabal Omar vs Shuttle Zones"
+seoTitle: "Makkah Hotel Sectors: Abraj Al-Bait vs Jabal Omar"
 seoDescription: "Abraj Al-Bait, Jabal Omar and the Aziziyah shuttle zones behave differently at prayer time. Compare walking, lift queues, plaza access and shuttle limits."
-seoTitleBn: "মক্কার হোটেল সেক্টর: আবরাজ আল-বাইত, জাবাল ওমর ও শাটল জোনের তুলনা"
+seoTitleBn: "মক্কার হোটেল সেক্টর: আবরাজ আল-বাইত ও জাবাল ওমর"
 seoDescriptionBn: "আবরাজ আল-বাইত, জাবাল ওমর ও আজিজিয়ার শাটল জোন—নামাজের সময় তিনটি আলাদা আচরণ করে। বুকিংয়ের আগে হাঁটা, লিফটের লাইন, চত্বরে প্রবেশ ও শাটলের সীমা মিলিয়ে নিন।"
 snippet: "Makkah hotels sit in three practical tiers: the Abraj Al-Bait towers on the southern perimeter, the lower podium blocks of Jabal Omar on the western side, and the shuttle zones such as Aziziyah and Kudai. Distance on a booking map rarely predicts the real trip from your room to the prayer carpet, so compare the lift bank, the gate you will use and the shuttle's behaviour at prayer time instead."
 snippetBn: "মক্কার হোটেল ব্যবহারিকভাবে তিন স্তরে ভাগ করা যায়: দক্ষিণ পাশে আবরাজ আল-বাইতের টাওয়ার, পশ্চিমে জাবাল ওমরের নিচু পোডিয়াম ব্লক, আর আজিজিয়া বা কুদাইয়ের শাটল জোন। বুকিং ম্যাপের দূরত্ব খুব কম ক্ষেত্রেই বলে দেয় রুম থেকে সিজদার জায়গা পর্যন্ত আসল যাত্রা কেমন হবে; তাই লিফট ব্যাংক, কোন গেট ব্যবহার করবেন আর নামাজের সময় শাটল কেমন আচরণ করে—এই তিনটি মিলিয়ে দেখুন।"

@@ -22,7 +22,7 @@ coverAltEn: "A laptop and blank checklist on a desk, with no personal or financi
 coverAltBn: "ডেস্কে ল্যাপটপ ও ফাঁকা চেকলিস্ট; কোনো ব্যক্তিগত বা আর্থিক তথ্য দেখা যাচ্ছে না।"
 seoTitle: "eVisas Review 2026: Coverage, Fees and When to Skip It"
 seoDescription: "eVisas covers 16 countries on a Bangladeshi passport and 29 on a UK passport. What its fee buys, what is never refunded, and when the official portal wins."
-seoTitleBn: "eVisas পর্যালোচনা ২০২৬: কারা সেবা পায়, খরচ আর কখন এড়িয়ে যাবেন"
+seoTitleBn: "eVisas পর্যালোচনা ২০২৬: খরচ আর কখন এড়াবেন"
 seoDescriptionBn: "বাংলাদেশি পাসপোর্টে eVisas ১৬টি দেশ কভার করে, ব্রিটিশ পাসপোর্টে ২৯টি। সেবা ফি কী কিনছে, কী কখনো ফেরত আসে না, আর কখন সরকারি পোর্টালই ভালো।"
 snippet: "eVisas is a private paid visa service run by TravelRox, Inc., registered in New York and Delaware. It covers 16 destinations on a Bangladeshi passport and 29 on a UK passport, including Saudi Arabia. Government fees are included and passed to the authority. No service fee is published, and nothing is refunded if the visa is refused. For a UK passport almost every covered destination can be applied for free or cheaper on the official portal, and destinations worth visiting are already visa-free."
 snippetBn: "eVisas একটি বেসরকারি সশুল্ক ভিসা সেবা, পরিচালনায় TravelRox, Inc., নিবন্ধিত নিউ ইয়র্ক ও ডেলাওয়্যার। বাংলাদেশি পাসপোর্টে ১৬টি গন্তব্য, ব্রিটিশ পাসপোর্টে ২৯টি, সৌদি আরবসহ। সরকারি ফি মূল্যে ধরা থাকে ও কর্তৃপক্ষকে দেওয়া হয়। সেবা ফি কোথাও প্রকাশিত নয়, আর ভিসা না পেলে কোনো টাকা ফেরত আসে না। ব্রিটিশ পাসপোর্টে প্রায় প্রতিটি গন্তব্যেই সরকারি পোর্টালে বিনামূল্যে বা কম খরচে আবেদন করা যায়।"

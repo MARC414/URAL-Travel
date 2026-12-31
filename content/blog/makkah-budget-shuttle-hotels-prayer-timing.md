@@ -17,7 +17,7 @@ updatedAt: "2026-11-08"
 coverImage: shuttle_terminal_evening_20261108
 coverAltEn: An intercity coach waiting under a lit canopy at a bus terminal at night.
 coverAltBn: রাতে বাস টার্মিনালে আলোকিত ছাদের নিচে দাঁড়ানো আন্তঃনগর কোচ।
-seoTitle: "Budget Makkah Hotels and Shuttles: The Pre-Adhan Timing Rule (2026)"
+seoTitle: "Budget Makkah Hotels and Shuttles: Pre-Adhan Rule"
 seoDescription: "Shuttle hotels in Makkah and Madinah save money, but the bus stops before prayer. The boarding rule, Kudai and Jarwal terminals, costs that erase the saving."
 seoTitleBn: "মক্কার বাজেট হোটেল ও শাটল: আজানের আগের সময়ের নিয়ম (২০২৬)"
 seoDescriptionBn: "মক্কা ও মদিনার শাটল হোটেল টাকা বাঁচায়, কিন্তু নামাজের আগেই বাস বন্ধ হয়। বাসে ওঠার নিয়ম, কুদাই ও জারওয়াল টার্মিনাল, আর সাশ্রয় খেয়ে ফেলা রুম-খরচ।"
