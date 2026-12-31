@@ -7875,11 +7875,11 @@ for (const locale of ["en", "bn"] as const) {
     return Boolean(note && candidate.includes(normalizeStructuredText(note.title)) && candidate.includes(normalizeStructuredText(note.text)));
   };
   check(
-    post?.updatedAt === "2026-10-19" && post.references?.length === 6 &&
+    post?.updatedAt === "2026-12-31" && post.references?.length === 7 &&
       post.references.every((reference) => html.includes(reference.url.replace(/&/g, "&amp;")) || html.includes(reference.url)) &&
       procedures.length === 0 &&
       Array.isArray(faq?.mainEntity) && faq.mainEntity.length === 6,
-    `${locale} Ihram guide output preserves six sources, update, six FAQs and no procedure schema`
+    `${locale} Ihram guide output preserves seven sources, update, six FAQs and no procedure schema`
   );
   check(
     [...html.matchAll(/data-traveller-check="([^"]+)"/g)].map((match) => match[1]).join(",") === IHRAM_NOTE_KEYS.join(",") &&

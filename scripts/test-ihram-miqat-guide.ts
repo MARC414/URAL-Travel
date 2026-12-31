@@ -28,11 +28,11 @@ for (const locale of ["en", "bn"] as const) {
     for (const phrase of bn ? bengali : en) assert.ok(body.includes(phrase), `Missing ${phrase}`);
   };
 
-  test(`${locale}: publication date kept, revision dated, six specific primary pages`, () => {
+  test(`${locale}: publication date kept, revision dated, seven specific primary pages`, () => {
     const entry = BLOG_DATA.find((item) => item.slug === slug)!;
     assert.equal(entry.date, "September 27, 2026");
-    assert.equal(entry.updatedAt, "2026-10-19");
-    assert.equal(entry.references?.length, 6);
+    assert.equal(entry.updatedAt, "2026-12-31");
+    assert.equal(entry.references?.length, 7);
     for (const [index, host] of [
       "haj.gov.sa/en/Umrah/Miqaats",
       "haj.gov.sa/-/media/Project/HAJJ/PDF-and-FILES/Awareness-Guides/Ihram-Guide/English/en-ihram-guide.pdf",
@@ -40,6 +40,7 @@ for (const locale of ["en", "bn"] as const) {
       "umrah.nusuk.sa/Journey",
       "hajj.nusuk.sa/nusuk/hajj-rituals",
       "aliftaa.jo/research-fatwa-english/2982",
+      "haj.gov.sa/-/media/Project/HAJJ/PDF-and-FILES/Awareness-Guides/UMRAH-VISIT-GUIDE/English/EN-Umrah-visit-Guide.pdf",
     ].entries()) {
       assert.ok(entry.references![index].url.includes(host), `${index}: ${host}`);
       assert.ok((entry.references![index].nameBn ?? "").length > 10, `${index}: missing bn reference name`);
@@ -48,8 +49,8 @@ for (const locale of ["en", "bn"] as const) {
     const citations = [...body.matchAll(/\[([0-9০-৯]+)\]/g)].map((match) =>
       Number(match[1].replace(/[০-৯]/g, (digit) => String(digits.indexOf(digit)))),
     );
-    for (const n of [1, 2, 3, 4, 5, 6]) assert.ok(citations.includes(n), `missing citation ${n}`);
-    assert.ok(citations.every((n) => n >= 1 && n <= 6));
+    for (const n of [1, 2, 3, 4, 5, 6, 7]) assert.ok(citations.includes(n), `missing citation ${n}`);
+    assert.ok(citations.every((n) => n >= 1 && n <= 7));
   });
 
   test(`${locale}: no unsupported minute count, crew language script, corridor table or folklore`, () => {
@@ -109,6 +110,25 @@ for (const locale of ["en", "bn"] as const) {
     needs(
       ["loose, covering and not ornamental", "niqab and gloves"],
       ["ঢিলেঢালা, শরীর ঢাকা ও অলংকারমুক্ত", "নিকাব ও গ্লাভস"],
+    );
+  });
+
+  test(`${locale}: men's and women's clothing rows carry the Ministry's conditions and link the women's guide`, () => {
+    needs(
+      [
+        "| Traveller | Ihram clothing the Ministry describes | Condition | Source |",
+        "Izar (lower wrap) and Rida (upper wrap)",
+        "The only two prohibitions the guide names for women are the niqab and gloves",
+        "(/blog/umrah-rules-for-women-bangladesh-mahram-visa-ladies-gates)",
+        "Checked 31 December 2026: the clothing conditions the Ministry publishes for men and women.",
+      ],
+      [
+        "| যাত্রী | মন্ত্রণালয় যে ইহরাম পোশাকের বর্ণনা দেয় | শর্ত | সূত্র |",
+        "ইজার (নিচের কাপড়) ও রিদা (উপরের কাপড়)",
+        "গাইড নারীর জন্য নির্দিষ্ট করে শুধু দুটি নিষেধ নামিয়েছে — নিকাব ও গ্লাভস",
+        "(/blog/umrah-rules-for-women-bangladesh-mahram-visa-ladies-gates)",
+        "৩১ ডিসেম্বর ২০২৬-এ যাচাই করা: পুরুষ ও নারীর জন্য মন্ত্রণালয় যে পোশাকের শর্ত প্রকাশ করেছে।",
+      ],
     );
   });
 

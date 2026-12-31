@@ -117,3 +117,60 @@ routes) and `verify:build` **307 checks**; `git diff --check` clean.
 confirmation of any airline's announcement practice, and no airport, rail or prayer-room facility inspection. The
 scholarly paragraph is attributed and explicitly not a ruling for the reader's case. Health, Hajj-deadline and
 customs conflicts elsewhere are untouched. No merge or release was performed.
+
+### Addendum — calendar day 22: men's and women's clothing table + women's-guide link (31 December 2026)
+
+The 13 Jan calendar row ran early, on 31 December 2026, because the women's-guide upgrade
+(day 19) shipped the same day and the two pages have to agree. No new URL, no new section
+number: the slug, the author and the **27 September 2026** publication date are unchanged.
+
+**Sources re-opened 31 December 2026** (haj.gov.sa page clock 10:53, Dhaka date 31 Dec):
+`haj.gov.sa/en/Umrah/Miqaats` (unchanged: air rule, Jeddah statement, five points with
+420/187/204/94/115/92 km, return/Fidyah), the Ihram Awareness Guide PDF G07_EN_V3 (unchanged:
+izar and rida, "loose-fitting, covering appropriately, does not restrict movement", "not
+ornamental or designed for adornment", women's prohibitions = niqab + gloves, hijab and
+sandals "not among the prohibitions") and the Umrah and Visit Guide PDF ("a man enters Ihram
+wearing an izar and rida (unstitched), and a woman wears whatever permissible and modest
+clothing she wishes (without adornment)"). The guide page was last stamped 8 November 2026,
+so nothing in the already-published claims was re-dated — only the clothing answer is dated
+31 December 2026.
+
+**What was added, EN and BN (mirrored).** One dated line and a two-row pipe table at the
+garment decision point in §3 ("Flying direct from Dhaka to Jeddah"), immediately after the
+garments paragraph and before the announcement paragraph — that is where a reader decides
+what to pack, and it is the section the women's-clothing sentence already sits in:
+
+| Traveller | Ihram clothing the Ministry describes | Condition | Source |
+| --- | --- | --- | --- |
+| Men | Izar (lower wrap) and Rida (upper wrap), with clips or a belt if you want them; white is recommended | The two garments are unstitched, and covering the head or wearing tailored or sewn garments is listed as a prohibition for men | Ministry Ihram Awareness Guide [2]; Umrah and Visit Guide [7] |
+| Women | Any clothing she chooses — loose-fitting, covering appropriately, not restricting movement, not ornamental or designed for adornment | The only two prohibitions the guide names for women are the niqab and gloves; a hijab and sandals are listed as not among the prohibitions | Ministry Ihram Awareness Guide [2]; Umrah and Visit Guide [7] |
+
+Bengali carries the same two rows with translated headers and cells ("যাত্রী | মন্ত্রণালয় যে
+ইহরাম পোশাকের বর্ণনা দেয় | শর্ত | সূত্র"). The paragraph sentence that already pointed at the
+women's guide in prose now links it as an anchor in both locales —
+`/blog/umrah-rules-for-women-bangladesh-mahram-visa-ladies-gates` — so the clothing answer,
+the prohibition detail and the "can I wear a bra?" table all resolve on one page. The
+pinned phrases ("loose, covering and not ornamental", "niqab and gloves"; "ঢিলেঢালা, শরীর
+ঢাকা ও অলংকারমুক্ত", "নিকাব ও গ্লাভস") are untouched.
+
+**References 6 → 7 in both lists** (EN in `src/constants.ts`, BN override in
+`src/data/bengaliContent.ts` — a BN-only entry would be shadowed): the Ministry's
+`EN-Umrah-visit-Guide.pdf` added as [7]; citations now run 1..7. `updatedAt`
+2026-10-19 → 2026-12-31 in both metadata blocks (the BN override now carries its own
+`updatedAt`). EN and BN summaries re-dated in the row-19 style ("Source review, 19 October
+2026; men's and women's Ihram-clothing table added 31 December 2026: …"). No FAQ change
+(still six), no HowTo, no new section, no affiliate change, no price.
+
+**Gates.** `npm run build` OK (194 EN + 180 BN canonical routes); `npm run verify:build`
+**695/695**; `npm run -s test:ihram-miqat-guide` **30 checks** (was 28; new pin: both clothing
+rows, the dated line and the women's-guide anchor in EN and BN); all **62** `test:*` suites
+pass; site-search index 143,674 of 148,480 gzip bytes (145 KB cap; measured 30 B lower than
+the 143,704 recorded after day 19 — the index reads headings and the first paragraphs, and
+no cause is asserted here beyond the measurement). Rendered check: 1 `<table>` per locale, 0 raw
+`](` markers, `href="/blog/umrah-rules-for-women…"` (EN) / `/bn/blog/…` (BN) present, source
+anchors 1–7 emitted, `dateModified` 2026-12-31T09:00:00+06:00. Known carry-over from day 19:
+numbered markers inside table cells stay literal text in the static HTML and become jump
+links after hydration — the women's-guide table behaves the same way and is unchanged.
+
+**Not done.** No deployment, no live-page check, no scholar sign-off; the clothing content
+is the Ministry's published wording, attributed. The 13 Jan calendar slot is now free.

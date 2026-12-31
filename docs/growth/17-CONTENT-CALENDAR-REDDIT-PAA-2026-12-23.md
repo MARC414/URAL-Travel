@@ -84,7 +84,7 @@ cadence rule: if a day slips, the order holds and the rest shifts; never compres
 
 | Day | Date | Type | Item | M | Src | Gate |
 |---|---|---|---|---|---|---|
-| 22 | 13 Jan | Upgrade | Ihram/miqat: women's-clothing row, link the women's guide | BD | PAA 3 + owner PDF | **Unblocked by the PDF** |
+| 22 | 13 Jan | Upgrade | Ihram/miqat: women's-clothing row, link the women's guide | BD | PAA 3 + owner PDF | **Unblocked by the PDF** | **Done 31 Dec** — ran early with day 19 so the two pages agree. Re-opened 31 Dec 2026: haj.gov.sa Miqats page (unchanged), Ihram Awareness Guide PDF G07_EN_V3 (izar/rida, women's four conditions, prohibitions for women = niqab + gloves), Umrah and Visit Guide PDF (woman "whatever permissible and modest clothing she wishes (without adornment)"). New dated two-row clothing table (men × women, item/condition/source) at the garment decision point in §3, EN + BN, using the React/prerender table path; the sentence that pointed at the women's guide in prose now links it as an anchor in both locales. References 6 → 7 (Ministry Umrah and Visit Guide added to both the EN list in `src/constants.ts` and the BN override — a BN-only entry is shadowed); `updatedAt` 2026-10-19 → 2026-12-31; FAQ still 6; no new URL/section/price/CTA. Gates: build OK, verify:build 695/695, 62/62 `test:*`, `test:ihram-miqat-guide` 28 → 30 checks, site-search gzip 143,674 of 148,480 bytes |
 | 23 | 14 Jan | New | Egypt destination + visa page. UK needs a visa; eVisas $99 | UK | Backlog #12 | None |
 | 24 | 15 Jan | Upgrade | Pakistan eVisa: VPA end-date/exit permit, foreign spouse and children | PK | Owner PDF (High Commission London, NADRA, exit permit) | **Unblocked by the PDF** |
 | 25 | 16 Jan | Upgrade | Dual-currency endorsement: four-card table, student eligibility, the USD 18,000 claim | BD | Bangladesh Bank **FEPD-1 Circular No. 33 (6 Sep 2026)**, verified in `A1-CLAIMS-LEDGER.md` M1 | None | **Already done** — the banking hub and its FAQs carry the USD 18,000 ceiling, the USD 300 card rule, the BDT 300 changer cap, the student NOC point and the Islamic-card structure, all cited to named circulars. The calendar's "Circular No. 40, 30 Sep 2026" was wrong; No. 33 is the sourced one |
@@ -136,6 +136,24 @@ Gates: build OK; verify:build 695/695; all 62 `test:*` scripts pass; site-search
 ### Merge — 31 Dec: main PR #242 (UK hub <-> /uk/umrah links)
 
 `src/components/UkHubView.tsx` gains a "UK Umrah & Hajj hub" section linking `/uk/umrah`; `src/components/UkUmrahLandingPage.tsx` gains a "← United Kingdom travel hub" link back to `/uk`; the `/uk/umrah` meta description now says "12 UK guides" instead of "6 UK blog playbook links". Built checks: one `/uk/umrah` link in `/uk` main, one `/uk` link in `/uk/umrah` main, 12 distinct guide slugs on both, no duplicate ids on `/uk`. Two conflicts resolved: `scripts/verify-build.ts` (comment-only, cap stays 145 KB) and `content/blog/uk-hajj-umrah-fraud-guide.md` (kept the row-12 `aeoSummary`, kept main's two new internal links to the family guide). `test:uk-hub` 22 checks pass; verify:build 695/695; all 62 `test:*` suites pass.
+
+### Calendar row 22 brought forward — 31 Dec: Ihram/miqat clothing table + women's-guide link
+
+Row 22 (13 Jan) ran on 31 December because day 19 shipped the women's-guide clothing table the
+same day and the two pages have to say the same thing. `wearing-ihram-dhaka-airport-vs-transit-flight-miqat-rules`
+(EN in `src/data/blogContent.ts`, BN override in `src/data/bengaliContent.ts`) gains a dated
+two-row table at the garment decision point in §3 — men (izar and rida, unstitched; head-covering
+and sewn garments prohibited) and women (any clothing that is loose-fitting, covering
+appropriately, not restricting movement, not ornamental; the only two prohibitions named for
+women are the niqab and gloves; hijab and sandals are not prohibitions) — sourced to the Ministry
+Ihram Awareness Guide [2] and the newly added Umrah and Visit Guide [7], both re-opened 31 Dec
+2026. The existing sentence that referred to the women's guide in prose now links
+`/blog/umrah-rules-for-women-bangladesh-mahram-visa-ladies-gates` as an anchor in both locales.
+References 6 → 7 in the EN list and the BN override; `updatedAt` 2026-10-19 → 2026-12-31; EN and
+BN summaries re-dated in the row-19 style; FAQ still six, no HowTo, no new URL or price. Gates:
+build OK (194 EN + 180 BN routes), verify:build 695/695, all 62 `test:*` pass,
+`test:ihram-miqat-guide` 28 → 30 checks, site-search gzip 143,674 of 148,480 bytes. Ledger
+addendum: `docs/growth/IHRAM-MIQAT-SOURCE-REVIEW.md`. The 13 Jan slot is free again.
 
 ---
 

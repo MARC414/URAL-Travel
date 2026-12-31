@@ -2653,11 +2653,11 @@ export const BLOG_DATA: BlogPost[] = [
     id: "blog-20",
     slug: "wearing-ihram-dhaka-airport-vs-transit-flight-miqat-rules",
     title: "Ihram & Miqat Rules for Flights from Bangladesh (2026): Direct to Jeddah, Gulf Transit or Madinah First",
-    summary: "Where exactly do you enter Ihram when flying from Dhaka? Checked on 19 October 2026 against the Saudi Ministry of Hajj and Umrah's Miqat page and its official Ihram guide, this explains the published boundary rule, why Jeddah airport is not a place for entering Ihram, how the point parallel to the Miqat works on a connecting route, why a Madinah-first flight needs no Ihram on board, and what the Ministry says happens if the boundary is crossed without Ihram.",
+    summary: "Source review, 19 October 2026; men's and women's Ihram-clothing table added 31 December 2026: where exactly do you enter Ihram when flying from Dhaka? Checked against the Saudi Ministry of Hajj and Umrah's Miqat page, its Ihram guide and its Umrah and Visit Guide, this explains the published boundary rule, why Jeddah airport is not a place for entering Ihram, how the point parallel to the Miqat works on a connecting route, why a Madinah-first flight needs no Ihram on board, and what the Ministry says happens if the boundary is crossed without Ihram.",
     category: "Hajj & Umrah",
     journeyStage: "travel",
     date: "September 27, 2026",
-    updatedAt: "2026-10-19",
+    updatedAt: "2026-12-31",
     author: "Farhan Momen (Founder & Travel Editor)",
     readTime: "9 min read",
     references: [
@@ -2690,6 +2690,11 @@ export const BLOG_DATA: BlogPost[] = [
         name: "Jordan General Iftaa Department, Fatwa 2982 (29 September 2014) — wearing Ihram garments before the flight and making the intention at the point parallel to the Miqat",
         nameBn: "জর্ডান জেনারেল ইফতা বিভাগ, ফতোয়া ২৯৮২ (২৯ সেপ্টেম্বর ২০১৪) — উড়ানের আগে ইহরামের কাপড় এবং মিকাতের সমান্তরাল বিন্দুতে নিয়ত",
         url: "https://aliftaa.jo/research-fatwa-english/2982/A-Pilgrim-Traveling-by-Plane-Assumes-Ihram-upon-Reaching-the-Miqat",
+      },
+      {
+        name: "Ministry of Hajj and Umrah — Umrah and Visit Guide: men’s izar and rida, and “a woman wears whatever permissible and modest clothing she wishes (without adornment)” (PDF read 31 December 2026)",
+        nameBn: "সৌদি হজ ও ওমরাহ মন্ত্রণালয় — Umrah and Visit Guide: পুরুষের ইজার ও রিদা, এবং “a woman wears whatever permissible and modest clothing she wishes (without adornment)” (পিডিএফ পড়া ৩১ ডিসেম্বর ২০২৬)",
+        url: "https://haj.gov.sa/-/media/Project/HAJJ/PDF-and-FILES/Awareness-Guides/UMRAH-VISIT-GUIDE/English/EN-Umrah-visit-Guide.pdf",
       },
     ],
     internalLinks: [
