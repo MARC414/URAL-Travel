@@ -406,6 +406,10 @@ export const NON_OFFICIAL_HOSTS: readonly string[] = [
   "uk.westfield.com",
   // user-contributed halal restaurant directory — a crowd-sourced list, not a certifier
   "zabihah.com",
+  // user forum: the r/hajj threads cited from the UK Hajj guide (checked 31 Dec
+  // 2026) are attributed pilgrim accounts of the 1447 sales day, not platform
+  // policy or an issuing authority.
+  "reddit.com",
   // official or corporate, but not about planning a trip
   "developers.google.com", "ftc.gov", "support.apple.com", "support.travelpayouts.com",
 ];

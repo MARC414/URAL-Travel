@@ -96,8 +96,14 @@ export function getArticleRelatedPosts(
   const source = canonicalPosts.find((post) => post.slug === slug);
   if (!source) return [];
   const localizedBySlug = new Map(localizedPosts.map((post) => [post.slug, post]));
-  return getRelatedBlogPosts(source, canonicalPosts, ARTICLE_RELATED_LIMIT).flatMap((post) => {
-    const localized = localizedBySlug.get(post.slug);
-    return localized ? [localized] : [];
-  });
+  // Rank the whole canonical graph first, then keep the first three posts that
+  // exist in this locale. Taking the canonical top three first would let an
+  // English-only article empty (or shorten) a Bengali related list, because the
+  // locale adapter can only drop posts, never replace them.
+  return getRelatedBlogPosts(source, canonicalPosts, canonicalPosts.length)
+    .flatMap((post) => {
+      const localized = localizedBySlug.get(post.slug);
+      return localized ? [localized] : [];
+    })
+    .slice(0, ARTICLE_RELATED_LIMIT);
 }

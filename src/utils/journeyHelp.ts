@@ -217,7 +217,10 @@ export const JOURNEY_HELP: Readonly<Record<JourneyStage, JourneyStageConfig>> = 
  * rule, same exclusions). The test asserts the two agree for every post, so the
  * copy cannot drift into a page that the UK hub does not claim.
  */
-const UK_HUB_ALLOWLIST = new Set(["halal-london-city-guide"]);
+const UK_HUB_ALLOWLIST = new Set([
+  "halal-london-city-guide",
+  "umrah-with-young-children-family-trip-notes",
+]);
 
 export function isUkReaderPost(slug: string | undefined): boolean {
   if (!slug || slug.includes("bangladesh-guide") || slug.includes("uk-muslim-travellers")) return false;
@@ -255,6 +258,8 @@ export const ESIM_OWNED_PAGES: ReadonlySet<string> = new Set<string>([
   "uk-umrah-esim-keep-uk-number-saudi-data",
   // UK family experience guide: its own CTA is the eSIM comparison.
   "umrah-with-young-children-family-trip-notes",
+  // UK eSIM signal test: its own CTA is the IntlRoam comparison.
+  "airalo-vs-stc-makkah-esim-test",
 ]);
 
 export type EsimRowDecision = "airalo" | "intlroam" | null;

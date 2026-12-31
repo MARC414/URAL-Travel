@@ -136,6 +136,9 @@ Every question gets a row. A harvest that produces five NEW pages is a failed ha
 
 | Question (verbatim) | Where | Date | Market / stage | Decision it changes | Owning URL | Verdict |
 |---|---|---|---|---|---|---|
+| "Can I wear a bra during Umrah?" | Google PAA, UK, doc 14 #3 | 31 Dec 2026 | UK / packing | Answer plus an 8-row clothing table, guidance not a fatwa | `/blog/umrah-rules-for-women-bangladesh-mahram-visa-ladies-gates` | **SECTION** — shipped 31 Dec (row 19) |
+| "Is Nusuk not working today?" / app error and OTP complaints | Google suggest, 31 Dec 2026 | 31 Dec 2026 | UK + BD / booking | New troubleshooting URL, free slug `nusuk-app-error-fixes` | proposed `/blog/nusuk-app-not-working-error-fixes` | **NEW** — decision ① open |
+| "What happened on Nusuk Hajj sales day?" | r/hajj threads, 27 Jan – 2 Feb 2026, read via search 31 Dec 2026 | 31 Dec 2026 | UK / booking | Attributed sales-day table on the Hajj page | `/blog/hajj-2027-uk-dates-nusuk-registration-cost` | **SECTION** — shipped 31 Dec |
 
 Verdicts: **UPDATE / HEADING / SECTION / LINK / NEW / DEFER**.
 

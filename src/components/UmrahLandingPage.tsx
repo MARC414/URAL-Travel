@@ -996,6 +996,74 @@ export const UmrahLandingPage: React.FC<UmrahLandingPageProps> = ({
                 ],
               },
               {
+                group: isBn ? "মক্কা ও মদিনার হোটেল" : "Makkah & Madinah hotels",
+                links: [
+                  {
+                    slug: "hajj-umrah-accommodation-guide-makkah-madinah",
+                    label: isBn
+                      ? "হজ্জ ও ওমরাহর আবাসন: কোথায় ঘুমাবেন"
+                      : "Hajj & Umrah accommodation: where to sleep",
+                    note: isBn
+                      ? "মক্কার তিন জোন ও মদিনার চার পাশ, আরামের চারটি সিদ্ধান্ত"
+                      : "Makkah's three zones, Madinah's four sides and the four comfort decisions",
+                  },
+                  {
+                    slug: "makkah-hotel-sectors-abraj-al-bait-jabal-omar",
+                    label: isBn
+                      ? "মক্কার হোটেল সেক্টর: আবরাজ আল-বাইত, জাবাল ওমর নাকি শাটল জোন"
+                      : "Makkah hotel sectors: Abraj Al-Bait, Jabal Omar or a shuttle zone",
+                    note: isBn
+                      ? "হাঁটার সময়, লিফটের লাইন ও শাটলের আসল পার্থক্য"
+                      : "Walking time, lift queues and the real shuttle trade-off",
+                  },
+                  {
+                    slug: "where-to-stay-madinah-markazia-gate-guide",
+                    label: isBn
+                      ? "মদিনায় কোথায় থাকবেন: মারকাজিয়ার পাশ ও আপনার গেট"
+                      : "Where to stay in Madinah: Markazia sides and the gate you will use",
+                    note: isBn
+                      ? "যে গেট দিয়ে হাঁটবেন, সেই পাশ বেছে নিন"
+                      : "Pick the side by the gate you will actually walk through",
+                  },
+                  {
+                    slug: "makkah-budget-shuttle-hotels-prayer-timing",
+                    label: isBn
+                      ? "মক্কার বাজেট শাটল হোটেল: নামাজের সময়ে শাটল কীভাবে কাজ করে"
+                      : "Budget hotels in Makkah: making a shuttle work at prayer time",
+                    note: isBn
+                      ? "টাকা বাঁচবে, কিন্তু নামাজের সময় নষ্ট হবে না"
+                      : "When a shuttle saves money without costing you prayers",
+                  },
+                  {
+                    slug: "makkah-to-madinah-haramain-train-vs-bus-taxi",
+                    label: isBn
+                      ? "মক্কা থেকে মদিনা: হারামাইন ট্রেন, ভিআইপি বাস নাকি প্রাইভেট ভ্যান"
+                      : "Makkah to Madinah: Haramain train, VIP bus or private van",
+                    note: isBn
+                      ? "দরজা থেকে দরজা সময়, খরচ ও লাগেজের তুলনা"
+                      : "Door-to-door time, cost and luggage compared",
+                  },
+                  {
+                    slug: "family-elderly-umrah-hotels-ground-access",
+                    label: isBn
+                      ? "পরিবার ও বয়স্কদের হোটেল: গ্রাউন্ড অ্যাক্সেস ও আসল কোয়াড রুম"
+                      : "Family and elderly Umrah hotels: ground access and real quad rooms",
+                    note: isBn
+                      ? "হুইলচেয়ার ও স্ট্রলারের জন্য 'গ্রাউন্ড অ্যাক্সেস' মানে কী"
+                      : "What 'ground access' actually means for wheelchairs and prams",
+                  },
+                  {
+                    slug: "makkah-hotel-walking-time-vs-map-distance",
+                    label: isBn
+                      ? "মক্কার হাঁটার সময়: ম্যাপের দূরত্ব যেটা বলে না"
+                      : "Makkah walking times: what map distance does not tell you",
+                    note: isBn
+                      ? "ম্যাপে ৫০০ মিটার মানে ভিড়ে ৫০০ মিটার নয়"
+                      : "Why 500 m on a map is not 500 m in the Haram crowd",
+                  },
+                ],
+              },
+              {
                 group: isBn ? "পরিবার ও প্রবেশযোগ্যতা" : "Family & accessibility",
                 links: [
                   {

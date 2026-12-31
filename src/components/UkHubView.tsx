@@ -26,6 +26,9 @@ import UkEsimEntryPoint from "./UkEsimEntryPoint";
  */
 const UK_HUB_ALLOWLIST = new Set([
   "halal-london-city-guide",
+  // UK-market family experience guide: the slug does not contain "uk", but its
+  // audience is UK travellers and it belongs with the UK Umrah cluster.
+  "umrah-with-young-children-family-trip-notes",
 ]);
 
 export function isUkHubPost(slug: string): boolean {
@@ -85,6 +88,27 @@ export default function UkHubView() {
       <UkHubHero />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* Sub-hub entry — gives the UK Umrah cluster a contextual path from /uk */}
+        <section aria-labelledby="uk-umrah-hub-title" className="mb-12">
+          <div className="rounded-panel border border-slate-200/90 bg-white p-6 sm:p-8 shadow-xs flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-3xl">
+              <p className="section-eyebrow">Pilgrimage planning</p>
+              <h2 id="uk-umrah-hub-title" className="mt-2 font-serif text-2xl sm:text-3xl font-bold text-brand-navy">
+                UK Umrah &amp; Hajj hub
+              </h2>
+              <p className="mt-3 text-slate-600 leading-relaxed">
+                GBP cost bands, ATOL operator checks, Nusuk permits, UK departure airports and all 12 UK Umrah guides in one place.
+              </p>
+            </div>
+            <a
+              href="/uk/umrah"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-card bg-brand-navy px-6 py-3 text-sm font-bold text-white hover:bg-brand-emerald transition-colors"
+            >
+              Open the UK Umrah hub
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+        </section>
         {/* GUIDES SECTION — blog-index card pattern with thumbnails */}
         <section id="uk-guides-section" aria-labelledby="uk-hub-title" className="mb-16">
           <div className="mb-8">

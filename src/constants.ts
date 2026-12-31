@@ -2441,11 +2441,11 @@ export const BLOG_DATA: BlogPost[] = [
     slug: "umrah-rules-for-women-bangladesh-mahram-visa-ladies-gates",
     title: "Umrah for Bangladeshi Women: Mahram, Visa, Rawdah & Ihram Checks (2026)",
     summary:
-      "Source review, 19 October 2026: distinguish the Ministry’s no-mahram Umrah answer from visa/age eligibility and personal religious advice. Check actual Rawdah bookings, hotel routes, Ihram, menstrual contingencies and private Taqsir—not universal gates or personal rulings.",
+      "Source review, 19 October 2026; clothing answer added 31 December 2026: distinguish the Ministry’s no-mahram Umrah answer from visa/age eligibility and personal religious advice. A dated clothing table answers the underwear (bra) question through Jordan’s Iftaa Department and the Ministry’s Ihram guide. Check actual Rawdah bookings, hotel routes, menstrual contingencies and private Taqsir—not universal gates or personal rulings.",
     category: "Hajj & Umrah",
     journeyStage: "prepare",
     date: "September 27, 2026",
-    updatedAt: "2026-10-19",
+    updatedAt: "2026-12-31",
     author: "Farhan Momen (Founder & Travel Editor)",
     readTime: "11 min read",
     references: [
@@ -2498,6 +2498,21 @@ export const BLOG_DATA: BlogPost[] = [
         name: "Sunan Abi Dawud 1985 — women’s clipping rather than shaving",
         nameBn: "Sunan Abi Dawud 1985 — নারীর shaving নয় clipping",
         url: "https://sunnah.com/abudawud:1985",
+      },
+      {
+        name: "Jordan General Iftaa Department — fatwa 1261: is it permissible for a woman to wear underwear while performing Umrah? (checked 31 December 2026)",
+        nameBn: "জর্ডান General Iftaa Department — ফতোয়া ১২৬১: ওমরাহর সময় নারীর অন্তর্বাস পরা কি বৈধ? (যাচাই ৩১ ডিসেম্বর ২০২৬)",
+        url: "https://www.aliftaa.jo/brief-fatwa-english/1261/Is-it-permissible-for-a-woman-to-have-her-underwear-on-while-performing-Umrah",
+      },
+      {
+        name: "Saudi Ministry of Hajj and Umrah — Ihram Awareness Guide: women’s Ihram clothing conditions and the two prohibitions named for women (PDF read 31 December 2026)",
+        nameBn: "সৌদি হজ ও ওমরাহ মন্ত্রণালয় — Ihram Awareness Guide: নারীর Ihram পোশাকের শর্ত ও নারীর জন্য নির্দিষ্ট দুটি নিষেধ (পিডিএফ পড়া ৩১ ডিসেম্বর ২০২৬)",
+        url: "https://haj.gov.sa/-/media/Project/HAJJ/PDF-and-FILES/Awareness-Guides/Ihram-Guide/English/en-ihram-guide.pdf",
+      },
+      {
+        name: "Saudi Ministry of Hajj and Umrah — Umrah and Visit Guide: “a woman wears whatever permissible and modest clothing she wishes (without adornment)”; guide page last updated 8 November 2026 (PDF read 31 December 2026)",
+        nameBn: "সৌদি হজ ও ওমরাহ মন্ত্রণালয় — Umrah and Visit Guide: “a woman wears whatever permissible and modest clothing she wishes (without adornment)”; গাইড পেজ সর্বশেষ হালনাগাদ ৮ নভেম্বর ২০২৬ (পিডিএফ পড়া ৩১ ডিসেম্বর ২০২৬)",
+        url: "https://haj.gov.sa/-/media/Project/HAJJ/PDF-and-FILES/Awareness-Guides/UMRAH-VISIT-GUIDE/English/EN-Umrah-visit-Guide.pdf",
       },
     ],
     internalLinks: [

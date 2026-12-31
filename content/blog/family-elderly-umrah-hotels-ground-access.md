@@ -13,7 +13,7 @@ author: Farhan Momen (Founder & Travel Editor)
 authorBn: ফারহান মোমেন (ফাউন্ডার ও ট্রাভেল এডিটর)
 readTime: 11 min read
 readTimeBn: ১১ মিনিট পঠন
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-31"
 coverImage: family_room_access_20261108
 coverAltEn: A hotel family room with four single beds and a wide clear walkway between them.
 coverAltBn: হোটেলের ফ্যামিলি রুম, চারটি একক বিছানা আর মাঝখানে চওড়া ফাঁকা পথ।
@@ -48,6 +48,15 @@ references:
   - name: "Nusuk — official pilgrim platform, permits and services"
     nameBn: "নুসুক — অফিসিয়াল হাজি প্ল্যাটফর্ম, পারমিট ও সেবা"
     url: "https://www.nusuk.sa"
+  - name: "Saudi Ministry of Hajj and Umrah — Umrah permit application service: free of charge, immediate, Nusuk app and website, visitors included (checked 31 December 2026)"
+    nameBn: "সৌদি হজ্জ ও ওমরাহ মন্ত্রণালয় — ওমরাহ পারমিট আবেদন সেবা: বিনামূল্যে, তাৎক্ষণিক, নুসুক অ্যাপ ও ওয়েবসাইট, ভিজিটর অন্তর্ভুক্ত (যাচাই ৩১ ডিসেম্বর ২০২৬)"
+    url: "https://haj.gov.sa/en/E-Services/Umrah-Permit-Application"
+  - name: "Saudi Ministry of Hajj and Umrah — Inquire About Licensed Umrah Companies and Establishments: free licence-status check for Saudi Umrah companies (checked 31 December 2026)"
+    nameBn: "সৌদি হজ্জ ও ওমরাহ মন্ত্রণালয় — লাইসেন্সপ্রাপ্ত ওমরাহ কোম্পানি ও প্রতিষ্ঠান সম্পর্কে অনুসন্ধান: সৌদি ওমরাহ কোম্পানির লাইসেন্স যাচাইয়ের বিনামূল্যের সেবা (যাচাই ৩১ ডিসেম্বর ২০২৬)"
+    url: "https://haj.gov.sa/en/E-Services/Inquire-About-Licensed-Umrah-Companies-and-Establishments"
+  - name: "Nusuk Umrah — Ministry platform: comprehensive packages cover visa issuance, flights, Makkah and Madinah accommodation, meals, intercity transport and guidance; customisable and without-visa packages listed separately (checked 31 December 2026)"
+    nameBn: "নুসুক উমরাহ — মন্ত্রণালয়ের প্ল্যাটফর্ম: কম্প্রিহেনসিভ প্যাকেজে ভিসা, ফ্লাইট, মক্কা ও মদিনার আবাসন, খাবার, আন্তঃশহর পরিবহন ও নির্দেশনা থাকে; কাস্টমাইজযোগ্য ও ভিসা-ছাড়া প্যাকেজ আলাদা (যাচাই ৩১ ডিসেম্বর ২০২৬)"
+    url: "https://umrah.nusuk.sa/"
   - name: "Saudi Ministry of Hajj and Umrah — Permit to visit the Noble Rawdah (men and women)"
     nameBn: "সৌদি হজ্জ ও ওমরাহ মন্ত্রণালয় — রওদা শরিফ জিয়ারতের পারমিট (পুরুষ ও মহিলা)"
     url: "https://haj.gov.sa/en/E-Services/Permit-to-Visit-Al-Rawdah-Al-Sharifiyah-for-Men-Women"
@@ -144,6 +153,32 @@ Booking engines use "quad" for two very different products:
 
 Ask for the bed count in writing, ask for the room size, and ask whether the extra beds are permanent. A property that cannot answer those three questions plainly is telling you something.
 
+## A package or your own booking: what changes for a family with mobility needs
+
+An organised Umrah package and a self-booked trip (DIY) are not the same product, and the difference shows up most in the rooms. Nusuk Umrah's own package description, read on **31 December 2026**, lists the services a comprehensive package covers: visa issuance, flights, accommodation in Makkah and Madinah, meals, intercity transport and guidance. Its customisable packages add or drop services one by one, and it also lists packages without a visa for people who already hold one.
+
+| Question | Organised package | Self-booked (DIY) |
+| --- | --- | --- |
+| Who chooses the hotel | The package, or a short list you pick from | You, room by room |
+| Who holds the booking record | The operator, which should give you a Booking Reference Number | You — and the hotel's own confirmation |
+| Who resolves a room that does not match the description | The operator, against its written terms | You, with the hotel directly |
+| When you can inspect the exact room type | Rarely before arrival — you rely on the written specification | Before paying, by asking the hotel for the room's bed count, size and photos |
+| Access questions (step-free route, lift bank, bathroom) | Ask the operator to answer in writing, then confirm with the hotel | Ask the hotel directly and get it in writing |
+| Visa | Usually arranged inside the package | You apply separately and then register the visa in Nusuk |
+| What is not included | Excursions, extra beds, breakfast for the third and fourth occupant, some transfers | Everything not booked — permit is free, but transfers and meals are your own |
+
+**"Family package" is not a standard product.** No official source found for this guide defines the phrase, so treat it as marketing until the inclusions are written down. A package saves you time; it does not remove your duty to check the room, and the room is where a family with a wheelchair or slow walker loses the most.
+
+## When a quad room is the wrong room
+
+A quad room is usually the cheapest way to put four relatives together, and for a family that includes an elderly parent or a wheelchair user it is often the wrong room. These are the cases where it should come off the list before you pay:
+
+- **The quad is a combination quad.** Two cots in a 28–32 square metre room leave no floor for a wheelchair and become trip hazards at a pre-dawn start. If you need the floor space, take the next room up or two doubles.
+- **One of the party uses a wheelchair.** The authentic quad's four singles each need side clearance; a combination quad leaves none. Ask for the room's layout in writing.
+- **The group is mixed-gender and needs privacy.** A single room for four can be the wrong shape; two connecting doubles often work better, and the hotel's connecting-room stock is small.
+- **The group needs the bathroom at the same time.** One bathroom serving four people is the first bottleneck of a pre-Fajr start; check how many bathrooms the room actually has.
+- **The price is only cheap because of the extras.** If the quote ignores the extra-bed and breakfast charges, the quad may cost more than the next room up once they are added.
+
 ## The charges that appear at check-in
 
 - **Extra bed** — adding a third or fourth occupant to a room built for two usually attracts a nightly charge in the SAR 110–225 band, **indicative and checked 8 November 2026**.
@@ -234,6 +269,32 @@ Ask for a roll-in shower rather than a bath, grab bars beside the toilet, non-sl
 - **মিশ্র কোয়াড** — দুই বিছানা (বা একটি বড় বিছানা) যোগ দুই ভাঁজ খাট বা সোফা, ২৮–৩২ বর্গমিটারের রুমে। খাটগুলোর ম্যাট্রেস পাতলা, ফ্রেম ধাতব, আর খুলে দিলে মেঝের জায়গা শেষ—হুইলচেয়ারের পথও বন্ধ, ভোরের প্রস্তুতিতে হোঁচটের ঝুঁকিও।
 
 বিছানার সংখ্যা, রুমের আকার আর বাড়তি বিছানা স্থায়ী কি না—তিনটি লিখিতভাবে চান। যে হোটেল সোজাসুজি উত্তর দিতে পারে না, সে আপনাকে কিছু বলছে।
+
+## প্যাকেজ নাকি নিজের বুকিং: চলাচলে সীমাবদ্ধ পরিবারের জন্য কী বদলায়
+
+সংগঠিত ওমরাহ প্যাকেজ আর নিজে করা (DIY) সফর এক নয়, আর পার্থক্যটা সবচেয়ে বেশি দেখা যায় রুমে। **৩১ ডিসেম্বর ২০২৬**-এ পড়া নুসুক উমরাহর প্যাকেজ বর্ণনা অনুযায়ী কম্প্রিহেনসিভ প্যাকেজে থাকে: ভিসা, ফ্লাইট, মক্কা ও মদিনায় আবাসন, খাবার, আন্তঃশহর পরিবহন ও নির্দেশনা। কাস্টমাইজযোগ্য প্যাকেজে সেবা একটি একটি করে যোগ বা বাদ করা যায়, আর যাঁদের আগে থেকেই ভিসা আছে তাঁদের জন্য ভিসা-ছাড়া প্যাকেজও আলাদা করে দেওয়া আছে।
+
+| প্রশ্ন | সংগঠিত প্যাকেজ | নিজে করা (DIY) |
+| --- | --- | --- |
+| হোটেল কে বাছে | প্যাকেজ, বা আপনি একটি ছোট তালিকা থেকে বাছেন | আপনি, রুম ধরে ধরে |
+| বুকিং রেকর্ড কার কাছে | অপারেটরের কাছে, যাঁর কাছ থেকে Booking Reference Number নেওয়া উচিত | আপনার কাছে — সঙ্গে হোটেলের নিজের নিশ্চিতকরণ |
+| বর্ণনার সঙ্গে না মিললে রুমের দায় কার | অপারেটরের, তার লিখিত শর্ত অনুযায়ী | আপনার, সরাসরি হোটেলের সঙ্গে |
+| ঠিক রুমটা আগে দেখা যায় কি | খুব কম — লিখিত বিবরণের ওপরই ভরসা | টাকা দেওয়ার আগেই, হোটেলের কাছে বিছানার সংখ্যা, আকার ও ছবি চেয়ে |
+| প্রবেশের প্রশ্ন (সিঁড়িবিহীন পথ, লিফট, বাথরুম) | অপারেটরকে লিখিতভাবে উত্তর দিতে বলুন, তারপর হোটেলের সঙ্গে মিলিয়ে নিন | সরাসরি হোটেলকে জিজ্ঞেস করে লিখিতভাবে নিন |
+| ভিসা | সাধারণত প্যাকেজের ভেতরেই | আপনি আলাদা আবেদন করেন, তারপর নুসুকে ভিসা নিবন্ধন করেন |
+| যা অন্তর্ভুক্ত নয় | ভ্রমণ, বাড়তি বিছানা, তৃতীয়-চতুর্থ অতিথির নাশতা, কিছু ট্রান্সফার | যা বুক করেননি সব — পারমিট বিনামূল্যে, কিন্তু ট্রান্সফার ও খাবার আপনার নিজের |
+
+**"ফ্যামিলি প্যাকেজ" কোনো আদর্শ পণ্য নয়।** এই গাইডের জন্য খোঁজা কোনো অফিসিয়াল সূত্রে শব্দটির সংজ্ঞা পাওয়া যায়নি, তাই অন্তর্ভুক্তিগুলো লিখিত না হওয়া পর্যন্ত এটিকে বিজ্ঞাপন হিসেবেই ধরুন। প্যাকেজ সময় বাঁচায়, কিন্তু রুম যাচাই করার দায় মুছে দেয় না — আর হুইলচেয়ার বা ধীরে হাঁটা কারও থাকলে সবচেয়ে বেশি ক্ষতি হয় রুমেই।
+
+## কোয়াড রুম কোন কোন ক্ষেত্রে ভুল সিদ্ধান্ত
+
+চার আত্মীয়কে একসঙ্গে রাখার সবচেয়ে সস্তা পথ সাধারণত কোয়াড রুম, কিন্তু পরিবারে বয়স্ক অভিভাবক বা হুইলচেয়ার ব্যবহারকারী থাকলে সেটা প্রায়ই ভুল রুম। টাকা দেওয়ার আগেই এই ক্ষেত্রগুলোতে কোয়াড তালিকা থেকে বাদ দিন:
+
+- **কোয়াডটি মিশ্র ধরনের হলে।** ২৮–৩২ বর্গমিটারের রুমে দুটি ভাঁজ-খাট হুইলচেয়ারের জন্য মেঝে রাখে না, আর ফজরের আগের তাড়াহুড়ায় সেগুলো হোঁচটের কারণ হয়। মেঝের জায়গা দরকার হলে পরের রুম শ্রেণি নিন বা দুটি ডাবল নিন।
+- **দলের কেউ হুইলচেয়ার ব্যবহার করলে।** আসল কোয়াডের চারটি একক বিছানার পাশে পাশে জায়গা দরকার; মিশ্র কোয়াডে তা নেই। রুমের লেআউট লিখিতভাবে চান।
+- **দল মিশ্র-লিঙ্গের এবং পর্দা দরকার হলে।** চারজনের একটি রুম অনেক সময় সঠিক আকারই নয়; দুটি সংযুক্ত ডাবল প্রায়ই ভালো কাজ করে, আর হোটেলে সংযুক্ত রুমের সংখ্যা সবসময় কম।
+- **সবাইকে একই সময়ে বাথরুম দরকার হলে।** চারজনের জন্য একটি বাথরুমই ফজরের আগের প্রথম বাধা; রুমে আসলে কতগুলো বাথরুম আছে তা যাচাই করুন।
+- **দাম শুধু বাড়তি খরচ লুকিয়ে সস্তা মনে হলে।** কোটেশনে বাড়তি বিছানা ও নাশতার খরচ না থাকলে সেগুলো যোগ করার পর কোয়াড পরের রুম শ্রেণির চেয়েও দামি হতে পারে।
 
 ## যে খরচ চেক-ইনে হাজির হয়
 

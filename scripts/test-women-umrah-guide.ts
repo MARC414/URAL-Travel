@@ -24,14 +24,14 @@ for (const locale of ["en", "bn"] as const) {
   const needs = (en: string[], bengali: string[]) => {
     for (const phrase of bn ? bengali : en) assert.ok(body.includes(phrase), `Missing ${phrase}`);
   };
-  test(`${locale}: original publication, honest update and ten claim-specific administrative/religious references`, () => {
+  test(`${locale}: original publication, honest update and thirteen claim-specific administrative/religious references`, () => {
     assert.equal(BLOG_DATA.find((entry) => entry.slug === slug)!.date, "September 27, 2026");
-    assert.equal(post.updatedAt, "2026-10-19");
-    assert.equal(post.references?.length, 10);
-    for (const [index, host] of ["haj.gov.sa", "visa.visitsaudi.com", "aliftaa.jo", "haj.gov.sa", "nusuk.sa", "binbaz.org.sa", "sunnah.com", "sunnah.com", "umrah.nusuk.sa", "sunnah.com"].entries()) assert.ok(post.references![index].url.includes(host));
+    assert.equal(post.updatedAt, "2026-12-31");
+    assert.equal(post.references?.length, 13);
+    for (const [index, host] of ["haj.gov.sa", "visa.visitsaudi.com", "aliftaa.jo", "haj.gov.sa", "nusuk.sa", "binbaz.org.sa", "sunnah.com", "sunnah.com", "umrah.nusuk.sa", "sunnah.com", "aliftaa.jo", "haj.gov.sa", "haj.gov.sa"].entries()) assert.ok(post.references![index].url.includes(host));
     const citations = [...body.matchAll(/\[(\d+)\]/g)].map((match) => Number(match[1]));
-    assert.ok(citations.length > 0 && citations.every((n) => n >= 1 && n <= 10));
-    for (const n of Array.from({ length: 10 }, (_, index) => index + 1)) assert.ok(citations.includes(n));
+    assert.ok(citations.length > 0 && citations.every((n) => n >= 1 && n <= 13));
+    for (const n of Array.from({ length: 13 }, (_, index) => index + 1)) assert.ok(citations.includes(n));
     assert.ok(!retired.test([body, post.title, post.summary, JSON.stringify(post.affiliateCTA)].join("\n")));
   });
   test(`${locale}: civil no-mahram answer does not override nationality, minors, religious or document conditions`, () => {

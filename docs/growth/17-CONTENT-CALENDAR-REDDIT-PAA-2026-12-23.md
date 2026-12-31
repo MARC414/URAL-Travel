@@ -51,7 +51,7 @@ cadence rule: if a day slips, the order holds and the rest shifts; never compres
 | 1 | 23 Dec | Fix | `halal-london-city-guide` — five build failures | UK | Build output | None | **Done** `470f554` |
 | 2 | 24 Dec | New | **UAE Golden Visa for Bangladeshi passport holders** → `/blog/uae-golden-visa-bangladesh-guide-2026` | BD | u.ae 28 Jul 2026 + backlog #4 | None | **Done** `4dd3a36` |
 | 3 | 25 Dec | Upgrade | UK visa: fee section + 2 FAQs, ETA vs e-Visa vs waiver | UK | PAA 1, 4 + owner PDF | None | **Done** `4dd3a36` |
-| 4 | 26 Dec | Upgrade | UK–Saudi flights: "Birmingham to Jeddah", no non-stop | UK | Related 16, 23 | None | Open |
+| 4 | 26 Dec | Upgrade | UK–Saudi flights: "Birmingham to Jeddah", no non-stop | UK | Related 16, 23 | None | **Verified 31 Dec — already present, no work needed.** The article carries the Birmingham row in the airports table, the BHX–JED fares row, the FAQ and the prose in EN and BN; the content predates PR #236 (identical at `6656026` and `7bb6329`) |
 | 5 | 27 Dec | Upgrade | Ramadan Umrah 2027: off-peak baseline | UK | Related 19, 21, 22 + owner PDF (3 dated quotes) | None — the PDF supplies the quotes | **Done 26 Dec** — a dated "Off-peak packages: the baseline" subsection under §6 (EN + BN) publishes the three 23-Dec-2026 operator quotes (Ahad £543, Rawdha £860, Islamic Travel £929, all 7-night quad-share lead-in prices with the indirect-flights and four-share caveats), each traced to the operators' own pages. Day 19 (women's guide) and day 22 (ihram/miqat guide) are linked; day 21 is a BD-audience scheduled post not yet in the blog index, so it is not linked. The ATOL operator-checks page is linked for package vetting. No new figure beyond the PDF snapshot |
 | 6 | 28 Dec | Upgrade | Malaysia eVisa: replace the BDT figures with the dated IMI fee, the dated Dhaka checklist, and the VDR answer | BD | IMI fee page + Dhaka checklist (both checked 24 Dec) + backlog #8 | None | **Done early, 24 Dec** |
 | 7 | 29 Dec | Upgrade | Thailand e-Visa: remove "actively enforced"; add the verified financial-evidence table, the business-account rule and the group rule | BD | Dhaka embassy page (checked 24 Dec) + backlog #6 | None | **Done early, 24 Dec** |
@@ -62,10 +62,10 @@ cadence rule: if a day slips, the order holds and the rest shifts; never compres
 |---|---|---|---|---|---|---|
 | 8 | 30 Dec | Upgrade | Madinah-first routings: Birmingham-origin line + airport summary table | UK | Related 16, 23 + day 4's KAYAK BHX–JED figures (14 Nov 2026) | **Done 24 Dec** — Birmingham row, prose and airport table, EN and BN |
 | 9 | 31 Dec | New | **UAE Green Visa and remote-work residence for Bangladeshis** → `/blog/uae-green-visa-freelancers-bangladesh-2027` | BD | u.ae Green-visa (updated 28 Jul 2026) + remote-work page (updated 7 Aug 2026) | **Written 24 Dec** — both sources verified 24 Dec |
-| 10 | 1 Jan | New | `/visa/sri-lanka-visa`. **Correction 24 Dec:** eta.gov.lk grants a free 30-day ETA to 40 nationalities and **Bangladesh is not one of them**; the portal publishes no fee for it. eVisas' $129 is a service price, not the official fee, and GOV.UK's "free" applies to British citizens only. The page must say "fee shown at application" | BD | Backlog #9 + eta.gov.lk (checked 24 Dec 2026) | **Written 26 Dec** — EN + BN guide, sources, directory card, manifest; build pending |
+| 10 | 1 Jan | New | `/visa/sri-lanka-visa`. **Correction 24 Dec:** eta.gov.lk grants a free 30-day ETA to 40 nationalities and **Bangladesh is not one of them**; the portal publishes no fee for it. eVisas' $129 is a service price, not the official fee, and GOV.UK's "free" applies to British citizens only. The page must say "fee shown at application" | BD | Backlog #9 + eta.gov.lk (checked 24 Dec 2026) | **Written 26 Dec; built — verified live in `dist/` and the sitemap 31 Dec** |
 | 11 | 2 Jan | Upgrade | `/visa-free-countries`: "how many" reconciliation, Sri Lanka and UAE-visa-on-arrival headings, transit section | BD | r/PassportPorn, r/travel, GSC 37 impressions / 0 clicks | **Transit section added 24 Dec** (reconciliation + both headings already shipped in Day 1) |
-| 12 | 3 Jan | Upgrade | UK fraud guide: generic named-agent vetting checklist, no brand page | UK | PAA 6, related 18 | None |
-| 13 | 4 Jan | New | `/visa/kenya-visa`. **Correction 25 Dec:** eVisas' "from $79" is a **service** price, not Kenya's fee — the official portal (etakenya.go.ke eligibility, how-to-apply, fees, general-information and FAQ) publishes **no fee, no permitted stay, no processing time and no nationality-specific rule**. The page prints no amount and says "fee shown at application". | BD | Backlog #10 + etakenya.go.ke (checked 25 Dec 2026) | **Written 25 Dec** — EN + BN guide, sources, directory card, manifest; build pending |
+| 12 | 3 Jan | Upgrade | UK fraud guide: generic named-agent vetting checklist, no brand page | UK | PAA 6, related 18 | None | **Done 31 Dec** — new §5 in EN and BN ("If an agent is named, what does each check prove — and what does it not?", 6-row check × proves × does-not-prove table); Companies House reference added, CAA/Companies House/ABTA registers opened 31 Dec 2026; old §5 → §6, FAQ → §7; `test-discoverability` table count 2→3; build and `verify:build` 695 pass |
+| 13 | 4 Jan | New | `/visa/kenya-visa`. **Correction 25 Dec:** eVisas' "from $79" is a **service** price, not Kenya's fee — the official portal (etakenya.go.ke eligibility, how-to-apply, fees, general-information and FAQ) publishes **no fee, no permitted stay, no processing time and no nationality-specific rule**. The page prints no amount and says "fee shown at application". | BD | Backlog #10 + etakenya.go.ke (checked 25 Dec 2026) | **Written 25 Dec** — EN + BN guide, sources, directory card, manifest; built — verified live in `dist/` and the sitemap 31 Dec |
 | 14 | 5 Jan | Upgrade | Thailand Bengali parity: identical tables, FAQ and sources | BD | Backlog #7 | **Verified 25 Dec, no work needed** — day 7 had already done it. Rendered EN and BN both carry 48 headings, 0 tables and 11 source links; 8 FAQs, 5 references (same URLs) and 11 internal links (same paths) match; Bengali body is 1,244 tokens against 1,509 (82%). The 5 Nov parity audit's "differ" verdict predates day 7 |
 
 ### Week 3 — UAE family, UK support pages (6–12 Jan)
@@ -74,9 +74,9 @@ cadence rule: if a day slips, the order holds and the rest shifts; never compres
 |---|---|---|---|---|---|---|
 | 15 | 6 Jan | Upgrade | Hajj 2027 UK: one "Hajj is not Umrah" boundary line, link the 2027 page | UK | Related 19, 21, 22 | **Done 25 Dec** — boundary paragraph added to section 9 in EN and BN; the Ramadan 2027 Umrah page added to both internal-link lists. The FCDO claim was already sourced in this article's own FAQ, so no new figure |
 | 16 | 7 Jan | New | **UAE jobseeker and retirement visas** → `/blog/uae-jobseeker-retirement-visa-bangladesh-2027` | BD | u.ae retirement page (updated 28 Jul 2026). **No jobseeker residence page exists** on u.ae's index (checked 24 Dec), so the article publishes the retirement route only and says so | None — verified 24 Dec | **Written 24 Dec** |
-| 17 | 8 Jan | Upgrade | Family/elderly hotels: package vs DIY table, quad-room check | UK | PAA 20 | None |
-| 18 | 9 Jan | New | `/visa/cambodia-visa`. eVisas: from $99 | BD | Backlog #11 | None |
-| 19 | 10 Jan | Upgrade | Women's Umrah: direct "can I wear a bra?" answer + clothing table | UK | PAA 3 + **owner PDF (Saudi Ministry of Hajj Women's Guide)** | **Unblocked by the PDF** |
+| 17 | 8 Jan | Upgrade | Family/elderly hotels: package vs DIY table, quad-room check | UK | PAA 20 | None | **Done 31 Dec** — new sections in EN and BN: "A package or your own booking" (7-row package vs DIY table, built from Nusuk Umrah's own 31 Dec 2026 package description; "family package" flagged as not a standard product) and "When a quad room is the wrong room" (5 cases); three official references added (Umrah permit, licensed-company inquiry, Nusuk Umrah); build and `verify:build` 695 pass |
+| 18 | 9 Jan | New | `/visa/cambodia-visa`. eVisas: from $99 | BD | Backlog #11 | None | **BLOCKED 31 Dec — do not write on the current premise.** (1) evisa.gov.kh serves an anti-bot challenge from this environment; the only readable copies are a 7 Dec 2026 archive capture, which shows Visa T USD 30 / Visa E USD 35 but no nationality list. (2) Third-party sources conflict on whether a Bangladeshi passport can use the e-Visa at all: the Royal Embassy of Cambodia in France and the Tourism Cambodia page (as quoted by two independent guides, Nov 2026) say Bangladesh must apply at an embassy; one visa-guide table says e-Visa is available. An embassy-visa-only answer reverses the page. Needs an owner screenshot of the portal's eligibility list for Bangladesh, or a dated embassy confirmation, before writing. eVisas' "$99" is its own service price, not Cambodia's fee |
+| 19 | 10 Jan | Upgrade | Women's Umrah: direct "can I wear a bra?" answer + clothing table | UK | PAA 3 + **owner PDF (Saudi Ministry of Hajj Women's Guide)** | **Unblocked by the PDF** | **Done 31 Dec** — the owner PDF's English file could not be opened (four haj.gov.sa paths 404; the Malay edition only), so the answer cites sources opened 31 Dec 2026 instead: Jordan General Iftaa fatwa 1261 (direct answer on underwear in Umrah), the Ministry Ihram Awareness Guide PDF (women's clothing conditions; the two prohibitions named for women) and the Ministry Umrah and Visit Guide (page last updated 8 Nov 2026). New `### Can I wear a bra during Umrah?` answer with a guidance-not-fatwa line, plus an 8-row clothing table (item × allowed? × condition × source) in EN and BN; section 4 prose unchanged; 3 references added (10 → 13), FAQ still 7, HowTo still 4 steps; `updatedAt` 2026-12-31; site-search gzip cap 140 → 141 KB (measured 143,400 of 144,384 bytes) |
 | 20 | 11 Jan | Upgrade | `/visa/dubai-visa`: add the long-term residence section linking the four UAE posts | BD | This calendar | None | **Done early, 24 Dec** — quick answer + FAQ in EN and BN, plus a linked long-term residence section naming all four UAE guides (Green, retirement, Blue, Golden) |
 | 21 | 12 Jan | New | **UAE Blue Visa: the 10-year residence for sustainability leaders** → `/blog/uae-blue-visa-bangladesh-2027` | BD | u.ae Blue-visa page (updated 20 Oct 2026) | None — verified 24 Dec | **Written 24 Dec** |
 
@@ -94,6 +94,48 @@ cadence rule: if a day slips, the order holds and the rest shifts; never compres
 
 **After day 28.** Doc 13 §6.3–6.5 and the remaining question-bank sections feed the next 28 days.
 Re-plan at day 21 with real data.
+
+### Off-calendar refresh — 31 Dec: `hajj-2027-uk-dates-nusuk-registration-cost`
+
+The 1448 status changed inside the calendar window, so the Hajj page was refreshed ahead of the planned
+5 Jan slot rather than left stating "nothing is on sale". Opened 31 December 2026: haj.gov.sa's 1 Dec 2026
+announcement (registration open since 1 Dec; package viewing and eWallet 15 Rajab 1448 = 24 Dec; booking
+1 Sha'ban 1448 = 9 Jan 2027), the SPA release of the same date, Nusuk Hajj's home, FAQ and
+PackagesCategories pages, `ServicedCountries` headed "1448 H – 2027 G" with the **United Kingdom** on it,
+and both FCDO pages.
+
+EN and BN: quick answer, FAQ 2 and 7, §3 status table, §7 step note, §8 price question, §12 timeline and
+§13 checklist now carry the dated sequence; new §"The sales day: what public accounts describe" (table of
+five things attributed r/hajj threads say about the 1447 sale, dated and labelled anecdote not policy).
+References 9 -> 15 (ministry announcement; five r/hajj threads read through search results — Reddit 403s
+from this environment). `reddit.com` filed in `NON_OFFICIAL_HOSTS`. `updatedAt` 2026-11-14 -> 2026-12-31,
+readTime 9 -> 10 min. verify:build 695/695; site-search gzip 143,423 of 144,384 (141 KB cap then; the cap is
+145 KB after the merge of main and its eSIM guide).
+
+### Off-calendar follow-up — 31 Dec: the two UK pages that still described 1448 as unpublished
+
+After the merge of main, two live UK pages still carried pre-announcement Hajj copy. Same sources, same day,
+no new URL:
+
+- `uk-passport-umrah-visa-eta-evisa-waiver-step-by-step` §6 (EN and BN) said "No 2027 dates are published"
+  and cited only the 14 Nov 2026 operator-licensing line. Replaced with the 1 Dec 2026 registration opening,
+  package viewing and eWallet 24 Dec 2026, booking 9 Jan 2027, the UK on the "1448 H – 2027 G" list, the help
+  centre's no-external-platform rule, and the 14–19 May 2027 projection with the crescent caveat. Links the
+  Hajj 2027 page in both locales. Three references added (haj.gov.sa announcement, ServicedCountries, FAQ).
+  `updatedAt` 2026-12-24 -> 2026-12-31; the visa claims' own 14 Nov 2026 stamps left as checked.
+- `umrah-hajj-guide-united-kingdom-2026` §"Is Hajj 2027 open yet?" said "package prices are not yet live —
+  checked 18 December 2026". Now states registration open, packages and eWallet viewable, booking 9 Jan 2027,
+  no published 1448 package price, and that registering is not acceptance. Its `pep.gov.sa/en/news/1059`
+  reference would not open from here, so it is replaced by the haj.gov.sa announcement that was read, plus the
+  Nusuk Hajj FAQ; `aeoSummary` and the Hajj aeoFact re-dated 31 Dec 2026 while the cost figures keep their
+  18 Dec 2026 basis. `updatedAt` 2026-12-18 -> 2026-12-31.
+
+Gates: build OK; verify:build 695/695; all 62 `test:*` scripts pass; site-search gzip 143,699 of 148,480
+(the index reads headings and the first paragraphs only).
+
+### Merge — 31 Dec: main PR #242 (UK hub <-> /uk/umrah links)
+
+`src/components/UkHubView.tsx` gains a "UK Umrah & Hajj hub" section linking `/uk/umrah`; `src/components/UkUmrahLandingPage.tsx` gains a "← United Kingdom travel hub" link back to `/uk`; the `/uk/umrah` meta description now says "12 UK guides" instead of "6 UK blog playbook links". Built checks: one `/uk/umrah` link in `/uk` main, one `/uk` link in `/uk/umrah` main, 12 distinct guide slugs on both, no duplicate ids on `/uk`. Two conflicts resolved: `scripts/verify-build.ts` (comment-only, cap stays 145 KB) and `content/blog/uk-hajj-umrah-fraud-guide.md` (kept the row-12 `aeoSummary`, kept main's two new internal links to the family guide). `test:uk-hub` 22 checks pass; verify:build 695/695; all 62 `test:*` suites pass.
 
 ---
 

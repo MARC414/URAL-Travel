@@ -126,7 +126,7 @@ if (process.argv.includes("--built")) {
       assert.match(html, /moneyhelper.org.uk/);
       assert.match(html, /psr.org.uk/);
       const doc = parse(html);
-      assert.equal(doc.querySelectorAll("table").length, 2);
+      assert.equal(doc.querySelectorAll("table").length, 3);
       assert.ok(doc.querySelectorAll('a[href*="reportfraud.police.uk"]').length);
       const inbound = readFileSync("dist/blog/uk-umrah-packages-atol-operator-checks.html", "utf8");
       assert.ok(inbound.includes(`/blog/${slug}`));

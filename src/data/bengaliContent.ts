@@ -1729,7 +1729,7 @@ Nusuk নিবন্ধন ও ভিসা অনুমোদন কি এক
   "umrah-rules-for-women-bangladesh-mahram-visa-ladies-gates": {
     title: "নারীদের ওমরাহ: মাহরাম, ভিসা, Rawdah ও ইহরাম যাচাই (২০২৬)",
     summary:
-      "১৯ অক্টোবর ২০২৬-এর source review: মাহরাম ছাড়া Umrah-এর Ministry উত্তরকে route/age eligibility ও ব্যক্তিগত ধর্মীয় পরামর্শ থেকে আলাদা করুন। Actual Rawdah booking, hotel route, Ihram, মাসিকের contingency ও private Taqsir check; universal gate, safe route বা personal ruling নয়।",
+      "১৯ অক্টোবর ২০২৬-এর source review; পোশাকের উত্তর যোগ হয়েছে ৩১ ডিসেম্বর ২০২৬: মাহরাম ছাড়া Umrah-এর Ministry উত্তরকে route/age eligibility ও ব্যক্তিগত ধর্মীয় পরামর্শ থেকে আলাদা করুন। তারিখযুক্ত পোশাকের টেবিলে জর্ডানের Iftaa Department ও মন্ত্রণালয়ের Ihram গাইড দিয়ে অন্তর্বাস (ব্রা) প্রশ্নের উত্তর আছে। Actual Rawdah booking, hotel route, মাসিকের contingency ও private Taqsir check; universal gate, safe route বা personal ruling নয়।",
     category: "Hajj & Umrah",
     date: "২৭ সেপ্টেম্বর, ২০২৬",
     author: "Farhan Momen (Founder & Travel Editor)",
@@ -1783,6 +1783,25 @@ Public Nusuk page entry code নিয়ে appointment-এর ৩০ মিন
 Sahih al-Bukhari 1838-এ Ihram অবস্থায় নারী niqab বা gloves পরবেন না—এ নির্দেশ আছে। এটি ধর্মীয় text; mosque-এর administrative dress notice বা medical-mask ruling নয়। কাপড় ত্বকে লাগছে কি না—এমন loophole বানাবেন না, বা visor বা sheer scarf-কে approved solution ভাববেন না। [7]
 
 যাত্রীর যাচাই (womenIhram): Ihram-এ প্রবেশের আগে নিজের অনুসৃত মাজহাব অনুযায়ী intended clothing, face covering, footwear ও medical need নিয়ে যোগ্য আলেমকে জিজ্ঞেস করুন। এই article face-covering workaround দেয় না, necessity diagnose করে না বা penalty ঠিক করে না। Practical বা clinical requirement আলাদা মেটান; visa বা Rawdah appointment দিয়ে এসব প্রশ্ন মেটে না।
+
+### ওমরাহর সময় ব্রা পরা যাবে কি?
+
+হ্যাঁ — নিজের সাধারণ পোশাকের নিচে। জর্ডানের General Iftaa Department সরাসরি এই প্রশ্নের উত্তর দিয়েছে: “Yes, it is permissible for a woman to wear underwear while performing Umrah” — কারণ নারী তার শরীর ঢাকা স্বাভাবিক পোশাকই পরে থাকেন এবং শুধু মুখ ও হাত খোলা রাখেন। ব্রা হলো ওই পোশাকের নিচের অন্তর্বাস; উত্তরটি একটি নির্দিষ্ট পোশাক নয়, সাধারণ অন্তর্বাস নিয়ে। সৌদি হজ ও ওমরাহ মন্ত্রণালয়ের নির্দেশনাও একই দিকে যায়: নারী নিজের পছন্দের পোশাকে Ihram-এ ঢোকেন, যা ঢিলেঢালা, ঠিকভাবে আবৃতকারী এবং অলংকারসূচক নয়; মন্ত্রণালয়ের নিষিদ্ধ তালিকায় নারীর জন্য niqab ও gloves আছে, অন্তর্বাস নেই। [11][12][13]
+
+**এটি নির্দেশনা, ফতোয়া নয়।** এগুলো প্রকাশিত বক্তব্য — একটি সরকারি ইফতা বিভাগের সাধারণ উত্তর ও মন্ত্রণালয়ের নিজের নির্দেশনা — আপনার পরিস্থিতি, আপনার মাজহাব বা কোনো চিকিৎসা প্রয়োজন নিয়ে দেওয়া ফতোয়া নয়। পোশাক অস্বস্তিকর, ঔষধযুক্ত বা স্বাস্থ্যগত কারণে প্রয়োজন হলে সেই নির্দিষ্ট বিষয় যোগ্য আলেমকে জিজ্ঞেস করুন; এখানে উদ্ধৃত সূত্র সেটি নির্ধারণ করে না।
+
+৩১ ডিসেম্বর ২০২৬-এ যাচাই করা: পোশাকের সূত্রগুলো কী কী বলে, এক এক করে।
+
+| পোশাক | Ihram-এ অনুমোদিত? | শর্ত | সূত্র |
+| --- | --- | --- | --- |
+| সাধারণ শালীন পোশাক (আবায়া, সালোয়ার কামিজ, লম্বা জামা) | হ্যাঁ | ঢিলেঢালা, যথাযথভাবে আবৃতকারী, চলাচলে বাধাদায়ক নয়, অলংকার বা সাজসজ্জার জন্য নয় | মন্ত্রণালয়ের Ihram Awareness Guide [12]; Umrah and Visit Guide [13] |
+| ব্রা ও সাধারণ অন্তর্বাস | হ্যাঁ | ওই স্বাভাবিক পোশাকের নিচে; জর্ডানের ফতোয়াটি নির্দিষ্ট পোশাক নয়, সাধারণ অন্তর্বাসের উত্তর দেয় | জর্ডান Iftaa ফতোয়া 1261 [11] |
+| হিজাব বা মাথার কাপড় | হ্যাঁ | মন্ত্রণালয় “a woman wearing a hijab” নিষেধের তালিকায় রাখেনি | মন্ত্রণালয়ের Ihram Awareness Guide [12] |
+| Niqab (মুখ ঢাকার পর্দা) | না — নারীর জন্য নিষেধের তালিকায় | অ-মাহরাম পুরুষের সামনে মুখ ঢাকা আলাদাভাবে নিষেধ নয় বলেও উল্লেখ আছে; আলেমরা দুটি বক্তব্যের প্রয়োগ ভিন্নভাবে করেন, এই লেখা কোনোটিরই ফতোয়া দেয় না | মন্ত্রণালয়ের Ihram Awareness Guide [12]; সহিহ বুখারি ১৮৩৮ [7] |
+| Gloves (দস্তানা) | না — নারীর জন্য নিষেধের তালিকায় | মন্ত্রণালয় নারীর জন্য নির্দিষ্ট করে যে দুটি নিষেধ নামিয়েছে, এটি তাদের একটি | মন্ত্রণালয়ের Ihram Awareness Guide [12] |
+| স্যান্ডেল ও সাধারণ জুতা | অনুমোদিত | “Wearing sandals” নিষেধ নয় বলে আলাদা করে বলা আছে, আর গাইড নারীর জন্য কোনো জুতা-নিষেধ নামায়নি | মন্ত্রণালয়ের Ihram Awareness Guide [12] |
+| পারফিউম ও সুগন্ধিযুক্ত পণ্য | না | সবার জন্য সাধারণ নিষেধের তালিকায় আছে; মন্ত্রণালয় Ihram-এ ঢোকার আগে শরীরে (কাপড়ে নয়) সুগন্ধি লাগানোর কথা বলে | মন্ত্রণালয়ের Ihram Awareness Guide [12]; Umrah and Visit Guide [13] |
+| নির্দিষ্ট একটি রং বা আলাদা “Umrah পোশাক” | বাধ্যতামূলক নয়, নিষিদ্ধও নয় | শাইখ ইবনে বাজ বলেন নারীর আলাদা Ihram uniform নেই; মন্ত্রণালয়ও বলে শর্ত পূরণ করলে নিজের পছন্দের পোশাক | ইবনে বাজ ফতোয়া ৫২২২ [6]; মন্ত্রণালয়ের Ihram Awareness Guide [12] |
 
 ৫. মাসিক আপনার সফর বা ইবাদতের পরিকল্পনায় প্রভাব ফেললে কী করবেন?
 Sahih al-Bukhari 305-এ Aisha-র Hajj-এর বর্ণনায় পবিত্র হওয়া পর্যন্ত Tawaf না করার নির্দেশ আছে। এটি ওই নির্দিষ্ট ধর্মীয় বিষয়ের source; Umrah journey-এর প্রতিটি stage, irregular bleeding বা mosque/Rawdah entry নিয়ে ব্যক্তিগত সিদ্ধান্ত নয়। Booked appointment বা কাছাকাছি flight নিজে থেকেই ritual permission নির্ধারণ করে না। [8]
@@ -1863,6 +1882,21 @@ Bukhari 305-এ পবিত্র হওয়া পর্যন্ত Tawaf �
         name: "Sunan Abi Dawud 1985 — women’s clipping rather than shaving",
         nameBn: "Sunan Abi Dawud 1985 — নারীর shaving নয় clipping",
         url: "https://sunnah.com/abudawud:1985",
+      },
+      {
+        name: "Jordan General Iftaa Department — fatwa 1261: is it permissible for a woman to wear underwear while performing Umrah? (checked 31 December 2026)",
+        nameBn: "জর্ডান General Iftaa Department — ফতোয়া ১২৬১: ওমরাহর সময় নারীর অন্তর্বাস পরা কি বৈধ? (যাচাই ৩১ ডিসেম্বর ২০২৬)",
+        url: "https://www.aliftaa.jo/brief-fatwa-english/1261/Is-it-permissible-for-a-woman-to-have-her-underwear-on-while-performing-Umrah",
+      },
+      {
+        name: "Saudi Ministry of Hajj and Umrah — Ihram Awareness Guide: women’s Ihram clothing conditions and the two prohibitions named for women (PDF read 31 December 2026)",
+        nameBn: "সৌদি হজ ও ওমরাহ মন্ত্রণালয় — Ihram Awareness Guide: নারীর Ihram পোশাকের শর্ত ও নারীর জন্য নির্দিষ্ট দুটি নিষেধ (পিডিএফ পড়া ৩১ ডিসেম্বর ২০২৬)",
+        url: "https://haj.gov.sa/-/media/Project/HAJJ/PDF-and-FILES/Awareness-Guides/Ihram-Guide/English/en-ihram-guide.pdf",
+      },
+      {
+        name: "Saudi Ministry of Hajj and Umrah — Umrah and Visit Guide: “a woman wears whatever permissible and modest clothing she wishes (without adornment)”; guide page last updated 8 November 2026 (PDF read 31 December 2026)",
+        nameBn: "সৌদি হজ ও ওমরাহ মন্ত্রণালয় — Umrah and Visit Guide: “a woman wears whatever permissible and modest clothing she wishes (without adornment)”; গাইড পেজ সর্বশেষ হালনাগাদ ৮ নভেম্বর ২০২৬ (পিডিএফ পড়া ৩১ ডিসেম্বর ২০২৬)",
+        url: "https://haj.gov.sa/-/media/Project/HAJJ/PDF-and-FILES/Awareness-Guides/UMRAH-VISIT-GUIDE/English/EN-Umrah-visit-Guide.pdf",
       },
     ],
     internalLinks: [

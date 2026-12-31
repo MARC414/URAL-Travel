@@ -9,21 +9,21 @@ category: Hajj & Umrah
 journeyStage: prepare
 author: Farhan Momen (Founder & Travel Editor)
 readTime: 8 min read
-updatedAt: "2026-12-18"
+updatedAt: "2026-12-31"
 coverImage: uk_umrah_hajj_guide_20261112
 coverAltEn: A family with suitcases walks through a sunlit airport departures hall at dawn.
 seoTitle: "Umrah and Hajj from the UK (2026): Visas, Nusuk & ATOL"
-seoDescription: "Umrah and Hajj from the UK: British passport visa routes, Nusuk permit, Hajj 2027 registration dates, dated cost benchmarks, ATOL checks and current FCDO advice (checked 18 December 2026)."
+seoDescription: "Umrah and Hajj from the UK: British passport visa routes, Nusuk permit, Hajj 2027 dates (checked 31 December 2026), dated cost benchmarks (18 December 2026), ATOL checks and FCDO advice."
 snippet: "A British citizen passport can perform Umrah outside Hajj season on an ETA, e-visa or visa waiver, with a Nusuk permit and an ACWY certificate dated at least 10 days before arrival. This guide covers Hajj 2027 registration dates, dated UK cost benchmarks, flights from Heathrow, Manchester and Birmingham, ATOL protection and the current FCDO advice."
 faqHeadingEn: "Frequently Asked Questions"
 audience: uk
 audienceLabelEn: UK travellers
-aeoSummary: "Checked 18 December 2026. From the UK, a British citizen passport can perform Umrah outside Hajj season on an ETA, e-visa or electronic visa waiver, with a Nusuk permit, at least six months' passport validity and an ACWY certificate dated at least 10 days before arrival; Hajj needs a separate visa. Hajj 2027 registration is open on Nusuk Hajj for serviced countries including the United Kingdom, with packages due to become viewable on 24 December 2026 and bookings opening on 9 January 2027; only Nusuk Hajj can sell a place. UK operators advertised seven-night Umrah package lead-ins from under £450 to £1,195 per person, while dated return flights started at £347 from Birmingham and £377 from Heathrow or Manchester with stops. The FCDO advises against all but essential travel to the rest of Saudi Arabia and warns insurance may be invalidated."
+aeoSummary: "Checked 18 December 2026, with Hajj 2027 registration re-checked on 31 December 2026. From the UK, a British citizen passport can perform Umrah outside Hajj season on an ETA, e-visa or electronic visa waiver, with a Nusuk permit, at least six months' passport validity and an ACWY certificate dated at least 10 days before arrival; Hajj needs a separate visa. Hajj 2027 registration is open on Nusuk Hajj for serviced countries including the United Kingdom, with packages and the eWallet viewable from 24 December 2026 and bookings opening on 9 January 2027; only Nusuk Hajj can sell a place. UK operators advertised seven-night Umrah package lead-ins from under £450 to £1,195 per person, while dated return flights started at £347 from Birmingham and £377 from Heathrow or Manchester with stops. The FCDO advises against all but essential travel to the rest of Saudi Arabia and warns insurance may be invalidated."
 aeoFacts:
   - label: British passport routes
     value: ETA, e-visa or visa waiver cover Umrah outside Hajj season; Nusuk permit and ACWY 10 days before arrival — checked 18 December 2026
   - label: Hajj 2027 registration
-    value: Open on Nusuk Hajj; packages viewable from 24 December 2026 and bookings from 9 January 2027; Hajj projected 14–19 May 2027 — checked 18 December 2026
+    value: Registration open since 1 December 2026; packages and the eWallet viewable from 24 December 2026; bookings open 9 January 2027; Hajj projected 14–19 May 2027 — checked 31 December 2026
   - label: Current FCDO position
     value: Against all but essential travel to the rest of Saudi Arabia; insurance may be invalidated — still current at 17 December 2026
 references:
@@ -37,12 +37,14 @@ references:
     url: "https://visa.visitsaudi.com/"
   - name: "Nusuk — official platform of the Ministry of Hajj and Umrah, permits (checked 18 December 2026)"
     url: "https://www.nusuk.sa/"
-  - name: "Nusuk Hajj — serviced countries for 1448H–2027G (checked 18 December 2026)"
+  - name: "Nusuk Hajj — serviced countries list, headed \"1448 H – 2027 G\", with the United Kingdom included (checked 31 December 2026)"
     url: "https://hajj.nusuk.sa/ServicedCountries"
   - name: "Nusuk Hajj — packages and categories page (checked 18 December 2026)"
     url: "https://hajj.nusuk.sa/PackagesCategories"
-  - name: "Saudi Pilgrim Experience Program (PEP) — Ministry of Hajj and Umrah opens 1448 AH registration via Nusuk Hajj (1 December 2026)"
-    url: "https://pep.gov.sa/en/news/1059"
+  - name: "Saudi Ministry of Hajj and Umrah — registration opened on 1 December 2026 for the 1448 AH season; package viewing and digital wallet on 15 Rajab 1448, package bookings on 1 Sha'ban 1448 (published 1 December 2026; checked 31 December 2026)"
+    url: "https://haj.gov.sa/en/Media-Center/Ministry-News/2026/The-Ministry-of-Hajj-and-Umrah-Announces-the-Opening-of-Registration-Under-the-Direct-Haj"
+  - name: "Nusuk Hajj — help centre: Nusuk Hajj is the only approved platform, and packages or visas cannot be booked or obtained from any external platform or entity (checked 31 December 2026)"
+    url: "https://hajj.nusuk.sa/FAQ"
   - name: "ATOL — official check service for flight-inclusive package protection (checked 18 December 2026)"
     url: "https://www.atol.org/"
   - name: "KAYAK — London Heathrow to Jeddah route page, fares and non-stop data (checked 18 December 2026)"
@@ -168,13 +170,13 @@ Around Hajj the rules tighten: Saudi authorities restrict non-Hajj visitors flyi
 
 ## Is Hajj 2027 open yet?
 
-**Registration is open, but package prices are not yet live — checked 18 December 2026.** The Ministry of Hajj and Umrah opened registration for the 1448 AH (2027) Hajj season on Nusuk Hajj on **1 December 2026** (Saudi Pilgrim Experience Program, 1 December 2026). The United Kingdom appears on Nusuk Hajj's 1448H–2027G serviced-country list (checked 18 December 2026). Nusuk Hajj's published timetable says packages and digital wallets are due to be available on 15 Rajab 1448 AH — **24 December 2026** — and package bookings open on 1 Shaban 1448 AH — **9 January 2027** (Umm al-Qura calendar conversion; confirm any change on Nusuk Hajj).
+**Registration is open, packages can be viewed, and booking opens on 9 January 2027 — checked 31 December 2026.** The Ministry of Hajj and Umrah opened registration for the 1448 AH (2027) Hajj season on Nusuk Hajj on **1 December 2026**, and its announcement sets package viewing and eWallet activation for 15 Rajab 1448 AH — **24 December 2026** — with package bookings opening on 1 Sha'ban 1448 AH — **9 January 2027** (Ministry of Hajj and Umrah announcement, 1 December 2026; checked 31 December 2026). The United Kingdom is on Nusuk Hajj's serviced-country list, headed "1448 H – 2027 G" (checked 31 December 2026). No 1448 package price is published: the platform's package pages describe categories, hotels and minimum stays without a price, and its help centre says registering does not mean you are accepted.
 
 Hajj 2027 is **projected for 14–19 May 2027** (Arafah 15 May, Eid al-Adha 16 May) on the Umm al-Qura calendar, subject to Saudi crescent confirmation.
 
 Two rules do not change while you wait:
 
-- **Only Nusuk Hajj can register, book and take payment for a Hajj place** (PEP, 1 December 2026; FCDO). It is the best guard against Hajj fraud.
+- **Only Nusuk Hajj can register, book and take payment for a Hajj place** (Ministry of Hajj and Umrah, 1 December 2026; FCDO). Its help centre says packages or visas cannot be booked or obtained from any external platform or entity. It is the best guard against Hajj fraud.
 - **A tourist visa, e-visa or ETA is not a Hajj visa.** Treat any operator-quoted "confirmed place" before package booking opens on Nusuk Hajj as a red flag.
 
 For the dated projection and Nusuk steps, see [Hajj 2027 from the UK: dates, Nusuk Hajj registration and what it costs](/blog/hajj-2027-uk-dates-nusuk-registration-cost). For Ramadan timing, see [Ramadan Umrah 2027: dates, dated fares and the last ten nights](/blog/ramadan-umrah-2027-uk-dates-fares-last-ten-nights). The [ATOL and operator checks guide](/blog/uk-umrah-packages-atol-operator-checks) is the read to have open before you pay any deposit.

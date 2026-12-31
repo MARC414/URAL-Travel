@@ -473,8 +473,13 @@ check(
   // search entries at 137 KB measured; per-entry text is already capped at
   // 1200 chars per locale in scripts/prerender.ts, so growth from here is
   // structural (new routes), not prose.
-  searchIndexGzipBytes <= 140 * 1024,
-  `the bilingual site-search index stays under 140 KB gzip (${Math.ceil(searchIndexGzipBytes / 1024)} KB)`
+  // Raised to 145 KB on 31 December 2026 for the Airalo vs STC Makkah eSIM
+  // guide, a new English-only route at 141 KB measured; this is the same
+  // structural entry growth described above. The women's guide clothing
+  // upgrade (calendar day 19) also landed that day and took the index from
+  // 143,319 to 143,400 bytes gzip on its own.
+  searchIndexGzipBytes <= 145 * 1024,
+  `the bilingual site-search index stays under 145 KB gzip (${Math.ceil(searchIndexGzipBytes / 1024)} KB)`
 );
 const preparedSiteSearch = prepareSiteSearchIndex(siteSearchEntries);
 check(
@@ -4933,7 +4938,9 @@ if (rss) {
   // Follow-up (not a reason to grow again): move AFFILIATE_CTA_LABELS and
   // getAffiliateCtaButtonLabel out of AffiliatePartners into a route-level module;
   // both callers are route-level and that reclaims ~0.6 KB.
-  const EAGER_JS_BUDGET_KB = 191;
+  // Raised to 192 KB on 31 December 2026 for the Airalo vs STC Makkah eSIM
+  // guide route metadata; measured 191.0 KB.
+  const EAGER_JS_BUDGET_KB = 192;
   const contentDataIsEager = [...new Set([...eagerScripts, ...eagerPreloads])].some((url) =>
     /content-data/i.test(url)
   );
@@ -7763,13 +7770,13 @@ for (const locale of ["en", "bn"] as const) {
     return Boolean(note && candidate.includes(normalizeStructuredText(note.title)) && candidate.includes(normalizeStructuredText(note.text)));
   };
   check(
-    post?.updatedAt === "2026-10-19" && post.references?.length === 10 &&
+    post?.updatedAt === "2026-12-31" && post.references?.length === 13 &&
       post.references.every((reference) => html.includes(`href="${reference.url}"`)) &&
       procedures.length === 1 && procedures[0]["@id"] === `${SITE_ORIGIN}${locale === "bn" ? "/bn" : ""}/blog/${WOMEN_UMRAH_SLUG}#howto-women-rawdah-preparation` &&
       Array.isArray(procedures[0].step) && procedures[0].step.length === 4 &&
       Array.isArray(faq?.mainEntity) && faq.mainEntity.length === 7 &&
       notes.every((note) => !JSON.stringify(procedures).includes(note.text)),
-    `${locale} women-specific output preserves ten sources, update, four appointment-preparation steps and seven FAQs`
+    `${locale} women-specific output preserves thirteen sources, update, four appointment-preparation steps and seven FAQs`
   );
   check(
     [...html.matchAll(/data-traveller-check="([^"]+)"/g)].map((match) => match[1]).join(",") === WOMEN_NOTE_KEYS.join(",") &&

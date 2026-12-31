@@ -52,6 +52,8 @@ export const ENGLISH_ONLY_BLOG_SLUGS: readonly string[] = [
   // benchmarks for UK travellers, not a Bengali-reader audience (owner rule,
   // 18 December 2026).
   "uk-umrah-packages-atol-operator-checks",
+  // UK-market eSIM comparison guide: one family's Makkah signal test (Airalo vs STC), reported 30 December 2026.
+  "airalo-vs-stc-makkah-esim-test",
 ];
 
 /** True when this slug is declared English-only (and so must have no Bengali twin). */
