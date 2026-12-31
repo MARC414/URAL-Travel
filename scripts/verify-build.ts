@@ -5284,6 +5284,23 @@ check(
         longBlogTitles.slice(0, 5).join("; ")
 );
 
+// One <h1> per page: /uk shipped two ("United Kingdom Travel Hub" hero + a
+// demoted-now "Guides for UK Travellers") until doc 18 §2 E. verify:build had
+// no global guard, so the same drift on any other route went unnoticed.
+const multiH1Routes: string[] = [];
+for (const file of prerenderedRouteFiles) {
+  const html = read(file) ?? "";
+  const count = (html.match(/<h1\b/gi) ?? []).length;
+  if (count !== 1) multiH1Routes.push(`${path.relative(DIST_DIR, file)} (${count} h1)`);
+}
+check(
+  multiH1Routes.length === 0,
+  multiH1Routes.length === 0
+    ? "every prerendered route carries exactly one <h1>"
+    : `${multiH1Routes.length} route(s) do not carry exactly one <h1>: ` +
+        multiH1Routes.slice(0, 5).join("; ")
+);
+
 
 const missingArticleSchema: string[] = [];
 const requiredArticleFields = [
