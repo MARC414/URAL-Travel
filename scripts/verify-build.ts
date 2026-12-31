@@ -477,7 +477,8 @@ check(
   // guide, a new English-only route at 141 KB measured; this is the same
   // structural entry growth described above. The women's guide clothing
   // upgrade (calendar day 19) also landed that day and took the index from
-  // 143,319 to 143,400 bytes gzip on its own.  searchIndexGzipBytes <= 145 * 1024,
+  // 143,319 to 143,400 bytes gzip on its own.
+  searchIndexGzipBytes <= 145 * 1024,
   `the bilingual site-search index stays under 145 KB gzip (${Math.ceil(searchIndexGzipBytes / 1024)} KB)`
 );
 const preparedSiteSearch = prepareSiteSearchIndex(siteSearchEntries);
