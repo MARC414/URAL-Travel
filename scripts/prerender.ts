@@ -2018,7 +2018,7 @@ function buildAllRoutes(): PrerenderRoute[] {
     canonicalUrl: `${BASE_URL}/uk/umrah`,
     title: "Umrah & Hajj from the UK: GBP Costs, ATOL & Visa Routes (2026) | URAL",
     description:
-      "Plan Umrah from the UK with GBP cost bands, ATOL operator verification, UK departure airports (LHR/MAN/BHX), ETA/e-visa/waiver routes, MenACWY vaccine, and 6 UK blog playbook links.",
+      "Plan Umrah from the UK: GBP cost bands, ATOL checks, UK departure airports, visa routes, MenACWY vaccine and 12 UK guides.",
     imageUrl: defaultOgImage,
     lcpImageUrl: `/assets/images/umrah_makkah_haram_guide_1790430007679-1200.webp`,
     lcpImageSizes: "100vw",
