@@ -153,6 +153,7 @@ import { ResponsiveImage } from "./components/ResponsiveImage";
 import {
   faqPageNodeSchema,
   howToSchema,
+  modifiedOnOrAfterPublished,
   URAL_SOCIAL_LINKS,
   URAL_SUPPORT_EMAIL,
   URAL_WIKIDATA_ENTITY_URL,
@@ -1903,7 +1904,7 @@ export default function App() {
         description: bnPostSeo?.description || activePost.summary,
         slug: activePost.slug,
         datePublished: canonicalPost.date,
-        dateModified: canonicalPost.updatedAt || canonicalPost.date,
+        dateModified: modifiedOnOrAfterPublished(canonicalPost.date, canonicalPost.updatedAt),
         authorRaw: canonicalPost.author,
         articleSection: articleSectionLabel,
         imageUrl: postImgUrl,

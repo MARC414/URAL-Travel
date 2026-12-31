@@ -100,6 +100,7 @@ import {
   howToSchema,
   buildSchemaGraph,
   toIsoDate,
+  modifiedOnOrAfterPublished,
 } from "../src/utils/schema";
 import { getAuthorProfile } from "../src/data/authorProfiles";
 import {
@@ -3460,7 +3461,7 @@ function buildAllRoutes(): PrerenderRoute[] {
       }),
       ogType: "article",
       articlePublished: toIsoDate(post.date),
-      articleModified: toIsoDate(post.updatedAt || post.date),
+      articleModified: modifiedOnOrAfterPublished(post.date, post.updatedAt),
       articleSection: post.category,
       articleAuthor: post.author,
       inLanguage: postLanguage,
@@ -3472,7 +3473,7 @@ function buildAllRoutes(): PrerenderRoute[] {
         { name: post.title, url: postUrl },
       ],
       extraGraphNodes: extraNodes,
-      lastmod: toIsoDate(post.updatedAt || post.date),
+      lastmod: modifiedOnOrAfterPublished(post.date, post.updatedAt),
       bodyHtml: `
         <article>
           ${renderToStaticMarkup(React.createElement(BlogArticleHeader, {

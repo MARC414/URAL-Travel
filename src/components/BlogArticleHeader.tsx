@@ -1,7 +1,7 @@
 import { CalendarDays } from "lucide-react";
 import type { BlogPost } from "../types";
 import type { ArticleLocale } from "../utils/blogPresentation";
-import { toIsoDate } from "../utils/schema";
+import { modifiedOnOrAfterPublished, toIsoDate } from "../utils/schema";
 import { generateBlogCoverAltText } from "../utils/blogAltText";
 import { QuickAnswer } from "./QuickAnswer";
 import { ResponsiveImage } from "./ResponsiveImage";
@@ -19,11 +19,19 @@ export function BlogArticleHeader({ post, canonicalPost, locale, coverImage }: B
   const isBn = locale === "bn";
   const publishedIso = toIsoDate(canonicalPost.date);
   const updatedAt = canonicalPost.updatedAt || post.updatedAt;
+  // `updatedAt` is the date the sources were last checked; a scheduled article
+  // can be checked before it goes live. A check that predates publication is
+  // not an update, so the badge falls back to the publication date (the
+  // "References checked" stamp below still carries the real check date).
+  const updatedBadgeDate = updatedAt &&
+    toIsoDate(updatedAt).slice(0, 10) >= toIsoDate(canonicalPost.date).slice(0, 10)
+    ? updatedAt
+    : undefined;
   const sourceCount = post.references?.length ?? 0;
-  const statusDate = updatedAt
+  const statusDate = updatedBadgeDate
     ? new Intl.DateTimeFormat(isBn ? "bn-BD" : "en-BD", {
         day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Dhaka",
-      }).format(new Date(`${updatedAt}T12:00:00+06:00`))
+      }).format(new Date(`${updatedBadgeDate}T12:00:00+06:00`))
     : post.date;
 
   return (
@@ -40,8 +48,8 @@ export function BlogArticleHeader({ post, canonicalPost, locale, coverImage }: B
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-control border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-semibold text-emerald-800">
           <CalendarDays size={12} aria-hidden="true" className="shrink-0" />
-          <time dateTime={updatedAt ? toIsoDate(updatedAt) : publishedIso}>
-            {updatedAt ? (isBn ? "হালনাগাদ" : "Updated") : (isBn ? "প্রকাশিত" : "Published")} · {statusDate}
+          <time dateTime={updatedBadgeDate ? toIsoDate(updatedBadgeDate) : publishedIso}>
+            {updatedBadgeDate ? (isBn ? "হালনাগাদ" : "Updated") : (isBn ? "প্রকাশিত" : "Published")} · {statusDate}
           </time>
         </span>
       </div>

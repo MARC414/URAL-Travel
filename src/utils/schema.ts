@@ -72,6 +72,25 @@ export function toIsoDate(
 }
 
 /**
+ * The modified date a page is allowed to publish.
+ *
+ * `updatedAt` in this repository is the date the sources were last checked
+ * (docs/growth/10 §5 S4). A scheduled article can be checked before the day it
+ * goes live, so `updatedAt` may legitimately be *earlier* than `publishDate`.
+ * Emitting that value as `dateModified` / `article:modified_time` / sitemap
+ * `lastmod` produces a modified date before the published date — Google
+ * discounts it and it contradicts the page's own `<time>` dates. A check that
+ * happened before publication is not a post-publication modification, so the
+ * modified date falls back to the publication date.
+ */
+export function modifiedOnOrAfterPublished(published?: string, modified?: string): string {
+  const isoPublished = toIsoDate(published);
+  if (!modified) return isoPublished;
+  const isoModified = toIsoDate(modified);
+  return isoModified.slice(0, 10) < isoPublished.slice(0, 10) ? isoPublished : isoModified;
+}
+
+/**
  * Parses the single-editor byline string "Farhan Momen (Founder & Travel
  * Editor)" into a Schema.org Person entity linked to the URAL Organization.
  */
@@ -306,7 +325,7 @@ export function articleSchema(options: {
   } = options;
 
   const isoPub = toIsoDate(datePublished);
-  const isoMod = dateModified ? toIsoDate(dateModified) : isoPub;
+  const isoMod = modifiedOnOrAfterPublished(datePublished, dateModified);
 
   return {
     "@type": "Article",
