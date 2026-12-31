@@ -5530,6 +5530,102 @@ function generateRssXml() {
 }
 
 /**
+ * llms.txt — the machine-readable entry point for AI answer engines
+ * (docs/growth/12-AI-ANSWER-LAYER-METHOD.md §5: "llms.txt exists — add a
+ * 'last updated' line and the pages that answer the most-asked questions").
+ *
+ * The committed copy used to be a hand-maintained file with zero article URLs.
+ * It is now generated from BLOG_DATA the same way rss.xml is: the dist copy
+ * carries every due scheduled article, the public copy is the static snapshot
+ * so the tracked file stays reproducible.
+ */
+function renderLlmsTxt(posts: typeof BLOG_DATA, lastUpdated: string): string {
+  const isoDate = (value?: string) => {
+    if (!value) return "";
+    const parsed = new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00Z` : value);
+    if (Number.isNaN(parsed.getTime())) return "";
+    return parsed.toISOString().slice(0, 10);
+  };
+  const articleLines = [...posts]
+    .sort((a, b) => {
+      const aDate = isoDate(a.updatedAt) || isoDate(a.date);
+      const bDate = isoDate(b.updatedAt) || isoDate(b.date);
+      return bDate.localeCompare(aDate);
+    })
+    .map((post) => {
+      const updated = isoDate(post.updatedAt) || isoDate(post.date);
+      const title = post.title.replace(/\s+/g, " ").trim();
+      return `- ${title} (updated ${updated}): ${BASE_URL}/blog/${post.slug}`;
+    })
+    .join("\n");
+
+  return `# URAL Travel Intelligence
+${BASE_URL}
+
+Last updated: ${lastUpdated}
+
+## About
+URAL is an editorial travel intelligence and affiliate referral platform. It publishes source-backed planning guides — visa rules, flight and hotel comparisons, DIY Umrah and Hajj guidance, and trip budgets — for travellers flying from Bangladesh and the UK, in English and Bengali. Every published money figure carries a date and a source. URAL does not sell or issue tickets, accommodation or visas; partner providers handle booking, payment and support.
+
+## Key Pages
+- Bangladesh travel hub: ${BASE_URL}/bangladesh
+- UK travel hub: ${BASE_URL}/uk
+- Blog (all guides): ${BASE_URL}/blog
+- Bengali blog: ${BASE_URL}/bn/blog
+- Visa guides: ${BASE_URL}/visa
+- Flight search: ${BASE_URL}/flights
+- Hotel guides: ${BASE_URL}/hotels
+- Trip costs: ${BASE_URL}/costs
+- Destinations: ${BASE_URL}/destinations
+- Planning tools (airport codes, packing list, currency tools): ${BASE_URL}/tools
+- Travel glossary: ${BASE_URL}/glossary
+- RSS feed: ${BASE_URL}/rss.xml
+- Sitemap: ${BASE_URL}/sitemap.xml
+
+## Articles (${posts.length})
+Each entry carries its own last-updated date. The full sitemap, including hreflang pairs and Bengali routes, is ${BASE_URL}/sitemap.xml.
+${articleLines}
+
+## Affiliate Partners (disclosed)
+URAL earns commission from some partner links; see each provider's terms before paying.
+- Travelpayouts white-label flight search (flights.uraltravel.co.uk)
+- Aviasales / Kiwi.com flight booking
+- Klook activities, attractions & hotels
+- KKday tours, passes & hotels
+- Go City city passes
+- Tiqets attraction tickets
+- KiwiTaxi / Welcome Pickups / GetTransfer airport transfers
+- Airalo and Yesim travel eSIMs
+- Qeeq and Radical Storage services
+- AirHelp flight compensation claims
+- eVisas (private, paid visa-application assistance service)
+
+## Contact
+support@uraltravel.co.uk
++8801784385335
+`;
+}
+
+function generateLlmsTxt() {
+  const scheduledSlugs = new Set(SCHEDULED_BLOG_DIRECTORY.map((post) => post.slug));
+  const publicPosts = BLOG_DATA.filter((post) => !scheduledSlugs.has(post.slug));
+  const latestDate = (posts: typeof BLOG_DATA) =>
+    posts
+      .flatMap((post) => [post.updatedAt ?? "", post.date])
+      .map((value) => {
+        const parsed = new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00Z` : value);
+        return Number.isNaN(parsed.getTime()) ? "" : parsed.toISOString().slice(0, 10);
+      })
+      .filter(Boolean)
+      .sort()
+      .pop() || CONTENT_UPDATED;
+  fs.writeFileSync(path.join(PUBLIC_DIR, "llms.txt"), renderLlmsTxt(publicPosts, latestDate(publicPosts)), "utf8");
+  if (fs.existsSync(DIST_DIR)) {
+    fs.writeFileSync(path.join(DIST_DIR, "llms.txt"), renderLlmsTxt(BLOG_DATA, latestDate(BLOG_DATA)), "utf8");
+  }
+}
+
+/**
  * Content records are a route-only dependency (src/constants.ts -> content-data).
  * Preload them in HTML for data-backed routes so the dynamic import is already
  * in flight before React mounts; the homepage deliberately carries no such hint.
@@ -6172,6 +6268,7 @@ async function main() {
   // function itself is best-effort and never blocks a deploy.
   await submitIndexNow(routes.map((r) => r.canonicalUrl));
   generateRssXml();
+  generateLlmsTxt();
   prerenderDistHtmlFiles(routes);
   applyFlightsHeroStop();
   console.log(

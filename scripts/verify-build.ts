@@ -4632,6 +4632,27 @@ if (rss) {
   );
 }
 
+// --- llms.txt: the AI answer-engine index (doc 12 §5) -----------------------
+
+const llms = read(path.join(DIST_DIR, "llms.txt"));
+check(llms !== null, "dist/llms.txt generated");
+if (llms) {
+  const listed = new Set(
+    [...llms.matchAll(/https:\/\/uraltravel\.co\.uk\/blog\/([a-z0-9-]+)/g)].map((m) => m[1])
+  );
+  const missing = BLOG_DATA.map((post) => post.slug).filter((slug) => !listed.has(slug));
+  check(
+    missing.length === 0,
+    missing.length === 0
+      ? `llms.txt lists all ${BLOG_DATA.length} English articles with their last-updated date`
+      : `${missing.length} article(s) missing from llms.txt: ${missing.slice(0, 5).join(", ")}`
+  );
+  check(
+    /^Last updated: \d{4}-\d{2}-\d{2}$/m.test(llms),
+    "llms.txt carries a dated 'Last updated' line (doc 12 §5)"
+  );
+}
+
 // --- 13. Blog body split (constants.ts -> lazily loaded blogContent.ts) ------
 //
 // The 43 English article bodies used to sit in constants.ts, which every page

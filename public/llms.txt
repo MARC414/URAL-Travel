@@ -1,6 +1,8 @@
 # URAL Travel Intelligence
 https://uraltravel.co.uk
 
+Last updated: 2026-12-31
+
 ## About
 URAL is an editorial travel intelligence and affiliate referral platform. It publishes source-backed planning guides — visa rules, flight and hotel comparisons, DIY Umrah and Hajj guidance, and trip budgets — for travellers flying from Bangladesh and the UK, in English and Bengali. Every published money figure carries a date and a source. URAL does not sell or issue tickets, accommodation or visas; partner providers handle booking, payment and support.
 
@@ -18,6 +20,62 @@ URAL is an editorial travel intelligence and affiliate referral platform. It pub
 - Travel glossary: https://uraltravel.co.uk/glossary
 - RSS feed: https://uraltravel.co.uk/rss.xml
 - Sitemap: https://uraltravel.co.uk/sitemap.xml
+
+## Articles (53)
+Each entry carries its own last-updated date. The full sitemap, including hreflang pairs and Bengali routes, is https://uraltravel.co.uk/sitemap.xml.
+- Umrah for Bangladeshi Women: Mahram, Visa, Rawdah & Ihram Checks (2026) (updated 2026-12-31): https://uraltravel.co.uk/blog/umrah-rules-for-women-bangladesh-mahram-visa-ladies-gates
+- Ihram & Miqat Rules for Flights from Bangladesh (2026): Direct to Jeddah, Gulf Transit or Madinah First (updated 2026-12-31): https://uraltravel.co.uk/blog/wearing-ihram-dhaka-airport-vs-transit-flight-miqat-rules
+- Pakistan E-Visa for UK Passport Holders: NADRA Portal Walkthrough (2026) (updated 2026-12-13): https://uraltravel.co.uk/blog/pakistan-evisa-uk-passport-nadra-online-visa-walkthrough
+- Kashmir Travel from the UK: FCDO Warning, NADRA Visa and Azad Kashmir Itinerary (2026) (updated 2026-12-13): https://uraltravel.co.uk/blog/kashmir-itinerary-uk-passport-holders-azad-kashmir-visa-guide-2026
+- A Halal-Forward Asia Trip for UK Muslim Travellers: China & Japan (2026) (updated 2026-12-09): https://uraltravel.co.uk/blog/uk-muslim-travellers-halal-china-japan-guide
+- Mount Fuji & Lake Kawaguchiko Day Tour from Tokyo (2026): What a Full Day Covers (updated 2026-12-07): https://uraltravel.co.uk/blog/mount-fuji-lake-kawaguchiko-day-tour-from-tokyo
+- Bangkok Day Trips & Attractions for Bangladeshis (Dec 2026) (updated 2026-12-04): https://uraltravel.co.uk/blog/bangkok-day-trips-attractions-bangladesh-guide
+- DIY Umrah from Bangladesh: Visa Routes, Nusuk Steps & Budget Checks (updated 2026-11-12): https://uraltravel.co.uk/blog/umrah-hajj-guide-bangladesh-nusuk-bdt-cost
+- 96-Hour Saudi Stopover from Bangladesh: Eligibility, Booking & Umrah (updated 2026-11-12): https://uraltravel.co.uk/blog/saudi-stopover-visa-96-hours-bangladesh-saudia-flynas-umrah
+- Europe, UK & USA Sightseeing and Saudi Visa Planning for Bangladeshi Travelers (updated 2026-11-12): https://uraltravel.co.uk/blog/europe-uk-usa-sightseeing-skip-the-line-passes-bangladesh-guide
+- First International Trip on a Fresh Bangladeshi Passport (2026): The 3-Step Travel History Ladder (updated 2026-11-12): https://uraltravel.co.uk/blog/fresh-bangladeshi-passport-travel-history-ladder-nepal-maldives-malaysia
+- Bangladesh e-Passport Application & MRP Renewal Guide Across All 64 Districts (2026): 48 vs. 64 Pages, Fees & Police Verification (updated 2026-11-11): https://uraltravel.co.uk/blog/bangladesh-epassport-application-renewal-64-districts-fee-guide
+- Flight Delay, Cancellation & Baggage Compensation Guide for Bangladeshi Flyers (2026) (updated 2026-11-02): https://uraltravel.co.uk/blog/flight-delay-cancellation-lost-baggage-compensation-bangladesh-airhelp
+- Tawaf and Sa'i: Seven Circuits, Counted Right (2026) (updated 2026-11-02): https://uraltravel.co.uk/blog/tawaf-sai-seven-circuits-step-by-step-guide
+- Hajj Rites Day by Day: Arafah, Mina, Jamarat (2026) (updated 2026-11-02): https://uraltravel.co.uk/blog/hajj-rites-mina-arafah-muzdalifah-day-by-day
+- How to Compare Hotel Areas and Booking Terms in Bangkok, Kuala Lumpur & Dubai (updated 2026-11-01): https://uraltravel.co.uk/blog/hotel-savings-guide-bangkok-kl-dubai
+- How to Get Dual-Currency Card Endorsement in Bangladesh (2026 Passport Dollar Endorsement Guide) (updated 2026-10-19): https://uraltravel.co.uk/blog/dual-currency-card-endorsement-bangladesh
+- Makkah & Madinah Hotels: Access Checks and Haramain Train Guide (2026) (updated 2026-10-19): https://uraltravel.co.uk/blog/makkah-madinah-hotel-zones-haramain-train-guide-bangladesh
+- Hajj Registration from Bangladesh for 2027: Status, Official Portal & Package Costs (updated 2026-10-19): https://uraltravel.co.uk/blog/hajj-registration-bangladesh-government-vs-private-package-cost
+- Umrah with Elderly Parents from Bangladesh: Airline Wheelchair, Haram Mobility & Medical Preparation (updated 2026-10-19): https://uraltravel.co.uk/blog/umrah-with-elderly-parents-bangladesh-wheelchair-medical-guide
+- Nusuk & Saudi Visa Bio for Bangladeshis: Registration, Biometrics and Rawdah Permits (updated 2026-10-19): https://uraltravel.co.uk/blog/nusuk-app-saudi-visa-bio-guide-bangladesh-rawdah-permit
+- Dhaka–Jeddah/Madinah Flights: Open-Jaw, Baggage & Quote Checks (2026) (updated 2026-10-19): https://uraltravel.co.uk/blog/dhaka-to-jeddah-madinah-open-jaw-flight-strategy-biman-saudia
+- Ramadan 1448 Umrah & I'tikaf Guide from Bangladesh (2027): Dates, Season Deadlines and Who Can Register (updated 2026-10-19): https://uraltravel.co.uk/blog/ramadan-umrah-itikaf-guide-bangladesh-booking-budget
+- Zamzam, Dates & Gold: What You Can Actually Bring Back to Bangladesh (2026) (updated 2026-10-19): https://uraltravel.co.uk/blog/official-zamzam-water-dates-gold-customs-rules-jeddah-dhaka-airport
+- Bangladeshi & Pakistani Food in Makkah & Madinah (2026): Where to Eat and How to Budget Honestly (updated 2026-10-19): https://uraltravel.co.uk/blog/bangladeshi-halal-food-guide-makkah-madinah-budget-meals
+- Makkah, Madinah, Badr & Taif Ziyarah Guide (2026): Verified Sites, Opening Hours and How to Book a Car Honestly (updated 2026-10-19): https://uraltravel.co.uk/blog/makkah-madinah-badr-taif-historical-ziyarah-taxi-guide
+- Shariah-Compliant Dual-Currency Cards in Bangladesh: Riba-Free Travel Card Guide (2026) (updated 2026-10-19): https://uraltravel.co.uk/blog/shariah-compliant-islamic-dual-currency-cards-bangladesh-umrah
+- RFCD Account vs. Travel Quota in Bangladesh (2026): How to Handle the $300 Online-Payment Limit (updated 2026-10-19): https://uraltravel.co.uk/blog/rfcd-account-vs-travel-quota-bangladesh-300-dollar-limit-fix
+- Cash SAR / USD vs. Dual-Currency Card Abroad: Choosing the Local Currency and Avoiding Money-Changer Traps (updated 2026-10-19): https://uraltravel.co.uk/blog/cash-sar-usd-vs-dual-currency-card-dcc-fee-money-exchange-guide
+- Travel eSIM & Schengen Travel Insurance Guide for Bangladeshi Travelers (2026 — Umrah, Asia & Europe) (updated 2026-10-16): https://uraltravel.co.uk/blog/best-travel-esim-and-schengen-travel-insurance-bangladesh-guide
+- Dhaka to Kolkata by Train & Bus: Benapole Border Crossing, Maitree Express Status & Complete BDT Cost Guide (2026) (updated 2026-10-15): https://uraltravel.co.uk/blog/dhaka-kolkata-train-bus-benapole-border-bdt-cost-guide
+- Six Family Destinations from Dhaka: Entry, Travel Pace & Budget Checks (updated 2026-10-14): https://uraltravel.co.uk/blog/top-budget-family-destinations-from-dhaka
+- Thailand Official e-Visa from Bangladesh: Dhaka Documents, Bank Evidence & Application Checks (2026) (updated 2026-10-14): https://uraltravel.co.uk/blog/thailand-evisa-bangladesh-thaievisa-document-bank-balance-guide
+- Nepal vs Thailand: Which is the Best First Country to Visit for Bangladeshis? (updated 2026-10-12): https://uraltravel.co.uk/blog/nepal-vs-thailand-first-trip
+- Havana, Cuba Travel Guide from Dhaka: Classic Cars, Old Havana & the Gran Teatro (2026) (updated 2026-10-08): https://uraltravel.co.uk/blog/havana-cuba-travel-guide-bangladesh
+- Chefchaouen, Morocco Travel Guide from Dhaka: Exploring Morocco's Blue City (2026) (updated 2026-10-08): https://uraltravel.co.uk/blog/chefchaouen-morocco-travel-guide-bangladesh
+- Travel Creator Resources: The Tools We Actually Use (2026) (updated 2026-10-08): https://uraltravel.co.uk/blog/travel-creator-resources
+- The Ultimate Airport Codes Directory for Bangladeshi Travelers (2026 Guide) (updated 2026-10-03): https://uraltravel.co.uk/blog/bangladesh-travelers-iata-airport-codes-directory-guide
+- Chattogram to Dubai & Middle East Direct Flights (2026): CGP to DXB Schedules, Fares & Shah Amanat Rules (updated 2026-10-03): https://uraltravel.co.uk/blog/chattogram-to-dubai-middle-east-direct-flights-cgp-dxb-biman-flydubai
+- Umrah + Dubai 10-Day Combo Trip from Dhaka (2026): How to Combine Makkah, Madinah & UAE on One Multi-City Ticket (updated 2026-09-27): https://uraltravel.co.uk/blog/umrah-dubai-10-day-combo-trip-dhaka-multi-city-guide
+- Abu Dhabi Sheikh Zayed Grand Mosque, Qasr Al Watan & Louvre Day Trip Guide from Dubai (2026 BDT Costs) (updated 2026-09-27): https://uraltravel.co.uk/blog/abu-dhabi-sheikh-zayed-mosque-day-trip-from-dubai-guide
+- Malaysia Islamic Heritage & Halal Family Trail (2026): Putrajaya Pink Mosque, Islamic Arts Museum & KLCC Guide (updated 2026-09-27): https://uraltravel.co.uk/blog/malaysia-islamic-heritage-putrajaya-halal-family-tour-guide
+- Malaysia Online e-Visa & Free MDAC Arrival Card Guide for Bangladeshi Passports (2026 — KLIA Immigration Rules) (updated 2026-09-27): https://uraltravel.co.uk/blog/malaysia-evisa-mdac-arrival-card-guide-bangladesh-klia-immigration
+- Singapore Four-Day Family Itinerary: SimplyGo, Halal Dining & Sentosa (updated 2026-09-27): https://uraltravel.co.uk/blog/singapore-4-day-budget-itinerary-mrt-simplygo-mustafa-halal-guide
+- Bumrungrad & Bangkok Hospital Medical Checkup Guide from Bangladesh (2026): Appointment Booking, BDT Costs & Halal Stays (updated 2026-09-27): https://uraltravel.co.uk/blog/bumrungrad-bangkok-hospital-medical-checkup-visa-guide-bangladesh
+- Sri Lanka + Maldives 7-Day Combo Tour from Bangladesh (2026): Colombo ETA Visa, Kandy Scenic Train, Maafushi & BDT Budget (updated 2026-09-27): https://uraltravel.co.uk/blog/sri-lanka-maldives-combo-tour-from-bangladesh-eta-bdt-cost
+- Top Airlines Operating from Dhaka (2026 Comparison): Biman, Saudia, Emirates, Qatar Airways, Singapore Airlines & US-Bangla Baggage Rules (updated 2026-09-27): https://uraltravel.co.uk/blog/top-airlines-from-dhaka-baggage-rules-biman-saudia-emirates-qatar-us-bangla
+- Dhaka Airport (DAC) Outbound Immigration Checklist 2026: NOC, GO, Return Ticket & First-Time Flyer Rules (updated 2026-09-26): https://uraltravel.co.uk/blog/dhaka-airport-outbound-immigration-checklist-noc-go
+- Singapore Tourist Visa from Bangladesh (2026): Authorized Agents, LOI V39A & Checklist (updated 2026-09-24): https://uraltravel.co.uk/blog/singapore-visa-guide-bangladesh-agents
+- Maldives on a Budget from Dhaka: Maafushi Local Island vs. Private Resort Guide (updated 2026-09-22): https://uraltravel.co.uk/blog/maldives-budget-trip-bangladesh-maafushi
+- Kathmandu to Pokhara: A 5-Day Nepal Itinerary for Bangladeshis (With Costs in BDT) (updated 2026-06-17): https://uraltravel.co.uk/blog/nepal-pokhara-itinerary-bangladesh
+- Where to Eat Halal Food in Bangkok: A Complete Guide for Bangladeshi Travelers (updated 2026-06-15): https://uraltravel.co.uk/blog/halal-food-guide-bangkok-bangladesh
+- Booking Cheaper Flights from Dhaka: 5 Tactics That Work (updated 2026-06-12): https://uraltravel.co.uk/blog/cheap-flight-booking-hacks-dhaka
 
 ## Affiliate Partners (disclosed)
 URAL earns commission from some partner links; see each provider's terms before paying.
