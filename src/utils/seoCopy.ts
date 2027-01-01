@@ -65,9 +65,9 @@ export const PRIORITY_SEO_COPY: Record<string, SeoCopy> = {
       "Use this 5-day Kathmandu and Pokhara itinerary from Bangladesh to compare route options, transport choices and trip-cost categories.",
   },
   "/blog/singapore-visa-guide-bangladesh-agents": {
-    title: "Singapore Visa from Bangladesh: Application Guide | URAL",
+    title: "Singapore Visa: Agent or Local Contact? | URAL",
     description:
-      "Review Singapore tourist-visa application planning for Bangladeshi passport holders, including authorized submission routes and documents to check.",
+      "Singapore visa from Bangladesh: a Dhaka Authorised Visa Agent or a Singapore local contact submits it. ICA publishes no minimum bank balance.",
   },
   "/blog/top-budget-family-destinations-from-dhaka": {
     title: "Family Trips from Dhaka: Destination Ideas & Budgets | URAL",

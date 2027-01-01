@@ -123,6 +123,13 @@ const BLOG_FAQ_CONFIGS: Record<
     en: /^\s*Frequently Asked Questions\s*$/i,
     bn: /^\s*সচরাচর জিজ্ঞাসা\s*$/,
   },
+  // 1 January 2027 (doc 17 row 27): the Singapore visa guide was rebuilt on the
+  // ICA Bangladesh page and the Dhaka High Commission's page, and gained a
+  // visible FAQ, so it now carries FAQPage schema.
+  "singapore-visa-guide-bangladesh-agents": {
+    en: /^\s*Frequently Asked Questions\s*$/i,
+    bn: /^\s*সচরাচর জিজ্ঞাসা\s*$/,
+  },
 };
 
 function isNumberedHeading(line: string): boolean {

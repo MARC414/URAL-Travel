@@ -845,61 +845,66 @@ export const VISA_DATA: VisaGuide[] = [
     id: "singapore-visa",
     country: "Singapore",
     requirementType: "e-Visa",
-    costBdt: "Confirm the current government fee and the Authorized Visa Agent's service charge before paying. The agent's total varies by provider and can be higher if it arranges the Letter of Introduction.",
-    processingTime: "5 - 7 Business Days (excluding submission day and weekends)",
+    costBdt: "S$30 non-refundable processing fee (the High Commission quotes the Taka equivalent), plus the Authorised Visa Agent's own service charge. Confirm both before paying.",
+    processingTime: "ICA says 3 working days; the High Commission in Dhaka says at least 5 working days, excluding the day of submission. Some applications take longer.",
     documentChecklist: [
       {
-        category: "Mandatory Core Documents (Submitted via Authorized Visa Agent)",
+        category: "Core Documents (ICA's Bangladesh page, last updated 26 Oct 2026)",
         items: [
-          "Original Passport valid for at least 6 months from arrival date in Singapore + old passports (if any)",
-          "Completed & signed Singapore Visa Application Form 14A",
-          "2 recent passport-size photographs (35mm x 45mm, matte finish, plain white background, 80% face coverage, taken within 3 months)",
-          "Letter of Introduction (LOI - Form V39A) issued by a Singapore Citizen or Permanent Resident aged 21+ (if you do not have a local contact, select an authorized Dhaka agent that provides LOI support)",
-          "6-month Personal Bank Statement showing the balance evidence and Solvency Certificate requested by the authorized visa agent",
-          "Confirmed roundtrip flight itinerary (Dhaka - Singapore - Dhaka) and hotel booking confirmation"
+          "Passport valid for at least 6 months from the date of entry into Singapore, plus a photocopy of the bio-data page",
+          "Form 14A, completed and signed by the applicant",
+          "One recent passport-sized colour photograph taken within the last three months (ICA photo guidelines apply)",
+          "Form V39A, Letter of Introduction (LOI), from a local contact — a Singapore citizen or PR aged 21+ with a Singpass account; for a business visit, a Singapore-registered company, signed by a citizen or PR aged 21+",
+          "Translations where a document is not in English — ICA accepts translations from the issuing embassy or a notary public",
+          "Additional supporting documents may be requested case by case; the ICA and High Commission pages publish no minimum bank balance"
         ]
       },
       {
-        category: "Profession-Specific Supporting Papers",
+        category: "Papers applicants usually add (agent practice, not an ICA list)",
         items: [
-          "For Job Holders: Original No Objection Certificate (NOC) on company letterhead, Pay Slips (last 3 months), and Office ID card copy",
-          "For Business Owners: Renewed Trade License (notarized English translation), Company Pad cover letter, and Visiting Card",
-          "For Medical Travelers: Appointment confirmation letter from the Singapore hospital (e.g., Mount Elizabeth, Raffles, or NUH)",
-          "For Families: Marriage Certificate (Nikahnama) and Birth Certificates for accompanying children"
+          "Bank statement covering recent months, bank-stamped, plus a solvency certificate where the agent asks for one",
+          "For employees: an NOC on company letterhead, recent payslips and office ID",
+          "For business owners: renewed trade licence and company papers",
+          "For medical visits: an appointment letter from the Singapore hospital, with an LOI from the medical provider",
+          "For families: marriage certificate and birth certificates for accompanying children"
         ]
       }
     ],
     stepByStep: [
-      "Prepare your 6-month bank statement, occupational documents (NOC or Trade License), and two 35x45mm matte white-background photos.",
-      "Obtain a Letter of Introduction (Form V39A) from a Singapore Citizen/PR contact, OR choose an accredited Singapore High Commission Authorized Visa Agent in Dhaka that assists with tourist profiles.",
-      "Submit your physical passport, signed Form 14A, and supporting documents at the authorized visa agent's office in Dhaka or Chattogram (direct walk-in applications at the Consulate are not accepted).",
-      "Wait 5 to 7 working days for the Consulate of the Republic of Singapore in Dhaka to process the application.",
-      "Once approved, follow the current ICA and authorized-channel instructions for your visa document. Submit the free SG Arrival Card (SGAC) within three days, including the day of arrival, before entering Singapore."
+      "Check whether a local contact in Singapore can file for you through ICA's e-Service: a Singapore citizen or PR aged 21+ with a Singpass account. If not, use an Authorised Visa Agent on the Dhaka High Commission's published list.",
+      "Prepare Form 14A, a photo taken within the last three months, a photocopy of the passport bio-data page, and the Form V39A Letter of Introduction. Non-English documents need an official translation.",
+      "Submit online through the authorised visa agent or the local contact. ICA does not accept visa applications over immigration counters, and the Dhaka High Commission does not take walk-in applications.",
+      "Wait for the decision: ICA says three working days, and the High Commission in Dhaka says at least five working days, both excluding the day of submission. ICA advises applying within 30 days of arrival.",
+      "Print the approved e-Visa through the channel that filed the application, then submit the free SG Arrival Card within three days including the day of arrival, through ICA's e-Service or the MyICA app."
     ],
-    quickAnswer: "Bangladeshi passport holders require a pre-arranged e-Visa to enter Singapore. You cannot apply directly at the Singapore Consulate in Dhaka; all applications must be submitted through an embassy-approved Authorized Visa Agent. The government fee and the Authorized Visa Agent's service charge are separate, and the agent's total varies; confirm the itemized amount before paying. Processing is published as 5 to 7 working days. A Letter of Introduction (LOI Form V39A) from a Singapore local contact or sponsor is standardly required, along with 6-month bank evidence showing the balance the agent requests.",
+    quickAnswer: "Ordinary Bangladeshi passport holders need a Singapore entry visa before travel, and there is no visa on arrival. The application is filed online either by an Authorised Visa Agent on the Dhaka High Commission's published list or by a local contact in Singapore with a Singpass account; ICA does not accept applications over immigration counters. ICA publishes no minimum bank balance. The S$30 processing fee is non-refundable and the agent's own charge is separate. ICA says three working days and the Dhaka High Commission says at least five, excluding the day of submission. The SG Arrival Card is free, is not a visa, and is due within three days of arrival.",
     keyFacts: [
-      { label: "Submission Channel", value: "Authorized Visa Agents in Dhaka" },
-      { label: "Fee check", value: "Government fee and agent charge confirmed separately" },
-      { label: "Processing Window", value: "5 to 7 Working Days" },
-      { label: "Arrival Declaration", value: "Free SG Arrival Card within 3 days before arrival" }
+      { label: "Submission Channel", value: "Authorised Visa Agent (Dhaka) or a local contact in Singapore (ICA e-Service)" },
+      { label: "Fee check", value: "S$30 processing fee (non-refundable) + the agent's own charge" },
+      { label: "Processing Window", value: "ICA: 3 working days; Dhaka High Commission: at least 5" },
+      { label: "Arrival Declaration", value: "Free SG Arrival Card within 3 days including the day of arrival" }
     ],
     faqs: [
       {
         question: "What if I do not know anyone in Singapore to give me a Letter of Introduction (LOI)?",
-        answer: "If you do not have a friend, relative, or business contact in Singapore to sign Form V39A (LOI), well-traveled applicants (with prior Schengen/US/UK or multiple Asian visas) or families booking through accredited Authorized Visa Agents in Dhaka can apply with a strong cover letter or agency-facilitated local tour sponsorship."
+        answer: "The LOI is on ICA's document list, so expect to need it. Where you know nobody in Singapore, the Dhaka Authorised Visa Agent route is the practical answer; ICA also says a letter issued by your own embassy can be accepted where no local contact is available. Ask the agent to confirm in writing how the LOI is arranged before you pay."
       },
       {
         question: "Is the SG Arrival Card (SGAC) the same as a Singapore Visa?",
-        answer: "No. The SG Arrival Card is a mandatory free health and electronic arrival declaration that ALL travelers must submit online within 3 days before landing at Changi Airport. Bangladeshi citizens must carry BOTH their approved e-Visa printout and the SG Arrival Card confirmation."
+        answer: "No. The SG Arrival Card is a free arrival and health declaration for all travellers, submitted within three days including the day of arrival through ICA's e-Service or the MyICA app. It is not a visa and it does not replace the entry visa; ICA does not endorse any commercial site that charges you to submit it."
       },
       {
         question: "What Singapore visa documents do I need before applying?",
-        answer: "Prepare the standard checklist first: a passport valid for at least six months, a recent photograph, the completed online form, confirmed return flight and hotel bookings, and bank statements for the last six months. Authorized Visa Agents in Dhaka submit these through the embassy-approved channel; confirm the agent’s itemized document list before paying."
+        answer: "ICA's Bangladesh page lists four: a completed and signed Form 14A, a recent passport-sized photograph taken within the last three months, a photocopy of the passport bio-data page valid for at least six months from entry, and Form V39A from a local contact. Additional supporting documents may be requested case by case."
       },
       {
-        question: "How much does an authorized agent charge for a Singapore visa?",
-        answer: "The government fee and the Authorized Visa Agent’s service charge are separate, and each agent sets its own total. Processing is published as 5 to 7 working days. Ask for an itemized quote covering both amounts before you pay, and confirm what happens if the application is refused."
+        question: "How much bank balance do I need for a Singapore visa from Bangladesh?",
+        answer: "There is no published minimum. ICA and the Dhaka High Commission do not state a figure; they say additional supporting documents may be requested case by case. Figures such as BDT 1,50,000 or 3-4 lakh are agent practice, not a published rule (checked 1 January 2027). A steady balance held over several months with salary credits is more convincing than a large deposit just before applying, and a balance alone does not guarantee approval."
       },
+      {
+        question: "How much does an authorised agent charge for a Singapore visa?",
+        answer: "The S$30 processing fee is non-refundable and the High Commission quotes the Taka equivalent excluding the agent's fee. Each agent sets its own service charge. Ask for an itemised quote covering both amounts before you pay, and confirm what happens if the application is refused."
+      }
     ],
     schemaMarkup: {
       type: "GovernmentService + FAQPage",
@@ -909,22 +914,23 @@ export const VISA_DATA: VisaGuide[] = [
   "@graph": [
     {
       "@type": "GovernmentService",
-      "name": "Singapore Tourist e-Visa for Bangladeshi Citizens",
+      "name": "Singapore Entry Visa for Bangladeshi Citizens",
       "serviceType": "Tourist Visa",
       "provider": {
         "@type": "GovernmentOrganization",
-        "name": "Consulate of the Republic of Singapore, Dhaka"
+        "name": "Singapore High Commission, Dhaka"
       },
       "areaServed": "Bangladesh"
     },
     {
       "@type": "HowTo",
       "name": "How to apply for a Singapore visa from Bangladesh",
-      "totalTime": "P7D",
+      "totalTime": "P5D",
       "step": [
-        { "@type": "HowToStep", "text": "Gather 6-month bank evidence showing the balance the agent requests, NOC/Trade License, and 35x45mm matte photos." },
-        { "@type": "HowToStep", "text": "Submit Form 14A and LOI (Form V39A) through an Authorized Visa Agent in Dhaka." },
-        { "@type": "HowToStep", "text": "Follow ICA's current visa instructions and submit the free SG Arrival Card within three days, including the day of arrival, before entering Singapore." }
+        { "@type": "HowToStep", "text": "Decide who files: an Authorised Visa Agent on the Dhaka High Commission's list, or a local contact in Singapore with a Singpass account using ICA's e-Service." },
+        { "@type": "HowToStep", "text": "Prepare Form 14A, a photo taken within the last three months, a photocopy of the passport bio-data page, and Form V39A (Letter of Introduction)." },
+        { "@type": "HowToStep", "text": "Wait for the decision: ICA says three working days and the Dhaka High Commission says at least five, excluding the day of submission." },
+        { "@type": "HowToStep", "text": "Print the approved e-Visa, then submit the free SG Arrival Card within three days including the day of arrival." }
       ]
     }
   ]
@@ -1904,12 +1910,35 @@ export const BLOG_DATA: BlogPost[] = [
   {
     id: "blog-8",
     slug: "singapore-visa-guide-bangladesh-agents",
-    title: "Singapore Tourist Visa from Bangladesh (2026): Authorized Agents, LOI V39A & Checklist",
-    summary: "For Bangladeshi passport holders: check Singapore ICA's visa documents, the authorized submission route and Form V39A Letter of Introduction. Ask about additional evidence for your case rather than treating a bank balance as an approval rule. The free SG Arrival Card is separate from a visa and is submitted within three days, including the day of arrival.",
+    title: "Singapore Visa from Bangladesh: Agent or Local Contact",
+    summary: "Ordinary Bangladeshi passports need a Singapore entry visa, applied for online through an Authorised Visa Agent on the Dhaka High Commission's published list — or by a local contact in Singapore with a Singpass account. ICA publishes no minimum bank balance (checked 1 January 2027); a steady six-month statement supports a case, and no balance guarantees approval. The SG Arrival Card is free, is not a visa, and is due within three days of arrival.",
     category: "Visa & Immigration",
     date: "September 24, 2026",
+    updatedAt: "2027-01-01",
     author: "Farhan Momen (Founder & Travel Editor)",
-    readTime: "5 min read",
+    readTime: "6 min read",
+    references: [
+      {
+        name: "Singapore ICA — Visa guidelines: Bangladesh (last updated 26 Oct 2026)",
+        nameBn: "সিঙ্গাপুর ICA — ভিসা নির্দেশিকা: বাংলাদেশ (হালনাগাদ ২৬ অক্টো ২০২৬)",
+        url: "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines/visa-guideline-detail/bangladesh",
+      },
+      {
+        name: "Singapore High Commission, Dhaka — Visa application (last updated 6 Oct 2026)",
+        nameBn: "সিঙ্গাপুর হাই কমিশন, ঢাকা — ভিসা আবেদন (হালনাগাদ ৬ অক্টো ২০২৬)",
+        url: "https://dhaka.mfa.gov.sg/consular-services/visa-information/visa-application/",
+      },
+      {
+        name: "Singapore ICA — SG Arrival Card with electronic health declaration",
+        nameBn: "সিঙ্গাপুর ICA — ইলেকট্রনিক স্বাস্থ্য ঘোষণাসহ SG Arrival Card",
+        url: "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/sg-arrival-card-with-electronic-health-declaration",
+      },
+      {
+        name: "Singapore ICA — Photo guidelines",
+        nameBn: "সিঙ্গাপুর ICA — ছবির নির্দেশিকা",
+        url: "https://www.ica.gov.sg/photo-guidelines",
+      },
+    ],
     internalLinks: [
       { text: "Singapore itinerary, MRT and halal-food planning", path: "/blog/singapore-4-day-budget-itinerary-mrt-simplygo-mustafa-halal-guide" },
       { text: "Prepare your first trip and visa evidence", path: "/blog/fresh-bangladeshi-passport-travel-history-ladder-nepal-maldives-malaysia" },

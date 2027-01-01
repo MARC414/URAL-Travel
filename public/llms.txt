@@ -23,6 +23,7 @@ URAL is an editorial travel intelligence and affiliate referral platform. It pub
 
 ## Articles (53)
 Each entry carries its own last-updated date. The full sitemap, including hreflang pairs and Bengali routes, is https://uraltravel.co.uk/sitemap.xml.
+- Singapore Visa from Bangladesh: Agent or Local Contact (updated 2027-01-01): https://uraltravel.co.uk/blog/singapore-visa-guide-bangladesh-agents
 - Pakistan e-Visa for UK Passport Holders: Exit Permit and Family Rules (2027) (updated 2027-01-01): https://uraltravel.co.uk/blog/pakistan-evisa-uk-passport-nadra-online-visa-walkthrough
 - Umrah for Bangladeshi Women: Mahram, Visa, Rawdah & Ihram Checks (2026) (updated 2026-12-31): https://uraltravel.co.uk/blog/umrah-rules-for-women-bangladesh-mahram-visa-ladies-gates
 - Ihram & Miqat Rules for Flights from Bangladesh (2026): Direct to Jeddah, Gulf Transit or Madinah First (updated 2026-12-31): https://uraltravel.co.uk/blog/wearing-ihram-dhaka-airport-vs-transit-flight-miqat-rules
@@ -71,7 +72,6 @@ Each entry carries its own last-updated date. The full sitemap, including hrefla
 - Sri Lanka + Maldives 7-Day Combo Tour from Bangladesh (2026): Colombo ETA Visa, Kandy Scenic Train, Maafushi & BDT Budget (updated 2026-09-27): https://uraltravel.co.uk/blog/sri-lanka-maldives-combo-tour-from-bangladesh-eta-bdt-cost
 - Top Airlines Operating from Dhaka (2026 Comparison): Biman, Saudia, Emirates, Qatar Airways, Singapore Airlines & US-Bangla Baggage Rules (updated 2026-09-27): https://uraltravel.co.uk/blog/top-airlines-from-dhaka-baggage-rules-biman-saudia-emirates-qatar-us-bangla
 - Dhaka Airport (DAC) Outbound Immigration Checklist 2026: NOC, GO, Return Ticket & First-Time Flyer Rules (updated 2026-09-26): https://uraltravel.co.uk/blog/dhaka-airport-outbound-immigration-checklist-noc-go
-- Singapore Tourist Visa from Bangladesh (2026): Authorized Agents, LOI V39A & Checklist (updated 2026-09-24): https://uraltravel.co.uk/blog/singapore-visa-guide-bangladesh-agents
 - Maldives on a Budget from Dhaka: Maafushi Local Island vs. Private Resort Guide (updated 2026-09-22): https://uraltravel.co.uk/blog/maldives-budget-trip-bangladesh-maafushi
 - Kathmandu to Pokhara: A 5-Day Nepal Itinerary for Bangladeshis (With Costs in BDT) (updated 2026-06-17): https://uraltravel.co.uk/blog/nepal-pokhara-itinerary-bangladesh
 - Where to Eat Halal Food in Bangkok: A Complete Guide for Bangladeshi Travelers (updated 2026-06-15): https://uraltravel.co.uk/blog/halal-food-guide-bangkok-bangladesh

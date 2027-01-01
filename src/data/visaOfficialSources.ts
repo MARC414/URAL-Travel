@@ -23,6 +23,7 @@ export const VISA_OFFICIAL_SOURCES: Record<string, { label: string; labelBn: str
   "singapore-visa": [
     { label: "Singapore ICA: visa requirements for Bangladesh passport holders", labelBn: "সিঙ্গাপুর ICA: বাংলাদেশি পাসপোর্টধারীদের ভিসার শর্ত", url: "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements/visa-detail-page/bangladesh" },
     { label: "Singapore ICA: SG Arrival Card e-service", labelBn: "সিঙ্গাপুর ICA: SG Arrival Card ই-সেবা", url: "https://eservices.ica.gov.sg/sgarrivalcard/" },
+    { label: "Singapore High Commission, Dhaka: visa application and authorised visa agents (updated 6 Oct 2026)", labelBn: "সিঙ্গাপুর হাই কমিশন, ঢাকা: ভিসা আবেদন ও অনুমোদিত ভিসা এজেন্ট (হালনাগাদ ৬ অক্টো ২০২৬)", url: "https://dhaka.mfa.gov.sg/consular-services/visa-information/visa-application/" },
   ],
   "saudi-arabia-visa": [
     { label: "Visit Saudi: check visa regulations and eligibility", labelBn: "Visit Saudi: ভিসার নিয়ম ও যোগ্যতা যাচাই", url: "https://www.visitsaudi.com/en/plan-your-trip/visa-regulations" },

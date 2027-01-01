@@ -277,6 +277,7 @@ export const OFFICIAL_ORGANISATIONS: readonly OfficialOrganisation[] = [
   org("my-rapid-kl", "Rapid KL", "র‍্যাপিড কেএল (Rapid KL)", "operator", "MY", "transport", ["myrapid.com.my"]),
   // Singapore
   org("sg-ica", "Singapore Immigration & Checkpoints Authority (ICA)", "সিঙ্গাপুর ইমিগ্রেশন অ্যান্ড চেকপয়েন্টস অথরিটি (ICA)", "government", "SG", "visa", ["ica.gov.sg", "eservices.ica.gov.sg"]),
+  org("sg-high-commission-dhaka", "Singapore High Commission, Dhaka", "সিঙ্গাপুর হাই কমিশন, ঢাকা", "government", "SG", "visa", ["dhaka.mfa.gov.sg"]),
   org("sg-lta", "Singapore Land Transport Authority (LTA)", "সিঙ্গাপুর ল্যান্ড ট্রান্সপোর্ট অথরিটি (LTA)", "government", "SG", "transport", ["lta.gov.sg"]),
   // Maldives
   org("mv-immigration", "Maldives Immigration", "মালদ্বীপ ইমিগ্রেশন", "government", "MV", "visa", ["immigration.gov.mv", "imuga.immigration.gov.mv"]),
