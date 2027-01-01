@@ -4,6 +4,7 @@ import type { BlogPost, DestinationGuide } from "../types";
 import type { Language } from "../translations";
 import { AFFILIATE_LINKS, PartnerLinkButton } from "./AffiliatePartners";
 import { JapanBudget } from "./JapanBudget";
+import { EgyptBudget } from "./EgyptBudget";
 import { ResponsiveImage } from "./ResponsiveImage";
 import { DESTINATION_HERO_IMAGES } from "../data/destinationHeroImages";
 import { EvisaDestinationPlacement } from "./EvisaPanels";
@@ -85,7 +86,7 @@ export default function CityDestinationLanding({
   const activityDestination = ACTIVITY_DESTINATION_NAMES[guide.id] ?? { en: guide.country, bn: guide.country };
   const heroImage = DESTINATION_HERO_IMAGES[guide.id];
   const flightSearch = DESTINATION_FLIGHT_SEARCHES[guide.id];
-  const isUkGuide = guide.id === "japan-guide" || guide.id === "china-guide";
+  const isUkGuide = guide.id === "japan-guide" || guide.id === "china-guide" || guide.id === "egypt-guide";
   const flightOrigin = isUkGuide ? "London Heathrow (LHR)" : "Dhaka (DAC)";
   const officialSources = DESTINATION_OFFICIAL_SOURCES[guide.id] ?? [];
   const localizedHref = (path: string) => isBn
@@ -120,6 +121,7 @@ export default function CityDestinationLanding({
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-brand-navy/95 via-brand-navy/75 to-brand-navy/25" />
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
           {guide.id === "japan-guide" && <p className="mb-2 text-xs text-white">AI-generated illustration inspired by Mount Fuji and Lake Kawaguchiko</p>}
+          {guide.id === "egypt-guide" && <p className="mb-2 text-xs text-white">AI-generated illustration of the Giza pyramids at golden hour</p>}
           <nav aria-label={isBn ? "ব্রেডক্রাম্ব" : "Breadcrumb"} className="mb-7 text-sm text-white/80">
             <a href={localizedHref("/destinations")} onClick={(e) => navigate(e, "/destinations")} className="hover:text-[#F6B73C] hover:underline">
               {isBn ? "গন্তব্যসমূহ" : "Destinations"}
@@ -196,7 +198,7 @@ export default function CityDestinationLanding({
               {guide.localTransport.map((item, index) => <li key={index} className="flex gap-2"><MapPin size={15} className="mt-1 shrink-0 text-brand-navy" aria-hidden="true" /><span>{item}</span></li>)}
             </ul>
           </div>
-          {guide.id === "japan-guide" ? <JapanBudget /> : <div className="rounded-panel border border-slate-200 bg-slate-50 p-4">
+          {guide.id === "japan-guide" ? <JapanBudget /> : guide.id === "egypt-guide" ? <EgyptBudget /> : <div className="rounded-panel border border-slate-200 bg-slate-50 p-4">
             <h2 className="ural-section-title font-serif text-lg font-bold text-slate-900">{isBn ? "বাজেট পরিকল্পনার নোট" : "Budget planning note"}</h2>
             <p className="mt-2 text-sm leading-6 text-slate-600">{guide.budgetBdt}</p>
           </div>}

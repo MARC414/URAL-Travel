@@ -26,6 +26,7 @@ This register records the source and attribution obligations for the site's loca
 | `destination_italy_hero_20261101` | Italy destination guide | AI-generated for URAL Travel; Colosseum in Rome scene | No third-party photo attribution required. |
 | `destination_paris_hero_20261101` | Paris destination guide | AI-generated for URAL Travel; Eiffel Tower and Seine scene | No third-party photo attribution required. |
 | `destination_new_york_hero_20261101` | New York City destination guide | AI-generated for URAL Travel; Statue of Liberty and Lower Manhattan scene | No third-party photo attribution required. |
+| `destination_egypt_pyramids_20270101` | Egypt destination guide | AI-generated for URAL Travel; Giza pyramids at golden hour with palms and camels in the foreground | No third-party photo attribution required. |
 | `uk_hub_hero_20261214` | `/uk` responsive hero (640/960/1200w WebP and AVIF) | AI-generated for URAL Travel; Westminster Bridge, Big Ben, Houses of Parliament and the Thames at golden hour | No third-party photo attribution required. |
 | `uk_evisa_banner` | `/uk` visa-help banner | AI-generated for URAL Travel; closed burgundy passport, text-free boarding pass and abstract phone screen on a light surface | No third-party photo attribution required. |
 | `uk_evisa_pakistan_hero` | `/uk` Pakistan visa-help card | AI-generated for URAL Travel; Faisal Mosque in Islamabad at sunrise | No third-party photo attribution required. |

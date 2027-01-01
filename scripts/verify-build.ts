@@ -609,7 +609,7 @@ check(
 );
 const destinationReferencePagesValid = DESTINATIONS_DATA.every((destination) => {
   const enHtml = read(path.join(DIST_DIR, "destinations", `${destination.id}.html`)) ?? "";
-  const isEnglishOnly = destination.id === "japan-guide" || destination.id === "china-guide";
+  const isEnglishOnly = destination.id === "japan-guide" || destination.id === "china-guide" || destination.id === "egypt-guide";
   const bnHtml = isEnglishOnly ? "" : read(path.join(DIST_DIR, "bn", "destinations", `${destination.id}.html`)) ?? "";
   const sources = DESTINATION_OFFICIAL_SOURCES[destination.id] ?? [];
   const enStaticFallback = Boolean(

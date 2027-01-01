@@ -68,7 +68,8 @@
     "/blog/uk-umrah-esim-keep-uk-number-saudi-data",
     "/blog/uk-umrah-nusuk-permit-booking-2026-27",
     "/blog/umrah-with-young-children-family-trip-notes",
-    "/blog/airalo-vs-stc-makkah-esim-test"
+    "/blog/airalo-vs-stc-makkah-esim-test",
+    "/destinations/egypt-guide"
   ],
   "allowedRemovedPaths": [
     "/bn/blog/umrah-hajj-guide-united-kingdom-2026",
@@ -507,7 +508,8 @@
     "/bn/blog/turn-travel-experience-into-income-without-a-website": "Design system v2 Phase 1 codemod (26 December 2026): prerendered body markup classes moved to the 12px floor (text-xs), named transitions (<=200ms, no transition-all) and the semantic radius scale (6/10/12/16/24/pill); small labels sentence-cased. Visible copy content, facts, prices, canonicals, titles and H1s are unchanged.",
     "/experiences/europe": "Go City placement attribution (29 December 2026): the hub's pass CTA now resolves through goCityPlacementUrl() so its click carries a goCity_experiences_hub_primary sub_id, and the Bengali label was brought to parity with the English one (it said '50% off' where the English said nothing; both now say 'save up to 50%', the partner's own public claim already used in the Go City callout). No attraction, price, inclusion, rule, canonical, title or H1 changed. URAL's commission and the offer end date still appear nowhere on the page.",
     "/bn/experiences/europe": "Go City placement attribution (29 December 2026): the Bengali hub's pass CTA now resolves through goCityPlacementUrl() so its click carries a goCity_experiences_hub_primary sub_id, and the Bengali label was brought to parity with the English one (it said '50% off' where the English said nothing; both now say 'save up to 50%', the partner's own public claim already used in the Go City callout). No attraction, price, inclusion, rule, canonical, title or H1 changed. URAL's commission and the offer end date still appear nowhere on the page.",
-    "/blog/uk-umrah-esim-keep-uk-number-saudi-data": "eSIM partnership Phase 1b (29 December 2026): new English-only UK decision page on Saudi data and keeping a UK number, sourced to Apple's Dual SIM guide and the partner's own Saudi plan page. Single intent, no carrier roaming prices reprinted because they could not be verified from primary sources that day. New route, not in the baseline revision."
+    "/blog/uk-umrah-esim-keep-uk-number-saudi-data": "eSIM partnership Phase 1b (29 December 2026): new English-only UK decision page on Saudi data and keeping a UK number, sourced to Apple's Dual SIM guide and the partner's own Saudi plan page. Single intent, no carrier roaming prices reprinted because they could not be verified from primary sources that day. New route, not in the baseline revision.",
+    "/destinations/egypt-guide": "Row 23 of the January content calendar (docs/growth/17-CONTENT-CALENDAR-REDDIT-PAA-2026-12-23.md): new English-only UK destination guide for Egypt, modelled on japan-guide and china-guide. Entry facts dated 1 January 2027 from GOV.UK Egypt entry requirements: US$30 cash visa on arrival (30 days), the US$36 card-only digital visa on arrival at Cairo from 1 August 2026 (including the US$6 fee), the free Sharm El-Sheikh resort stamp under 15 days, and the 6-month passport validity rule. FCDO travel-advice warnings are quoted, not paraphrased away. No visa fee is taken from the eVisas catalogue or the $99 figure. New route, not in the baseline revision."
   },
   "batches": {
     "2026-12-27-design-system-red-refinement": {
@@ -557,6 +559,14 @@
       "whatChanged": "A new English-only article. It adds no Bengali twin by design (owner rule for UK-market articles), prints no carrier roaming prices, no URAL commission rate and no partner tier, and names the partner's 5% reader code with the evergreen disclosure.",
       "whyOneBatch": "The article, its cover image and its Journey Help wiring are one publishing decision; the manifest records the single route it adds.",
       "reviewNote": "The page's claims are dated 29 December 2026 and cite Apple Support and intlroam.com only. Carrier prices remain unverified and are therefore absent."
+    },
+    "2027-01-01-egypt-destination-guide": {
+      "approvedOn": "2027-01-01",
+      "ownerApproval": "Owner's standing instruction to publish every remaining planned January row in order, slowly, at the highest quality (row 23, Egypt).",
+      "scope": "One new route, /destinations/egypt-guide. No existing route's canonical, title or H1 changed; shared hub and navigation surfaces gain the new guide card as they did for Japan and China.",
+      "whatChanged": "A new English-only UK destination guide: 10-day Cairo/Giza/Luxor outline, official sources, a GBP entry-cost table built from GOV.UK figures, and a Klook partner block. No Bengali twin by design.",
+      "whyOneBatch": "The guide, its hero art, official-source registrations and navigation entry are one publishing decision.",
+      "reviewNote": "Every money figure is a GOV.UK Egypt entry-requirement figure dated 1 January 2027; the FCDO against-travel and all-but-essential-travel areas are stated. The eVisas catalogue and $99 figures were deliberately not used."
     }
   }
 }

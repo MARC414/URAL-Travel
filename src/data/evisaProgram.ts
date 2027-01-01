@@ -388,6 +388,7 @@ export const EVISAS_GUIDE_COUNTRY: Record<string, string> = {
   "kashmir-guide": "Pakistan",
   "japan-guide": "Japan",
   "china-guide": "China",
+  "egypt-guide": "Egypt",
 };
 
 /**

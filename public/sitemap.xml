@@ -501,6 +501,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/destinations/china-guide" />
   </url>
   <url>
+    <loc>https://uraltravel.co.uk/destinations/egypt-guide</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uraltravel.co.uk/destinations/egypt-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uraltravel.co.uk/destinations/egypt-guide" />
+  </url>
+  <url>
     <loc>https://uraltravel.co.uk/costs</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>

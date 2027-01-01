@@ -81,6 +81,7 @@ const GLOBAL_AIRPORTS = [
   { label: "Madinah (MED)", code: "MED", city: "Madinah", country: "Saudi Arabia", flag: "🇸🇦" },
   { label: "Doha (DOH)", code: "DOH", city: "Doha", country: "Qatar", flag: "🇶🇦" },
   { label: "Istanbul (IST)", code: "IST", city: "Istanbul", country: "Turkey", flag: "🇹🇷" },
+  { label: "Cairo (CAI)", code: "CAI", city: "Cairo", country: "Egypt", flag: "🇪🇬" },
   { label: "London Heathrow (LHR)", code: "LHR", city: "London", country: "United Kingdom", flag: "🇬🇧" },
   { label: "Islamabad (ISB)", code: "ISB", city: "Islamabad", country: "Pakistan", flag: "🇵🇰" },
   { label: "Paris (CDG)", code: "CDG", city: "Paris", country: "France", flag: "🇫🇷" },

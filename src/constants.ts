@@ -1648,6 +1648,56 @@ export const DESTINATIONS_DATA: DestinationGuide[] = [
       description: "China destination planning guide from the UK",
       code: `{"@context":"https://schema.org","@type":"TouristDestination","name":"China"}`
     }
+  },
+  {
+    id: "egypt-guide",
+    country: "Egypt",
+    title: "Egypt Travel Guide from the UK: Cairo, Giza & the Nile",
+    description: "A flexible Egypt planning guide for UK travellers considering Cairo, Giza and a Nile-side base at Luxor. Use the outline to shape a trip, then check current visa, flight and safety advice for your dates.",
+    bestTimeToVisit: "Choose dates around your interests — October to April is generally the cooler, more comfortable stretch for sightseeing, while May to September is hot and the summer months bring the strongest heat. Check current weather, opening hours and the FCDO safety advice for your exact itinerary before booking.",
+    itinerary: [
+      { day: 1, title: "Arrive in Cairo", activities: ["Keep the first day flexible around arrival time, accommodation and jet-lag recovery.", "Confirm the current transfer from Cairo International (CAI) with your transport provider and check the visa-on-arrival desk or portal details for your arrival terminal."] },
+      { day: 2, title: "Giza Plateau and the Grand Egyptian Museum", activities: ["Check current opening hours and ticket arrangements for the Giza Plateau and the pyramids before fixing a time slot.", "Pair the plateau with the Grand Egyptian Museum if you want one site day; confirm current tickets and entry rules rather than relying on older advice."] },
+      { day: 3, title: "Cairo — Egyptian Museum, Old Cairo, the Citadel", activities: ["Group the Egyptian Museum, Coptic Cairo and the Citadel into a single day to limit cross-city travel.", "Check current opening times and any timed-entry rules; buy from the official ticket desk or an operator you have verified."] },
+      { day: 4, title: "Khan el-Khalili and a flexible Cairo day", activities: ["Use the day for a market walk, a neighbourhood you missed or rest; check current conditions and local guidance before a busy evening.", "If you plan a Nile dinner cruise or a guided city tour, confirm what the price includes and who operates it."] },
+      { day: 5, title: "Fly or take the train to Luxor", activities: ["Compare a short flight from Cairo to Luxor with the overnight sleeper train for time, price and comfort; check current schedules with the operator.", "Leave the afternoon flexible around hotel check-in and the heat of the day."] },
+      { day: 6, title: "Luxor — Karnak and the East Bank", activities: ["Visit Karnak and the East Bank temples in one day; confirm current opening hours and ticket arrangements.", "Start early where the temples are busy and drink more water than you think you need."] },
+      { day: 7, title: "Luxor — the West Bank and Valley of the Kings", activities: ["Plan the Valley of the Kings, Hatshepsut's temple and the West Bank in one morning; check current tickets and which tombs are open.", "Agree the vehicle, guide and price before you set off; confirm what is included and what is not."] },
+      { day: 8, title: "Flexible day — Dendera, Luxor temples or rest", activities: ["Choose a day trip to Dendera or Abydos, a second temple day, or rest, based on current road advice and your pace.", "Check current transport and site opening information before committing to a long day trip."] },
+      { day: 9, title: "Return to Cairo", activities: ["Fly or take the train back to Cairo and keep the evening free for packing and any last shopping.", "Confirm the flight or train time and the transfer to your Cairo hotel or the airport."] },
+      { day: 10, title: "Departure from Cairo (CAI)", activities: ["Check the current airport transfer time against your flight and allow for check-in, security and passport control.", "If you are leaving on an expired visa, remember that leaving after your visa expires carries a fine risk — check the current rules before you travel."] }
+    ],
+    localTransport: [
+      "Intercity: compare a short domestic flight and the sleeper train between Cairo and Luxor for time, price and comfort; check current schedules and luggage terms with the operator.",
+      "City metro and taxis: Cairo has a metro network, and taxis and ride-hailing apps operate across the city; agree the fare or use the app before you set off and confirm pickup rules with the provider.",
+      "Airport access: Cairo International (CAI) is the main gateway; check the current airport transfer options and allow extra time for traffic and security checks.",
+      "Tourist vehicles and guides: agree the vehicle, guide and total price before a day trip; confirm what is included (entry tickets, lunch, tipping) and choose a provider you have verified.",
+      "Nile-side transport: for Luxor and Aswan, compare a driver for the day with a guided tour; confirm current crossing points and site access before you set a fixed schedule."
+    ],
+    budgetBdt: "No whole-trip total is quoted. Compare current flight and intercity fares in GBP for your dates, including any additional fees. Accommodation, meals, local transport and attraction tickets vary by date and travel style; compare current prices and terms before booking.",
+    quickAnswer: "This ten-day outline links Cairo, Giza and Luxor at a deliberately flexible pace. British passport holders travelling to Egypt normally need a visa, and the rules differ by arrival point: approved airports sell a 30-day visa on arrival for US$30 in cash, Cairo has a card-only digital visa on arrival from 1 August 2026 for US$36 including the fee, and a free entry stamp covers short Sharm El-Sheikh resort stays under 15 days (GOV.UK Egypt entry requirements, checked 1 January 2027). Check the FCDO travel advice for your exact route, and compare current flight, ticket and accommodation prices for your dates; this page is not a live price quote and is not a visa decision.",
+    keyFacts: [
+      { label: "Route focus", value: "Cairo, Giza and Luxor — two main bases linked by a short flight or the train" },
+      { label: "Sample duration", value: "Ten flexible days; cut a stop or add nights if the pace feels tight" },
+      { label: "Entry for British citizens", value: "Visa normally needed: US$30 cash visa on arrival (30 days) or US$36 card-only digital visa on arrival at Cairo from 1 Aug 2026 (GOV.UK, checked 1 Jan 2027)" },
+      { label: "Passport rule", value: "Valid at least 6 months beyond your arrival date, with one blank page (GOV.UK, checked 1 Jan 2027)" },
+      { label: "Safety advice", value: "Check FCDO advice before booking — it advises against travel to parts of Egypt and against all but essential travel to others (GOV.UK, checked 1 Jan 2027)" },
+      { label: "Intercity planning", value: "Compare a short domestic flight with the sleeper train between Cairo and Luxor for your dates" }
+    ],
+    faqs: [
+      { question: "Do UK citizens need a visa for Egypt?", answer: "According to GOV.UK, British passport holders travelling to Egypt normally need a visa. Approved airports sell a physical visa on arrival for 30 US dollars in cash (valid up to 30 days), and from 1 August 2026 travellers arriving at Cairo International can buy a digital visa on arrival by card for 36 US dollars including a 6 US dollar service fee. You can also apply online for a tourist e-visa valid for up to 3 months, or through the Egyptian Consulate General in the UK (GOV.UK Egypt entry requirements, checked 1 January 2027). Entry is decided by Egyptian authorities — check current requirements for your passport and arrival point before travelling." },
+      { question: "How much is a visa on arrival in Egypt?", answer: "GOV.UK states that approved airports sell a physical visa on arrival for 30 US dollars, cash only, valid for up to 30 days. From 1 August 2026, travellers arriving at Cairo International Airport can instead buy a digital visa on arrival by card for 36 US dollars, which includes a 6 US dollar digital service fee. GOV.UK also warns that airport agents often charge more than the required 30 US dollars — you do not need to buy from an agent (checked 1 January 2027). Check the current fee at your arrival point before you travel." },
+      { question: "Can I visit Sharm El-Sheikh without a visa?", answer: "GOV.UK says that if you arrive by air at Sharm El-Sheikh and stay for less than 15 days at resorts in Sharm El-Sheikh, Dahab, Nuweiba or Taba, you do not need a visa and get a free entry permission stamp on arrival. If you plan to travel outside those resorts or stay longer than 15 days, you must get a visa. This is a planning note based on GOV.UK's current guidance (checked 1 January 2027), not a visa decision — check the rules for your exact trip." },
+      { question: "Is it safe to travel to Egypt?", answer: "The FCDO publishes current travel advice for Egypt, including areas where it advises against all travel and areas where it advises against all but essential travel. Read the FCDO travel advice for Egypt and check it again close to departure, because it can change (GOV.UK, checked 1 January 2027). This guide is a planning outline and is not a safety assessment." },
+      { question: "What is the best way to travel between Cairo and Luxor?", answer: "Compare a short domestic flight with the overnight sleeper train. A flight saves time; the train can cost less and adds a night of travel. Check current schedules, baggage terms and prices with the operator for your dates before you book, and leave the day of arrival flexible." },
+      { question: "What passport rules apply for Egypt?", answer: "GOV.UK says your passport must have an expiry date at least 6 months after the date you arrive and at least one blank page. Check your passport against those rules before you book, and renew it if needed (GOV.UK Egypt entry requirements, checked 1 January 2027)." },
+      { question: "Do I need travel insurance for Egypt?", answer: "Travel insurance is strongly recommended. The FCDO notes that your travel insurance could be invalidated if you travel against its advice, so read the current FCDO travel advice for Egypt before you book, and check what your policy covers for your itinerary and planned activities." }
+    ],
+    schemaMarkup: {
+      type: "DestinationGuide",
+      description: "Egypt destination planning guide from the UK",
+      code: `{"@context":"https://schema.org","@type":"TouristDestination","name":"Egypt"}`
+    }
   }
 ];
 
