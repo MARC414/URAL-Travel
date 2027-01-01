@@ -115,6 +115,21 @@ const BLOG_FAQ_CONFIGS: Record<
     en: /^\s*Frequently Asked Questions\s*$/i,
     bn: /^\s*সচরাচর জিজ্ঞাসা\s*$/,
   },
+  // 1 January 2027 (doc 17 row 24): the Pakistan eVisa walkthrough gained a
+  // visible 8-question FAQ on today's checked sources, so it now carries
+  // FAQPage schema. English-only post: the Bengali pattern is unused but kept
+  // so the shape matches every other entry.
+  "pakistan-evisa-uk-passport-nadra-online-visa-walkthrough": {
+    en: /^\s*Frequently Asked Questions\s*$/i,
+    bn: /^\s*সচরাচর জিজ্ঞাসা\s*$/,
+  },
+  // 1 January 2027 (doc 17 row 27): the Singapore visa guide was rebuilt on the
+  // ICA Bangladesh page and the Dhaka High Commission's page, and gained a
+  // visible FAQ, so it now carries FAQPage schema.
+  "singapore-visa-guide-bangladesh-agents": {
+    en: /^\s*Frequently Asked Questions\s*$/i,
+    bn: /^\s*সচরাচর জিজ্ঞাসা\s*$/,
+  },
 };
 
 function isNumberedHeading(line: string): boolean {

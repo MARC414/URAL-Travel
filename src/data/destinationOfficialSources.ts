@@ -35,6 +35,11 @@ export const DESTINATION_FLIGHT_SEARCHES: Readonly<Record<string, DestinationFli
     noteEn: "China is a two-city guide covering Shanghai and Beijing. Change the arrival airport to match your route.",
     noteBn: "চীন গাইডে শাংহাই ও বেইজিং—দুই শহর রয়েছে। আপনার রুট অনুযায়ী আগমনের বিমানবন্দর বদলে নিন।",
   },
+  "egypt-guide": {
+    initialTo: "Cairo (CAI)",
+    noteEn: "Egypt is a two-base guide covering Cairo/Giza and Luxor. Change the arrival airport to match your route.",
+    noteBn: "মিসর গাইডে কায়রো/গিজা ও লুক্সর—দুই ঘাঁটি রয়েছে। আপনার রুট অনুযায়ী আগমনের বিমানবন্দর বদলে নিন।",
+  },
 };
 
 /**
@@ -222,6 +227,32 @@ export const DESTINATION_OFFICIAL_SOURCES: Readonly<Record<string, readonly Dest
       labelEn: "China Railway (12306): official high-speed rail ticketing",
       labelBn: "চীন রেল (12306): অফিশিয়াল হাই-স্পিড রেল টিকিটিং",
       url: "https://www.12306.cn/",
+    },
+  ],
+  "egypt-guide": [
+    {
+      category: "entry",
+      labelEn: "GOV.UK: Egypt entry requirements for British citizens (visa on arrival, e-visa, passport rules)",
+      labelBn: "GOV.UK: মিসরে ব্রিটিশ নাগরিকদের প্রবেশের শর্ত (অন-অ্যারাইভাল ভিসা, ই-ভিসা, পাসপোর্ট নিয়ম)",
+      url: "https://www.gov.uk/foreign-travel-advice/egypt/entry-requirements",
+    },
+    {
+      category: "entry",
+      labelEn: "GOV.UK: Egypt travel advice — warnings and insurance, current at 1 January 2027",
+      labelBn: "GOV.UK: মিসর ভ্রমণ পরামর্শ — সতর্কতা ও বীমা, ১ জানুয়ারি ২০২৭ পর্যন্ত হালনাগাদ",
+      url: "https://www.gov.uk/foreign-travel-advice/egypt",
+    },
+    {
+      category: "entry",
+      labelEn: "Egypt Ministry of Interior: official e-Visa portal (visa2egypt.gov.eg)",
+      labelBn: "মিসর স্বরাষ্ট্র মন্ত্রণালয়: অফিশিয়াল ই-ভিসা পোর্টাল (visa2egypt.gov.eg)",
+      url: "https://visa2egypt.gov.eg/eVisa/Home",
+    },
+    {
+      category: "tourism",
+      labelEn: "Consulate General of Egypt in London: visa information and application routes",
+      labelBn: "লন্ডনে মিসরের কনস্যুলেট জেনারেল: ভিসা তথ্য ও আবেদনের পথ",
+      url: "https://egyptconsulate.co.uk/visas/",
     },
   ],
 };

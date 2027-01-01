@@ -49,6 +49,7 @@ export const RESPONSIVE_IMAGE_HEIGHTS: Readonly<Record<string, number>> = {
   "destination_new_york_hero_20261101": 670,
   "destination_kashmir_hero_20261119": 670,
   "destination_japan_fuji": 670,
+  "destination_egypt_pyramids_20270101": 670,
   "destination_paris_hero_20261101": 670,
   "destination_singapore_hero_20261101": 670,
   "destination_thailand_hero_20261101": 670,

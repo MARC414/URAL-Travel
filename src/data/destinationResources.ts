@@ -40,6 +40,11 @@ export const DESTINATION_RELATED_BLOG_SLUGS: Record<string, string[]> = {
     "uk-muslim-travellers-halal-china-japan-guide",
   ],
   "china-guide": ["uk-muslim-travellers-halal-china-japan-guide"],
+  // Egypt is an English-only UK guide too. The eVisas review compares the
+  // official Egyptian portal with a paid intermediary and reaches a verdict on
+  // it, so it is the one published article that genuinely answers the next
+  // question an Egypt reader has about visas.
+  "egypt-guide": ["evisas-service-review-worth-paying-2026"],
 };
 
 /** Partner categories are shown only when they fit a guide's actual itinerary. */
@@ -61,6 +66,11 @@ export const DESTINATION_AFFILIATE_PARTNERS: Record<string, DestinationPartner[]
   // inventory is European and North American museums and attractions.
   "japan-guide": ["klook"],
   "china-guide": ["klook"],
+  // Egypt: Klook lists tours and attraction tickets in Cairo, Giza and Luxor
+  // (Giza and the Grand Egyptian Museum tours, Nile cruises, day trips), which
+  // is what this itinerary needs. Tiqets stays off it for the same reason as
+  // Japan and China: its inventory is European and North American.
+  "egypt-guide": ["klook"],
 };
 
 export const DESTINATION_PARTNER_COPY: Record<

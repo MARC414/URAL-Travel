@@ -66,7 +66,7 @@ export function getBlogAeoSnippet50Words(slug: string, isBn: boolean, fallbackSu
     "maldives-budget-trip-bangladesh-maafushi":
       "Experience the Maldives from Dhaka for under BDT 75,000 per person (flights included) by staying on local inhabited islands like Maafushi and Hulhumalé instead of $500/night private resorts. Bangladeshi citizens receive a free 30-day Visa on Arrival (with free IMUGA QR) and $25 airport speedboat transfers.",
     "singapore-visa-guide-bangladesh-agents":
-      "Bangladeshi citizens must apply for a Singapore Tourist e-Visa (BDT 4,200–6,500; 5–7 working days) through an Embassy-Authorized Visa Agent in Dhaka using Form 14A, a 35x45mm matte photo, a 6-month bank statement (BDT 1,50,000+ balance), and a Letter of Introduction (LOI Form V39A).",
+      "Bangladeshi passport holders need a Singapore entry visa, filed online by an Authorised Visa Agent on the Dhaka High Commission's list or by a local contact in Singapore with a Singpass account. ICA publishes no minimum bank balance (checked 1 January 2027). ICA says 3 working days; Dhaka says at least 5. The SG Arrival Card is free and is not a visa.",
     "top-budget-family-destinations-from-dhaka":
       "The top 6 budget-friendly international family destinations from Dhaka for 2026 ranked by 5-day per-person BDT cost are: 1. Nepal (from BDT 42,000, free VOA), 2. Malaysia (from BDT 68,000, online e-Visa), 3. Thailand (from BDT 72,000), 4. Maldives local islands (from BDT 75,000), 5. Singapore, and 6. Dubai.",
     "singapore-4-day-budget-itinerary-mrt-simplygo-mustafa-halal-guide":
@@ -157,7 +157,7 @@ export function getBlogAeoSnippet50Words(slug: string, isBn: boolean, fallbackSu
     "maldives-budget-trip-bangladesh-maafushi":
       "প্রাইভেট রিসোর্টে লাখ টাকা খরচ না করে মাফুশি (Maafushi) ও হুলহুমালে লোকাল আইল্যান্ডে থেকে ঢাকা থেকে ফ্লাইটসহ মাত্র ৭৫,০০০ টাকার নিচে মালদ্বীপ ভ্রমণ করা যায়। বাংলাদেশিরা পান ফ্রি ৩০ দিনের অন-অ্যারাইভাল ভিসা এবং মাত্র ২৫ ডলারে এয়ারপোর্ট স্পিডবোট ট্রান্সফার।",
     "singapore-visa-guide-bangladesh-agents":
-      "সিঙ্গাপুর ভ্রমণের জন্য বাংলাদেশিদের ঢাকায় অবস্থিত Embassy-Authorized Visa Agent-এর মাধ্যমে ই-ভিসা (খরচ ৪,২০০–৬,৫০০ টাকা; সময় ৫–৭ কর্মদিবস) করতে হয়। আবেদনের জন্য ফর্ম 14A, ৩৫x৪৫ মিমি ম্যাট ছবি, ১.৫ লক্ষ+ টাকার ব্যাংক স্টেটমেন্ট এবং LOI (Form V39A) প্রয়োজন।",
+      "বাংলাদেশি পাসপোর্টধারীর সিঙ্গাপুরে যাওয়ার আগে এন্ট্রি ভিসা লাগে; আবেদন জমা দেন ঢাকার হাই কমিশনের তালিকার Authorised Visa Agent অথবা Singpass থাকা সিঙ্গাপুরের local contact। ICA কোনো ন্যূনতম ব্যাংক ব্যালেন্স প্রকাশ করে না (যাচাই ১ জানুয়ারি ২০২৭)। ICA বলে ৩ কর্মদিবস, ঢাকা বলে অন্তত ৫। SG Arrival Card ফ্রি, ভিসা নয়।",
     "top-budget-family-destinations-from-dhaka":
       "ঢাকা থেকে ২০২৬ সালে পরিবার নিয়ে ভ্রমণের শীর্ষ ৬টি বাজেট-বান্ধব দেশ (৫ দিনের জনপ্রতি খরচ অনুযায়ী): ১. নেপাল (৪২,০০০ টাকা, ফ্রি ভিসা), ২. মালয়েশিয়া (৬৮,০০০ টাকা, অনলাইন ই-ভিসা), ৩. থাইল্যান্ড (৭২,০০০ টাকা), ৪. মালদ্বীপ মাফুশি (৭৫,০০০ টাকা), ৫. সিঙ্গাপুর এবং ৬. দুবাই।",
     "singapore-4-day-budget-itinerary-mrt-simplygo-mustafa-halal-guide":

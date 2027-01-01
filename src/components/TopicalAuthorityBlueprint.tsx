@@ -557,9 +557,9 @@ export const TOPICAL_BLOG_NODES: TopicalBlogNode[] = [
     customerPsychologyBn:
       "LOI (Form V39A) নিয়ে দুশ্চিন্তা দূর করা: সিঙ্গাপুরে পরিচিত কেউ না থাকলে কীভাবে অনুমোদিত এজেন্টের মাধ্যমে বৈধভাবে ভিসা পাবেন তা পরিষ্কারভাবে জানানো।",
     aeoDirectAnswerEn:
-      "Singapore tourist visa applications from Bangladesh must be submitted via Consulate-Authorized Visa Agents in Dhaka/Chattogram with Form 14A, 35x45mm matte photos, a 6-month bank statement (BDT 1,50,000+ balance), and Form V39A (LOI). Total fee is BDT 4,200–6,500 (5–7 working days).",
+      "Singapore entry-visa applications from Bangladesh are filed online by an Authorised Visa Agent on the Dhaka High Commission's list or by a local contact in Singapore with a Singpass account, using Form 14A, a recent photo, the bio-data page copy and Form V39A (LOI). ICA publishes no minimum bank balance; ICA says 3 working days and Dhaka says at least 5.",
     aeoDirectAnswerBn:
-      "সিঙ্গাপুর ভিসার জন্য অনুমোদিত এজেন্টের মাধ্যমে Form 14A, ম্যাট ছবি, ৬ মাসের ব্যাংক স্টেটমেন্ট (১.৫ লক্ষ+ টাকা) ও LOI জমা দিতে হয়; খরচ ৪,২০০–৬,৫০০ টাকা।",
+      "বাংলাদেশ থেকে সিঙ্গাপুরের এন্ট্রি ভিসার আবেদন অনলাইনে জমা দেন ঢাকার হাই কমিশনের তালিকার Authorised Visa Agent, অথবা Singpass থাকা সিঙ্গাপুরের local contact — Form 14A, সাম্প্রতিক ছবি, বায়োডাটা পেজের কপি ও Form V39A (LOI) দিয়ে। ICA কোনো ন্যূনতম ব্যাংক ব্যালেন্স প্রকাশ করে না; ICA বলে ৩ কর্মদিবস, ঢাকা বলে অন্তত ৫।",
     eavTriples: "Singapore Tourist e-Visa BD (Entity) → Submission Channel (Attribute) → Consulate-Authorized Visa Agents Only (Value)",
     targetPath: "/blog/singapore-visa-guide-bangladesh-agents",
     isLiveBlog: false,

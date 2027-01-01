@@ -80,4 +80,9 @@ export const DESTINATION_HERO_IMAGES: Readonly<Record<string, DestinationHeroIma
     altEn: "Illustrative hotel guest room (China destination guide placeholder image)",
     altBn: "হোটেল কক্ষের উদাহরণমূলক চিত্র (চীন গন্তব্য গাইডের প্রস্থানমূলক ছবি)",
   },
+  "egypt-guide": {
+    src: "/assets/images/destination_egypt_pyramids_20270101-1200.webp",
+    altEn: "AI-generated illustration of the Giza pyramids at golden hour with palm trees and camels in the foreground",
+    altBn: "সোনালী আলোয় গিজার পিরামিডের এআই-তৈরি চিত্র, সামনে খেজুর গাছ ও উট",
+  },
 };

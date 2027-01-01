@@ -1,5 +1,6 @@
 import { rssPublicationDate } from "../src/utils/rssPublicationDate";
 import { JapanBudget } from "../src/components/JapanBudget";
+import { EgyptBudget } from "../src/components/EgyptBudget";
 import { HomeEditorialCardsSection } from "../src/components/HomeEditorialCardsSection";
 import { TravellerCheckNote } from "../src/components/TravellerCheckNote";
 import { resolveBookingCtaUrl } from "../src/utils/bookingCta";
@@ -1608,7 +1609,7 @@ function renderResponsiveSearchImage(src: string, alt: string, sizes: string, pr
 
 function renderDestinationOfficialSources(destinationId: string, locale: "en" | "bn"): string {
   const sources = DESTINATION_OFFICIAL_SOURCES[destinationId] ?? [];
-  const isUkGuide = destinationId === "japan-guide" || destinationId === "china-guide";
+  const isUkGuide = destinationId === "japan-guide" || destinationId === "china-guide" || destinationId === "egypt-guide";
   const flightPlanner = isUkGuide && locale === "en"
     ? '<section aria-labelledby="destination-flight-planner"><h2 id="destination-flight-planner">Flights from the UK</h2><p>This guide does not display a live fare. Compare current routes and prices for your departure airport and dates.</p></section>'
     : locale === "bn"
@@ -1726,7 +1727,7 @@ function renderDestinationsHubBody(title: string, description: string, faqSchema
   const guideDetails = DESTINATIONS_DATA.map(
     (guide) => `
       <section>
-        <h3>${escapeHtml(guide.country)} itinerary from Dhaka</h3>
+        <h3>${escapeHtml(guide.country)} itinerary from ${guide.id === "japan-guide" || guide.id === "china-guide" || guide.id === "egypt-guide" ? "the UK" : "Dhaka"}</h3>
         <p>The linked itinerary covers ${guide.itinerary.length} days, with stops including ${guide.itinerary.map((day) => escapeHtml(day.title)).join(", ")}. The page's local transport notes compare ${guide.localTransport.length} ways to move around or between its featured places. Use it to decide whether the pace fits your dates before checking current schedules and local access.</p>
       </section>`
   ).join("");
@@ -2572,7 +2573,9 @@ function buildAllRoutes(): PrerenderRoute[] {
         name: destHubTitle,
         description: destHubDesc,
         items: DESTINATIONS_DATA.map((d) => ({
-          name: `${d.country} destination guide from Bangladesh`,
+          // UK-market guides are written for readers planning from the UK, so
+          // naming them "from Bangladesh" would mislabel the collection entry.
+          name: `${d.country} destination guide from ${d.id === "japan-guide" || d.id === "china-guide" || d.id === "egypt-guide" ? "the UK" : "Bangladesh"}`,
           url: `${BASE_URL}/destinations/${d.id}`,
           description: d.quickAnswer,
         })),
@@ -2605,6 +2608,8 @@ function buildAllRoutes(): PrerenderRoute[] {
         ? "Japan Tour Itinerary & Travel Plan from the UK | URAL"
         : d.id === "china-guide"
         ? "China Travel Guide from the UK: Shanghai & Beijing | URAL"
+        : d.id === "egypt-guide"
+        ? "Egypt Travel Guide from the UK: Cairo, Giza & Luxor | URAL"
         : `${d.country} Tour Itinerary & Travel Plan from Bangladesh | URAL`;
     const description =
       d.id === "nepal-guide"
@@ -2629,11 +2634,13 @@ function buildAllRoutes(): PrerenderRoute[] {
         ? "Plan a Japan trip from the UK covering Tokyo, Osaka and Kyoto. Check 90-day visa-free visits for British citizens, the JR Pass, and seasonal planning."
         : d.id === "china-guide"
         ? "Plan a China trip from the UK covering Shanghai and Beijing. Check the visa-free entry for British passports, high-speed rail, and seasonal planning."
+        : d.id === "egypt-guide"
+        ? "Plan an Egypt trip from the UK covering Cairo, Giza and Luxor. Check visa on arrival, the Cairo digital visa, FCDO safety advice and seasonal planning."
         : `Find tourist route plans, day-by-day itineraries and local planning notes. Check current costs, access and schedules for your dates.`;
     const extraNodes: Record<string, unknown>[] = [
       touristTripSchema({
         url: destUrl,
-        name: `${d.country} destination guide from ${d.id === "japan-guide" || d.id === "china-guide" ? "the UK" : "Dhaka"}`,
+        name: `${d.country} destination guide from ${d.id === "japan-guide" || d.id === "china-guide" || d.id === "egypt-guide" ? "the UK" : "Dhaka"}`,
         description,
         country: d.country,
         places: d.itinerary?.map((p) => p.title) || [d.country],
@@ -2665,16 +2672,16 @@ function buildAllRoutes(): PrerenderRoute[] {
           <ol>${d.itinerary.map((day) => `<li><strong>Day ${escapeHtml(String(day.day))} — ${escapeHtml(day.title)}:</strong> ${day.activities.map(escapeHtml).join("; ")}</li>`).join("")}</ol>
           <h2>Local transport options</h2>
           <ul>${d.localTransport.map((option) => `<li>${escapeHtml(option)}</li>`).join("")}</ul>
-          ${d.id === "japan-guide" ? renderToStaticMarkup(React.createElement(JapanBudget)) : `<p><strong>Budget planning note:</strong> ${escapeHtml(d.budgetBdt)}. Review international flights and current entry rules separately.</p>`}
+          ${d.id === "japan-guide" ? renderToStaticMarkup(React.createElement(JapanBudget)) : d.id === "egypt-guide" ? renderToStaticMarkup(React.createElement(EgyptBudget)) : `<p><strong>Budget planning note:</strong> ${escapeHtml(d.budgetBdt)}. Review international flights and current entry rules separately.</p>`}
           ${d.id === "japan-guide" ? `<section><h2>Where to stay</h2><ul><li><a href="/hotels/tokyo-hotels">Tokyo hotel area guide</a></li><li><a href="/hotels/osaka-hotels">Osaka hotel area guide</a></li><li><a href="/hotels/kyoto-hotels">Kyoto hotel area guide</a></li></ul><p><a href="/blog/mount-fuji-lake-kawaguchiko-day-tour-from-tokyo">Mount Fuji and Lake Kawaguchiko day tour guide</a></p></section>` : d.id === "china-guide" ? `<section><h2>Where to stay</h2><ul><li><a href="/hotels/shanghai-hotels">Shanghai hotel area guide</a></li><li><a href="/hotels/beijing-hotels">Beijing hotel area guide</a></li></ul></section>` : ""}
           ${renderToStaticMarkup(React.createElement(EvisaDestinationPlacement, { guideId: d.id, lang: "en" }))}
           ${renderDestinationOfficialSources(d.id, "en")}
           ${d.id === "london-guide" ? '<p><a href="/experiences/europe?city=london">Explore London activities and experiences</a></p>' : d.id === "italy-guide" ? '<p><a href="/experiences/europe?city=rome-italy">Explore Italy activities and experiences</a></p>' : d.id === "paris-guide" ? '<p><a href="/experiences/europe?city=paris">Explore Paris activities and experiences</a></p>' : d.id === "new-york-guide" ? '<p><a href="/experiences/europe?city=new-york">Explore New York City activities and experiences</a></p>' : ""}
           <section>
-            <h2>${escapeHtml(d.country)} key facts for ${d.id === "japan-guide" || d.id === "china-guide" ? "UK travellers" : "travelers from Bangladesh"}</h2>
+            <h2>${escapeHtml(d.country)} key facts for ${d.id === "japan-guide" || d.id === "china-guide" || d.id === "egypt-guide" ? "UK travellers" : "travelers from Bangladesh"}</h2>
             <ul>${d.keyFacts.map((fact) => `<li><strong>${escapeHtml(fact.label)}:</strong> ${escapeHtml(fact.value)}</li>`).join("")}</ul>
           </section>
-          ${renderLandingFaqs(`${d.id}-faqs`, `${d.country} itinerary questions for ${d.id === "japan-guide" || d.id === "china-guide" ? "UK travellers" : "Bangladeshi travelers"}`, dFaq)}
+          ${renderLandingFaqs(`${d.id}-faqs`, `${d.country} itinerary questions for ${d.id === "japan-guide" || d.id === "china-guide" || d.id === "egypt-guide" ? "UK travellers" : "Bangladeshi travelers"}`, dFaq)}
         </article>
       `,
     });

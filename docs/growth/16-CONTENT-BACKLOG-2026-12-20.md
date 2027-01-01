@@ -53,9 +53,9 @@ Ordered by: money first, then live accuracy risk, then cluster depth.
 
 | # | Item | State checked 20 Dec | Why here |
 |---|---|---|---|
-| 12 | Egypt destination + visa page | **0 pages** | UK needs a visa, eVisas $99, zero Klook hotels so nothing competes |
+| 12 | Egypt destination + visa page | **Live 1 Jan 2027** — `/destinations/egypt-guide` (English-only UK guide; no `/visa/egypt-visa` by design). Dropped the "eVisas $99" line: GOV.UK publishes US$30 cash visa on arrival and a US$36 card-only Cairo digital visa from 1 Aug 2026 | UK needs a visa, zero Klook hotels so nothing competes |
 | 13 | India destination + visa page | **0 pages** | Same as Egypt |
-| 14 | UK Umrah visa guide: apply English-only decision | Still bilingual (`titleBn` present) | Owner decided English-only on 19 Dec. Not yet applied |
+| 14 | UK Umrah visa guide: apply English-only decision | **Applied 1 Jan 2027** — `uk-passport-umrah-visa-eta-evisa-waiver-step-by-step` is English-only: `englishOnly: true`, every Bengali front-matter field and the `<!-- lang:bn -->` body section removed, slug added to `ENGLISH_ONLY_BLOG_SLUGS`, `/bn/blog/uk-passport-umrah-visa-eta-evisa-waiver-step-by-step` approved in `allowedRemovedPaths`. Build 195 EN + 179 BN; `test:blog-locale-gate` 6/6 (11 English-only) | Owner decided English-only on 19 Dec; applied on doc 17 row 28. The English article is unchanged |
 
 ### Tier 5 — Explicitly dropped
 

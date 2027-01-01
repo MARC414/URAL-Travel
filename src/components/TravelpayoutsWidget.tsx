@@ -558,7 +558,7 @@ const ROUTE_DATABASE = {
     ],
   },
   SIN: {
-    visaNote: 'Singapore e-Visa required via authorized local visa agent in Dhaka (5–7 working days)',
+    visaNote: 'Singapore e-Visa via an Authorised Visa Agent in Dhaka or a local contact (ICA: 3 working days; Dhaka: at least 5)',
     visaBadge: 'Singapore e-Visa',
     bestWindow: 'Book 35–60 days before travel for best Changi Airport rates',
     terminalTip: 'All direct flights land at Singapore Changi Airport (MRT straight to city)',

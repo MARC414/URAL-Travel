@@ -496,6 +496,7 @@ const singaporeDestImg = "/assets/images/singapore_destination_1790387270177-120
 const maldivesDestImg = "/assets/images/maldives_destination_1790387286896-1200.webp";
 const japanDestImg = "/assets/images/destination_japan_fuji-1200.webp";
 const chinaDestImg = "/assets/images/hotel_guide_guest_room_20261101-1200.webp";
+const egyptDestImg = "/assets/images/destination_egypt_pyramids_20270101-1200.webp";
 const blogHeroBannerImg = "/assets/images/blog_editorial_hero_banner_1790429994056-1200.webp";
 const umrahMakkahImg = "/assets/images/umrah_makkah_haram_guide_1790430007679-1200.webp";
 type SectionType = "uk" | "ukUmrah" | "bangladesh" | "home" | "flights" | "hotels" | "visa" | "visaFree" | "destinations" | "experiences" | "attractions" | "umrah" | "banking" | "kkdayHotels" | "costs" | "tools" | "blog" | "contact" | "sitemap" | "preDeparture" | "resources" | "glossary" | "privacy" | "about" | "partners" | "visaAssistance" | "notFound";
@@ -1680,7 +1681,7 @@ export default function App() {
         description: seoDescription,
         inLanguage: pageLanguage,
         items: DESTINATIONS_DATA.map((d) => ({
-          name: `${d.country} destination guide from Bangladesh`,
+          name: `${d.country} destination guide from ${d.id === "japan-guide" || d.id === "china-guide" || d.id === "egypt-guide" ? "the UK" : "Bangladesh"}`,
           url: siteUrl(`/destinations/${d.id}`, lang),
           description: d.quickAnswer,
         })),
@@ -1715,6 +1716,8 @@ export default function App() {
         ? "Japan Tour Itinerary & Travel Plan from the UK | URAL"
         : activeDes.id === "china-guide"
         ? "China Travel Guide from the UK: Shanghai & Beijing | URAL"
+        : activeDes.id === "egypt-guide"
+        ? "Egypt Travel Guide from the UK: Cairo, Giza & Luxor | URAL"
         : `${activeDes.country} Tour Itinerary & Travel Plan from Bangladesh | URAL`;
       seoDescription = activeDes.id === "nepal-guide"
         ? "Plan a flexible Nepal trip around Kathmandu, nearby heritage sites and Pokhara. Check current entry, transport, access and cost details for your dates."
@@ -1740,6 +1743,8 @@ export default function App() {
         ? "Plan a Japan trip from the UK covering Tokyo, Osaka and Kyoto. Check 90-day visa-free visits for British citizens, the JR Pass, and seasonal planning."
         : activeDes.id === "china-guide"
         ? "Plan a China trip from the UK covering Shanghai and Beijing. Check the visa-free entry for British passports, high-speed rail, and seasonal planning."
+        : activeDes.id === "egypt-guide"
+        ? "Plan an Egypt trip from the UK covering Cairo, Giza and Luxor. Check visa on arrival, the Cairo digital visa, FCDO safety advice and seasonal planning."
         : `Find tourist route plans, day-by-day itineraries, local transport guides, and estimated daily spends in BDT.`;
 
       let schemaObj: any = undefined;
@@ -3088,6 +3093,18 @@ export default function App() {
                     path: "/destinations/china-guide",
                     bgImg: chinaDestImg,
                     alt: "Illustrative hotel guest room shown as a placeholder image for the China destination guide.",
+                  },
+                  {
+                    city: "Cairo",
+                    country: "Egypt",
+                    tag: isBn
+                      ? "ব্রিটিশ পাসপোর্টে ভিসা লাগে: অন-অ্যারাইভালে US$30 নগদ, কায়রোতে কার্ডে US$36 ডিজিটাল ভিসা (১ আগস্ট ২০২৬ থেকে)। কায়রো, গিজা ও লুক্সর।"
+                      : "British passports need a visa: US$30 cash on arrival, or US$36 card-only digital visa on arrival at Cairo from 1 Aug 2026. Cairo, Giza and Luxor.",
+                    code: "egypt-guide",
+                    img: "🇪🇬",
+                    path: "/destinations/egypt-guide",
+                    bgImg: egyptDestImg,
+                    alt: "AI-generated illustration of the Giza pyramids at golden hour with palm trees and camels.",
                   },
 
                 ].map((dest, idx) => (

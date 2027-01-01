@@ -43,7 +43,7 @@ export type OfficialSourceSector =
 
 export type OfficialSourceCountry =
   | "BD" | "SA" | "AE" | "TH" | "MY" | "SG" | "MV" | "KE" | "LK" | "NP" | "IN" | "PK"
-  | "GB" | "EU" | "DE" | "FR" | "IT" | "TR" | "US" | "INTL" | "JP" | "CN";
+  | "GB" | "EU" | "DE" | "FR" | "IT" | "TR" | "US" | "INTL" | "JP" | "CN" | "EG";
 
 /** Who publishes the website. Shown as the badge on each organisation card. */
 export type OfficialSourceKind = "government" | "press" | "international" | "portal" | "operator" | "community";
@@ -184,6 +184,7 @@ export const OFFICIAL_SOURCE_COUNTRIES: Readonly<
   INTL: { en: "International organisations", bn: "আন্তর্জাতিক সংস্থা", aliases: ["international", "icao", "who", "আন্তর্জাতিক"] },
   JP: { en: "Japan", bn: "জাপান", aliases: ["japan", "tokyo", "osaka", "kyoto", "jr", "jrpass", "jp", "jpn", "japan rail", "জাপান", "টোকিও", "ওসাকা", "ক্যোতো"] },
   CN: { en: "China", bn: "চীন", aliases: ["china", "chinese", "shanghai", "beijing", "guangzhou", "চীন", "শাংহাই", "বেইজিং", "ক্যাংতু"] },
+  EG: { en: "Egypt", bn: "মিসর", aliases: ["egypt", "egyptian", "cairo", "giza", "luxor", "nile", "মিসর", "কায়রো", "গিজা", "লুক্সর"] },
 };
 
 export interface OfficialOrganisation {
@@ -276,6 +277,7 @@ export const OFFICIAL_ORGANISATIONS: readonly OfficialOrganisation[] = [
   org("my-rapid-kl", "Rapid KL", "র‍্যাপিড কেএল (Rapid KL)", "operator", "MY", "transport", ["myrapid.com.my"]),
   // Singapore
   org("sg-ica", "Singapore Immigration & Checkpoints Authority (ICA)", "সিঙ্গাপুর ইমিগ্রেশন অ্যান্ড চেকপয়েন্টস অথরিটি (ICA)", "government", "SG", "visa", ["ica.gov.sg", "eservices.ica.gov.sg"]),
+  org("sg-high-commission-dhaka", "Singapore High Commission, Dhaka", "সিঙ্গাপুর হাই কমিশন, ঢাকা", "government", "SG", "visa", ["dhaka.mfa.gov.sg"]),
   org("sg-lta", "Singapore Land Transport Authority (LTA)", "সিঙ্গাপুর ল্যান্ড ট্রান্সপোর্ট অথরিটি (LTA)", "government", "SG", "transport", ["lta.gov.sg"]),
   // Maldives
   org("mv-immigration", "Maldives Immigration", "মালদ্বীপ ইমিগ্রেশন", "government", "MV", "visa", ["immigration.gov.mv", "imuga.immigration.gov.mv"]),
@@ -336,6 +338,9 @@ export const OFFICIAL_ORGANISATIONS: readonly OfficialOrganisation[] = [
   org("jp-jr-pass", "Japan Rail Pass (official JR Pass site)", "জাপান রেল পাস (অফিসিয়াল জেআর পাস সাইট)", "operator", "JP", "transport", ["japanrailpass.net"]),
   // China
   org("cn-china-railways", "China Railway (official 12306 ticketing portal)", "চীন রেলওয়ে (অফিশিয়াল ১২৩০৬ টিকিটিং পোর্টাল)", "government", "CN", "transport", ["12306.cn"]),
+  // Egypt
+  org("eg-evisa", "Egypt Ministry of Interior — Electronic Visa Portal", "মিসর স্বরাষ্ট্র মন্ত্রণালয় — ইলেকট্রনিক ভিসা পোর্টাল", "government", "EG", "visa", ["visa2egypt.gov.eg"]),
+  org("eg-consulate-london", "Consulate General of the Arab Republic of Egypt in London", "লন্ডনে আরব প্রজাতন্ত্র মিসরের কনস্যুলেট জেনারেল", "government", "EG", "visa", ["egyptconsulate.co.uk"]),
 ];
 
 /** host -> organisation. Built once; a host may belong to one organisation only. */

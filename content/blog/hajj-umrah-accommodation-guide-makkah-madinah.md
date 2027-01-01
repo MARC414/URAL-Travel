@@ -4,8 +4,8 @@ status: scheduled
 publishDate: "2026-11-10"
 title: "Hajj and Umrah Accommodation: How to Choose Where You Sleep"
 titleBn: "হজ্জ ও ওমরাহর আবাসন: কোথায় ঘুমাবেন তা কীভাবে ঠিক করবেন"
-summary: "Checked 8 November 2026: the whole accommodation picture for both holy cities in one place — Makkah's three zones, Madinah's four Markazia sides, the four factors that decide comfort, and when to book."
-summaryBn: "৮ নভেম্বর ২০২৬-এ যাচাই করা: দুই পবিত্র শহরের আবাসনের পুরো চিত্র এক জায়গায়—মক্কার তিন জোন, মদিনার চার মারকাজিয়া পাশ, আরাম ঠিক করে দেওয়া চারটি বিষয়, আর কখন বুক করবেন।"
+summary: "Checked 8 November 2026: the whole accommodation picture for both holy cities in one place — Makkah's three zones, Madinah's four Markazia sides, the four factors that decide comfort, and when to book. Added 1 January 2027: an all-inclusive vs room-only vs half board table built from Nusuk Umrah package pages, and a six-point family-room check."
+summaryBn: "৮ নভেম্বর ২০২৬-এ যাচাই করা: দুই পবিত্র শহরের আবাসনের পুরো চিত্র এক জায়গায়—মক্কার তিন জোন, মদিনার চার মারকাজিয়া পাশ, আরাম ঠিক করে দেওয়া চারটি বিষয়, আর কখন বুক করবেন। ১ জানুয়ারি ২০২৭-এ যোগ: নুসুক উমরাহর প্যাকেজ পেজ দেখে অল-ইনক্লুসিভ বনাম রুম-ওনলি বনাম হাফ বোর্ডের টেবিল, আর ছয়-দফা ফ্যামিলি-রুম যাচাই।"
 category: Hajj & Umrah
 categoryBn: হজ্জ ও ওমরাহ
 journeyStage: prepare
@@ -13,18 +13,18 @@ author: Farhan Momen (Founder & Travel Editor)
 authorBn: ফারহান মোমেন (ফাউন্ডার ও ট্রাভেল এডিটর)
 readTime: 13 min read
 readTimeBn: ১৩ মিনিট পঠন
-updatedAt: "2026-11-08"
+updatedAt: "2027-01-01"
 coverImage: hotel_cluster_pillar_20261108
 coverAltEn: The marble plaza and hotel towers around the Haram at dusk.
 coverAltBn: সন্ধ্যায় হারামের চারপাশে মার্বেল চত্বর ও হোটেল টাওয়ার।
 seoTitle: "Hajj and Umrah Accommodation: Makkah and Madinah (2026)"
-seoDescription: "Where to sleep in Makkah and Madinah: the three Makkah zones, four Madinah Markazia sides, vertical transit, quad rooms, gate access and booking lead times."
+seoDescription: "Where to sleep in Makkah and Madinah: three zones, four Markazia sides, quad rooms, gate access and an all-inclusive vs room-only rate table."
 seoTitleBn: "হজ্জ ও ওমরাহর আবাসন গাইড: মক্কা ও মদিনা (২০২৬)"
 seoDescriptionBn: "মক্কা ও মদিনায় কোথায় ঘুমাবেন ঠিক করুন: মক্কার তিন জোন, মদিনার চার মারকাজিয়া পাশ, উল্লম্ব চলাচল, কোয়াড রুমের বিন্যাস, গেটে প্রবেশ আর কত আগে বুক করবেন।"
 snippet: "Accommodation decides how much energy you bring to worship. In Makkah the choice is between the Clock Tower towers, the ground-level Jabal Omar blocks, and the shuttle zones; in Madinah it is which side of the Markazia you sleep on, because the gates are assigned by sector. Judge every hotel on four things — real walking time rather than map metres, vertical transit at prayer time, what the room actually contains, and which gate you will use — and book three to six months ahead for Ramadan, Hajj and the December season."
 snippetBn: "আবাসনই ঠিক করে দেয় ইবাদতে আপনি কতটা শক্তি নিয়ে যাবেন। মক্কায় পছন্দ ক্লক টাওয়ারের টাওয়ার, মাটির স্তরের জাবাল ওমর ব্লক আর শাটল জোনের মধ্যে; মদিনায় পছন্দ কোন পাশের মারকাজিয়ায় ঘুমাবেন, কারণ গেট সেক্টর অনুযায়ী বরাদ্দ। প্রতিটি হোটেল চারটি বিষয়ে বিচার করুন—ম্যাপের মিটার নয় আসল হাঁটার সময়, নামাজের সময় উল্লম্ব চলাচল, রুমে আসলে কী আছে, আর কোন গেট ব্যবহার করবেন—আর রমজান, হজ্জ ও ডিসেম্বর মৌসুমের জন্য তিন থেকে ছয় মাস আগে বুক করুন।"
-faqHeadingEn: "7. Frequently Asked Questions"
-faqHeadingBn: "৭. সচরাচর জিজ্ঞাসা"
+faqHeadingEn: "8. Frequently Asked Questions"
+faqHeadingBn: "৮. সচরাচর জিজ্ঞাসা"
 audience: bd
 aeoSummary: "Accommodation decides how much energy you bring to worship, so choose it on the journey, not the star rating. In Makkah the choice is between the Clock Tower towers, the ground-level Jabal Omar blocks and the shuttle zones; in Madinah it is which side of the Markazia you sleep on, because the gates are assigned by sector. Judge every hotel on four things — real walking time rather than map metres, vertical transit at prayer time, what the room actually contains, and how many lifts serve how many floors. Then book early: Ramadan's last ten nights, Hajj season and the December holidays run three to six months ahead (checked 8 Nov 2026)."
 aeoSummaryBn: "আবাসনই ঠিক করে দেয় ইবাদতে কত শক্তি নিয়ে যাবেন, তাই তারকা-রেটিং নয় — যাত্রাটা দেখে বাছুন। মক্কায় বেছে নিতে হয় ক্লক টাওয়ারের টাওয়ার, সমতল জাবাল ওমর ব্লক আর শাটল জোনের মধ্যে; মদিনায় কোন দিকের মারকাজিয়ায় ঘুমাবেন, কারণ গেট নির্ধারিত হয় সেক্টর ধরে। প্রতিটি হোটেল চারটি বিষয়ে বিচার করুন — ম্যাপের মিটার নয় আসল হাঁটার সময়, নামাজের সময় উল্লম্ব চলাচল, ঘরে আসলে কী আছে, আর কত তলায় কতগুলো লিফট। তারপর আগেভাগে বুক করুন: রমজানের শেষ দশ রাত, হজ্জ মৌসুম ও ডিসেম্বরের ছুটিতে তিন থেকে ছয় মাস আগে (৮ নভেম্বর ২০২৬-এ যাচাই)।"
@@ -48,6 +48,9 @@ references:
   - name: "Nusuk — official pilgrim platform for permits, accommodation and services"
     nameBn: "নুসুক — পারমিট, আবাসন ও সেবার অফিসিয়াল হাজি প্ল্যাটফর্ম"
     url: "https://www.nusuk.sa"
+  - name: "Nusuk Umrah — Ministry platform: package pages list each service as included or available at additional fees; comprehensive packages cover visa, flights, Makkah and Madinah accommodation, meals, intercity transport and guidance (checked 1 January 2027)"
+    nameBn: "নুসুক উমরাহ — মন্ত্রণালয়ের প্ল্যাটফর্ম: প্যাকেজ পেজে প্রতিটি সেবা included না available at additional fees বলে চিহ্নিত; কম্প্রিহেনসিভ প্যাকেজে ভিসা, ফ্লাইট, মক্কা ও মদিনার আবাসন, খাবার, আন্তঃনগর যাতায়াত ও গাইড থাকে (১ জানুয়ারি ২০২৭-এ যাচাই)"
+    url: "https://umrah.nusuk.sa/"
   - name: "Saudi Ministry of Hajj and Umrah — Umrah permit application service"
     nameBn: "সৌদি হজ্জ ও ওমরাহ মন্ত্রণালয় — ওমরাহ পারমিট আবেদন সেবা"
     url: "https://haj.gov.sa/en/E-Services/Umrah-Permit-Application"
@@ -170,7 +173,35 @@ The accommodation plan only works if the transit plan does. The Haramain train i
 
 If you are still early in planning and want the budget side first, start with the [DIY Umrah planning hub](/umrah) and the visa-and-registration walk-through, then come back to accommodation with a number in hand.
 
-7. Frequently Asked Questions
+
+## All-inclusive, room-only or half board: what a hotel rate actually includes
+
+"All-inclusive" is a package phrase, and a Makkah or Madinah hotel rate is quoted on a board basis. They are not the same question, and mixing them is how a cheap headline turns into a costly trip. Nusuk Umrah's package pages, read on **1 January 2027**, list each service as either included or available at an additional fee, so the column that matters is the one an operator or hotel will put in writing.
+
+| What you are quoted | What is normally in the price | What is extra | Ask before you pay |
+| --- | --- | --- | --- |
+| **Room-only (no meals)** | The room and its occupancy; taxes as stated | Every meal, water, transfers, parking | Whether the quoted total includes municipality tax and service charge |
+| **Room with breakfast** | The room plus breakfast, usually served as a buffet in the hotel restaurant | Lunch, dinner, room service, extra occupants' breakfast | How many registered guests the breakfast covers, and the serving hours around Fajr |
+| **Half board** | Breakfast and one main meal | The other meal, drinks, ziyarah, transfers | Whether the main meal is a set menu or a buffet, and whether it can move to Suhoor in Ramadan |
+| **Full board** | Breakfast, lunch and dinner | Drinks, snacks, transfers, ziyarah | Whether meals are in the same restaurant every day and the timings in Ramadan |
+| **Package "all-inclusive"** | What the operator writes down — typically flights, visa processing, hotels, transfers and some meals, as in Nusuk Umrah's comprehensive packages (visa, flights, Makkah and Madinah accommodation, meals, intercity transport, guidance) | Whatever is left out of the written list: certain meals, ziyarah, extra beds, insurance | A written inclusions list naming hotel, room type, occupancy, nights and meal basis |
+
+**The word "all-inclusive" has no fixed legal meaning in Saudi hotel pricing.** Nusuk Umrah's own package page shows the honest version of the idea — a list of services, each marked included or available at additional fees — so ask any operator or hotel for that list in writing. Our [UK Umrah packages guide](/blog/uk-umrah-packages-atol-operator-checks) has the full inclusions checklist for operators; the table above is the hotel side of the same question.
+
+## The family-room check before you book
+
+A family room is not defined by the word "family". Ask for these six points in writing, then compare the all-in nightly total rather than the headline:
+
+1. **How many registered guests are included** in the rate, and how many beds that buys you.
+2. **Bed count and bed type** — four permanent singles, or two beds plus folding cots (the [family and elderly hotels guide](/blog/family-elderly-umrah-hotels-ground-access) explains why that difference decides the stay).
+3. **Breakfast scope for extra occupants** — a rate that includes breakfast for two is not a family rate for four; extra breakfasts are commonly charged per person, per day.
+4. **Whether children stay free or half price**, and to what age.
+5. **Room size in square metres and number of bathrooms** — one bathroom for four people is the first morning bottleneck.
+6. **Connecting or adjacent rooms**, if the group needs two rooms; the stock is small in Ramadan and the December holidays.
+
+Add the extras to the room rate before you compare: an extra bed, breakfast for the third and fourth occupants and any municipality tax can move a cheaper room above the next category, and the arithmetic is the same one set out in our family and elderly hotels guide's check-in charges section.
+
+8. Frequently Asked Questions
 Which is better in Makkah: the Clock Tower, Jabal Omar or a shuttle hotel?
 It depends on the group. The Clock Tower gives the shortest horizontal distance and indoor access at the cost of lift queues; Jabal Omar gives a steadier, flatter walk and better step-free access; the shuttle zones give space and price at the cost of a bus timetable that stops before each prayer.
 How far in advance should I book an Umrah hotel?
@@ -185,6 +216,10 @@ Is a shuttle hotel workable for a first-time pilgrim?
 It is workable if someone in the group is comfortable managing timetables and walking the final stretch from the terminal. For a first visit, a walkable block usually removes enough uncertainty to be worth the extra cost.
 What should I check in the room description before paying?
 The number of permanent beds and the room size. Two real beds plus two folding cots is not a quad room for four adults, and it matters most for elderly travellers who need a supportive mattress and clear floor space.
+Is "all-inclusive" the same as a room rate with meals in Makkah?
+No. A hotel rate is quoted on a board basis — room-only, breakfast, half board or full board — while "all-inclusive" is a package phrase with no fixed legal meaning in Saudi hotel pricing. Nusuk Umrah's package pages list each service as included or available at additional fees, so ask for that list in writing (checked 1 January 2027).
+Does a family room rate include breakfast for four?
+Usually not. A breakfast-included rate often covers only the two registered guests, and the third and fourth occupants pay at the restaurant door. Ask how many guests the rate covers, the bed count and the room size, then compare the all-in nightly total rather than the headline (checked 1 January 2027).
 
 <!-- lang:bn -->
 
@@ -254,7 +289,35 @@ The number of permanent beds and the room size. Two real beds plus two folding c
 
 পরিকল্পনার একেবারে শুরুতে থাকলে আর আগে বাজেটের দিকটা দেখতে চাইলে [DIY ওমরাহ প্ল্যানিং হাব](/umrah) ও ভিসা-রেজিস্ট্রেশনের ধাপগুলো দিয়ে শুরু করুন, তারপর হাতে একটি সংখ্যা নিয়ে আবাসনে ফিরুন।
 
-৭. সচরাচর জিজ্ঞাসা
+
+## অল-ইনক্লুসিভ, রুম-ওনলি নাকি হাফ বোর্ড: হোটেলের রেটে আসলে কী থাকে
+
+"অল-ইনক্লুসিভ" প্যাকেজের শব্দ, আর মক্কা-মদিনার হোটেলের রেট বলা হয় বোর্ড বেসিসে। দুটো এক প্রশ্ন নয়, আর এই গুলিয়ে ফেলার কারণেই সস্তা শিরোনাম ব্যয়বহুল সফরে বদলে যায়। নুসুক উমরাহর প্যাকেজ পেজগুলো, **১ জানুয়ারি ২০২৭**-এ পড়া, প্রতিটি সেবাকে হয় অন্তর্ভুক্ত না হয় অতিরিক্ত ফি-তে পাওয়া যায় বলে তালিকাভুক্ত করে — তাই আসল কলামটি হলো সেটি, যা অপারেটর বা হোটেল লিখিতভাবে দেবে।
+
+| কোনটি কোট করা হচ্ছে | দামে সাধারণত যা থাকে | যা অতিরিক্ত | টাকা দেওয়ার আগে যা জিজ্ঞাসা করবেন |
+| --- | --- | --- | --- |
+| **রুম-ওনলি (খাবার ছাড়া)** | রুম ও তার occupancy; উল্লিখিত কর | প্রতিটি খাবার, পানি, যাতায়াত, পার্কিং | কোট করা মোটের মধ্যে পৌর ট্যাক্স ও সার্ভিস চার্জ আছে কি না |
+| **ব্রেকফাস্টসহ রুম** | রুম ও ব্রেকফাস্ট, সাধারণত হোটেলের রেস্টুরেন্টে বুফে | দুপুর, রাতের খাবার, রুম সার্ভিস, বাড়তি অতিথির ব্রেকফাস্ট | ব্রেকফাস্ট কতজন নিবন্ধিত অতিথির জন্য, আর ফজরের আশপাশে সময়সূচি কী |
+| **হাফ বোর্ড** | ব্রেকফাস্ট ও একটি প্রধান খাবার | অন্য খাবার, পানীয়, জিয়ারত, যাতায়াত | প্রধান খাবার সেট মেনু নাকি বুফে, আর রমজানে সেটি সেহরিতে সরানো যায় কি না |
+| **ফুল বোর্ড** | ব্রেকফাস্ট, দুপুর ও রাতের খাবার | পানীয়, নাশতা, যাতায়াত, জিয়ারত | প্রতিদিন একই রেস্টুরেন্টে খাবার কি না, আর রমজানে সময় কী |
+| **প্যাকেজ "অল-ইনক্লুসিভ"** | অপারেটর যা লিখে দেয় — সাধারণত ফ্লাইট, ভিসা প্রসেসিং, হোটেল, যাতায়াত ও কিছু খাবার, যেমন নুসুক উমরাহর কম্প্রিহেনসিভ প্যাকেজে (ভিসা, ফ্লাইট, মক্কা ও মদিনার আবাসন, খাবার, আন্তঃনগর যাতায়াত, গাইড) | লিখিত তালিকার বাইরের সবকিছু: কিছু খাবার, জিয়ারত, বাড়তি বিছানা, বীমা | হোটেল, রুমের ধরন, occupancy, রাত ও খাবারের ধরন উল্লেখ করা লিখিত inclusions তালিকা |
+
+**সৌদি হোটেল মূল্যে "অল-ইনক্লুসিভ" শব্দের কোনো নির্দিষ্ট আইনি অর্থ নেই।** নুসুক উমরাহর নিজের প্যাকেজ পেজটাই ধারণাটির সৎ রূপ দেখায় — সেবার তালিকা, প্রতিটি "included" না "available at additional fees" বলে চিহ্নিত — তাই যে অপারেটর বা হোটেলের কাছেই যান, সেই তালিকা লিখিতভাবে চান। অপারেটরদের জন্য সম্পূর্ণ inclusions চেকলিস্ট আছে আমাদের [UK উমরাহ প্যাকেজ গাইডে](/blog/uk-umrah-packages-atol-operator-checks); উপরের টেবিলটি একই প্রশ্নের হোটেলের দিক।
+
+## বুক করার আগে ফ্যামিলি-রুম যাচাই
+
+"ফ্যামিলি" শব্দটি দিয়ে ফ্যামিলি রুম সংজ্ঞায়িত হয় না। ছয়টি বিষয় লিখিতভাবে চান, তারপর শিরোনামের দাম নয়, রাতপ্রতি সব-মিলিয়ে মোটটাই তুলনা করুন:
+
+১. **রেটে কতজন নিবন্ধিত অতিথি অন্তর্ভুক্ত**, আর তাতে কতটি বিছানা মেলে।
+২. **বিছানার সংখ্যা ও ধরন** — চারটি স্থায়ী একক বিছানা, নাকি দুই বিছানা ও ভাঁজ-খাট ([পরিবার ও বয়স্কদের হোটেল গাইড](/blog/family-elderly-umrah-hotels-ground-access) ব্যাখ্যা করে এই পার্থক্যই কেন সফরটা ঠিক করে দেয়)।
+৩. **বাড়তি অতিথির ব্রেকফাস্টের সীমা** — দুজন জন্য ব্রেকফাস্টসহ রেট চারজনের ফ্যামিলি রেট নয়; বাড়তি ব্রেকফাস্ট সাধারণত জনপ্রতি, দিনপ্রতি আলাদা দামে।
+৪. **শিশুরা ফ্রি থাকে নাকি অর্ধেক দামে**, আর কোন বয়স পর্যন্ত।
+৫. **রুমের আকার বর্গমিটারে ও বাথরুমের সংখ্যা** — চারজনের জন্য একটি বাথরুমই সকালের প্রথম বাধা।
+৬. **সংযুক্ত বা পাশাপাশি রুম**, দলের দুই রুম দরকার হলে; রমজান ও ডিসেম্বরের ছুটিতে এর স্টক কম।
+
+তুলনার আগে রুমের রেটে খরচগুলো যোগ করুন: একটি বাড়তি বিছানা, তৃতীয় ও চতুর্থ অতিথির ব্রেকফাস্ট আর যেকোনো পৌর ট্যাক্স সস্তা রুমকে পরের ক্যাটাগরির ওপরে তুলে দিতে পারে — আর এই হিসাবটাই আমাদের পরিবার ও বয়স্কদের হোটেল গাইডের চেক-ইন খরচের অংশে দেওয়া আছে।
+
+৮. সচরাচর জিজ্ঞাসা
 মক্কায় কোনটি ভালো: ক্লক টাওয়ার, জাবাল ওমর নাকি শাটল হোটেল?
 দলের ওপর নির্ভর করে। ক্লক টাওয়ার সবচেয়ে কম অনুভূমিক দূরত্ব ও ভেতরের পথ দেয়, বিনিময়ে লিফটের লাইন; জাবাল ওমর দেয় বেশি স্থির ও সমতল হাঁটা আর ভালো সিঁড়িবিহীন প্রবেশ; শাটল জোন দেয় জায়গা ও কম দাম, বিনিময়ে এমন বাসের সময়সূচি যা প্রতি নামাজের আগে বন্ধ হয়।
 ওমরাহর হোটেল কত আগে বুক করা উচিত?
@@ -269,3 +332,7 @@ The number of permanent beds and the room size. Two real beds plus two folding c
 চলে, যদি দলের কেউ সময়সূচি সামলাতে আর টার্মিনাল থেকে শেষ অংশ হাঁটতে স্বচ্ছন্দ হন। প্রথম সফরে হাঁটার দূরত্বের ব্লক সাধারণত অনিশ্চয়তা অনেকটা কমিয়ে দেয়, যা বাড়তি খরচের যোগ্য।
 টাকা দেওয়ার আগে রুমের বর্ণনায় কী দেখব?
 স্থায়ী বিছানার সংখ্যা আর রুমের আকার। দুটি আসল বিছানা যোগ দুই ভাঁজ খাট চার বড়দের জন্য কোয়াড নয়, আর এটি সবচেয়ে জরুরি বয়স্ক যাত্রীর জন্য, যাঁদের শক্ত ম্যাট্রেস আর পরিষ্কার মেঝের জায়গা দরকার।
+মক্কায় "অল-ইনক্লুসিভ" আর খাবারসহ রুমের রেট কি একই?
+না। হোটেলের রেট বলা হয় বোর্ড বেসিসে — রুম-ওনলি, ব্রেকফাস্ট, হাফ বোর্ড বা ফুল বোর্ড — আর "অল-ইনক্লুসিভ" প্যাকেজের শব্দ, সৌদি হোটেল মূল্যে যার নির্দিষ্ট আইনি অর্থ নেই। নুসুক উমরাহর প্যাকেজ পেজে প্রতিটি সেবা included না available at additional fees বলে দেওয়া থাকে, তাই সেই তালিকা লিখিতভাবে চান (১ জানুয়ারি ২০২৭-এ যাচাই)।
+ফ্যামিলি রুমের রেটে চারজনের ব্রেকফাস্ট থাকে কি?
+সাধারণত না। ব্রেকফাস্টসহ রেট প্রায়ই দুজন নিবন্ধিত অতিথির জন্যই, আর তৃতীয়-চতুর্থ অতিথি রেস্টুরেন্টের দরজায় আলাদা দাম দেন। রেটে কতজন ধরা আছে, বিছানার সংখ্যা ও রুমের আকার জিজ্ঞাসা করুন, তারপর শিরোনামের দাম নয়, রাতপ্রতি সব-মিলিয়ে মোট তুলনা করুন (১ জানুয়ারি ২০২৭-এ যাচাই)।

@@ -44,6 +44,11 @@ export const PRIORITY_SEO_COPY: Record<string, SeoCopy> = {
     description:
       "Review Thailand visa planning from Bangladesh, including document preparation, financial evidence and application steps. Confirm current rules.",
   },
+  "/blog/pakistan-evisa-uk-passport-nadra-online-visa-walkthrough": {
+    title: "Pakistan e-Visa for UK Passports: Exit Permit Rules | URAL",
+    description:
+      "Pakistan e-visa for UK passports: NADRA has no VPA row for the UK (checked 1 Jan 2027), 7-10 working days, plus the exit-permit rule if a visa expires.",
+  },
   "/blog/malaysia-evisa-mdac-arrival-card-guide-bangladesh-klia-immigration": {
     title: "Malaysia eVisa & MDAC Guide for Bangladesh Travelers | URAL",
     description:
@@ -60,9 +65,9 @@ export const PRIORITY_SEO_COPY: Record<string, SeoCopy> = {
       "Use this 5-day Kathmandu and Pokhara itinerary from Bangladesh to compare route options, transport choices and trip-cost categories.",
   },
   "/blog/singapore-visa-guide-bangladesh-agents": {
-    title: "Singapore Visa from Bangladesh: Application Guide | URAL",
+    title: "Singapore Visa: Agent or Local Contact? | URAL",
     description:
-      "Review Singapore tourist-visa application planning for Bangladeshi passport holders, including authorized submission routes and documents to check.",
+      "Singapore visa from Bangladesh: a Dhaka Authorised Visa Agent or a Singapore local contact submits it. ICA publishes no minimum bank balance.",
   },
   "/blog/top-budget-family-destinations-from-dhaka": {
     title: "Family Trips from Dhaka: Destination Ideas & Budgets | URAL",

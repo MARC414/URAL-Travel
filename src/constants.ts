@@ -845,61 +845,66 @@ export const VISA_DATA: VisaGuide[] = [
     id: "singapore-visa",
     country: "Singapore",
     requirementType: "e-Visa",
-    costBdt: "Confirm the current government fee and the Authorized Visa Agent's service charge before paying. The agent's total varies by provider and can be higher if it arranges the Letter of Introduction.",
-    processingTime: "5 - 7 Business Days (excluding submission day and weekends)",
+    costBdt: "S$30 non-refundable processing fee (the High Commission quotes the Taka equivalent), plus the Authorised Visa Agent's own service charge. Confirm both before paying.",
+    processingTime: "ICA says 3 working days; the High Commission in Dhaka says at least 5 working days, excluding the day of submission. Some applications take longer.",
     documentChecklist: [
       {
-        category: "Mandatory Core Documents (Submitted via Authorized Visa Agent)",
+        category: "Core Documents (ICA's Bangladesh page, last updated 26 Oct 2026)",
         items: [
-          "Original Passport valid for at least 6 months from arrival date in Singapore + old passports (if any)",
-          "Completed & signed Singapore Visa Application Form 14A",
-          "2 recent passport-size photographs (35mm x 45mm, matte finish, plain white background, 80% face coverage, taken within 3 months)",
-          "Letter of Introduction (LOI - Form V39A) issued by a Singapore Citizen or Permanent Resident aged 21+ (if you do not have a local contact, select an authorized Dhaka agent that provides LOI support)",
-          "6-month Personal Bank Statement showing the balance evidence and Solvency Certificate requested by the authorized visa agent",
-          "Confirmed roundtrip flight itinerary (Dhaka - Singapore - Dhaka) and hotel booking confirmation"
+          "Passport valid for at least 6 months from the date of entry into Singapore, plus a photocopy of the bio-data page",
+          "Form 14A, completed and signed by the applicant",
+          "One recent passport-sized colour photograph taken within the last three months (ICA photo guidelines apply)",
+          "Form V39A, Letter of Introduction (LOI), from a local contact — a Singapore citizen or PR aged 21+ with a Singpass account; for a business visit, a Singapore-registered company, signed by a citizen or PR aged 21+",
+          "Translations where a document is not in English — ICA accepts translations from the issuing embassy or a notary public",
+          "Additional supporting documents may be requested case by case; the ICA and High Commission pages publish no minimum bank balance"
         ]
       },
       {
-        category: "Profession-Specific Supporting Papers",
+        category: "Papers applicants usually add (agent practice, not an ICA list)",
         items: [
-          "For Job Holders: Original No Objection Certificate (NOC) on company letterhead, Pay Slips (last 3 months), and Office ID card copy",
-          "For Business Owners: Renewed Trade License (notarized English translation), Company Pad cover letter, and Visiting Card",
-          "For Medical Travelers: Appointment confirmation letter from the Singapore hospital (e.g., Mount Elizabeth, Raffles, or NUH)",
-          "For Families: Marriage Certificate (Nikahnama) and Birth Certificates for accompanying children"
+          "Bank statement covering recent months, bank-stamped, plus a solvency certificate where the agent asks for one",
+          "For employees: an NOC on company letterhead, recent payslips and office ID",
+          "For business owners: renewed trade licence and company papers",
+          "For medical visits: an appointment letter from the Singapore hospital, with an LOI from the medical provider",
+          "For families: marriage certificate and birth certificates for accompanying children"
         ]
       }
     ],
     stepByStep: [
-      "Prepare your 6-month bank statement, occupational documents (NOC or Trade License), and two 35x45mm matte white-background photos.",
-      "Obtain a Letter of Introduction (Form V39A) from a Singapore Citizen/PR contact, OR choose an accredited Singapore High Commission Authorized Visa Agent in Dhaka that assists with tourist profiles.",
-      "Submit your physical passport, signed Form 14A, and supporting documents at the authorized visa agent's office in Dhaka or Chattogram (direct walk-in applications at the Consulate are not accepted).",
-      "Wait 5 to 7 working days for the Consulate of the Republic of Singapore in Dhaka to process the application.",
-      "Once approved, follow the current ICA and authorized-channel instructions for your visa document. Submit the free SG Arrival Card (SGAC) within three days, including the day of arrival, before entering Singapore."
+      "Check whether a local contact in Singapore can file for you through ICA's e-Service: a Singapore citizen or PR aged 21+ with a Singpass account. If not, use an Authorised Visa Agent on the Dhaka High Commission's published list.",
+      "Prepare Form 14A, a photo taken within the last three months, a photocopy of the passport bio-data page, and the Form V39A Letter of Introduction. Non-English documents need an official translation.",
+      "Submit online through the authorised visa agent or the local contact. ICA does not accept visa applications over immigration counters, and the Dhaka High Commission does not take walk-in applications.",
+      "Wait for the decision: ICA says three working days, and the High Commission in Dhaka says at least five working days, both excluding the day of submission. ICA advises applying within 30 days of arrival.",
+      "Print the approved e-Visa through the channel that filed the application, then submit the free SG Arrival Card within three days including the day of arrival, through ICA's e-Service or the MyICA app."
     ],
-    quickAnswer: "Bangladeshi passport holders require a pre-arranged e-Visa to enter Singapore. You cannot apply directly at the Singapore Consulate in Dhaka; all applications must be submitted through an embassy-approved Authorized Visa Agent. The government fee and the Authorized Visa Agent's service charge are separate, and the agent's total varies; confirm the itemized amount before paying. Processing is published as 5 to 7 working days. A Letter of Introduction (LOI Form V39A) from a Singapore local contact or sponsor is standardly required, along with 6-month bank evidence showing the balance the agent requests.",
+    quickAnswer: "Ordinary Bangladeshi passport holders need a Singapore entry visa before travel, and there is no visa on arrival. The application is filed online either by an Authorised Visa Agent on the Dhaka High Commission's published list or by a local contact in Singapore with a Singpass account; ICA does not accept applications over immigration counters. ICA publishes no minimum bank balance. The S$30 processing fee is non-refundable and the agent's own charge is separate. ICA says three working days and the Dhaka High Commission says at least five, excluding the day of submission. The SG Arrival Card is free, is not a visa, and is due within three days of arrival.",
     keyFacts: [
-      { label: "Submission Channel", value: "Authorized Visa Agents in Dhaka" },
-      { label: "Fee check", value: "Government fee and agent charge confirmed separately" },
-      { label: "Processing Window", value: "5 to 7 Working Days" },
-      { label: "Arrival Declaration", value: "Free SG Arrival Card within 3 days before arrival" }
+      { label: "Submission Channel", value: "Authorised Visa Agent (Dhaka) or a local contact in Singapore (ICA e-Service)" },
+      { label: "Fee check", value: "S$30 processing fee (non-refundable) + the agent's own charge" },
+      { label: "Processing Window", value: "ICA: 3 working days; Dhaka High Commission: at least 5" },
+      { label: "Arrival Declaration", value: "Free SG Arrival Card within 3 days including the day of arrival" }
     ],
     faqs: [
       {
         question: "What if I do not know anyone in Singapore to give me a Letter of Introduction (LOI)?",
-        answer: "If you do not have a friend, relative, or business contact in Singapore to sign Form V39A (LOI), well-traveled applicants (with prior Schengen/US/UK or multiple Asian visas) or families booking through accredited Authorized Visa Agents in Dhaka can apply with a strong cover letter or agency-facilitated local tour sponsorship."
+        answer: "The LOI is on ICA's document list, so expect to need it. Where you know nobody in Singapore, the Dhaka Authorised Visa Agent route is the practical answer; ICA also says a letter issued by your own embassy can be accepted where no local contact is available. Ask the agent to confirm in writing how the LOI is arranged before you pay."
       },
       {
         question: "Is the SG Arrival Card (SGAC) the same as a Singapore Visa?",
-        answer: "No. The SG Arrival Card is a mandatory free health and electronic arrival declaration that ALL travelers must submit online within 3 days before landing at Changi Airport. Bangladeshi citizens must carry BOTH their approved e-Visa printout and the SG Arrival Card confirmation."
+        answer: "No. The SG Arrival Card is a free arrival and health declaration for all travellers, submitted within three days including the day of arrival through ICA's e-Service or the MyICA app. It is not a visa and it does not replace the entry visa; ICA does not endorse any commercial site that charges you to submit it."
       },
       {
         question: "What Singapore visa documents do I need before applying?",
-        answer: "Prepare the standard checklist first: a passport valid for at least six months, a recent photograph, the completed online form, confirmed return flight and hotel bookings, and bank statements for the last six months. Authorized Visa Agents in Dhaka submit these through the embassy-approved channel; confirm the agent’s itemized document list before paying."
+        answer: "ICA's Bangladesh page lists four: a completed and signed Form 14A, a recent passport-sized photograph taken within the last three months, a photocopy of the passport bio-data page valid for at least six months from entry, and Form V39A from a local contact. Additional supporting documents may be requested case by case."
       },
       {
-        question: "How much does an authorized agent charge for a Singapore visa?",
-        answer: "The government fee and the Authorized Visa Agent’s service charge are separate, and each agent sets its own total. Processing is published as 5 to 7 working days. Ask for an itemized quote covering both amounts before you pay, and confirm what happens if the application is refused."
+        question: "How much bank balance do I need for a Singapore visa from Bangladesh?",
+        answer: "There is no published minimum. ICA and the Dhaka High Commission do not state a figure; they say additional supporting documents may be requested case by case. Figures such as BDT 1,50,000 or 3-4 lakh are agent practice, not a published rule (checked 1 January 2027). A steady balance held over several months with salary credits is more convincing than a large deposit just before applying, and a balance alone does not guarantee approval."
       },
+      {
+        question: "How much does an authorised agent charge for a Singapore visa?",
+        answer: "The S$30 processing fee is non-refundable and the High Commission quotes the Taka equivalent excluding the agent's fee. Each agent sets its own service charge. Ask for an itemised quote covering both amounts before you pay, and confirm what happens if the application is refused."
+      }
     ],
     schemaMarkup: {
       type: "GovernmentService + FAQPage",
@@ -909,22 +914,23 @@ export const VISA_DATA: VisaGuide[] = [
   "@graph": [
     {
       "@type": "GovernmentService",
-      "name": "Singapore Tourist e-Visa for Bangladeshi Citizens",
+      "name": "Singapore Entry Visa for Bangladeshi Citizens",
       "serviceType": "Tourist Visa",
       "provider": {
         "@type": "GovernmentOrganization",
-        "name": "Consulate of the Republic of Singapore, Dhaka"
+        "name": "Singapore High Commission, Dhaka"
       },
       "areaServed": "Bangladesh"
     },
     {
       "@type": "HowTo",
       "name": "How to apply for a Singapore visa from Bangladesh",
-      "totalTime": "P7D",
+      "totalTime": "P5D",
       "step": [
-        { "@type": "HowToStep", "text": "Gather 6-month bank evidence showing the balance the agent requests, NOC/Trade License, and 35x45mm matte photos." },
-        { "@type": "HowToStep", "text": "Submit Form 14A and LOI (Form V39A) through an Authorized Visa Agent in Dhaka." },
-        { "@type": "HowToStep", "text": "Follow ICA's current visa instructions and submit the free SG Arrival Card within three days, including the day of arrival, before entering Singapore." }
+        { "@type": "HowToStep", "text": "Decide who files: an Authorised Visa Agent on the Dhaka High Commission's list, or a local contact in Singapore with a Singpass account using ICA's e-Service." },
+        { "@type": "HowToStep", "text": "Prepare Form 14A, a photo taken within the last three months, a photocopy of the passport bio-data page, and Form V39A (Letter of Introduction)." },
+        { "@type": "HowToStep", "text": "Wait for the decision: ICA says three working days and the Dhaka High Commission says at least five, excluding the day of submission." },
+        { "@type": "HowToStep", "text": "Print the approved e-Visa, then submit the free SG Arrival Card within three days including the day of arrival." }
       ]
     }
   ]
@@ -1648,6 +1654,56 @@ export const DESTINATIONS_DATA: DestinationGuide[] = [
       description: "China destination planning guide from the UK",
       code: `{"@context":"https://schema.org","@type":"TouristDestination","name":"China"}`
     }
+  },
+  {
+    id: "egypt-guide",
+    country: "Egypt",
+    title: "Egypt Travel Guide from the UK: Cairo, Giza & the Nile",
+    description: "A flexible Egypt planning guide for UK travellers considering Cairo, Giza and a Nile-side base at Luxor. Use the outline to shape a trip, then check current visa, flight and safety advice for your dates.",
+    bestTimeToVisit: "Choose dates around your interests — October to April is generally the cooler, more comfortable stretch for sightseeing, while May to September is hot and the summer months bring the strongest heat. Check current weather, opening hours and the FCDO safety advice for your exact itinerary before booking.",
+    itinerary: [
+      { day: 1, title: "Arrive in Cairo", activities: ["Keep the first day flexible around arrival time, accommodation and jet-lag recovery.", "Confirm the current transfer from Cairo International (CAI) with your transport provider and check the visa-on-arrival desk or portal details for your arrival terminal."] },
+      { day: 2, title: "Giza Plateau and the Grand Egyptian Museum", activities: ["Check current opening hours and ticket arrangements for the Giza Plateau and the pyramids before fixing a time slot.", "Pair the plateau with the Grand Egyptian Museum if you want one site day; confirm current tickets and entry rules rather than relying on older advice."] },
+      { day: 3, title: "Cairo — Egyptian Museum, Old Cairo, the Citadel", activities: ["Group the Egyptian Museum, Coptic Cairo and the Citadel into a single day to limit cross-city travel.", "Check current opening times and any timed-entry rules; buy from the official ticket desk or an operator you have verified."] },
+      { day: 4, title: "Khan el-Khalili and a flexible Cairo day", activities: ["Use the day for a market walk, a neighbourhood you missed or rest; check current conditions and local guidance before a busy evening.", "If you plan a Nile dinner cruise or a guided city tour, confirm what the price includes and who operates it."] },
+      { day: 5, title: "Fly or take the train to Luxor", activities: ["Compare a short flight from Cairo to Luxor with the overnight sleeper train for time, price and comfort; check current schedules with the operator.", "Leave the afternoon flexible around hotel check-in and the heat of the day."] },
+      { day: 6, title: "Luxor — Karnak and the East Bank", activities: ["Visit Karnak and the East Bank temples in one day; confirm current opening hours and ticket arrangements.", "Start early where the temples are busy and drink more water than you think you need."] },
+      { day: 7, title: "Luxor — the West Bank and Valley of the Kings", activities: ["Plan the Valley of the Kings, Hatshepsut's temple and the West Bank in one morning; check current tickets and which tombs are open.", "Agree the vehicle, guide and price before you set off; confirm what is included and what is not."] },
+      { day: 8, title: "Flexible day — Dendera, Luxor temples or rest", activities: ["Choose a day trip to Dendera or Abydos, a second temple day, or rest, based on current road advice and your pace.", "Check current transport and site opening information before committing to a long day trip."] },
+      { day: 9, title: "Return to Cairo", activities: ["Fly or take the train back to Cairo and keep the evening free for packing and any last shopping.", "Confirm the flight or train time and the transfer to your Cairo hotel or the airport."] },
+      { day: 10, title: "Departure from Cairo (CAI)", activities: ["Check the current airport transfer time against your flight and allow for check-in, security and passport control.", "If you are leaving on an expired visa, remember that leaving after your visa expires carries a fine risk — check the current rules before you travel."] }
+    ],
+    localTransport: [
+      "Intercity: compare a short domestic flight and the sleeper train between Cairo and Luxor for time, price and comfort; check current schedules and luggage terms with the operator.",
+      "City metro and taxis: Cairo has a metro network, and taxis and ride-hailing apps operate across the city; agree the fare or use the app before you set off and confirm pickup rules with the provider.",
+      "Airport access: Cairo International (CAI) is the main gateway; check the current airport transfer options and allow extra time for traffic and security checks.",
+      "Tourist vehicles and guides: agree the vehicle, guide and total price before a day trip; confirm what is included (entry tickets, lunch, tipping) and choose a provider you have verified.",
+      "Nile-side transport: for Luxor and Aswan, compare a driver for the day with a guided tour; confirm current crossing points and site access before you set a fixed schedule."
+    ],
+    budgetBdt: "No whole-trip total is quoted. Compare current flight and intercity fares in GBP for your dates, including any additional fees. Accommodation, meals, local transport and attraction tickets vary by date and travel style; compare current prices and terms before booking.",
+    quickAnswer: "This ten-day outline links Cairo, Giza and Luxor at a deliberately flexible pace. British passport holders travelling to Egypt normally need a visa, and the rules differ by arrival point: approved airports sell a 30-day visa on arrival for US$30 in cash, Cairo has a card-only digital visa on arrival from 1 August 2026 for US$36 including the fee, and a free entry stamp covers short Sharm El-Sheikh resort stays under 15 days (GOV.UK Egypt entry requirements, checked 1 January 2027). Check the FCDO travel advice for your exact route, and compare current flight, ticket and accommodation prices for your dates; this page is not a live price quote and is not a visa decision.",
+    keyFacts: [
+      { label: "Route focus", value: "Cairo, Giza and Luxor — two main bases linked by a short flight or the train" },
+      { label: "Sample duration", value: "Ten flexible days; cut a stop or add nights if the pace feels tight" },
+      { label: "Entry for British citizens", value: "Visa normally needed: US$30 cash visa on arrival (30 days) or US$36 card-only digital visa on arrival at Cairo from 1 Aug 2026 (GOV.UK, checked 1 Jan 2027)" },
+      { label: "Passport rule", value: "Valid at least 6 months beyond your arrival date, with one blank page (GOV.UK, checked 1 Jan 2027)" },
+      { label: "Safety advice", value: "Check FCDO advice before booking — it advises against travel to parts of Egypt and against all but essential travel to others (GOV.UK, checked 1 Jan 2027)" },
+      { label: "Intercity planning", value: "Compare a short domestic flight with the sleeper train between Cairo and Luxor for your dates" }
+    ],
+    faqs: [
+      { question: "Do UK citizens need a visa for Egypt?", answer: "According to GOV.UK, British passport holders travelling to Egypt normally need a visa. Approved airports sell a physical visa on arrival for 30 US dollars in cash (valid up to 30 days), and from 1 August 2026 travellers arriving at Cairo International can buy a digital visa on arrival by card for 36 US dollars including a 6 US dollar service fee. You can also apply online for a tourist e-visa valid for up to 3 months, or through the Egyptian Consulate General in the UK (GOV.UK Egypt entry requirements, checked 1 January 2027). Entry is decided by Egyptian authorities — check current requirements for your passport and arrival point before travelling." },
+      { question: "How much is a visa on arrival in Egypt?", answer: "GOV.UK states that approved airports sell a physical visa on arrival for 30 US dollars, cash only, valid for up to 30 days. From 1 August 2026, travellers arriving at Cairo International Airport can instead buy a digital visa on arrival by card for 36 US dollars, which includes a 6 US dollar digital service fee. GOV.UK also warns that airport agents often charge more than the required 30 US dollars — you do not need to buy from an agent (checked 1 January 2027). Check the current fee at your arrival point before you travel." },
+      { question: "Can I visit Sharm El-Sheikh without a visa?", answer: "GOV.UK says that if you arrive by air at Sharm El-Sheikh and stay for less than 15 days at resorts in Sharm El-Sheikh, Dahab, Nuweiba or Taba, you do not need a visa and get a free entry permission stamp on arrival. If you plan to travel outside those resorts or stay longer than 15 days, you must get a visa. This is a planning note based on GOV.UK's current guidance (checked 1 January 2027), not a visa decision — check the rules for your exact trip." },
+      { question: "Is it safe to travel to Egypt?", answer: "The FCDO publishes current travel advice for Egypt, including areas where it advises against all travel and areas where it advises against all but essential travel. Read the FCDO travel advice for Egypt and check it again close to departure, because it can change (GOV.UK, checked 1 January 2027). This guide is a planning outline and is not a safety assessment." },
+      { question: "What is the best way to travel between Cairo and Luxor?", answer: "Compare a short domestic flight with the overnight sleeper train. A flight saves time; the train can cost less and adds a night of travel. Check current schedules, baggage terms and prices with the operator for your dates before you book, and leave the day of arrival flexible." },
+      { question: "What passport rules apply for Egypt?", answer: "GOV.UK says your passport must have an expiry date at least 6 months after the date you arrive and at least one blank page. Check your passport against those rules before you book, and renew it if needed (GOV.UK Egypt entry requirements, checked 1 January 2027)." },
+      { question: "Do I need travel insurance for Egypt?", answer: "Travel insurance is strongly recommended. The FCDO notes that your travel insurance could be invalidated if you travel against its advice, so read the current FCDO travel advice for Egypt before you book, and check what your policy covers for your itinerary and planned activities." }
+    ],
+    schemaMarkup: {
+      type: "DestinationGuide",
+      description: "Egypt destination planning guide from the UK",
+      code: `{"@context":"https://schema.org","@type":"TouristDestination","name":"Egypt"}`
+    }
   }
 ];
 
@@ -1854,12 +1910,35 @@ export const BLOG_DATA: BlogPost[] = [
   {
     id: "blog-8",
     slug: "singapore-visa-guide-bangladesh-agents",
-    title: "Singapore Tourist Visa from Bangladesh (2026): Authorized Agents, LOI V39A & Checklist",
-    summary: "For Bangladeshi passport holders: check Singapore ICA's visa documents, the authorized submission route and Form V39A Letter of Introduction. Ask about additional evidence for your case rather than treating a bank balance as an approval rule. The free SG Arrival Card is separate from a visa and is submitted within three days, including the day of arrival.",
+    title: "Singapore Visa from Bangladesh: Agent or Local Contact",
+    summary: "Ordinary Bangladeshi passports need a Singapore entry visa, applied for online through an Authorised Visa Agent on the Dhaka High Commission's published list — or by a local contact in Singapore with a Singpass account. ICA publishes no minimum bank balance (checked 1 January 2027); a steady six-month statement supports a case, and no balance guarantees approval. The SG Arrival Card is free, is not a visa, and is due within three days of arrival.",
     category: "Visa & Immigration",
     date: "September 24, 2026",
+    updatedAt: "2027-01-01",
     author: "Farhan Momen (Founder & Travel Editor)",
-    readTime: "5 min read",
+    readTime: "6 min read",
+    references: [
+      {
+        name: "Singapore ICA — Visa guidelines: Bangladesh (last updated 26 Oct 2026)",
+        nameBn: "সিঙ্গাপুর ICA — ভিসা নির্দেশিকা: বাংলাদেশ (হালনাগাদ ২৬ অক্টো ২০২৬)",
+        url: "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines/visa-guideline-detail/bangladesh",
+      },
+      {
+        name: "Singapore High Commission, Dhaka — Visa application (last updated 6 Oct 2026)",
+        nameBn: "সিঙ্গাপুর হাই কমিশন, ঢাকা — ভিসা আবেদন (হালনাগাদ ৬ অক্টো ২০২৬)",
+        url: "https://dhaka.mfa.gov.sg/consular-services/visa-information/visa-application/",
+      },
+      {
+        name: "Singapore ICA — SG Arrival Card with electronic health declaration",
+        nameBn: "সিঙ্গাপুর ICA — ইলেকট্রনিক স্বাস্থ্য ঘোষণাসহ SG Arrival Card",
+        url: "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/sg-arrival-card-with-electronic-health-declaration",
+      },
+      {
+        name: "Singapore ICA — Photo guidelines",
+        nameBn: "সিঙ্গাপুর ICA — ছবির নির্দেশিকা",
+        url: "https://www.ica.gov.sg/photo-guidelines",
+      },
+    ],
     internalLinks: [
       { text: "Singapore itinerary, MRT and halal-food planning", path: "/blog/singapore-4-day-budget-itinerary-mrt-simplygo-mustafa-halal-guide" },
       { text: "Prepare your first trip and visa evidence", path: "/blog/fresh-bangladeshi-passport-travel-history-ladder-nepal-maldives-malaysia" },
@@ -3092,33 +3171,48 @@ export const BLOG_DATA: BlogPost[] = [
   {
     id: "blog-51",
     slug: "pakistan-evisa-uk-passport-nadra-online-visa-walkthrough",
-    title: "Pakistan E-Visa for UK Passport Holders: NADRA Portal Walkthrough (2026)",
-    summary: "UK applicants file online through the Pakistan Online Visa System (NADRA). The Pakistan High Commission London's published guidelines (checked 13 December 2026) describe 7-10 working days for standard processing, a non-refundable fee shown in the portal, a Share Code as proof of UK residence, and a 7-day deadline to answer document requests before automatic cancellation. Its NADRA, passport and visa services were announced suspended from 18 November 2026 after a submarine cable fault, so check the portal before you start.",
+    title: "Pakistan e-Visa for UK Passport Holders: Exit Permit and Family Rules (2027)",
+    summary: "UK applicants file online through the Pakistan Online Visa System (NADRA). Checked 1 January 2027: the portal's category list has no Visa Prior to Arrival row for the UK (only six GCC countries are listed), the tourist page shows 7-10 working days and a 7-day deadline to answer a document request, and the FCDO points to an online exit permit if a visa expires before you leave. The High Commission's guidance (also checked 1 January 2027) asks for a Share Code and either a notarised host invitation or a confirmed booking for your stay, and sets out the documents for a spouse and children.",
     category: "Visa & Immigration",
     date: "December 13, 2026",
-    updatedAt: "2026-12-13",
+    updatedAt: "2027-01-01",
     author: "Farhan Momen (Founder & Travel Editor)",
-    readTime: "5 min read",
+    readTime: "11 min read",
     references: [
       {
-        name: "Pakistan Online Visa System (NADRA)",
-        nameBn: "পাকিস্তান অনলাইন ভিসা সিস্টেম (NADRA)",
-        url: "https://visa.nadra.gov.pk/",
+        name: "Pakistan Online Visa System (NADRA) - Ministry of Interior, visa categories (checked 1 January 2027)",
+        nameBn: "পাকিস্তান অনলাইন ভিসা সিস্টেম (NADRA) - স্বরাষ্ট্র মন্ত্রণালয়, ভিসা ক্যাটাগরি (১ জানুয়ারি ২০২৭-এ যাচাই)",
+        url: "https://visa.nadra.gov.pk/visa-categories/",
       },
       {
-        name: "Pakistan High Commission London - Visa Application Guidelines",
-        nameBn: "পাকিস্তান হাই কমিশন, লন্ডন - ভিসা আবেদনের নির্দেশিকা",
+        name: "Pakistan Online Visa System (NADRA) - Tourist/Visit visa: documents, duration, processing (checked 1 January 2027)",
+        nameBn: "পাকিস্তান অনলাইন ভিসা সিস্টেম (NADRA) - পর্যটন/ভ্রমণ ভিসা: ডকুমেন্ট, মেয়াদ, প্রসেসিং (১ জানুয়ারি ২০২৭-এ যাচাই)",
+        url: "https://visa.nadra.gov.pk/tourist-visa",
+      },
+      {
+        name: "Pakistan Online Visa System (NADRA) - Exit Permit: eligibility, documents, 15-day validity (checked 1 January 2027)",
+        nameBn: "পাকিস্তান অনলাইন ভিসা সিস্টেম (NADRA) - এক্সিট পারমিট: যোগ্যতা, ডকুমেন্ট, ১৫ দিনের মেয়াদ (১ জানুয়ারি ২০২৭-এ যাচাই)",
+        url: "https://visa.nadra.gov.pk/exit-permit/permit",
+      },
+      {
+        name: "Pakistan Online Visa System (NADRA) - list of countries for visa prior to arrival (six GCC countries; checked 1 January 2027)",
+        nameBn: "পাকিস্তান অনলাইন ভিসা সিস্টেম (NADRA) - ভিসা প্রায়র টু অ্যারাইভালের দেশের তালিকা (ছয়টি জিসিসি দেশ; ১ জানুয়ারি ২০২৭-এ যাচাই)",
+        url: "https://visa.nadra.gov.pk/list-of-countries-for-visa-prior-to-arrival",
+      },
+      {
+        name: "FCDO Foreign Travel Advice - Pakistan: Entry requirements (checked 1 January 2027)",
+        nameBn: "ইউকে পররাষ্ট্র দপ্তর - পাকিস্তান: প্রবেশের শর্ত (১ জানুয়ারি ২০২৭-এ যাচাই)",
+        url: "https://www.gov.uk/foreign-travel-advice/pakistan/entry-requirements",
+      },
+      {
+        name: "Pakistan High Commission London - Visa Application Guidelines (checked 1 January 2027)",
+        nameBn: "পাকিস্তান হাই কমিশন, লন্ডন - ভিসা আবেদনের নির্দেশিকা (১ জানুয়ারি ২০২৭-এ যাচাই)",
         url: "https://phclondon.org/consular-services/online-visa/",
       },
       {
         name: "Pakistan High Commission London - Temporary suspension of NADRA, passport and visa services (18 November 2026)",
         nameBn: "পাকিস্তান হাই কমিশন, লন্ডন - NADRA, পাসপোর্ট ও ভিসা সেবার সাময়িক স্থগিতাদেশ (১৮ নভেম্বর ২০২৬)",
         url: "https://phclondon.org/press-release/temporary-suspension-of-nadra-passport-and-visa-services/",
-      },
-      {
-        name: "Pakistan Ministry of Foreign Affairs",
-        nameBn: "পাকিস্তান পররাষ্ট্র মন্ত্রণালয়",
-        url: "https://mofa.gov.pk/",
       },
     ],
     internalLinks: [
@@ -3170,7 +3264,7 @@ export const BLOG_DATA: BlogPost[] = [
       },
     ],
     internalLinks: [
-      { text: "Pakistan E-Visa for UK Passport Holders: NADRA Portal Walkthrough", path: "/blog/pakistan-evisa-uk-passport-nadra-online-visa-walkthrough" },
+      { text: "Pakistan e-Visa for UK passport holders: exit permit and family rules", path: "/blog/pakistan-evisa-uk-passport-nadra-online-visa-walkthrough" },
       { text: "Azad Kashmir destination guide", path: "/destinations/kashmir-guide" },
       { text: "United Kingdom travel hub", path: "/uk" },
       { text: "UK passport Umrah visa: ETA, e-visa or waiver", path: "/blog/uk-passport-umrah-visa-eta-evisa-waiver-step-by-step" },
