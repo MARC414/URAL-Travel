@@ -34,6 +34,11 @@ export const ENGLISH_ONLY_BLOG_SLUGS: readonly string[] = [
   // 30-day entry window for UK travellers. Written for UK passport holders;
   // the Bengali cluster keeps its own Hajj/Umrah guidance.
   "uk-umrah-nusuk-permit-booking-2026-27",
+  // UK-market visa walkthrough: ETA, e-visa and electronic visa waiver for
+  // British citizen passports, citing FCDO entry requirements. English-only per
+  // the owner's 19 December 2026 decision (doc 17 row 28); the Bengali page was
+  // removed, not translated.
+  "uk-passport-umrah-visa-eta-evisa-waiver-step-by-step",
   // UK-market family experience guide: based on one family's recent trip with a
   // five-year-old; English-only for the UK Umrah cluster (owner request, 29 December 2026).
   "umrah-with-young-children-family-trip-notes",

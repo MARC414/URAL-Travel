@@ -73,7 +73,8 @@
   ],
   "allowedRemovedPaths": [
     "/bn/blog/umrah-hajj-guide-united-kingdom-2026",
-    "/bn/blog/uk-umrah-packages-atol-operator-checks"
+    "/bn/blog/uk-umrah-packages-atol-operator-checks",
+    "/bn/blog/uk-passport-umrah-visa-eta-evisa-waiver-step-by-step"
   ],
   "allowedChangedPaths": [
     "/",
@@ -519,7 +520,8 @@
     "/visa/singapore-visa": "Singapore visa guide rebuilt 1 January 2027 (doc 17 row 27): the page now carries the ICA Bangladesh page's four core documents, no published minimum bank balance, ICA's 3 working days against the Dhaka High Commission's at least 5, the S$30 non-refundable fee, the corrected photo rule, and the Authorised Visa Agent or local-contact submission route. No title, H1 or canonical changed.",
     "/bn/visa/singapore-visa": "Singapore visa guide rebuilt 1 January 2027 (doc 17 row 27): the page now carries the ICA Bangladesh page's four core documents, no published minimum bank balance, ICA's 3 working days against the Dhaka High Commission's at least 5, the S$30 non-refundable fee, the corrected photo rule, and the Authorised Visa Agent or local-contact submission route. No title, H1 or canonical changed.",
     "/destinations/singapore-guide": "Singapore visa guide rebuilt 1 January 2027 (doc 17 row 27): the destination guide's automatically selected Singapore-related reading card now shows the new blog title. No destination copy, title, H1 or canonical changed.",
-    "/bn/destinations/singapore-guide": "Singapore visa guide rebuilt 1 January 2027 (doc 17 row 27): the destination guide's automatically selected Singapore-related reading card now shows the new blog title. No destination copy, title, H1 or canonical changed."
+    "/bn/destinations/singapore-guide": "Singapore visa guide rebuilt 1 January 2027 (doc 17 row 27): the destination guide's automatically selected Singapore-related reading card now shows the new blog title. No destination copy, title, H1 or canonical changed.",
+    "/bn/blog/uk-passport-umrah-visa-eta-evisa-waiver-step-by-step": "Owner decision (19 December 2026): the UK Umrah visa guide is English-only, matching the English-only article contract for the UK Umrah cluster (umrah-hajj-guide-united-kingdom-2026, uk-umrah-packages-atol-operator-checks). The Bengali route was removed rather than translated; the English page, the English body and all English links are unchanged, and the article is added to ENGLISH_ONLY_BLOG_SLUGS so the switcher, hreflang, sitemap, search index and the Bengali hub all agree there is no Bengali twin (doc 17 row 28)."
   },
   "batches": {
     "2026-12-27-design-system-red-refinement": {
