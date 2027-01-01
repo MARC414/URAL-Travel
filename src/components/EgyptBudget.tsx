@@ -19,7 +19,7 @@ export function EgyptBudget() {
           <tr><th scope="row" className="p-2 font-medium">Digital visa on arrival at Cairo (card only, from 1 Aug 2026)</th><td className="p-2">US$36, including a US$6 service fee</td><td className="p-2">About £28</td></tr>
           <tr><th scope="row" className="p-2 font-medium">Taba border crossing — stay in Taba only, up to 15 days</th><td className="p-2">US$20 border tax</td><td className="p-2">About £15</td></tr>
           <tr><th scope="row" className="p-2 font-medium">Taba border crossing — travel beyond Taba within Sinai</th><td className="p-2">US$120 border tax</td><td className="p-2">About £92</td></tr>
-          <tr><th scope="row" className="p-2 font-medium">Entering from Jordan at Taba Heights (visa beyond Sinai)</th><td className="p-2">US$35 visa</td><td className="p-2">About £27</td></tr>
+          <tr><th scope="row" className="p-2 font-medium">Entering from Jordan at Taba Heights — staying over 15 days or travelling beyond Sinai</th><td className="p-2">US$35 visa</td><td className="p-2">About £27</td></tr>
         </tbody>
       </table></div>
       <p className="mt-3 text-sm leading-6 text-slate-600">All figures come from <a className="underline" href="https://www.gov.uk/foreign-travel-advice/egypt/entry-requirements" target="_blank" rel="noopener noreferrer">GOV.UK’s Egypt entry requirements</a> (checked 1 January 2027). GOV.UK also warns that airport agents often charge more than the required US$30 — you do not need to buy a visa from an agent. The Sharm El-Sheikh resort stamp for stays under 15 days is free.</p>
