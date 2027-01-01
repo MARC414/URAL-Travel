@@ -1629,52 +1629,88 @@ Through Thailand's official e-Visa portal at thaievisa.go.th, with the Dhaka jur
 Is one Thailand e-Visa valid for Bangkok, Phuket and Chiang Mai?
 Yes. A single approved Tourist e-Visa covers travel anywhere within Thailand. You do not need separate visas for different cities.`,
   "pakistan-evisa-uk-passport-nadra-online-visa-walkthrough": `Quick Answer
-For a UK applicant the Pakistan High Commission London publishes one route: file your visa application online through the **Pakistan Online Visa System (NADRA)** at visa.nadra.gov.pk - not at the High Commission counter (checked 13 December 2026). Its guidelines describe standard processing of **7-10 working days**, a fee that is **non-refundable even if the application is refused**, a **Share Code** as proof of UK residence, and a hard **7-day deadline** to upload anything the visa officer requests, after which the application may be cancelled automatically. Do not book non-refundable travel until the electronic **Visa Grant Notice** arrives by email.
+For a UK applicant the Pakistan High Commission London publishes one route: file your visa application online through the Pakistan Online Visa System (NADRA) at visa.nadra.gov.pk, not at the High Commission counter (checked 1 January 2027). The portal's tourist page lists a single-entry visit visa valid up to 3 months, processing of 7-10 working days, and a 7-day deadline to answer a document request before the application is cancelled automatically. The fee is set in the portal and is non-refundable. Do not book non-refundable travel until the electronic Visa Grant Notice arrives by email.
 
-1. THE ONLY OFFICIAL ROUTE - AND WHAT IS NOT
-- The High Commission states that its website is the only authentic one, and that it has no affiliation with the E-Facilitation centres operating in London. If someone offers to "manage" your visa for a fee, that is an optional paid intermediary: the application itself is filed at visa.nadra.gov.pk.
-- Applications are online only. You must live in the consular jurisdiction of the office processing your case and show proof of residence - a Share Code - as required.
-- Visa fees are non-refundable if an application is refused, cancelled, or filed under the wrong category.
+1. VISA PRIOR TO ARRIVAL IS NOT ON THE MENU ANY MORE
+- The NADRA portal's own categories list (checked 1 January 2027) has no Visa Prior to Arrival entry. What it shows is Tourist/Visit, Family Visit, Business, SIFC, Work, Study, Religious Tourism, NGO/INGO, Medical and a group of Other visas.
+- The only page still titled for "visa prior to arrival" on the portal lists six GCC countries - Bahrain, Kuwait, Oman, Qatar, Saudi Arabia and the United Arab Emirates (checked 1 January 2027). Every other nationality, including the United Kingdom, applies for a full e-visa in advance.
+- That is the practical answer to "my VPA category has disappeared": for a UK passport the category is gone from the portal's own list, checked 1 January 2027, so nothing is coming to that row. Apply in the Tourist/Visit category instead, and be sceptical of anyone still selling a "UK visa on arrival".
 
-2. STEP BY STEP, AS THE HIGH COMMISSION LISTS IT
-1. Open the Pakistan Online Visa System at visa.nadra.gov.pk.
-2. Create an account with your email address and verify it.
-3. Log in.
-4. Select the visa category for your trip.
-5. Complete the form: personal, passport and travel details.
-6. Upload your photograph and the documents your category requires.
-7. Pay the visa fee online, where applicable.
-8. Review everything, then submit.
-9. Log in regularly and read the "Review" tab.
-10. If documents are requested, upload them within 7 days.
+2. WHICH WEBSITE DO YOU ACTUALLY APPLY ON?
+- The portal home page carries a warning: online applications for Pakistan's visa can only be submitted at visa.nadra.gov.pk, the government has no collaboration with any other website, and it takes no responsibility for data or payments made elsewhere (checked 1 January 2027).
+- The High Commission says its own site is the only authentic one and that it has no affiliation with the E-Facilitation centres operating in London. A paid intermediary is optional; the application itself is filed on the portal.
+- Applications are online only, and you must live in the jurisdiction of the office processing your case. The High Commission asks for a Share Code as proof of UK residence.
+- Fees are non-refundable if an application is refused, cancelled, or filed under the wrong category.
 
-3. CHOOSE THE CATEGORY BEFORE YOU START
-- **Visit / tourist:** Share Code plus either a signed, notarised invitation from a host in Pakistan (with CNIC details, full address and telephone) or a confirmed hotel booking covering your stay. The High Commission warns that an unconfirmed or fake hotel booking will lead to refusal.
-- **Family visit:** documents of Pakistani origin or family relationship (CNIC, NICOP, Pakistani passport or birth certificate), an invitation letter, and a marriage certificate for the spouse of a Pakistani national.
-- **Business / investor:** a Chamber of Commerce recommendation, a Board of Investment or Commercial Attaché letter, or an invitation from a Pakistani business.
-- **Applicants under 16:** birth certificate, the parents' Pakistani identity documents where applicable, and a notarised parental consent form.
+3. WHICH VISA CATEGORY FITS YOUR TRIP?
+- **Tourist/visit (individual, up to 3 months).** The portal lists three documents: photograph, passport and hotel booking details. The High Commission's page asks for the Share Code plus either a signed, notarised invitation from a host or sponsor in Pakistan (with CNIC details, full address and telephone) or a confirmed hotel reservation covering the stay, and warns that an unconfirmed or fake hotel booking will be refused.
+- **Family visit.** Pakistani identity documents (CNIC, NICOP, Pakistani passport or birth certificate), an immediate family member's documents and proof of the relationship, a signed invitation letter, and a marriage certificate where you are the spouse of a Pakistani national.
+- **Business or investor.** A Chamber of Commerce recommendation, a Board of Investment, Commercial Attaché or SIFC letter, an invitation from a Pakistani business endorsed by a trade body, or a letter from your own employer explaining the visit.
+- **Journalists, NGO and specialised visas.** Additional documents apply; read the category on the portal before you start.
+- **Under 16.** A birth certificate, the parents' Pakistani identity documents where applicable, and a notarised parental consent form.
+- **Already in Pakistan with a valid visa.** The tourist page lists a separate extension application: passport, photograph, hotel booking, a sponsor letter from an SECP-registered company or a Pakistani national on e-stamp paper, the sponsor's CNIC, your entry stamp page and your last tourist visa page, with two weeks' published processing.
 
-4. TIMING, FEES AND THE 7-DAY RULE
-- Standard processing usually takes 7-10 working days; some applications take longer. Apply well before your travel dates.
-- The fee depends on nationality and category and is shown in the portal at payment. The High Commission page does not publish an amount for UK passport holders, and this guide does not invent one. Fees are non-refundable.
-- An interview may be requested.
-- The 7-day response deadline is the one that quietly ends applications: miss it and the application may be cancelled automatically.
-- All updates come through the portal - not by post or phone.
+4. HOW LONG DOES IT TAKE, AND WHAT DOES IT COST?
+- Entry: 7-10 working days for the individual tourist visa. Applications from Afghanistan and Somalia passport holders take 4 weeks. Extensions take two weeks.
+- If the application is sent back for review, the clock restarts from the date you re-submit.
+- The fee depends on nationality and category and is shown at payment inside the portal. Neither the portal page nor the High Commission page publishes an amount for UK passport holders, so this guide does not print one. Take the figure you see at payment, not a number from a blog or an agent's quote sheet.
+- An interview may be requested, and an application can be refused at the government's discretion.
+- The portal home page says issuance of a visa is the Government of Pakistan's prerogative and that you should plan travel only once you hold a valid visa.
 
-5. CHECK SERVICE STATUS BEFORE YOU START
-On 18 November 2026 the High Commission announced that NADRA, passport and visa services were temporarily suspended because of a fault in the SEA-ME-WE 5 submarine cable, until further notice; attestation continued as usual. Check the portal and the High Commission's announcements before paying anything.
+5. THE 7-DAY RULE THAT QUIETLY ENDS APPLICATIONS
+- On the portal: if the application is sent back for review, it stands cancelled if you do not re-submit within seven days.
+- On the High Commission's page: if documents or information are requested you must upload them within seven days, or the application may be cancelled automatically.
+- All notices arrive in the portal's "Review" tab. No email means nothing is wrong; a silent "Review" tab means you have missed something. Log in, not your inbox.
 
-6. WHY APPLICATIONS GO WRONG
-- The wrong visa category was selected.
-- The wrong passport type was chosen - Diplomatic or Official instead of Ordinary.
-- A name, date of birth or passport number is wrong; corrections go through the NADRA portal.
-- Documents are incomplete.
-- False or misleading information was supplied - refusal, and blacklisting where applicable.
-- A request for documents was not answered within 7 days.
+6. WHAT HAPPENS IF YOUR VISA EXPIRES DURING YOUR TRIP?
+- The FCDO's Pakistan entry requirements page (checked 1 January 2027) states it plainly: to leave Pakistan you must have an unexpired visa, a Pakistani national identity card or a Pakistani passport. If your visa has expired, apply online for an exit permit from inside Pakistan before you try to travel, at visa.nadra.gov.pk.
+- The portal's Exit Permit page is the same application in more detail (checked 1 January 2027). It is for foreign nationals who intend to exit and hold no valid Pakistani visa - expired, cancelled or rejected. It is open to nationals of 192 countries, including anyone whose visa has expired, and to those whose visa was cancelled or rejected.
+- The documents are a passport, a picture, proof of your last Pakistani visa, proof of entry into Pakistan, and the rejection or cancellation letter from the Ministry of Interior if that is why you have no valid visa.
+- Published processing is 48 to 72 hours and the permit is valid for 15 days, so apply early enough that the window does not close before your flight. As with any application, being sent back for review restarts the clock.
+- Read that as a sequence. A visa that runs out mid-trip is not the end of the holiday, but you must be inside Pakistan, you must still have your passport, entry stamp page and old visa page, and you must treat the exit permit as something that takes days rather than something you solve at the airport.
+- The Exit Permit page checked on 1 January 2027 does not list a fee or overstay charges. Ask the portal before you rely on a figure you have seen elsewhere.
 
-7. AFTER APPROVAL
-- You receive the electronic Visa Grant Notice by email. Keep a copy and follow the conditions on it.
-- Do not book non-refundable flights or hotels before it arrives.`,
+7. CAN YOUR FOREIGN-NATIONAL SPOUSE AND CHILDREN APPLY WITH YOU?
+- **Spouse of a UK citizen without Pakistani links.** The High Commission's tourist and family-visit categories both turn on Pakistani identity documents or a relationship to a Pakistani national. A non-Pakistani spouse applies in her own right: a Tourist/Visit application with the Share Code and either the notarised host invitation or a hotel booking for the whole family. There is no family-application button that adds her to your form.
+- **Spouse of a British citizen who also holds Pakistani origin.** If she holds a CNIC, NICOP or Pakistani passport, the Family Visit category applies: the marriage certificate, her Pakistani identity documents and a signed invitation letter from the relative in Pakistan.
+- **Children under 16.** The High Commission lists a birth certificate, the parents' Pakistani identity documents where applicable, and a notarised parental consent form. A child of a UK-passport-only family still needs the tourist-category documents: photograph, passport and hotel booking, with the parent's details as the accompanying adult.
+- **Children of Pakistani origin.** The family-visit documents apply, including the child's Pakistani identity documents and the notarised consent form.
+
+8. WHY HAS YOUR CATEGORY DISAPPEARED, AND WHY APPLICATIONS GO WRONG
+- Categories disappear because the portal reorganises rather than because you were rejected. The VPA row is gone for everyone outside the six GCC countries, and the portal now lists an SIFC Visa for investment and business alongside the older Business Visa.
+- The likeliest causes of a problem are: the wrong category; the wrong passport type (Diplomatic or Official instead of Ordinary); a name, date of birth or passport number that does not match the passport; incomplete documents; false or misleading information, which can lead to refusal and blacklisting; and a document request left unanswered for seven days.
+
+9. AFTER APPROVAL, AND BEFORE YOU BOOK
+- You receive an electronic Visa Grant Notice by email. Keep a copy and follow any conditions on it.
+- The High Commission's advice is not to book non-refundable travel until the visa is issued. The portal says the same: plan travel only on receipt of a valid visa.
+- Your passport must have an expiry date at least 6 months after the date of the visa application (FCDO Pakistan entry requirements, checked 1 January 2027), so a passport near its expiry is a reason to renew before you apply rather than after.
+- Service status: the High Commission announced on 18 November 2026 that its NADRA, passport and visa services were temporarily suspended after a fault on the SEA-ME-WE 5 cable; its visa guidance page itself was live again on 1 January 2027. Check the portal and the High Commission's announcements before paying anything.
+
+Frequently Asked Questions
+
+Do UK passport holders need a visa for Pakistan?
+Yes. The FCDO's Pakistan entry requirements page states that you need a visa to visit Pakistan and must apply in advance, and directs applicants to the visa categories at visa.nadra.gov.pk. The portal's own category list has no visa on arrival for the United Kingdom; only the six GCC countries have a listing on the "visa prior to arrival" page (both checked 1 January 2027).
+
+What is a Visa Prior to Arrival (VPA), and can a UK passport still get one?
+VPA was the portal's simplified route for nationals of a long list of countries. On 1 January 2027 the portal's only page under that title names Bahrain, Kuwait, Oman, Qatar, Saudi Arabia and the United Arab Emirates. UK applicants apply for a full e-visa in the Tourist/Visit category instead. If your category list has no VPA row, that is the current position, not a fault on your application.
+
+How long can I stay on a Pakistan tourist e-visa from the UK?
+The portal's tourist page lists the entry category for individual applicants as single entry, up to 3 months, with published processing of 7-10 working days. That is the portal's own listing; read the grant you receive, because the conditions on your Visa Grant Notice are what you must follow.
+
+What happens if my Pakistan visa expires during my trip?
+The FCDO says you must have an unexpired visa, a Pakistani identity card or a Pakistani passport to leave, and that if your visa has expired you should apply online for an exit permit from inside Pakistan before travelling. The portal's Exit Permit page states a 48 to 72 hour processing time and a permit valid for 15 days; you need your passport, a picture, proof of your last visa, proof of entry and, if relevant, the rejection or cancellation letter (checked 1 January 2027).
+
+Can my foreign-national wife and children apply with me?
+They apply as separate applications. A spouse without Pakistani identity documents uses the Tourist/Visit category with the Share Code and either the notarised host invitation or a hotel booking for the stay. A spouse with a CNIC, NICOP or Pakistani passport can use Family Visit with the marriage certificate and the relative's invitation. Children under 16 need a birth certificate, the parents' Pakistani identity documents where applicable and a notarised parental consent form (High Commission London guidance, checked 1 January 2027).
+
+What cancels a Pakistan visa application?
+Two things are named by the sources. The portal says an application that is sent back for review is cancelled if not re-submitted within seven days. The High Commission says a document or information request must be answered within seven days or the application may be cancelled automatically. Both notices appear in the portal's "Review" tab, so that tab is the first place to check when nothing seems to be happening.
+
+How long does a Pakistan e-visa take for a UK applicant?
+The portal publishes 7-10 working days for the individual tourist visa and two weeks for an extension, and says the clock restarts if the application is sent back for review. The High Commission's guidance describes standard processing as usually 7-10 working days and adds that some applications take longer.
+
+Which Pakistani identity document lets a UK family member enter without a visa?
+The FCDO says that a valid NICOP or Smart NICOP holder is recognised as a citizen of Pakistan and can enter Pakistan without a visa for an unlimited period. Everyone else, including a British citizen without that document, needs a visa applied for in advance (checked 1 January 2027).`,
   "kashmir-itinerary-uk-passport-holders-azad-kashmir-visa-guide-2026": `Quick Answer\nUK passport holders should not plan a trip to Azad Jammu and Kashmir right now. The FCDO advises against all but essential travel to Pakistan-administered Kashmir and against all travel within 10 miles of the Line of Control (checked 13 December 2026; page updated 10 December 2026). If the advice changes, you will need an advance visa through Pakistan's NADRA online system - UK citizens cannot get a visa on arrival. Flights from the UK land in Islamabad, and Muzaffarabad is about a 3-4 hour drive from there.\n\n1. THE FCDO WARNING COMES FIRST\nThe UK Foreign, Commonwealth & Development Office's Pakistan travel advice, still current on 13 December 2026, states:\n- FCDO advises against all but essential travel to Azad Jammu and Kashmir.\n- FCDO advises against all travel to within 10 miles of the Line of Control.\n- Demonstrations are under way in Azad Jammu and Kashmir; local authorities have advised visitors to avoid the area and encouraged those already there to leave. Demonstrations have caused road closures, mobile and internet suspensions, and clashes with injuries and loss of life.\n- Travel insurance can be invalidated if you travel against FCDO advice.\n\nThis is not guidance that changes quietly. Check gov.uk/foreign-travel-advice/pakistan before booking anything, and again before you travel.\n\n2. VISA REQUIREMENTS FOR UK PASSPORT HOLDERS\n- You need a visa to visit Pakistan and you must apply in advance. There is no visa on arrival for British citizen passport holders.\n- Apply through Pakistan's Online Visa System (NADRA) at visa.nadra.gov.pk. Processing is typically 7-10 working days; some applications take longer.\n- Your passport must have an expiry date at least 6 months after your visa application date.\n- Get your passport stamped on entry. Leaving Pakistan is difficult without an entry stamp.\n- Visa fees are non-refundable if the application is refused. Do not book non-refundable travel until your visa is granted.\n\nFull step-by-step application details are in our Pakistan e-visa walkthrough (see Related links below).\n\n3. GETTING THERE FROM THE UK\n- Fly from London, Manchester or Birmingham to Islamabad (ISB). There are no direct flights to Muzaffarabad.\n- From Islamabad, Muzaffarabad is roughly 3-4 hours by road via the Murree Expressway, depending on weather and checkpoint delays.\n- The Kohala Bridge crossing from the Pakistani Punjab side into Azad Kashmir is the usual entry point for road travellers.\n- FCDO advises against all travel to within 10 miles of the Line of Control, which runs close to parts of the Neelum Valley. Do not plan routes near the LoC.\n\n4. WHAT YOU WOULD SEE IN AZAD KASHMIR (IF FCDO ADVICE CHANGES)\nThe Pakistan Tourism Development Corporation (tourism.gov.pk) describes Azad Kashmir as mountainous terrain with rivers, valleys and forests. Places named in the kashmir-guide hub include:\n- **Muzaffarabad** - the capital, at the junction of the Jhelum and Neelum rivers.\n- **Neelum Valley** - river valley scenery, forests and villages upstream from Muzaffarabad.\n- **Rawalakot** - known as the "Pearl Valley", in Poonch district.\n\nThese are destination descriptions, not recommendations to travel there while the FCDO warning is in force.\n\n5. WHEN TO VISIT\n- Spring (March to May) and autumn (September to November) are generally the mildest periods.\n- Summer (June to August) can be hot in the valleys and monsoon-affected.\n- Winter (December to February) brings snow at higher elevations and road closures are common.\n- The Khunjerab Pass on the Pakistan-China border (Karakoram Highway) is open seasonally, typically April to November, and can close at short notice due to snow or landslides.\n\n6. WHAT TO KNOW BEFORE YOU GO\n- Travel insurance: check that your policy covers Kashmir specifically. Many policies exclude travel to areas where FCDO advises against all but essential travel.\n- Register with FCDO email alerts for Pakistan so you are told when the advice changes.\n- The British High Commission in Islamabad and the Pakistan High Commission in London are your consular contacts; consular support in a crisis may be severely limited.\n- Mobile and internet services can be suspended without warning in Azad Kashmir.\n- Alcohol and pork products are illegal to import into Pakistan.\n\n7. IF YOU CANNOT TRAVEL TO KASHMIR RIGHT NOW\nConsider other destinations on the UK hub instead: the london-guide covers Thames landmarks and museums, and other UK-outbound clusters cover Umrah travel to Saudi Arabia, Thailand entry, and Malaysia. When the FCDO warning for Azad Kashmir is lifted, revisit this guide and the NADRA visa requirements before booking.\n\n8. SUMMARY CHECKLIST\n1. Check gov.uk/foreign-travel-advice/pakistan - if the warning against all but essential travel to Azad Kashmir is still active, do not book.\n2. If the warning is lifted, apply for a Pakistan visa via NADRA at least 7-10 working days before travel.\n3. Confirm your passport has 6+ months validity after your visa application date.\n4. Book flights to Islamabad, not Muzaffarabad.\n5. Arrange travel insurance that covers your itinerary.\n6. Register for FCDO email alerts and check again before departure.`,
 
   "malaysia-evisa-mdac-arrival-card-guide-bangladesh-klia-immigration": `Whether you are planning a 5-day family holiday to **Kuala Lumpur, Putrajaya, and Genting Highlands**, or building your passport's travel history after visiting Nepal or the Maldives, **Malaysia's Official Online e-Visa** is one of the smoothest digital visa systems available to Bangladeshi citizens. Verified against the **Immigration Department of Malaysia (imi.gov.my / malaysiavisa.imi.gov.my)**, here is everything you need from application in Dhaka to clearing **KLIA immigration**.

@@ -44,6 +44,11 @@ export const PRIORITY_SEO_COPY: Record<string, SeoCopy> = {
     description:
       "Review Thailand visa planning from Bangladesh, including document preparation, financial evidence and application steps. Confirm current rules.",
   },
+  "/blog/pakistan-evisa-uk-passport-nadra-online-visa-walkthrough": {
+    title: "Pakistan e-Visa for UK Passports: Exit Permit Rules | URAL",
+    description:
+      "Pakistan e-visa for UK passports: NADRA has no VPA row for the UK (checked 1 Jan 2027), 7-10 working days, plus the exit-permit rule if a visa expires.",
+  },
   "/blog/malaysia-evisa-mdac-arrival-card-guide-bangladesh-klia-immigration": {
     title: "Malaysia eVisa & MDAC Guide for Bangladesh Travelers | URAL",
     description:

@@ -1,7 +1,7 @@
 # URAL Travel Intelligence
 https://uraltravel.co.uk
 
-Last updated: 2026-12-31
+Last updated: 2027-01-01
 
 ## About
 URAL is an editorial travel intelligence and affiliate referral platform. It publishes source-backed planning guides — visa rules, flight and hotel comparisons, DIY Umrah and Hajj guidance, and trip budgets — for travellers flying from Bangladesh and the UK, in English and Bengali. Every published money figure carries a date and a source. URAL does not sell or issue tickets, accommodation or visas; partner providers handle booking, payment and support.
@@ -23,9 +23,9 @@ URAL is an editorial travel intelligence and affiliate referral platform. It pub
 
 ## Articles (53)
 Each entry carries its own last-updated date. The full sitemap, including hreflang pairs and Bengali routes, is https://uraltravel.co.uk/sitemap.xml.
+- Pakistan e-Visa for UK Passport Holders: Exit Permit and Family Rules (2027) (updated 2027-01-01): https://uraltravel.co.uk/blog/pakistan-evisa-uk-passport-nadra-online-visa-walkthrough
 - Umrah for Bangladeshi Women: Mahram, Visa, Rawdah & Ihram Checks (2026) (updated 2026-12-31): https://uraltravel.co.uk/blog/umrah-rules-for-women-bangladesh-mahram-visa-ladies-gates
 - Ihram & Miqat Rules for Flights from Bangladesh (2026): Direct to Jeddah, Gulf Transit or Madinah First (updated 2026-12-31): https://uraltravel.co.uk/blog/wearing-ihram-dhaka-airport-vs-transit-flight-miqat-rules
-- Pakistan E-Visa for UK Passport Holders: NADRA Portal Walkthrough (2026) (updated 2026-12-13): https://uraltravel.co.uk/blog/pakistan-evisa-uk-passport-nadra-online-visa-walkthrough
 - Kashmir Travel from the UK: FCDO Warning, NADRA Visa and Azad Kashmir Itinerary (2026) (updated 2026-12-13): https://uraltravel.co.uk/blog/kashmir-itinerary-uk-passport-holders-azad-kashmir-visa-guide-2026
 - A Halal-Forward Asia Trip for UK Muslim Travellers: China & Japan (2026) (updated 2026-12-09): https://uraltravel.co.uk/blog/uk-muslim-travellers-halal-china-japan-guide
 - Mount Fuji & Lake Kawaguchiko Day Tour from Tokyo (2026): What a Full Day Covers (updated 2026-12-07): https://uraltravel.co.uk/blog/mount-fuji-lake-kawaguchiko-day-tour-from-tokyo

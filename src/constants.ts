@@ -3142,33 +3142,48 @@ export const BLOG_DATA: BlogPost[] = [
   {
     id: "blog-51",
     slug: "pakistan-evisa-uk-passport-nadra-online-visa-walkthrough",
-    title: "Pakistan E-Visa for UK Passport Holders: NADRA Portal Walkthrough (2026)",
-    summary: "UK applicants file online through the Pakistan Online Visa System (NADRA). The Pakistan High Commission London's published guidelines (checked 13 December 2026) describe 7-10 working days for standard processing, a non-refundable fee shown in the portal, a Share Code as proof of UK residence, and a 7-day deadline to answer document requests before automatic cancellation. Its NADRA, passport and visa services were announced suspended from 18 November 2026 after a submarine cable fault, so check the portal before you start.",
+    title: "Pakistan e-Visa for UK Passport Holders: Exit Permit and Family Rules (2027)",
+    summary: "UK applicants file online through the Pakistan Online Visa System (NADRA). Checked 1 January 2027: the portal's category list has no Visa Prior to Arrival row for the UK (only six GCC countries are listed), the tourist page shows 7-10 working days and a 7-day deadline to answer a document request, and the FCDO points to an online exit permit if a visa expires before you leave. The High Commission's guidance (also checked 1 January 2027) asks for a Share Code and either a notarised host invitation or a confirmed booking for your stay, and sets out the documents for a spouse and children.",
     category: "Visa & Immigration",
     date: "December 13, 2026",
-    updatedAt: "2026-12-13",
+    updatedAt: "2027-01-01",
     author: "Farhan Momen (Founder & Travel Editor)",
-    readTime: "5 min read",
+    readTime: "11 min read",
     references: [
       {
-        name: "Pakistan Online Visa System (NADRA)",
-        nameBn: "পাকিস্তান অনলাইন ভিসা সিস্টেম (NADRA)",
-        url: "https://visa.nadra.gov.pk/",
+        name: "Pakistan Online Visa System (NADRA) - Ministry of Interior, visa categories (checked 1 January 2027)",
+        nameBn: "পাকিস্তান অনলাইন ভিসা সিস্টেম (NADRA) - স্বরাষ্ট্র মন্ত্রণালয়, ভিসা ক্যাটাগরি (১ জানুয়ারি ২০২৭-এ যাচাই)",
+        url: "https://visa.nadra.gov.pk/visa-categories/",
       },
       {
-        name: "Pakistan High Commission London - Visa Application Guidelines",
-        nameBn: "পাকিস্তান হাই কমিশন, লন্ডন - ভিসা আবেদনের নির্দেশিকা",
+        name: "Pakistan Online Visa System (NADRA) - Tourist/Visit visa: documents, duration, processing (checked 1 January 2027)",
+        nameBn: "পাকিস্তান অনলাইন ভিসা সিস্টেম (NADRA) - পর্যটন/ভ্রমণ ভিসা: ডকুমেন্ট, মেয়াদ, প্রসেসিং (১ জানুয়ারি ২০২৭-এ যাচাই)",
+        url: "https://visa.nadra.gov.pk/tourist-visa",
+      },
+      {
+        name: "Pakistan Online Visa System (NADRA) - Exit Permit: eligibility, documents, 15-day validity (checked 1 January 2027)",
+        nameBn: "পাকিস্তান অনলাইন ভিসা সিস্টেম (NADRA) - এক্সিট পারমিট: যোগ্যতা, ডকুমেন্ট, ১৫ দিনের মেয়াদ (১ জানুয়ারি ২০২৭-এ যাচাই)",
+        url: "https://visa.nadra.gov.pk/exit-permit/permit",
+      },
+      {
+        name: "Pakistan Online Visa System (NADRA) - list of countries for visa prior to arrival (six GCC countries; checked 1 January 2027)",
+        nameBn: "পাকিস্তান অনলাইন ভিসা সিস্টেম (NADRA) - ভিসা প্রায়র টু অ্যারাইভালের দেশের তালিকা (ছয়টি জিসিসি দেশ; ১ জানুয়ারি ২০২৭-এ যাচাই)",
+        url: "https://visa.nadra.gov.pk/list-of-countries-for-visa-prior-to-arrival",
+      },
+      {
+        name: "FCDO Foreign Travel Advice - Pakistan: Entry requirements (checked 1 January 2027)",
+        nameBn: "ইউকে পররাষ্ট্র দপ্তর - পাকিস্তান: প্রবেশের শর্ত (১ জানুয়ারি ২০২৭-এ যাচাই)",
+        url: "https://www.gov.uk/foreign-travel-advice/pakistan/entry-requirements",
+      },
+      {
+        name: "Pakistan High Commission London - Visa Application Guidelines (checked 1 January 2027)",
+        nameBn: "পাকিস্তান হাই কমিশন, লন্ডন - ভিসা আবেদনের নির্দেশিকা (১ জানুয়ারি ২০২৭-এ যাচাই)",
         url: "https://phclondon.org/consular-services/online-visa/",
       },
       {
         name: "Pakistan High Commission London - Temporary suspension of NADRA, passport and visa services (18 November 2026)",
         nameBn: "পাকিস্তান হাই কমিশন, লন্ডন - NADRA, পাসপোর্ট ও ভিসা সেবার সাময়িক স্থগিতাদেশ (১৮ নভেম্বর ২০২৬)",
         url: "https://phclondon.org/press-release/temporary-suspension-of-nadra-passport-and-visa-services/",
-      },
-      {
-        name: "Pakistan Ministry of Foreign Affairs",
-        nameBn: "পাকিস্তান পররাষ্ট্র মন্ত্রণালয়",
-        url: "https://mofa.gov.pk/",
       },
     ],
     internalLinks: [
@@ -3220,7 +3235,7 @@ export const BLOG_DATA: BlogPost[] = [
       },
     ],
     internalLinks: [
-      { text: "Pakistan E-Visa for UK Passport Holders: NADRA Portal Walkthrough", path: "/blog/pakistan-evisa-uk-passport-nadra-online-visa-walkthrough" },
+      { text: "Pakistan e-Visa for UK passport holders: exit permit and family rules", path: "/blog/pakistan-evisa-uk-passport-nadra-online-visa-walkthrough" },
       { text: "Azad Kashmir destination guide", path: "/destinations/kashmir-guide" },
       { text: "United Kingdom travel hub", path: "/uk" },
       { text: "UK passport Umrah visa: ETA, e-visa or waiver", path: "/blog/uk-passport-umrah-visa-eta-evisa-waiver-step-by-step" },
